@@ -148,6 +148,34 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'etat-na-b2b': async () => {
+    const { obliczUoP, progOplacalnosci, obliczB2B } = await import('./b2b');
+    return (el) => {
+      el.innerHTML = `<h3>Jaka faktura zastąpi Twój etat?</h3>
+        <label>Pensja brutto na etacie (2027)<select data-i="b">${[6000, 8000, 10000, 12000, 15000, 20000, 25000].map((k) => `<option value="${k}"${k === 12000 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <label>Opodatkowanie na B2B<select data-i="f"><option value="ryczalt">ryczałt 12% (np. programista)</option><option value="liniowy">podatek liniowy 19%</option><option value="skala">skala podatkowa</option></select></label>
+        <label>ZUS<select data-i="z"><option value="pelny">pełny ZUS</option><option value="pref">preferencyjny (pierwsze 2 lata)</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const brutto = +i('b').value, forma = i('f').value as 'ryczalt' | 'liniowy' | 'skala', etap = i('z').value as 'pelny' | 'pref';
+        const e = obliczUoP({ rok: 2027, brutto });
+        const baza = { rok: 2027, forma, stawkaRyczaltu: 12, etap, chorobowe: true, koszty: 300, dniBezFaktury: 26 };
+        const prog = progOplacalnosci(e.naReke, baza);
+        const K = Math.round(e.kosztMies);
+        const przyKoszcie = obliczB2B({ ...baza, faktura: K }).naRekeMies;
+        const wiersze: [string, number, number][] = [['Koszt etatu dla firmy', K, 0], ['Faktura, przy której B2B = etat', prog, 1]];
+        const max = Math.max(K, prog);
+        o('s').innerHTML = wiersze.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Minimalna faktura: ${zl(prog)} netto miesięcznie`;
+        o('opis').textContent = `Na etacie dostajesz średnio ${zl(e.naRekeMies)} na rękę (z płatnym urlopem). Gdyby firma dała Ci fakturę równą kosztowi etatu (${zl(K)}), na B2B zostałoby ${zl(przyKoszcie)} – ${przyKoszcie >= e.naRekeMies ? `o ${zl(przyKoszcie - e.naRekeMies)} więcej` : `o ${zl(e.naRekeMies - przyKoszcie)} mniej`}. Założenia: 26 dni urlopu bez faktury, księgowość i koszty 300 zł, dobrowolna chorobowa.${forma !== 'skala' ? ' Ryczałt i liniowy nie przysługują przy pracy dla byłego pracodawcy (patrz niżej).' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   'praca-na-emeryturze': async () => {
     const { obliczRok } = await import('./wynagrodzenie');
     const { podatekSkala, pit } = await import('./ikze');
