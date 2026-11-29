@@ -1,0 +1,76 @@
+<form id="k-sd" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co otrzymujesz?</legend>
+    <label><input type="radio" name="rodzaj" value="darowizna" checked /><span>darowiznę</span></label>
+    <label><input type="radio" name="rodzaj" value="spadek" /><span>spadek</span></label>
+  </fieldset>
+  <div class="pole">
+    <label for="sd-gr">Od kogo?</label>
+    <select id="sd-gr" name="grupa">
+      <option value="zero">małżonek, dzieci, wnuki, rodzice, dziadkowie, rodzeństwo, pasierb, ojczym, macocha (zwolnienie)</option>
+      <option value="I">zięć, synowa, teściowie (I grupa)</option>
+      <option value="II">siostrzeniec, bratanek, wujek, ciotka, szwagier, szwagierka (II grupa)</option>
+      <option value="III">osoba obca, kuzyn, partner bez ślubu (III grupa)</option>
+    </select>
+  </div>
+  <div class="pole">
+    <label for="sd-w">Wartość darowizny lub spadku</label>
+    <div class="kwota" data-jedn="zł"><input id="sd-w" name="wartosc" type="text" inputmode="decimal" value="50000" aria-describedby="sd-w-pod" /></div>
+    <small id="sd-w-pod">Wartość rynkowa po odjęciu długów i ciężarów (np. długów spadkowych).</small>
+  </div>
+  <label class="przelacznik" data-zero><input type="checkbox" name="zgl" value="1" checked /> Zgłoszę nabycie w urzędzie skarbowym w 6 miesięcy (SD-Z2) albo umowa jest u notariusza</label>
+  <details class="wplaty">
+    <summary>Wcześniejsze darowizny od tej samej osoby (5 lat)</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="sd-wcz">Wartość z tego roku i 5 lat wstecz</label>
+        <div class="kwota" data-jedn="zł"><input id="sd-wcz" name="wczesniej" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="sd-pw">Zapłacony od nich podatek</label>
+        <div class="kwota" data-jedn="zł"><input id="sd-pw" name="podWcz" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt>Grupa podatkowa</dt><dd id="sd-g"></dd>
+    <dt>Podstawa (z 5 lat)</dt><dd id="sd-pod"></dd>
+    <dt>Kwota wolna</dt><dd id="sd-kw"></dd>
+    <dt>Nadwyżka</dt><dd id="sd-nad"></dd>
+    <dt>Efektywna stawka</dt><dd id="sd-st"></dd>
+  </dl>
+  <ul class="uwagi" id="sd-uwagi" hidden></ul>
+  <div class="suma"><span>Podatek do zapłaty</span><strong id="sd-wynik" data-glowny="Podatek"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · ustawa o podatku od spadków i darowizn</div>
+</div></div>
+<script>
+  import { KWOTY_WOLNE, obliczDarowizne, type Grupa } from '../../lib/spadki-darowizny';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-sd') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const grupa = val('grupa') as Grupa, rodzaj = val('rodzaj'), wartosc = liczba(val('wartosc'));
+    form.querySelector<HTMLElement>('[data-zero]')!.hidden = grupa !== 'zero';
+    const w = obliczDarowizne({ grupa, wartosc, wczesniej: liczba(val('wczesniej')), podatekWczesniej: liczba(val('podWcz')), zgloszenie: el('zgl').checked });
+    $('sd-g').textContent = w.zwolniona ? 'zerowa – zwolnienie' : grupa === 'zero' ? 'zerowa bez zgłoszenia → jak I' : `${grupa}`;
+    ustawKwote($('sd-pod'), w.podstawa); ustawKwote($('sd-kw'), w.kwotaWolna); ustawKwote($('sd-nad'), w.nadwyzka);
+    $('sd-st').textContent = `${w.stawka.toLocaleString('pl-PL')}%`;
+    ustawKwote($('sd-wynik'), w.podatek);
+    const uwagi: string[] = [];
+    if (w.zwolniona) uwagi.push(`Najbliższa rodzina nie płaci podatku, jeśli zgłosi nabycie na formularzu SD-Z2 w ciągu 6 miesięcy${rodzaj === 'spadek' ? ' od uprawomocnienia się postanowienia o stwierdzeniu nabycia spadku (albo rejestracji aktu poświadczenia dziedziczenia)' : ''}. Zgłoszenie nie jest potrzebne, gdy darowiznę zawarto u notariusza albo wartość z 5 lat nie przekracza ${zl(KWOTY_WOLNE.I)}.`);
+    if (grupa === 'zero' && rodzaj === 'darowizna') uwagi.push(`Darowiznę pieniędzy powyżej ${zl(KWOTY_WOLNE.I)} trzeba udokumentować przelewem na konto obdarowanego (albo przekazem pocztowym) – gotówka „do ręki” traci zwolnienie.`);
+    if (grupa === 'zero' && !el('zgl').checked) uwagi.push('Bez zgłoszenia w terminie najbliższa rodzina płaci podatek jak I grupa.');
+    if (!w.zwolniona && w.podatek > 0) uwagi.push('Zeznanie SD-3 składa się w ciągu miesiąca od otrzymania darowizny lub spadku; podatek płaci się po decyzji urzędu skarbowego (przy umowie notarialnej pobiera go notariusz).');
+    if (!w.zwolniona && w.podatek === 0) uwagi.push('Wartość mieści się w kwocie wolnej – podatku nie ma. Zeznanie SD-3 trzeba złożyć, gdy suma darowizn od tej osoby z 5 lat przekroczy kwotę wolną.');
+    uwagi.push('Darowizna ujawniona dopiero w czasie kontroli lub postępowania podatkowego, od której nie zapłacono podatku, jest opodatkowana stawką 20%.');
+    const ul = $('sd-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
