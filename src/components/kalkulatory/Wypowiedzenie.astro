@@ -1,0 +1,105 @@
+<form id="k-wyp" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Rodzaj umowy</legend>
+    <label><input type="radio" name="rodzaj" value="nieokreslony" checked /><span>na czas nieokreślony</span></label>
+    <label><input type="radio" name="rodzaj" value="okreslony" /><span>na czas określony</span></label>
+    <label><input type="radio" name="rodzaj" value="probny" /><span>na okres próbny</span></label>
+  </fieldset>
+  <fieldset class="segmenty">
+    <legend>Kto wypowiada umowę?</legend>
+    <label><input type="radio" name="kto" value="pracownik" checked /><span>pracownik</span></label>
+    <label><input type="radio" name="kto" value="pracodawca" /><span>pracodawca</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole" data-staz>
+      <label for="wy-start">Początek pracy u tego pracodawcy</label>
+      <input id="wy-start" name="start" type="date" />
+    </div>
+    <div class="pole">
+      <label for="wy-dor">Dzień doręczenia wypowiedzenia</label>
+      <input id="wy-dor" name="doreczenie" type="date" />
+    </div>
+  </div>
+  <div class="pole" data-tylko="probny" hidden>
+    <label for="wy-pr">Długość okresu próbnego</label>
+    <select id="wy-pr" name="probny"><option value="do2tyg">do 2 tygodni</option><option value="ponad2tyg">ponad 2 tygodnie (do 3 miesięcy)</option><option value="3mies" selected>3 miesiące</option></select>
+  </div>
+  <div class="pole" data-tylko="okreslony probny" hidden>
+    <label for="wy-kon">Data końca umowy (opcjonalnie)</label>
+    <input id="wy-kon" name="koniecUmowy" type="date" />
+    <small>Jeśli umowa kończy się wcześniej niż okres wypowiedzenia, rozwiąże się z upływem czasu, na jaki ją zawarto.</small>
+  </div>
+  <label class="przelacznik" data-tylko="nieokreslony okreslony"><input type="checkbox" name="materialna" value="1" /> Umowa przewiduje dłuższe wypowiedzenie przy odpowiedzialności materialnej (art. 36 § 5)</label>
+  <label class="przelacznik" data-skrocenie hidden><input type="checkbox" name="skrocenie" value="1" /> Pracodawca skraca 3 miesiące do 1 miesiąca (upadłość, likwidacja, przyczyny niedotyczące pracownika)</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt>Okres wypowiedzenia</dt><dd id="wy-okres"></dd>
+    <dt>Biegnie od</dt><dd id="wy-pocz"></dd>
+    <dt>Koniec okresu</dt><dd id="wy-koniec"></dd>
+    <dt data-staz>Staż w dniu doręczenia</dt><dd data-staz id="wy-s1"></dd>
+    <dt data-staz>Staż w dniu rozwiązania</dt><dd data-staz id="wy-s2"></dd>
+    <dt>Dni na szukanie pracy</dt><dd id="wy-dni"></dd>
+  </dl>
+  <ul class="uwagi" id="wy-uwagi" hidden></ul>
+  <p class="blad" id="wy-blad" hidden></p>
+  <div class="suma suma-tekst"><span>Umowa rozwiąże się</span><strong id="wy-wynik" data-glowny="Umowa rozwiąże się"></strong></div>
+  <div class="stopka-paragonu" id="wy-stopka">policzalnia.pl · Kodeks pracy art. 30, 34, 36</div>
+</div></div>
+<script>
+  import { obliczWypowiedzenie, osiagniety, type Probny, type Rodzaj } from '../../lib/wypowiedzenie';
+  import { NAZWY_DNI, dzienTygodnia } from '../../lib/kalendarz';
+  import { podlaczKalkulator } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-wyp') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  const slownie = (iso: string) => { const [r, m, d] = iso.split('-').map(Number); return `${d} ${MIES[m - 1]} ${r}`; };
+  const zDniem = (iso: string) => `${NAZWY_DNI[dzienTygodnia(iso)]}, ${slownie(iso)}`;
+  const lmd = (s: { lata: number; miesiace: number; dni: number }) => {
+    const l = s.lata, m = s.miesiace, d = s.dni;
+    const pl = (n: number, a: string, b: string, c: string) => `${n} ${n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c}`;
+    return [l ? pl(l, 'rok', 'lata', 'lat') : '', m ? pl(m, 'miesiąc', 'miesiące', 'miesięcy') : '', d || (!l && !m) ? pl(d, 'dzień', 'dni', 'dni') : ''].filter(Boolean).join(' ');
+  };
+  const lokalnie = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const dzis = new Date();
+  if (!el('doreczenie').value) el('doreczenie').value = lokalnie(dzis);
+  if (!el('start').value) el('start').value = `${dzis.getFullYear() - 2}-${String(dzis.getMonth() + 1).padStart(2, '0')}-01`;
+
+  const przelicz = () => {
+    const rodzaj = val('rodzaj') as Rodzaj, kto = val('kto') as 'pracownik' | 'pracodawca';
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = !x.dataset.tylko!.split(' ').includes(rodzaj)));
+    document.querySelectorAll<HTMLElement>('#kalkulator [data-staz]').forEach((x) => (x.hidden = rodzaj === 'probny'));
+    form.querySelector<HTMLElement>('[data-skrocenie]')!.hidden = !(kto === 'pracodawca' && rodzaj !== 'probny');
+    const start = val('start'), doreczenie = val('doreczenie'), blad = $('wy-blad');
+    const problem = !doreczenie ? 'Wpisz dzień doręczenia wypowiedzenia.' : rodzaj !== 'probny' && !start ? 'Wpisz datę rozpoczęcia pracy.' : rodzaj !== 'probny' && start > doreczenie ? 'Początek pracy nie może być późniejszy niż doręczenie wypowiedzenia.' : '';
+    blad.hidden = !problem; blad.textContent = problem;
+    if (problem) { $('wy-wynik').textContent = '–'; return; }
+    const w = obliczWypowiedzenie({
+      rodzaj, kto, start: start || doreczenie, doreczenie, probny: val('probny') as Probny, materialna: el('materialna').checked,
+      koniecUmowy: val('koniecUmowy') || undefined, skrocenie: el('skrocenie').checked,
+    });
+    $('wy-okres').textContent = w.skrocony ? `${w.nazwa} → skrócony do 1 miesiąca` : w.nazwa;
+    $('wy-pocz').textContent = slownie(w.poczatek);
+    $('wy-koniec').textContent = slownie(w.koniec);
+    $('wy-s1').textContent = lmd(w.stazDoreczenie);
+    $('wy-s2').textContent = lmd(w.stazRozwiazanie);
+    $('wy-dni').textContent = w.dniNaPoszukiwanie ? `${w.dniNaPoszukiwanie} dni robocze (płatne)` : 'nie przysługują';
+    $('wy-wynik').textContent = zDniem(w.rozwiazanie);
+    $('wy-stopka').textContent = `policzalnia.pl · ostatni dzień pracy: ${slownie(w.rozwiazanie)}`;
+
+    const uwagi: string[] = [];
+    if (w.wydluzony) uwagi.push(`W trakcie wypowiedzenia staż przekroczy ${osiagniety(start, w.koniec, 36) && !osiagniety(start, doreczenie, 36) ? '3 lata' : '6 miesięcy'}, więc okres wydłuża się do ${w.nazwa} – według orzecznictwa SN liczy się okres zatrudnienia do dnia rozwiązania umowy.`);
+    if (w.okres.typ === 'tyg') uwagi.push('Okres liczony w tygodniach biegnie od pierwszej niedzieli po doręczeniu i kończy się w sobotę (art. 30 § 2¹ KP).');
+    if (w.okres.typ === 'mies') uwagi.push('Okres liczony w miesiącach kończy się ostatniego dnia miesiąca (art. 30 § 2¹ KP) – liczy się od 1. dnia miesiąca po doręczeniu.');
+    if (w.okres.typ === 'dni') uwagi.push('3 dni robocze liczymy od dnia po doręczeniu, z pominięciem niedziel i świąt (sobota się liczy).');
+    if (w.skrocony) uwagi.push(`Za skrócone 2 miesiące pracownikowi należy się odszkodowanie w wysokości wynagrodzenia za ten czas; okres ten wlicza się do stażu pracy (art. 36¹ KP).`);
+    if (w.wczesniejKoniecUmowy) uwagi.push(`Umowa wygaśnie wcześniej – ${slownie(w.rozwiazanie)}, z upływem czasu, na jaki ją zawarto.`);
+    if (kto === 'pracodawca' && w.dniNaPoszukiwanie) uwagi.push(`Przy wypowiedzeniu przez pracodawcę przysługuje ${w.dniNaPoszukiwanie} dni roboczych płatnego zwolnienia na poszukiwanie pracy (art. 37 KP).`);
+    uwagi.push('Strony mogą po wypowiedzeniu ustalić wcześniejszy termin rozwiązania umowy (art. 36 § 6 KP).');
+    const ul = $('wy-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
