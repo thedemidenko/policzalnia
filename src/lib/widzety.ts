@@ -148,6 +148,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'koszt-pracownika': async () => {
+    const { obliczRok } = await import('./wynagrodzenie');
+    const { obliczZlecenie } = await import('./zlecenie');
+    return (el) => {
+      const kwoty = [4950, 6000, 7000, 8000, 10000, 12000, 15000, 20000];
+      el.innerHTML = `<h3>Ile kosztuje pracownik w 2027 roku?</h3>
+        <label>Wynagrodzenie brutto miesięcznie<select data-i="b">${kwoty.map((k) => `<option value="${k}"${k === 8000 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <label>PPK (przy umowie o pracę)<select data-i="p"><option value="0">pracownik nie oszczędza</option><option value="1">pracownik w PPK (pracodawca dopłaca 1,5%)</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const brutto = +i('b').value, ppk = i('p').value === '1';
+        const e = obliczRok({ rok: 2027, brutto, pit2: 300, ppk }).miesiace[0];
+        const z = obliczZlecenie({ rok: 2027, brutto, sytuacja: 'brak', chorobowe: true, pit2: 300 });
+        const ze = obliczZlecenie({ rok: 2027, brutto, sytuacja: 'etat', pit2: 0 });
+        const zs = obliczZlecenie({ rok: 2027, brutto, sytuacja: 'student' });
+        const wiersze: [string, number, number, number][] = [
+          ['Umowa o pracę', e.kosztPracodawcy, e.netto, 0],
+          ['Zlecenie – jedyna umowa', z.kosztZleceniodawcy, z.netto, 1],
+          ['Zlecenie – osoba z etatem gdzie indziej', ze.kosztZleceniodawcy, ze.netto, 2],
+          ['Zlecenie – student do 26 lat', zs.kosztZleceniodawcy, zs.netto, 3],
+        ];
+        const max = Math.max(...wiersze.map((w) => w[1]));
+        o('s').innerHTML = wiersze.map(([n, v, netto, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}<br><small>na rękę ${zl(netto)}</small></span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Etat: ${zl(e.kosztPracodawcy)} miesięcznie, ${zl(e.kosztPracodawcy * 12)} rocznie`;
+        o('opis').textContent = `Składki pracodawcy na etacie: ${zl(e.kosztPracodawcy - brutto)} (${((e.kosztPracodawcy / brutto - 1) * 100).toLocaleString('pl-PL', { maximumFractionDigits: 2 })}% pensji)${ppk ? ', w tym PPK' : ''}. Wypadkowa 1,67% (firmy do 9 osób). Zlecenie bez PPK, z dobrowolną chorobową; kwoty na rękę z PIT-2 (przy zleceniu obok etatu – bez PIT-2).`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   'stala-czy-zmienna': async () => {
     const { oblicz, WSKAZNIKI, DOMYSLNE } = await import('./hipoteczny');
     return (el) => {
