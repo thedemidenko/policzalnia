@@ -38,6 +38,7 @@ import Gotowkowy from './kalkulatory/Gotowkowy.astro';
 import Emerytura from './kalkulatory/Emerytura.astro';
 import RentaWdowia from './kalkulatory/RentaWdowia.astro';
 import Wypowiedzenie from './kalkulatory/Wypowiedzenie.astro';
+import Odprawa from './kalkulatory/Odprawa.astro';
 
 const KOMPONENTY = {
   vat: Vat,
@@ -63,7 +64,7 @@ const KOMPONENTY = {
   inflacja: Inflacja,
   inwestycje: Inwestycje,
   ikze: Ikze,
-  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie,
+  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie, odprawa: Odprawa,
 } satisfies Record<KluczKalkulatora, unknown>;
 
 interface Props { klucz: KluczKalkulatora; kwota?: number }
