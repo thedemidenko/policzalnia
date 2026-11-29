@@ -70,7 +70,8 @@ function liczby({ wiersze }) {
     const m = String(v).match(/^([^\d-]*)(-?[\d\s ]+(?:[.,]\d+)?)(.*)$/);
     // liczba bez spacji na końcu – spacja przed jednostką („28 260 zł”) trafia do przyrostka
     if (m) { const num = m[2].replace(/[\s ]+$/, ''); m[3] = m[2].slice(num.length) + m[3]; m[2] = num; }
-    const cel = m ? liczba(m[2]) : NaN;
+    // daty („1.01.2027”) zostają bez animacji – licznik zamieniłby je na „1,01.2027”
+    const cel = m && !/^\d{1,2}\.\d{1,2}\.\d{4}/.test(String(v).trim()) ? liczba(m[2]) : NaN;
     const dzies = m && /[.,]\d+$/.test(m[2]) ? m[2].split(/[.,]/)[1].length : 0;
     return `<div class="lk-kafel"><b${Number.isNaN(cel) ? '' : ` data-licz="${cel}" data-dzies="${dzies}" data-pre="${esc(m[1])}" data-post="${esc(m[3])}"`}>${esc(v)}</b><span>${esc(opis ?? '')}</span></div>`;
   }).join('');

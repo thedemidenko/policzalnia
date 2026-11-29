@@ -148,6 +148,37 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'stala-czy-zmienna': async () => {
+    const { oblicz, WSKAZNIKI, DOMYSLNE } = await import('./hipoteczny');
+    return (el) => {
+      const P = WSKAZNIKI.polstr1m.wartosc, M = DOMYSLNE.marza, S = DOMYSLNE.stala;
+      const proc = (n: number) => `${n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+      const scen: [number, string][] = [[-1.5, 'spadnie o 1,5 pkt proc.'], [-1, 'spadnie o 1 pkt proc.'], [0, 'zostanie bez zmian'], [0.5, 'wzrośnie o 0,5 pkt proc.'], [1, 'wzrośnie o 1 pkt proc.'], [2, 'wzrośnie o 2 pkt proc.'], [3, 'wzrośnie o 3 pkt proc.']];
+      el.innerHTML = `<h3>Stała czy zmienna – co wyjdzie taniej przez 5 lat?</h3>
+        <label>Kwota kredytu<select data-i="k">${[300000, 400000, 500000, 600000, 800000].map((k) => `<option value="${k}"${k === 500000 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <label>Okres spłaty<select data-i="l"><option value="20">20 lat</option><option value="25" selected>25 lat</option><option value="30">30 lat</option></select></label>
+        <label>POLSTR przez najbliższe 5 lat średnio…<select data-i="s">${scen.map(([v, t]) => `<option value="${v}"${v === 0 ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const ods60 = (h: { odsetki: number }[]) => h.slice(0, 60).reduce((a, q) => a + q.odsetki, 0);
+      const licz = () => {
+        const kwota = +i('k').value, lata = +i('l').value, s = +i('s').value;
+        const st = oblicz({ kwota, lata, raty: 'rowne', typ: 'stale', wskaznik: P, marza: M, stala: S, okresStaly: 5 });
+        const zm = oblicz({ kwota, lata, raty: 'rowne', typ: 'zmienne', wskaznik: P, marza: M, szok: s });
+        const oS = ods60(st.harmonogram), oZ = ods60(zm.harmonogram);
+        const wiersze: [string, number, number][] = [[`Rata – stała ${proc(S)}`, st.harmonogram[0].rata, 0], [`Rata – zmienna ${proc(Math.max(0, P + M + s))}`, zm.harmonogram[0].rata, 1], ['Odsetki przez 5 lat – stała', oS, 0], ['Odsetki przez 5 lat – zmienna', oZ, 1]];
+        const max1 = Math.max(wiersze[0][1], wiersze[1][1]), max2 = Math.max(oS, oZ);
+        o('s').innerHTML = wiersze.map(([n, v, k], j) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / (j < 2 ? max1 : max2)) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const r = Math.round(Math.abs(oS - oZ));
+        o('werdykt').textContent = r < 500 ? 'Wychodzi praktycznie tak samo' : oZ < oS ? `Zmienna taniej o ${zl(r)} przez 5 lat` : `Stała taniej o ${zl(r)} przez 5 lat`;
+        o('opis').textContent = `Zmienna: POLSTR 1M ${proc(P)} (${WSKAZNIKI.polstr1m.data.split('-').reverse().join('.')}) + marża ${proc(M)}; stała ${proc(S)} na 5 lat. Raty równe. Stała opłaca się, jeśli POLSTR przez 5 lat będzie średnio wyższy o ok. ${(S - P - M).toLocaleString('pl-PL', { maximumFractionDigits: 2 })} pkt proc. niż dziś. Po 5 latach bank zaproponuje nową stopę stałą albo przejdziesz na zmienną.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   'drugi-prog': async () => {
     const { obliczRok, MIESIACE, MIESIACE_OD } = await import('./wynagrodzenie');
     const { podatekSkala, pit } = await import('./ikze');
