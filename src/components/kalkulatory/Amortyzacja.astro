@@ -1,0 +1,98 @@
+---
+import { RODZAJE } from '../../lib/amortyzacja';
+const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+---
+<form id="k-am" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="am-r">Środek trwały</label>
+    <select id="am-r" name="rodzaj">{RODZAJE.map((r) => <option value={r.id} selected={r.id === 'komputer'}>{r.nazwa} – {String(r.stawka).replace('.', ',')}%</option>)}<option value="inny">inny – wpiszę stawkę</option></select>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="am-w">Wartość początkowa (netto)</label>
+      <div class="kwota" data-jedn="zł"><input id="am-w" name="wartosc" type="text" inputmode="decimal" value="12000" aria-describedby="am-w-pod" /></div>
+      <small id="am-w-pod">Cena bez VAT, gdy odliczasz VAT; z VAT, gdy go nie odliczasz.</small>
+    </div>
+    <div class="pole">
+      <label for="am-s">Stawka roczna</label>
+      <div class="kwota" data-jedn="%"><input id="am-s" name="stawka" type="text" inputmode="decimal" value="30" /></div>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="am-m">Wprowadzenie do ewidencji – miesiąc</label>
+      <select id="am-m" name="miesiac">{MIES.map((m, i) => <option value={i + 1} selected={i === 2}>{m}</option>)}</select>
+    </div>
+    <div class="pole">
+      <label for="am-rok">Rok</label>
+      <div class="kwota" data-jedn="r."><input id="am-rok" name="rok" type="text" inputmode="numeric" value="2027" /></div>
+    </div>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Metoda</legend>
+    <label><input type="radio" name="metoda" value="liniowa" checked /><span>liniowa</span></label>
+    <label data-deg><input type="radio" name="metoda" value="degresywna" /><span>degresywna</span></label>
+    <label><input type="radio" name="metoda" value="jednorazowa" /><span>jednorazowa</span></label>
+  </fieldset>
+  <div class="pole" data-auto hidden>
+    <label for="am-a">Napęd samochodu (limit kosztów)</label>
+    <select id="am-a" name="auto"><option value="spalinowy">spalinowy, emisja CO₂ od 50 g/km – 100 000 zł</option><option value="niskoemisyjny">hybryda plug-in, emisja poniżej 50 g/km – 150 000 zł</option><option value="elektryczny">elektryczny lub wodorowy – 225 000 zł</option></select>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt>Odpis miesięczny</dt><dd id="am-mies"></dd>
+    <dt>Pierwszy rok</dt><dd id="am-pierwszy"></dd>
+    <dt>Okres amortyzacji</dt><dd id="am-lata"></dd>
+    <dt data-autoo hidden>Kosztem jest</dt><dd data-autoo hidden id="am-udz"></dd>
+  </dl>
+  <ul class="uwagi" id="am-uwagi" hidden></ul>
+  <div class="suma"><span>Koszty podatkowe razem</span><strong id="am-wynik" data-glowny="Koszty"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · art. 22a–22o ustawy o PIT</div>
+</div></div>
+<div class="rozbicie zus-podsumowanie">
+  <p class="struktura-tytul">Plan amortyzacji</p>
+  <div class="tabela-przewijana"><table class="tabela-etapow"><thead><tr><th>Rok</th><th>Odpis</th><th>W kosztach</th><th>Umorzenie</th><th>Wartość netto</th></tr></thead><tbody id="am-plan"></tbody></table></div>
+</div>
+<script>
+  import { LIMIT_DE_MINIMIS, LIMITY_AUTA, obliczAmortyzacje, RODZAJE, type Auto, type Metoda } from '../../lib/amortyzacja';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-am') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  let poprz = val('rodzaj');
+
+  const przelicz = () => {
+    const rodzaj = val('rodzaj'), r = RODZAJE.find((q) => q.id === rodzaj);
+    if (rodzaj !== poprz) { if (r) el('stawka').value = String(r.stawka).replace('.', ','); poprz = rodzaj; }
+    const degOk = !r || r.degresywna;
+    form.querySelector<HTMLElement>('[data-deg]')!.hidden = !degOk;
+    let metoda = val('metoda') as Metoda;
+    if (metoda === 'degresywna' && !degOk) { (form.querySelector('input[value="liniowa"]') as HTMLInputElement).checked = true; metoda = 'liniowa'; }
+    const osobowy = rodzaj === 'osobowy';
+    form.querySelector<HTMLElement>('[data-auto]')!.hidden = !osobowy;
+    const wartosc = liczba(val('wartosc')), rok = liczba(val('rok')) || 2027;
+    const w = obliczAmortyzacje({ wartosc, stawka: liczba(val('stawka')), metoda, miesiac: +val('miesiac'), rok, auto: osobowy ? (val('auto') as Auto) : undefined });
+    ustawKwote($('am-mies'), metoda === 'jednorazowa' ? 0 : w.miesiecznie);
+    ustawKwote($('am-pierwszy'), w.harmonogram[0]?.odpis ?? 0);
+    const n = w.harmonogram.length;
+    $('am-lata').textContent = n ? `${n} ${n === 1 ? 'rok' : n < 5 ? 'lata' : 'lat'} (${w.harmonogram[0].rok}–${w.harmonogram[n - 1].rok})` : '–';
+    document.querySelectorAll<HTMLElement>('.paragon [data-autoo]').forEach((x) => (x.hidden = !osobowy || w.udzialKosztow >= 1));
+    $('am-udz').textContent = `${Math.round(w.udzialKosztow * 1000) / 10}% odpisów`;
+    ustawKwote($('am-wynik'), w.sumaKosztow);
+    $('am-plan').innerHTML = w.harmonogram.map((q) => `<tr><td>${q.rok}</td><td><b>${zl(q.odpis)}</b></td><td>${zl(q.koszt)}</td><td>${zl(q.umorzenie)}</td><td>${zl(q.netto)}</td></tr>`).join('');
+    const uwagi: string[] = [];
+    if (metoda === 'liniowa') uwagi.push('Odpisy zaczynają się od miesiąca następującego po miesiącu wprowadzenia do ewidencji. Można je rozliczać co miesiąc, co kwartał albo raz na koniec roku.');
+    if (metoda === 'degresywna') uwagi.push('Metoda degresywna: stawka × 2,0 od wartości netto na początek roku; od roku, w którym dałaby mniej niż metoda liniowa, odpisy liczy się liniowo.');
+    if (metoda === 'jednorazowa') {
+      if (wartosc <= 10000) uwagi.push('Środek trwały do 10 000 zł można zaliczyć do kosztów jednorazowo – w miesiącu oddania do używania (art. 22d ust. 1).');
+      else uwagi.push(`Jednorazowa amortyzacja ponad 10 000 zł to pomoc de minimis dla małych podatników i firm w roku rozpoczęcia działalności – do 50 000 euro rocznie (${zl(LIMIT_DE_MINIMIS[rok] ?? LIMIT_DE_MINIMIS[2027])} w ${rok} r.), tylko dla grup 3–8 bez samochodów osobowych.${w.ponadLimit > 0 ? ` Nadwyżkę ${zl(w.ponadLimit)} amortyzuje się od następnego roku.` : ''}`);
+    }
+    if (osobowy && w.udzialKosztow < 1) uwagi.push(`Odpisy od samochodu osobowego są kosztem tylko od wartości ${zl(LIMITY_AUTA[val('auto') as Auto])} – od droższego auta reszta odpisów nie obniża podatku.`);
+    const ul = $('am-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
