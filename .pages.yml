@@ -82,6 +82,7 @@ content:
             - { value: wypowiedzenie, label: Okres wypowiedzenia }
             - { value: odprawa, label: Odprawy }
             - { value: zasilek-bezrobotny, label: Zasiłek dla bezrobotnych }
+            - { value: kilometrowka, label: Kilometrówka }
       - { name: title, label: Tytuł H1, type: string, required: true }
       - { name: nazwa_krotka, label: Nazwa krótka (menu, linki), type: string }
       - { name: meta_title, label: Meta title, type: string, required: true, description: "Kończy się „ | Policzalnia”; zamiast „:” piszemy „ - ”." }
