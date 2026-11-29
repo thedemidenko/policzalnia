@@ -1,0 +1,65 @@
+<form id="k-zb" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Łączny staż pracy (praca, zlecenia, działalność)</legend>
+    <label><input type="radio" name="staz" value="0" checked /><span>mniej niż 20 lat – 100%</span></label>
+    <label><input type="radio" name="staz" value="1" /><span>co najmniej 20 lat – 120%</span></label>
+  </fieldset>
+  <fieldset class="segmenty">
+    <legend>Okres pobierania</legend>
+    <label><input type="radio" name="dni" value="180" checked /><span>180 dni</span></label>
+    <label><input type="radio" name="dni" value="365" /><span>365 dni</span></label>
+  </fieldset>
+  <small class="podpowiedz">365 dni przysługuje m.in. osobom z niepełnosprawnością, z Kartą Dużej Rodziny, po 50. roku życia z 20-letnim stażem i samotnie wychowującym dziecko do 18 lat.</small>
+  <div class="pole">
+    <label for="zb-data">Zasiłek za miesiąc</label>
+    <input id="zb-data" name="data" type="date" />
+    <small>Kwoty zmieniają się co roku 1 czerwca (waloryzacja o inflację).</small>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="pit2" value="1" checked /> PIT-2 złożony w urzędzie pracy (kwota zmniejszająca podatek)</label>
+  <label class="przelacznik"><input type="checkbox" name="poroz" value="1" /> Ostatnia umowa rozwiązana na mocy porozumienia stron (bez likwidacji, upadłości, zwolnień czy przeprowadzki)</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt>Pierwsze 90 dni – brutto</dt><dd id="zb-p-br"></dd>
+    <dt>Pierwsze 90 dni – na rękę</dt><dd id="zb-p-net"></dd>
+    <dt>Kolejne dni – brutto</dt><dd id="zb-k-br"></dd>
+    <dt>Kolejne dni – na rękę</dt><dd id="zb-k-net"></dd>
+    <dt>Składka zdrowotna</dt><dd id="zb-zdr"></dd>
+    <dt>Zaliczka na PIT</dt><dd id="zb-pit"></dd>
+    <dt id="zb-suma-et">Razem za 180 dni (na rękę)</dt><dd id="zb-suma"></dd>
+  </dl>
+  <ul class="uwagi" id="zb-uwagi" hidden></ul>
+  <div class="suma"><span>Zasiłek na rękę (pierwsze 90 dni)</span><strong id="zb-wynik" data-glowny="Zasiłek na rękę"></strong></div>
+  <div class="stopka-paragonu" id="zb-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import { kwotyNa, obliczZasilek } from '../../lib/zasilek-bezrobotny';
+  import { zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-zb') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const d = new Date();
+  if (!el('data').value) el('data').value = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  const przelicz = () => {
+    const data = val('data') || '2026-12-01', dni = +val('dni') as 180 | 365;
+    const w = obliczZasilek({ data, staz20: val('staz') === '1', dni, pit2: el('pit2').checked, porozumienie: el('poroz').checked });
+    const k = kwotyNa(data);
+    ustawKwote($('zb-p-br'), w.pierwsze.brutto); ustawKwote($('zb-p-net'), w.pierwsze.netto);
+    ustawKwote($('zb-k-br'), w.kolejne.brutto); ustawKwote($('zb-k-net'), w.kolejne.netto);
+    ustawKwote($('zb-zdr'), w.pierwsze.zdrowotna); ustawKwote($('zb-pit'), w.pierwsze.podatek);
+    $('zb-suma-et').textContent = `Razem za ${w.dniPlatne} dni (na rękę)`;
+    ustawKwote($('zb-suma'), w.suma.netto);
+    ustawKwote($('zb-wynik'), w.pierwsze.netto);
+    $('zb-stopka').textContent = `policzalnia.pl · kwoty od ${k.od.split('-').reverse().join('.')} (${k.zrodlo})`;
+    const uwagi: string[] = [];
+    if (w.karencja) uwagi.push(`Po rozwiązaniu umowy na mocy porozumienia stron zasiłek przysługuje dopiero po 90 dniach od rejestracji w urzędzie pracy, a okres pobierania skraca się o te 90 dni – zasiłek dostaniesz za ${w.dniPlatne} dni (art. 225 ust. 3).`);
+    if (!el('pit2').checked) uwagi.push(`Bez PIT-2 urząd pobiera 12% zaliczki (${zl(w.pierwsze.podatek)}) – zwróci się ona w zeznaniu rocznym, jeśli dochód będzie niski.`);
+    uwagi.push('Prawo do zasiłku: co najmniej 365 dni pracy (z pensją co najmniej minimalną i składką na Fundusz Pracy) w ciągu 18 miesięcy przed rejestracją. Kwota za niepełny miesiąc jest proporcjonalna.');
+    const ul = $('zb-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
