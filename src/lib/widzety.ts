@@ -148,6 +148,45 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'praca-na-emeryturze': async () => {
+    const { obliczRok } = await import('./wynagrodzenie');
+    const { podatekSkala, pit } = await import('./ikze');
+    const { nettoEmerytury } = await import('./emerytura');
+    return (el) => {
+      // progi z art. 104 ust. 7–8 ustawy o FUS od 1.12.2026 do 28.02.2027 (przeciętne wynagrodzenie III kw. 2026: 9317,01 zł)
+      const P70 = 6522, P130 = 12112.2, MAX = 989.41;
+      el.innerHTML = `<h3>Ile dostaniesz, pracując na emeryturze?</h3>
+        <label>Emerytura brutto<select data-i="e">${[1978.49, 2500, 3000, 3500, 4000, 5000, 6000].map((k) => `<option value="${k}"${k === 3500 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <label>Pensja brutto (umowa o pracę, 2027)<select data-i="b">${[3000, 4950, 6000, 7000, 8000, 10000, 13000].map((k) => `<option value="${k}"${k === 4950 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <label>Wiek<select data-i="w"><option value="1">kobieta 60+ / mężczyzna 65+</option><option value="0">przed wiekiem emerytalnym (wcześniejsza emerytura, renta)</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const p = pit(2027);
+      const licz = () => {
+        const em0 = +i('e').value, b = +i('b').value, wiek = i('w').value === '1';
+        let em = em0, info = 'Po osiągnięciu wieku emerytalnego możesz zarabiać bez limitu – emerytura się nie zmienia.';
+        if (!wiek) {
+          if (b > P130) { em = 0; info = `Pensja przekracza 130% przeciętnego wynagrodzenia (${zl(P130)}) – ZUS zawiesza świadczenie.`; }
+          else if (b > P70) { const z = Math.min(b - P70, MAX); em = Math.round((em0 - z) * 100) / 100; info = `Pensja przekracza 70% przeciętnego wynagrodzenia (${zl(P70)}) – ZUS zmniejsza świadczenie o ${zl(z)} (najwyżej ${zl(MAX)}).`; }
+          else info = `Pensja nie przekracza 70% przeciętnego wynagrodzenia (${zl(P70)}) – świadczenie bez zmian.`;
+        }
+        const r = obliczRok({ rok: 2027, brutto: b, pit2: 0, bezFp: wiek });
+        const nE = em > 0 ? nettoEmerytury(em) : 0, nP = r.miesiace[0].netto;
+        const zalE = em > 0 ? 12 * Math.max(0, Math.round(Math.round(em) * 0.12 - 300)) : 0;
+        const d = Math.round(em * 12 + r.pit37.dochod), pod = Math.round(podatekSkala(d, p));
+        const roznica = zalE + r.suma.zaliczka - pod;
+        const wiersze: [string, number, number][] = [['Emerytura na rękę', nE, 0], ['Pensja na rękę', nP, 1], ['Razem miesięcznie', nE + nP, 2]];
+        const max = Math.max(nE + nP, 1);
+        o('s').innerHTML = wiersze.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Razem ${zl(nE + nP)} na rękę miesięcznie`;
+        o('opis').textContent = `${info} ${Math.abs(roznica) < 10 ? 'W zeznaniu rozliczysz się prawie na zero.' : roznica > 0 ? `W zeznaniu odzyskasz ok. ${zl(roznica)}.` : `W zeznaniu dopłacisz ok. ${zl(-roznica)} – razem przekroczysz próg 120 000 zł.`} PIT-2 złożony w ZUS, u pracodawcy bez PIT-2.${!wiek ? ' Progi od 1.12.2026 do 28.02.2027.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   'zwrot-podatku': async () => {
     const { obliczRok } = await import('./wynagrodzenie');
     const { podatekSkala, pit } = await import('./ikze');
