@@ -148,6 +148,44 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'ulga-na-dzieci': async () => {
+    const { obliczRok } = await import('./wynagrodzenie');
+    return (el) => {
+      const p1 = [3000, 4806, 6000, 8000, 10000, 12000, 15000], p2 = [0, 3000, 4806, 6000, 8000, 10000];
+      el.innerHTML = `<h3>Ile dostaniesz z ulgi na dzieci za 2026 rok?</h3>
+        <label>Liczba dzieci<select data-i="n">${[1, 2, 3, 4, 5].map((k) => `<option value="${k}"${k === 2 ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
+        <label>Sytuacja<select data-i="s"><option value="m">małżeństwo przez cały rok</option><option value="j">samotny rodzic</option></select></label>
+        <label>Pensja brutto – rodzic 1 (umowa o pracę, miesięcznie)<select data-i="a">${p1.map((k) => `<option value="${k}"${k === 6000 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <label data-o="l2">Pensja brutto – rodzic 2<select data-i="b">${p2.map((k) => `<option value="${k}"${k === 4806 ? ' selected' : ''}>${k ? zl(k) : 'nie pracuje'}</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const dane = (b: number) => { if (b <= 0) return { pod: 0, doch: 0, skl: 0 }; const r = obliczRok({ rok: 2026, brutto: b, pit2: 300 }); return { pod: r.pit37.podatek, doch: r.pit37.dochod, skl: r.suma.spoleczne + r.suma.zdrowotna }; };
+      const licz = () => {
+        const n = +i('n').value, sam = i('s').value === 'j';
+        o('l2').hidden = sam;
+        const A = dane(+i('a').value), B = sam ? dane(0) : dane(+i('b').value);
+        let ulga = 0;
+        for (let k = 1; k <= n; k++) ulga += k <= 2 ? 1112.04 : k === 3 ? 2000.04 : 2700;
+        ulga = Math.round(ulga * 100) / 100;
+        const doch = A.doch + B.doch;
+        const brak = n === 1 && doch > 112000;
+        const nalezna = brak ? 0 : ulga;
+        const odl = Math.min(nalezna, A.pod + B.pod);
+        const zwrot = Math.round(Math.min(nalezna - odl, A.skl + B.skl) * 100) / 100;
+        const wiersze: [string, number, number][] = [['Ulga należna', nalezna, 0], ['Odliczona od podatku', odl, 1], ['Zwrot ponad podatek', zwrot, 2]];
+        const max = Math.max(ulga, 1);
+        o('w').innerHTML = wiersze.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = brak ? 'Przy jednym dziecku ulga nie przysługuje' : `Zyskasz ${zl(odl + zwrot)}`;
+        o('opis').textContent = brak
+          ? `Łączny dochód ${zl(doch)} przekracza limit 112 000 zł (przy jednym dziecku). Przy dwojgu i więcej dzieci limitu nie ma.`
+          : `Dochód ${sam ? '' : 'małżonków '}${zl(doch)}, podatek ${zl(A.pod + B.pod)}. ${zwrot > 0 ? `Część ulgi, której nie da się odliczyć, urząd zwróci – najwyżej do sumy składek ZUS i zdrowotnej (${zl(A.skl + B.skl)}).` : 'Cała ulga mieści się w podatku.'} Pełne lata, umowa o pracę z PIT-2, bez innych ulg.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   'zerowy-pit': async () => {
     const { obliczRok, MIESIACE_W } = await import('./wynagrodzenie');
     return (el) => {
