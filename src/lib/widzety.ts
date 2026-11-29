@@ -148,6 +148,34 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'zerowy-pit': async () => {
+    const { obliczRok, MIESIACE_W } = await import('./wynagrodzenie');
+    return (el) => {
+      const kwoty = [4950, 6000, 7000, 8000, 9000, 10000, 12000, 15000];
+      el.innerHTML = `<h3>Ile zyskasz na zerowym PIT w 2027 roku?</h3>
+        <label>Pensja brutto miesięcznie (umowa o pracę, przez cały rok)<select data-i="b">${kwoty.map((k) => `<option value="${k}"${k === 7000 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const brutto = +i('b').value;
+        const u = obliczRok({ rok: 2027, brutto, pit2: 300, zwolnienie: 'mlodzi' });
+        const n = obliczRok({ rok: 2027, brutto, pit2: 300 });
+        const wiersze: [string, number, number][] = [['Na rękę bez ulgi', n.miesiace[0].netto, 0], ['Na rękę z ulgą', u.miesiace[0].netto, 1], ['Podatek za rok bez ulgi', n.pit37.podatek, 0], ['Podatek za rok z ulgą', u.pit37.podatek, 1]];
+        const m1 = Math.max(wiersze[0][1], wiersze[1][1]), m2 = Math.max(wiersze[2][1], wiersze[3][1], 1);
+        o('s').innerHTML = wiersze.map(([t, v, k], j) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / (j < 2 ? m1 : m2)) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const zysk = n.pit37.podatek - u.pit37.podatek;
+        o('werdykt').textContent = `${zl(zysk)} mniej podatku w roku`;
+        const koniec = u.miesiace.findIndex((q) => q.zwolniony < q.brutto);
+        o('opis').textContent = koniec < 0
+          ? `Cała pensja (${zl(brutto * 12)} rocznie) mieści się w limicie 85 528 zł – przez cały rok bez zaliczek na podatek. Składki ZUS i zdrowotna bez zmian.`
+          : `Limit 85 528 zł wyczerpie się ${MIESIACE_W[koniec].startsWith('w') ? 'we' : 'w'} ${MIESIACE_W[koniec]} – od tego momentu pracodawca pobiera zaliczki${u.pit37.roznica > 0 ? `, ale w zeznaniu odzyskasz ${zl(u.pit37.roznica)}, bo kwota wolna działa też po wyczerpaniu ulgi` : ''}. Tak samo działają ulgi dla rodziców 4+, powracających z zagranicy i seniorów.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   'koszt-pracownika': async () => {
     const { obliczRok } = await import('./wynagrodzenie');
     const { obliczZlecenie } = await import('./zlecenie');
