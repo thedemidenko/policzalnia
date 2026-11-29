@@ -148,6 +148,47 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'zwrot-podatku': async () => {
+    const { obliczRok } = await import('./wynagrodzenie');
+    const { podatekSkala, pit } = await import('./ikze');
+    return (el) => {
+      const kw = [3000, 4806, 6000, 7000, 8000, 10000, 12000];
+      el.innerHTML = `<h3>Ile wyniesie Twój zwrot podatku za 2026 rok?</h3>
+        <label>Pensja brutto miesięcznie w 2026 r. (umowa o pracę)<select data-i="b">${kw.map((k) => `<option value="${k}"${k === 6000 ? ' selected' : ''}>${zl(k)}</option>`).join('')}</select></label>
+        <label>Czy pracodawca miał Twój PIT-2?<select data-i="p"><option value="1">tak</option><option value="0">nie</option></select></label>
+        <label>Rozliczenie<select data-i="w"><option value="0">samodzielnie</option><option value="1">z małżonkiem bez dochodów</option></select></label>
+        <label>Dzieci<select data-i="d">${[0, 1, 2, 3, 4].map((k) => `<option value="${k}"${k === 1 ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
+        <label>Wpłata na IKZE w 2026 r.<select data-i="i"><option value="0">brak</option><option value="3000">3000 zł</option><option value="6000">6000 zł</option><option value="11304">11 304 zł (limit)</option></select></label>
+        <label>Ulga na internet (760 zł)<select data-i="n"><option value="0">nie</option><option value="1">tak</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const p = pit(2026);
+      const T = (d: number) => Math.round(podatekSkala(Math.round(Math.max(0, d)), p));
+      const licz = () => {
+        const brutto = +i('b').value, pit2 = i('p').value === '1', wsp = i('w').value === '1', n = +i('d').value;
+        const r = obliczRok({ rok: 2026, brutto, pit2: pit2 ? 300 : 0 });
+        const zal = r.suma.zaliczka, d0 = r.pit37.dochod;
+        const d = Math.max(0, d0 - +i('i').value - (i('n').value === '1' ? 760 : 0));
+        const podatek = wsp ? 2 * T(d / 2) : T(d);
+        let ulga = 0;
+        for (let k = 1; k <= n; k++) ulga += k <= 2 ? 1112.04 : k === 3 ? 2000.04 : 2700;
+        if (n === 1 && d0 > 112000) ulga = 0;
+        const odl = Math.min(ulga, podatek);
+        const ponad = Math.min(ulga - odl, r.suma.spoleczne + r.suma.zdrowotna);
+        const nalezny = podatek - odl;
+        const wynik = Math.round((zal - nalezny + ponad) * 100) / 100;
+        const wiersze: [string, number, number][] = [['Zaliczki pobrane przez pracodawcę', zal, 0], ['Podatek należny po ulgach', nalezny, 1], ['Zwrot ulgi na dzieci ponad podatek', ponad, 2]];
+        const max = Math.max(zal, nalezny, ponad, 1);
+        o('s').innerHTML = wiersze.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = Math.abs(wynik) < 10 ? 'Rozliczenie prawie na zero' : wynik > 0 ? `Zwrot: ${zl(wynik)}` : `Dopłata: ${zl(-wynik)}`;
+        o('opis').textContent = `Dochód ${zl(d0)}${d < d0 ? `, po odliczeniach ${zl(d)}` : ''}. Szacunek dla jednej umowy o pracę przez cały rok; bez innych dochodów i ulg. Zwrot przy zeznaniu złożonym przez internet – do 45 dni (najwcześniej licząc od 15 lutego).`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   'ulga-na-dzieci': async () => {
     const { obliczRok } = await import('./wynagrodzenie');
     return (el) => {
