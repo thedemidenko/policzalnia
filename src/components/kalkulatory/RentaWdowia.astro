@@ -1,0 +1,86 @@
+<form id="k-rw" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="rw-wl">Twoje świadczenie brutto (emerytura lub renta)</label>
+    <div class="kwota" data-jedn="zł"><input id="rw-wl" name="wlasne" type="text" inputmode="decimal" value="2500" /></div>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Po zmarłym małżonku znam</legend>
+    <label><input type="radio" name="tryb" value="rodzinna" checked /><span>rentę rodzinną</span></label>
+    <label><input type="radio" name="tryb" value="zmarly" /><span>emeryturę małżonka</span></label>
+  </fieldset>
+  <div class="pole">
+    <label for="rw-rr" id="rw-rr-et">Renta rodzinna brutto</label>
+    <div class="kwota" data-jedn="zł"><input id="rw-rr" name="rodzinna" type="text" inputmode="decimal" value="3200" aria-describedby="rw-rr-pod" /></div>
+    <small id="rw-rr-pod">Kwota z decyzji ZUS. Gdy renta rodzinna przysługuje tylko Tobie, to 85% świadczenia zmarłego.</small>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Wypłata za</legend>
+    <label><input type="radio" name="rok" value="2026" /><span>2026 r. – 15%</span></label>
+    <label><input type="radio" name="rok" value="2027" checked /><span>od 2027 r. – 25%</span></label>
+  </fieldset>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt id="rw-a-et">Renta rodzinna + część emerytury</dt><dd id="rw-a"></dd>
+    <dt id="rw-b-et">Emerytura + część renty rodzinnej</dt><dd id="rw-b"></dd>
+    <dt data-limit hidden>Pomniejszenie (limit)</dt><dd data-limit hidden id="rw-pom"></dd>
+    <dt>Bez renty wdowiej</dt><dd id="rw-bez"></dd>
+    <dt>Zyskujesz</dt><dd id="rw-zysk"></dd>
+    <dt>Na rękę</dt><dd id="rw-net"></dd>
+  </dl>
+  <ul class="uwagi" id="rw-uwagi" hidden></ul>
+  <div class="suma"><span>Renta wdowia brutto</span><strong id="rw-wynik" data-glowny="Renta wdowia brutto"></strong></div>
+  <div class="stopka-paragonu" id="rw-stopka">policzalnia.pl</div>
+</div></div>
+
+<div class="rozbicie zus-podsumowanie">
+  <p class="struktura-tytul">Ile zmienia rok 2027?</p>
+  <div class="tabela-przewijana"><table class="tabela-etapow"><thead><tr><th>Okres</th><th>Udział drugiego świadczenia</th><th>Brutto</th><th>Na rękę</th></tr></thead><tbody id="rw-lata"></tbody></table></div>
+  <p class="pit37" id="rw-info"></p>
+</div>
+<script>
+  import { LIMIT, NAJNIZSZA, obliczRenteWdowia, rentaRodzinna } from '../../lib/renta-wdowia';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-rw') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const proc = (u: number) => `${Math.round(u * 100)}%`;
+
+  const przelicz = () => {
+    const tryb = val('tryb'), rok = +val('rok');
+    $('rw-rr-et').textContent = tryb === 'zmarly' ? 'Emerytura (renta) zmarłego małżonka brutto' : 'Renta rodzinna brutto';
+    const wlasne = liczba(val('wlasne')), wpis = liczba(val('rodzinna'));
+    const rodzinna = tryb === 'zmarly' ? rentaRodzinna(wpis) : wpis;
+    const w = obliczRenteWdowia({ wlasne, rodzinna, rok });
+    $('rw-a-et').textContent = `Renta rodzinna + ${proc(w.udzial)} emerytury`;
+    $('rw-b-et').textContent = `Emerytura + ${proc(w.udzial)} renty rodzinnej`;
+    ustawKwote($('rw-a'), w.wariantRodzinna.suma);
+    ustawKwote($('rw-b'), w.wariantWlasne.suma);
+    $('rw-a').classList.toggle('mocniej', w.lepszy === 'rodzinna');
+    $('rw-b').classList.toggle('mocniej', w.lepszy === 'wlasne');
+    document.querySelectorAll<HTMLElement>('.paragon [data-limit]').forEach((x) => (x.hidden = w.pomniejszenie <= 0));
+    ustawKwote($('rw-pom'), -w.pomniejszenie);
+    ustawKwote($('rw-bez'), w.bezZbiegu);
+    ustawKwote($('rw-zysk'), w.zysk);
+    ustawKwote($('rw-net'), w.netto);
+    ustawKwote($('rw-wynik'), w.brutto);
+    $('rw-stopka').textContent = `policzalnia.pl · wariant: ${w.lepszy === 'rodzinna' ? 'renta rodzinna + część emerytury' : 'emerytura + część renty rodzinnej'}`;
+
+    const uwagi: string[] = [];
+    if (tryb === 'zmarly') uwagi.push(`Renta rodzinna dla jednej osoby to 85% świadczenia zmarłego – ${zl(rodzinna)}${rodzinna === NAJNIZSZA && wpis * 0.85 < NAJNIZSZA ? ' (podwyższona do najniższej renty rodzinnej)' : ''}. Jeśli rentę dzielisz z dziećmi, wpisz kwotę z decyzji ZUS.`);
+    if (w.pomniejszenie > 0) uwagi.push(`Suma świadczeń nie może przekroczyć ${zl(LIMIT)} (3 × najniższa emerytura) – ZUS pomniejszy wypłatę o ${zl(w.pomniejszenie)}.`);
+    if (w.zysk <= 0) uwagi.push('Renta wdowia nic tu nie daje – wyższe świadczenie już przekracza limit.');
+    uwagi.push('Warunki: wiek emerytalny (60/65 lat), wspólność małżeńska do śmierci małżonka, renta rodzinna nabyta nie wcześniej niż 5 lat przed wiekiem emerytalnym i brak nowego małżeństwa.');
+    const ul = $('rw-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+
+    const a = obliczRenteWdowia({ wlasne, rodzinna, rok: 2026 }), b = obliczRenteWdowia({ wlasne, rodzinna, rok: 2027 });
+    $('rw-lata').innerHTML = [['do 31.12.2026', a], ['od 1.01.2027', b]].map(([t, q]) => {
+      const x = q as typeof a;
+      return `<tr${x.udzial === w.udzial ? ' class="inny"' : ''}><td>${t}</td><td>${proc(x.udzial)}</td><td><b>${zl(x.brutto)}</b></td><td>${zl(x.netto)}</td></tr>`;
+    }).join('');
+    $('rw-info').innerHTML = `Od 2027 r. renta wdowia wzrośnie o <b>${zl(b.brutto - a.brutto)}</b> brutto miesięcznie (${zl(b.netto - a.netto)} na rękę). ZUS przeliczy ją z urzędu – nie trzeba składać wniosku. Limit ${zl(LIMIT)} obowiązuje do 28 lutego 2027 r.; od marca wzrośnie razem z najniższą emeryturą.`;
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
