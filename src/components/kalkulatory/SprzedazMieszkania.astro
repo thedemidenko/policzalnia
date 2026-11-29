@@ -1,0 +1,97 @@
+<form id="k-sm" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Jak nieruchomość została nabyta?</legend>
+    <label><input type="radio" name="nabycie" value="kupno" checked /><span>kupno lub budowa</span></label>
+    <label><input type="radio" name="nabycie" value="spadek" /><span>spadek</span></label>
+    <label><input type="radio" name="nabycie" value="darowizna" /><span>darowizna</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="sm-rn" id="sm-rn-et">Rok nabycia</label>
+      <div class="kwota" data-jedn="r."><input id="sm-rn" name="rokNabycia" type="text" inputmode="numeric" value="2023" /></div>
+    </div>
+    <div class="pole">
+      <label for="sm-rs">Rok sprzedaży</label>
+      <div class="kwota" data-jedn="r."><input id="sm-rs" name="rokSprzedazy" type="text" inputmode="numeric" value="2027" /></div>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="sm-c">Cena sprzedaży</label>
+      <div class="kwota" data-jedn="zł"><input id="sm-c" name="cena" type="text" inputmode="decimal" value="600000" /></div>
+    </div>
+    <div class="pole">
+      <label for="sm-kz">Koszty sprzedaży</label>
+      <div class="kwota" data-jedn="zł"><input id="sm-kz" name="kosztyZbycia" type="text" inputmode="decimal" placeholder="0" aria-describedby="sm-kz-pod" /></div>
+      <small id="sm-kz-pod">Pośrednik, notariusz, wycena – po stronie sprzedającego.</small>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole" data-nie="darowizna">
+      <label for="sm-kn" id="sm-kn-et">Cena zakupu z kosztami</label>
+      <div class="kwota" data-jedn="zł"><input id="sm-kn" name="kosztNabycia" type="text" inputmode="decimal" value="450000" /></div>
+    </div>
+    <div class="pole">
+      <label for="sm-n">Udokumentowane nakłady</label>
+      <div class="kwota" data-jedn="zł"><input id="sm-n" name="naklady" type="text" inputmode="decimal" placeholder="0" aria-describedby="sm-n-pod" /></div>
+      <small id="sm-n-pod">Remont, modernizacja – na podstawie faktur.</small>
+    </div>
+  </div>
+  <div class="pole" data-tylko="spadek darowizna" hidden>
+    <label for="sm-sd">Zapłacony podatek od spadku lub darowizny</label>
+    <div class="kwota" data-jedn="zł"><input id="sm-sd" name="podatekSD" type="text" inputmode="decimal" placeholder="0" /></div>
+  </div>
+  <div class="pole">
+    <label for="sm-w">Wydatki na własne cele mieszkaniowe (ulga)</label>
+    <div class="kwota" data-jedn="zł"><input id="sm-w" name="wydatki" type="text" inputmode="decimal" placeholder="0" aria-describedby="sm-w-pod" /></div>
+    <small id="sm-w-pod">Zakup innego mieszkania, budowa, remont własnego lokalu, spłata kredytu mieszkaniowego – w ciągu 3 lat od końca roku sprzedaży.</small>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt>Bez podatku od</dt><dd id="sm-rok"></dd>
+    <dt>Przychód</dt><dd id="sm-p"></dd>
+    <dt>Koszty</dt><dd id="sm-k"></dd>
+    <dt>Dochód</dt><dd id="sm-d"></dd>
+    <dt data-ulga>Zwolnione ulgą mieszkaniową</dt><dd data-ulga id="sm-z"></dd>
+    <dt data-ulga>Podstawa (19%)</dt><dd data-ulga id="sm-pod"></dd>
+  </dl>
+  <ul class="uwagi" id="sm-uwagi" hidden></ul>
+  <div class="suma"><span>Podatek do zapłaty</span><strong id="sm-wynik" data-glowny="Podatek"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · PIT-39 · 19%</div>
+</div></div>
+<script>
+  import { obliczSprzedaz, type Nabycie } from '../../lib/sprzedaz-mieszkania';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-sm') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const nabycie = val('nabycie') as Nabycie;
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = !x.dataset.tylko!.split(' ').includes(nabycie)));
+    form.querySelectorAll<HTMLElement>('[data-nie]').forEach((x) => (x.hidden = x.dataset.nie === nabycie));
+    $('sm-rn-et').textContent = nabycie === 'spadek' ? 'Rok nabycia przez spadkodawcę' : 'Rok nabycia';
+    $('sm-kn-et').textContent = nabycie === 'spadek' ? 'Koszty nabycia poniesione przez spadkodawcę' : 'Cena zakupu z kosztami';
+    const w = obliczSprzedaz({
+      nabycie, cena: liczba(val('cena')), kosztyZbycia: liczba(val('kosztyZbycia')), rokNabycia: liczba(val('rokNabycia')), rokSprzedazy: liczba(val('rokSprzedazy')),
+      kosztNabycia: liczba(val('kosztNabycia')), naklady: liczba(val('naklady')), podatekSD: liczba(val('podatekSD')), wydatkiMieszkaniowe: liczba(val('wydatki')),
+    });
+    $('sm-rok').textContent = `1 stycznia ${w.rokBezPodatku} r.`;
+    ustawKwote($('sm-p'), w.przychod); ustawKwote($('sm-k'), w.koszty); ustawKwote($('sm-d'), w.dochod);
+    document.querySelectorAll<HTMLElement>('.paragon [data-ulga]').forEach((x) => (x.hidden = w.poPieciuLatach));
+    ustawKwote($('sm-z'), w.zwolniony); ustawKwote($('sm-pod'), w.podstawa);
+    ustawKwote($('sm-wynik'), w.podatek);
+    const uwagi: string[] = [];
+    if (w.poPieciuLatach) uwagi.push(`Sprzedaż po upływie 5 lat od końca roku nabycia${nabycie === 'spadek' ? ' przez spadkodawcę' : ''} – nie ma podatku ani obowiązku składania PIT-39.`);
+    else {
+      uwagi.push(`Sprzedaż przed ${w.rokBezPodatku} r. jest opodatkowana: 19% od dochodu. Zeznanie PIT-39 i podatek – do 30 kwietnia ${liczba(val('rokSprzedazy')) + 1} r.`);
+      if (w.podatek > 0) uwagi.push(`Żeby nie płacić podatku, trzeba wydać na własne cele mieszkaniowe cały przychód – ${zl(w.wydatkiNaZero)} – w ciągu 3 lat od końca roku sprzedaży. Ulgę zaznacza się w PIT-39; jeśli wydatki nie zostaną poniesione, trzeba złożyć korektę i zapłacić podatek z odsetkami.`);
+      if (w.dochod === 0) uwagi.push('Sprzedaż ze stratą albo bez zysku – podatku nie ma, ale PIT-39 trzeba złożyć. Straty nie można odliczyć od innych dochodów.');
+    }
+    const ul = $('sm-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

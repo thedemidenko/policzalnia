@@ -84,6 +84,7 @@ content:
             - { value: zasilek-bezrobotny, label: Zasiłek dla bezrobotnych }
             - { value: kilometrowka, label: Kilometrówka }
             - { value: spadki-darowizny, label: Podatek od spadków i darowizn }
+            - { value: sprzedaz-mieszkania, label: Podatek od sprzedaży mieszkania }
       - { name: title, label: Tytuł H1, type: string, required: true }
       - { name: nazwa_krotka, label: Nazwa krótka (menu, linki), type: string }
       - { name: meta_title, label: Meta title, type: string, required: true, description: "Kończy się „ | Policzalnia”; zamiast „:” piszemy „ - ”." }
