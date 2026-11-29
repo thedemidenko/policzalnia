@@ -1,7 +1,7 @@
 ---
 slug: zmiany-od-1-stycznia-2027
 title: Co się zmienia od 1 stycznia 2027 roku w pensjach, podatkach, ZUS i kredytach?
-meta_title: "Zmiany od 1 stycznia 2027 - co się zmienia? | Policzalnia"
+meta_title: "Co się zmienia od 1 stycznia 2027 w pensjach i ZUS? | Policzalnia"
 meta_description: "Zmiany od 1 stycznia 2027: płaca minimalna 4950 zł, wyższy ZUS, koniec ulgi na internet, renta wdowia 25%, POLSTR zamiast WIBOR, OKI i KSeF dla wszystkich."
 lead: Od 1 stycznia 2027 r. rośnie płaca minimalna i składki ZUS przedsiębiorców, znika ulga na internet, renta wdowia rośnie do 25% drugiego świadczenia, nowe kredyty nie mogą mieć WIBOR-u, a wszystkie firmy wystawiają faktury w KSeF. Rusza też nowe konto inwestycyjne OKI. Zebraliśmy najważniejsze zmiany w pieniądzach – i to, co mimo zapowiedzi się nie zmienia.
 sekcja: praca
