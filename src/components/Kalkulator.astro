@@ -44,6 +44,7 @@ import Kilometrowka from './kalkulatory/Kilometrowka.astro';
 import SpadkiDarowizny from './kalkulatory/SpadkiDarowizny.astro';
 import SprzedazMieszkania from './kalkulatory/SprzedazMieszkania.astro';
 import Amortyzacja from './kalkulatory/Amortyzacja.astro';
+import ZdrowotnaRoczna from './kalkulatory/ZdrowotnaRoczna.astro';
 
 const KOMPONENTY = {
   vat: Vat,
@@ -69,7 +70,7 @@ const KOMPONENTY = {
   inflacja: Inflacja,
   inwestycje: Inwestycje,
   ikze: Ikze,
-  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie, odprawa: Odprawa, 'zasilek-bezrobotny': ZasilekBezrobotny, kilometrowka: Kilometrowka, 'spadki-darowizny': SpadkiDarowizny, 'sprzedaz-mieszkania': SprzedazMieszkania, amortyzacja: Amortyzacja,
+  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie, odprawa: Odprawa, 'zasilek-bezrobotny': ZasilekBezrobotny, kilometrowka: Kilometrowka, 'spadki-darowizny': SpadkiDarowizny, 'sprzedaz-mieszkania': SprzedazMieszkania, amortyzacja: Amortyzacja, 'zdrowotna-roczna': ZdrowotnaRoczna,
 } satisfies Record<KluczKalkulatora, unknown>;
 
 interface Props { klucz: KluczKalkulatora; kwota?: number }

@@ -1,0 +1,71 @@
+<form id="k-zr" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Forma opodatkowania</legend>
+    <label><input type="radio" name="forma" value="skala" checked /><span>skala podatkowa</span></label>
+    <label><input type="radio" name="forma" value="liniowy" /><span>podatek liniowy</span></label>
+    <label><input type="radio" name="forma" value="ryczalt" /><span>ryczałt</span></label>
+  </fieldset>
+  <div class="pole">
+    <label for="zr-rok">Rozliczenie za</label>
+    <select id="zr-rok" name="rok"><option value="2026" selected>2026 r. (rozliczenie do 20 maja 2027 r.)</option></select>
+  </div>
+  <div class="pole">
+    <label for="zr-k" id="zr-k-et">Roczny dochód z działalności</label>
+    <div class="kwota" data-jedn="zł"><input id="zr-k" name="kwota" type="text" inputmode="decimal" value="120000" aria-describedby="zr-k-pod" /></div>
+    <small id="zr-k-pod">Przychód minus koszty, pomniejszony o składki społeczne, jeśli nie były w kosztach.</small>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="zr-z">Wpłacone składki zdrowotne</label>
+      <div class="kwota" data-jedn="zł"><input id="zr-z" name="zaplacono" type="text" inputmode="decimal" value="9000" aria-describedby="zr-z-pod" /></div>
+      <small id="zr-z-pod" data-okres>Suma za luty 2026 – styczeń 2027 (rok składkowy).</small>
+    </div>
+    <div class="pole">
+      <label for="zr-m">Miesiące działalności</label>
+      <div class="kwota" data-jedn="mies."><input id="zr-m" name="miesiace" type="text" inputmode="numeric" value="12" /></div>
+    </div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt>Składka roczna</dt><dd id="zr-n"></dd>
+    <dt>Wpłacono</dt><dd id="zr-w"></dd>
+    <dt>Podstawa</dt><dd id="zr-opis"></dd>
+    <dt>Do odliczenia</dt><dd id="zr-odl"></dd>
+  </dl>
+  <ul class="uwagi" id="zr-uwagi" hidden></ul>
+  <div class="suma"><span id="zr-et">Dopłata</span><strong id="zr-wynik" data-glowny="Wynik rozliczenia"></strong></div>
+  <div class="stopka-paragonu" id="zr-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import { parametryRoku, rozliczZdrowotna, type Forma } from '../../lib/zdrowotna-roczna';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-zr') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const forma = val('forma') as Forma, rok = +val('rok');
+    $('zr-k-et').textContent = forma === 'ryczalt' ? 'Roczny przychód (minus składki społeczne)' : 'Roczny dochód z działalności';
+    $('zr-k-pod').textContent = forma === 'ryczalt' ? 'Przychód z całego roku pomniejszony o zapłacone składki społeczne, jeśli nie odliczono ich od przychodu.' : 'Przychód minus koszty, pomniejszony o składki społeczne, jeśli nie były w kosztach.';
+    $('zr-z-pod').textContent = forma === 'ryczalt' ? `Suma za styczeń – grudzień ${rok} r.` : `Suma za luty ${rok} – styczeń ${rok + 1} r. (rok składkowy).`;
+    const w = rozliczZdrowotna({ forma, rok, kwota: liczba(val('kwota')), zaplacono: liczba(val('zaplacono')), miesiace: liczba(val('miesiace')) || 12 });
+    const p = parametryRoku(rok);
+    ustawKwote($('zr-n'), w.nalezna); ustawKwote($('zr-w'), liczba(val('zaplacono')));
+    $('zr-opis').textContent = w.opis; ustawKwote($('zr-odl'), w.odliczenie);
+    $('zr-et').textContent = w.roznica > 0 ? 'Dopłata do ZUS' : w.roznica < 0 ? 'Zwrot z ZUS' : 'Rozliczenie na zero';
+    ustawKwote($('zr-wynik'), Math.abs(w.roznica));
+    $('zr-stopka').textContent = `policzalnia.pl · rozliczenie w ZUS DRA za kwiecień ${rok + 1} r.`;
+    const uwagi: string[] = [];
+    uwagi.push(w.roznica > 0 ? `Dopłatę wykazuje się w rozliczeniu rocznym w deklaracji za kwiecień ${rok + 1} r. i płaci do 20 maja ${rok + 1} r.` : w.roznica < 0 ? `Nadpłatę ZUS zwraca na wniosek przygotowany w eZUS po złożeniu rozliczenia rocznego (deklaracja za kwiecień ${rok + 1} r., do 20 maja).` : 'Wpłaty pokrywają składkę roczną.');
+    if (forma === 'ryczalt') uwagi.push(`Składki na ryczałcie w ${rok} r.: ${zl(p.ryczalt[0])}, ${zl(p.ryczalt[1])} albo ${zl(p.ryczalt[2])} miesięcznie (od przeciętnego wynagrodzenia z IV kw. ${rok - 1} r., ${zl(p.ryczaltPodstawa)}). Próg ustala się według przychodu z całego roku.`);
+    else uwagi.push(`Składka minimalna w roku składkowym: ${zl(p.min)} miesięcznie (9% od ${zl(p.minPodstawa)}).`);
+    if (forma === 'liniowy') uwagi.push(`Na liniowym zapłaconą składkę zdrowotną odliczasz od dochodu do ${zl(p.limitLiniowy)} rocznie.`);
+    if (forma === 'ryczalt') uwagi.push('Na ryczałcie 50% zapłaconej składki zdrowotnej odliczasz od przychodu.');
+    if (forma === 'skala') uwagi.push('Na skali składki zdrowotnej nie odlicza się od dochodu ani podatku.');
+    const ul = $('zr-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

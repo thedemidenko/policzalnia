@@ -86,6 +86,7 @@ content:
             - { value: spadki-darowizny, label: Podatek od spadków i darowizn }
             - { value: sprzedaz-mieszkania, label: Podatek od sprzedaży mieszkania }
             - { value: amortyzacja, label: Amortyzacja }
+            - { value: zdrowotna-roczna, label: Składka zdrowotna – rozliczenie roczne }
       - { name: title, label: Tytuł H1, type: string, required: true }
       - { name: nazwa_krotka, label: Nazwa krótka (menu, linki), type: string }
       - { name: meta_title, label: Meta title, type: string, required: true, description: "Kończy się „ | Policzalnia”; zamiast „:” piszemy „ - ”." }
