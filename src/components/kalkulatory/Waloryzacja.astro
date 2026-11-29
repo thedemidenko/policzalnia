@@ -1,0 +1,61 @@
+---
+import { WARIANTY } from '../../lib/waloryzacja';
+---
+<form id="k-wal" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="wa-e">Emerytura lub renta brutto przed waloryzacją</label>
+    <div class="kwota" data-jedn="zł"><input id="wa-e" name="emerytura" type="text" inputmode="decimal" value="3000" aria-describedby="wa-e-pod" /></div>
+    <small id="wa-e-pod">Kwota z decyzji ZUS obowiązująca w lutym 2027 r. – przed odliczeniem podatku i składki zdrowotnej.</small>
+  </div>
+  <div class="pole">
+    <label for="wa-w">Wskaźnik waloryzacji od 1 marca 2027 r.</label>
+    <select id="wa-w" name="wskaznik">{WARIANTY.map((w, i) => <option value={w.wskaznik} selected={i === 1}>{String(w.wskaznik).replace('.', ',')}% – {w.opis}</option>)}</select>
+    <small>Ostateczny wskaźnik rząd ogłosi w lutym 2027 r. – wtedy zaktualizujemy kalkulator.</small>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl>
+    <dt>Podwyżka brutto</dt><dd id="wa-pb"></dd>
+    <dt>Na rękę przed</dt><dd id="wa-np"></dd>
+    <dt>Na rękę od marca</dt><dd id="wa-npo"></dd>
+    <dt>13. emerytura (kwiecień)</dt><dd id="wa-13"></dd>
+    <dt>14. emerytura</dt><dd id="wa-14"></dd>
+  </dl>
+  <ul class="uwagi" id="wa-uwagi" hidden></ul>
+  <div class="suma"><span>Emerytura brutto od 1 marca 2027 r.</span><strong id="wa-wynik" data-glowny="Emerytura po waloryzacji"></strong></div>
+  <div class="stopka-paragonu" id="wa-stopka">policzalnia.pl</div>
+</div></div>
+<div class="rozbicie zus-podsumowanie">
+  <p class="struktura-tytul">Twoja emerytura w trzech wariantach wskaźnika</p>
+  <div class="tabela-przewijana"><table class="tabela-etapow"><thead><tr><th>Wskaźnik</th><th>Brutto od marca</th><th>Podwyżka</th><th>Na rękę</th><th>14. emerytura</th></tr></thead><tbody id="wa-tab"></tbody></table></div>
+</div>
+<script>
+  import { obliczWaloryzacje, PROG_14, WARIANTY } from '../../lib/waloryzacja';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-wal') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const proc = (n: number) => `${n.toLocaleString('pl-PL', { minimumFractionDigits: 2 })}%`;
+
+  const przelicz = () => {
+    const e = liczba(val('emerytura')), wsk = +val('wskaznik');
+    const w = obliczWaloryzacje(e, wsk);
+    ustawKwote($('wa-pb'), w.podwyzka.brutto); ustawKwote($('wa-np'), w.przed.netto); ustawKwote($('wa-npo'), w.po.netto);
+    $('wa-13').textContent = `${zl(w.trzynasta.brutto)} (${zl(w.trzynasta.netto)} na rękę)`;
+    $('wa-14').textContent = w.czternasta.brutto > 0 ? `${zl(w.czternasta.brutto)} (${zl(w.czternasta.netto)} na rękę)` : 'nie przysługuje';
+    ustawKwote($('wa-wynik'), w.po.brutto);
+    $('wa-stopka').textContent = `policzalnia.pl · wskaźnik ${proc(wsk)} · najniższa emerytura ${zl(w.najnizsza)}`;
+    $('wa-tab').innerHTML = WARIANTY.map((v) => {
+      const q = obliczWaloryzacje(e, v.wskaznik);
+      return `<tr${v.wskaznik === wsk ? ' class="inny"' : ''}><td>${proc(v.wskaznik)}</td><td><b>${zl(q.po.brutto)}</b></td><td>${zl(q.podwyzka.brutto)}</td><td>${zl(q.po.netto)}</td><td>${q.czternasta.brutto ? zl(q.czternasta.brutto) : '–'}</td></tr>`;
+    }).join('');
+    const uwagi: string[] = [];
+    uwagi.push(`Najniższa emerytura od 1 marca 2027 r. wyniesie ${zl(w.najnizsza)} brutto (przy wskaźniku ${proc(wsk)}) – tyle wynosi też 13. emerytura, wypłacana w kwietniu.`);
+    uwagi.push(w.po.brutto <= PROG_14 ? `Twoje świadczenie nie przekracza ${zl(PROG_14)}, więc 14. emerytura przysługuje w pełnej wysokości.` : w.czternasta.brutto > 0 ? `Świadczenie przekracza ${zl(PROG_14)} o ${zl(w.po.brutto - PROG_14)} – o tyle jest niższa 14. emerytura.` : `Przy świadczeniu powyżej ${zl(PROG_14 + w.najnizsza - 50)} 14. emerytura nie przysługuje (wyszłoby mniej niż 50 zł).`);
+    uwagi.push('Kwoty na rękę liczymy ze składką zdrowotną 9% i zaliczką 12% pomniejszoną o 300 zł; 13. i 14. emerytura „na rękę” to przyrost wypłaty w miesiącu, w którym ZUS ją wypłaca.');
+    const ul = $('wa-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
