@@ -716,6 +716,52 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
     el.addEventListener('input', licz);
     licz();
   },
+  // darowizna od rodziców: zwolnienie z art. 4a (SD-Z2 w 6 miesięcy, pieniądze ponad 36 120 zł tylko na konto),
+  // zięć/synowa – I grupa (kwota wolna 36 120 zł od każdego darczyńcy); lib kalkulatora spadków i darowizn
+  'darowizna-od-rodzicow': async () => {
+    const { obliczDarowizne, KWOTY_WOLNE } = await import('./spadki-darowizny');
+    return (el) => {
+      const LIMIT = KWOTY_WOLNE.I;
+      el.innerHTML = `<h3>Czy zapłacisz podatek od darowizny od rodziców?</h3>
+        <label>Kwota darowizny <output data-o="k"></output><input type="range" min="10000" max="500000" step="5000" value="${el.dataset.kwota ?? 100000}" data-i="k"></label>
+        <label>Kto daruje<select data-i="d"><option value="1">jedno z rodziców</option><option value="2">oboje rodzice – każde połowę</option></select></label>
+        <label>Kto dostaje<select data-i="o"><option value="1">samo dziecko</option><option value="2">dziecko i jego małżonek – po połowie</option></select></label>
+        <label>Jak przekazane pieniądze<select data-i="f"><option value="p">przelewem na konto</option><option value="g">gotówką do ręki</option></select></label>
+        <label>Zgłoszenie SD-Z2 w ciągu 6 miesięcy<select data-i="z"><option value="1">tak</option><option value="0">nie</option></select></label>
+        <div class="wz-slupki" data-o="t"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const kwota = +i('k').value, nd = +i('d').value, para = i('o').value === '2', gotowka = i('f').value === 'g', zgl = i('z').value === '1';
+        o('k').textContent = zl(kwota);
+        const odJednego = kwota / nd, dziecko = para ? odJednego / 2 : odJednego, malzonek = para ? odJednego / 2 : 0;
+        const wiersze: string[] = [], uwagi: string[] = [];
+        let podatek = 0;
+        // dziecko – grupa zerowa
+        let pd = 0, cod: string;
+        if (dziecko <= LIMIT) cod = 'bez podatku i bez zgłoszenia';
+        else if (gotowka) { pd = obliczDarowizne({ grupa: 'I', wartosc: dziecko }).podatek; cod = `${zl(pd)} – gotówka do ręki traci zwolnienie`; }
+        else if (!zgl) { pd = obliczDarowizne({ grupa: 'I', wartosc: dziecko }).podatek; cod = `${zl(pd)} – brak zgłoszenia w terminie`; }
+        else cod = 'bez podatku – SD-Z2 w 6 miesięcy';
+        podatek += pd * nd;
+        wiersze.push(`<div class="ws-wiersz wz-tekst"><span class="ws-et">Dziecko: ${zl(dziecko)}${nd > 1 ? ' od każdego z rodziców' : ''}</span><b>${cod}</b></div>`);
+        if (para) {
+          const pm = obliczDarowizne({ grupa: 'I', wartosc: malzonek }).podatek;
+          podatek += pm * nd;
+          wiersze.push(`<div class="ws-wiersz wz-tekst"><span class="ws-et">Zięć lub synowa: ${zl(malzonek)}${nd > 1 ? ' od każdego z teściów' : ''}</span><b>${pm ? `${zl(pm)}${nd > 1 ? ' od każdej części' : ''} – zeznanie SD-3 w miesiąc` : 'bez podatku (do 36 120 zł)'}</b></div>`);
+          if (pm) uwagi.push(`Gdyby ${nd > 1 ? 'rodzice darowali' : 'rodzic darował'} całość samemu dziecku${gotowka ? ' przelewem' : ''} i zgłoszono ją na SD-Z2, podatku nie byłoby wcale – darowizna trafia wtedy do majątku osobistego dziecka.`);
+        }
+        if (dziecko > LIMIT && gotowka) uwagi.push(`Ponad ${zl(LIMIT)} od jednej osoby (z 5 lat) zwolnienie wymaga przelewu lub przekazu pocztowego na konto obdarowanego – gotówka do ręki jest opodatkowana jak w I grupie.`);
+        if (dziecko > LIMIT && !gotowka && !zgl) uwagi.push('Bez zgłoszenia SD-Z2 w 6 miesięcy płaci się podatek jak w I grupie – zeznanie SD-3 trzeba złożyć w miesiąc po upływie tego terminu.');
+        o('t').innerHTML = wiersze.join('');
+        o('werdykt').textContent = podatek ? `Podatek: ${zl(podatek)}` : 'Podatek: 0 zł';
+        o('opis').textContent = (uwagi.join(' ') || (dziecko > LIMIT ? 'Zachowaj potwierdzenie przelewu i złóż SD-Z2 w ciągu 6 miesięcy – inaczej zwolnienie przepada.' : `Do ${zl(LIMIT)} od jednej osoby w ciągu 5 lat nie trzeba niczego zgłaszać.`)) + ' Uproszczenie: bez wcześniejszych darowizn od tych samych osób.';
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
