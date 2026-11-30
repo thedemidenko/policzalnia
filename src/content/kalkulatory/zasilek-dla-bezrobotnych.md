@@ -35,7 +35,7 @@ zrodla:
   - nazwa: Zielona Linia – Zasiłek dla bezrobotnych. Wysokość świadczenia od czerwca 2026 r.
     url: https://zielonalinia.gov.pl/zasilek-dla-bezrobotnych-wysokosc-swiadczenia-od-czerwca-2026-r/
 autor: redakcja
-updated: 2026-11-29
+updated: 2026-11-30
 draft: false
 ---
 
@@ -72,6 +72,16 @@ Zasiłek przysługuje osobie zarejestrowanej jako bezrobotna, która w ciągu **
 - prowadziła działalność gospodarczą i opłacała składki (także w innych przypadkach wymienionych w art. 218 ustawy, np. praca nakładcza).
 
 Zasiłek przysługuje za każdy dzień od rejestracji w powiatowym urzędzie pracy, chyba że zachodzi jeden z wyjątków z art. 220 ustawy.
+
+## Kiedy zasiłek nie przysługuje wcale?
+
+Według art. 219 ustawy o rynku pracy zasiłek nie przysługuje osobie, która przed rejestracją:
+
+- **sama wypowiedziała ostatnią umowę** – chyba że z powodu zmiany miejsca zamieszkania albo rozwiązała umowę bez wypowiedzenia z winy pracodawcy (art. 55 Kodeksu pracy),
+- **została zwolniona dyscyplinarnie** (bez wypowiedzenia z własnej winy),
+- rozwiązała umowę u pracodawcy, do którego skierował ją urząd pracy z dofinansowaniem z Funduszu Pracy.
+
+Porównanie wypowiedzenia, porozumienia stron i własnego wypowiedzenia znajdziesz w poradniku [wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/).
 
 ## Kiedy zasiłek przysługuje później?
 

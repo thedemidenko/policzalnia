@@ -858,6 +858,40 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // wypowiedzenie czy porozumienie: pensja za okres wypowiedzenia, odprawa, dopłata, zasiłek (karencja po porozumieniu)
+  'wypowiedzenie-czy-porozumienie': async () => {
+    const { porownajOdejscie, STAZE } = await import('./odejscie');
+    return (el) => {
+      el.innerHTML = `<h3>Co da Ci więcej pieniędzy?</h3>
+        <label>Pensja brutto <output data-o="b"></output><input type="range" min="4950" max="20000" step="50" value="${el.dataset.brutto ?? 8000}" data-i="b"></label>
+        <label>Jak długo pracujesz u tego pracodawcy<select data-i="s">${STAZE.map(([k, n]) => `<option value="${k}"${k === 'do8l' ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label>Powód rozstania<select data-i="r"><option value="1">redukcja etatów (firma od 20 osób)</option><option value="0">inny powód lub mała firma</option></select></label>
+        <label>Dodatkowa kwota w porozumieniu (na rękę) <output data-o="d"></output><input type="range" min="0" max="30000" step="500" value="0" data-i="d"></label>
+        <label>Ile miesięcy będziesz szukać pracy po końcu umowy <output data-o="m"></output><input type="range" min="0" max="6" step="1" value="3" data-i="m"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const brutto = +i('b').value, doplata = +i('d').value, szukanie = +i('m').value;
+        o('b').textContent = zl(brutto); o('d').textContent = zl(doplata); o('m').textContent = String(szukanie);
+        const w = porownajOdejscie({ rok: 2027, brutto, staz: i('s').value as 'do8l', redukcja: i('r').value === '1', doplata, szukanie });
+        const rows: [string, typeof w.pracodawca, number][] = [['wypowiedzenie od pracodawcy', w.pracodawca, 0], ['porozumienie od razu', w.porozumienie, 2], ['Twoje wypowiedzenie', w.pracownik, 1]];
+        const max = Math.max(...rows.map(([, v]) => v.razem), 1);
+        o('s').innerHTML = rows.map(([n, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v.razem / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v.razem)}</b></div>`).join('');
+        const naj = rows.reduce((a, b) => (b[1].razem > a[1].razem ? b : a));
+        const okresTxt = w.okres === 0.5 ? '2 tygodnie' : w.okres === 1 ? '1 miesiąc' : '3 miesiące';
+        o('werdykt').textContent = `Najwięcej: ${naj[0]}`;
+        const czesci = [`Okres wypowiedzenia: ${okresTxt} (${zl(w.pracodawca.pensja)} pensji na rękę).`];
+        if (w.odprawaBrutto) czesci.push(`Odprawa ${zl(w.odprawaBrutto)} brutto – także przy porozumieniu z powodu redukcji.`);
+        czesci.push(w.porozumienie.miesiaceBezZasilku ? `Po porozumieniu zasiłek dopiero po 90 dniach.` : `Po porozumieniu z powodu redukcji zasiłek od rejestracji.`);
+        czesci.push('Po własnym wypowiedzeniu zasiłek nie przysługuje wcale. Kwoty na rękę za okres wypowiedzenia i szukania pracy; bez urlopu do wykorzystania i ekwiwalentu.');
+        o('opis').textContent = czesci.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
