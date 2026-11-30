@@ -828,6 +828,36 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // samochód w firmie: limit amortyzacji wg napędu, VAT 50/100%, 75% eksploatacji przy użytku mieszanym
+  'auto-w-firmie': async () => {
+    const { autoWFirmie } = await import('./auto-firma');
+    const { OPODATKOWANIE } = await import('./leasing');
+    return (el) => {
+      el.innerHTML = `<h3>Ile samochodu wrzucisz w koszty firmy?</h3>
+        <label>Cena samochodu netto <output data-o="c"></output><input type="range" min="40000" max="400000" step="5000" value="${el.dataset.cena ?? 150000}" data-i="c"></label>
+        <label>Napęd i limit wartości<select data-i="n"><option value="spalinowy">spalinowy, hybryda – 100 tys. zł</option><option value="niskoemisyjny">plug-in (CO₂ &lt; 50 g/km) – 150 tys. zł</option><option value="elektryczny">elektryczny, wodorowy – 225 tys. zł</option><option value="ciezarowy">ciężarowy N1 – bez limitu</option></select></label>
+        <label>Jak używasz auta<select data-i="u"><option value="mieszany">także prywatnie – 50% VAT</option><option value="firma">tylko w firmie – 100% VAT</option></select></label>
+        <label>Paliwo, serwis, opony rocznie (netto) <output data-o="e"></output><input type="range" min="0" max="60000" step="1000" value="20000" data-i="e"></label>
+        <label>Forma opodatkowania<select data-i="p">${OPODATKOWANIE.filter(([k]) => !k.startsWith('cit')).map(([k, n]) => `<option value="${k}"${k === 'liniowy' ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const cena = +i('c').value, e = +i('e').value, naped = i('n').value as 'spalinowy', uzytek = i('u').value as 'mieszany' | 'firma';
+        const op = OPODATKOWANIE.find(([k]) => k === i('p').value)!;
+        o('c').textContent = zl(cena); o('e').textContent = zl(e);
+        const w = autoWFirmie({ cena, naped, uzytek, eksploatacja: e, stawka: op[2] });
+        const max = Math.max(w.odpis, w.eksplKoszt, 1);
+        const rows: [string, number, number][] = [['amortyzacja w kosztach', w.odpisKoszt, 0], ['amortyzacja ponad limit', w.odpisPoza, 1], ['eksploatacja w kosztach', w.eksplKoszt, 0]];
+        o('s').innerHTML = rows.map(([n, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = op[0] === 'ryczalt' ? `VAT do odliczenia: ${zl(w.vatZakup)} + ${zl(w.vatEkspl)} rocznie` : `Mniej podatku i składki: ${zl(w.oszczednosc)} rocznie`;
+        o('opis').textContent = `${op[0] === 'ryczalt' ? 'Na ryczałcie kosztów się nie odlicza – zostaje tylko VAT. ' : ''}Przy zakupie odliczysz ${zl(w.vatZakup)} VAT, a od eksploatacji ${zl(w.vatEkspl)} rocznie. Odpis amortyzacyjny 20% rocznie przez 5 lat: ${zl(w.odpis)}${w.odpisPoza > 0 ? `, z czego ${zl(w.odpisPoza)} nie jest kosztem (limit wartości)` : ' – w całości kosztem'}. Uproszczenie: pełny rok, bez ubezpieczenia i odsetek.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
