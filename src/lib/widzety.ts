@@ -762,6 +762,41 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // działalność nierejestrowana: limit kwartalny 225% płacy minimalnej (narastająco), podatek roczny przy 4 takich kwartałach
+  'nierejestrowana-limit': async () => {
+    const { sprawdzKwartal, podatekNierejestrowana } = await import('./nierejestrowana');
+    return (el) => {
+      const rok = +(el.dataset.rok ?? 2027);
+      const M = ['1. miesiąc', '2. miesiąc', '3. miesiąc'];
+      el.innerHTML = `<h3>Czy zmieścisz się w limicie w ${rok} roku?</h3>
+        ${M.map((m, k) => `<label>Przychód – ${m} kwartału <output data-o="p${k}"></output><input type="range" min="0" max="10000" step="100" value="${[3000, 3500, 4000][k]}" data-i="p${k}"></label>`).join('')}
+        <label>Koszty miesięcznie (materiały, narzędzia) <output data-o="ko"></output><input type="range" min="0" max="3000" step="50" value="300" data-i="ko"></label>
+        <label>Inne dochody w roku<select data-i="in"><option value="brak">nie mam innych dochodów</option><option value="prog12">mam etat lub zlecenie (próg 12%)</option><option value="prog32">mam dochody ponad 120 000 zł (próg 32%)</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const p = [0, 1, 2].map((k) => +i(`p${k}`).value), ko = +i('ko').value;
+        p.forEach((v, k) => { o(`p${k}`).textContent = zl(v); }); o('ko').textContent = zl(ko);
+        const w = sprawdzKwartal(rok, p);
+        let nar = 0;
+        o('s').innerHTML = p.map((v, k) => { nar += v; const ok = nar <= w.limit; return `<div class="ws-wiersz"><span class="ws-et">${M[k]}: razem ${zl(nar)}</span><span class="ws-pasek"><i style="--w:${Math.min(100, (nar / w.limit) * 100).toFixed(1)}%;--k:var(--w${ok ? 0 : 1})"></i></span><b>${ok ? `${Math.round((nar / w.limit) * 100)}%` : 'ponad limit'}</b></div>`; }).join('');
+        const limitTxt = w.limit.toLocaleString('pl-PL', { minimumFractionDigits: 2 }) + ' zł';
+        if (w.przekroczenie >= 0) {
+          o('werdykt').textContent = `Limit przekroczony w ${w.przekroczenie + 1}. miesiącu kwartału`;
+          o('opis').textContent = `Przychód w kwartale ${zl(w.suma)} – ponad limit ${limitTxt}. Od dnia przekroczenia to już działalność gospodarcza: w ciągu 7 dni trzeba złożyć wniosek o wpis do CEIDG, a od kolejnych przychodów płacić składki ZUS.`;
+        } else {
+          const dochod = 4 * (w.suma - 3 * ko), inne = i('in').value as 'brak' | 'prog12' | 'prog32';
+          const pod = podatekNierejestrowana(rok, dochod, inne);
+          o('werdykt').textContent = `W limicie – zapas ${zl(w.zapas)} w kwartale`;
+          o('opis').textContent = `Jeśli każdy kwartał będzie podobny: dochód ok. ${zl(Math.max(0, dochod))} rocznie i ${pod ? `ok. ${zl(pod)} podatku` : '0 zł podatku (kwota wolna 30 000 zł)'} w PIT-36 za ${rok} r., bez składek ZUS. Limit ${limitTxt} dotyczy przychodu należnego – także niezapłaconych jeszcze faktur i rachunków.`;
+        }
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
