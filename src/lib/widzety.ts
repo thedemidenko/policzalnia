@@ -797,6 +797,37 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // najem prywatny: ryczałt 8,5% / 12,5% (próg 100 000 zł na osobę), wpłaty miesięczne, małżonkowie
+  'najem-ryczalt': async () => {
+    const { obliczNajem } = await import('./najem');
+    return (el) => {
+      el.innerHTML = `<h3>Ile podatku od najmu zapłacisz w 2027 roku?</h3>
+        <label>Czynsz miesięcznie (wszystkie mieszkania) <output data-o="c"></output><input type="range" min="500" max="20000" step="100" value="${el.dataset.czynsz ?? 3000}" data-i="c"></label>
+        <label>Ile miesięcy w roku wynajmujesz <output data-o="m"></output><input type="range" min="1" max="12" step="1" value="12" data-i="m"></label>
+        <label>Kto jest właścicielem<select data-i="w"><option value="sam">jedna osoba</option><option value="malzonkowie">małżonkowie (wspólność majątkowa)</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+      const licz = () => {
+        const c = +i('c').value, m = +i('m').value, wl = i('w').value as 'sam' | 'malzonkowie';
+        o('c').textContent = zl(c); o('m').textContent = String(m);
+        const r = obliczNajem(c, m, wl), sam = obliczNajem(c, m, 'sam'), mal = obliczNajem(c, m, 'malzonkowie');
+        const max = Math.max(sam.podatek, 1);
+        const wiersze: [string, number, number][] = [['jedna osoba', sam.podatek, 0], ['małżonkowie po połowie', mal.podatek, 1]];
+        o('s').innerHTML = wiersze.map(([n, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Podatek: ${zl(r.podatek)} rocznie`;
+        const wplata = r.wplaty.find((x) => x > 0) ?? 0;
+        const opis = [`To ${String(r.stawka).replace('.', ',')}% czynszu. Wpłacasz ${wl === 'malzonkowie' ? `każde z małżonków po ${zl(wplata / 2)}` : zl(wplata)} za każdy miesiąc najmu do 20. dnia następnego miesiąca${m < 12 ? '' : ' (za grudzień – do 20 stycznia)'}.`];
+        if (r.miesiac125) opis.push(`Od przychodu za ${MIES[r.miesiac125 - 1]} przekraczasz 100 000 zł${wl === 'malzonkowie' ? ' na osobę' : ''} – od nadwyżki płacisz 12,5% (wpłata rośnie do ${zl(Math.max(...r.wplaty))}).`);
+        if (wl === 'sam' && sam.podatek > mal.podatek) opis.push(`Małżonkowie we wspólności majątkowej zapłaciliby ${zl(sam.podatek - mal.podatek)} mniej – każde ma własny próg 100 000 zł.`);
+        o('opis').textContent = opis.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
