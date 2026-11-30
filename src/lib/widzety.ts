@@ -892,6 +892,44 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zwolnienie z pracy: ekwiwalent za urlop (współczynnik 2027), odprawa (redukcja / emerytalna), zakaz konkurencji (min. 25%)
+  'co-sie-nalezy': async () => {
+    const { obliczEkwiwalent } = await import('./ekwiwalent');
+    const { obliczRok, placaMinimalna } = await import('./wynagrodzenie');
+    return (el) => {
+      el.innerHTML = `<h3>Ile pieniędzy dostaniesz na koniec pracy?</h3>
+        <label>Pensja brutto (składniki stałe) <output data-o="b"></output><input type="range" min="4950" max="25000" step="50" value="${el.dataset.brutto ?? 7000}" data-i="b"></label>
+        <label>Niewykorzystany urlop (dni) <output data-o="u"></output><input type="range" min="0" max="40" step="1" value="10" data-i="u"></label>
+        <label>Odprawa<select data-i="o"><option value="0">nie przysługuje</option><option value="1">redukcja, staż do 2 lat – 1 pensja</option><option value="2">redukcja, staż 2–8 lat – 2 pensje</option><option value="3">redukcja, ponad 8 lat – 3 pensje</option><option value="e">emerytura lub renta – 1 pensja</option></select></label>
+        <label>Zakaz konkurencji po odejściu (miesiące) <output data-o="z"></output><input type="range" min="0" max="12" step="1" value="0" data-i="z"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +i('b').value, dni = +i('u').value, od = i('o').value, zm = +i('z').value;
+        o('b').textContent = zl(b); o('u').textContent = String(dni); o('z').textContent = String(zm);
+        const ekw = obliczEkwiwalent({ koniec: '2027-06-30', stale: b, tryb: 'dni', dni }).ekwiwalent;
+        const nettoB = obliczRok({ rok: 2027, brutto: b, pit2: 300 }).miesiace[0].netto, nettoBE = obliczRok({ rok: 2027, brutto: b + ekw, pit2: 300 }).miesiace[0].netto;
+        const ekwNetto = Math.max(0, nettoBE - nettoB);
+        const mies = od === 'e' ? 1 : +od;
+        const odp = od === 'e' ? b : Math.min(b * mies, 15 * placaMinimalna(2027));
+        const odpNetto = odp - Math.round(odp * 0.12);
+        const zakaz = 0.25 * b * zm;
+        const rows: [string, number, number][] = [['ekwiwalent za urlop', ekw, 0], ['odprawa', odp, 2], ['odszkodowanie za zakaz konkurencji (min.)', zakaz, 3]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.map(([n, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Razem: ${zl(ekw + odp + zakaz)} brutto`;
+        const t = [`Ekwiwalent za ${dni} dni urlopu: ${zl(ekw)} brutto, ok. ${zl(ekwNetto)} na rękę (ZUS i podatek jak od pensji).`];
+        if (odp) t.push(`Odprawa ${zl(odp)} brutto – ok. ${zl(odpNetto)} na rękę (tylko podatek, bez ZUS).`);
+        if (zakaz) t.push(`Za ${zm} mies. zakazu konkurencji – co najmniej ${zl(zakaz)} (25% pensji miesięcznie).`);
+        t.push('Do tego pensja za okres wypowiedzenia. Uproszczenie: bez składników zmiennych i premii.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
