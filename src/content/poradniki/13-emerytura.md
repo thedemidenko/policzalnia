@@ -60,7 +60,7 @@ draft: false
 | 103,68% (szacunek po danych GUS) | 2051,30 zł | 1620,69 zł |
 | 103,96% (prognoza z projektu budżetu) | 2056,84 zł | 1624,72 zł |
 
-W 2026 r. 13. emerytura wynosiła 1978,49 zł brutto. 13. emerytura jest **taka sama dla wszystkich** – nie zależy od wysokości emerytury.
+W 2026 r. 13. emerytura wynosiła 1978,49 zł brutto. 13. emerytura jest **taka sama dla wszystkich** – nie zależy od wysokości emerytury. To inne świadczenie niż [trzynastka w budżetówce](/poradniki/trzynastka/) – dodatkowe wynagrodzenie roczne pracowników szkół i urzędów.
 
 Sprawdź swoją 13. i 14. emeryturę:
 

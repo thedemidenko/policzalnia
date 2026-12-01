@@ -194,7 +194,7 @@ Pełny etat w 2026 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesi�
 
 ## Ile zostaje z premii albo trzynastki?
 
-Premia i trzynastka to część wynagrodzenia – płaci się od nich te same składki i podatek co od pensji. Przy pensji 7000 zł premia 3000 zł brutto zwiększa wypłatę o **2045,72 zł** na rękę, czyli ok. 68% kwoty brutto. Przy pensji 15 000 zł premia 5000 zł daje 3408,20 zł.
+Premia i trzynastka to część wynagrodzenia – płaci się od nich te same składki i podatek co od pensji. Ile wynosi trzynastka w budżetówce i kiedy trzeba ją wypłacić, wyjaśniamy w poradniku [trzynastka 2027](/poradniki/trzynastka/). Przy pensji 7000 zł premia 3000 zł brutto zwiększa wypłatę o **2045,72 zł** na rękę, czyli ok. 68% kwoty brutto. Przy pensji 15 000 zł premia 5000 zł daje 3408,20 zł.
 
 Wyższa wypłata przybliża też próg 120 000 zł – po dużej premii 32% może zacząć działać o miesiąc lub dwa wcześniej. Żeby to sprawdzić, wpisz w kalkulatorze średnią pensję z premiami, a tabela pokaże miesiąc przekroczenia progu.
 

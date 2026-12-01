@@ -134,6 +134,7 @@ Gdy pracodawca odmawia wypłaty, można dochodzić jej w sądzie pracy. Roszczen
 
 ## Co jeszcze przysługuje przy przejściu na emeryturę?
 
+- **Trzynastka** w budżetówce – przy odejściu na emeryturę przysługuje nawet po pracy krótszej niż 6 miesięcy w roku, ale wypłaca się ją dopiero do końca marca następnego roku; szczegóły w poradniku [trzynastka 2027](/poradniki/trzynastka/).
 - **Ekwiwalent za niewykorzystany urlop** – za dni urlopu niewykorzystane do dnia rozwiązania umowy; policzysz go w [kalkulatorze ekwiwalentu](/praca/ekwiwalent-za-urlop/).
 - **Nagroda jubileuszowa** w budżetówce – pracownicy samorządowi i nauczyciele, którym do jubileuszu brakuje mniej niż 12 miesięcy w dniu przejścia na emeryturę, zwykle dostają ją przy odejściu (zasady są w przepisach płacowych danej grupy).
 - **13. emerytura w kwietniu** – dostaje ją każdy, kto 31 marca ma prawo do emerytury; o kwotach w 2027 r. piszemy w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).

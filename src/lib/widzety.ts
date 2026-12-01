@@ -1556,6 +1556,42 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // trzynastka w budżetówce: 8,5% rocznych zarobków, minimum 6 miesięcy pracy (z wyjątkami), L4 obniża podstawę
+  'trzynastka': async () => {
+    const { obliczTrzynastke } = await import('./trzynastka');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie Twoja trzynastka za 2026 rok?</h3>
+        <label>Pensja brutto miesięcznie (z dodatkami) <output data-o="p"></output><input type="range" min="4800" max="15000" step="50" value="${el.dataset.pensja ?? 6000}" data-i="p"></label>
+        <label>Miesiące pracy u pracodawcy w 2026 r. <output data-o="m"></output><input type="range" min="1" max="12" step="1" value="12" data-i="m"></label>
+        <label>Miesiące na L4 lub zasiłku <output data-o="l"></output><input type="range" min="0" max="6" step="0.5" value="0" data-i="l"></label>
+        <label class="przelacznik" data-o="wy"><input type="checkbox" data-i="w"> Krócej niż 6 miesięcy, ale z wyjątkiem (np. emerytura, urlop rodzicielski, likwidacja)</label>
+        <label class="przelacznik"><input type="checkbox" data-i="t"> Dochód w 2027 r. ponad 120 000 zł (zaliczka 32%)</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const p = +i('p').value, m = +i('m').value, l = Math.min(+i('l').value, m);
+        o('p').textContent = zl(p); o('m').textContent = String(m); o('l').textContent = String(l).replace('.', ',');
+        o('wy').style.display = m < 6 ? '' : 'none';
+        const r = obliczTrzynastke({ pensja: p, miesiace: m, l4: l, wyjatek: i('w').checked, prog32: i('t').checked });
+        if (r.powod) {
+          o('s').innerHTML = '';
+          o('werdykt').textContent = 'Trzynastka nie przysługuje';
+          o('opis').textContent = 'Przy pracy krótszej niż 6 miesięcy trzynastka należy się tylko w wyjątkach z art. 2 ust. 3 ustawy – np. przy przejściu na emeryturę, urlopie macierzyńskim, rodzicielskim lub wychowawczym, likwidacji pracodawcy, a nauczycielom przy zatrudnieniu zgodnym z organizacją roku szkolnego.';
+          return;
+        }
+        const rows: [string, number, number][] = [['brutto', r.brutto, 0], ['ZUS i zdrowotna', r.spoleczne + r.zdrowotna, 4], ['podatek', r.pit, 3], ['na rękę', r.netto, 2]];
+        const max = Math.max(r.brutto, 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `${zl(r.netto)} na rękę (${zl(r.brutto)} brutto)`;
+        o('opis').textContent = `8,5% z ${zl(r.podstawa)} wynagrodzenia za 2026 r.${l > 0 ? ' Wynagrodzenie chorobowe i zasiłki nie wchodzą do podstawy, więc L4 obniża trzynastkę.' : ''} Wypłata do 31 marca 2027 r.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
