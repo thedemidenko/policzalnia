@@ -12,7 +12,7 @@ w_skrocie:
   - "Jeśli nic nie zrobisz, e-Urząd Skarbowy zaakceptuje Twoje zeznanie automatycznie <b>30 kwietnia 2027 r.</b> – ale tylko z ulgami, o których wie."
   - "Spóźniony zwrot jest oprocentowany jak zaległość podatkowa."
 kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, ikze, kalkulator-wynagrodzen]
-czytaj_tez: [jak-rozliczyc-pit, ulga-na-dzieci, ulga-dla-mlodych]
+czytaj_tez: [jak-rozliczyc-pit, pit-2, ulga-na-dzieci]
 okladka: ../../assets/poradniki/zwrot-podatku/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -129,7 +129,7 @@ Honorowi dawcy krwi odliczają w 2026 r. kwotę rekompensaty za każdy oddany li
 Dopłata pojawia się, gdy zaliczki w ciągu roku były zbyt niskie. Najczęstsze sytuacje:
 
 - **kilka umów naraz** – każdy pracodawca liczy próg 120 000 zł i koszty tak, jakby był jedynym; przy dwóch etatach po 8000 zł dopłata to nawet ponad 8000 zł (piszemy o tym w poradniku o [drugim progu podatkowym](/poradniki/drugi-prog-podatkowy/)),
-- **PIT-2 złożony u kilku płatników** – zmniejszenie zaliczek o 300 zł miesięcznie przysługuje łącznie tylko raz,
+- **PIT-2 złożony u kilku płatników** – zmniejszenie zaliczek o 300 zł miesięcznie przysługuje łącznie tylko raz, Jak podzielić PIT-2 między płatników, wyjaśniamy w poradniku [PIT-2 – co to jest i gdzie go złożyć](/poradniki/pit-2/).
 - **ulga dla młodych u kilku płatników** – każdy stosuje zwolnienie do pełnego limitu 85 528 zł, a nadwyżkę trzeba rozliczyć w zeznaniu,
 - **utrata prawa do ulgi** – np. przy jednym dziecku i łącznym dochodzie małżonków ponad 112 000 zł.
 

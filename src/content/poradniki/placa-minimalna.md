@@ -80,7 +80,7 @@ Z 4950 zł brutto pracodawca potrąca składki ZUS, składkę zdrowotną i zalic
 | Zaliczka na PIT | −183,00 zł |
 | **Na rękę** | **3703,93 zł** |
 
-Zaliczka na podatek to 12% od 4021 zł (pensja minus składki i 250 zł kosztów) pomniejszone o 300 zł z PIT-2. Kwota na rękę zależy od sytuacji pracownika:
+Zaliczka na podatek to 12% od 4021 zł (pensja minus składki i 250 zł kosztów) pomniejszone o 300 zł z PIT-2. Kwota na rękę zależy od sytuacji pracownika: Czym jest PIT-2 i kiedy go złożyć, wyjaśniamy w osobnym [poradniku o PIT-2](/poradniki/pit-2/).
 
 - **przed 26. urodzinami** (ulga dla młodych) – 3886,93 zł, bo nie ma zaliczki na podatek,
 - **z PPK** (wpłata 2%) – 3595,93 zł; przy płacy minimalnej można obniżyć wpłatę do 0,5% – wtedy 3670,18 zł (czy w ogóle warto zostać w PPK, sprawdzisz w poradniku [rezygnacja z PPK – czy warto](/poradniki/rezygnacja-z-ppk-czy-warto/)),

@@ -12,7 +12,7 @@ w_skrocie:
   - "Reforma z 24% od 130 000 do 150 000 zł została <b>zawetowana 27 listopada 2026 r.</b> Dałaby najwyżej 3600 zł rocznie."
   - "Najwięcej da <b>wspólne rozliczenie z małżonkiem</b> o niższych dochodach – nawet 27 600 zł rocznie. Wpłata na IKZE obniża podatek o 3852,67 zł."
 kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku, ikze]
-czytaj_tez: [zwrot-podatku, ike-czy-ikze, ryczalt-czy-liniowy]
+czytaj_tez: [pit-2, zwrot-podatku, ike-czy-ikze]
 okladka: ../../assets/poradniki/drugi-prog/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -129,7 +129,7 @@ Każdy pracodawca i zleceniodawca liczy próg tylko od tego, co sam wypłaca. Pr
 - zaliczki pobrane przez obu pracodawców: 15 552 zł,
 - **dopłata w zeznaniu rocznym: 8424 zł.**
 
-Podobnie jest przy etacie z dodatkowymi zleceniami albo działalnością na skali. Jeśli wiesz, że łączny dochód przekroczy próg, odkładaj co miesiąc część pieniędzy na dopłatę. Zaliczki można nieco podwyższyć: PIT-2 złóż tylko u jednego pracodawcy (albo rozdziel 300 zł miesięcznie najwyżej na trzech płatników), a u drugiego złóż wniosek o liczenie zaliczek bez miesięcznych kosztów uzyskania przychodu (art. 32 ust. 6 ustawy o PIT). Różnicy między 12% a 32% to jednak nie pokryje.
+Podobnie jest przy etacie z dodatkowymi zleceniami albo działalnością na skali. Jeśli wiesz, że łączny dochód przekroczy próg, odkładaj co miesiąc część pieniędzy na dopłatę. Zaliczki można nieco podwyższyć: PIT-2 złóż tylko u jednego pracodawcy (albo rozdziel 300 zł miesięcznie najwyżej na trzech płatników), a u drugiego złóż wniosek o liczenie zaliczek bez miesięcznych kosztów uzyskania przychodu (art. 32 ust. 6 ustawy o PIT). Różnicy między 12% a 32% to jednak nie pokryje. Przy kilku umowach uważaj też na PIT-2 – kwotę zmniejszającą można podzielić między płatników ([PIT-2 przy dwóch umowach](/poradniki/pit-2/)).
 
 ## Jak legalnie zapłacić mniej podatku powyżej progu?
 

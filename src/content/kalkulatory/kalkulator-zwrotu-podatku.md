@@ -29,8 +29,8 @@ powiazane:
   - odsetki-podatkowe
 poradniki:
   - jak-rozliczyc-pit
+  - pit-2
   - zwrot-podatku
-  - ulga-na-dzieci
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 26 ust. 1, 27, 27f, 39, 45 ust. 1 (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
@@ -103,7 +103,7 @@ Zeznanie złożone przed 15 lutego uznaje się za złożone 15 lutego (art. 45 u
 
 ## Dlaczego zamiast zwrotu wychodzi dopłata?
 
-- **Kilka PIT-11 i PIT-2 u kilku płatników** – każdy płatnik obniża zaliczki o 300 zł miesięcznie, ale kwota zmniejszająca podatek przysługuje raz w roku. PIT-2 u dwóch płatników przez cały rok to do 3600 zł dopłaty.
+- **Kilka PIT-11 i PIT-2 u kilku płatników** – każdy płatnik obniża zaliczki o 300 zł miesięcznie, ale kwota zmniejszająca podatek przysługuje raz w roku. PIT-2 u dwóch płatników przez cały rok to do 3600 zł dopłaty. Jak tego uniknąć – w poradniku [PIT-2](/poradniki/pit-2/).
 - **Drugi próg** – przy kilku źródłach dochodu płatnicy nie wiedzą o sobie i pobierają 12%, choć część dochodu przekracza 120 000 zł.
 - **Ulga dla młodych u kilku płatników** – każdy stosuje zwolnienie do pełnego limitu 85 528 zł, a nadwyżka wychodzi dopiero w zeznaniu.
 

@@ -1073,6 +1073,46 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
     el.addEventListener('input', licz);
     licz();
   },
+  // PIT-2: pomniejszenie zaliczek u 1–2 płatników (art. 31b) a wynik zeznania – etat + zlecenie u innej firmy
+  'pit-2': async () => {
+    const { obliczZwrot } = await import('./zwrot-pit');
+    return (el) => {
+      el.innerHTML = `<h3>Gdzie złożyć PIT-2?</h3>
+        <label>Pensja z etatu brutto miesięcznie <output data-o="b"></output><input type="range" min="4800" max="15000" step="50" value="${el.dataset.brutto ?? 6000}" data-i="b"></label>
+        <label>Zlecenie u innej firmy miesięcznie (0 – brak) <output data-o="z"></output><input type="range" min="0" max="6000" step="100" value="1500" data-i="z"></label>
+        <label>PIT-2<select data-i="w"><option value="1">tylko u pracodawcy (300 zł)</option><option value="2">u obu po 150 zł (1/24)</option><option value="3">u obu po 300 zł</option><option value="0">nigdzie</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +i('b').value, zl_ = +i('z').value, wariant = i('w').value;
+        o('b').textContent = zl(b); o('z').textContent = zl(zl_);
+        const [redE, redZ] = wariant === '1' ? [300, 0] : wariant === '2' ? [150, 150] : wariant === '3' ? [300, 300] : [0, 0];
+        // etat: składki społeczne 13,71%, koszty 250 zł; zlecenie u innej firmy przy etacie co najmniej minimalnym: bez składek społecznych, koszty 20%
+        const spE = Math.round(b * 0.1371 * 100) / 100, dochE = Math.round(b - spE - 250);
+        const zalE = Math.max(0, Math.round(dochE * 0.12 - redE));
+        const dochZ = Math.round(zl_ * 0.8), zalZ = zl_ ? Math.max(0, Math.round(dochZ * 0.12 - redZ)) : 0;
+        const nettoE = b - spE - Math.round((b - spE) * 0.09 * 100) / 100 - zalE;
+        const w = obliczZwrot({ rok: 2026, zrodla: [
+          { przychod: 12 * b, koszty: 3000, spoleczne: 12 * spE, zdrowotna: 12 * (b - spE) * 0.09, zaliczki: 12 * zalE },
+          ...(zl_ ? [{ przychod: 12 * zl_, koszty: 12 * zl_ * 0.2, spoleczne: 0, zdrowotna: 12 * zl_ * 0.09, zaliczki: 12 * zalZ }] : []),
+        ] });
+        const rows: [string, number, number][] = [['zaliczki w roku', 12 * (zalE + zalZ), 0], ['podatek z zeznania', w.podatek, 2]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.map(([n, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = w.saldo > 0 ? `Zwrot w zeznaniu: ${zl(w.saldo)}` : w.saldo < 0 ? `Dopłata w zeznaniu: ${zl(-w.saldo)}` : 'Zeznanie na zero';
+        const t = [`Z etatu na rękę ok. ${zl(nettoE)} miesięcznie.`];
+        if (wariant === '0') t.push('Bez PIT-2 płacisz o 300 zł miesięcznie wyższe zaliczki – pieniądze wrócą dopiero w zwrocie podatku.');
+        if (wariant === '3') t.push('Kwota zmniejszająca podatek przysługuje raz w roku (3600 zł) – PIT-2 na pełne 300 zł u dwóch płatników oznacza dopłatę.');
+        if (wariant === '2') t.push('Podział 1/24 + 1/24 to razem 300 zł miesięcznie – tyle, ile wolno.');
+        t.push('Uproszczenie: stałe kwoty przez cały 2026 r., zlecenie u innej firmy przy pensji co najmniej minimalnej (bez składek społecznych).');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

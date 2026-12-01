@@ -32,9 +32,9 @@ powiazane:
   - ppk
   - zwolnienie-lekarskie
 poradniki:
+  - pit-2
   - ulga-dla-mlodych
   - dzialalnosc-nierejestrowana
-  - placa-minimalna
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 21 ust. 1 pkt 148, 22 ust. 9, 31a, 41 (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
