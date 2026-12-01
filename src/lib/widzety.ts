@@ -930,6 +930,41 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // PIT-38: akcje/ETF (strata z lat poprzednich max 50%), kryptowaluty osobno, dywidendy zagraniczne (dopłata do 19%)
+  'pit-38': async () => {
+    const { obliczPit38 } = await import('./pit38');
+    return (el) => {
+      el.innerHTML = `<h3>Ile zapłacisz w PIT-38 za 2026 rok?</h3>
+        <label>Wynik na akcjach i ETF (przychody minus koszty) <output data-o="a"></output><input type="range" min="-30000" max="100000" step="500" value="${el.dataset.wynik ?? 10000}" data-i="a"></label>
+        <label>Strata z akcji z lat 2021–2025 do odliczenia <output data-o="s"></output><input type="range" min="0" max="50000" step="500" value="0" data-i="s"></label>
+        <label>Wynik na kryptowalutach (sprzedaż za złotówki minus zakupy) <output data-o="k"></output><input type="range" min="-20000" max="50000" step="500" value="0" data-i="k"></label>
+        <label>Dywidendy zagraniczne brutto <output data-o="d"></output><input type="range" min="0" max="20000" step="100" value="0" data-i="d"></label>
+        <label>Podatek pobrany od dywidend za granicą<select data-i="p"><option value="0.15">15% – USA z W-8BEN</option><option value="0.3">30% – USA bez W-8BEN</option><option value="0">0% – np. Wielka Brytania</option><option value="0.19">19% lub więcej</option></select></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const a = +i('a').value, st = +i('s').value, k = +i('k').value, dyw = +i('d').value, pob = +i('p').value;
+        o('a').textContent = zl(a); o('s').textContent = zl(st); o('k').textContent = zl(k); o('d').textContent = zl(dyw);
+        const w = obliczPit38({ przychod: Math.max(0, a), koszty: Math.max(0, -a), strataWczesniej: st, kryptoPrzychod: Math.max(0, k), kryptoKoszty: Math.max(0, -k), dywidendy: dyw, pobrano: pob, stawkaUpo: pob === 0.3 ? 0.15 : Math.min(pob, 0.19) });
+        const rows: [string, number, number][] = [['akcje i ETF', w.podatek, 0], ['kryptowaluty', w.kryptoPodatek, 1], ['dopłata do dywidend', w.dywidendyDoplata, 2]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('w').innerHTML = rows.map(([n, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Do zapłaty: ${zl(w.razem)}`;
+        const t: string[] = ['Termin: 30 kwietnia 2027 r.'];
+        if (w.odliczenieStraty) t.push(`Odliczasz ${zl(w.odliczenieStraty)} straty z poprzednich lat (max 50% straty w roku).`);
+        if (w.strata) t.push(`Strata ${zl(w.strata)} na akcjach – wykaż ją w PIT-38 i odliczaj od zysków przez 5 kolejnych lat.`);
+        if (w.kryptoNaKolejnyRok) t.push(`Nadwyżka kosztów kryptowalut ${zl(w.kryptoNaKolejnyRok)} przechodzi na 2027 r. – trzeba ją wykazać w PIT-38.`);
+        if (a > 0 && k < 0) t.push('Stratą na kryptowalutach nie obniżysz zysku z akcji – to osobne źródła.');
+        if (w.nadwyzkaZagranica) t.push(`Za granicą pobrano o ${zl(w.nadwyzkaZagranica)} za dużo – w Polsce odliczysz tylko 15%, resztę trzeba odzyskiwać w USA.`);
+        if (t.length === 1) t.push('Podatek liczy się osobno od akcji i ETF, od kryptowalut i od dywidend zagranicznych.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

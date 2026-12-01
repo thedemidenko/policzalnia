@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { obliczPit38 } from '../src/lib/pit38';
+
+describe('PIT-38', () => {
+  it('akcje i ETF: 19% od dochodu, odliczenie max 50% straty z poprzednich lat', () => {
+    expect(obliczPit38({ przychod: 60000, koszty: 50000 }).podatek).toBe(1900);
+    const w = obliczPit38({ przychod: 60000, koszty: 50000, strataWczesniej: 8000 });
+    expect(w.odliczenieStraty).toBe(4000);
+    expect(w.podatek).toBe(1140);
+    expect(obliczPit38({ przychod: 40000, koszty: 45000 }).strata).toBe(5000);
+  });
+  it('kryptowaluty osobno; nadwyżka kosztów na kolejny rok, strata z akcji jej nie obniża', () => {
+    const w = obliczPit38({ przychod: 0, koszty: 3000, kryptoPrzychod: 10000, kryptoKoszty: 6000, kryptoNadwyzka: 1000 });
+    expect(w.kryptoDochod).toBe(3000);
+    expect(w.kryptoPodatek).toBe(570);
+    expect(w.strata).toBe(3000);
+    expect(obliczPit38({ przychod: 0, koszty: 0, kryptoPrzychod: 2000, kryptoKoszty: 5000 }).kryptoNaKolejnyRok).toBe(3000);
+  });
+  it('dywidendy z USA: pobrane 15% → dopłata 4%; pobrane 30% bez W-8BEN → dopłata 0, nadwyżka 15% do odzyskania w USA', () => {
+    expect(obliczPit38({ przychod: 0, koszty: 0, dywidendy: 1000, pobrano: 0.15, stawkaUpo: 0.15 }).dywidendyDoplata).toBe(40);
+    const w = obliczPit38({ przychod: 0, koszty: 0, dywidendy: 1000, pobrano: 0.3, stawkaUpo: 0.15 });
+    expect(w.dywidendyDoplata).toBe(40);
+    expect(w.nadwyzkaZagranica).toBe(150);
+  });
+});
