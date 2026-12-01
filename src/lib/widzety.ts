@@ -1150,6 +1150,43 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // ulga termomodernizacyjna: limit 53 000 zł na osobę, dotacje odejmowane, odliczanie do 6 lat; skala (z kwotą wolną) albo liniowy
+  'ulga-termo': async () => {
+    const { pit, podatekSkala } = await import('./ikze');
+    return (el) => {
+      el.innerHTML = `<h3>Ile odzyskasz z ulgi termomodernizacyjnej?</h3>
+        <label>Wydatki z fakturami (brutto) <output data-o="w"></output><input type="range" min="5000" max="150000" step="1000" value="${el.dataset.wydatki ?? 60000}" data-i="w"></label>
+        <label>Dotacja (np. Czyste Powietrze, Mój Prąd) <output data-o="t"></output><input type="range" min="0" max="80000" step="1000" value="20000" data-i="t"></label>
+        <label>Dochód roczny (po kosztach i składkach) <output data-o="d"></output><input type="range" min="20000" max="250000" step="1000" value="80000" data-i="d"></label>
+        <label>Kto odlicza<select data-i="k"><option value="1">jedna osoba (limit 53 000 zł)</option><option value="2">małżonkowie – współwłaściciele, po połowie</option></select></label>
+        <label>Forma opodatkowania<select data-i="f"><option value="skala">skala 12/32%</option><option value="liniowy">podatek liniowy 19%</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const p = pit(2026);
+      const licz = () => {
+        const wyd = +i('w').value, dot = +i('t').value, doch = +i('d').value, osoby = +i('k').value, liniowy = i('f').value === 'liniowy';
+        o('w').textContent = zl(wyd); o('t').textContent = zl(dot); o('d').textContent = zl(doch);
+        const odlNaOsobe = Math.min(Math.max(0, wyd - dot) / osoby, 53000);
+        const podatek = (x: number) => (liniowy ? Math.round(Math.max(0, x) * 0.19) : Math.round(podatekSkala(Math.max(0, Math.round(x)), p)));
+        const lata: number[] = [];
+        let zostalo = odlNaOsobe;
+        for (let r = 0; r < 7 && zostalo > 0.5; r++) { const teraz = Math.min(zostalo, doch); lata.push(osoby * (podatek(doch) - podatek(doch - teraz))); zostalo -= teraz; }
+        const suma = lata.reduce((a, b) => a + b, 0);
+        const max = Math.max(...lata, 1);
+        o('s').innerHTML = lata.map((v, r) => `<div class="ws-wiersz"><span class="ws-et">${2026 + r} r.</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${r ? 2 : 0})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Mniej podatku: ${zl(suma)}`;
+        const t = [`Odliczenie: ${zl(odlNaOsobe)}${osoby > 1 ? ' u każdego z małżonków' : ''} (wydatki minus dotacja${Math.max(0, wyd - dot) / osoby > 53000 ? ', ograniczone limitem 53 000 zł' : ''}).`];
+        if (lata.length > 1) t.push(`Dochód nie wystarcza na całe odliczenie w jednym roku – resztę odliczasz w kolejnych latach (najdłużej 6 lat od końca roku pierwszego wydatku).`);
+        if (!liniowy && doch <= 30000) t.push('Dochód mieści się w kwocie wolnej – ulga niewiele da.');
+        t.push('Założenie: ten sam dochód w kolejnych latach, cały wydatek w 2026 r.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

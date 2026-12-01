@@ -117,7 +117,7 @@ Za 2026 r. – tak, jeśli płacisz za internet i ulga nie była wcześniej odli
 - **IKZE** – wpłaty z 2026 r. do 11 304 zł (16 956 zł dla przedsiębiorców). Odliczenie zmniejsza dochód, więc daje 12% albo 32% wpłaty. Ile zyskasz w kolejnych latach, policzysz w [kalkulatorze IKZE](/oszczedzanie/ikze/).
 - **Darowizny** – na organizacje pożytku publicznego, kult religijny, krwiodawstwo – do 6% dochodu. Trzeba mieć potwierdzenie przelewu.
 - **Ulga rehabilitacyjna** – wydatki osoby z niepełnosprawnością lub na osobę z niepełnosprawnością na utrzymaniu.
-- **Ulga termomodernizacyjna** – wydatki właściciela domu jednorodzinnego na ocieplenie, wymianę okien czy pompę ciepła, do 53 000 zł.
+- **Ulga termomodernizacyjna** – wydatki właściciela domu jednorodzinnego na ocieplenie, wymianę okien czy pompę ciepła, do 53 000 zł. Szczegóły – w poradniku [ulga termomodernizacyjna za 2026](/poradniki/ulga-termomodernizacyjna/).
 - **Składki na związki zawodowe** – do 840 zł rocznie. Wszystkie ulgi z limitami – w poradniku [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).
 
 Honorowi dawcy krwi odliczają w 2026 r. kwotę rekompensaty za każdy oddany litr. Od 2027 r. odliczenie się podwaja – ale dotyczy dopiero krwi oddanej w 2027 r. Zysk z akcji, ETF i kryptowalut rozlicza się osobno, w [PIT-38](/poradniki/pit-38/) – nie wpływa na zwrot z PIT-37.

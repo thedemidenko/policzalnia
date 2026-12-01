@@ -30,6 +30,7 @@ powiazane:
   - leasing
   - inflacja
 poradniki:
+  - ulga-termomodernizacyjna
   - nadplacac-kredyt-czy-inwestowac
 zrodla:
   - nazwa: Ustawa o kredycie konsumenckim – art. 3, 36a, 49, 50, 53, 54 (tekst jednolity Dz.U. 2025 poz. 1362)

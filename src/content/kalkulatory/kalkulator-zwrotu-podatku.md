@@ -98,7 +98,7 @@ Zeznanie złożone przed 15 lutego uznaje się za złożone 15 lutego (art. 45 u
 - **Ulga na internet** – do 760 zł. Za 2026 r. można ją odliczyć ostatni raz (ulga znika od 2027 r., ale kto skorzysta z niej po raz pierwszy za 2026 r., odliczy ją jeszcze za 2027 r.).
 - **IKZE** – wpłaty z 2026 r. do 11 304 zł. Ile da odliczenie, sprawdzisz w [kalkulatorze IKZE](/oszczedzanie/ikze/).
 - **Darowizny** – na organizacje pożytku publicznego, kult religijny, krwiodawstwo – łącznie do 6% dochodu.
-- **Ulga rehabilitacyjna i termomodernizacyjna** – wpisz je w polu „inne”.
+- **Ulga rehabilitacyjna i [termomodernizacyjna](/poradniki/ulga-termomodernizacyjna/)** – wpisz je w polu „inne”.
 - **Wspólne rozliczenie** z małżonkiem albo jako samotny rodzic – nie jest ulgą od dochodu, ale potrafi dać kilka tysięcy złotych. Porównasz je w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
 
 ## Dlaczego zamiast zwrotu wychodzi dopłata?

@@ -12,7 +12,7 @@ w_skrocie:
   - "Ulgi wpisuje się w załączniku <b>PIT/O</b>. Na ryczałcie i podatku liniowym część ulg też przysługuje, ale nie ulga na dzieci."
   - "Ulgi można odliczyć także po terminie – korektą zeznania, do końca 2032 r. za 2026 r."
 kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, ikze]
-czytaj_tez: [ulga-na-dzieci, ulga-dla-mlodych, jak-rozliczyc-pit]
+czytaj_tez: [ulga-termomodernizacyjna, ulga-na-dzieci, ulga-dla-mlodych]
 okladka: ../../assets/poradniki/ulgi-podatkowe/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -100,7 +100,7 @@ Wszystkie warunki – dzieci uczące się do 25 lat, podział ulgi między rodzi
 - wydatki potwierdzone fakturami od czynnych podatników VAT; dotacje (np. z programu Czyste Powietrze) pomniejszają odliczenie,
 - nadwyżkę, której nie odliczysz w jednym roku, rozliczasz przez **6 kolejnych lat**.
 
-Małżonkowie, którzy są współwłaścicielami domu, mają **każde po 53 000 zł** limitu.
+Małżonkowie, którzy są współwłaścicielami domu, mają **każde po 53 000 zł** limitu. Pełną listę wydatków (także co wypadło z niej od 2025 r.) i przykłady opisujemy w poradniku [ulga termomodernizacyjna](/poradniki/ulga-termomodernizacyjna/).
 
 **Ulga zabytkowa** (art. 26hb) – właściciel zabytku wpisanego do rejestru (albo – przy funduszu remontowym wspólnoty – także do ewidencji zabytków) odlicza **50% wydatków** na prace konserwatorskie i roboty budowlane albo wpłat na fundusz remontowy. Przy pracach potrzebne jest pozwolenie i zaświadczenie konserwatora zabytków.
 
