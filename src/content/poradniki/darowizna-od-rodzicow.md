@@ -83,6 +83,8 @@ Zgłoszenie SD-Z2 nie jest potrzebne, gdy:
 - **wartość darowizn od tej samej osoby** – w roku ostatniej darowizny i w 5 latach wcześniej – **nie przekracza 36 120 zł**, albo
 - darowiznę zawarto **u notariusza** (aktem notarialnym).
 
+Te same zasady dotyczą darowizny samochodu – auto od rodziców to nie sprzedaż, więc nie płaci się PCC 2%, jak przy [kupnie samochodu](/poradniki/pcc-kupno-samochodu/).
+
 Limit liczy się **od każdego darczyńcy osobno**. Mama i tata to dwie osoby – jeśli oboje są stronami darowizny i każde daruje połowę, to bez zgłoszenia można dostać od nich łącznie 72 240 zł. Ten sam limit jest też progiem, od którego pieniądze muszą przyjść przelewem.
 
 Darowizny od tej samej osoby się **sumuje**. Przykład: w 2023 r. tata dał córce 20 000 zł, a w 2027 r. kolejne 20 000 zł. Suma z lat 2022–2027 to 40 000 zł, więc drugą darowiznę trzeba zgłosić w ciągu 6 miesięcy – i musi przyjść przelewem. Wcześniejsza darowizna (do 36 120 zł) zgłoszenia nie wymagała.

@@ -131,6 +131,8 @@ Zostaje 85,56 zł niezapłaconego podatku, od którego odsetki biegną dalej. Kt
 
 Jeśli masz kilka zaległości, wpłata bez wskazania, na co jest przeznaczona, trafia na zaległość o **najwcześniejszym terminie płatności** (art. 62 § 1). Kalkulator rozlicza wpłaty właśnie w tej kolejności – wpisz je w sekcji „Wpłaty częściowe”.
 
+Odsetki naliczy urząd także od spóźnionego PCC – np. przy [podatku od kupna samochodu](/poradniki/pcc-kupno-samochodu/) zapłaconym po 14 dniach od umowy.
+
 ## Kiedy można zastosować stawkę obniżoną 50%?
 
 Obniżona stawka przysługuje, gdy spełnisz łącznie dwa warunki (art. 56a § 1 Ordynacji):

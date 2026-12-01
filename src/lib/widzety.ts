@@ -1863,6 +1863,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // PCC przy kupnie auta: 2% od wartości rynkowej, wyłączenia (firma, zagranica, do 1000 zł), termin PCC-3
+  'pcc-auto': async () => {
+    const { pccAuto } = await import('./pcc-auto');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      const pl = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+      el.innerHTML = `<h3>Ile PCC zapłacisz za samochód?</h3>
+        <label>Wartość rynkowa auta <output data-o="w"></output><input type="range" min="500" max="150000" step="500" value="${el.dataset.wartosc ?? 30000}" data-i="w"></label>
+        <label>Od kogo kupujesz?<select data-i="s"><option value="osoba">od osoby prywatnej</option><option value="firma">od firmy (faktura, VAT marża)</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="z"> Umowa zawarta za granicą, auto było za granicą</label>
+        <label>Data umowy<input type="date" value="${dzis}" data-i="d"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = +i('w').value;
+        o('w').textContent = zl(w);
+        const r = pccAuto({ wartosc: w, sprzedawca: i('s').value as 'osoba', zagranica: i('z').checked, data: i('d').value || dzis });
+        if (r.powod === 'firma') { o('werdykt').textContent = 'Bez PCC'; o('opis').textContent = 'Sprzedaż przez firmę jest opodatkowana VAT (także VAT marża) albo z niego zwolniona – wtedy PCC nie ma (art. 2 pkt 4 ustawy o PCC). Nie składasz PCC-3.'; return; }
+        if (r.powod === 'zagranica') { o('werdykt').textContent = 'Bez PCC w Polsce'; o('opis').textContent = 'Umowa zawarta za granicą na auto, które było za granicą, nie podlega polskiemu PCC (art. 1 ust. 4). Przy imporcie auta z innego kraju dochodzą inne opłaty, np. akcyza.'; return; }
+        if (r.powod === 'zwolnienie') { o('werdykt').textContent = 'Zwolnione z PCC'; o('opis').textContent = 'Przy wartości do 1000 zł sprzedaż rzeczy ruchomej jest zwolniona z podatku (art. 9 pkt 6) – nie trzeba składać PCC-3.'; return; }
+        o('werdykt').textContent = `PCC: ${zl(r.podatek)} (2% od ${zl(r.podstawa)})`;
+        o('opis').textContent = `Deklarację PCC-3 złóż i zapłać podatek do ${pl(r.termin!)} – 14 dni od umowy (termin przesuwa się na dzień roboczy). Podstawą jest wartość rynkowa, nie zawsze cena z umowy – przy zaniżonej kwocie urząd może wezwać do jej podwyższenia.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
