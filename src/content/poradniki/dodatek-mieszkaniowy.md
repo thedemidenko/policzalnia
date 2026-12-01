@@ -132,4 +132,4 @@ Gmina wydaje decyzję **w ciągu miesiąca**. Dodatek przyznaje się na **6 mies
 
 **Ważne:** kto nie płaci na bieżąco czynszu i opłat, temu gmina **wstrzymuje** wypłatę dodatku – a jeśli zaległości nie uregulowano w 3 miesiące, decyzja wygasa (art. 7 ust. 11).
 
-Emeryci z niskim świadczeniem mogą też nie płacić [abonamentu RTV](/poradniki/abonament-rtv/), a ile wyniesie emerytura po marcowej waloryzacji, sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/).
+Emeryci po 75. roku życia dostają z ZUS [dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/), a z niskim świadczeniem mogą też nie płacić [abonamentu RTV](/poradniki/abonament-rtv/), a ile wyniesie emerytura po marcowej waloryzacji, sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/).

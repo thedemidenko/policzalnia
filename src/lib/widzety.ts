@@ -1836,6 +1836,33 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // dodatek pielęgnacyjny 2027: uprawnienie (75+ albo niezdolność do samodzielnej egzystencji) i kwota po waloryzacji
+  'pielegnacyjny': async () => {
+    const { pielegnacyjny2027, DODATEK_2026 } = await import('./pielegnacyjny');
+    const { WARIANTY } = await import('./waloryzacja');
+    return (el) => {
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      el.innerHTML = `<h3>Czy dostaniesz dodatek pielęgnacyjny i ile?</h3>
+        <label>Wiek<select data-i="w"><option value="75">75 lat lub więcej</option><option value="0">poniżej 75 lat</option></select></label>
+        <label class="przelacznik" data-o="ol"><input type="checkbox" data-i="o"> Orzeczenie o całkowitej niezdolności do pracy i do samodzielnej egzystencji</label>
+        <label class="przelacznik"><input type="checkbox" data-i="z"> Pobyt w zakładzie opiekuńczo-leczniczym lub pielęgnacyjno-opiekuńczym</label>
+        <label>Wskaźnik waloryzacji od 1 marca 2027 r.<select data-i="k">${WARIANTY.map((v, k) => `<option value="${v.wskaznik}"${k === 0 ? ' selected' : ''}>${String(v.wskaznik).replace('.', ',')}% – ${v.opis}</option>`).join('')}</select></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const s75 = i('w').value === '75', orz = i('o').checked, zol = i('z').checked;
+        o('ol').style.display = s75 ? 'none' : '';
+        const kw = pielegnacyjny2027(+i('k').value), rok = Math.round((2 * DODATEK_2026 + 10 * kw) * 100) / 100;
+        if (!s75 && !orz) { o('werdykt').textContent = 'Dodatek nie przysługuje'; o('opis').textContent = 'Przed 75. urodzinami dodatek dostaje tylko osoba uznana przez lekarza orzecznika ZUS za całkowicie niezdolną do pracy i samodzielnej egzystencji. Wniosek składa się w ZUS z zaświadczeniem lekarskim OL-9.'; return; }
+        if (zol) { o('werdykt').textContent = 'Dodatek wstrzymany'; o('opis').textContent = 'W zakładzie opiekuńczo-leczniczym i pielęgnacyjno-opiekuńczym dodatek nie przysługuje – chyba że w danym miesiącu przebywasz poza placówką dłużej niż 2 tygodnie.'; return; }
+        o('werdykt').textContent = `${f2(kw)} miesięcznie od marca 2027 r.`;
+        o('opis').textContent = `${s75 ? 'Po 75. urodzinach ZUS przyznaje dodatek z urzędu, bez wniosku.' : 'Dodatek przysługuje na podstawie orzeczenia lekarza orzecznika ZUS.'} Do lutego 2027 r. – ${f2(DODATEK_2026)}. W całym 2027 r. ok. ${f2(rok)}. Dodatek jest wolny od podatku.`;
+      };
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
