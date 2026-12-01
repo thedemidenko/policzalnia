@@ -100,7 +100,7 @@ Część ulg trzeba było „przygotować” jeszcze w 2026 r. (wpłaty na IKZE,
 
 ### Czy opłaca się wspólne rozliczenie z małżonkiem?
 
-Tak, jeśli małżonkowie zarabiają różnie. Przy wspólnym rozliczeniu podatek liczy się od połowy łącznego dochodu, a każde z małżonków wykorzystuje swoją kwotę wolną. Gdy jedno nie ma dochodów, korzyść sięga 3600 zł, a gdy jedno zarabia ponad 120 000 zł, a drugie mniej – nawet 27 600 zł. Samotny rodzic może rozliczyć się na podobnych zasadach. Korzyść dla swojej rodziny policzysz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
+Tak, jeśli małżonkowie zarabiają różnie. Przy wspólnym rozliczeniu podatek liczy się od połowy łącznego dochodu, a każde z małżonków wykorzystuje swoją kwotę wolną. Gdy jedno nie ma dochodów, korzyść sięga 3600 zł, a gdy jedno zarabia ponad 120 000 zł, a drugie mniej – nawet 27 600 zł. Samotny rodzic może rozliczyć się na podobnych zasadach. Korzyść dla swojej rodziny policzysz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/). Warunki i przykłady – w poradniku [wspólne rozliczenie z małżonkiem](/poradniki/wspolne-rozliczenie-z-malzonkiem/).
 
 ![Para rozlicza wspólnie PIT przy laptopie – zwrot podatku 2027](../../assets/poradniki/zwrot-podatku/para.jpg)
 

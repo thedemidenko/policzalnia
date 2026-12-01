@@ -32,9 +32,9 @@ powiazane:
   - ryczalt
   - maly-zus-plus
 poradniki:
+  - wspolne-rozliczenie-z-malzonkiem
   - zwrot-podatku
   - ulgi-podatkowe
-  - jak-rozliczyc-pit
 zrodla:
   - nazwa: Ustawa o PIT – art. 6, 6a, 27, 27f (tekst jednolity z późn. zm.)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350

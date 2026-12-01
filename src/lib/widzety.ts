@@ -1321,6 +1321,36 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
     el.addEventListener('input', licz);
     licz();
   },
+  // wspólne rozliczenie: dwa dochody (po kosztach i składkach) → podatek osobno vs razem (2 × podatek od połowy)
+  'wspolne': async () => {
+    const { pit, podatekSkala } = await import('./ikze');
+    return (el) => {
+      el.innerHTML = `<h3>Ile zyskacie na wspólnym rozliczeniu?</h3>
+        <label>Dochód pierwszej osoby (po kosztach i składkach) <output data-o="a"></output><input type="range" min="0" max="300000" step="1000" value="${el.dataset.a ?? 150000}" data-i="a"></label>
+        <label>Dochód drugiej osoby <output data-o="b"></output><input type="range" min="0" max="300000" step="1000" value="${el.dataset.b ?? 20000}" data-i="b"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const p = pit(2026);
+      const t = (x: number) => Math.round(podatekSkala(Math.round(x), p));
+      const licz = () => {
+        const a = +i('a').value, b = +i('b').value;
+        o('a').textContent = zl(a); o('b').textContent = zl(b);
+        const osobno = t(a) + t(b), razem = 2 * t((a + b) / 2), zysk = osobno - razem;
+        const max = Math.max(osobno, 1);
+        o('s').innerHTML = [['osobno', osobno, 1], ['wspólnie', razem, 0]].map(([n, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((+v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(+v)}</b></div>`).join('');
+        o('werdykt').textContent = zysk > 0 ? `Zyskujecie ${zl(zysk)}` : 'Wspólne rozliczenie nic nie zmienia';
+        const pow: string[] = [];
+        const mn = Math.min(a, b), mx = Math.max(a, b);
+        if (zysk > 0 && mn < 30000) pow.push(`niewykorzystana kwota wolna mniej zarabiającej osoby (${zl(30000 - mn)} dochodu bez podatku)`);
+        if (zysk > 0 && mx > 120000) pow.push('przesunięcie części dochodu z progu 32% do 12%');
+        o('opis').textContent = zysk > 0 ? `Skąd korzyść: ${pow.join(' i ')}. Najwięcej zyskuje się, gdy jedno zarabia ponad 120 000 zł, a drugie mniej albo wcale.` : 'Oboje mieścicie się w tym samym progu i każde wykorzystuje swoją kwotę wolną – podatek wychodzi taki sam. Wspólne rozliczenie nie szkodzi, ale też nie pomaga.';
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

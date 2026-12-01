@@ -201,7 +201,7 @@ Ta sama zasada „byłego pracodawcy” dotyczy podatku liniowego – przy usłu
 
 1. **Strata** – na ryczałcie nie rozliczysz straty z poprzednich lat ani nie odliczysz kosztów, gdy firma inwestuje.
 2. **Duże zakupy** – samochód, sprzęt, remont lokalu? Na liniowym i skali to koszt (lub amortyzacja), na ryczałcie – nie. Ile samochodu wrzucisz w koszty i ile VAT odliczysz, wyjaśniamy w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/).
-3. **Wspólne rozliczenie i ulga na dzieci** – są tylko na skali. Przy dzieciach i małżonku bez dochodu skala może wygrać nawet przy średnich dochodach – sprawdź w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
+3. **Wspólne rozliczenie i ulga na dzieci** – są tylko na skali. Przy dzieciach i małżonku bez dochodu skala może wygrać nawet przy średnich dochodach – sprawdź w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/). Kiedy wspólne rozliczenie się opłaca – w poradniku [wspólne rozliczenie z małżonkiem](/poradniki/wspolne-rozliczenie-z-malzonkiem/).
 4. **Ulgi, które zostają** – na ryczałcie odliczysz m.in. wpłaty na IKZE, darowizny, ulgę termomodernizacyjną i rehabilitacyjną. Ulga na internet znika od 2027 r. we wszystkich formach.
 5. **Zła stawka ryczałtu** – stawkę ustala się według rodzaju usługi (PKWiU), nie według kodu PKD. Błąd oznacza zaległość podatkową z odsetkami. Najem mieszkania poza firmą ma osobne zasady – opisujemy je w poradniku [ryczałt od najmu prywatnego](/poradniki/ryczalt-od-najmu/).
 6. **Składki ZUS** – przy [Małym ZUS Plus](/firma/maly-zus-plus/) składki zależą od dochodu z poprzedniego roku, a ten liczy się inaczej na każdej formie opodatkowania. Zmiana formy może więc zmienić też wysokość składek.

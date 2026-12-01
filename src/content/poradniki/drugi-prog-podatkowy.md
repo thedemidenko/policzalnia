@@ -12,7 +12,7 @@ w_skrocie:
   - "Reforma z 24% od 130 000 do 150 000 zł została <b>zawetowana 27 listopada 2026 r.</b> Dałaby najwyżej 3600 zł rocznie."
   - "Najwięcej da <b>wspólne rozliczenie z małżonkiem</b> o niższych dochodach – nawet 27 600 zł rocznie. Wpłata na IKZE obniża podatek o 3852,67 zł."
 kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku, ikze]
-czytaj_tez: [pit-2, zwrot-podatku, ike-czy-ikze]
+czytaj_tez: [wspolne-rozliczenie-z-malzonkiem, pit-2, zwrot-podatku]
 okladka: ../../assets/poradniki/drugi-prog/okladka.jpg
 zdjecia: Freepik
 faq:
