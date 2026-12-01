@@ -12,7 +12,7 @@ w_skrocie:
   - "Najlepsze mosty: <b>4 dni urlopu = 9–10 dni wolnego</b> przy Nowym Roku, Wielkanocy, majówce, Bożym Ciele, 1 listopada i świętach. 8 dni urlopu od 2 do 12 listopada daje 16 dni wolnego."
   - "Niedziele handlowe 2027: <b>31 stycznia, 21 marca, 25 kwietnia, 27 czerwca, 29 sierpnia, 5, 12 i 19 grudnia</b>. W Wigilię sklepy są zamknięte."
 kalkulatory: [dni-robocze, kalkulator-urlopu, nadgodziny]
-czytaj_tez: [urlop-czy-ekwiwalent, zmiany-od-1-stycznia-2027, placa-minimalna]
+czytaj_tez: [praca-w-swieta, urlop-czy-ekwiwalent, zmiany-od-1-stycznia-2027]
 okladka: ../../assets/poradniki/dni-wolne-2027/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -78,7 +78,7 @@ W 2027 r. dotyczy to dwóch świąt:
 - **1 maja (sobota)** – przy miesięcznym okresie rozliczeniowym dzień wolny trzeba oddać w maju – pracodawca może go wyznaczyć np. na 4 maja albo 28 maja (piątek po Bożym Ciele), co wydłuża długi weekend,
 - **25 grudnia (sobota)** – dzień wolny w grudniu, np. 27 albo 31 grudnia.
 
-O terminie decyduje pracodawca – najczęściej ogłasza go w regulaminie pracy albo obwieszczeniu na początku roku. Jeśli nie wyznaczy dnia wolnego, praca ponad obniżony wymiar to nadgodziny – policzysz je w [kalkulatorze nadgodzin](/praca/nadgodziny/).
+O terminie decyduje pracodawca – najczęściej ogłasza go w regulaminie pracy albo obwieszczeniu na początku roku. Jeśli nie wyznaczy dnia wolnego, praca ponad obniżony wymiar to nadgodziny – policzysz je w [kalkulatorze nadgodzin](/praca/nadgodziny/). Co należy się osobom, które w święta pracują (dzień wolny albo dodatek 100%), wyjaśniamy w poradniku [praca w święta](/poradniki/praca-w-swieta/).
 
 ![Planowanie urlopu w kalendarzu z kolorowymi zakładkami](../../assets/poradniki/dni-wolne-2027/kalendarz.jpg)
 

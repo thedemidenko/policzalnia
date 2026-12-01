@@ -90,4 +90,4 @@ Część terminów jest liczona w dniach kalendarzowych (np. 7 dni na odwołanie
 
 ## Jakie są dni ustawowo wolne od pracy?
 
-Nowy Rok (1.01), Trzech Króli (6.01), Wielkanoc i Poniedziałek Wielkanocny, Święto Pracy (1.05), Święto Konstytucji 3 Maja (3.05), Zielone Świątki (niedziela, 50. dzień od Wielkanocy), Boże Ciało (60. dzień od Wielkanocy), Wniebowzięcie NMP (15.08), Wszystkich Świętych (1.11), Święto Niepodległości (11.11), Wigilia (24.12, od 2025 r.) i dwa dni Bożego Narodzenia (25–26.12). Wszystkie niedziele też są dniami wolnymi od pracy.
+Nowy Rok (1.01), Trzech Króli (6.01), Wielkanoc i Poniedziałek Wielkanocny, Święto Pracy (1.05), Święto Konstytucji 3 Maja (3.05), Zielone Świątki (niedziela, 50. dzień od Wielkanocy), Boże Ciało (60. dzień od Wielkanocy), Wniebowzięcie NMP (15.08), Wszystkich Świętych (1.11), Święto Niepodległości (11.11), Wigilia (24.12, od 2025 r.) i dwa dni Bożego Narodzenia (25–26.12). Wszystkie niedziele też są dniami wolnymi od pracy. Kto mimo to pracuje w niedzielę lub święto, dostaje inny dzień wolny albo dodatek 100% – zasady opisujemy w poradniku [praca w święta](/poradniki/praca-w-swieta/).

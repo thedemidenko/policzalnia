@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { najlepsze, niedzieleHandlowe, listaSwiat } from '../src/lib/dni-wolne';
+import { najlepsze, niedzieleHandlowe, listaSwiat, pracaWSwieto } from '../src/lib/dni-wolne';
 
 describe('dni wolne', () => {
   it('święta 2027 – dwa w sobotę', () => {
@@ -21,5 +21,17 @@ describe('dni wolne', () => {
   it('niedziele handlowe', () => {
     expect(niedzieleHandlowe(2027)).toEqual(['2027-01-31', '2027-03-21', '2027-04-25', '2027-06-27', '2027-08-29', '2027-12-05', '2027-12-12', '2027-12-19']);
     expect(niedzieleHandlowe(2026)).toEqual(['2026-01-25', '2026-03-29', '2026-04-26', '2026-06-28', '2026-08-30', '2026-12-06', '2026-12-13', '2026-12-20']);
+  });
+});
+
+describe('praca w święto', () => {
+  it('Wigilia 2027, 6000 zł, 8 godzin bez dnia wolnego', () => {
+    const r = pracaWSwieto({ pensja: 6000, rok: 2027, miesiac: 12, godziny: 8, dzienWolny: false });
+    expect(r.wymiar).toBe(168);
+    expect(r.stawka).toBe(35.71);
+    expect(r.brutto).toBe(571.36);
+  });
+  it('z dniem wolnym – nic ekstra', () => {
+    expect(pracaWSwieto({ pensja: 6000, rok: 2027, miesiac: 12, godziny: 8, dzienWolny: true }).brutto).toBe(0);
   });
 });

@@ -1489,6 +1489,41 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // praca w święto: dzień wolny albo normalne wynagrodzenie + dodatek 100% (art. 151¹¹ KP)
+  'praca-w-swieto': async () => {
+    const { pracaWSwieto, listaSwiat } = await import('./dni-wolne');
+    return (el) => {
+      const rok = +(el.dataset.rok ?? 2027);
+      const M = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const sw = listaSwiat(rok);
+      el.innerHTML = `<h3>Ile dostaniesz za pracę w święto?</h3>
+        <label>Święto<select data-i="s">${sw.map((s, k) => `<option value="${k}"${s.data.endsWith('12-24') ? ' selected' : ''}>${+s.data.slice(8)} ${M[+s.data.slice(5, 7) - 1]} – ${s.nazwa.replace(' Bożego Narodzenia', '').replace('Narodowe ', '').replace(' (1. dzień)', '').replace(' (2. dzień)', ' – 2. dzień').replace('Święto Konstytucji 3 Maja', '3 Maja')}</option>`).join('')}</select></label>
+        <label>Pensja zasadnicza brutto <output data-o="p"></output><input type="range" min="4800" max="15000" step="50" value="${el.dataset.pensja ?? 6000}" data-i="p"></label>
+        <label>Godziny pracy w święto <output data-o="g"></output><input type="range" min="1" max="12" step="1" value="8" data-i="g"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="w"> Pracodawca da inny dzień wolny w okresie rozliczeniowym</label>
+        <div class="wz-slupki" data-o="sl"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const s = sw[+i('s').value], p = +i('p').value, g = +i('g').value, wolne = i('w').checked;
+        o('p').textContent = zl(p); o('g').textContent = `${g} h`;
+        const r = pracaWSwieto({ pensja: p, rok, miesiac: +s.data.slice(5, 7), godziny: g, dzienWolny: wolne });
+        const bez = pracaWSwieto({ pensja: p, rok, miesiac: +s.data.slice(5, 7), godziny: g, dzienWolny: false });
+        const rows: [string, number, number][] = [['wynagrodzenie za godziny', bez.normalne, 0], ['dodatek 100%', bez.dodatek, 2]];
+        const max = Math.max(bez.brutto, 1);
+        o('sl').innerHTML = wolne ? '' : rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = wolne ? 'Dzień wolny zamiast dodatku – pensja bez zmian' : `${zl(r.brutto)} brutto ekstra (ok. ${zl(r.netto)} na rękę)`;
+        const t = [`Stawka godzinowa: ${r.stawka.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} zł (pensja / ${r.wymiar} h wymiaru w ${['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'][+s.data.slice(5, 7) - 1]} ${rok} r.).`];
+        if (wolne) t.push(`Za ${g} h pracy w święto pracodawca daje cały dzień wolny w okresie rozliczeniowym – bez dodatkowych pieniędzy. Bez dnia wolnego byłoby to ${zl(bez.brutto)} brutto.`);
+        else t.push('Bez dnia wolnego za każdą godzinę należy się normalne wynagrodzenie i dodatek 100% (art. 151¹¹ § 3 KP).');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

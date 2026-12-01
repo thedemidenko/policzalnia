@@ -1,6 +1,7 @@
 // Długie weekendy i „mosty” urlopowe: okresy wolne od pracy (soboty, niedziele, święta z ustawy o dniach wolnych od pracy)
 // po dobraniu kilku dni urlopu. Nie uwzględnia dni wolnych za święto w sobotę (art. 130 § 2 KP) – wyznacza je pracodawca.
 import { czyRoboczy, czySwieto, dodajDni, dzienTygodnia, swieta } from './kalendarz';
+import { rokPracy } from './dni-robocze';
 
 export interface Okno {
   od: string;
@@ -95,4 +96,20 @@ export function niedzieleHandlowe(rok: number): string[] {
   while (dzienTygodnia(d) !== 0) d = dodajDni(d, -1);
   for (let k = 0; k < 3; k++) wynik.add(dodajDni(d, -7 * k));
   return [...wynik].sort();
+}
+
+/**
+ * Praca w święto (art. 151¹¹ KP): pracodawca daje inny dzień wolny w okresie rozliczeniowym; gdy nie da – za każdą godzinę
+ * normalne wynagrodzenie i dodatek 100% (jeden, bez sumowania z dodatkiem za nadgodziny – uchwała SN z 15.02.2006, II PZP 11/05).
+ * Stawka godzinowa = pensja / wymiar godzin w miesiącu (art. 151¹ § 3 – osobiste zaszeregowanie).
+ */
+export function pracaWSwieto(x: { pensja: number; rok: number; miesiac: number; godziny: number; dzienWolny: boolean }) {
+  const wymiar = rokPracy(x.rok).miesiace[x.miesiac - 1].godziny;
+  const stawka = Math.round((x.pensja / wymiar) * 100) / 100;
+  const normalne = x.dzienWolny ? 0 : Math.round(stawka * x.godziny * 100) / 100;
+  const dodatek = x.dzienWolny ? 0 : normalne;
+  const brutto = Math.round((normalne + dodatek) * 100) / 100;
+  // na rękę przy pensji w pierwszym progu: składki 13,71%, zdrowotna 9%, PIT 12% (koszty i kwota zmniejszająca już wykorzystane)
+  const spol = brutto * 0.1371, netto = Math.round((brutto - spol - (brutto - spol) * 0.09 - Math.round((brutto - spol) * 0.12)) * 100) / 100;
+  return { wymiar, stawka, normalne, dodatek, brutto, netto };
 }

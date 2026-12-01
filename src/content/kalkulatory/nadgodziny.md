@@ -30,6 +30,7 @@ powiazane:
   - kalkulator-urlopu
   - delegacja
 poradniki:
+  - praca-w-swieta
   - premia-swiateczna
   - placa-minimalna
 zrodla:
@@ -59,7 +60,7 @@ Kalkulator pokaże też, ile **czasu wolnego** należy się zamiast pieniędzy, 
 | Dzień wolny udzielony za pracę w niedzielę lub święto | **100%** | 200% stawki |
 | Przekroczenie przeciętnej normy 40 godzin tygodniowo | **100%** | 200% stawki |
 
-Dodatek liczy się od stawki z osobistego zaszeregowania (pensji zasadniczej). Jeśli w umowie jest tylko jedna łączna kwota, bez wyodrębnionej stawki, podstawą dodatku jest **60% wynagrodzenia** (art. 151¹ § 3 Kodeksu pracy).
+Dodatek liczy się od stawki z osobistego zaszeregowania (pensji zasadniczej). Jeśli w umowie jest tylko jedna łączna kwota, bez wyodrębnionej stawki, podstawą dodatku jest **60% wynagrodzenia** (art. 151¹ § 3 Kodeksu pracy). Za samą pracę w święto lub niedzielę w ramach etatu należy się inny dzień wolny albo dodatek 100% – wyjaśniamy to w poradniku [praca w święta](/poradniki/praca-w-swieta/).
 
 ## Ile zapłacą za nadgodziny – przykłady
 

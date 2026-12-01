@@ -122,4 +122,4 @@ Wspólnej kolacji dla wszystkich zwykle nie da się przypisać indywidualnie –
 | bon lub karta z ZFŚS | tak (12%) | nie | wygodna, ale z podatkiem |
 | paczka lub bon w firmie bez ZFŚS | tak | tak | jak premia |
 
-Dla pracownika najkorzystniejsza jest **zapomoga pieniężna lub paczka z ZFŚS** – w limicie 1000 zł nie ma od niej ani podatku, ani składek. Opodatkowane świadczenia od pracodawcy trafiają do PIT-11 i wpływają na wynik zeznania – sprawdzisz go w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/).
+Dla pracownika najkorzystniejsza jest **zapomoga pieniężna lub paczka z ZFŚS** – w limicie 1000 zł nie ma od niej ani podatku, ani składek. Osobom pracującym w święta należy się dodatkowo dzień wolny albo dodatek 100% – szczegóły w poradniku [praca w święta](/poradniki/praca-w-swieta/). Opodatkowane świadczenia od pracodawcy trafiają do PIT-11 i wpływają na wynik zeznania – sprawdzisz go w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/).
