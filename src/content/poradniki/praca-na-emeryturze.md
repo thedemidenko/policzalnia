@@ -107,7 +107,7 @@ Przykład dla 2027 r.: emeryt na zleceniu za 3000 zł brutto (bez chorobowej) za
 
 ## Jak rozliczyć podatek od emerytury i pensji?
 
-Emerytura i pensja to dwa źródła dochodu rozliczane razem w jednym zeznaniu PIT-37. Najważniejsze zasady:
+Emerytura i pensja to dwa źródła dochodu rozliczane razem w jednym zeznaniu PIT-37 (jak je złożyć, opisujemy w poradniku [jak rozliczyć PIT za 2026](/poradniki/jak-rozliczyc-pit/)). Najważniejsze zasady:
 
 - **PIT-2 tylko w jednym miejscu** – ZUS sam zmniejsza zaliczki od emerytury o 300 zł miesięcznie, więc u pracodawcy zwykle nie składa się PIT-2. Kwota zmniejszająca podatek przysługuje raz w roku.
 - **ZUS i pracodawca liczą zaliczki osobno** – każdy po 12%. Jeśli emerytura i pensja razem przekroczą 120 000 zł dochodu, w zeznaniu trzeba dopłacić różnicę według stawki 32%.

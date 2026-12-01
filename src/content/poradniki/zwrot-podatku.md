@@ -12,7 +12,7 @@ w_skrocie:
   - "Jeśli nic nie zrobisz, e-Urząd Skarbowy zaakceptuje Twoje zeznanie automatycznie <b>30 kwietnia 2027 r.</b> – ale tylko z ulgami, o których wie."
   - "Spóźniony zwrot jest oprocentowany jak zaległość podatkowa."
 kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, ikze, kalkulator-wynagrodzen]
-czytaj_tez: [ulga-na-dzieci, ulga-dla-mlodych, pit-38]
+czytaj_tez: [jak-rozliczyc-pit, ulga-na-dzieci, ulga-dla-mlodych]
 okladka: ../../assets/poradniki/zwrot-podatku/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -54,7 +54,7 @@ draft: false
 
 ## Kiedy przyjdzie zwrot podatku za 2026 rok?
 
-Terminy zwrotu nadpłaty określa Ordynacja podatkowa:
+Zeznanie złożysz od 15 lutego – jak to zrobić krok po kroku w Twoim e-PIT, opisujemy w poradniku [jak rozliczyć PIT za 2026](/poradniki/jak-rozliczyc-pit/). Terminy zwrotu nadpłaty określa Ordynacja podatkowa:
 
 | Jak złożysz zeznanie? | Termin zwrotu |
 | --- | --- |

@@ -1029,6 +1029,50 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // który PIT złożyć za 2026 r.: źródła dochodu → formularze, załączniki i to, co przygotuje Twój e-PIT
+  'ktory-pit': async () => (el) => {
+    const Z: [string, string][] = [
+      ['etat', 'etat, zlecenie, dzieło (PIT-11)'],
+      ['emer', 'emerytura lub renta (PIT-40A / PIT-11A)'],
+      ['ulgi', 'chcę odliczyć ulgi albo rozliczyć się z małżonkiem lub dzieckiem'],
+      ['dzsk', 'firma na skali (12/32%)'],
+      ['dzlin', 'firma na podatku liniowym'],
+      ['ryczalt', 'firma na ryczałcie albo najem prywatny'],
+      ['nierej', 'działalność nierejestrowana albo przychody bez płatnika'],
+      ['zagr', 'praca lub dochody za granicą'],
+      ['akcje', 'sprzedaż akcji, ETF, kryptowalut, dywidendy z zagranicy'],
+      ['nier', 'sprzedaż mieszkania lub działki przed upływem 5 lat'],
+    ];
+    el.innerHTML = `<h3>Który PIT musisz złożyć za 2026 rok?</h3>
+      <p class="wz-pyt">Zaznacz wszystko, co dotyczy Ciebie w 2026 r.:</p>
+      ${Z.map(([k, n]) => `<label class="przelacznik"><input type="checkbox" data-i="${k}"${k === 'etat' ? ' checked' : ''}> ${n}</label>`).join('')}
+      <div class="wz-slupki" data-o="s"></div>
+      <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+    const on = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.checked;
+    const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const licz = () => {
+      const f: [string, string][] = [];
+      const skala36 = on('dzsk') || on('nierej') || on('zagr');
+      const zPlatnikiem = on('etat') || (on('emer') && on('ulgi'));
+      if (skala36) f.push(['PIT-36', `wszystkie dochody na skali razem${on('zagr') ? ' + załącznik PIT/ZG' : ''}${on('dzsk') ? ' + PIT/B przy spółce' : ''}`]);
+      else if (zPlatnikiem || (on('ulgi') && !on('dzlin') && !on('ryczalt'))) f.push(['PIT-37', 'etat, zlecenie, emerytura – rozliczenie przez płatnika']);
+      if (on('dzlin')) f.push(['PIT-36L', 'firma na podatku liniowym (osobno od pensji)']);
+      if (on('ryczalt')) f.push(['PIT-28', 'ryczałt z firmy lub z najmu prywatnego']);
+      if (on('akcje')) f.push(['PIT-38', 'zyski kapitałowe, kryptowaluty, dywidendy z zagranicy']);
+      if (on('nier')) f.push(['PIT-39', 'sprzedaż nieruchomości przed 5 latami']);
+      if (on('ulgi') && f.some(([n]) => ['PIT-36', 'PIT-37', 'PIT-36L', 'PIT-28'].includes(n))) f.push(['PIT/O', 'załącznik z ulgami (do zeznania, w którym je odliczasz)']);
+      o('s').innerHTML = f.map(([n, d]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et"><b>${n}</b></span><b>${d}</b></div>`).join('');
+      if (!f.length) {
+        o('werdykt').textContent = on('emer') ? 'Nie musisz nic składać' : 'Zaznacz swoje źródła dochodu';
+        o('opis').textContent = on('emer') ? 'ZUS rozliczył emeryturę w PIT-40A. Zeznanie (PIT-37) składa się tylko po to, by odliczyć ulgi albo rozliczyć się z małżonkiem.' : '';
+        return;
+      }
+      o('werdykt').textContent = `Do złożenia: ${f.filter(([n]) => !n.startsWith('PIT/')).map(([n]) => n).join(', ')}`;
+      o('opis').textContent = 'Termin: od 15 lutego do 30 kwietnia 2027 r. – dla wszystkich tych zeznań. Twój e-PIT przygotowuje wypełnione PIT-37 i PIT-38 oraz wstępnie PIT-36, PIT-36L i PIT-28 – firmę, zagranicę i ulgi trzeba uzupełnić samodzielnie.';
+    };
+    el.addEventListener('input', licz);
+    licz();
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

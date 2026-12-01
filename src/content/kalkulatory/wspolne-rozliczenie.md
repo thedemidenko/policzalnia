@@ -33,8 +33,8 @@ powiazane:
   - maly-zus-plus
 poradniki:
   - zwrot-podatku
+  - jak-rozliczyc-pit
   - drugi-prog-podatkowy
-  - ulga-na-dzieci
 zrodla:
   - nazwa: Ustawa o PIT – art. 6, 6a, 27, 27f (tekst jednolity z późn. zm.)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350

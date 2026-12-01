@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Dywidendy z zagranicy</b> – dopłata do 19%, np. 4% przy dywidendach z USA opodatkowanych 15% (formularz W-8BEN)."
   - "Polski broker przysyła <b>PIT-8C</b> do końca lutego. Przy zagranicznym brokerze przychody i koszty przelicza się po kursie NBP z dnia roboczego przed transakcją."
 kalkulatory: [inwestycje, ike, lokaty]
-czytaj_tez: [ike-czy-ikze, obligacje-czy-lokata, zwrot-podatku]
+czytaj_tez: [ike-czy-ikze, obligacje-czy-lokata, jak-rozliczyc-pit]
 okladka: ../../assets/poradniki/pit-38/okladka.jpg
 zdjecia: Freepik
 faq:

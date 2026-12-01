@@ -32,6 +32,7 @@ powiazane:
   - kalkulator-vat
   - podatek-od-spadku-i-darowizny
 poradniki:
+  - jak-rozliczyc-pit
   - zwrot-podatku
 zrodla:
   - nazwa: Ordynacja podatkowa, art. 12, 51–57, 62, 63, 67a, 70 (tekst jednolity Dz.U. 2026 poz. 622)
