@@ -51,7 +51,7 @@ draft: false
 Wpisz emeryturę lub rentę **brutto** z decyzji ZUS i wybierz wariant wskaźnika waloryzacji. Kalkulator pokaże:
 
 - emeryturę brutto i na rękę od 1 marca 2027 r. oraz podwyżkę,
-- 13. emeryturę (kwiecień) i 14. emeryturę – brutto i na rękę,
+- 13\. emeryturę (kwiecień) i 14. emeryturę – brutto i na rękę,
 - porównanie trzech wariantów wskaźnika.
 
 Ostateczny wskaźnik waloryzacji rząd ogłosi w **lutym 2027 r.** – wtedy zaktualizujemy kalkulator.
