@@ -994,6 +994,41 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // renta rodzinna: 85/90/95% świadczenia zmarłego, podział, dodatek dla sierot, renta wdowia przy własnej emeryturze
+  'renta-rodzinna': async () => {
+    const { obliczRenteRodzinna } = await import('./renta-rodzinna');
+    const { obliczRenteWdowia } = await import('./renta-wdowia');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie renta rodzinna?</h3>
+        <label>Emerytura lub renta zmarłego (brutto) <output data-o="e"></output><input type="range" min="1500" max="10000" step="50" value="${el.dataset.emerytura ?? 3500}" data-i="e"></label>
+        <label>Ile osób ma prawo do renty<select data-i="n"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby i więcej</option></select></label>
+        <label>Ile z nich to sieroty zupełne<select data-i="s"><option value="0">żadna</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label>Własna emerytura wdowy lub wdowca (brutto, 0 – brak) <output data-o="w"></output><input type="range" min="0" max="8000" step="50" value="0" data-i="w"></label>
+        <div class="wz-slupki" data-o="t"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const e = +i('e').value, n = +i('n').value, sier = +i('s').value, wl = +i('w').value;
+        o('e').textContent = zl(e); o('w').textContent = zl(wl);
+        const r = obliczRenteRodzinna(e, n, sier);
+        const rows: [string, number, number][] = n > 1 ? [['renta łącznie', r.laczna, 0], ['część na osobę', r.naOsobe, 2]] : [['renta rodzinna', r.laczna, 0]];
+        let opis = `${r.procent}% świadczenia zmarłego${r.najnizsza ? ' – podniesione do najniższej renty rodzinnej (1978,49 zł do lutego 2027 r.)' : ''}. ${n > 1 ? 'Renta jest jedna i dzieli się ją po równo – gdy ktoś straci prawo, pozostałym ZUS przelicza ją z urzędu.' : ''}`;
+        if (r.dodatki) opis += ` Do tego dodatek dla sierot zupełnych: ${zl(r.dodatki)} (689,17 zł na każdą sierotę).`;
+        if (wl > 0 && n === 1) {
+          const rw = obliczRenteWdowia({ wlasne: wl, rodzinna: r.laczna, rok: 2027 });
+          rows.push(['z rentą wdowią (2027 r.)', rw.brutto, 3]);
+          opis += ` Przy własnej emeryturze ${zl(wl)} renta wdowia daje ${zl(rw.brutto)} brutto – ${rw.lepszy === 'rodzinna' ? '100% renty rodzinnej + 25% emerytury' : '100% emerytury + 25% renty rodzinnej'}${rw.pomniejszenie ? ` (limit 3 × najniższa emerytura ${zl(5935.47)})` : ''}.`;
+        } else if (wl > 0) opis += ' Renta wdowia dotyczy wdowy lub wdowca uprawnionych do renty rodzinnej samodzielnie – przy kilku osobach policz ją w kalkulatorze renty wdowiej.';
+        const max = Math.max(...rows.map((x) => x[1]), 1);
+        o('t').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Renta rodzinna: ${zl(r.laczna)} brutto`;
+        o('opis').textContent = opis;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
