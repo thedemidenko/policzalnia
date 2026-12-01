@@ -143,6 +143,7 @@ Mimo zapowiedzi bez zmian zostają m.in.:
 - **oskładkowanie zleceń** – nie ma projektu pełnego ZUS od wszystkich umów,
 - **ulgi zerowego PIT** i **[ulga na dzieci](/poradniki/ulga-na-dzieci/)**,
 - **stawki kilometrówki** – 1,15 zł i 0,89 zł za km,
+- **[zasiłek pogrzebowy](/poradniki/zasilek-pogrzebowy/)** – 7000 zł; wzrośnie od marca tylko przy inflacji za 2026 r. powyżej 5%,
 - **dieta w delegacji krajowej** – 45 zł; rozporządzenie podnoszące ją do 60 zł nie zostało jeszcze ogłoszone (stan na 29 listopada 2026 r.).
 
 ## Co jeszcze zmieni się w 2027 roku?

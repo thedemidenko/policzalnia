@@ -1632,6 +1632,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zasiłek pogrzebowy: rodzina 7000 zł, inna osoba – koszty do 7000 zł, podział przy kilku płacących
+  'zasilek-pogrzebowy': async () => {
+    const { zasilekPogrzebowy } = await import('./zasilek-pogrzebowy');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie zasiłek pogrzebowy?</h3>
+        <label>Kto składa wniosek?<select data-i="r"><option value="1">członek rodziny zmarłego</option><option value="0">inna osoba, pracodawca, gmina</option></select></label>
+        <label>Data śmierci<select data-i="d"><option value="2027-01-01">w 2026 r. lub później</option><option value="2025-12-31">przed 1 stycznia 2026 r.</option></select></label>
+        <label>Twoje koszty pogrzebu <output data-o="k"></output><input type="range" min="1000" max="20000" step="100" value="9000" data-i="k"></label>
+        <label>Koszty poniesione przez inne osoby <output data-o="i"></output><input type="range" min="0" max="20000" step="100" value="0" data-i="i"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const rodzina = i('r').value === '1', k = +i('k').value, inni = +i('i').value;
+        o('k').textContent = zl(k); o('i').textContent = zl(inni);
+        const r = zasilekPogrzebowy({ dataSmierci: i('d').value, rodzina, koszty: k, kosztyInnych: inni });
+        const rows: [string, number, number][] = [['Twoje koszty', k, 4], ['zasiłek dla Ciebie', r.zasilek, 2]];
+        const max = Math.max(k, r.zasilek, 1);
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Zasiłek: ${zl(r.zasilek)}`;
+        const t: string[] = [];
+        t.push(rodzina ? `Członek rodziny dostaje pełne ${zl(r.kwota)} – niezależnie od kosztów pogrzebu.` : `Osoba spoza rodziny dostaje zwrot udokumentowanych kosztów, najwyżej ${zl(r.kwota)}.`);
+        if (inni > 0) t.push(`Koszty pokryło kilka osób – zasiłek dzieli się proporcjonalnie (Twój udział ${Math.round(r.udzial * 100)}%).`);
+        if (r.nadwyzka > 0) t.push(`Pozostaje ${zl(r.nadwyzka)} z własnej kieszeni. Tylko przy kosztach nadzwyczajnych i trudnych do przewidzenia (np. sprowadzenie zwłok z zagranicy) ośrodek pomocy społecznej może przyznać zasiłek celowy.`);
+        t.push('Zasiłek jest wolny od podatku. Wniosek Z-12 – w ciągu 12 miesięcy od śmierci.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

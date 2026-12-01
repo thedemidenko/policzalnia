@@ -125,7 +125,7 @@ Limity dotyczą przychodu z pracy podlegającej ubezpieczeniom (etat, zlecenie, 
 
 - Wniosek składa się w **ZUS** – w placówce, pocztą albo przez PUE/eZUS. Potrzebne są m.in. akt zgonu, dokument potwierdzający pokrewieństwo (akt małżeństwa, akt urodzenia dziecka), a przy dzieciach po 16. roku życia – zaświadczenie ze szkoły lub uczelni.
 - **Termin ma znaczenie**: jeśli wniosek wpłynie najpóźniej w **miesiącu następującym po miesiącu śmierci**, renta przysługuje **od dnia śmierci**. Przy późniejszym wniosku – dopiero od miesiąca jego złożenia (art. 129).
-- Osobno można złożyć wniosek o **zasiłek pogrzebowy** – 7000 zł dla osoby, która pokryła koszty pogrzebu (art. 80).
+- Osobno można złożyć wniosek o **zasiłek pogrzebowy** – 7000 zł dla osoby, która pokryła koszty pogrzebu (art. 80); jak go dostać i podzielić, wyjaśniamy w poradniku [zasiłek pogrzebowy 2027](/poradniki/zasilek-pogrzebowy/).
 - Renta rodzinna jest opodatkowana i pobiera się od niej składkę zdrowotną – tak jak od emerytury. Osobom z rentą rodzinną przysługuje też **13. emerytura**. Ile wyniesie – w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
 
 Ile wyniesie przyszła emerytura – a więc i ewentualna renta rodzinna po niej – sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/).

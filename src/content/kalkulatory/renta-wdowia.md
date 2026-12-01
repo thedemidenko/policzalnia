@@ -29,6 +29,7 @@ powiazane:
   - kalkulator-wynagrodzen
 poradniki:
   - renta-rodzinna
+  - zasilek-pogrzebowy
   - praca-na-emeryturze
   - ulga-rehabilitacyjna
 zrodla:
@@ -104,7 +105,7 @@ Renta rodzinna nie może być niższa niż najniższa renta rodzinna – od 1 ma
 
 ## Jak złożyć wniosek o rentę wdowią?
 
-Wniosek składa się w ZUS – przez eZUS, w placówce albo pocztą (jeśli jedno ze świadczeń wypłaca KRUS albo biuro emerytalne służb mundurowych, można złożyć go także tam). We wniosku wskazujesz wybrany wariant. Na stronie ZUS jest też ankieta, która sprawdza, czy spełniasz warunki.
+Wniosek składa się w ZUS – przez eZUS, w placówce albo pocztą (jeśli jedno ze świadczeń wypłaca KRUS albo biuro emerytalne służb mundurowych, można złożyć go także tam). We wniosku wskazujesz wybrany wariant. Na stronie ZUS jest też ankieta, która sprawdza, czy spełniasz warunki. Osobny wniosek (Z-12) składa się o [zasiłek pogrzebowy](/poradniki/zasilek-pogrzebowy/) – 7000 zł dla osoby, która pokryła koszty pogrzebu.
 
 Osoby, które **już pobierają rentę wdowią**, nie muszą nic robić – od 1 stycznia 2027 r. ZUS przeliczy udział drugiego świadczenia z 15% na 25% z urzędu.
 
