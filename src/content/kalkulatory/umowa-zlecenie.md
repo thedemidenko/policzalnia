@@ -58,7 +58,7 @@ Najważniejsze jest pole **„Twoja sytuacja”** – od niego zależą składki
 | Etat u innego pracodawcy albo inne zlecenie z ZUS od co najmniej płacy minimalnej | dobrowolne | 9% | 12% |
 | Zlecenie u własnego pracodawcy | jak od pensji (13,71%) | 9% | 12% |
 
-Kalkulator odejmuje składki, liczy koszty 20% (albo 50% za prawa autorskie) od kwoty po składkach, a od dochodu – zaliczkę 12% pomniejszoną o PIT-2. Zaznacz „mam mniej niż 26 lat”, żeby uwzględnić ulgę dla młodych. Wybierz „na rękę”, żeby policzyć, ile brutto wpisać w umowę.
+Kalkulator odejmuje składki, liczy [koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/) 20% (albo 50% za prawa autorskie) od kwoty po składkach, a od dochodu – zaliczkę 12% pomniejszoną o PIT-2. Zaznacz „mam mniej niż 26 lat”, żeby uwzględnić ulgę dla młodych. Wybierz „na rękę”, żeby policzyć, ile brutto wpisać w umowę.
 
 ## Ile wynosi netto z umowy zlecenia w 2026 roku?
 

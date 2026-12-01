@@ -1701,6 +1701,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // koszty uzyskania przychodu na etacie: 250 / 300 zł i 50% od praw autorskich – wpływ na podatek i pensję na rękę
+  'koszty-uzyskania': async () => {
+    const { obliczRok } = await import('./wynagrodzenie');
+    return (el) => {
+      el.innerHTML = `<h3>Ile dają Ci koszty uzyskania przychodu?</h3>
+        <label>Pensja brutto miesięcznie <output data-o="b"></output><input type="range" min="4950" max="25000" step="50" value="${el.dataset.brutto ?? 8000}" data-i="b"></label>
+        <label>Koszty pracownicze<select data-i="k"><option value="0">250 zł – praca w tej samej miejscowości</option><option value="1">300 zł – dojazd z innej miejscowości</option></select></label>
+        <label>Część pensji za prawa autorskie (koszty 50%) <output data-o="a"></output><input type="range" min="0" max="100" step="10" value="0" data-i="a"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +i('b').value, pod = i('k').value === '1', aut = +i('a').value / 100;
+        o('b').textContent = zl(b); o('a').textContent = `${Math.round(aut * 100)}%`;
+        const baza = obliczRok({ rok: 2027, brutto: b, pit2: 300 });
+        const r = obliczRok({ rok: 2027, brutto: b, pit2: 300, podwyzszoneKoszty: pod, autorskie: aut });
+        const rows: [string, number, number][] = [['koszty w roku', r.suma.koszty, 0], ['podatek za rok', r.pit37.podatek, 3], ['podatek przy 250 zł', baza.pit37.podatek, 4]];
+        const max = Math.max(...rows.map((x) => x[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const zysk = Math.round(r.suma.netto - baza.suma.netto);
+        o('werdykt').textContent = zysk > 0 ? `${zl(zysk)} więcej na rękę w roku` : 'Podstawowe koszty – 3000 zł w roku';
+        const t: string[] = [];
+        if (pod) t.push('Koszty 300 zł zamiast 250 zł to 600 zł więcej kosztów w roku – zysk 12% lub 32% tej kwoty.');
+        if (aut > 0) t.push(`50% kosztów liczy się od części autorskiej po składkach ZUS; limit kosztów autorskich to 120 000 zł w roku${r.suma.koszty >= 120000 ? ' – tu został osiągnięty' : ''}.`);
+        t.push('Wyliczenie dla 2027 r., PIT-2 złożony u pracodawcy.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

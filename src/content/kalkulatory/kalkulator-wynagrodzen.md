@@ -67,7 +67,7 @@ Kalkulator liczy pensję z **umowy o pracę** według przepisów na 2026 i 2027 
 - **na rękę** – kwota, którą chcesz dostać; kalkulator policzy, ile brutto wpisać w umowę,
 - **koszt firmy** – budżet pracodawcy na etat; kalkulator policzy, jaka pensja się w nim mieści.
 
-Domyślnie przyjmujemy najczęstszą sytuację: koszty uzyskania przychodu 250 zł, złożony PIT-2 (kwota zmniejszająca podatek 300 zł miesięcznie) i składkę wypadkową 1,67%. Możesz zaznaczyć dojazd z innej miejscowości, PPK i ulgę zerowego PIT, a w „Więcej opcji” – PIT-2 u kilku pracodawców, wymiar etatu, wysokość wpłat do PPK, koszty autorskie 50%, oświadczenie o wspólnym rozliczeniu z małżonkiem, składkę wypadkową i zwolnienie pracodawcy z Funduszu Pracy.
+Domyślnie przyjmujemy najczęstszą sytuację: [koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/) 250 zł, złożony PIT-2 (kwota zmniejszająca podatek 300 zł miesięcznie) i składkę wypadkową 1,67%. Możesz zaznaczyć dojazd z innej miejscowości, PPK i ulgę zerowego PIT, a w „Więcej opcji” – PIT-2 u kilku pracodawców, wymiar etatu, wysokość wpłat do PPK, koszty autorskie 50%, oświadczenie o wspólnym rozliczeniu z małżonkiem, składkę wypadkową i zwolnienie pracodawcy z Funduszu Pracy.
 
 Pod wynikiem zobaczysz, na co idą pieniądze pracodawcy, oraz **wypłaty w każdym miesiącu roku**. To ważne przy wyższych pensjach: netto spada po przekroczeniu progu 120 000 zł i rośnie po przekroczeniu limitu składek ZUS. Kalkulator szacuje też wynik rocznego zeznania PIT-37.
 

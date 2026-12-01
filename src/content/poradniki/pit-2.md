@@ -96,7 +96,7 @@ Przy etacie i zleceniu najprościej złożyć PIT-2 **tylko u pracodawcy** – p
 Ten sam formularz służy do kilku innych oświadczeń i wniosków (art. 32 ust. 3 i 6–8):
 
 - **wspólne rozliczenie z małżonkiem lub dzieckiem** – jeśli przewidujesz dochód do 120 000 zł, a małżonek nie ma dochodów, pracodawca pobiera zaliczki według 12% przez cały rok, nawet po przekroczeniu progu; przy dochodzie powyżej 120 000 zł i niższym dochodzie małżonka – też 12% bez przechodzenia na 32%,
-- **podwyższone koszty** (300 zł zamiast 250 zł miesięcznie) – gdy dojeżdżasz do pracy z innej miejscowości,
+- **podwyższone koszty** (300 zł zamiast 250 zł miesięcznie) – gdy dojeżdżasz do pracy z innej miejscowości; zasady opisujemy w poradniku [koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/),
 - **rezygnacja z ulgi dla młodych** albo z kosztów uzyskania – np. gdy pracujesz u kilku płatników i limit 85 528 zł zostałby przekroczony,
 - **rezygnacja z kosztów** przy zleceniu (20% lub 50%).
 
