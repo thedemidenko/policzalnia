@@ -26,7 +26,11 @@ powiazane:
   - kalkulator-urlopu
   - nadgodziny
   - staz-pracy
+  - okres-wypowiedzenia
   - delegacja
+poradniki:
+  - urlop-czy-ekwiwalent
+  - zwolnienie-z-pracy
 zrodla:
   - nazwa: Kodeks pracy, art. 129–130 (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141

@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Zięć i synowa</b> są w I grupie – płacą podatek od nadwyżki ponad 36 120 zł. Darowizna dla samego dziecka trafia do jego majątku osobistego i jest w całości zwolniona."
   - "Mieszkanie od rodziców wymaga aktu notarialnego – wtedy SD-Z2 nie jest potrzebne. Sprzedaż przed upływem 5 lat (licząc od końca roku darowizny) oznacza 19% podatku praktycznie od całej ceny."
 kalkulatory: [podatek-od-spadku-i-darowizny, podatek-od-sprzedazy-mieszkania, kredyt-hipoteczny]
-czytaj_tez: [zmiany-od-1-stycznia-2027, nadplacac-kredyt-czy-inwestowac]
+czytaj_tez: [sprzedaz-mieszkania-przed-5-latami, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/darowizna-od-rodzicow/okladka.jpg
 zdjecia: Freepik
 faq:

@@ -11,7 +11,7 @@ w_skrocie:
   - "1000 zł nadpłaty co miesiąc przy kredycie 400 000 zł na 25 lat oszczędza <b>185 801 zł</b> odsetek i skraca spłatę o ponad 11 lat."
   - "Najpierw poduszka finansowa i droższe długi, potem IKZE do limitu, a dopiero dalej wybór między nadpłatą a inwestowaniem."
 kalkulatory: [nadplata-kredytu, inwestycje, lokaty, ike]
-czytaj_tez: [ike-czy-ikze, obligacje-czy-lokata]
+czytaj_tez: [stala-czy-zmienna-stopa, pit-38, ike-czy-ikze]
 okladka: ../../assets/poradniki/nadplacac-kredyt-czy-inwestowac/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -67,7 +67,7 @@ Skala jest duża. Kredyt 400 000 zł na 6% i 25 lat to rata 2577 zł i **373 160
 
 ## Jaki zysk z inwestycji pobije nadpłatę?
 
-Inwestowanie wygrywa, gdy średni roczny zysk **po podatku** jest wyższy niż oprocentowanie kredytu. Poza kontami emerytalnymi od zysku płacisz 19% podatku Belki, więc zysk przed podatkiem musi być odpowiednio wyższy. W IKE, IKZE (do momentu wypłaty) i na Osobistym Koncie Inwestycyjnym (od 2027 r.) podatku Belki nie ma – tam wystarczy pobić samo oprocentowanie kredytu.
+Inwestowanie wygrywa, gdy średni roczny zysk **po podatku** jest wyższy niż oprocentowanie kredytu. Poza kontami emerytalnymi od zysku płacisz 19% podatku Belki, więc zysk przed podatkiem musi być odpowiednio wyższy. W IKE, IKZE (do momentu wypłaty) i na Osobistym Koncie Inwestycyjnym (od 2027 r.) podatku Belki nie ma – tam wystarczy pobić samo oprocentowanie kredytu. Jak rozliczyć zysk z inwestycji w zeznaniu, wyjaśniamy w poradniku [PIT-38 za 2026](/poradniki/pit-38/).
 
 | Kredyt | Próg na zwykłym koncie (z Belką) | Próg w IKE, IKZE, OKI |
 | --- | --- | --- |

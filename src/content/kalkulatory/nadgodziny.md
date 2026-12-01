@@ -25,10 +25,12 @@ faq:
   - pytanie: Czy kierownik dostaje pieniądze za nadgodziny?
     odpowiedz: Osoby zarządzające zakładem pracy i kierownicy wyodrębnionych komórek nie dostają wynagrodzenia ani dodatku za pracę poza godzinami. Wyjątek – kierownik komórki dostaje je za nadgodziny w niedzielę i święto, jeśli nie otrzymał za nie innego dnia wolnego.
 powiazane:
-  - dni-robocze
   - kalkulator-wynagrodzen
+  - dni-robocze
   - kalkulator-urlopu
   - delegacja
+poradniki:
+  - placa-minimalna
 zrodla:
   - nazwa: Kodeks pracy, art. 151–151¹¹ (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141

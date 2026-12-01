@@ -11,7 +11,7 @@ w_skrocie:
   - "Przy pensji 8000 zł brutto 1 dzień urlopu to w 2026 r. <b>382,40 zł brutto</b>, czyli ok. 260 zł na rękę."
   - "Ekwiwalent nie zabiera urlopu u nowego pracodawcy – tam dostajesz urlop proporcjonalny do końca roku."
 kalkulatory: [ekwiwalent-za-urlop, kalkulator-urlopu, staz-pracy]
-czytaj_tez: [umowa-na-czas-okreslony]
+czytaj_tez: [zwolnienie-z-pracy, wypowiedzenie-czy-porozumienie, umowa-na-czas-okreslony]
 okladka: ../../assets/poradniki/urlop-czy-ekwiwalent/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -55,7 +55,7 @@ draft: false
 
 ## Kiedy przysługuje ekwiwalent za niewykorzystany urlop?
 
-Ekwiwalent pieniężny należy się wtedy, gdy nie wykorzystasz całego urlopu, bo umowa o pracę **się kończy** – w jakimkolwiek trybie: wypowiedzenie przez ciebie albo przez pracodawcę, porozumienie stron, koniec umowy terminowej, dyscyplinarka (art. 171 Kodeksu pracy). Obejmuje:
+Ekwiwalent pieniężny należy się wtedy, gdy nie wykorzystasz całego urlopu, bo umowa o pracę **się kończy** – w jakimkolwiek trybie: wypowiedzenie przez ciebie albo przez pracodawcę, porozumienie stron, koniec umowy terminowej, dyscyplinarka (art. 171 Kodeksu pracy). Obejmuje: Co jeszcze przysługuje przy odejściu – odprawa, świadectwo pracy, PIT-11 – zebraliśmy w poradniku [zwolnienie z pracy – co Ci się należy](/poradniki/zwolnienie-z-pracy/).
 
 - **urlop proporcjonalny** za rok, w którym odchodzisz,
 - **urlop zaległy** z lat poprzednich, o ile się nie przedawnił.

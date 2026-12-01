@@ -22,11 +22,14 @@ faq:
     odpowiedz: Na liniowym – od dochodu, do 14 100 zł za 2026 r.; na ryczałcie – 50% zapłaconej składki od przychodu; na skali podatkowej – nie. Na skali składka zdrowotna nie zmniejsza ani dochodu, ani podatku.
 powiazane:
   - skladki-zus
-  - kalkulator-b2b
   - ryczalt
+  - kalkulator-b2b
   - maly-zus-plus
+  - odsetki-zus
 poradniki:
   - ryczalt-czy-liniowy
+  - zmiany-od-1-stycznia-2027
+  - wakacje-skladkowe
 zrodla:
   - nazwa: Ustawa o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych – art. 79, 79a, 81 ust. 2–2n (tekst jednolity Dz.U. 2025 poz. 1461)
     url: https://eli.gov.pl/eli/DU/2025/1461/ogl

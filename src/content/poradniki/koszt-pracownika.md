@@ -12,7 +12,7 @@ w_skrocie:
   - "Przy budżecie 10 000 zł miesięcznie pracownik dostanie na rękę: etat <b>5989 zł</b>, B2B na ryczałcie 12% – <b>6196 zł</b>, ale po 26 dniach urlopu bez faktury już tylko 5284 zł."
   - "Zasady oskładkowania zleceń w 2027 r. się nie zmieniają – w Sejmie nie ma projektu pełnego ZUS od wszystkich umów."
 kalkulatory: [kalkulator-wynagrodzen, umowa-zlecenie, kalkulator-b2b]
-czytaj_tez: [placa-minimalna, l4-80-czy-100]
+czytaj_tez: [placa-minimalna, z-etatu-na-b2b, l4-80-czy-100]
 okladka: ../../assets/poradniki/koszt-pracownika/okladka.jpg
 zdjecia: Freepik
 faq:

@@ -11,7 +11,7 @@ w_skrocie:
   - "Umowa, która skończyłaby się po 3. miesiącu ciąży, przedłuża się do dnia porodu (poza umową na zastępstwo)."
   - "Po 6 miesiącach pracy możesz raz w roku złożyć wniosek o umowę na czas nieokreślony – pracodawca odpowiada w ciągu miesiąca."
 kalkulatory: [umowy-na-czas-okreslony, ekwiwalent-za-urlop, kalkulator-urlopu]
-czytaj_tez: [delegacja-zagraniczna]
+czytaj_tez: [wypowiedzenie-czy-porozumienie, zwolnienie-z-pracy, urlop-czy-ekwiwalent]
 okladka: ../../assets/poradniki/umowa-na-czas-okreslony/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -68,7 +68,7 @@ Mniej, niż się wydaje. Po zmianach z 2016 i 2023 r. w trakcie trwania obie umo
 | Ochrona przed emeryturą | częściowa | pełna |
 | Urlop, L4, staż, płaca | tak samo | tak samo |
 
-Najważniejsza różnica: umowa na czas określony **kończy się sama** w dniu wpisanym w umowie. Pracodawca nie musi niczego uzasadniać ani wypowiadać – wystarczy, że nie zaproponuje kolejnej umowy. Dlatego np. ochrona przedemerytalna (art. 39 Kodeksu pracy) chroni przed wypowiedzeniem, ale nie przed końcem umowy terminowej.
+Najważniejsza różnica: umowa na czas określony **kończy się sama** w dniu wpisanym w umowie. Pracodawca nie musi niczego uzasadniać ani wypowiadać – wystarczy, że nie zaproponuje kolejnej umowy. Dlatego np. ochrona przedemerytalna (art. 39 Kodeksu pracy) chroni przed wypowiedzeniem, ale nie przed końcem umowy terminowej. Jeśli umowę kończy wypowiedzenie albo porozumienie, od trybu rozstania zależą odprawa i zasiłek – porównujemy to w poradniku [wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/).
 
 Pracodawca nie może też traktować gorzej pracowników tylko dlatego, że mają umowę terminową – dotyczy to m.in. wynagrodzenia, awansów i szkoleń (art. 18³ᵃ Kodeksu pracy).
 

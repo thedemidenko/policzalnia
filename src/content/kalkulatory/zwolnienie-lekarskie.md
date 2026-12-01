@@ -26,9 +26,13 @@ faq:
     odpowiedz: Tak, jeśli płaci dobrowolną składkę chorobową od co najmniej 90 dni i nie ma zaległości w ZUS powyżej 1% płacy minimalnej. Zasiłek liczy się od zadeklarowanej podstawy – przy najniższej podstawie w 2026 r. (5652 zł) to 130,06 zł za dzień.
 powiazane:
   - urlop-macierzynski
-  - kalkulator-urlopu
   - kalkulator-wynagrodzen
+  - kalkulator-urlopu
   - ekwiwalent-za-urlop
+  - umowa-zlecenie
+poradniki:
+  - l4-80-czy-100
+  - zwolnienie-z-pracy
 zrodla:
   - nazwa: Kodeks pracy, art. 92 (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141

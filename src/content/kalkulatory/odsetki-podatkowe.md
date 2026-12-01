@@ -28,8 +28,11 @@ faq:
     odpowiedz: Prawie. Od zaległych składek ZUS nalicza się odsetki za zwłokę według tych samych stawek co od zaległości podatkowych (stawka podstawowa 10,50%), ale bez stawki obniżonej za korektę.
 powiazane:
   - kalkulator-odsetek
-  - kalkulator-vat
   - odsetki-zus
+  - kalkulator-vat
+  - podatek-od-spadku-i-darowizny
+poradniki:
+  - zwrot-podatku
 zrodla:
   - nazwa: Ordynacja podatkowa, art. 12, 51–57, 62, 63, 67a, 70 (tekst jednolity Dz.U. 2026 poz. 622)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970370926

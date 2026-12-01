@@ -23,10 +23,16 @@ faq:
   - pytanie: Skąd pochodzą dane historyczne?
     odpowiedz: S&P 500 z dywidendami i inflacja w USA – dane prof. Roberta Shillera (od 1871 r., używamy od 1950 r.), złoto – Bank Światowy (od 1960 r.), kurs dolara – NBP (od 2002 r.), inflacja w Polsce – GUS. Liczymy na średnich cenach miesięcznych.
 powiazane:
-  - procent-skladany
   - ike
-  - inflacja
+  - ikze
   - obligacje
+  - procent-skladany
+  - inflacja
+  - lokaty
+poradniki:
+  - pit-38
+  - ike-czy-ikze
+  - nadplacac-kredyt-czy-inwestowac
 zrodla:
   - nazwa: Robert J. Shiller – Online Data (S&P 500, dywidendy, CPI)
     url: https://shillerdata.com/

@@ -11,7 +11,7 @@ w_skrocie:
   - "Pracodawcę etat na płacy minimalnej kosztuje <b>5963,77 zł</b> miesięcznie."
   - "Od płacy minimalnej zależą m.in. dodatek za pracę w nocy, kwota wolna od potrąceń, ochrona pieniędzy na koncie przed komornikiem (3712,50 zł) i preferencyjny ZUS (podstawa 1485 zł)."
 kalkulatory: [kalkulator-wynagrodzen, umowa-zlecenie, skladki-zus]
-czytaj_tez: [wakacje-skladkowe, urlop-czy-ekwiwalent]
+czytaj_tez: [zmiany-od-1-stycznia-2027, koszt-pracownika, dzialalnosc-nierejestrowana]
 okladka: ../../assets/poradniki/placa-minimalna/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -83,7 +83,7 @@ Z 4950 zł brutto pracodawca potrąca składki ZUS, składkę zdrowotną i zalic
 Zaliczka na podatek to 12% od 4021 zł (pensja minus składki i 250 zł kosztów) pomniejszone o 300 zł z PIT-2. Kwota na rękę zależy od sytuacji pracownika:
 
 - **przed 26. urodzinami** (ulga dla młodych) – 3886,93 zł, bo nie ma zaliczki na podatek,
-- **z PPK** (wpłata 2%) – 3595,93 zł; przy płacy minimalnej można obniżyć wpłatę do 0,5% – wtedy 3670,18 zł,
+- **z PPK** (wpłata 2%) – 3595,93 zł; przy płacy minimalnej można obniżyć wpłatę do 0,5% – wtedy 3670,18 zł (czy w ogóle warto zostać w PPK, sprawdzisz w poradniku [rezygnacja z PPK – czy warto](/poradniki/rezygnacja-z-ppk-czy-warto/)),
 - **bez PIT-2** – 3403,93 zł; różnicę (3600 zł w roku) odzyskasz w zeznaniu podatkowym.
 
 ```widzet
@@ -103,7 +103,7 @@ Pełne wyliczenie dla każdej pensji – także miesiąc po miesiącu – zrobis
 | FGŚP 0,1% | 4,95 zł |
 | **Razem z pensją** | **5963,77 zł** |
 
-Pracodawca wydaje więc na etat o 20,5% więcej niż pensja brutto. Gdy pracownik oszczędza w PPK, firma dopłaca jeszcze 1,5% (74,25 zł) – koszt rośnie do 6038,02 zł. Wzrost płacy minimalnej podnosi koszt etatu o 173,49 zł miesięcznie, czyli o ponad 2000 zł rocznie na każdą osobę.
+Pracodawca wydaje więc na etat o 20,5% więcej niż pensja brutto. Gdy pracownik oszczędza w PPK, firma dopłaca jeszcze 1,5% (74,25 zł) – koszt rośnie do 6038,02 zł. Wzrost płacy minimalnej podnosi koszt etatu o 173,49 zł miesięcznie, czyli o ponad 2000 zł rocznie na każdą osobę. Pełny koszt etatu przy wyższych pensjach – z urlopem, L4 i PPK – pokazujemy w poradniku [koszt pracownika 2027](/poradniki/koszt-pracownika/).
 
 ![Pracownik magazynu wśród regałów – płaca minimalna 2027](../../assets/poradniki/placa-minimalna/magazyn.jpg)
 

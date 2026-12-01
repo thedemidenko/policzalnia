@@ -12,7 +12,7 @@ w_skrocie:
   - "Pracujący emeryt płaci pełne składki ZUS i podatek. Emerytura i pensja razem powyżej 120 000 zł dochodu to <b>dopłata w zeznaniu</b>."
   - "Składki opłacone po przyznaniu emerytury podnoszą ją – na wniosek, raz w roku. Przy pensji 6000 zł to ok. <b>41–66 zł</b> brutto więcej za każdy rok pracy."
 kalkulatory: [emerytura, kalkulator-wynagrodzen, umowa-zlecenie]
-czytaj_tez: [ulga-dla-mlodych, zwrot-podatku]
+czytaj_tez: [renta-rodzinna, zwrot-podatku, ulga-dla-mlodych]
 okladka: ../../assets/poradniki/praca-na-emeryturze/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -62,7 +62,7 @@ To zależy od wieku i rodzaju świadczenia:
 | osoba na wcześniejszej emeryturze (przed 60/65 rokiem życia) | progi 70% i 130% przeciętnego wynagrodzenia |
 | rencista (renta z tytułu niezdolności do pracy, renta rodzinna) | progi 70% i 130% przeciętnego wynagrodzenia |
 
-Po osiągnięciu wieku emerytalnego ZUS nie sprawdza, ile zarabiasz – emerytura jest wypłacana w pełnej wysokości. Jest jeden wyjątek, opisany niżej: praca u tego samego pracodawcy bez rozwiązania umowy.
+Po osiągnięciu wieku emerytalnego ZUS nie sprawdza, ile zarabiasz – emerytura jest wypłacana w pełnej wysokości. Jest jeden wyjątek, opisany niżej: praca u tego samego pracodawcy bez rozwiązania umowy. Limity przy rencie rodzinnej – także gdy pobiera ją kilka osób – opisujemy w poradniku [renta rodzinna 2027](/poradniki/renta-rodzinna/).
 
 ### Jakie są progi dla wcześniejszych emerytur i rent?
 

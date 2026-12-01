@@ -28,7 +28,11 @@ powiazane:
   - staz-pracy
   - ekwiwalent-za-urlop
   - dni-robocze
+  - urlop-macierzynski
   - zwolnienie-lekarskie
+poradniki:
+  - urlop-czy-ekwiwalent
+  - zwolnienie-z-pracy
 zrodla:
   - nazwa: Kodeks pracy, art. 152–155³, 158, 167², 168, 171 (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141

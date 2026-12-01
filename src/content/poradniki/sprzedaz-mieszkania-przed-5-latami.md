@@ -12,7 +12,7 @@ w_skrocie:
   - "Do ulgi liczy się m.in. <b>spłata kredytu na sprzedawane mieszkanie</b>, zakup nowego mieszkania lub działki, budowa i remont własnego mieszkania."
   - "Liczą się tylko wydatki poniesione <b>od dnia sprzedaży</b> – mieszkanie kupione wcześniej się nie liczy (wyjątek – spłata kredytu zaciągniętego przed sprzedażą). PIT-39 – do 30 kwietnia."
 kalkulatory: [podatek-od-sprzedazy-mieszkania, kredyt-hipoteczny, nadplata-kredytu]
-czytaj_tez: [darowizna-od-rodzicow, ryczalt-od-najmu]
+czytaj_tez: [darowizna-od-rodzicow, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/sprzedaz-mieszkania-przed-5-latami/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -70,7 +70,7 @@ Jeśli do końca 5-letniego okresu zostało kilka miesięcy, najprostszym sposob
 
 - **przychód** – cena z umowy minus koszty sprzedaży (pośrednik, notariusz po stronie sprzedającego),
 - **koszty** – cena zakupu z kosztami nabycia (notariusz, podatek PCC, prowizja) i udokumentowane nakłady zwiększające wartość mieszkania, np. remont (art. 22 ust. 6c),
-- przy **darowiźnie** kosztem nie jest cena, za którą mieszkanie kupili darczyńcy – tylko nakłady obdarowanego i zapłacony podatek od darowizny (art. 22 ust. 6d).
+- przy **darowiźnie** kosztem nie jest cena, za którą mieszkanie kupili darczyńcy – tylko nakłady obdarowanego i zapłacony podatek od darowizny (art. 22 ust. 6d). Podatek od samej darowizny policzysz w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/).
 
 Sprzedaż bez zysku albo ze stratą oznacza 0 zł podatku – ale zeznanie PIT-39 i tak trzeba złożyć. Podatek dla swojej sprzedaży policzysz w [kalkulatorze podatku od sprzedaży mieszkania](/firma/podatek-od-sprzedazy-mieszkania/).
 

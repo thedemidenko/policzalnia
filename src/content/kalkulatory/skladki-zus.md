@@ -25,12 +25,16 @@ faq:
   - pytanie: Ile wyniesie ZUS w 2027 roku?
     odpowiedz: Pełny ZUS wzrośnie do 2052,15 zł z chorobową (podstawa 6019,80 zł), a preferencyjny do 469,85 zł (podstawa 1485 zł). Minimalna składka zdrowotna od lutego 2027 r. wyniesie 445,50 zł. Zdrowotną na ryczałcie na 2027 r. poznamy po publikacji danych GUS w styczniu.
 powiazane:
+  - skladka-zdrowotna
   - maly-zus-plus
   - ryczalt
+  - kalkulator-b2b
   - odsetki-zus
-  - wspolne-rozliczenie
   - ikze
-  - kalkulator-vat
+poradniki:
+  - wakacje-skladkowe
+  - zaleglosci-w-zus
+  - dzialalnosc-nierejestrowana
 zrodla:
   - nazwa: Ustawa o systemie ubezpieczeń społecznych – art. 18 ust. 8, art. 18a, 18c, 47 (tekst jednolity Dz.U. 2026 poz. 1474)
     url: https://eli.gov.pl/eli/DU/2026/1474/ogl

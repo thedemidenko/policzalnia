@@ -27,8 +27,14 @@ faq:
 powiazane:
   - ike
   - ppk
-  - procent-skladany
   - inwestycje
+  - wspolne-rozliczenie
+  - procent-skladany
+  - emerytura
+poradniki:
+  - ike-czy-ikze
+  - pit-38
+  - zwrot-podatku
 zrodla:
   - nazwa: Ustawa o indywidualnych kontach emerytalnych oraz indywidualnych kontach zabezpieczenia emerytalnego – art. 13a, 34a (Dz.U. 2026 poz. 91)
     url: https://eli.gov.pl/eli/DU/2026/91/ogl

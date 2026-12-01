@@ -11,7 +11,7 @@ w_skrocie:
   - "Limit ryczałtu na 2027 r. zostaje: <b>2 mln euro</b> (ok. 8,75 mln zł). Prezydent zawetował 27 listopada 2026 r. ustawę, która obniżała go do 250 tys. euro."
   - "Formę opodatkowania na 2027 r. zgłaszasz w CEIDG do <b>20 lutego 2027 r.</b> Jeśli nic nie zrobisz, zostajesz przy obecnej."
 kalkulatory: [ryczalt, maly-zus-plus, wspolne-rozliczenie]
-czytaj_tez: [zaleglosci-w-zus, ike-czy-ikze]
+czytaj_tez: [samochod-w-firmie, z-etatu-na-b2b, ryczalt-od-najmu]
 okladka: ../../assets/poradniki/ryczalt-czy-liniowy/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -200,10 +200,10 @@ Ta sama zasada „byłego pracodawcy” dotyczy podatku liniowego – przy usłu
 ## Jakie pułapki czekają przy zmianie formy opodatkowania?
 
 1. **Strata** – na ryczałcie nie rozliczysz straty z poprzednich lat ani nie odliczysz kosztów, gdy firma inwestuje.
-2. **Duże zakupy** – samochód, sprzęt, remont lokalu? Na liniowym i skali to koszt (lub amortyzacja), na ryczałcie – nie.
+2. **Duże zakupy** – samochód, sprzęt, remont lokalu? Na liniowym i skali to koszt (lub amortyzacja), na ryczałcie – nie. Ile samochodu wrzucisz w koszty i ile VAT odliczysz, wyjaśniamy w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/).
 3. **Wspólne rozliczenie i ulga na dzieci** – są tylko na skali. Przy dzieciach i małżonku bez dochodu skala może wygrać nawet przy średnich dochodach – sprawdź w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
 4. **Ulgi, które zostają** – na ryczałcie odliczysz m.in. wpłaty na IKZE, darowizny, ulgę termomodernizacyjną i rehabilitacyjną. Ulga na internet znika od 2027 r. we wszystkich formach.
-5. **Zła stawka ryczałtu** – stawkę ustala się według rodzaju usługi (PKWiU), nie według kodu PKD. Błąd oznacza zaległość podatkową z odsetkami.
+5. **Zła stawka ryczałtu** – stawkę ustala się według rodzaju usługi (PKWiU), nie według kodu PKD. Błąd oznacza zaległość podatkową z odsetkami. Najem mieszkania poza firmą ma osobne zasady – opisujemy je w poradniku [ryczałt od najmu prywatnego](/poradniki/ryczalt-od-najmu/).
 6. **Składki ZUS** – przy [Małym ZUS Plus](/firma/maly-zus-plus/) składki zależą od dochodu z poprzedniego roku, a ten liczy się inaczej na każdej formie opodatkowania. Zmiana formy może więc zmienić też wysokość składek.
 
 ![Właścicielka kawiarni przy kasie – handel i gastronomia na ryczałcie 3%](../../assets/poradniki/ryczalt-czy-liniowy/sklep.jpg)

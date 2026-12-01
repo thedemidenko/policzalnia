@@ -12,7 +12,7 @@ w_skrocie:
   - "Od <b>8 lipca 2026 r.</b> inspektor pracy może decyzją uznać pozorne B2B za umowę o pracę."
   - "Na B2B tracisz płatny urlop, wynagrodzenie chorobowe od pracodawcy, PPK i ochronę z Kodeksu pracy."
 kalkulatory: [kalkulator-b2b, skladki-zus, ryczalt]
-czytaj_tez: [ryczalt-czy-liniowy, koszt-pracownika]
+czytaj_tez: [ryczalt-czy-liniowy, samochod-w-firmie, dzialalnosc-nierejestrowana]
 okladka: ../../assets/poradniki/etat-na-b2b/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -83,7 +83,7 @@ Dokładne porównanie z Twoimi kosztami, dniami urlopu, chorobową i składką e
 
 ## Co jeśli przechodzisz na B2B u tego samego pracodawcy?
 
-To najczęstszy scenariusz – i najbardziej ograniczony. Jeśli na B2B wykonujesz dla byłego pracodawcy te same czynności co na etacie, przepisy odbierają kilka preferencji:
+To najczęstszy scenariusz – i najbardziej ograniczony. Jeśli na B2B wykonujesz dla byłego pracodawcy te same czynności co na etacie, przepisy odbierają kilka preferencji: Jak to wygląda od strony firmy – ile naprawdę kosztuje etat w porównaniu z B2B – pokazujemy w poradniku [koszt pracownika 2027](/poradniki/koszt-pracownika/).
 
 | Preferencja | Kiedy nie przysługuje? | Podstawa |
 | --- | --- | --- |
@@ -100,8 +100,8 @@ Jeśli po przejściu na B2B pracujesz dla innego klienta albo zakres usług jest
 
 ## Jak przejść z etatu na B2B krok po kroku?
 
-1. **Policz opłacalność** – na realnych liczbach: z urlopem bez faktury, kosztami księgowości i formą opodatkowania, z której naprawdę możesz skorzystać (patrz wyżej).
-2. **Zakończ etat** – za porozumieniem stron albo za wypowiedzeniem. Okres wypowiedzenia zależy od stażu u pracodawcy: 2 tygodnie (do 6 miesięcy), 1 miesiąc (od 6 miesięcy), 3 miesiące (od 3 lat).
+1. **Policz opłacalność** – na realnych liczbach: z urlopem bez faktury, kosztami księgowości i formą opodatkowania, z której naprawdę możesz skorzystać (patrz wyżej). Jeśli najpierw chcesz sprawdzić, czy znajdziesz klientów, przy małych przychodach możesz zacząć od [działalności nierejestrowanej](/poradniki/dzialalnosc-nierejestrowana/) – bez ZUS i wpisu do CEIDG.
+2. **Zakończ etat** – za porozumieniem stron albo za wypowiedzeniem. Okres wypowiedzenia zależy od stażu u pracodawcy: 2 tygodnie (do 6 miesięcy), 1 miesiąc (od 6 miesięcy), 3 miesiące (od 3 lat). Uwaga: po własnym wypowiedzeniu nie przysługuje zasiłek dla bezrobotnych, a po porozumieniu stron – dopiero po 90 dniach ([wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/)).
 3. **Załóż działalność w CEIDG** – wniosek CEIDG-1 jest bezpłatny i składa się go przez internet. Podajesz w nim kody PKD (rodzaje działalności), datę rozpoczęcia, formę opodatkowania i zgłoszenie do ZUS. Wniosek trafia też do urzędu skarbowego i GUS.
 4. **Wybierz formę opodatkowania** – we wniosku CEIDG albo w oświadczeniu do urzędu skarbowego do 20. dnia miesiąca po miesiącu pierwszego przychodu. Bez wyboru obowiązuje skala.
 5. **Zdecyduj o VAT** – do 240 000 zł sprzedaży rocznie (przy starcie w trakcie roku – proporcjonalnie) możesz być zwolniony, ale nie dotyczy to m.in. usług doradczych i prawniczych. Rejestracja to zgłoszenie VAT-R.

@@ -26,9 +26,11 @@ faq:
     odpowiedz: Tak. Przedsiębiorca na własnej działalności może zaliczyć do kosztów diety za własne podróże służbowe do wysokości stawek z rozporządzenia – nadwyżka nie jest kosztem (art. 23 ust. 1 pkt 52 ustawy o PIT). Podróż musi mieć związek z prowadzoną działalnością.
 powiazane:
   - delegacja
+  - kilometrowka
   - dni-robocze
   - nadgodziny
-  - kalkulator-urlopu
+poradniki:
+  - delegacja-zagraniczna
 zrodla:
   - nazwa: Rozporządzenie MPiPS z 29 stycznia 2013 r. w sprawie należności z tytułu podróży służbowej (tekst jednolity Dz.U. 2023 poz. 2190)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002190

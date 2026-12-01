@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Renta wdowia</b> rośnie z 15% do 25% drugiego świadczenia – ZUS przeliczy ją z urzędu."
   - "Nowe kredyty o zmiennej stopie – tylko na <b>POLSTR</b>. Rusza <b>OKI</b> – konto inwestycyjne z podatkiem 0,85% od wartości aktywów zamiast podatku Belki. Wszystkie faktury dla firm – w <b>KSeF</b>."
 kalkulatory: [kalkulator-wynagrodzen, skladki-zus, renta-wdowia]
-czytaj_tez: [placa-minimalna, drugi-prog-podatkowy]
+czytaj_tez: [placa-minimalna, drugi-prog-podatkowy, pit-38]
 okladka: ../../assets/poradniki/zmiany-2027/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -74,7 +74,7 @@ Poniżej szczegóły każdej zmiany – z kwotami i odnośnikami do kalkulatoró
 
 ## Ile wynosi płaca minimalna od stycznia 2027 roku?
 
-Płaca minimalna rośnie z 4806 zł do **4950 zł brutto** (+144 zł), a minimalna stawka godzinowa na zleceniu – z 31,40 zł do **32,30 zł**. Na rękę przy umowie o pracę zostaje **3703,93 zł**, a pracodawcę etat kosztuje 5963,77 zł.
+Płaca minimalna rośnie z 4806 zł do **4950 zł brutto** (+144 zł), a minimalna stawka godzinowa na zleceniu – z 31,40 zł do **32,30 zł**. Na rękę przy umowie o pracę zostaje **3703,93 zł**, a pracodawcę etat kosztuje 5963,77 zł. Pełny koszt etatu przy różnych pensjach pokazujemy w poradniku [koszt pracownika](/poradniki/koszt-pracownika/).
 
 ```widzet
 nazwa: placa-minimalna
@@ -88,7 +88,7 @@ Od płacy minimalnej zależą też m.in. dodatek za pracę w nocy, kwota wolna o
 - **Koniec ulgi na internet.** Od 2027 r. ulga zostaje zlikwidowana. Za 2026 r. można ją jeszcze odliczyć (do 760 zł), a kto zrobi to po raz pierwszy w zeznaniu za 2026 r., odliczy ją także za 2027 r.
 - **Podwójna ulga dla krwiodawców.** Od darowizny krwi w 2027 r. odlicza się podwojoną kwotę rekompensaty za każdy litr.
 - **Twój e-PIT w ustawie o KAS.** Zasady udostępniania i automatycznej akceptacji zeznań przenoszą się do ustawy o Krajowej Administracji Skarbowej. Dla podatnika praktycznie nic się nie zmienia: zeznanie, którego nie zatwierdzi ani nie odrzuci, zostanie zaakceptowane z upływem terminu – 30 kwietnia.
-- **Ulgi zerowego PIT bez zmian** – ulga dla młodych, na powrót, dla rodzin 4+ i dla seniorów, z limitem 85 528 zł.
+- **Ulgi zerowego PIT bez zmian** – [ulga dla młodych](/poradniki/ulga-dla-mlodych/), na powrót, dla rodzin 4+ i dla seniorów, z limitem 85 528 zł.
 
 ## Ile wyniosą składki ZUS przedsiębiorcy w 2027 roku?
 
@@ -141,7 +141,7 @@ Mimo zapowiedzi bez zmian zostają m.in.:
 
 - **skala podatkowa i kwota wolna** – po wecie prezydenta (Sejm może jeszcze odrzucić weto),
 - **oskładkowanie zleceń** – nie ma projektu pełnego ZUS od wszystkich umów,
-- **ulgi zerowego PIT** i **ulga na dzieci**,
+- **ulgi zerowego PIT** i **[ulga na dzieci](/poradniki/ulga-na-dzieci/)**,
 - **stawki kilometrówki** – 1,15 zł i 0,89 zł za km,
 - **dieta w delegacji krajowej** – 45 zł; rozporządzenie podnoszące ją do 60 zł nie zostało jeszcze ogłoszone (stan na 29 listopada 2026 r.).
 

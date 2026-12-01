@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Renta wdowia</b> od 2027 r.: 100% jednego świadczenia i 25% drugiego (w 2026 r. – 15%), do 5935,47 zł brutto."
   - "Wniosek złożony najpóźniej w miesiącu po miesiącu śmierci – renta od dnia śmierci. Później – dopiero od miesiąca złożenia wniosku."
 kalkulatory: [renta-wdowia, waloryzacja-emerytur, emerytura]
-czytaj_tez: [praca-na-emeryturze, zmiany-od-1-stycznia-2027]
+czytaj_tez: [praca-na-emeryturze, zmiany-od-1-stycznia-2027, darowizna-od-rodzicow]
 okladka: ../../assets/poradniki/renta-rodzinna/okladka.jpg
 zdjecia: Freepik
 faq:

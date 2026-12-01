@@ -25,10 +25,14 @@ faq:
   - pytanie: Czy w 2027 roku zmieni się PPK?
     odpowiedz: Zasady wpłat i dopłat zostają bez zmian. Nowelizacja z maja 2026 r. dotyczy tylko procedury wezwań dla firm. Propozycja podwyżki dopłaty rocznej do 360 zł nie weszła do ustawy. W 2027 r. rośnie tylko płaca minimalna, a z nią progi dopłaty i obniżonej wpłaty.
 powiazane:
-  - lokaty
-  - umowa-zlecenie
-  - kalkulator-odsetek
-  - nadplata-kredytu
+  - ike
+  - ikze
+  - emerytura
+  - kalkulator-wynagrodzen
+  - procent-skladany
+poradniki:
+  - rezygnacja-z-ppk-czy-warto
+  - ike-czy-ikze
 zrodla:
   - nazwa: Ustawa o pracowniczych planach kapitałowych – art. 26, 27, 31, 32, 98, 99, 101, 105 (Dz.U. 2026 poz. 192)
     url: https://eli.gov.pl/eli/DU/2026/192/ogl

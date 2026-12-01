@@ -25,10 +25,16 @@ faq:
   - pytanie: Od ilu lat można założyć IKE?
     odpowiedz: Od 16 lat. Górnej granicy wieku nie ma, ale do wypłaty bez podatku trzeba spełnić warunek 5 lat wpłat – osoba, która zaczyna w wieku 58 lat, może wypłacić pieniądze bez podatku najwcześniej po 5 latach kalendarzowych wpłat.
 powiazane:
-  - procent-skladany
+  - ikze
+  - inwestycje
   - obligacje
+  - procent-skladany
   - ppk
   - lokaty
+poradniki:
+  - ike-czy-ikze
+  - pit-38
+  - obligacje-czy-lokata
 zrodla:
   - nazwa: Ustawa o indywidualnych kontach emerytalnych oraz indywidualnych kontach zabezpieczenia emerytalnego – art. 3, 13, 13a, 34, 34a, 37 (Dz.U. 2026 poz. 91)
     url: https://eli.gov.pl/eli/DU/2026/91/ogl

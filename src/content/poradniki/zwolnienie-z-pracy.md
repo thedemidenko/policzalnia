@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Świadectwo pracy</b> – w dniu zakończenia pracy; sprostowanie w ciągu 14 dni. <b>PIT-11</b> – do końca lutego albo w 14 dni na wniosek."
   - "<b>NFZ</b> działa jeszcze 30 dni po końcu umowy. Zwolnienie lekarskie, które zacznie się do 14 dni po odejściu i potrwa co najmniej 30 dni, daje zasiłek chorobowy."
 kalkulatory: [ekwiwalent-za-urlop, odprawa, zasilek-dla-bezrobotnych]
-czytaj_tez: [wypowiedzenie-czy-porozumienie, urlop-czy-ekwiwalent]
+czytaj_tez: [wypowiedzenie-czy-porozumienie, urlop-czy-ekwiwalent, renta-rodzinna]
 okladka: ../../assets/poradniki/zwolnienie-z-pracy/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -127,7 +127,7 @@ W świadectwie są m.in. okres zatrudnienia, wymiar etatu, tryb i podstawa prawn
 
 **NFZ** – prawo do leczenia trwa jeszcze **30 dni** od końca ubezpieczenia (art. 67 ust. 4 ustawy o świadczeniach opieki zdrowotnej). Potem potrzebny jest nowy tytuł: nowa praca, zgłoszenie jako członek rodziny ubezpieczonego (np. przez małżonka) albo **rejestracja w urzędzie pracy** – osoba bezrobotna jest ubezpieczona także wtedy, gdy nie dostaje zasiłku.
 
-**Zasiłek chorobowy po końcu pracy** przysługuje, jeśli niezdolność do pracy powstała **najpóźniej 14 dni** po zakończeniu umowy i trwa bez przerwy **co najmniej 30 dni** (art. 7 ustawy zasiłkowej). Nie przysługuje, gdy masz już nową pracę z ubezpieczeniem chorobowym, prawo do emerytury lub renty albo prawo do zasiłku dla bezrobotnych (art. 13).
+**Zasiłek chorobowy po końcu pracy** przysługuje, jeśli niezdolność do pracy powstała **najpóźniej 14 dni** po zakończeniu umowy i trwa bez przerwy **co najmniej 30 dni** (art. 7 ustawy zasiłkowej). Nie przysługuje, gdy masz już nową pracę z ubezpieczeniem chorobowym, prawo do emerytury lub renty albo prawo do zasiłku dla bezrobotnych (art. 13). Ile wynosi zasiłek chorobowy – 80% czy 100% – wyjaśniamy w poradniku [L4 – 80 czy 100%](/poradniki/l4-80-czy-100/).
 
 **Zasiłek dla bezrobotnych** zależy od sposobu rozstania: po wypowiedzeniu od pracodawcy – od dnia rejestracji, po porozumieniu stron – zwykle po 90 dniach, a po własnym wypowiedzeniu lub zwolnieniu dyscyplinarnym – wcale. Kwotę sprawdzisz w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/).
 

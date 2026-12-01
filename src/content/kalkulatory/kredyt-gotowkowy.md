@@ -23,12 +23,14 @@ faq:
   - pytanie: Co zmieni nowa ustawa o kredycie konsumenckim?
     odpowiedz: Unijna dyrektywa CCD2 miała być stosowana od 20 listopada 2026 r., ale Polska jeszcze jej nie wdrożyła – projekt nowej ustawy przygotowuje Ministerstwo Sprawiedliwości, z planem przyjęcia przez rząd w 2027 r. Do tego czasu obowiązują obecne zasady, w tym limit kosztów i prawo do zwrotu prowizji.
 powiazane:
-  - nadplata-kredytu
-  - kredyt-hipoteczny
   - zdolnosc-kredytowa
   - kalkulator-odsetek
+  - nadplata-kredytu
+  - kredyt-hipoteczny
   - leasing
   - inflacja
+poradniki:
+  - nadplacac-kredyt-czy-inwestowac
 zrodla:
   - nazwa: Ustawa o kredycie konsumenckim – art. 3, 36a, 49, 50, 53, 54 (tekst jednolity Dz.U. 2025 poz. 1362)
     url: https://eli.gov.pl/eli/DU/2025/1362/ogl

@@ -25,8 +25,12 @@ faq:
 powiazane:
   - delegacja
   - dieta-zagraniczna
-  - kalkulator-wynagrodzen
   - leasing
+  - amortyzacja
+  - kalkulator-wynagrodzen
+poradniki:
+  - samochod-w-firmie
+  - delegacja-zagraniczna
 zrodla:
   - nazwa: Rozporządzenie Ministra Infrastruktury z 25 marca 2002 r. w sprawie warunków ustalania oraz sposobu dokonywania zwrotu kosztów używania do celów służbowych samochodów osobowych, motocykli i motorowerów niebędących własnością pracodawcy (Dz.U. 2002 nr 27 poz. 271)
     url: https://eli.gov.pl/eli/DU/2002/271/ogl

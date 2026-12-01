@@ -24,9 +24,13 @@ faq:
     odpowiedz: Tak. Od całej kwoty ZUS potrąca składkę zdrowotną 9% i zaliczkę na podatek 12% pomniejszoną o 300 zł miesięcznie. Renta wdowia 3825 zł brutto to 3321,75 zł na rękę.
 powiazane:
   - emerytura
+  - waloryzacja-emerytur
+  - odprawa
   - kalkulator-wynagrodzen
 poradniki:
+  - renta-rodzinna
   - praca-na-emeryturze
+  - zmiany-od-1-stycznia-2027
 zrodla:
   - nazwa: Ustawa o emeryturach i rentach z FUS – art. 73, 85, 95a (tekst jednolity Dz.U. 2026 poz. 1533)
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl

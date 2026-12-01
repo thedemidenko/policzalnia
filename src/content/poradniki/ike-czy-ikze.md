@@ -11,6 +11,7 @@ w_skrocie:
   - "Na ryczałcie 8,5% i niższym IKZE wychodzi gorzej niż IKE – odliczasz mniej, niż zapłacisz przy wypłacie."
   - "Najczęściej najlepiej: najpierw IKZE do limitu, zwrot podatku na IKE, potem dalsze wpłaty na IKE."
 kalkulatory: [ikze, ike, procent-skladany]
+czytaj_tez: [pit-38, rezygnacja-z-ppk-czy-warto, obligacje-czy-lokata]
 okladka: ../../assets/poradniki/ike-czy-ikze/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -52,7 +53,7 @@ draft: false
 
 ## Czym się różni IKE od IKZE?
 
-Oba konta służą do oszczędzania na emeryturę i oba zwalniają zyski z 19% podatku Belki. Różnią się tym, **kiedy dostajesz korzyść podatkową**: IKZE obniża podatek od razu, IKE – dopiero przy wypłacie.
+Oba konta służą do oszczędzania na emeryturę i oba zwalniają zyski z 19% podatku Belki. Różnią się tym, **kiedy dostajesz korzyść podatkową**: IKZE obniża podatek od razu, IKE – dopiero przy wypłacie. Poza tymi kontami zysk z akcji i ETF trzeba rozliczyć samodzielnie – jak, wyjaśniamy w poradniku [PIT-38 za 2026](/poradniki/pit-38/).
 
 | | IKE | IKZE |
 | --- | --- | --- |

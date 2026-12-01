@@ -26,9 +26,13 @@ powiazane:
   - kalkulator-wynagrodzen
   - skladki-zus
   - ryczalt
+  - skladka-zdrowotna
   - maly-zus-plus
-  - umowa-zlecenie
-  - kalkulator-vat
+  - umowa-o-dzielo
+poradniki:
+  - z-etatu-na-b2b
+  - ryczalt-czy-liniowy
+  - dzialalnosc-nierejestrowana
 zrodla:
   - nazwa: Ustawa o zryczałtowanym podatku dochodowym – art. 8 ust. 2 (były pracodawca), art. 11 ust. 1 i 1a (odliczenia), art. 12 (stawki) (Dz.U. 2025 poz. 843)
     url: https://eli.gov.pl/eli/DU/2025/843/ogl

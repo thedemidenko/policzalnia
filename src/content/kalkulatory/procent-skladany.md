@@ -25,10 +25,16 @@ faq:
   - pytanie: Czy ETF i obligacje działają jak procent składany?
     odpowiedz: Tak, jeśli zyski są reinwestowane – w funduszach i ETF akumulujących zysk nie jest wypłacany, tylko powiększa wartość jednostek. Podatek Belki płacisz dopiero przy sprzedaży, więc pracuje cały zysk. Obligacje oszczędnościowe 10-letnie (EDO) kapitalizują odsetki co roku.
 powiazane:
+  - inwestycje
   - lokaty
+  - obligacje
+  - ike
+  - inflacja
   - ppk
-  - kalkulator-odsetek
-  - nadplata-kredytu
+poradniki:
+  - nadplacac-kredyt-czy-inwestowac
+  - ike-czy-ikze
+  - obligacje-czy-lokata
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 30a (podatek od zysków kapitałowych 19%)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl

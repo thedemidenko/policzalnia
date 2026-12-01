@@ -11,7 +11,7 @@ w_skrocie:
   - "Zwrot po roku przy wyniku funduszu −20% rocznie to nadal ok. <b>2650 zł</b> na rękę przy koszcie 2093 zł."
   - "Stare rezygnacje tracą moc 1 marca 2027 r. Nowa deklaracja działa dopiero złożona od tego dnia."
 kalkulatory: [ppk, ike, ikze, inwestycje]
-czytaj_tez: [ike-czy-ikze, obligacje-czy-lokata]
+czytaj_tez: [ike-czy-ikze, pit-38, obligacje-czy-lokata]
 okladka: ../../assets/poradniki/rezygnacja-z-ppk-czy-warto/okladka.jpg
 zdjecia: Freepik
 faq:

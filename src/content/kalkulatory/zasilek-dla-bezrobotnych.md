@@ -27,6 +27,11 @@ powiazane:
   - odprawa
   - ekwiwalent-za-urlop
   - kalkulator-wynagrodzen
+  - umowa-zlecenie
+poradniki:
+  - wypowiedzenie-czy-porozumienie
+  - zwolnienie-z-pracy
+  - dzialalnosc-nierejestrowana
 zrodla:
   - nazwa: Ustawa z 20 marca 2025 r. o rynku pracy i służbach zatrudnienia – art. 218, 220, 224, 225, 228 (Dz.U. 2025 poz. 620)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000620

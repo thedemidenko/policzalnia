@@ -11,7 +11,7 @@ w_skrocie:
   - "Skorzystasz, jeśli masz do 10 ubezpieczonych, przychód do 2 mln euro, wolny limit pomocy de minimis i nie pracujesz dla byłego pracodawcy. Nie w czasie ulgi na start."
   - "Realnie zyskujesz mniej, bo zwolnionych składek nie odliczysz od podatku: ok. 1820 zł na ryczałcie 12%, ok. 1590 zł na liniowym i ok. 1640 zł na skali."
 kalkulatory: [skladki-zus, maly-zus-plus, ryczalt]
-czytaj_tez: [zaleglosci-w-zus, ryczalt-czy-liniowy]
+czytaj_tez: [zaleglosci-w-zus, dzialalnosc-nierejestrowana, ryczalt-czy-liniowy]
 okladka: ../../assets/poradniki/wakacje-skladkowe/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -76,6 +76,8 @@ Przedsiębiorca prowadzący **działalność gospodarczą wpisaną do CEIDG**, k
 - osoby na **uldze na start** – przez pierwsze 6 miesięcy nie podlegają ubezpieczeniom społecznym, a to warunek wakacji,
 - przedsiębiorcy pracujący też **na etacie** z pensją co najmniej minimalną, którzy z firmy płacą tylko zdrowotną – nie mają od czego dostać zwolnienia,
 - osoby, które w tym roku **już wykorzystały** wakacje.
+
+Przy bardzo małych przychodach zamiast firmy można prowadzić [działalność nierejestrowaną](/poradniki/dzialalnosc-nierejestrowana/) – bez składek ZUS, do 11 137,50 zł przychodu na kwartał w 2027 r.
 
 ## Ile zaoszczędzisz na wakacjach składkowych w 2027 roku?
 

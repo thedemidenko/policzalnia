@@ -24,10 +24,15 @@ faq:
     odpowiedz: Tak, jeśli umowa jest rozwiązywana przed terminem z przyczyn niedotyczących pracownika (np. wypowiedzeniem z powodu likwidacji stanowiska) w firmie zatrudniającej co najmniej 20 osób. Nie przysługuje, gdy umowa po prostu wygasa z upływem czasu, na jaki ją zawarto.
 powiazane:
   - okres-wypowiedzenia
+  - zasilek-dla-bezrobotnych
   - ekwiwalent-za-urlop
+  - staz-pracy
   - emerytura
   - kalkulator-wynagrodzen
-  - staz-pracy
+poradniki:
+  - wypowiedzenie-czy-porozumienie
+  - zwolnienie-z-pracy
+  - praca-na-emeryturze
 zrodla:
   - nazwa: Kodeks pracy – art. 92¹ (odprawa emerytalna i rentowa), art. 93 (odprawa pośmiertna), tekst jednolity Dz.U. 2026 poz. 1245
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl

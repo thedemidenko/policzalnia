@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Odprawa</b> (1–3 pensje, do 74 250 zł w 2027 r.) należy się przy zwolnieniu z przyczyn pracodawcy w firmie od 20 osób – zarówno przy wypowiedzeniu, jak i przy porozumieniu."
   - "Porozumienie opłaca się, gdy masz już nową pracę albo wynegocjujesz dopłatę co najmniej równą pensji za okres wypowiedzenia. Przy ochronie (ciąża, wiek przedemerytalny) zwykle się nie opłaca."
 kalkulatory: [okres-wypowiedzenia, odprawa, zasilek-dla-bezrobotnych]
-czytaj_tez: [urlop-czy-ekwiwalent, umowa-na-czas-okreslony]
+czytaj_tez: [zwolnienie-z-pracy, urlop-czy-ekwiwalent, umowa-na-czas-okreslony]
 okladka: ../../assets/poradniki/wypowiedzenie-czy-porozumienie/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -62,7 +62,7 @@ draft: false
 | ochrona (ciąża, wiek przedemerytalny, L4) | wypowiedzenie zakazane | ochrona nie działa | – |
 | odwołanie do sądu | tak, 21 dni | tylko błąd lub groźba | – |
 
-Okres wypowiedzenia zależy od stażu u danego pracodawcy: **2 tygodnie** (poniżej 6 miesięcy), **1 miesiąc** (od 6 miesięcy do 3 lat) i **3 miesiące** (co najmniej 3 lata). Okres liczony w tygodniach kończy się w sobotę, a w miesiącach – ostatniego dnia miesiąca. Dokładną datę końca umowy policzysz w [kalkulatorze okresu wypowiedzenia](/praca/okres-wypowiedzenia/).
+Okres wypowiedzenia zależy od stażu u danego pracodawcy: **2 tygodnie** (poniżej 6 miesięcy), **1 miesiąc** (od 6 miesięcy do 3 lat) i **3 miesiące** (co najmniej 3 lata). Okres liczony w tygodniach kończy się w sobotę, a w miesiącach – ostatniego dnia miesiąca. Dokładną datę końca umowy policzysz w [kalkulatorze okresu wypowiedzenia](/praca/okres-wypowiedzenia/). Przy umowie na czas określony sprawdź też limit 33 miesięcy i 3 umów w [kalkulatorze umów na czas określony](/praca/umowy-na-czas-okreslony/).
 
 ## Jak sposób odejścia wpływa na zasiłek dla bezrobotnych?
 
@@ -119,7 +119,7 @@ nazwa: wypowiedzenie-czy-porozumienie
 
 ## Kiedy lepiej nie zgadzać się na porozumienie stron?
 
-- **Masz ochronę przed zwolnieniem** – w ciąży, na urlopie macierzyńskim lub rodzicielskim, na 4 lata przed wiekiem emerytalnym (art. 39), na zwolnieniu lekarskim lub urlopie (art. 41). Pracodawca nie może wtedy wypowiedzieć umowy, ale porozumienie jest dozwolone – podpisując je, rezygnujesz z ochrony.
+- **Masz ochronę przed zwolnieniem** – w ciąży, na [urlopie macierzyńskim](/praca/urlop-macierzynski/) lub rodzicielskim, na 4 lata przed wiekiem emerytalnym (art. 39), na zwolnieniu lekarskim lub urlopie (art. 41). Pracodawca nie może wtedy wypowiedzieć umowy, ale porozumienie jest dozwolone – podpisując je, rezygnujesz z ochrony.
 - **Planujesz zasiłek**, a powodem rozstania nie jest redukcja, likwidacja ani upadłość – porozumienie oznacza 90 dni bez zasiłku.
 - **Uważasz, że zwolnienie jest nieuzasadnione** – od wypowiedzenia można się odwołać do sądu pracy w ciągu 21 dni (art. 264) i żądać przywrócenia do pracy lub odszkodowania. Od porozumienia – tylko gdy podpisano je pod wpływem błędu lub groźby.
 - **Pracodawca zwalnia z obowiązku pracy** – przy wypowiedzeniu może zwolnić Cię ze świadczenia pracy z zachowaniem pensji (art. 36²), co daje czas na szukanie pracy.

@@ -27,10 +27,14 @@ faq:
   - pytanie: Czy w działalności gospodarczej przysługuje zasiłek macierzyński?
     odpowiedz: Tak, jeśli płacisz dobrowolną składkę chorobową. Zasiłek macierzyński nie ma okresu wyczekiwania – przysługuje także po krótkim ubezpieczeniu, ale wtedy podstawę liczy się według specjalnego wzoru z najniższej podstawy i kwoty zadeklarowanej.
 powiazane:
-  - kalkulator-urlopu
   - zwolnienie-lekarskie
+  - kalkulator-urlopu
   - kalkulator-wynagrodzen
   - staz-pracy
+  - ekwiwalent-za-urlop
+poradniki:
+  - l4-80-czy-100
+  - ulga-na-dzieci
 zrodla:
   - nazwa: Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 29–31, 36, 48–48a (tekst jednolity Dz.U. 2026 poz. 854)
     url: https://eli.gov.pl/eli/DU/2026/854/ogl

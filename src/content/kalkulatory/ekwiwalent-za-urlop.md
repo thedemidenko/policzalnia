@@ -26,9 +26,15 @@ faq:
     odpowiedz: Przy odejściu w trakcie roku może się okazać, że wykorzystany urlop przekracza urlop proporcjonalny. Pracodawca nie może za to potrącić pieniędzy z pensji – nadwyżka przepada na jego niekorzyść.
 powiazane:
   - kalkulator-urlopu
+  - okres-wypowiedzenia
+  - odprawa
+  - zasilek-dla-bezrobotnych
   - staz-pracy
   - kalkulator-wynagrodzen
-  - dni-robocze
+poradniki:
+  - urlop-czy-ekwiwalent
+  - zwolnienie-z-pracy
+  - wypowiedzenie-czy-porozumienie
 zrodla:
   - nazwa: Kodeks pracy, art. 171 i 291 (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141

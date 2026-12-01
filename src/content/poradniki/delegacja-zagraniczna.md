@@ -11,7 +11,7 @@ w_skrocie:
   - "Zaliczkę wypłaca się w walucie. Rozliczenie składa się w ciągu <b>14 dni</b> od powrotu."
   - "W UE warto mieć zaświadczenie A1 z ZUS. Bez zgody nie można wysłać w delegację osoby w ciąży ani rodzica dziecka do 8 lat."
 kalkulatory: [dieta-zagraniczna, delegacja, nadgodziny]
-czytaj_tez: []
+czytaj_tez: [samochod-w-firmie, koszt-pracownika, placa-minimalna]
 okladka: ../../assets/poradniki/delegacja-zagraniczna/okladka.jpg
 zdjecia: Freepik
 faq:

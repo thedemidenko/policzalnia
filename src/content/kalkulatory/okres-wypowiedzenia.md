@@ -23,11 +23,16 @@ faq:
   - pytanie: Ile dni wolnych na szukanie pracy przysługuje w okresie wypowiedzenia?
     odpowiedz: Przy wypowiedzeniu przez pracodawcę 2 dni robocze przy 2-tygodniowym i miesięcznym okresie wypowiedzenia i 3 dni robocze przy 3-miesięcznym – z zachowaniem wynagrodzenia (art. 37 KP). Pracownik, który sam wypowiada umowę, ich nie dostaje.
 powiazane:
+  - odprawa
+  - zasilek-dla-bezrobotnych
   - umowy-na-czas-okreslony
-  - kalkulator-urlopu
   - ekwiwalent-za-urlop
   - staz-pracy
   - dni-robocze
+poradniki:
+  - wypowiedzenie-czy-porozumienie
+  - zwolnienie-z-pracy
+  - umowa-na-czas-okreslony
 zrodla:
   - nazwa: Kodeks pracy – art. 30, 34, 36, 36¹, 36², 37, 41, 167¹ (tekst jednolity Dz.U. 2026 poz. 1245)
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl

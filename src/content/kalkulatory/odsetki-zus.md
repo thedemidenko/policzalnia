@@ -26,9 +26,12 @@ faq:
     odpowiedz: Należności z tytułu składek, w tym odsetki, przedawniają się po 5 latach od dnia, w którym stały się wymagalne (art. 24 ust. 4 ustawy o systemie ubezpieczeń społecznych). Bieg przedawnienia zawiesza się m.in. na czas układu ratalnego, egzekucji i postępowania przed ZUS.
 powiazane:
   - odsetki-podatkowe
+  - skladki-zus
+  - maly-zus-plus
   - kalkulator-odsetek
-  - kalkulator-vat
-  - dni-robocze
+poradniki:
+  - zaleglosci-w-zus
+  - wakacje-skladkowe
 zrodla:
   - nazwa: Ustawa o systemie ubezpieczeń społecznych, art. 23, 24, 28, 29, 31, 47 (tekst jednolity Dz.U. 2026 poz. 1474)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19981370887

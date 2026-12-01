@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Małżonkowie</b> we wspólności majątkowej rozliczają najem po połowie – każde ma własny próg 100 000 zł. Rozliczenie przez jedno z nich (oświadczenie) daje próg 200 000 zł i ten sam podatek."
   - "Kaucja nie jest przychodem, dopóki nie zostanie zatrzymana. Media rozliczane według zużycia bez marży – według NSA też nie, choć urzędy skarbowe bywają innego zdania."
 kalkulatory: [ryczalt, kredyt-hipoteczny, podatek-od-sprzedazy-mieszkania]
-czytaj_tez: [darowizna-od-rodzicow, nadplacac-kredyt-czy-inwestowac]
+czytaj_tez: [sprzedaz-mieszkania-przed-5-latami, ryczalt-czy-liniowy, darowizna-od-rodzicow]
 okladka: ../../assets/poradniki/ryczalt-od-najmu/okladka.jpg
 zdjecia: Freepik
 faq:

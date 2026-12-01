@@ -26,9 +26,15 @@ faq:
     odpowiedz: Raz w roku, na początku każdego rocznego okresu odsetkowego. Przyjmuje się inflację ogłoszoną przez GUS w miesiącu przed rozpoczęciem okresu – czyli z poprzedniego miesiąca. Jeśli inflacja byłaby ujemna, liczy się sama marża.
 powiazane:
   - lokaty
+  - inflacja
+  - ike
+  - inwestycje
   - procent-skladany
-  - ppk
-  - kalkulator-odsetek
+  - ikze
+poradniki:
+  - obligacje-czy-lokata
+  - ike-czy-ikze
+  - pit-38
 zrodla:
   - nazwa: obligacjeskarbowe.pl – oferta i listy emisyjne Ministerstwa Finansów
     url: https://www.obligacjeskarbowe.pl/

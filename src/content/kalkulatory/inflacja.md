@@ -27,8 +27,13 @@ faq:
 powiazane:
   - obligacje
   - lokaty
+  - inwestycje
   - procent-skladany
   - ike
+  - waloryzacja-emerytur
+poradniki:
+  - obligacje-czy-lokata
+  - nadplacac-kredyt-czy-inwestowac
 zrodla:
   - nazwa: GUS – wskaźniki cen towarów i usług konsumpcyjnych (roczne od 1950 r., miesięczne od 1982 r.)
     url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/

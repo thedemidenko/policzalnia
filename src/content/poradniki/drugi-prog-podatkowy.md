@@ -12,7 +12,7 @@ w_skrocie:
   - "Reforma z 24% od 130 000 do 150 000 zł została <b>zawetowana 27 listopada 2026 r.</b> Dałaby najwyżej 3600 zł rocznie."
   - "Najwięcej da <b>wspólne rozliczenie z małżonkiem</b> o niższych dochodach – nawet 27 600 zł rocznie. Wpłata na IKZE obniża podatek o 3852,67 zł."
 kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, ikze]
-czytaj_tez: [ike-czy-ikze, ryczalt-czy-liniowy]
+czytaj_tez: [zwrot-podatku, ike-czy-ikze, ryczalt-czy-liniowy]
 okladka: ../../assets/poradniki/drugi-prog/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -167,7 +167,7 @@ Pieniądze zostają na Twoim koncie emerytalnym, a przy wypłacie po 65. roku ż
 - **Ulgi zerowego PIT** – osoby przed 26. urodzinami, rodzice co najmniej czworga dzieci, osoby wracające z zagranicy i pracujący seniorzy nie płacą podatku od przychodu do 85 528 zł rocznie.
 - **Darowizny** (do 6% dochodu), **ulga rehabilitacyjna**, **składki na związki zawodowe** – mniejsze kwoty, ale też odliczane od dochodu.
 
-Uwaga na ulgę na dzieci: przy **jednym dziecku** przysługuje ona tylko wtedy, gdy łączny dochód małżonków nie przekroczy 112 000 zł (samotnego rodzica – również 112 000 zł, osoby bez małżonka – 56 000 zł). Przy dwojgu i więcej dzieci limitu nie ma.
+Uwaga na ulgę na dzieci: przy **jednym dziecku** przysługuje ona tylko wtedy, gdy łączny dochód małżonków nie przekroczy 112 000 zł (samotnego rodzica – również 112 000 zł, osoby bez małżonka – 56 000 zł). Przy dwojgu i więcej dzieci limitu nie ma. Szczegóły i limity dochodu – w poradniku [ulga na dzieci za 2026](/poradniki/ulga-na-dzieci/).
 
 ### Czy na działalności lepszy jest podatek liniowy?
 

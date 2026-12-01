@@ -23,9 +23,13 @@ faq:
   - pytanie: Co grozi za niezgłoszoną darowiznę?
     odpowiedz: Jeśli darowizna wyjdzie na jaw dopiero w czasie kontroli albo postępowania podatkowego (np. gdy tłumaczysz nią pochodzenie pieniędzy), a podatek nie był zapłacony, płaci się 20% od całej wartości – bez kwoty wolnej i bez zwolnienia dla rodziny.
 powiazane:
-  - wspolne-rozliczenie
-  - kalkulator-odsetek
+  - podatek-od-sprzedazy-mieszkania
+  - kredyt-hipoteczny
   - odsetki-podatkowe
+  - wspolne-rozliczenie
+poradniki:
+  - darowizna-od-rodzicow
+  - sprzedaz-mieszkania-przed-5-latami
 zrodla:
   - nazwa: Ustawa o podatku od spadków i darowizn – art. 4a, 9, 14, 15, 16, 17a (tekst jednolity Dz.U. 2026 poz. 478)
     url: https://eli.gov.pl/eli/DU/2026/478/ogl

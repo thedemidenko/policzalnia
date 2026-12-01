@@ -12,7 +12,7 @@ w_skrocie:
   - "Stała stopa opłaci się, jeśli POLSTR przez 5 lat będzie średnio wyższy o ok. <b>0,8 pkt proc.</b> niż dziś. Gdy stopy nie zmienią się, zmienna oszczędzi ok. 20 000 zł."
   - "Stała stopa daje pewność raty, ale wcześniejsza spłata w okresie stałej stopy może kosztować więcej."
 kalkulatory: [kredyt-hipoteczny, zdolnosc-kredytowa, nadplata-kredytu]
-czytaj_tez: [nadplacac-kredyt-czy-inwestowac]
+czytaj_tez: [nadplacac-kredyt-czy-inwestowac, sprzedaz-mieszkania-przed-5-latami, zmiany-od-1-stycznia-2027]
 okladka: ../../assets/poradniki/stala-czy-zmienna/okladka.jpg
 zdjecia: Freepik
 faq:

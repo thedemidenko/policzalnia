@@ -29,7 +29,11 @@ faq:
 powiazane:
   - odsetki-podatkowe
   - odsetki-zus
-  - kalkulator-vat
+  - kredyt-gotowkowy
+  - lokaty
+  - procent-skladany
+poradniki:
+  - zaleglosci-w-zus
 zrodla:
   - nazwa: Kodeks cywilny, art. 359 i 481–482 (ISAP)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19640160093

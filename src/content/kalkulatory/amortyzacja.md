@@ -24,7 +24,13 @@ powiazane:
   - leasing
   - kalkulator-b2b
   - ryczalt
+  - kilometrowka
   - skladki-zus
+  - kalkulator-vat
+poradniki:
+  - samochod-w-firmie
+  - ryczalt-czy-liniowy
+  - z-etatu-na-b2b
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 22a–22o, art. 23 ust. 1 pkt 4, załącznik nr 1 (Wykaz rocznych stawek amortyzacyjnych), Dz.U. 2026 poz. 592
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
@@ -101,4 +107,4 @@ Odpisy od samochodu osobowego są kosztem podatkowym tylko w części, która od
 | emisja CO₂ poniżej 50 g/km (np. hybryda plug-in) | 150 000 zł |
 | emisja CO₂ 50 g/km i więcej (spalinowy, zwykła hybryda) | 100 000 zł |
 
-Przykład: auto spalinowe za 200 000 zł netto – odpis roczny 40 000 zł, ale kosztem jest tylko połowa, czyli 20 000 zł (100 000 / 200 000). Emisję CO₂ sprawdza się w centralnej ewidencji pojazdów. Samochód osobowy można amortyzować tylko liniowo. Porównanie z leasingiem znajdziesz w [kalkulatorze leasingu](/kredyty/leasing/).
+Przykład: auto spalinowe za 200 000 zł netto – odpis roczny 40 000 zł, ale kosztem jest tylko połowa, czyli 20 000 zł (100 000 / 200 000). Emisję CO₂ sprawdza się w centralnej ewidencji pojazdów. Samochód osobowy można amortyzować tylko liniowo. Porównanie z leasingiem znajdziesz w [kalkulatorze leasingu](/kredyty/leasing/). Wszystkie zasady – VAT, 75% wydatków, leasing czy zakup i sprzedaż auta – zebraliśmy w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/).

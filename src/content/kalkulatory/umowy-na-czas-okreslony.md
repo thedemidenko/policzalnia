@@ -25,10 +25,14 @@ faq:
   - pytanie: Kiedy umowa na czas określony może trwać dłużej niż 33 miesiące?
     odpowiedz: Gdy jest zawarta na zastępstwo nieobecnego pracownika, do pracy sezonowej lub dorywczej, na czas kadencji albo z obiektywnych przyczyn leżących po stronie pracodawcy – w tym ostatnim przypadku pracodawca musi w ciągu 5 dni roboczych zawiadomić inspektora pracy.
 powiazane:
+  - okres-wypowiedzenia
   - staz-pracy
+  - odprawa
   - kalkulator-urlopu
   - ekwiwalent-za-urlop
-  - dni-robocze
+poradniki:
+  - umowa-na-czas-okreslony
+  - wypowiedzenie-czy-porozumienie
 zrodla:
   - nazwa: Kodeks pracy – art. 25, 25¹, 30, 34, 36, 177 (Dz.U. 2025 poz. 277 z późn. zm.)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141

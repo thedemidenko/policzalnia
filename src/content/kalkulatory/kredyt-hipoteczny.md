@@ -25,12 +25,16 @@ faq:
   - pytanie: Co to jest RRSO kredytu hipotecznego?
     odpowiedz: Rzeczywista roczna stopa oprocentowania – całkowity koszt kredytu (odsetki, prowizja, ubezpieczenia) wyrażony jako procent w skali roku. Przy 5,28% oprocentowania bez prowizji RRSO wynosi 5,41%, a z prowizją 2% – 5,63%. Porównując oferty, patrz na RRSO, a nie tylko na oprocentowanie.
 powiazane:
+  - zdolnosc-kredytowa
   - nadplata-kredytu
-  - leasing
+  - podatek-od-sprzedazy-mieszkania
+  - kredyt-gotowkowy
   - inflacja
   - lokaty
-  - kalkulator-odsetek
-  - procent-skladany
+poradniki:
+  - stala-czy-zmienna-stopa
+  - nadplacac-kredyt-czy-inwestowac
+  - sprzedaz-mieszkania-przed-5-latami
 zrodla:
   - nazwa: Ustawa o kredycie hipotecznym oraz o nadzorze nad pośrednikami kredytu hipotecznego i agentami – art. 39, 40 (tekst jednolity Dz.U. 2025 poz. 720)
     url: https://eli.gov.pl/eli/DU/2025/720/ogl

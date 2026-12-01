@@ -12,7 +12,7 @@ w_skrocie:
   - "Jeśli nic nie zrobisz, e-Urząd Skarbowy zaakceptuje Twoje zeznanie automatycznie <b>30 kwietnia 2027 r.</b> – ale tylko z ulgami, o których wie."
   - "Spóźniony zwrot jest oprocentowany jak zaległość podatkowa."
 kalkulatory: [wspolne-rozliczenie, ikze, kalkulator-wynagrodzen]
-czytaj_tez: [ulga-na-dzieci, ulga-dla-mlodych]
+czytaj_tez: [ulga-na-dzieci, ulga-dla-mlodych, pit-38]
 okladka: ../../assets/poradniki/zwrot-podatku/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -120,7 +120,7 @@ Za 2026 r. – tak, jeśli płacisz za internet i ulga nie była wcześniej odli
 - **Ulga termomodernizacyjna** – wydatki właściciela domu jednorodzinnego na ocieplenie, wymianę okien czy pompę ciepła, do 53 000 zł.
 - **Składki na związki zawodowe** – do 840 zł rocznie.
 
-Honorowi dawcy krwi odliczają w 2026 r. kwotę rekompensaty za każdy oddany litr. Od 2027 r. odliczenie się podwaja – ale dotyczy dopiero krwi oddanej w 2027 r.
+Honorowi dawcy krwi odliczają w 2026 r. kwotę rekompensaty za każdy oddany litr. Od 2027 r. odliczenie się podwaja – ale dotyczy dopiero krwi oddanej w 2027 r. Zysk z akcji, ETF i kryptowalut rozlicza się osobno, w [PIT-38](/poradniki/pit-38/) – nie wpływa na zwrot z PIT-37.
 
 ![Mężczyzna sprawdza w telefonie, czy przyszedł zwrot podatku](../../assets/poradniki/zwrot-podatku/bank.jpg)
 

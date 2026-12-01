@@ -12,7 +12,7 @@ w_skrocie:
   - "Dorosłe dziecko się liczy, jeśli uczy się do 25 lat i zarobiło najwyżej <b>23 741,88 zł</b> (12 rent socjalnych) – albo pobiera zasiłek pielęgnacyjny lub rentę socjalną."
   - "Ulgę rozliczasz w zeznaniu od <b>15 lutego do 30 kwietnia 2027 r.</b> Zwrot przy rozliczeniu przez internet – do 45 dni."
 kalkulatory: [wspolne-rozliczenie, kalkulator-wynagrodzen]
-czytaj_tez: [ulga-dla-mlodych, drugi-prog-podatkowy]
+czytaj_tez: [zwrot-podatku, ulga-dla-mlodych, drugi-prog-podatkowy]
 okladka: ../../assets/poradniki/ulga-na-dzieci/okladka.jpg
 zdjecia: Freepik
 faq:

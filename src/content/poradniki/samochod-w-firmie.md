@@ -12,7 +12,7 @@ w_skrocie:
   - "Ciężarówki i vany N1 z jednym rzędem siedzeń i przegrodą (potwierdzone badaniem technicznym) – bez limitu i ze 100% VAT."
   - "Sprzedaż auta wycofanego z firmy lub prywatnie wykupionego z leasingu przed upływem <b>6 lat</b> to przychód z działalności."
 kalkulatory: [leasing, amortyzacja, kilometrowka]
-czytaj_tez: [z-etatu-na-b2b, ryczalt-czy-liniowy]
+czytaj_tez: [ryczalt-czy-liniowy, z-etatu-na-b2b, delegacja-zagraniczna]
 okladka: ../../assets/poradniki/samochod-w-firmie/okladka.jpg
 zdjecia: Freepik
 faq:

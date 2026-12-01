@@ -25,10 +25,15 @@ faq:
   - pytanie: Do kiedy trzeba zgłosić Mały ZUS Plus?
     odpowiedz: Do 31 stycznia – na formularzu ZUS ZUA lub ZZA z kodem tytułu ubezpieczenia 05 90 (albo 05 92). Przy rozpoczęciu lub wznowieniu działalności w trakcie roku – w ciągu 7 dni. Spóźnione zgłoszenie oznacza utratę ulgi do końca roku. W dokumencie rozliczeniowym za styczeń podajesz też przychód, dochód i formę opodatkowania z poprzedniego roku.
 powiazane:
+  - skladki-zus
+  - skladka-zdrowotna
+  - ryczalt
+  - kalkulator-b2b
   - odsetki-zus
-  - kalkulator-vat
-  - odsetki-podatkowe
-  - umowa-zlecenie
+poradniki:
+  - zaleglosci-w-zus
+  - wakacje-skladkowe
+  - dzialalnosc-nierejestrowana
 zrodla:
   - nazwa: Ustawa o systemie ubezpieczeń społecznych – art. 18c (tekst jednolity Dz.U. 2026 poz. 1474)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19981370887

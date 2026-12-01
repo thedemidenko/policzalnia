@@ -25,10 +25,16 @@ faq:
   - pytanie: Czy nadpłata kredytu wpływa na BIK i zdolność kredytową?
     odpowiedz: Nadpłata nie pogarsza historii w BIK – terminowa spłata, także przed czasem, jest oceniana pozytywnie. Niższa rata albo mniejszy kapitał do spłaty poprawiają też zdolność kredytową przy kolejnym kredycie.
 powiazane:
-  - leasing
+  - kredyt-hipoteczny
+  - zdolnosc-kredytowa
+  - inwestycje
   - lokaty
+  - inflacja
   - kalkulator-odsetek
-  - odsetki-podatkowe
+poradniki:
+  - nadplacac-kredyt-czy-inwestowac
+  - stala-czy-zmienna-stopa
+  - sprzedaz-mieszkania-przed-5-latami
 zrodla:
   - nazwa: Ustawa o kredycie hipotecznym oraz o nadzorze nad pośrednikami kredytu hipotecznego i agentami – art. 39–40 (Dz.U. 2025 poz. 720)
     url: https://eli.gov.pl/eli/DU/2025/720/ogl

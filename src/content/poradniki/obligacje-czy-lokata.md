@@ -11,7 +11,7 @@ w_skrocie:
   - "Przeciętna lokata (2,94% wg NBP) przegrywa z inflacją – realnie tracisz pieniądze."
   - "Obligacje gwarantuje Skarb Państwa bez limitu, lokaty – BFG do 100 000 euro w jednym banku."
 kalkulatory: [obligacje, lokaty, inflacja]
-czytaj_tez: [ike-czy-ikze]
+czytaj_tez: [pit-38, ike-czy-ikze, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/obligacje-czy-lokata/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -206,7 +206,7 @@ Przykład: 10 000 zł w EDO oddane po roku to 100 obligacji × 3 zł = 300 zł o
 
 ## Jak opodatkowane są odsetki z lokat i obligacji?
 
-Od odsetek z lokaty i z obligacji płacisz **19% podatku Belki**, ale nie musisz go sam rozliczać. Bank pobiera podatek przy kapitalizacji lub wypłacie odsetek z lokaty, a przy obligacjach – bank prowadzący rachunek rejestrowy przy wypłacie odsetek lub wykupie. Tych dochodów **nie wykazujesz w zeznaniu PIT**.
+Od odsetek z lokaty i z obligacji płacisz **19% podatku Belki**, ale nie musisz go sam rozliczać. Bank pobiera podatek przy kapitalizacji lub wypłacie odsetek z lokaty, a przy obligacjach – bank prowadzący rachunek rejestrowy przy wypłacie odsetek lub wykupie. Tych dochodów **nie wykazujesz w zeznaniu PIT**. Inaczej jest z akcjami, ETF i kryptowalutami – te rozlicza się samodzielnie w [PIT-38](/poradniki/pit-38/).
 
 Podatek zaokrągla się do pełnych groszy w górę od każdej wypłaty odsetek – dlatego przy małych kwotach lokata z kapitalizacją dzienną nie omija podatku, jak twierdzą niektóre reklamy. Bez podatku Belki można oszczędzać tylko na IKE, IKZE i – od 2027 r. – na OKI.
 

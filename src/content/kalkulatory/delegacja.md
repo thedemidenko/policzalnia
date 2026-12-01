@@ -26,9 +26,13 @@ faq:
     odpowiedz: Nie. Pracodawca spoza budżetówki może ustalić własne zasady w regulaminie, układzie zbiorowym lub umowie, ale dieta nie może być niższa niż 45 zł. Jeśli firma nie ma własnych zasad, stosuje się rozporządzenie dla sfery budżetowej.
 powiazane:
   - dieta-zagraniczna
-  - kalkulator-urlopu
+  - kilometrowka
   - nadgodziny
-  - leasing
+  - dni-robocze
+  - kalkulator-wynagrodzen
+poradniki:
+  - delegacja-zagraniczna
+  - samochod-w-firmie
 zrodla:
   - nazwa: Rozporządzenie MPiPS z 29 stycznia 2013 r. w sprawie należności z tytułu podróży służbowej (Dz.U. 2013 poz. 167)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20130000167

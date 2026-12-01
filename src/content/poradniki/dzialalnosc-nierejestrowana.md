@@ -12,7 +12,7 @@ w_skrocie:
   - "Po przekroczeniu limitu działalność staje się firmą od dnia przekroczenia – wniosek do <b>CEIDG w ciągu 7 dni</b>."
   - "Od 2027 r. faktury dla firm – tylko w <b>KSeF</b>. Kasa fiskalna – po przekroczeniu 20 000 zł sprzedaży dla osób prywatnych, a w niektórych usługach (np. fryzjerskie, kosmetyczne) od pierwszej sprzedaży."
 kalkulatory: [skladki-zus, kalkulator-b2b, ryczalt]
-czytaj_tez: [z-etatu-na-b2b, ryczalt-czy-liniowy]
+czytaj_tez: [z-etatu-na-b2b, ryczalt-czy-liniowy, wakacje-skladkowe]
 okladka: ../../assets/poradniki/dzialalnosc-nierejestrowana/okladka.jpg
 zdjecia: Freepik
 faq:

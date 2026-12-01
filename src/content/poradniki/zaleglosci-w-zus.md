@@ -11,7 +11,7 @@ w_skrocie:
   - "Przedsiębiorca z długiem powyżej 48,06 zł nie dostanie zasiłku chorobowego ani macierzyńskiego, dopóki nie spłaci całości – a po 6 miesiącach traci do niego prawo."
   - "Składki przedawniają się po 5 latach, ale układ ratalny i egzekucja zawieszają ten termin. Umorzenie jest możliwe, ale rzadkie."
 kalkulatory: [odsetki-zus, maly-zus-plus, odsetki-podatkowe]
-czytaj_tez: []
+czytaj_tez: [wakacje-skladkowe, ryczalt-czy-liniowy, dzialalnosc-nierejestrowana]
 okladka: ../../assets/poradniki/zaleglosci-w-zus/okladka.jpg
 zdjecia: Freepik
 faq:

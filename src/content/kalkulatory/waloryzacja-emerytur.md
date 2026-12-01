@@ -23,9 +23,13 @@ faq:
 powiazane:
   - emerytura
   - renta-wdowia
-  - zasilek-dla-bezrobotnych
+  - inflacja
+  - ikze
+  - ike
 poradniki:
   - praca-na-emeryturze
+  - renta-rodzinna
+  - zmiany-od-1-stycznia-2027
 zrodla:
   - nazwa: Ustawa o emeryturach i rentach z FUS – art. 85, 88–94 (tekst jednolity Dz.U. 2026 poz. 1533)
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl

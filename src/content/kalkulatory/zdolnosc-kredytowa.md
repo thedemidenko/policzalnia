@@ -24,10 +24,13 @@ faq:
     odpowiedz: Zwykle 20% ceny nieruchomości. Przy wkładzie 10–20% bank wymaga dodatkowego zabezpieczenia, najczęściej ubezpieczenia niskiego wkładu. Zdolność 556 tys. zł pozwala przy wkładzie 20% kupić mieszkanie za ok. 695 tys. zł.
 powiazane:
   - kredyt-hipoteczny
+  - kredyt-gotowkowy
   - nadplata-kredytu
   - kalkulator-wynagrodzen
   - inflacja
-  - lokaty
+poradniki:
+  - stala-czy-zmienna-stopa
+  - nadplacac-kredyt-czy-inwestowac
 zrodla:
   - nazwa: KNF – Rekomendacja S dotycząca dobrych praktyk w zakresie zarządzania ekspozycjami kredytowymi zabezpieczonymi hipotecznie (nowelizacja z czerwca 2023 r., uchwała KNF nr 242/2023) – rekomendacje 7, 9.3, 15.5 i bufor stopy
     url: https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf

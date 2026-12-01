@@ -27,6 +27,9 @@ powiazane:
   - kalkulator-wynagrodzen
   - kalkulator-b2b
   - kalkulator-vat
+poradniki:
+  - z-etatu-na-b2b
+  - dzialalnosc-nierejestrowana
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 13 pkt 8, 21 ust. 1 pkt 148, 22 ust. 9 i 9a, 30 ust. 1 pkt 5a, 41 (tekst jednolity Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl

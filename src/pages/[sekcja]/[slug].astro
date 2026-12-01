@@ -31,7 +31,11 @@ const wszystkie = await getCollection('kalkulatory', (e) => !e.data.draft && e.d
 const reczne = d.powiazane.map((s) => wszystkie.find((e) => e.data.slug === s)).filter((e) => !!e);
 const zDzialu = wszystkie.filter((e) => e.data.sekcja === d.sekcja && !reczne.includes(e));
 const powiazane = [...reczne, ...zDzialu].slice(0, 6);
-const poradniki = (await getCollection('poradniki', (p) => !p.data.draft)).filter((p) => d.poradniki.includes(p.data.slug) || p.data.kalkulatory.includes(d.slug)).slice(0, 3);
+// Poradniki: najpierw wskazane ręcznie (w tej kolejności), potem te, dla których to główny kalkulator, potem pozostałe.
+const wszystkiePor = (await getCollection('poradniki', (p) => !p.data.draft)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
+const reczneP = d.poradniki.map((s) => wszystkiePor.find((p) => p.data.slug === s)).filter((p) => !!p);
+const autoP = wszystkiePor.filter((p) => !reczneP.includes(p) && p.data.kalkulatory.includes(d.slug)).sort((a, b) => +(b.data.kalkulatory[0] === d.slug) - +(a.data.kalkulatory[0] === d.slug));
+const poradniki = [...reczneP, ...autoP].slice(0, 3);
 
 const schema = graf(
   breadcrumbs(sciezka),
