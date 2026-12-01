@@ -29,12 +29,12 @@ faq:
   - pytanie: Czy zmiany w PIT od 2027 roku zmienią moją pensję netto?
     odpowiedz: Nie. Prezydent zawetował 27 listopada 2026 r. ustawę, która podnosiła próg do 130 000 zł i dodawała stawkę 24%. W 2027 r. zostaje skala 12% i 32% z progiem 120 000 zł oraz kwota zmniejszająca podatek 300 zł miesięcznie. Pensja netto zmieni się głównie przez nowy limit składek ZUS i wyższą płacę minimalną.
 powiazane:
+  - kalkulator-zwrotu-podatku
   - umowa-zlecenie
   - umowa-o-dzielo
   - kalkulator-b2b
   - nadgodziny
   - zwolnienie-lekarskie
-  - wspolne-rozliczenie
 poradniki:
   - placa-minimalna
   - drugi-prog-podatkowy

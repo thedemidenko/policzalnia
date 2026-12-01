@@ -23,12 +23,12 @@ faq:
   - pytanie: Gdzie sprawdzić stan konta w ZUS?
     odpowiedz: W eZUS (dawniej PUE ZUS) – po zalogowaniu znajdziesz informację o stanie konta z sumą składek na koncie i subkoncie oraz kapitałem początkowym. Wpisz tę kwotę w kalkulatorze, a prognoza będzie dokładniejsza.
 powiazane:
+  - kalkulator-zwrotu-podatku
   - waloryzacja-emerytur
   - renta-wdowia
   - ikze
   - ike
   - ppk
-  - procent-skladany
 poradniki:
   - praca-na-emeryturze
   - renta-rodzinna

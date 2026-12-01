@@ -25,12 +25,12 @@ faq:
   - pytanie: Co jeśli wpłacę więcej niż limit IKZE?
     odpowiedz: Nadwyżki nie odliczysz od podatku, a instytucja prowadząca IKZE powinna ją zwrócić (zasady są w umowie). Limit jest roczny i nie przechodzi na kolejne lata.
 powiazane:
+  - kalkulator-zwrotu-podatku
   - ike
   - ppk
   - inwestycje
   - wspolne-rozliczenie
   - procent-skladany
-  - emerytura
 poradniki:
   - ike-czy-ikze
   - pit-38

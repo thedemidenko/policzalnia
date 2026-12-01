@@ -25,6 +25,7 @@ faq:
   - pytanie: Czy zmiany w PIT w 2027 roku wpływają na zlecenie?
     odpowiedz: Na miesięczną wypłatę nie – zleceniodawca zawsze pobiera zaliczkę 12%. Skala też się nie zmienia – prezydent zawetował 27 listopada 2026 r. ustawę z nowymi progami, więc w 2027 r. zostaje 12% i 32% z progiem 120 000 zł.
 powiazane:
+  - kalkulator-zwrotu-podatku
   - umowa-o-dzielo
   - kalkulator-wynagrodzen
   - kalkulator-b2b

@@ -11,7 +11,7 @@ w_skrocie:
   - "Na umowie o pracę próg przekroczysz w 2027 r. przy pensji od <b>11 880 zł brutto</b> miesięcznie. Przy 15 000 zł brutto stanie się to w październiku, a pensja na rękę spadnie o ok. 2540 zł."
   - "Reforma z 24% od 130 000 do 150 000 zł została <b>zawetowana 27 listopada 2026 r.</b> Dałaby najwyżej 3600 zł rocznie."
   - "Najwięcej da <b>wspólne rozliczenie z małżonkiem</b> o niższych dochodach – nawet 27 600 zł rocznie. Wpłata na IKZE obniża podatek o 3852,67 zł."
-kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, ikze]
+kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku, ikze]
 czytaj_tez: [zwrot-podatku, ike-czy-ikze, ryczalt-czy-liniowy]
 okladka: ../../assets/poradniki/drugi-prog/okladka.jpg
 zdjecia: Freepik

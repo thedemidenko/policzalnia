@@ -25,6 +25,7 @@ faq:
   - pytanie: Czy wspólne rozliczenie zmienia ulgę na dzieci?
     odpowiedz: Kwota ulgi jest taka sama, ale przy wspólnym rozliczeniu podatek bywa niższy, więc większa część ulgi może wrócić jako zwrot – do wysokości zapłaconych składek społecznych i zdrowotnej obojga małżonków. Przy jednym dziecku ulga przysługuje, gdy dochody małżonków łącznie nie przekraczają 112 000 zł – niezależnie od tego, czy rozliczacie się wspólnie.
 powiazane:
+  - kalkulator-zwrotu-podatku
   - kalkulator-wynagrodzen
   - ikze
   - umowa-zlecenie

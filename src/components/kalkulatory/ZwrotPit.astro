@@ -1,0 +1,164 @@
+---
+const zrodla = [1, 2, 3, 4];
+const start: Record<number, string[]> = { 1: ['72000', '3000', '9871,20', '5591,59', '3495'] };
+---
+<form id="k-zwrot" class="pola" autocomplete="off">
+  {zrodla.map((i) => (
+    <div class="wr-osoba" data-zrodlo={i} hidden={i > 1}>
+      <div class="wr-glowa"><span class="nazwa">{i === 1 ? 'PIT-11 albo PIT-40A' : `Kolejny PIT-11 (${i})`}</span>{i > 1 && <button type="button" class="przycisk maly" data-usun={i}>usuń</button>}</div>
+      <div class="pole-para">
+        <div class="pole">
+          <label for={`zw-p${i}`}>Przychód</label>
+          <div class="kwota" data-jedn="zł"><input id={`zw-p${i}`} name={`p${i}`} type="text" inputmode="decimal" placeholder="0" value={start[i]?.[0] ?? ''} /></div>
+        </div>
+        <div class="pole">
+          <label for={`zw-k${i}`}>Koszty uzyskania</label>
+          <div class="kwota" data-jedn="zł"><input id={`zw-k${i}`} name={`k${i}`} type="text" inputmode="decimal" placeholder="0" value={start[i]?.[1] ?? ''} /></div>
+        </div>
+      </div>
+      <div class="pole-para">
+        <div class="pole">
+          <label for={`zw-s${i}`}>Składki społeczne</label>
+          <div class="kwota" data-jedn="zł"><input id={`zw-s${i}`} name={`s${i}`} type="text" inputmode="decimal" placeholder="0" value={start[i]?.[2] ?? ''} /></div>
+        </div>
+        <div class="pole">
+          <label for={`zw-h${i}`}>Składka zdrowotna</label>
+          <div class="kwota" data-jedn="zł"><input id={`zw-h${i}`} name={`h${i}`} type="text" inputmode="decimal" placeholder="0" value={start[i]?.[3] ?? ''} /></div>
+        </div>
+      </div>
+      <div class="pole">
+        <label for={`zw-z${i}`}>Zaliczki na podatek pobrane przez płatnika</label>
+        <div class="kwota" data-jedn="zł"><input id={`zw-z${i}`} name={`z${i}`} type="text" inputmode="decimal" placeholder="0" value={start[i]?.[4] ?? ''} /></div>
+      </div>
+    </div>
+  ))}
+  <button type="button" class="przycisk maly" id="zw-dodaj">+ dodaj kolejny PIT-11</button>
+  <small class="wr-podp">Kwoty przepisz z PIT-11 od każdego pracodawcy i zleceniodawcy (albo z PIT-40A / PIT-11A emeryta). Wpisz tylko przychód opodatkowany – przychód zwolniony ulgą dla młodych lub dla seniorów jest w PIT-11 w osobnej rubryce. Składka zdrowotna nie obniża podatku – jest potrzebna tylko do zwrotu niewykorzystanej ulgi na dzieci.</small>
+  <fieldset class="pola-grupa">
+    <legend>Ulgi odliczane od dochodu</legend>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="zw-int">Internet (do 760 zł)</label>
+        <div class="kwota" data-jedn="zł"><input id="zw-int" name="int" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="zw-ikze">Wpłaty na IKZE w 2026 r.</label>
+        <div class="kwota" data-jedn="zł"><input id="zw-ikze" name="ikze" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="zw-dar">Darowizny (do 6% dochodu)</label>
+        <div class="kwota" data-jedn="zł"><input id="zw-dar" name="dar" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="zw-inne">Inne ulgi od dochodu</label>
+        <div class="kwota" data-jedn="zł"><input id="zw-inne" name="inne" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="zw-dzieci">Dzieci (ulga prorodzinna)</label>
+      <input id="zw-dzieci" name="dzieci" type="text" inputmode="numeric" placeholder="0" value="1" />
+    </div>
+    <div class="pole">
+      <label for="zw-syt">Twoja sytuacja</label>
+      <select id="zw-syt" name="syt">
+        <option value="malzenstwo" selected>w małżeństwie</option>
+        <option value="samotnyRodzic">samotny rodzic</option>
+        <option value="sam">bez małżonka, nie samotny rodzic</option>
+      </select>
+    </div>
+  </div>
+  <div class="pole" data-malz>
+    <label for="zw-dm">Dochód małżonka (do limitu ulgi na jedno dziecko)</label>
+    <div class="kwota" data-jedn="zł"><input id="zw-dm" name="dm" type="text" inputmode="decimal" placeholder="0" value="50000" /></div>
+    <small>Przy jednym dziecku ulga przysługuje, gdy łączny dochód małżonków (po składkach) nie przekracza 112 000 zł.</small>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="zw-data">Kiedy złożysz zeznanie</label>
+      <input id="zw-data" name="data" type="date" value="2027-02-15" min="2027-01-01" max="2027-12-31" />
+    </div>
+    <div class="pole">
+      <label for="zw-forma">Forma</label>
+      <select id="zw-forma" name="forma"><option value="e" selected>elektronicznie</option><option value="p">papierowo</option></select>
+    </div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <p class="status-wyniku" id="zw-status"></p>
+  <dl>
+    <dt>Dochód (po kosztach i składkach)</dt><dd id="zw-doch"></dd>
+    <dt data-o hidden>Ulgi od dochodu</dt><dd data-o hidden id="zw-odl"></dd>
+    <dt>Podatek ze skali</dt><dd id="zw-skala"></dd>
+    <dt data-u hidden>Ulga na dzieci</dt><dd data-u hidden id="zw-ulga"></dd>
+    <dt>Podatek należny</dt><dd id="zw-pod"></dd>
+    <dt>Zaliczki pobrane</dt><dd id="zw-zal"></dd>
+    <dt data-r hidden>Zwrot niewykorzystanej ulgi</dt><dd data-r hidden id="zw-ulgazw"></dd>
+  </dl>
+  <ul class="uwagi" id="zw-uwagi" hidden></ul>
+  <div class="suma"><span id="zw-suma-et">Zwrot podatku</span><strong id="zw-suma" data-glowny="Zwrot albo dopłata"></strong></div>
+  <div class="stopka-paragonu" id="zw-stopka">policzalnia.pl · PIT za 2026 r.</div>
+</div></div>
+<script>
+  import { obliczZwrot, terminZwrotu, type Sytuacja, type Zrodlo } from '../../lib/zwrot-pit';
+  import { obliczWspolne } from '../../lib/wspolne-rozliczenie';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-zwrot') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const blok = (i: number) => form.querySelector<HTMLElement>(`[data-zrodlo="${i}"]`)!;
+  const dataPl = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  // pokaż bloki, w których są dane (np. z linku do udostępnienia)
+  [2, 3, 4].forEach((i) => { if (['p', 'k', 's', 'h', 'z'].some((f) => val(`${f}${i}`))) blok(i).hidden = false; });
+  const dodaj = $('zw-dodaj') as HTMLButtonElement;
+  const odswiezDodaj = () => { dodaj.hidden = [2, 3, 4].every((i) => !blok(i).hidden); };
+  dodaj.addEventListener('click', () => { const i = [2, 3, 4].find((k) => blok(k).hidden); if (i) { blok(i).hidden = false; (blok(i).querySelector('input') as HTMLInputElement).focus(); } odswiezDodaj(); });
+  form.querySelectorAll<HTMLButtonElement>('[data-usun]').forEach((b) => b.addEventListener('click', () => {
+    const i = +b.dataset.usun!; blok(i).querySelectorAll('input').forEach((x) => (x.value = '')); blok(i).hidden = true; odswiezDodaj(); form.dispatchEvent(new Event('input'));
+  }));
+  odswiezDodaj();
+
+  const przelicz = () => {
+    [2, 3, 4].forEach((i) => { if (['p', 'k', 's', 'h', 'z'].some((f) => val(`${f}${i}`))) blok(i).hidden = false; });
+    odswiezDodaj();
+    const zrodla: Zrodlo[] = [1, 2, 3, 4].filter((i) => !blok(i).hidden).map((i) => ({ przychod: liczba(val(`p${i}`)), koszty: liczba(val(`k${i}`)), spoleczne: liczba(val(`s${i}`)), zdrowotna: liczba(val(`h${i}`)), zaliczki: liczba(val(`z${i}`)) }));
+    const syt = val('syt') as Sytuacja, dzieci = liczba(val('dzieci'));
+    (form.querySelector('[data-malz]') as HTMLElement).hidden = !(syt === 'malzenstwo' && dzieci === 1);
+    const w = obliczZwrot({ rok: 2026, zrodla, internet: liczba(val('int')), ikze: liczba(val('ikze')), darowizny: liczba(val('dar')), inne: liczba(val('inne')), dzieci, sytuacja: syt, dochodMalzonka: liczba(val('dm')) });
+
+    const st = $('zw-status');
+    st.className = `status-wyniku ${w.saldo >= 0 ? 'ok' : 'nie'}`;
+    st.textContent = w.saldo > 0 ? 'Urząd skarbowy odda Ci pieniądze.' : w.saldo < 0 ? 'Trzeba dopłacić podatek do 30 kwietnia 2027 r.' : 'Podatek rozliczony co do złotówki.';
+    $('zw-doch').textContent = zl(w.dochod);
+    document.querySelectorAll<HTMLElement>('.paragon [data-o]').forEach((x) => (x.hidden = !w.odliczenia));
+    $('zw-odl').textContent = `− ${zl(w.odliczenia)}`;
+    $('zw-skala').textContent = zl(w.podatekSkali);
+    document.querySelectorAll<HTMLElement>('.paragon [data-u]').forEach((x) => (x.hidden = !w.ulgaOdliczona));
+    $('zw-ulga').textContent = `− ${zl(w.ulgaOdliczona)}`;
+    $('zw-pod').textContent = zl(w.podatek);
+    $('zw-zal').textContent = zl(w.zaliczki);
+    document.querySelectorAll<HTMLElement>('.paragon [data-r]').forEach((x) => (x.hidden = !w.ulgaZwrot));
+    $('zw-ulgazw').textContent = `+ ${zl(w.ulgaZwrot)}`;
+    $('zw-suma-et').textContent = w.saldo >= 0 ? 'Zwrot podatku' : 'Dopłata';
+    ustawKwote($('zw-suma'), Math.abs(w.saldo), zl);
+
+    const uwagi = [...w.uwagi];
+    const data = val('data') || '2027-02-15', el = val('forma') === 'e';
+    if (w.saldo > 0) uwagi.unshift(`Zwrot najpóźniej ${dataPl(terminZwrotu(data, el))} – ${el ? '45 dni od złożenia elektronicznego' : '3 miesiące od złożenia papierowego'}${data < '2027-02-15' ? ' (zeznanie złożone przed 15 lutego liczy się jako złożone 15 lutego)' : ''}.`);
+    if (syt === 'samotnyRodzic' && dzieci > 0) {
+      const a = zrodla.reduce((s, z) => ({ przychod: s.przychod + z.przychod, koszty: s.koszty + (z.koszty ?? 0), spoleczne: s.spoleczne + (z.spoleczne ?? 0), zdrowotna: s.zdrowotna + (z.zdrowotna ?? 0), zaliczki: s.zaliczki + (z.zaliczki ?? 0) }), { przychod: 0, koszty: 0, spoleczne: 0, zdrowotna: 0, zaliczki: 0 });
+      const r = obliczWspolne({ rok: 2026, tryb: 'samotny', a: { ...a, odliczenia: w.odliczenia }, dzieci });
+      if (r.oszczednosc > 0) uwagi.push(`Rozliczenie z dzieckiem jako samotny rodzic da Ci jeszcze ${zl(r.oszczednosc)} więcej – sprawdź w kalkulatorze wspólnego rozliczenia.`);
+    }
+    if (syt === 'malzenstwo') uwagi.push('Wspólne rozliczenie z małżonkiem może dać więcej – porównaj w kalkulatorze wspólnego rozliczenia.');
+    const ul = $('zw-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+    $('zw-stopka').textContent = `policzalnia.pl · PIT za 2026 r. · skala 12/32%, kwota wolna 30 000 zł`;
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

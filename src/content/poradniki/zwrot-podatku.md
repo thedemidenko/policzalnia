@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Ulga na internet</b> (760 zł) znika od 2027 r. Kto skorzysta z niej po raz pierwszy w zeznaniu za 2026 r., zachowa ją też za 2027 r."
   - "Jeśli nic nie zrobisz, e-Urząd Skarbowy zaakceptuje Twoje zeznanie automatycznie <b>30 kwietnia 2027 r.</b> – ale tylko z ulgami, o których wie."
   - "Spóźniony zwrot jest oprocentowany jak zaległość podatkowa."
-kalkulatory: [wspolne-rozliczenie, ikze, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, ikze, kalkulator-wynagrodzen]
 czytaj_tez: [ulga-na-dzieci, ulga-dla-mlodych, pit-38]
 okladka: ../../assets/poradniki/zwrot-podatku/okladka.jpg
 zdjecia: Freepik
@@ -76,7 +76,7 @@ Automatyczne zeznanie nie zawiera jednak ulg, o których urząd nie wie – np. 
 
 ## Skąd bierze się zwrot podatku?
 
-Zwrot to różnica między zaliczkami pobranymi w ciągu roku a podatkiem należnym z zeznania. Najczęstsze powody nadpłaty:
+Zwrot to różnica między zaliczkami pobranymi w ciągu roku a podatkiem należnym z zeznania. Dokładną kwotę dla swoich PIT-11 policzysz w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/). Najczęstsze powody nadpłaty:
 
 | Powód | Przykład zwrotu za 2026 r. |
 | --- | --- |
