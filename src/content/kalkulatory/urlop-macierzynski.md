@@ -33,6 +33,7 @@ powiazane:
   - staz-pracy
   - ekwiwalent-za-urlop
 poradniki:
+  - urlop-ojcowski
   - l4-80-czy-100
   - ulga-na-dzieci
 zrodla:
@@ -72,7 +73,7 @@ Jeśli tata też bierze urlop, rozwiń sekcję „Tata też bierze urlop” i wp
 - **Urlop rodzicielski** przysługuje obojgu rodzicom razem. Każdy z nich ma 9 tygodni, których nie może oddać drugiemu – dlatego mama może wziąć najwyżej 32 tygodnie (przy wieloraczkach 34).
 - Rodzicielski można podzielić na **do 5 części** i wykorzystać do końca roku, w którym dziecko kończy 6 lat.
 - Przy dziecku z zaświadczeniem „Za życiem” rodzicielski trwa 65 tygodni (67 przy wieloraczkach).
-- **Urlop ojcowski** – 2 tygodnie dla taty, do ukończenia przez dziecko 12 miesięcy, jednorazowo albo w dwóch tygodniowych częściach.
+- **Urlop ojcowski** – 2 tygodnie dla taty, do ukończenia przez dziecko 12 miesięcy, jednorazowo albo w dwóch tygodniowych częściach. Wszystkie uprawnienia taty – z ochroną przed zwolnieniem i urlopem okolicznościowym – zebraliśmy w poradniku [urlop ojcowski i rodzicielski dla taty](/poradniki/urlop-ojcowski/).
 
 ## Urlop uzupełniający dla rodziców wcześniaków
 

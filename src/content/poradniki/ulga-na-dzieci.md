@@ -121,7 +121,7 @@ nazwa: ulga-na-dzieci
 
 ## Jak podzielić ulgę między rodziców?
 
-Małżonkowie mogą podzielić ulgę **w dowolnej proporcji**. Najkorzystniej jest odliczyć ją w całości od podatku tego, kto płaci go więcej – a jeśli podatek obojga nie wystarczy, wykazać resztę jako zwrot. Ulgę można też rozliczyć we wspólnym zeznaniu małżonków. Czy wspólne rozliczenie da Wam dodatkowo coś więcej, sprawdzisz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/), który uwzględnia ulgę na dzieci i zwrot.
+Małżonkowie mogą podzielić ulgę **w dowolnej proporcji** – także gdy jedno z nich jest na urlopie rodzicielskim (zasiłek macierzyński jest opodatkowany; o urlopie taty piszemy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/)). Najkorzystniej jest odliczyć ją w całości od podatku tego, kto płaci go więcej – a jeśli podatek obojga nie wystarczy, wykazać resztę jako zwrot. Ulgę można też rozliczyć we wspólnym zeznaniu małżonków. Czy wspólne rozliczenie da Wam dodatkowo coś więcej, sprawdzisz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/), który uwzględnia ulgę na dzieci i zwrot.
 
 Po rozwodzie lub przy separacji zasady są takie:
 

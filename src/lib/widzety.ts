@@ -1734,6 +1734,37 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // urlop ojcowski i rodzicielski taty: 2 tyg. 100%, 9 tyg. 70%, przejęte tygodnie 70% albo 81,5%
+  'tata-urlop': async () => {
+    const { podstawaZasilku } = await import('./macierzynski');
+    return (el) => {
+      el.innerHTML = `<h3>Ile dostaniesz na urlopie ojcowskim i rodzicielskim?</h3>
+        <label>Pensja brutto miesięcznie <output data-o="b"></output><input type="range" min="4950" max="20000" step="50" value="${el.dataset.brutto ?? 7000}" data-i="b"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="o" checked> Urlop ojcowski – 2 tygodnie (100%)</label>
+        <label class="przelacznik"><input type="checkbox" data-i="r" checked> Własne 9 tygodni rodzicielskiego (70%)</label>
+        <label>Tygodnie przejęte od mamy <output data-o="p"></output><input type="range" min="0" max="23" step="1" value="0" data-i="p"></label>
+        <label>Mama wybrała zasiłek<select data-i="w"><option value="815">81,5% za cały urlop</option><option value="70">100% + 70%</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +i('b').value, p = +i('p').value, st = i('w').value === '815' ? 0.815 : 0.7;
+        o('b').textContent = zl(b); o('p').textContent = `${p} tyg.`;
+        const pod = podstawaZasilku(b), dz = pod / 30;
+        const oj = i('o').checked ? dz * 14 : 0, wl = i('r').checked ? dz * 0.7 * 63 : 0, pr = dz * st * 7 * p;
+        const rows: [string, number, number][] = [['ojcowski 2 tyg.', oj, 2], ['własne 9 tyg.', wl, 0], ['przejęte od mamy', pr, 3]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.filter((r) => r[1] > 0).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const razem = oj + wl + pr, tyg = (i('o').checked ? 2 : 0) + (i('r').checked ? 9 : 0) + p;
+        o('werdykt').textContent = tyg ? `${zl(razem)} brutto za ${tyg} tyg. (ok. ${zl(razem * 0.88)} na rękę)` : 'Wybierz urlop';
+        o('opis').textContent = `Podstawa zasiłku: ${zl(pod)} (pensja minus 13,71% składek). Zasiłek za miesiąc ojcowskiego to ${zl(pod)}, rodzicielskiego – ${zl(pod * 0.7)}. Własne 9 tygodni zawsze płatne 70%; przejęte tygodnie – ${st === 0.815 ? '81,5%, bo mama złożyła wniosek o 81,5%' : '70%'}. Na rękę – po zaliczce 12%, bez składek ZUS.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

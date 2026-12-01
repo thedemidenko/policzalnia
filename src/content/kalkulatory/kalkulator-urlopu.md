@@ -118,3 +118,5 @@ Urlop niewykorzystany w danym roku pracodawca musi udzielić **najpóźniej do 3
 - **Osobom z niepełnosprawnością** w stopniu znacznym lub umiarkowanym – 10 dodatkowych dni w roku, po roku od zaliczenia do jednego z tych stopni. Ich dzień pracy (a więc i dzień urlopu) trwa zwykle 7 godzin – wybierz to w sekcji „Ile urlopu mi zostało?”.
 - **Nauczycielom, sędziom, prokuratorom i niektórym innym zawodom** – według przepisów branżowych (np. nauczyciele w szkołach mają urlop w czasie ferii).
 - **Pracownikom młodocianym** – 12 dni po 6 miesiącach pierwszej pracy i 26 dni po roku.
+
+Urlop macierzyński, rodzicielski i ojcowski to osobne uprawnienia – nie zmniejszają urlopu wypoczynkowego. Co przysługuje tacie po narodzinach dziecka, wyjaśniamy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/).
