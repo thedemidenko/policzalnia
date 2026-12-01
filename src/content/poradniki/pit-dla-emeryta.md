@@ -109,6 +109,8 @@ Składając **PIT-37** – dane o emeryturze przepisuje się z PIT-40A (w Twoim 
 - **ulga na internet** – do 760 zł, za 2026 r. ostatni raz,
 - **wspólne rozliczenie z małżonkiem** – opłaca się, gdy emerytury lub dochody małżonków są nierówne, zwłaszcza gdy jedno nie wykorzystuje kwoty wolnej. Porównasz to w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
 
+Kto nie składa PIT-37, a chce przekazać 1,5% podatku organizacji pożytku publicznego, składa do 30 kwietnia oświadczenie PIT-OP – szczegóły w poradniku [1,5% podatku dla OPP](/poradniki/1-5-procent-podatku/).
+
 PIT-37 złożony przez emeryta **zastępuje** PIT-40A – podatek z zeznania jest ostateczny, a nadpłata wraca w ciągu 45 dni (przy zeznaniu elektronicznym).
 
 ![Seniorka liczy emeryturę w domu](../../assets/poradniki/pit-dla-emeryta/emerytura.jpg)

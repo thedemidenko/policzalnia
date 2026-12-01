@@ -128,7 +128,7 @@ W zeznaniu wpisujesz **numer KRS** organizacji z wykazu organizacji pożytku pub
 - zeznanie złożysz **w terminie** – do 30 kwietnia,
 - albo korektę złożysz **w ciągu miesiąca** po terminie.
 
-1,5% nie zmniejsza zwrotu ani nie zwiększa dopłaty – to część podatku, który i tak płacisz. Można je przekazać także z innych zeznań rocznych, np. PIT-36, PIT-36L czy PIT-38.
+1,5% nie zmniejsza zwrotu ani nie zwiększa dopłaty – to część podatku, który i tak płacisz. Można je przekazać także z innych zeznań rocznych, np. PIT-36, PIT-36L czy PIT-38. Ile wyniesie kwota, jak przekazać 1,5% jako emeryt (PIT-OP) i kiedy organizacja dostanie pieniądze, wyjaśniamy w poradniku [1,5% podatku dla OPP](/poradniki/1-5-procent-podatku/).
 
 ## Kiedy przyjdzie zwrot i jak zapłacić dopłatę?
 

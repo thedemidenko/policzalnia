@@ -56,7 +56,7 @@ PIT-38 składa każda osoba, która w 2026 r.:
 - **sprzedała kryptowaluty** za pieniądze, towar lub usługę – albo tylko **kupowała kryptowaluty** (żeby wykazać koszty),
 - dostała **dywidendy lub odsetki z zagranicy**, od których w Polsce nikt nie pobrał podatku.
 
-Termin: **od 15 lutego do 30 kwietnia 2027 r.** – w tym samym terminie trzeba zapłacić podatek. PIT-38 to zeznanie osobne – nie łączy się go z pensją ani nie rozlicza wspólnie z małżonkiem.
+Termin: **od 15 lutego do 30 kwietnia 2027 r.** – w tym samym terminie trzeba zapłacić podatek. PIT-38 to zeznanie osobne – nie łączy się go z pensją ani nie rozlicza wspólnie z małżonkiem. Także w nim można przekazać [1,5% podatku](/poradniki/1-5-procent-podatku/) wybranej organizacji pożytku publicznego.
 
 **Nie** trzeba wykazywać w PIT-38: odsetek z lokat, obligacji skarbowych detalicznych i dywidend od polskich spółek (podatek pobiera bank, emitent lub dom maklerski), umorzeń jednostek polskich funduszy inwestycyjnych (podatek pobiera TFI) ani zysków na IKE i IKZE.
 

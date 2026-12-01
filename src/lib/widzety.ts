@@ -1524,6 +1524,38 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // 1,5% podatku dla OPP (art. 45c ustawy o PIT, art. 21b ustawy o ryczałcie): od podatku należnego, w dół do 10 groszy
+  '1-5-procent': async () => {
+    const { obliczRok } = await import('./wynagrodzenie');
+    return (el) => {
+      el.innerHTML = `<h3>Ile przekażesz organizacji z 1,5% podatku?</h3>
+        <label>Źródło dochodu<select data-i="z"><option value="p">pensja z etatu</option><option value="e">emerytura lub renta</option></select></label>
+        <label><span data-o="lt">Pensja brutto miesięcznie</span> <output data-o="k"></output><input type="range" min="2000" max="20000" step="100" value="${el.dataset.kwota ?? 7000}" data-i="k"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="m"> Ulga zerowego PIT (do 26 lat, na powrót, 4+, senior)</label>
+        <div class="wz-wynik"><small>Organizacja dostanie</small><b data-o="w"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const e = i('z').value === 'e', k = +i('k').value, m = i('m').checked;
+        o('lt').textContent = e ? 'Emerytura brutto miesięcznie' : 'Pensja brutto miesięcznie';
+        o('k').textContent = zl(k);
+        let podatek: number;
+        if (e) {
+          // emerytura: podatek 12% od przychodu po odjęciu kwoty zmniejszającej 3600 zł (składki zdrowotnej się nie odlicza)
+          const przychod = 12 * k, zw = m ? Math.min(przychod, 85528) : 0;
+          podatek = Math.max(0, Math.round(Math.round(przychod - zw) * 0.12 - 3600));
+        } else podatek = obliczRok({ rok: 2026, brutto: k, pit2: 300, zwolnienie: m ? 'mlodzi' : 'brak' }).pit37.podatek;
+        const kwota = Math.floor(podatek * 0.015 * 10) / 10;
+        o('w').textContent = kwota > 0 ? `${kwota.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} zł` : '0 zł';
+        o('opis').textContent = kwota > 0
+          ? `1,5% z ${zl(podatek)} podatku za 2026 r. Ty nie płacisz nic więcej – zwrot lub dopłata w zeznaniu się nie zmienia.${e ? ' Przy samym PIT-40A wystarczy oświadczenie PIT-OP do 30 kwietnia.' : ''}`
+          : 'Podatek należny wynosi 0 zł – nie ma z czego przekazać 1,5%. Organizację można wesprzeć bezpośrednio, np. wpłatą lub wolontariatem.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
