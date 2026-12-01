@@ -12,7 +12,7 @@ w_skrocie:
   - "Ulgi wpisuje się w załączniku <b>PIT/O</b>. Na ryczałcie i podatku liniowym część ulg też przysługuje, ale nie ulga na dzieci."
   - "Ulgi można odliczyć także po terminie – korektą zeznania, do końca 2032 r. za 2026 r."
 kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, ikze]
-czytaj_tez: [ulga-termomodernizacyjna, ulga-na-dzieci, ulga-dla-mlodych]
+czytaj_tez: [ulga-termomodernizacyjna, ulga-rehabilitacyjna, ulga-na-dzieci]
 okladka: ../../assets/poradniki/ulgi-podatkowe/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -86,7 +86,7 @@ Wszystkie warunki – dzieci uczące się do 25 lat, podział ulgi między rodzi
 - **IKZE** – wpłaty z 2026 r. do **11 304 zł** (przedsiębiorcy – 16 956 zł). Ile zyskasz w dłuższym okresie, sprawdzisz w [kalkulatorze IKZE](/oszczedzanie/ikze/) i poradniku [IKE czy IKZE](/poradniki/ike-czy-ikze/).
 - **Darowizny** – na organizacje pożytku publicznego, kult religijny, krwiodawstwo, publiczne szkoły zawodowe – łącznie do **6% dochodu** (art. 26 ust. 1 pkt 9 i ust. 5). Nie odliczysz darowizn dla osób prywatnych. Potrzebne jest potwierdzenie przelewu.
 - **Krwiodawstwo** – honorowi dawcy krwi odliczają kwotę rekompensaty za każdy litr oddanej krwi lub jej składników (w limicie 6% dochodu). Od 2027 r. odliczenie się podwaja – ale dotyczy krwi oddanej w 2027 r.
-- **Ulga rehabilitacyjna** – wydatki na cele rehabilitacyjne osoby z niepełnosprawnością albo podatnika, który ma ją na utrzymaniu: część w faktycznej wysokości, część ryczałtowo do określonych limitów.
+- **Ulga rehabilitacyjna** – wydatki na cele rehabilitacyjne osoby z niepełnosprawnością albo podatnika, który ma ją na utrzymaniu: część w faktycznej wysokości, część ryczałtowo do określonych limitów. Pełną listę wydatków i limitów opisujemy w poradniku [ulga rehabilitacyjna](/poradniki/ulga-rehabilitacyjna/).
 - **Składki związkowe** – do 840 zł rocznie.
 
 ![Rodzinne oszczędności w słoiku – darowizny i ulgi w PIT](../../assets/poradniki/ulgi-podatkowe/darowizna.jpg)

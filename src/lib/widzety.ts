@@ -1187,6 +1187,40 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // ulga rehabilitacyjna: ryczałty 2280 zł (samochód, pies, przewodnik), środki chłonne do 2280 zł, leki ponad 100 zł/mies., reszta w faktycznej kwocie
+  'ulga-rehab': async () => {
+    const { pit, podatekSkala } = await import('./ikze');
+    return (el) => {
+      el.innerHTML = `<h3>Ile odliczysz w uldze rehabilitacyjnej?</h3>
+        <label class="przelacznik"><input type="checkbox" data-i="auto" checked> samochód osobowy (ryczałt 2280 zł)</label>
+        <label class="przelacznik"><input type="checkbox" data-i="pies"> pies asystujący (ryczałt 2280 zł)</label>
+        <label class="przelacznik"><input type="checkbox" data-i="przew"> przewodnik osoby niewidomej (do 2280 zł)</label>
+        <label>Leki zalecone przez specjalistę – miesięcznie <output data-o="l"></output><input type="range" min="0" max="1000" step="10" value="250" data-i="l"></label>
+        <label>Pieluchomajtki, podkłady – rocznie <output data-o="p"></output><input type="range" min="0" max="5000" step="50" value="0" data-i="p"></label>
+        <label>Turnusy, zabiegi, sprzęt, adaptacja mieszkania – rocznie <output data-o="r"></output><input type="range" min="0" max="30000" step="100" value="2000" data-i="r"></label>
+        <label>Dochód roczny podatnika <output data-o="d"></output><input type="range" min="20000" max="200000" step="1000" value="60000" data-i="d"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const p = pit(2026);
+      const licz = () => {
+        const lm = +i('l').value, pm = +i('p').value, rm = +i('r').value, d = +i('d').value;
+        o('l').textContent = zl(lm); o('p').textContent = zl(pm); o('r').textContent = zl(rm); o('d').textContent = zl(d);
+        const ryczalty = (i('auto').checked ? 2280 : 0) + (i('pies').checked ? 2280 : 0) + (i('przew').checked ? 2280 : 0);
+        const leki = Math.max(0, lm - 100) * 12, chlonne = Math.min(pm, 2280);
+        const odl = ryczalty + leki + chlonne + rm;
+        const rows: [string, number, number][] = [['ryczałty (bez rachunków)', ryczalty, 0], ['leki ponad 100 zł/mies.', leki, 2], ['środki chłonne', chlonne, 3], ['pozostałe wydatki', rm, 4]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const zysk = Math.round(podatekSkala(d, p)) - Math.round(podatekSkala(Math.max(0, d - odl), p));
+        o('werdykt').textContent = `Odliczenie ${zl(odl)} – mniej podatku o ${zl(zysk)}`;
+        o('opis').textContent = `Ulga zmniejsza dochód, więc oszczędność to 12% odliczenia (32% w drugim progu). Leki: liczy się nadwyżka ponad 100 zł w każdym miesiącu osobno – tu ${zl(Math.max(0, lm - 100))} miesięcznie.${pm > 2280 ? ' Środki chłonne – najwyżej 2280 zł rocznie.' : ''} Wydatki pokryte z PFRON, NFZ czy ZFŚS odejmij przed wpisaniem.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

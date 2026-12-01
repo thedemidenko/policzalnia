@@ -30,7 +30,7 @@ powiazane:
 poradniki:
   - renta-rodzinna
   - praca-na-emeryturze
-  - zmiany-od-1-stycznia-2027
+  - ulga-rehabilitacyjna
 zrodla:
   - nazwa: Ustawa o emeryturach i rentach z FUS – art. 73, 85, 95a (tekst jednolity Dz.U. 2026 poz. 1533)
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl
