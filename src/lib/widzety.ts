@@ -965,6 +965,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // sprzedaż mieszkania przed 5 latami: ulga mieszkaniowa (spłata kredytu + nowe mieszkanie / remont) – lib kalkulatora
+  'ulga-mieszkaniowa': async () => {
+    const { obliczSprzedaz } = await import('./sprzedaz-mieszkania');
+    return (el) => {
+      el.innerHTML = `<h3>Ile podatku zapłacisz po wydaniu pieniędzy na mieszkanie?</h3>
+        <label>Cena sprzedaży (po kosztach pośrednika) <output data-o="c"></output><input type="range" min="200000" max="1500000" step="10000" value="${el.dataset.cena ?? 600000}" data-i="c"></label>
+        <label>Cena zakupu z remontami i kosztami nabycia <output data-o="k"></output><input type="range" min="100000" max="1500000" step="10000" value="${el.dataset.koszt ?? 450000}" data-i="k"></label>
+        <label>Spłata kredytu na to mieszkanie z ceny sprzedaży <output data-o="s"></output><input type="range" min="0" max="1500000" step="10000" value="250000" data-i="s"></label>
+        <label>Nowe mieszkanie, wkład własny, remont (w 3 lata) <output data-o="n"></output><input type="range" min="0" max="1500000" step="10000" value="100000" data-i="n"></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const c = +i('c').value, k = +i('k').value, sp = +i('s').value, n = +i('n').value;
+        o('c').textContent = zl(c); o('k').textContent = zl(k); o('s').textContent = zl(sp); o('n').textContent = zl(n);
+        const baza = { cena: c, nabycie: 'kupno' as const, rokNabycia: 2023, rokSprzedazy: 2027, kosztNabycia: k };
+        const bez = obliczSprzedaz(baza), z = obliczSprzedaz({ ...baza, wydatkiMieszkaniowe: sp + n });
+        const max = Math.max(bez.podatek, 1);
+        o('w').innerHTML = [['bez ulgi', bez.podatek, 1], ['z ulgą mieszkaniową', z.podatek, 0]].map(([t, v, q]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((+v / max) * 100).toFixed(1)}%;--k:var(--w${q})"></i></span><b>${zl(+v)}</b></div>`).join('');
+        if (!bez.dochod) { o('werdykt').textContent = 'Brak dochodu – podatek 0 zł'; o('opis').textContent = 'Sprzedaż bez zysku (albo ze stratą) nie daje podatku – ale PIT-39 i tak trzeba złożyć.'; return; }
+        o('werdykt').textContent = `Podatek: ${zl(z.podatek)} zamiast ${zl(bez.podatek)}`;
+        const brak = Math.max(0, bez.przychod - (sp + n));
+        o('opis').textContent = `Dochód ${zl(bez.dochod)}, z tego ${zl(z.zwolniony)} zwolnione (${Math.round((Math.min(sp + n, bez.przychod) / bez.przychod) * 100)}% ceny wydane na cele mieszkaniowe). ${brak ? `Żeby nie płacić podatku wcale, wydaj na cele mieszkaniowe jeszcze ${zl(brak)} – do końca 2030 r. przy sprzedaży w 2027 r.` : 'Cała cena wydana na cele mieszkaniowe – podatek 0 zł.'} Przykład: zakup w 2023 r., sprzedaż w 2027 r.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
