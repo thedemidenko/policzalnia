@@ -98,7 +98,7 @@ Od emerytury ZUS co miesiąc potrąca:
 | 3500 zł | 315 zł | 120 zł | 3065 zł |
 | 5000 zł | 450 zł | 300 zł | 4250 zł |
 
-Emerytura do **2500 zł brutto miesięcznie** (30 000 zł rocznie) jest wolna od podatku. Osoby po 60. roku życia z emeryturą do 50% przeciętnej płacy (w 2026 r. 4451,78 zł brutto) mogą też nie płacić [abonamentu RTV](/poradniki/abonament-rtv/). Od 13. i 14. emerytury też pobiera się zdrowotną i podatek – obie są wliczone do PIT-40A. Ile emerytura wzrośnie od marca 2027 r., sprawdzisz w [kalkulatorze waloryzacji](/praca/waloryzacja-emerytur/). Ile zostanie na rękę z 13. emerytury, wyjaśniamy w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
+Emerytura do **2500 zł brutto miesięcznie** (30 000 zł rocznie) jest wolna od podatku. Osoby po 60. roku życia z emeryturą do 50% przeciętnej płacy (w 2026 r. 4451,78 zł brutto) mogą też nie płacić [abonamentu RTV](/poradniki/abonament-rtv/), a przy niskich dochodach dostać od gminy [dodatek mieszkaniowy](/poradniki/dodatek-mieszkaniowy/). Od 13. i 14. emerytury też pobiera się zdrowotną i podatek – obie są wliczone do PIT-40A. Ile emerytura wzrośnie od marca 2027 r., sprawdzisz w [kalkulatorze waloryzacji](/praca/waloryzacja-emerytur/). Ile zostanie na rękę z 13. emerytury, wyjaśniamy w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
 
 ## Jak emeryt odliczy ulgę albo rozliczy się z małżonkiem?
 

@@ -1765,6 +1765,48 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // dodatek mieszkaniowy: kryterium dochodu, normatywna powierzchnia, udział własny, limit 70%
+  'dodatek-mieszkaniowy': async () => {
+    const { obliczDodatek } = await import('./dodatek-mieszkaniowy');
+    return (el) => {
+      el.innerHTML = `<h3>Czy dostaniesz dodatek mieszkaniowy?</h3>
+        <label>Osoby w gospodarstwie <output data-o="o"></output><input type="range" min="1" max="8" step="1" value="1" data-i="o"></label>
+        <label>Dochód netto gospodarstwa miesięcznie <output data-o="d"></output><input type="range" min="0" max="12000" step="50" value="${el.dataset.dochod ?? 2600}" data-i="d"></label>
+        <label>Powierzchnia mieszkania (m²) <output data-o="p"></output><input type="range" min="15" max="120" step="1" value="40" data-i="p"></label>
+        <label>Czynsz i opłaty miesięcznie (bez prądu i gazu) <output data-o="w"></output><input type="range" min="200" max="3000" step="10" value="900" data-i="w"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="k"> Pokoje i kuchnia to najwyżej 60% powierzchni</label>
+        <label class="przelacznik"><input type="checkbox" data-i="n"> W domu mieszka osoba na wózku albo wymagająca osobnego pokoju</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      const licz = () => {
+        const osoby = +i('o').value, d = +i('d').value, p = +i('p').value, w = +i('w').value;
+        o('o').textContent = String(osoby); o('d').textContent = zl(d); o('p').textContent = String(p); o('w').textContent = zl(w);
+        const r = obliczDodatek({ osoby, dochod: d, powierzchnia: p, wydatki: w, pokoje60: i('k').checked, niepelnosprawny: i('n').checked });
+        if (r.powod === 'powierzchnia') {
+          o('s').innerHTML = '';
+          o('werdykt').textContent = 'Mieszkanie jest za duże';
+          o('opis').textContent = `Normatywna powierzchnia dla ${osoby} ${osoby === 1 ? 'osoby' : 'osób'} to ${r.norm} m², a ustawa dopuszcza najwyżej ${Math.floor(r.maksPow)} m². Gmina może w uchwale podwyższyć te limity – sprawdź w urzędzie.`;
+          return;
+        }
+        const rows: [string, number, number][] = [['wydatki na normatywną pow.', r.wydNorm ?? 0, 4], ['Twój udział', r.udzial ?? 0, 3], ['dodatek', r.dodatek, 2]];
+        const max = Math.max(...rows.map((x) => x[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${f2(v)}</b></div>`).join('');
+        o('werdykt').textContent = r.dodatek > 0 ? `Dodatek: ok. ${f2(r.dodatek)} miesięcznie` : 'Dodatek nie przysługuje';
+        const t = [`Dochód na osobę: ${f2(r.naOsobe)}, próg: ${f2(r.prog)} (${osoby === 1 ? '40' : '30'}% przeciętnej płacy).`];
+        if (r.powod === 'minimum') t.push('Wyliczony dodatek jest niższy niż 0,5% przeciętnej płacy (ok. 44,52 zł) – takiego się nie przyznaje.');
+        if (r.powod === 'dochod') t.push('Nadwyżka dochodu ponad próg jest większa niż dodatek.');
+        if (r.powod === 'wydatki') t.push('Twój udział własny pokrywa wydatki.');
+        t.push('Przyznaje się go na 6 miesięcy; gmina może mieć wyższe progi – wyliczenie według progów ustawowych.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

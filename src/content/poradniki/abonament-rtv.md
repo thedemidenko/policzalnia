@@ -96,7 +96,7 @@ Zwolnieni są (art. 4 ust. 1):
 
 **Jak skorzystać.** Osoby po 75. roku życia nie muszą nic zgłaszać – zwolnienie przysługuje od miesiąca po urodzinach (art. 4 ust. 3a). Pozostali składają w placówce Poczty Polskiej **oświadczenie z dokumentem** potwierdzającym uprawnienie (np. decyzją o emeryturze, orzeczeniem, zaświadczeniem z urzędu pracy). Zwolnienie działa od pierwszego dnia następnego miesiąca – nie wstecz. Zmiany wpływające na zwolnienie (np. podjęcie pracy przez bezrobotnego) trzeba zgłosić w ciągu 30 dni.
 
-Ile wyniesie Twoja emerytura po waloryzacji w marcu 2027 r. – i czy zmieści się w progu – sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/).
+Ile wyniesie Twoja emerytura po waloryzacji w marcu 2027 r. – i czy zmieści się w progu – sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/). Osoby o niskich dochodach mogą też dostać od gminy [dodatek mieszkaniowy](/poradniki/dodatek-mieszkaniowy/) do czynszu i opłat.
 
 ## Jak i do kiedy płacić abonament?
 
