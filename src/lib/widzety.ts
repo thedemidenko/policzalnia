@@ -1113,6 +1113,43 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // ulgi w PIT za 2026: ile obniżą podatek – dochód na skali, internet, IKZE, darowizny, inne od dochodu, dzieci
+  'ulgi-pit': async () => {
+    const { obliczZwrot } = await import('./zwrot-pit');
+    return (el) => {
+      el.innerHTML = `<h3>Ile dadzą Ci ulgi w PIT za 2026 rok?</h3>
+        <label>Dochód roczny (po kosztach i składkach) <output data-o="d"></output><input type="range" min="20000" max="250000" step="1000" value="${el.dataset.dochod ?? 70000}" data-i="d"></label>
+        <label>Dzieci <output data-o="n"></output><input type="range" min="0" max="5" step="1" value="1" data-i="n"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="int" checked> ulga na internet (760 zł)</label>
+        <label>Wpłaty na IKZE <output data-o="ik"></output><input type="range" min="0" max="11304" step="100" value="3000" data-i="ik"></label>
+        <label>Darowizny i inne ulgi od dochodu (rehabilitacyjna, termomodernizacyjna) <output data-o="in"></output><input type="range" min="0" max="20000" step="100" value="0" data-i="in"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const d = +i('d').value, n = +i('n').value, ik = +i('ik').value, inn = +i('in').value, net = i('int').checked ? 760 : 0;
+        o('d').textContent = zl(d); o('n').textContent = String(n); o('ik').textContent = zl(ik); o('in').textContent = zl(inn);
+        // składki tak, by limit zwrotu ulgi na dzieci był realny dla etatu (ok. 13,71% przychodu + zdrowotna)
+        const z = { przychod: d, koszty: 0, spoleczne: 0, zdrowotna: 0, zaliczki: 0 };
+        const limitSkl = Math.round(d * 0.25);
+        const baza = obliczZwrot({ rok: 2026, zrodla: [z] }).podatek;
+        const krok = (x: Parameters<typeof obliczZwrot>[0]) => { const w = obliczZwrot(x); return w.podatek - w.ulgaZwrot; };
+        const zr = [{ ...z, spoleczne: 0, zdrowotna: limitSkl }];
+        const pInt = krok({ rok: 2026, zrodla: zr, internet: net });
+        const pIk = krok({ rok: 2026, zrodla: zr, internet: net, ikze: ik });
+        const pIn = krok({ rok: 2026, zrodla: zr, internet: net, ikze: ik, inne: inn });
+        const pDz = krok({ rok: 2026, zrodla: zr, internet: net, ikze: ik, inne: inn, dzieci: n, sytuacja: 'malzenstwo', dochodMalzonka: 0 });
+        const rows: [string, number, number][] = [['internet', baza - pInt, 0], ['IKZE', pInt - pIk, 2], ['inne od dochodu', pIk - pIn, 3], ['ulga na dzieci', pIn - pDz, 4]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Mniej podatku: ${zl(baza - pDz)}`;
+        o('opis').textContent = `Podatek bez ulg ${zl(baza)}, z ulgami ${zl(pDz)}${pDz < 0 ? ' – ujemny wynik to zwrot niewykorzystanej ulgi na dzieci (do wysokości składek)' : ''}. Ulgi od dochodu dają ${d - Math.min(d, net + ik + inn) > 120000 ? '32%' : '12%'} odliczonej kwoty, ulga na dzieci – złotówka za złotówkę. Uproszczenie: skala, rozliczenie indywidualne; przy jednym dziecku limit 112 000 zł dochodu (jak u małżonków bez dochodu drugiej osoby).`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

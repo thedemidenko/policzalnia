@@ -33,7 +33,7 @@ powiazane:
   - procent-skladany
 poradniki:
   - ike-czy-ikze
-  - pit-38
+  - ulgi-podatkowe
   - zwrot-podatku
 zrodla:
   - nazwa: Ustawa o indywidualnych kontach emerytalnych oraz indywidualnych kontach zabezpieczenia emerytalnego – art. 13a, 34a (Dz.U. 2026 poz. 91)

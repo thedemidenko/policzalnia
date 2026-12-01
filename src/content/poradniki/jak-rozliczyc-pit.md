@@ -12,7 +12,7 @@ w_skrocie:
   - "Zwrot przy zeznaniu online – w <b>45 dni</b> (przy wysłaniu do 15 lutego najpóźniej 1 kwietnia), przy papierowym – w 3 miesiące. Dopłata – do 30 kwietnia."
   - "<b>1,5% podatku</b> przekażesz wybranej organizacji pożytku publicznego, jeśli złożysz zeznanie w terminie."
 kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
-czytaj_tez: [zwrot-podatku, ulga-na-dzieci, pit-38]
+czytaj_tez: [zwrot-podatku, ulgi-podatkowe, pit-2]
 okladka: ../../assets/poradniki/jak-rozliczyc-pit/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -88,7 +88,7 @@ nazwa: ktory-pit
 
 1. **Zaloguj się** od 15 lutego na podatki.gov.pl do usługi Twój e-PIT (e-Urząd Skarbowy) – przez profil zaufany, mObywatel, bankowość elektroniczną lub e-dowód albo danymi podstawowymi (PESEL, kwoty przychodu z PIT-11 i z zeznania za poprzedni rok).
 2. **Sprawdź dane** – urząd wypełnia zeznanie informacjami od płatników (PIT-11, PIT-40A, PIT-8C). Porównaj je z otrzymanymi PIT-11, zwłaszcza gdy w 2026 r. zmieniała się praca.
-3. **Dodaj ulgi** – ulgę na dzieci (jeśli nie było jej w PIT-2), internet, IKZE, darowizny, rehabilitacyjną.
+3. **Dodaj ulgi** – ulgę na dzieci (jeśli nie było jej w PIT-2), internet, IKZE, darowizny, rehabilitacyjną. Pełną listę ulg z limitami zebraliśmy w poradniku [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).
 4. **Wybierz sposób rozliczenia** – osobno, wspólnie z małżonkiem albo jako samotny rodzic.
 5. **Wskaż organizację pożytku publicznego** (1,5%) i **rachunek do zwrotu**.
 6. **Zatwierdź i wyślij** – po wysyłce pobierz Urzędowe Poświadczenie Odbioru (UPO).

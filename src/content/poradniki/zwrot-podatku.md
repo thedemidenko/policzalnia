@@ -118,7 +118,7 @@ Za 2026 r. – tak, jeśli płacisz za internet i ulga nie była wcześniej odli
 - **Darowizny** – na organizacje pożytku publicznego, kult religijny, krwiodawstwo – do 6% dochodu. Trzeba mieć potwierdzenie przelewu.
 - **Ulga rehabilitacyjna** – wydatki osoby z niepełnosprawnością lub na osobę z niepełnosprawnością na utrzymaniu.
 - **Ulga termomodernizacyjna** – wydatki właściciela domu jednorodzinnego na ocieplenie, wymianę okien czy pompę ciepła, do 53 000 zł.
-- **Składki na związki zawodowe** – do 840 zł rocznie.
+- **Składki na związki zawodowe** – do 840 zł rocznie. Wszystkie ulgi z limitami – w poradniku [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).
 
 Honorowi dawcy krwi odliczają w 2026 r. kwotę rekompensaty za każdy oddany litr. Od 2027 r. odliczenie się podwaja – ale dotyczy dopiero krwi oddanej w 2027 r. Zysk z akcji, ETF i kryptowalut rozlicza się osobno, w [PIT-38](/poradniki/pit-38/) – nie wpływa na zwrot z PIT-37.
 

@@ -12,7 +12,7 @@ w_skrocie:
   - "Przy pensji 7000 zł brutto ulga daje <b>395 zł więcej na rękę</b> co miesiąc, a podatek za rok spada z 4738 zł do zera. Bez podatku można zarobić nawet ok. 10 300 zł brutto miesięcznie."
   - "Ulga <b>nie zwalnia ze składek ZUS ani zdrowotnej</b>. W 2027 r. jej zasady i limit się nie zmieniają."
 kalkulatory: [kalkulator-wynagrodzen, kalkulator-zwrotu-podatku, umowa-zlecenie, emerytura]
-czytaj_tez: [zwrot-podatku, drugi-prog-podatkowy, ulga-na-dzieci]
+czytaj_tez: [ulgi-podatkowe, zwrot-podatku, ulga-na-dzieci]
 okladka: ../../assets/poradniki/zerowy-pit/okladka.jpg
 zdjecia: Freepik
 faq:
