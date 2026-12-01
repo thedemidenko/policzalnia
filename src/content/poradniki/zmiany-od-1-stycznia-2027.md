@@ -127,7 +127,7 @@ OKI może założyć każda osoba pełnoletnia. Czy OKI opłaca się bardziej ni
 
 ## Co się zmienia dla firm od 2027 roku?
 
-- **KSeF dla wszystkich.** Do końca 2026 r. firmy ze sprzedażą na fakturach do 10 000 zł brutto miesięcznie mogły wystawiać je poza Krajowym Systemem e-Faktur. Od 1 stycznia 2027 r. ten wyjątek znika – faktury dla firm wystawia się wyłącznie w KSeF, także przy zwolnieniu z VAT.
+- **KSeF dla wszystkich.** Do końca 2026 r. firmy ze sprzedażą na fakturach do 10 000 zł brutto miesięcznie mogły wystawiać je poza Krajowym Systemem e-Faktur. Od 1 stycznia 2027 r. ten wyjątek znika – faktury dla firm wystawia się wyłącznie w KSeF, także przy zwolnieniu z VAT. Jak się przygotować i jakie kary grożą, opisujemy w poradniku [KSeF od 2027](/poradniki/ksef-2027/).
 - **Amortyzacja jednorazowa de minimis** – limit 50 000 euro to w 2027 r. 219 000 zł (2026 r. – 213 000 zł). Plan odpisów policzysz w [kalkulatorze amortyzacji](/firma/amortyzacja/).
 - **Koniec ulgi prosprzedażowej.** Od 2027 r. nie można odliczać kosztów zwiększenia sprzedaży własnych produktów (art. 26gb ustawy o PIT) – do kosztów poniesionych do 31 grudnia 2026 r. stosuje się dotychczasowe zasady.
 - **Ulga na robotyzację przedłużona** – zamiast do końca 2026 r. obowiązuje w latach 2022–2036.

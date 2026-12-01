@@ -12,7 +12,7 @@ w_skrocie:
   - "Po przekroczeniu limitu działalność staje się firmą od dnia przekroczenia – wniosek do <b>CEIDG w ciągu 7 dni</b>."
   - "Od 2027 r. faktury dla firm – tylko w <b>KSeF</b>. Kasa fiskalna – po przekroczeniu 20 000 zł sprzedaży dla osób prywatnych, a w niektórych usługach (np. fryzjerskie, kosmetyczne) od pierwszej sprzedaży."
 kalkulatory: [skladki-zus, kalkulator-b2b, ryczalt]
-czytaj_tez: [z-etatu-na-b2b, ryczalt-czy-liniowy, wakacje-skladkowe]
+czytaj_tez: [ksef-2027, z-etatu-na-b2b, ryczalt-czy-liniowy]
 okladka: ../../assets/poradniki/dzialalnosc-nierejestrowana/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -138,7 +138,7 @@ Druga strona medalu: taka działalność **nie daje ubezpieczenia**. Nie ma z ni
 
 **Ewidencja sprzedaży.** Podatnik zwolniony z VAT prowadzi ewidencję sprzedaży za każdy dzień – najpóźniej przed pierwszą sprzedażą w dniu następnym (art. 109 ust. 1). Wystarczy prosta tabela: data, za co, kwota. Przyda się też do pilnowania limitu i rozliczenia PIT.
 
-**Faktury.** Przy sprzedaży zwolnionej z VAT faktura nie jest obowiązkowa – trzeba ją wystawić na **żądanie klienta** (art. 106b ust. 3). Od 1 stycznia 2027 r. faktury dla firm wystawia się wyłącznie w **KSeF** – kończy się wyjątek dla podatników ze sprzedażą do 10 000 zł miesięcznie. Do KSeF potrzebny jest NIP. Faktury dla osób prywatnych nie muszą trafiać do KSeF.
+**Faktury.** Przy sprzedaży zwolnionej z VAT faktura nie jest obowiązkowa – trzeba ją wystawić na **żądanie klienta** (art. 106b ust. 3). Od 1 stycznia 2027 r. faktury dla firm wystawia się wyłącznie w **KSeF** – kończy się wyjątek dla podatników ze sprzedażą do 10 000 zł miesięcznie. Do KSeF potrzebny jest NIP. Faktury dla osób prywatnych nie muszą trafiać do KSeF. Szczegóły KSeF – w poradniku [KSeF od 1 stycznia 2027](/poradniki/ksef-2027/).
 
 **Kasa fiskalna.** Sprzedaż dla osób prywatnych jest zwolniona z kasy, dopóki w roku nie przekroczy **20 000 zł** (rozporządzenie obowiązuje do końca 2027 r.). Bez względu na kwotę kasę trzeba mieć m.in. przy:
 

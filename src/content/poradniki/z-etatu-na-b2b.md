@@ -106,7 +106,7 @@ Jeśli po przejściu na B2B pracujesz dla innego klienta albo zakres usług jest
 4. **Wybierz formę opodatkowania** – we wniosku CEIDG albo w oświadczeniu do urzędu skarbowego do 20. dnia miesiąca po miesiącu pierwszego przychodu. Bez wyboru obowiązuje skala.
 5. **Zdecyduj o VAT** – do 240 000 zł sprzedaży rocznie (przy starcie w trakcie roku – proporcjonalnie) możesz być zwolniony, ale nie dotyczy to m.in. usług doradczych i prawniczych. Rejestracja to zgłoszenie VAT-R.
 6. **Otwórz konto firmowe** – płatności od firm powyżej 15 000 zł muszą przechodzić przez rachunek płatniczy, a czynni podatnicy VAT powinni mieć go na białej liście.
-7. **Wybierz księgowość** – biuro rachunkowe albo program do samodzielnych rozliczeń. Faktury dla firm wystawia się w Krajowym Systemie e-Faktur (KSeF).
+7. **Wybierz księgowość** – biuro rachunkowe albo program do samodzielnych rozliczeń. Faktury dla firm wystawia się w Krajowym Systemie e-Faktur (KSeF). Co trzeba przygotować do KSeF, wyjaśniamy w poradniku [KSeF od 2027](/poradniki/ksef-2027/).
 8. **Podpisz umowę B2B** – z jasno opisanym zakresem usług, wynagrodzeniem, terminem płatności, okresem wypowiedzenia, zasadami przerw (płatne dni wolne?), przeniesieniem praw autorskich i poufnością.
 9. **Zgłoś się do ZUS** – na pełny lub preferencyjny ZUS (albo ulgę na start, jeśli przysługuje) i zdecyduj, czy płacisz dobrowolną składkę chorobową.
 

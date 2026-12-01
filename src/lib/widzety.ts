@@ -1292,6 +1292,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
     el.addEventListener('input', licz);
     licz();
   },
+  // KSeF od 2027: czy obowiązek dotyczy firmy i jaka maksymalna kara za fakturę poza KSeF (art. 106ni: 100% VAT albo 18,7% należności)
+  'ksef': async () => (el) => {
+    el.innerHTML = `<h3>Czy od 2027 roku musisz wystawiać faktury w KSeF?</h3>
+      <label>Komu sprzedajesz<select data-i="k"><option value="firmy">firmom (B2B)</option><option value="oba">firmom i osobom prywatnym</option><option value="konsumenci">tylko osobom prywatnym</option></select></label>
+      <label>VAT<select data-i="v"><option value="czynny">czynny podatnik VAT</option><option value="zw">zwolniony z VAT (do 240 000 zł)</option></select></label>
+      <label>Kwota faktury brutto <output data-o="b"></output><input type="range" min="100" max="50000" step="100" value="${el.dataset.kwota ?? 5000}" data-i="b"></label>
+      <div class="wz-slupki" data-o="s"></div>
+      <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+    const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+    const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const licz = () => {
+      const k = i('k').value, czynny = i('v').value === 'czynny', b = +i('b').value;
+      o('b').textContent = zl(b);
+      const vat = czynny ? Math.round((b - b / 1.23) * 100) / 100 : 0;
+      const kara = czynny ? vat : Math.round(b * 0.187 * 100) / 100;
+      const rows: [string, number, number][] = [['kwota faktury', b, 0], [czynny ? 'VAT na fakturze (23%)' : 'bez VAT', vat, 2], ['maksymalna kara', kara, 1]];
+      const max = Math.max(b, 1);
+      o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+      if (k === 'konsumenci') {
+        o('werdykt').textContent = 'KSeF nie jest obowiązkowy';
+        o('opis').textContent = 'Faktury dla osób prywatnych możesz wystawiać poza KSeF (papierowo albo jako PDF) – albo w KSeF, jeśli tak wygodniej. Faktury od dostawców i tak odbierasz w KSeF.';
+        return;
+      }
+      o('werdykt').textContent = 'Tak – od 1 stycznia 2027 r.';
+      o('opis').textContent = `${czynny ? '' : 'Zwolnienie z VAT nie zwalnia z KSeF – kończy się wyjątek dla sprzedaży do 10 000 zł miesięcznie. '}Faktura dla firmy wystawiona poza KSeF to od 2027 r. kara do ${czynny ? '100% VAT z faktury' : '18,7% kwoty należności'} – tu do ${zl(kara)}.${k === 'oba' ? ' Faktury dla konsumentów możesz nadal wystawiać poza KSeF.' : ''}`;
+    };
+    el.addEventListener('input', licz);
+    licz();
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

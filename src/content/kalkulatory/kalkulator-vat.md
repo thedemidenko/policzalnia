@@ -31,6 +31,7 @@ powiazane:
   - umowa-o-dzielo
   - amortyzacja
 poradniki:
+  - ksef-2027
   - dzialalnosc-nierejestrowana
   - samochod-w-firmie
 zrodla:
