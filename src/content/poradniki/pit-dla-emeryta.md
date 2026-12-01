@@ -115,7 +115,7 @@ PIT-37 złożony przez emeryta **zastępuje** PIT-40A – podatek z zeznania jes
 
 ## Co z pracą, najmem i emeryturą z zagranicy?
 
-- **Praca obok emerytury** – pensję i emeryturę rozlicza się razem w PIT-37. Pracodawca i ZUS pobierają zaliczki osobno, więc przy wyższych dochodach może wyjść dopłata. Zasady dorabiania opisujemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/).
+- **Praca obok emerytury** – pensję i emeryturę rozlicza się razem w PIT-37. Pracodawca i ZUS pobierają zaliczki osobno, więc przy wyższych dochodach może wyjść dopłata. Zasady dorabiania opisujemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/). W roku przejścia na emeryturę w PIT-11 od pracodawcy jest też [odprawa emerytalna](/poradniki/odprawa-emerytalna/) – opodatkowana, ale bez składek ZUS.
 - **Najem prywatny** – ryczałt 8,5% rozlicza się osobno w PIT-28; PIT-40A pozostaje ważny. Więcej w poradniku o [ryczałcie od najmu](/poradniki/ryczalt-od-najmu/).
 - **Emerytura z zagranicy** (np. z Niemiec) – rozlicza się ją w **PIT-36** z załącznikiem PIT/ZG, metodą wskazaną w umowie o unikaniu podwójnego opodatkowania z danym krajem.
 - **Renta rodzinna lub renta wdowia** – są w PIT-40A razem z emeryturą; nic dodatkowo nie składasz. Ile wynosi renta wdowia, policzysz w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).

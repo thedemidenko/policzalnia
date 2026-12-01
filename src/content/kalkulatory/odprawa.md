@@ -30,6 +30,7 @@ powiazane:
   - emerytura
   - kalkulator-wynagrodzen
 poradniki:
+  - odprawa-emerytalna
   - wypowiedzenie-czy-porozumienie
   - zwolnienie-z-pracy
   - praca-na-emeryturze
@@ -68,7 +69,7 @@ Pracownikowi, którego umowa ustaje w związku z przejściem na emeryturę albo 
 | 6000 zł | 6000 zł | 720 zł | 5280 zł |
 | 8000 zł | 8000 zł | 960 zł | 7040 zł |
 
-Układ zbiorowy pracy, regulamin wynagradzania albo przepisy szczególne (np. dla nauczycieli czy pracowników samorządowych) mogą przewidywać wyższą odprawę – wtedy obowiązuje korzystniejsza dla pracownika.
+Układ zbiorowy pracy, regulamin wynagradzania albo przepisy szczególne (np. dla nauczycieli czy pracowników samorządowych) mogą przewidywać wyższą odprawę – wtedy obowiązuje korzystniejsza dla pracownika. Ile pensji dostają nauczyciele, samorządowcy, urzędnicy i służba cywilna, zestawiamy w poradniku [odprawa emerytalna](/poradniki/odprawa-emerytalna/).
 
 ## Ile wynosi odprawa przy zwolnieniu z przyczyn pracodawcy?
 

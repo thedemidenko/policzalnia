@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { miesiaceOdprawy, obliczOdprawe } from '../src/lib/odprawa';
+import { miesiaceOdprawy, obliczOdprawe, pensjeEmerytalnej } from '../src/lib/odprawa';
 
 const s = (lata: number, miesiace = 0, dni = 0) => ({ lata, miesiace, dni });
 
@@ -41,5 +41,15 @@ describe('kwoty', () => {
     expect(w.brutto).toBe(42000);
     expect(w.naOsobe).toBe(14000);
     expect(w.podatek).toBe(0);
+  });
+});
+
+describe('odprawa emerytalna – przepisy szczególne', () => {
+  it('progi stażu', () => {
+    expect(pensjeEmerytalnej('kp', 40)).toBe(1);
+    expect([9, 10, 14, 15, 19, 20].map((l) => pensjeEmerytalnej('samorzad', l))).toEqual([1, 2, 2, 3, 3, 6]);
+    expect(pensjeEmerytalnej('nauczyciel', 25)).toBe(6);
+    expect(pensjeEmerytalnej('sc', 5)).toBe(3);
+    expect(pensjeEmerytalnej('sc', 20)).toBe(6);
   });
 });

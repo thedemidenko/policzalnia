@@ -63,3 +63,16 @@ export function obliczOdprawe(x: DaneOdprawy): WynikOdprawy {
     naOsobe: x.rodzaj === 'posmiertna' ? r2(brutto / n) : r2(brutto), staz: s,
   };
 }
+
+// Odprawa emerytalna w przepisach szczególnych (wyższa niż 1 pensja z art. 92¹ KP); wynagrodzenie jak ekwiwalent za urlop:
+// – nauczyciel: art. 87 Karty Nauczyciela (Dz.U. 2026 poz. 515) – po 10/15/20 latach pracy 2/3/6 pensji;
+// – pracownik samorządowy: art. 38 ust. 3 ustawy o pracownikach samorządowych (Dz.U. 2024 poz. 1135) – jak wyżej;
+// – urzędnik państwowy: art. 28 ustawy o pracownikach urzędów państwowych (Dz.U. 2025 poz. 1459) – po 10/15/20 latach w urzędach;
+// – członek korpusu służby cywilnej: art. 94 ustawy o służbie cywilnej (Dz.U. 2026 poz. 590) – 3 pensje, po 20 latach w SC 6.
+// Przy stażu poniżej 10 lat w trzech pierwszych grupach przyjmuje się odprawę z Kodeksu pracy (1 pensja).
+export type SektorOdprawy = 'kp' | 'nauczyciel' | 'samorzad' | 'urzednik' | 'sc';
+export function pensjeEmerytalnej(sektor: SektorOdprawy, lata: number): number {
+  if (sektor === 'kp') return 1;
+  if (sektor === 'sc') return lata >= 20 ? 6 : 3;
+  return lata >= 20 ? 6 : lata >= 15 ? 3 : lata >= 10 ? 2 : 1;
+}

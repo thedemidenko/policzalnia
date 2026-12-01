@@ -1420,6 +1420,46 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // odprawa emerytalna: Kodeks pracy (1 pensja) albo przepisy szczególne (nauczyciele, samorząd, urzędy, służba cywilna)
+  'odprawa-emerytalna': async () => {
+    const { pensjeEmerytalnej } = await import('./odprawa');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie Twoja odprawa emerytalna?</h3>
+        <label>Gdzie pracujesz?<select data-i="s"><option value="kp">firma prywatna, inne (Kodeks pracy)</option><option value="nauczyciel">szkoła – nauczyciel</option><option value="samorzad">urząd gminy, powiatu, województwa</option><option value="urzednik">urząd państwowy (urzędnik)</option><option value="sc">służba cywilna</option></select></label>
+        <label><span data-o="lt">Staż pracy (wszystkie umowy)</span> <output data-o="l"></output><input type="range" min="0" max="45" step="1" value="25" data-i="l"></label>
+        <label>Wynagrodzenie miesięczne (jak do urlopu) <output data-o="w"></output><input type="range" min="4800" max="15000" step="50" value="${el.dataset.pensja ?? 7000}" data-i="w"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="p"> Dochód w roku odejścia przekroczy 120 000 zł (zaliczka 32%)</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const s = i('s').value as 'kp', l = +i('l').value, w = +i('w').value, stawka = i('p').checked ? 0.32 : 0.12;
+        o('lt').textContent = s === 'sc' ? 'Lata w służbie cywilnej' : s === 'urzednik' ? 'Lata pracy w urzędach' : 'Staż pracy (wszystkie umowy)';
+        o('l').textContent = `${l} ${l === 1 ? 'rok' : l % 10 >= 2 && l % 10 <= 4 && (l % 100 < 12 || l % 100 > 14) ? 'lata' : 'lat'}`;
+        o('w').textContent = zl(w);
+        const n = pensjeEmerytalnej(s, l), brutto = n * w, pit = Math.round(brutto * stawka), netto = brutto - pit;
+        const rows: [string, number, number][] = [['odprawa brutto', brutto, 0], ['na rękę', netto, 2], ...(s === 'kp' ? [] : [['z Kodeksu pracy', w, 4] as [string, number, number]])];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const sl = (k: number) => (k === 1 ? 'pensja' : k < 5 ? 'pensje' : 'pensji'), slowo = sl(n);
+        o('werdykt').textContent = `${n} ${slowo} – ${zl(netto)} na rękę`;
+        const t: string[] = [];
+        if (s === 'kp') t.push('Kodeks pracy gwarantuje 1 pensję – więcej może dać układ zbiorowy lub regulamin wynagradzania.');
+        else if (s === 'sc') t.push(l >= 20 ? 'Po 20 latach w służbie cywilnej – 6 pensji (art. 94 ustawy o służbie cywilnej).' : `3 pensje bez względu na staż, a po 20 latach w służbie cywilnej – 6 (brakuje ${20 - l} ${20 - l === 1 ? 'roku' : 'lat'}).`);
+        else {
+          const nast = l < 10 ? 10 : l < 15 ? 15 : l < 20 ? 20 : 0;
+          t.push(n === 1 ? 'Poniżej 10 lat pracy przepisy szczególne nie dają odprawy – przyjmuje się 1 pensję z Kodeksu pracy.' : `Po ${l >= 20 ? 20 : l >= 15 ? 15 : 10} latach pracy – ${n} ${slowo}.`);
+          if (nast) t.push(`Po ${nast} latach ${pensjeEmerytalnej(s, nast) < 5 ? 'będą' : 'będzie'} ${pensjeEmerytalnej(s, nast)} ${sl(pensjeEmerytalnej(s, nast))}${nast - l <= 2 ? ` – brakuje tylko ${nast - l} ${nast - l === 1 ? 'roku' : 'lat'}` : ''}.`);
+        }
+        t.push(`Bez składek ZUS i zdrowotnej, zaliczka na podatek ${Math.round(stawka * 100)}%: ${zl(pit)}.`);
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

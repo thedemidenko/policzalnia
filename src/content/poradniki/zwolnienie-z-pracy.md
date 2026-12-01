@@ -64,7 +64,7 @@ draft: false
 | 2–3 płatne dni wolne na szukanie pracy | przy wypowiedzeniu od pracodawcy | w okresie wypowiedzenia |
 | ekwiwalent za niewykorzystany urlop | każdemu, kto nie wykorzystał urlopu | w dniu wypłaty pensji albo w 10 dni po końcu umowy |
 | odprawa z powodu zwolnienia | przy przyczynach pracodawcy, firma od 20 osób | przy rozwiązaniu umowy |
-| odprawa emerytalna lub rentowa | przy przejściu na emeryturę lub rentę | przy końcu pracy |
+| [odprawa emerytalna lub rentowa](/poradniki/odprawa-emerytalna/) | przy przejściu na emeryturę lub rentę | przy końcu pracy |
 | świadectwo pracy | każdemu | w dniu zakończenia pracy |
 | PIT-11 | każdemu | do końca lutego albo w 14 dni na wniosek |
 | odszkodowanie za zakaz konkurencji | gdy podpisano umowę o zakazie po ustaniu pracy | zgodnie z umową, np. co miesiąc |
