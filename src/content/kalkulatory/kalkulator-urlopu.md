@@ -32,6 +32,7 @@ powiazane:
   - zwolnienie-lekarskie
 poradniki:
   - urlop-czy-ekwiwalent
+  - dni-wolne-2027
   - zwolnienie-z-pracy
 zrodla:
   - nazwa: Kodeks pracy, art. 152–155³, 158, 167², 168, 171 (Dz.U. 2025 poz. 277)
@@ -110,7 +111,7 @@ Przepisy wprost tego nie regulują, więc w praktyce liczy się urlop **osobno d
 
 ## Do kiedy trzeba wykorzystać zaległy urlop?
 
-Urlop niewykorzystany w danym roku pracodawca musi udzielić **najpóźniej do 30 września następnego roku** (art. 168 Kodeksu pracy). Jeśli tego nie zrobi, urlop nie przepada od razu – roszczenie o niego przedawnia się po 3 latach. Przy rozwiązaniu umowy za niewykorzystane dni należy ci się **ekwiwalent pieniężny**.
+Urlop niewykorzystany w danym roku pracodawca musi udzielić **najpóźniej do 30 września następnego roku** (art. 168 Kodeksu pracy). Jeśli tego nie zrobi, urlop nie przepada od razu – roszczenie o niego przedawnia się po 3 latach. Przy rozwiązaniu umowy za niewykorzystane dni należy ci się **ekwiwalent pieniężny**. Jak zamienić kilka dni urlopu na długie weekendy w 2027 r., pokazujemy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
 
 ## Komu przysługuje dodatkowy urlop?
 

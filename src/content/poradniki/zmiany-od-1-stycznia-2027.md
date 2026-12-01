@@ -153,5 +153,6 @@ Mimo zapowiedzi bez zmian zostają m.in.:
 | 15 lutego – 30 kwietnia | rozliczenie PIT za 2026 r. – sprawdź [zwrot podatku](/poradniki/zwrot-podatku/) |
 | 1 marca | waloryzacja emerytur i rent, nowa najniższa emerytura |
 | kwiecień | 13. emerytura |
+| maj | 1 maja w sobotę – dodatkowy dzień wolny; długie weekendy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/) |
 | 20 maja | roczne rozliczenie składki zdrowotnej za 2026 r. |
 | 1 czerwca | waloryzacja zasiłku dla bezrobotnych |

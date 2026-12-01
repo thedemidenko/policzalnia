@@ -92,7 +92,7 @@ Są jednak granice:
 
 - pracodawca może wysłać cię na urlop **proporcjonalny** za rok odejścia i **zaległy** – nie na pełny roczny wymiar,
 - urlop musi zmieścić się w okresie wypowiedzenia – za dni, których nie zdążysz wykorzystać, należy się ekwiwalent,
-- jeśli w czasie urlopu zachorujesz, urlop się przerywa, a niewykorzystane dni pracodawca musi wypłacić jako ekwiwalent, gdy umowa się skończy.
+- jeśli w czasie urlopu zachorujesz, urlop się przerywa, a niewykorzystane dni pracodawca musi wypłacić jako ekwiwalent, gdy umowa się skończy; ile wyniesie wtedy chorobowe, wyjaśniamy w poradniku [L4 – 80 czy 100%](/poradniki/l4-80-czy-100/).
 
 W drugą stronę to nie działa: **ty nie możesz zmusić pracodawcy** do udzielenia urlopu w okresie wypowiedzenia. Możesz złożyć wniosek, ale pracodawca może go odrzucić – wtedy wypłaci ekwiwalent. Wyjątkiem jest urlop na żądanie – do 4 dni w roku, w terminie, który wskażesz najpóźniej w dniu jego rozpoczęcia (art. 167²).
 
@@ -180,7 +180,7 @@ Za każdy dzień opóźnienia należą się odsetki ustawowe za opóźnienie –
 
 Nie z końcem roku. Urlop należy wykorzystać w roku, w którym pracownik nabył do niego prawo (art. 161), a jeśli to się nie uda – **najpóźniej do 30 września następnego roku** (art. 168). Po tym terminie urlop nie znika – pracodawca nadal musi go udzielić, a za niedopełnienie tego obowiązku grozi mu grzywna.
 
-Roszczenie o udzielenie urlopu **przedawnia się po 3 latach**. Dla bezpieczeństwa lepiej wykorzystywać zaległy urlop na bieżąco – zwłaszcza że przy odejściu z pracy ekwiwalent obejmuje tylko nieprzedawnione dni.
+Roszczenie o udzielenie urlopu **przedawnia się po 3 latach**. Dla bezpieczeństwa lepiej wykorzystywać zaległy urlop na bieżąco – zwłaszcza że przy odejściu z pracy ekwiwalent obejmuje tylko nieprzedawnione dni. Jak rozplanować urlop przy świętach w 2027 r., pokazujemy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
 
 Kilka szczegółów, o które często pytacie:
 

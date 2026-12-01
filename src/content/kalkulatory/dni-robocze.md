@@ -29,6 +29,7 @@ powiazane:
   - okres-wypowiedzenia
   - delegacja
 poradniki:
+  - dni-wolne-2027
   - urlop-czy-ekwiwalent
   - zwolnienie-z-pracy
 zrodla:
@@ -68,7 +69,7 @@ Pod wynikiem zobaczysz tabelę wymiaru czasu pracy na cały rok z wybranej daty.
 | grudzień | 20 | 160 | 24.12 Wigilia, 25–26.12 Boże Narodzenie (26.12 sobota) |
 | **Razem** | **251** | **2008** | |
 
-W 2027 r. wymiar też wyniesie **2008 godzin** (251 dni) – najmniej w maju (144 godziny), bo wypadają w nim aż cztery święta, w tym 1 maja w sobotę.
+W 2027 r. wymiar też wyniesie **2008 godzin** (251 dni) – najmniej w maju (144 godziny), bo wypadają w nim aż cztery święta, w tym 1 maja w sobotę. Kalendarz świąt, długie weekendy z liczbą dni urlopu do wzięcia i niedziele handlowe zebraliśmy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
 
 ## Jak liczy się wymiar czasu pracy?
 

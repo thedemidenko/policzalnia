@@ -1460,6 +1460,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // planer długich weekendów: budżet urlopu na jeden wyjazd → najlepsze okresy przy każdym święcie
+  'dni-wolne': async () => {
+    const { najlepsze, listaSwiat } = await import('./dni-wolne');
+    return (el) => {
+      const rok = +(el.dataset.rok ?? 2027);
+      const M = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const dt = (iso: string) => `${+iso.slice(8)} ${M[+iso.slice(5, 7) - 1]}${+iso.slice(0, 4) !== rok ? ` ${iso.slice(0, 4)}` : ''}`;
+      el.innerHTML = `<h3>Jak zaplanować długie weekendy w ${rok} roku?</h3>
+        <label>Dni urlopu na jeden wyjazd <output data-o="b"></output><input type="range" min="1" max="8" step="1" value="${el.dataset.urlop ?? 4}" data-i="b"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = el.querySelector<HTMLInputElement>('[data-i="b"]')!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +i.value;
+        o('b').textContent = `${b} ${b === 1 ? 'dzień' : 'dni'}`;
+        const l = najlepsze(rok, b).filter((x) => x.urlop > 0);
+        const max = Math.max(...l.map((x) => x.dni), 1);
+        const top = [...l].sort((a, c) => c.dni / c.urlop - a.dni / a.urlop || c.dni - a.dni)[0];
+        o('s').innerHTML = l.map((x) => `<div class="ws-wiersz"><span class="ws-et">${dt(x.od)} – ${dt(x.do)}</span><span class="ws-pasek"><i style="--w:${((x.dni / max) * 100).toFixed(1)}%;--k:var(--w${x === top ? 2 : 0})"></i></span><b>${x.dni} dni</b></div>`).join('');
+        if (!top) { o('werdykt').textContent = ''; o('opis').textContent = ''; return; }
+        o('werdykt').textContent = `Najlepiej: ${dt(top.od)} – ${dt(top.do)}, ${top.dni} dni wolnego za ${top.urlop} ${top.urlop === 1 ? 'dzień' : 'dni'} urlopu`;
+        const sob = listaSwiat(rok).filter((s) => s.sobota).map((s) => dt(s.data));
+        o('opis').textContent = `Urlop: ${top.dniUrlopu.map(dt).join(', ')}. Zielony pasek – najwięcej dni wolnego za 1 dzień urlopu.${sob.length ? ` Do tego dochodzi dzień wolny za święto w sobotę (${sob.join(', ')}) – jego termin wyznacza pracodawca.` : ''}`;
+      };
+      i.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
