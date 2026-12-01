@@ -30,6 +30,7 @@ powiazane:
   - kalkulator-urlopu
   - delegacja
 poradniki:
+  - premia-swiateczna
   - placa-minimalna
 zrodla:
   - nazwa: Kodeks pracy, art. 151–151¹¹ (Dz.U. 2025 poz. 277)

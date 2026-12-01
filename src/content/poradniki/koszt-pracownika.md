@@ -12,7 +12,7 @@ w_skrocie:
   - "Przy budżecie 10 000 zł miesięcznie pracownik dostanie na rękę: etat <b>5989 zł</b>, B2B na ryczałcie 12% – <b>6196 zł</b>, ale po 26 dniach urlopu bez faktury już tylko 5284 zł."
   - "Zasady oskładkowania zleceń w 2027 r. się nie zmieniają – w Sejmie nie ma projektu pełnego ZUS od wszystkich umów."
 kalkulatory: [kalkulator-wynagrodzen, umowa-zlecenie, kalkulator-b2b]
-czytaj_tez: [placa-minimalna, z-etatu-na-b2b, l4-80-czy-100]
+czytaj_tez: [premia-swiateczna, placa-minimalna, z-etatu-na-b2b]
 okladka: ../../assets/poradniki/koszt-pracownika/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -110,7 +110,7 @@ Składki to nie wszystko. Pracodawca płaci też za czas, w którym pracownik ni
 - **urlop** – 20 albo 26 dni roboczych w roku (26 przy co najmniej 10 latach stażu, do którego wlicza się też szkoła),
 - **chorobowe** – pierwsze 33 dni choroby w roku (14 dni u osób po 50. roku życia) pracodawca płaci z własnej kieszeni, zwykle 80% pensji,
 - **badania lekarskie, szkolenie BHP, sprzęt i stanowisko pracy**,
-- w większych firmach – **wpłaty na PFRON** (od 25 pracowników, jeśli osoby z niepełnosprawnością to mniej niż 6% załogi) i **Zakładowy Fundusz Świadczeń Socjalnych** (obowiązkowo od 50 pracowników).
+- w większych firmach – **wpłaty na PFRON** (od 25 pracowników, jeśli osoby z niepełnosprawnością to mniej niż 6% załogi) i **Zakładowy Fundusz Świadczeń Socjalnych** (obowiązkowo od 50 pracowników). Ile kosztuje premia świąteczna, a ile paczka czy bon z ZFŚS, porównujemy w poradniku [premia i bony świąteczne](/poradniki/premia-swiateczna/).
 
 Przykład: etat za 8000 zł brutto kosztuje 115 661 zł rocznie. W 2027 r. jest 251 dni roboczych – to 460,80 zł za dzień. Po odjęciu 26 dni urlopu zostaje 225 dni pracy, więc **realny koszt dnia pracy to 514,05 zł**, o 11,6% więcej. Każdy dzień zwolnienia lekarskiego jeszcze go podnosi.
 

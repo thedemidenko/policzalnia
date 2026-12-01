@@ -37,8 +37,8 @@ powiazane:
   - zwolnienie-lekarskie
 poradniki:
   - placa-minimalna
+  - premia-swiateczna
   - pit-2
-  - drugi-prog-podatkowy
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 11, 12, 21 ust. 1 pkt 148 i 152–154, 22 ust. 2, 3b, 9, 9a i 9aa, 26 ust. 1 pkt 2 lit. b, 27, 31b, 32 (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl

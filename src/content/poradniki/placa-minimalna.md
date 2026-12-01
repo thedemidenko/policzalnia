@@ -127,7 +127,7 @@ Stawki godzinowej nie stosuje się m.in., gdy zleceniobiorca sam decyduje o miej
 
 ## Co nie wlicza się do płacy minimalnej?
 
-Do porównania z płacą minimalną liczy się całe wynagrodzenie (pensja zasadnicza, premie, dodatki funkcyjne) **z wyjątkiem**:
+Do porównania z płacą minimalną liczy się całe wynagrodzenie (pensja zasadnicza, premie, dodatki funkcyjne) **z wyjątkiem**: Jak opodatkowane są premie świąteczne, bony i paczki, wyjaśniamy w poradniku [premia i bony świąteczne](/poradniki/premia-swiateczna/).
 
 - nagrody jubileuszowej,
 - odprawy emerytalnej lub rentowej,

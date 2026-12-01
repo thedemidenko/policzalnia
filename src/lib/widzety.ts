@@ -1259,6 +1259,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // świąteczne od pracodawcy: premia / bon / pieniądze lub paczka z ZFŚS (zwolnienie PIT do 1000 zł, bez ZUS) / paczka od firmy bez ZFŚS
+  'swiateczne': async () => (el) => {
+    el.innerHTML = `<h3>Ile zostanie z prezentu świątecznego od pracodawcy?</h3>
+      <label>Wartość <output data-o="v"></output><input type="range" min="100" max="3000" step="50" value="${el.dataset.wartosc ?? 500}" data-i="v"></label>
+      <label>Forma<select data-i="f"><option value="premia">premia pieniężna</option><option value="zfssPln">pieniądze z ZFŚS</option><option value="zfssPaczka">paczka z ZFŚS</option><option value="zfssBon">bon lub karta z ZFŚS</option><option value="firma">paczka/bon – firma bez ZFŚS</option></select></label>
+      <label>Inne świadczenia z ZFŚS w 2026 r. (wczasy pod gruszą, dopłaty) <output data-o="u"></output><input type="range" min="0" max="2000" step="50" value="0" data-i="u"></label>
+      <div class="wz-slupki" data-o="s"></div>
+      <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+    const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+    const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const r2 = (n: number) => Math.round(n * 100) / 100;
+    const licz = () => {
+      const v = +i('v').value, f = i('f').value, u = +i('u').value;
+      o('v').textContent = zl(v); o('u').textContent = zl(u);
+      let zus = 0, zdr = 0, pit = 0, zusF = 0;
+      if (f === 'premia' || f === 'firma') { zus = r2(v * 0.1371); zdr = r2((v - zus) * 0.09); pit = Math.round((v - zus) * 0.12); zusF = r2(v * 0.2048); }
+      else if (f === 'zfssBon') pit = Math.round(v * 0.12);
+      else { const wolne = Math.max(0, 1000 - u); pit = Math.round(Math.max(0, v - wolne) * 0.12); }
+      const netto = r2(v - zus - zdr - pit);
+      const rows: [string, number, number][] = [['dla pracownika', netto, 0], ['składki pracownika', r2(zus + zdr), 2], ['podatek', pit, 3]];
+      const max = Math.max(v, 1);
+      o('s').innerHTML = rows.map(([t, x, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((x / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(x)}</b></div>`).join('');
+      o('werdykt').textContent = f === 'premia' ? `Na rękę: ${zl(netto)}` : `Podatek i składki: ${zl(r2(v - netto))}`;
+      const t: string[] = [];
+      if (f === 'premia') t.push(`Premia to wynagrodzenie – pełne składki i podatek (12%, w drugim progu 32%). Firmę kosztuje ${zl(r2(v + zusF))}.`);
+      if (f === 'firma') t.push(`Bez ZFŚS prezent jest przychodem pracownika – podatek i składki potrąca się z pensji. Firmę kosztuje ${zl(r2(v + zusF))}.`);
+      if (f === 'zfssBon') t.push('Bony z ZFŚS nie korzystają ze zwolnienia z PIT (przepis wyłącza bony, talony i inne znaki) – ale nie ma od nich składek ZUS.');
+      if (f === 'zfssPln' || f === 'zfssPaczka') t.push(`Świadczenia z ZFŚS są zwolnione z PIT do 1000 zł rocznie łącznie${u ? ` – wykorzystano już ${zl(Math.min(u, 1000))}` : ''}; ZUS nie ma.`);
+      o('opis').textContent = t.join(' ') + ' Uproszczenie: pierwszy próg podatkowy, bez PPK.';
+    };
+    el.addEventListener('input', licz);
+    licz();
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
