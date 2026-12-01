@@ -12,7 +12,7 @@ w_skrocie:
   - "Emerytura do <b>2500 zł brutto</b> miesięcznie jest wolna od podatku – potrąca się tylko składkę zdrowotną 9%."
   - "Najem prywatny rozlicza się osobno w PIT-28, a emeryturę z zagranicy – w PIT-36."
 kalkulatory: [waloryzacja-emerytur, kalkulator-zwrotu-podatku, renta-wdowia]
-czytaj_tez: [praca-na-emeryturze, ulga-rehabilitacyjna, jak-rozliczyc-pit]
+czytaj_tez: [13-emerytura, praca-na-emeryturze, ulga-rehabilitacyjna]
 okladka: ../../assets/poradniki/pit-dla-emeryta/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -98,7 +98,7 @@ Od emerytury ZUS co miesiąc potrąca:
 | 3500 zł | 315 zł | 120 zł | 3065 zł |
 | 5000 zł | 450 zł | 300 zł | 4250 zł |
 
-Emerytura do **2500 zł brutto miesięcznie** (30 000 zł rocznie) jest wolna od podatku. Od 13. i 14. emerytury też pobiera się zdrowotną i podatek – obie są wliczone do PIT-40A. Ile emerytura wzrośnie od marca 2027 r., sprawdzisz w [kalkulatorze waloryzacji](/praca/waloryzacja-emerytur/).
+Emerytura do **2500 zł brutto miesięcznie** (30 000 zł rocznie) jest wolna od podatku. Od 13. i 14. emerytury też pobiera się zdrowotną i podatek – obie są wliczone do PIT-40A. Ile emerytura wzrośnie od marca 2027 r., sprawdzisz w [kalkulatorze waloryzacji](/praca/waloryzacja-emerytur/). Ile zostanie na rękę z 13. emerytury, wyjaśniamy w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
 
 ## Jak emeryt odliczy ulgę albo rozliczy się z małżonkiem?
 

@@ -27,8 +27,8 @@ powiazane:
   - ikze
   - ike
 poradniki:
+  - 13-emerytura
   - pit-dla-emeryta
-  - praca-na-emeryturze
   - renta-rodzinna
 zrodla:
   - nazwa: Ustawa o emeryturach i rentach z FUS – art. 85, 88–94 (tekst jednolity Dz.U. 2026 poz. 1533)
@@ -79,13 +79,13 @@ Przykładowe emerytury przy wskaźniku 103,48%:
 
 ## Ile wyniesie 13. emerytura w 2027 roku?
 
-13. emerytura to **kwota najniższej emerytury obowiązującej od 1 marca** – w 2027 r. ok. 2047–2057 zł brutto, zależnie od wskaźnika. Przysługuje każdemu, kto 31 marca ma prawo do emerytury lub renty (także renty rodzinnej, socjalnej, świadczenia przedemerytalnego). ZUS wypłaca ją **z urzędu w kwietniu**, razem z emeryturą. Przy wielu świadczeniach przysługuje jedna 13. emerytura.
+13\. emerytura to **kwota najniższej emerytury obowiązującej od 1 marca** – w 2027 r. ok. 2047–2057 zł brutto, zależnie od wskaźnika. Przysługuje każdemu, kto 31 marca ma prawo do emerytury lub renty (także renty rodzinnej, socjalnej, świadczenia przedemerytalnego). ZUS wypłaca ją **z urzędu w kwietniu**, razem z emeryturą. Przy wielu świadczeniach przysługuje jedna 13. emerytura. Wszystko o 13. emeryturze – kto dostanie, renta rodzinna, podatek – w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
 
 Od 13. emerytury pobiera się składkę zdrowotną i podatek – na rękę zostaje zwykle ok. 1617 zł (przy wskaźniku 103,48%). Z 13. emerytury nie można dokonywać potrąceń ani egzekucji.
 
 ## Ile wyniesie 14. emerytura i kto ją dostanie?
 
-14. emerytura też wynosi tyle, ile najniższa emerytura od marca, ale zależy od wysokości świadczenia (po waloryzacji):
+14\. emerytura też wynosi tyle, ile najniższa emerytura od marca, ale zależy od wysokości świadczenia (po waloryzacji):
 
 | Świadczenie brutto | 14. emerytura |
 | --- | --- |

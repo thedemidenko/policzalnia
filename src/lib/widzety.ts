@@ -1351,6 +1351,30 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // 13. i 14. emerytura 2027 – kwota zależy od wskaźnika waloryzacji (najniższa emerytura od 1 marca); 14. maleje powyżej 2900 zł
+  '13-emerytura': async () => {
+    const { obliczWaloryzacje, WARIANTY } = await import('./waloryzacja');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie Twoja 13. i 14. emerytura w 2027 roku?</h3>
+        <label>Emerytura brutto (luty 2027) <output data-o="e"></output><input type="range" min="1980" max="6000" step="10" value="${el.dataset.emerytura ?? 3000}" data-i="e"></label>
+        <label>Wskaźnik waloryzacji od 1 marca<select data-i="w">${WARIANTY.map((v, k) => `<option value="${v.wskaznik}"${k === 0 ? ' selected' : ''}>${String(v.wskaznik).replace('.', ',')}% – ${v.opis}</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const e = +i('e').value, w = obliczWaloryzacje(e, +i('w').value);
+        o('e').textContent = zl(e);
+        const rows: [string, number, number][] = [['13. emerytura brutto', w.trzynasta.brutto, 0], ['13. na rękę', w.trzynasta.netto, 2], ['14. emerytura brutto', w.czternasta.brutto, 3], ['14. na rękę', w.czternasta.netto, 4]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `13. emerytura: ${zl(w.trzynasta.netto)} na rękę w kwietniu`;
+        o('opis').textContent = `Tyle wynosi najniższa emerytura od 1 marca 2027 r. (${zl(w.najnizsza)} brutto) – 13. emerytura jest taka sama dla wszystkich. ${w.czternasta.brutto > 0 ? `14. emerytura (jesienią): ${zl(w.czternasta.brutto)} brutto${w.po.brutto > 2900 ? ' – pomniejszona o nadwyżkę emerytury ponad 2900 zł' : ' – w pełnej wysokości'}.` : '14. emerytura nie przysługuje – świadczenie jest za wysokie.'} Na rękę po składce zdrowotnej 9% i podatku 12%.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

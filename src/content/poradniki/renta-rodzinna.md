@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Renta wdowia</b> od 2027 r.: 100% jednego świadczenia i 25% drugiego (w 2026 r. – 15%), do 5935,47 zł brutto."
   - "Wniosek złożony najpóźniej w miesiącu po miesiącu śmierci – renta od dnia śmierci. Później – dopiero od miesiąca złożenia wniosku."
 kalkulatory: [renta-wdowia, waloryzacja-emerytur, emerytura]
-czytaj_tez: [praca-na-emeryturze, zmiany-od-1-stycznia-2027, darowizna-od-rodzicow]
+czytaj_tez: [13-emerytura, praca-na-emeryturze, zmiany-od-1-stycznia-2027]
 okladka: ../../assets/poradniki/renta-rodzinna/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -126,6 +126,6 @@ Limity dotyczą przychodu z pracy podlegającej ubezpieczeniom (etat, zlecenie, 
 - Wniosek składa się w **ZUS** – w placówce, pocztą albo przez PUE/eZUS. Potrzebne są m.in. akt zgonu, dokument potwierdzający pokrewieństwo (akt małżeństwa, akt urodzenia dziecka), a przy dzieciach po 16. roku życia – zaświadczenie ze szkoły lub uczelni.
 - **Termin ma znaczenie**: jeśli wniosek wpłynie najpóźniej w **miesiącu następującym po miesiącu śmierci**, renta przysługuje **od dnia śmierci**. Przy późniejszym wniosku – dopiero od miesiąca jego złożenia (art. 129).
 - Osobno można złożyć wniosek o **zasiłek pogrzebowy** – 7000 zł dla osoby, która pokryła koszty pogrzebu (art. 80).
-- Renta rodzinna jest opodatkowana i pobiera się od niej składkę zdrowotną – tak jak od emerytury. Osobom z rentą rodzinną przysługuje też **13. emerytura**.
+- Renta rodzinna jest opodatkowana i pobiera się od niej składkę zdrowotną – tak jak od emerytury. Osobom z rentą rodzinną przysługuje też **13. emerytura**. Ile wyniesie – w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
 
 Ile wyniesie przyszła emerytura – a więc i ewentualna renta rodzinna po niej – sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/).
