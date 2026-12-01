@@ -29,8 +29,8 @@ powiazane:
   - zdolnosc-kredytowa
 poradniki:
   - sprzedaz-mieszkania-przed-5-latami
+  - podatek-od-nieruchomosci
   - darowizna-od-rodzicow
-  - ryczalt-od-najmu
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 10 ust. 1 pkt 8 i ust. 5, art. 19, art. 21 ust. 1 pkt 131 i ust. 25–26, art. 22 ust. 6c–6d, art. 30e (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl

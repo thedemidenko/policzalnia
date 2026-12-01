@@ -1592,6 +1592,46 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // podatek od nieruchomości 2027: mieszkanie albo dom, grunt, inne budynki; stawki maksymalne albo gminy; raty
+  'podatek-nieruchomosci': async () => {
+    const { podatekNieruchomosci, STAWKI_MAX } = await import('./podatek-nieruchomosci');
+    return (el) => {
+      const s = STAWKI_MAX[2027];
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      el.innerHTML = `<h3>Ile zapłacisz podatku od nieruchomości w 2027 roku?</h3>
+        <label>Rodzaj<select data-i="t"><option value="m">mieszkanie w bloku</option><option value="d">dom</option></select></label>
+        <label>Powierzchnia użytkowa (m²) <output data-o="p"></output><input type="range" min="20" max="300" step="1" value="${el.dataset.pow ?? 60}" data-i="p"></label>
+        <label data-o="nl">Skosy poddasza 1,40–2,20 m (m²) <output data-o="n"></output><input type="range" min="0" max="80" step="1" value="0" data-i="n"></label>
+        <label><span data-o="gt">Udział w gruncie pod blokiem (m²)</span> <output data-o="g"></output><input type="range" min="0" max="3000" step="5" value="25" data-i="g"></label>
+        <label data-o="il">Garaż wolnostojący, budynek gospodarczy (m²) <output data-o="i"></output><input type="range" min="0" max="100" step="1" value="0" data-i="i"></label>
+        <label>Stawka gminy za m² mieszkania (maks. ${f2(s.mieszkalne)} zł)<input type="number" min="0" max="${s.mieszkalne}" step="0.01" value="${s.mieszkalne}" data-i="sm"></label>
+        <label>Stawka gminy za m² gruntu (maks. ${f2(s.gruntPozostaly)} zł)<input type="number" min="0" max="${s.gruntPozostaly}" step="0.01" value="${s.gruntPozostaly}" data-i="sg"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      let typ = '';
+      const licz = () => {
+        const dom = i('t').value === 'd';
+        if (i('t').value !== typ) { typ = i('t').value; i('g').value = dom ? '800' : '25'; i('p').value = dom ? '140' : '60'; }
+        o('nl').style.display = dom ? '' : 'none'; o('il').style.display = dom ? '' : 'none';
+        o('gt').textContent = dom ? 'Działka (m²)' : 'Udział w gruncie pod blokiem (m²)';
+        const sm = Math.min(+i('sm').value || 0, s.mieszkalne), sg = Math.min(+i('sg').value || 0, s.gruntPozostaly);
+        const r = podatekNieruchomosci({ mieszkalne: +i('p').value, niskie: dom ? +i('n').value : 0, grunt: +i('g').value, inne: dom ? +i('i').value : 0, stawki: { mieszkalne: sm, gruntPozostaly: sg } });
+        o('p').textContent = i('p').value; o('n').textContent = i('n').value; o('g').textContent = i('g').value; o('i').textContent = i('i').value;
+        const rows: [string, number, number][] = [['budynek', r.budynki, 0], ['grunt', r.grunt, 2], ...(r.inne ? [['inne budynki', r.inne, 3] as [string, number, number]] : [])];
+        const max = Math.max(...rows.map((x) => x[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${f2(v)} zł</b></div>`).join('');
+        o('werdykt').textContent = `${zl(r.razem)} podatku za 2027 rok`;
+        o('opis').textContent = r.jednorazowo
+          ? 'Do 100 zł płaci się jednorazowo – do 15 marca 2027 r.'
+          : `4 raty po ok. ${f2(r.rata)} zł – do 15 marca, 15 maja, 15 września i 15 listopada 2027 r. Dokładną kwotę poda decyzja z urzędu gminy.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

@@ -69,7 +69,7 @@ Jeśli do końca 5-letniego okresu zostało kilka miesięcy, najprostszym sposob
 **19% od dochodu**, czyli różnicy między przychodem a kosztami (art. 30e):
 
 - **przychód** – cena z umowy minus koszty sprzedaży (pośrednik, notariusz po stronie sprzedającego),
-- **koszty** – cena zakupu z kosztami nabycia (notariusz, podatek PCC, prowizja) i udokumentowane nakłady zwiększające wartość mieszkania, np. remont (art. 22 ust. 6c),
+- **koszty** – cena zakupu z kosztami nabycia (notariusz, podatek PCC, prowizja) i udokumentowane nakłady zwiększające wartość mieszkania, np. remont (art. 22 ust. 6c); płaconego co roku [podatku od nieruchomości](/poradniki/podatek-od-nieruchomosci/) się nie odlicza,
 - przy **darowiźnie** kosztem nie jest cena, za którą mieszkanie kupili darczyńcy – tylko nakłady obdarowanego i zapłacony podatek od darowizny (art. 22 ust. 6d). Podatek od samej darowizny policzysz w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/).
 
 Sprzedaż bez zysku albo ze stratą oznacza 0 zł podatku – ale zeznanie PIT-39 i tak trzeba złożyć. Podatek dla swojej sprzedaży policzysz w [kalkulatorze podatku od sprzedaży mieszkania](/firma/podatek-od-sprzedazy-mieszkania/).

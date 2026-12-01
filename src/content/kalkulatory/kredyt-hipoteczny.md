@@ -164,4 +164,4 @@ Poza wkładem własnym przygotuj pieniądze na:
 - **ubezpieczenie nieruchomości** – zwykle wymagane przez bank przez cały okres kredytu,
 - **prowizję pośrednika** nieruchomości, jeśli z niego korzystasz.
 
-Na rynku pierwotnym nie ma PCC (VAT jest w cenie), a koszty notarialne są zwykle niższe.
+Na rynku pierwotnym nie ma PCC (VAT jest w cenie), a koszty notarialne są zwykle niższe. Po zakupie co roku dochodzi [podatek od nieruchomości](/poradniki/podatek-od-nieruchomosci/) – w 2027 r. najwyżej 1,29 zł za m² mieszkania.

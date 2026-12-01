@@ -557,6 +557,7 @@ footer p { margin: 0; font-size: .85rem; opacity: .65; max-width: 70ch; }
 .widzet .wz-wynik small { color: var(--olowek); }
 @media (prefers-reduced-motion: reduce) { .ws-pasek i, .wl-linia, .wl-pkt { transition: none !important; } }
 .widzet select { font: inherit; font-size: .95rem; padding: 8px 10px; border: 1.5px solid var(--tusz); border-radius: 8px; background: var(--kartka); color: inherit; }
+.widzet input[type=number] { font: inherit; font-size: .95rem; padding: 8px 10px; border: 1.5px solid var(--tusz); border-radius: 8px; background: var(--kartka); color: inherit; }
 .widzet .wz-slupki { margin-top: 14px; display: grid; gap: 8px; }
 .widzet .wz-slupki .ws-pasek i { transition: width .35s ease; transform: none; }
 .widzet .wz-tekst { grid-template-columns: minmax(6.5em, 1fr) minmax(0, 1.3fr); padding: 6px 0; border-bottom: 1px dashed var(--linia, #ddd); } .widzet .wz-tekst b { white-space: normal; text-align: right; }
