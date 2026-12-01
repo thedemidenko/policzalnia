@@ -112,4 +112,4 @@ Od emerytury ZUS potrąca:
 - **składkę zdrowotną 9%** od kwoty brutto,
 - **zaliczkę na podatek 12%**, pomniejszoną o 300 zł miesięcznie (kwota zmniejszająca podatek).
 
-Emerytura do 2500 zł brutto jest wolna od podatku. Kiedy emeryt musi złożyć zeznanie, a kiedy wystarczy PIT-40A, wyjaśniamy w poradniku [PIT dla emeryta](/poradniki/pit-dla-emeryta/). Ile wyniesie przyszła emerytura z ZUS, sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/), a osoby, które łączą emeryturę z rentą rodzinną, w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).
+Emerytura do 2500 zł brutto jest wolna od podatku. Emeryt po 60. roku życia z emeryturą do 50% przeciętnej płacy (w 2026 r. 4451,78 zł brutto) nie płaci też [abonamentu RTV](/poradniki/abonament-rtv/). Kiedy emeryt musi złożyć zeznanie, a kiedy wystarczy PIT-40A, wyjaśniamy w poradniku [PIT dla emeryta](/poradniki/pit-dla-emeryta/). Ile wyniesie przyszła emerytura z ZUS, sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/), a osoby, które łączą emeryturę z rentą rodzinną, w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).

@@ -69,6 +69,7 @@ draft: false
 | Kredyty | WIBOR nie może trafiać do nowych umów – zmienna stopa tylko na POLSTR |
 | Oszczędzanie | nowe osobiste konta inwestycyjne (OKI) |
 | Firmy | KSeF dla wszystkich, Twój e-PIT w nowych przepisach |
+| Opłaty | [abonament RTV](/poradniki/abonament-rtv/) 34,50 zł miesięcznie za telewizor, [podatek od nieruchomości](/poradniki/podatek-od-nieruchomosci/) do 1,29 zł za m² |
 
 Poniżej szczegóły każdej zmiany – z kwotami i odnośnikami do kalkulatorów.
 

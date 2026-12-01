@@ -1665,6 +1665,42 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // abonament RTV 2027: stawka za okres, koszt roczny, oszczędność, zwolnienia, kara za brak rejestracji
+  'abonament-rtv': async () => {
+    const { STAWKI_RTV, kosztRoczny, kara } = await import('./abonament');
+    return (el) => {
+      const rok = 2027;
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      el.innerHTML = `<h3>Ile zapłacisz za abonament RTV w 2027 roku?</h3>
+        <label>Odbiornik<select data-i="o"><option value="tv">telewizor (albo radio i telewizor)</option><option value="radio">tylko radio</option></select></label>
+        <label>Płatność z góry za<select data-i="k"><option value="1">1 miesiąc</option><option value="2">2 miesiące</option><option value="3">3 miesiące</option><option value="6">6 miesięcy</option><option value="12" selected>cały rok</option></select></label>
+        <label>Zwolnienie<select data-i="z"><option value="">nie przysługuje</option><option value="75">ukończone 75 lat</option><option value="60">60+ i emerytura do 50% przeciętnej płacy</option><option value="n">znaczny stopień niepełnosprawności, całkowita niezdolność do pracy</option><option value="i">inne (bezrobotni, świadczenie przedemerytalne, renta socjalna…)</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const od = i('o').value as 'tv' | 'radio', k = +i('k').value, z = i('z').value;
+        if (z) {
+          o('s').innerHTML = '';
+          o('werdykt').textContent = 'Zwolnienie z abonamentu – 0 zł';
+          o('opis').textContent = z === '75'
+            ? 'Zwolnienie przysługuje od miesiąca po 75. urodzinach – bez składania oświadczenia (art. 4 ust. 3a). Wcześniej zarejestrowany odbiornik zostaje w rejestrze, ale opłaty nie ma.'
+            : 'Zwolnienie przysługuje od miesiąca po złożeniu w placówce Poczty Polskiej oświadczenia z dokumentem potwierdzającym uprawnienie (np. orzeczeniem, decyzją o emeryturze, zaświadczeniem z urzędu pracy). Za wcześniejsze miesiące opłata się należy.';
+          return;
+        }
+        const s = STAWKI_RTV[rok][od];
+        const rows: [string, number, number][] = [['co miesiąc', kosztRoczny(rok, od, 1), 4], ['co pół roku', kosztRoczny(rok, od, 6), 0], ['raz w roku', kosztRoczny(rok, od, 12), 2]];
+        const max = Math.max(...rows.map((r) => r[1]));
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t} – rocznie</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${f2(v)}</b></div>`).join('');
+        const rocznie = kosztRoczny(rok, od, k), oszcz = Math.round((kosztRoczny(rok, od, 1) - rocznie) * 100) / 100;
+        o('werdykt').textContent = `${f2(s[k])} ${k === 12 ? 'za cały 2027 rok' : k === 1 ? 'miesięcznie' : `za ${k} miesiące`.replace('za 6 miesiące', 'za 6 miesięcy')}`;
+        o('opis').textContent = `Rocznie ${f2(rocznie)}${oszcz > 0 ? ` – o ${f2(oszcz)} mniej niż przy płaceniu co miesiąc` : ''}. Termin: do 25. dnia pierwszego opłacanego miesiąca${k === 12 ? ' (za rok z góry – do 25 stycznia 2027 r.)' : ''}. Za używanie niezarejestrowanego odbiornika grozi ${f2(kara(rok, od))} (30-krotność opłaty miesięcznej).`;
+      };
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
