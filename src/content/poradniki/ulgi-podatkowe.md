@@ -113,7 +113,7 @@ To nie odliczenia, ale **zwolnienia** – przychód do **85 528 zł rocznie** w 
 | Ulga | Dla kogo? |
 | --- | --- |
 | ulga dla młodych | osoby przed 26. urodzinami – etat, zlecenie, praktyki, zasiłek macierzyński |
-| ulga na powrót | osoby, które wróciły do Polski po co najmniej 3 latach za granicą – przez 4 lata |
+| [ulga na powrót](/poradniki/ulga-na-powrot/) | osoby, które wróciły do Polski po co najmniej 3 latach za granicą – przez 4 lata |
 | ulga dla rodzin 4+ | rodzice co najmniej czworga dzieci |
 | ulga dla seniorów | osoby w wieku emerytalnym, które pracują i nie pobierają emerytury |
 

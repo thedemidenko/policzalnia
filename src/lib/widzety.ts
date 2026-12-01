@@ -1375,6 +1375,51 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // ulga na powrót: warunki (art. 21 ust. 43) i porównanie startu od roku przeprowadzki albo od roku następnego
+  'powrot': async () => {
+    const { planUlgi, sprawdzWarunki } = await import('./powrot');
+    return (el) => {
+      const teraz = new Date().getFullYear();
+      const lata = [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028].filter((r) => r <= teraz + 1);
+      const mies = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+      el.innerHTML = `<h3>Ile da Ci ulga na powrót?</h3>
+        <label>Rok przeprowadzki do Polski<select data-i="r">${lata.map((r) => `<option value="${r}"${r === Math.min(teraz, 2027) ? ' selected' : ''}>${r === 2021 ? '2021 lub wcześniej' : r}</option>`).join('')}</select></label>
+        <label>Miesiąc przeprowadzki<select data-i="m">${mies.map((m, k) => `<option value="${k + 1}"${k === 8 ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
+        <label>Pensja w Polsce brutto miesięcznie <output data-o="b"></output><input type="range" min="4800" max="30000" step="100" value="${el.dataset.brutto ?? 9000}" data-i="b"></label>
+        <label>Obywatelstwo<select data-i="o"><option value="pl">polskie</option><option value="karta">Karta Polaka</option><option value="ue">UE, EOG, Szwajcaria</option><option value="lista">inne – kraj z listy*</option><option value="inne">inne – kraj spoza listy</option></select></label>
+        <label>Pełne lata za granicą przed rokiem powrotu<select data-i="z"><option value="1">1</option><option value="2">2</option><option value="3" selected>3 lub więcej</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const zakres = (s: number) => `${s}–${s + 3}`;
+      const licz = () => {
+        const r = +i('r').value, m = +i('m').value, b = +i('b').value;
+        o('b').textContent = zl(b);
+        const w = sprawdzWarunki({ rokPrzeprowadzki: r, latZaGranica: +i('z').value, obywatelstwo: i('o').value as 'pl' });
+        if (!w.ok) {
+          o('s').innerHTML = '';
+          o('werdykt').textContent = 'Ulga na powrót nie przysługuje';
+          o('opis').textContent = w.powody.join(' ');
+          return;
+        }
+        const p = planUlgi(r, m, b);
+        const rows: [string, number, number][] = [[`od ${r} (${zakres(r)})`, p.od.suma, 0], [`od ${r + 1} (${zakres(r + 1)})`, p.nastepny.suma, 2]];
+        const max = Math.max(...rows.map((x) => x[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const lepszy = p.nastepny.suma > p.od.suma + 50 ? p.nastepny : p.od;
+        o('werdykt').textContent = `Lepiej od ${lepszy.start} r. – ok. ${zl(lepszy.suma)} mniej podatku przez 4 lata`;
+        const t = [`Pełny rok daje ok. ${zl(p.nastepny.lata[0].oszczednosc)} (${zl(p.nastepny.lata[0].oszczednosc / 12)} miesięcznie).`];
+        if (lepszy === p.nastepny) t.push(`W ${r} r. pracujesz w Polsce tylko ${13 - m} mies. – ulga dałaby wtedy ${zl(p.od.lata[0].oszczednosc)}, więc opłaca się zacząć od ${r + 1} r. i mieć 4 pełne lata.`);
+        else t.push('Przy przeprowadzce na początku roku pierwszy rok daje pełną korzyść, a ulga działa od razu.');
+        if (lepszy.start < teraz) t.push(`Za lata już rozliczone ulgę można ująć w korekcie zeznania.`);
+        t.push('Uproszczenie: etat ze stałą pensją, stawki z 2026 r.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

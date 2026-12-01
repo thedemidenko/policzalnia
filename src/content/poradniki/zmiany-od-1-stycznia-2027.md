@@ -88,7 +88,7 @@ Od płacy minimalnej zależą też m.in. dodatek za pracę w nocy, kwota wolna o
 - **Koniec ulgi na internet.** Od 2027 r. ulga zostaje zlikwidowana. Za 2026 r. można ją jeszcze odliczyć (do 760 zł), a kto zrobi to po raz pierwszy w zeznaniu za 2026 r., odliczy ją także za 2027 r.
 - **Podwójna ulga dla krwiodawców.** Od darowizny krwi w 2027 r. odlicza się podwojoną kwotę rekompensaty za każdy litr.
 - **Twój e-PIT w ustawie o KAS.** Zasady udostępniania i automatycznej akceptacji zeznań przenoszą się do ustawy o Krajowej Administracji Skarbowej. Dla podatnika praktycznie nic się nie zmienia: zeznanie, którego nie zatwierdzi ani nie odrzuci, zostanie zaakceptowane z upływem terminu – 30 kwietnia. Jak krok po kroku rozliczyć PIT za 2026 r., wyjaśniamy w poradniku [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/).
-- **Ulgi zerowego PIT bez zmian** – [ulga dla młodych](/poradniki/ulga-dla-mlodych/), na powrót, dla rodzin 4+ i dla seniorów, z limitem 85 528 zł.
+- **Ulgi zerowego PIT bez zmian** – [ulga dla młodych](/poradniki/ulga-dla-mlodych/), [na powrót](/poradniki/ulga-na-powrot/), dla rodzin 4+ i dla seniorów, z limitem 85 528 zł.
 
 ## Ile wyniosą składki ZUS przedsiębiorcy w 2027 roku?
 

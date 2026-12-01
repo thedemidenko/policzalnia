@@ -161,7 +161,7 @@ Cztery ulgi zwalniają z podatku pensję do **85 528 zł przychodu w roku** (to 
 
 - **ulga dla młodych** – do 26. urodzin,
 - **ulga dla rodzin 4+** – dla rodziców co najmniej czworga dzieci,
-- **ulga na powrót** – przez 4 lata po przeprowadzce do Polski,
+- **ulga na powrót** – przez 4 lata po przeprowadzce do Polski ([warunki i wybór roku startu](/poradniki/ulga-na-powrot/)),
 - **ulga dla pracujących seniorów** – dla osób, które osiągnęły wiek emerytalny i nie pobierają emerytury.
 
 Ulga zwalnia tylko z PIT – **składki ZUS i zdrowotną płaci się w całości**. Przy 7000 zł brutto na rękę zostaje 5496,67 zł, czyli o 395 zł więcej. Przy płacy minimalnej – 3773,85 zł.

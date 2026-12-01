@@ -12,7 +12,7 @@ w_skrocie:
   - "Przy pensji 7000 zł brutto ulga daje <b>395 zł więcej na rękę</b> co miesiąc, a podatek za rok spada z 4738 zł do zera. Bez podatku można zarobić nawet ok. 10 300 zł brutto miesięcznie."
   - "Ulga <b>nie zwalnia ze składek ZUS ani zdrowotnej</b>. W 2027 r. jej zasady i limit się nie zmieniają."
 kalkulatory: [kalkulator-wynagrodzen, kalkulator-zwrotu-podatku, umowa-zlecenie, emerytura]
-czytaj_tez: [ulgi-podatkowe, zwrot-podatku, ulga-na-dzieci]
+czytaj_tez: [ulga-na-powrot, ulgi-podatkowe, ulga-na-dzieci]
 okladka: ../../assets/poradniki/zerowy-pit/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -114,7 +114,7 @@ Ulga na powrót przysługuje przez **4 kolejne lata** – licząc od roku przeni
 - certyfikat rezydencji albo inny dowód zamieszkania za granicą,
 - ulga nie była wykorzystana wcześniej (przy kolejnym powrocie już nie przysługuje).
 
-Po powrocie osoba staje się polskim rezydentem podatkowym i może od razu złożyć pracodawcy oświadczenie o uldze, podając rok jej rozpoczęcia i zakończenia.
+Po powrocie osoba staje się polskim rezydentem podatkowym i może od razu złożyć pracodawcy oświadczenie o uldze, podając rok jej rozpoczęcia i zakończenia. Kto może skorzystać z Kartą Polaka lub obywatelstwem innego kraju, jak udokumentować pobyt za granicą i od którego roku opłaca się liczyć ulgę – wyjaśniamy w poradniku [ulga na powrót](/poradniki/ulga-na-powrot/).
 
 ## Kto może skorzystać z ulgi dla rodzin 4+?
 
