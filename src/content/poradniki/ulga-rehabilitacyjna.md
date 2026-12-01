@@ -12,7 +12,7 @@ w_skrocie:
   - "W faktycznej wysokości: turnusy, uzdrowiska, zabiegi, sprzęt rehabilitacyjny, adaptacja mieszkania, opieka pielęgniarska, przejazdy – minus dofinansowanie z PFRON czy NFZ."
   - "Osoba na utrzymaniu może mieć w 2026 r. dochód najwyżej <b>23 741,88 zł</b> (12 × renta socjalna). Ulga obniża podatek o 12% albo 32% odliczenia."
 kalkulatory: [kalkulator-zwrotu-podatku, emerytura, waloryzacja-emerytur]
-czytaj_tez: [ulgi-podatkowe, jak-rozliczyc-pit, renta-rodzinna]
+czytaj_tez: [pit-dla-emeryta, ulgi-podatkowe, jak-rozliczyc-pit]
 okladka: ../../assets/poradniki/ulga-rehabilitacyjna/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -122,6 +122,6 @@ Nie można sumować wydatków z kilku miesięcy ani przenosić nadwyżki z jedne
 - Na **podatku liniowym** ulga rehabilitacyjna nie przysługuje, a na **ryczałcie** odlicza się ją od przychodu (art. 11 ustawy o ryczałcie).
 - Odliczenie obniża dochód – oszczędność to **12%** odliczonej kwoty (32% w drugim progu). Odliczenie 6000 zł daje 720 zł mniej podatku.
 - Dokumenty (orzeczenie, faktury, zaświadczenie lekarza) przechowuj przez 5 lat.
-- **Emeryci** z PIT-40A, którzy chcą odliczyć ulgę, składają PIT-37 – inaczej ZUS rozliczy ich bez ulg.
+- **Emeryci** z PIT-40A, którzy chcą odliczyć ulgę, składają PIT-37 – inaczej ZUS rozliczy ich bez ulg. Więcej w poradniku [PIT dla emeryta](/poradniki/pit-dla-emeryta/).
 
 Pozostałe ulgi zebraliśmy w poradniku [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/), a wynik zeznania z ulgą policzysz w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/) (ulgę wpisz w polu „inne ulgi od dochodu”).

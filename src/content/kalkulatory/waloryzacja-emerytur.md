@@ -27,9 +27,9 @@ powiazane:
   - ikze
   - ike
 poradniki:
+  - pit-dla-emeryta
   - praca-na-emeryturze
   - renta-rodzinna
-  - ulga-rehabilitacyjna
 zrodla:
   - nazwa: Ustawa o emeryturach i rentach z FUS – art. 85, 88–94 (tekst jednolity Dz.U. 2026 poz. 1533)
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl
@@ -112,4 +112,4 @@ Od emerytury ZUS potrąca:
 - **składkę zdrowotną 9%** od kwoty brutto,
 - **zaliczkę na podatek 12%**, pomniejszoną o 300 zł miesięcznie (kwota zmniejszająca podatek).
 
-Emerytura do 2500 zł brutto jest wolna od podatku. Ile wyniesie przyszła emerytura z ZUS, sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/), a osoby, które łączą emeryturę z rentą rodzinną, w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).
+Emerytura do 2500 zł brutto jest wolna od podatku. Kiedy emeryt musi złożyć zeznanie, a kiedy wystarczy PIT-40A, wyjaśniamy w poradniku [PIT dla emeryta](/poradniki/pit-dla-emeryta/). Ile wyniesie przyszła emerytura z ZUS, sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/), a osoby, które łączą emeryturę z rentą rodzinną, w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).

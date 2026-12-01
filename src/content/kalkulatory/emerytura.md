@@ -31,8 +31,8 @@ powiazane:
   - ppk
 poradniki:
   - praca-na-emeryturze
+  - pit-dla-emeryta
   - renta-rodzinna
-  - ike-czy-ikze
 zrodla:
   - nazwa: Ustawa o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych – art. 24, 25, 26, 85, 87 (tekst jednolity Dz.U. 2026 poz. 1533)
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl

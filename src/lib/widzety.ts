@@ -1221,6 +1221,44 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // PIT emeryta: netto emerytury (zdrowotna 9%, zaliczka 12% − 300 zł) i czy trzeba składać zeznanie (PIT-40A / PIT-11A)
+  'pit-emeryta': async () => {
+    const { nettoEmerytury } = await import('./emerytura');
+    return (el) => {
+      const Q: [string, string][] = [
+        ['ulgi', 'chcę odliczyć ulgę (np. rehabilitacyjną, darowizny)'],
+        ['wsp', 'chcę rozliczyć się z małżonkiem albo jako samotny rodzic'],
+        ['praca', 'obok emerytury praca w 2026 r. (etat, zlecenie)'],
+        ['11a', 'ZUS przysłał PIT-11A zamiast PIT-40A'],
+        ['najem', 'wynajmuję mieszkanie (najem prywatny)'],
+        ['zagr', 'mam emeryturę z zagranicy'],
+        ['kap', 'sprzedaż akcji albo mieszkania przed upływem 5 lat'],
+      ];
+      el.innerHTML = `<h3>Czy jako emeryt musisz składać PIT za 2026 rok?</h3>
+        <label>Emerytura brutto miesięcznie <output data-o="e"></output><input type="range" min="1980" max="8000" step="10" value="${el.dataset.emerytura ?? 3500}" data-i="e"></label>
+        ${Q.map(([k, n]) => `<label class="przelacznik"><input type="checkbox" data-i="${k}"> ${n}</label>`).join('')}
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const e = +i('e').value; o('e').textContent = zl(e);
+        const netto = nettoEmerytury(e), zdr = Math.round(e * 0.09 * 100) / 100, pod = Math.round((e - netto - zdr) * 100) / 100;
+        const rows: [string, number, number][] = [['na rękę', netto, 0], ['składka zdrowotna 9%', zdr, 2], ['zaliczka na podatek', Math.max(0, pod), 3]];
+        const max = Math.max(...rows.map((r) => r[1]), 1);
+        o('s').innerHTML = rows.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const f: string[] = [];
+        if (i('zagr').checked) f.push('PIT-36 (emerytura z zagranicy + PIT/ZG)');
+        else if (i('ulgi').checked || i('wsp').checked || i('praca').checked || i('11a').checked) f.push('PIT-37 (z danymi z PIT-40A / PIT-11A)');
+        if (i('najem').checked) f.push('PIT-28 (najem)');
+        if (i('kap').checked) f.push('PIT-38 lub PIT-39');
+        o('werdykt').textContent = f.length ? `Złóż: ${f.join(', ')}` : 'Nie musisz nic składać';
+        o('opis').textContent = (f.length ? 'Termin: 15 lutego – 30 kwietnia 2027 r. ' : 'ZUS rozliczy podatek w PIT-40A (do końca lutego 2027 r.) – to Twoje roczne rozliczenie. ') + `Emerytura do 2500 zł brutto miesięcznie jest wolna od podatku; płacisz tylko składkę zdrowotną.${i('11a').checked ? ' PIT-11A zamiast PIT-40A oznacza zwykle nadpłatę zaliczek albo złożony wcześniej wniosek – zeznanie musisz złożyć samodzielnie, inaczej nadpłata nie wróci.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

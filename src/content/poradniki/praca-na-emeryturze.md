@@ -12,7 +12,7 @@ w_skrocie:
   - "Pracujący emeryt płaci pełne składki ZUS i podatek. Emerytura i pensja razem powyżej 120 000 zł dochodu to <b>dopłata w zeznaniu</b>."
   - "Składki opłacone po przyznaniu emerytury podnoszą ją – na wniosek, raz w roku. Przy pensji 6000 zł to ok. <b>41–66 zł</b> brutto więcej za każdy rok pracy."
 kalkulatory: [emerytura, kalkulator-wynagrodzen, umowa-zlecenie]
-czytaj_tez: [renta-rodzinna, zwrot-podatku, ulga-dla-mlodych]
+czytaj_tez: [pit-dla-emeryta, renta-rodzinna, zwrot-podatku]
 okladka: ../../assets/poradniki/praca-na-emeryturze/okladka.jpg
 zdjecia: Freepik
 faq:
