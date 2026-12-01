@@ -111,6 +111,8 @@ Po urlopie pracodawca musi dopuścić tatę do pracy **na dotychczasowym stanowi
 
 Urlop ojcowski i rodzicielski w rozumieniu Kodeksu pracy przysługuje tylko **pracownikowi na umowie o pracę**. Tata na **zleceniu** albo prowadzący **działalność gospodarczą** może natomiast dostać **zasiłek macierzyński** za okresy odpowiadające tym urlopom – jeśli opłaca **dobrowolną składkę chorobową**. Wniosek składa się wtedy w ZUS, a podstawą zasiłku jest podstawa składek.
 
+Po urlopie rodzicielskim każdy z rodziców może wziąć bezpłatny urlop wychowawczy – do 36 miesięcy łącznie, z 1 miesiącem tylko dla taty; zasady i wpływ na emeryturę opisujemy w poradniku [urlop wychowawczy](/poradniki/urlop-wychowawczy/).
+
 **Inne uprawnienia taty z dzieckiem:**
 
 - 2 dni (albo 16 godzin) **zwolnienia na opiekę nad dzieckiem do 14 lat** w każdym roku – z zachowaniem wynagrodzenia (art. 188),

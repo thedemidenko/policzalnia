@@ -1807,6 +1807,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // urlop wychowawczy: składki z budżetu od 60% prognozowanego wynagrodzenia vs praca – kapitał i emerytura
+  'wychowawczy': async () => {
+    const { kapitalWychowawczego } = await import('./wychowawczy');
+    const { dalszeTrwanie } = await import('./emerytura');
+    return (el) => {
+      el.innerHTML = `<h3>Ile kosztuje Cię urlop wychowawczy w emeryturze?</h3>
+        <label>Średnia pensja brutto przed urlopem <output data-o="b"></output><input type="range" min="4950" max="15000" step="50" value="${el.dataset.brutto ?? 7000}" data-i="b"></label>
+        <label>Miesiące urlopu wychowawczego <output data-o="m"></output><input type="range" min="1" max="36" step="1" value="12" data-i="m"></label>
+        <label>Emerytura w wieku<select data-i="w"><option value="60">60 lat</option><option value="65">65 lat</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +i('b').value, m = +i('m').value, wiek = +i('w').value;
+        o('b').textContent = zl(b); o('m').textContent = String(m);
+        const k = kapitalWychowawczego(2027, b, m);
+        const rows: [string, number, number][] = [['składki przy pracy', k.praca, 0], ['składki z budżetu na urlopie', k.urlop, 2]];
+        const max = Math.max(k.praca, 1);
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const mniej = k.roznica / dalszeTrwanie(wiek);
+        o('werdykt').textContent = k.roznica > 0 ? `Emerytura niższa o ok. ${zl(mniej)} miesięcznie` : 'Składki jak przy pracy – emerytura bez strat';
+        o('opis').textContent = `Na urlopie budżet płaci składkę emerytalną od ${zl(k.podstawa)} miesięcznie (60% prognozowanej przeciętnej płacy, nie więcej niż Twoja pensja). Przez ${m} mies. na konto w ZUS trafi ${zl(k.urlop)} zamiast ${zl(k.praca)}. Szacunek bez waloryzacji kapitału, według tablic dalszego trwania życia GUS.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

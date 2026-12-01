@@ -119,4 +119,4 @@ Urlop niewykorzystany w danym roku pracodawca musi udzielić **najpóźniej do 3
 - **Nauczycielom, sędziom, prokuratorom i niektórym innym zawodom** – według przepisów branżowych (np. nauczyciele w szkołach mają urlop w czasie ferii).
 - **Pracownikom młodocianym** – 12 dni po 6 miesiącach pierwszej pracy i 26 dni po roku.
 
-Urlop macierzyński, rodzicielski i ojcowski to osobne uprawnienia – nie zmniejszają urlopu wypoczynkowego. Co przysługuje tacie po narodzinach dziecka, wyjaśniamy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/).
+Urlop macierzyński, rodzicielski i ojcowski to osobne uprawnienia – nie zmniejszają urlopu wypoczynkowego. Co przysługuje tacie po narodzinach dziecka, wyjaśniamy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/), a jak urlop wychowawczy zmniejsza urlop wypoczynkowy – w poradniku [urlop wychowawczy](/poradniki/urlop-wychowawczy/).

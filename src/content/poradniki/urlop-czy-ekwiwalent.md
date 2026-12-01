@@ -186,7 +186,7 @@ Kilka szczegółów, o które często pytacie:
 
 - **Urlop na żądanie** to część zwykłego urlopu wypoczynkowego. Niewykorzystane 4 dni nie przepadają – zostają w puli zwykłego urlopu i wchodzą do ekwiwalentu.
 - **Urlop macierzyński, rodzicielski i ojcowski** to osobne uprawnienia – nie zamienia się ich na ekwiwalent.
-- **Urlop bezpłatny albo wychowawczy** trwający co najmniej miesiąc zmniejsza urlop wypoczynkowy w roku powrotu do pracy (art. 155²).
+- **Urlop bezpłatny albo [wychowawczy](/poradniki/urlop-wychowawczy/)** trwający co najmniej miesiąc zmniejsza urlop wypoczynkowy w roku powrotu do pracy (art. 155²).
 
 ## Jakich błędów unikać przy odejściu z pracy?
 
