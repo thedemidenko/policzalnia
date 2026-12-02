@@ -91,6 +91,8 @@ Darowizny od tej samej osoby się **sumuje**. Przykład: w 2023 r. tata dał có
 
 ## Jak przekazać pieniądze od rodziców, żeby nie zapłacić podatku?
 
+Gdy pieniądze mają wrócić do rodziców, zamiast darowizny zawiera się umowę pożyczki – wtedy w grę wchodzi PCC 0,5%, ale od najbliższej rodziny pożyczka jest zwolniona (ponad 36 120 zł – po zgłoszeniu PCC-3). Sprawdzisz to w [kalkulatorze PCC](/firma/pcc/).
+
 Najbezpieczniej – **przelewem z konta rodzica na konto dziecka**, z tytułem np. „Darowizna od taty dla córki”. Ustawa wymaga dowodu przekazania pieniędzy na rachunek obdarowanego w banku lub SKOK-u albo przekazu pocztowego.
 
 ![Senior robi przelew w aplikacji bankowej – darowizna przelewem](../../assets/poradniki/darowizna-od-rodzicow/przelew.jpg)

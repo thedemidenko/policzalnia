@@ -104,7 +104,7 @@ Wiele kalkulatorów w sieci liczy jeszcze stare wypisy i wniosek po 200 zł.
 
 ## Kiedy nie płaci się PCC przy zakupie mieszkania?
 
-PCC wynosi **2% ceny** (art. 7 ust. 1 pkt 1 ustawy o PCC) i pobiera go notariusz. Nie płacisz go, gdy:
+PCC wynosi **2% wartości rynkowej**, zwykle równej cenie (art. 7 ust. 1 pkt 1 ustawy o PCC), i pobiera go notariusz. Stawki PCC od innych umów zebraliśmy w [kalkulatorze PCC](/firma/pcc/). Nie płacisz go, gdy:
 
 - kupujesz **od dewelopera** lub innego sprzedawcy płacącego VAT – cena zawiera VAT (zwykle 8%, przy bardzo dużych mieszkaniach częściowo 23%), a sprzedaż z VAT jest wyłączona z PCC (art. 2 pkt 4),
 - kupujesz **pierwsze mieszkanie lub dom** na rynku wtórnym (art. 9 pkt 17) – pod warunkiem, że żaden z kupujących ani w dniu zakupu, ani wcześniej nie miał prawa własności mieszkania, domu jednorodzinnego ani spółdzielczego własnościowego prawa do lokalu lub domu, ani udziału w nich. Wyjątkiem jest udział do 50% odziedziczony.

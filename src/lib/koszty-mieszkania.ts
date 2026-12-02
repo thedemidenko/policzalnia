@@ -93,7 +93,7 @@ export function kosztyZakupu(x: DaneZakupu): WynikZakupu {
     }
   }
 
-  if (x.rynek === 'wtorny' && !x.pierwsze) add('PCC 2% od ceny', r2(cena * 0.02), 'podatki');
+  if (x.rynek === 'wtorny' && !x.pierwsze) add('PCC 2% od ceny', Math.floor(Math.floor(cena + 0.5) * 0.02 + 0.5), 'podatki'); // pełne złote – art. 63 § 1 Ordynacji
   if (kredyt > 0) add('PCC od hipoteki', PCC_HIPOTEKA, 'podatki', hipSama ? 'płacisz sam w urzędzie skarbowym' : undefined, hipSama);
 
   if (x.rynek === 'pierwotny') add('Założenie księgi wieczystej', OPLATA_ZALOZENIE_KW, 'sad');

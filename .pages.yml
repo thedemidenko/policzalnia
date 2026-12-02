@@ -95,6 +95,7 @@ content:
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }
+            - { value: pcc, label: Podatek PCC }
       - { name: title, label: Tytuł H1, type: string, required: true }
       - { name: nazwa_krotka, label: Nazwa krótka (menu, linki), type: string }
       - { name: meta_title, label: Meta title, type: string, required: true, description: "Kończy się „ | Policzalnia”; zamiast „:” piszemy „ - ”." }

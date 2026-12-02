@@ -1,0 +1,109 @@
+---
+const dzis = new Date().toISOString().slice(0, 10);
+---
+<form id="k-pcc" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="pc-cz">Czynność</label>
+    <select id="pc-cz" name="czynnosc">
+      <option value="sprzedaz">kupno – sprzedaż (samochód, mieszkanie, działka, udziały)</option>
+      <option value="pozyczka">pożyczka pieniędzy</option>
+      <option value="zamiana">zamiana</option>
+      <option value="zniesienie">zniesienie współwłasności, dział spadku – ze spłatą</option>
+      <option value="dozywocie">umowa dożywocia</option>
+      <option value="hipoteka">ustanowienie hipoteki</option>
+    </select>
+  </div>
+  <fieldset class="segmenty" data-tylko="sprzedaz zamiana zniesienie">
+    <legend>Przedmiot</legend>
+    <label><input type="radio" name="przedmiot" value="ruchomosc" checked /><span>samochód, rzecz</span></label>
+    <label><input type="radio" name="przedmiot" value="nieruchomosc" /><span>mieszkanie, dom, działka</span></label>
+    <label><input type="radio" name="przedmiot" value="prawo" /><span>udziały, inne prawa</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="pc-w" id="pc-w-et">Wartość rynkowa</label>
+      <div class="kwota" data-jedn="zł"><input id="pc-w" name="wartosc" type="text" inputmode="decimal" value="30000" aria-describedby="pc-w-pod" /></div>
+      <small id="pc-w-pod"></small>
+    </div>
+    <div class="pole" data-tylko="zamiana zniesienie">
+      <label for="pc-w2" id="pc-w2-et">Wartość drugiej strony</label>
+      <div class="kwota" data-jedn="zł"><input id="pc-w2" name="wartosc2" type="text" inputmode="decimal" value="0" /></div>
+    </div>
+  </div>
+  <div class="pole" data-tylko="pozyczka zamiana">
+    <label for="pc-rel">Kto jest drugą stroną</label>
+    <select id="pc-rel" name="relacja">
+      <option value="inni">ktoś spoza rodziny (lub dalsza rodzina)</option>
+      <option value="najblizsza">małżonek, dziecko, wnuk, rodzic, dziadek, rodzeństwo, pasierb, ojczym, macocha</option>
+      <option value="grupaI">zięć, synowa, teść, teściowa</option>
+    </select>
+  </div>
+  <label class="przelacznik" data-tylko="pozyczka" data-rodzina><input type="checkbox" name="zgloszenie" value="1" checked /> Zgłoszę pożyczkę na PCC-3 w 14 dni, pieniądze przyjdą przelewem</label>
+  <div class="pole" data-tylko="pozyczka" data-rodzina2>
+    <label for="pc-wcz">Wcześniejsze pożyczki od tej osoby (5 lat)</label>
+    <div class="kwota" data-jedn="zł"><input id="pc-wcz" name="wczesniej" type="text" inputmode="decimal" placeholder="0" /></div>
+  </div>
+  <label class="przelacznik" data-tylko="sprzedaz" data-ruch><input type="checkbox" name="zVat" value="1" /> Kupuję od firmy na fakturę (VAT)</label>
+  <label class="przelacznik" data-tylko="sprzedaz" data-ruch><input type="checkbox" name="zagranica" value="1" /> Rzecz za granicą i umowa podpisana za granicą</label>
+  <label class="przelacznik" data-tylko="sprzedaz" data-nier><input type="checkbox" name="pierwsze" value="1" /> Pierwsze mieszkanie lub dom</label>
+  <label class="przelacznik" data-tylko="zamiana"><input type="checkbox" name="lokale" value="1" checked /> Mieszkanie (dom) na mieszkanie (dom)</label>
+  <label class="przelacznik" data-tylko="hipoteka"><input type="checkbox" name="nieustalona" value="1" checked /> Hipoteka pod kredyt bankowy (wierzytelność o nieustalonej wysokości)</label>
+  <div class="pole">
+    <label for="pc-d">Data umowy</label>
+    <input id="pc-d" name="data" type="date" value={dzis} />
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="pc-dl"></dl>
+  <ul class="uwagi" id="pc-uwagi" hidden></ul>
+  <div class="suma"><span>PCC do zapłaty</span><strong id="pc-wynik" data-glowny="PCC do zapłaty"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · pełne złote</div>
+</div></div>
+<script>
+  import { obliczPcc, type Czynnosc, type Przedmiot, type Relacja } from '../../lib/pcc';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-pcc') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as RadioNodeList | HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const zazn = (n: string) => (el(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+  const data = (iso: string) => iso.split('-').reverse().join('.');
+  const ETYKIETY: Record<Czynnosc, [string, string]> = {
+    sprzedaz: ['Wartość rynkowa', 'Przeciętna cena takich rzeczy w obrocie – nie musi równać się cenie z umowy.'],
+    pozyczka: ['Kwota pożyczki', ''],
+    zamiana: ['Wartość tego, co oddajesz', 'Rynkowa – z uwzględnieniem stanu i zużycia.'],
+    zniesienie: ['Wartość tego, co dostajesz', 'Np. całe mieszkanie po zniesieniu współwłasności.'],
+    dozywocie: ['Wartość nieruchomości', 'Rynkowa wartość mieszkania lub domu przekazanego za dożywocie.'],
+    hipoteka: ['Kwota zabezpieczonej wierzytelności', ''],
+  };
+
+  const przelicz = () => {
+    const cz = val('czynnosc') as Czynnosc, przedmiot = val('przedmiot') as Przedmiot, relacja = val('relacja') as Relacja;
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = !x.dataset.tylko!.split(' ').includes(cz)));
+    form.querySelectorAll<HTMLElement>('[data-ruch]').forEach((x) => (x.hidden ||= przedmiot === 'nieruchomosc'));
+    form.querySelectorAll<HTMLElement>('[data-nier]').forEach((x) => (x.hidden ||= przedmiot !== 'nieruchomosc'));
+    (form.querySelector('[data-rodzina]') as HTMLElement).hidden ||= relacja !== 'najblizsza';
+    (form.querySelector('[data-rodzina2]') as HTMLElement).hidden ||= relacja === 'inni';
+    $('pc-w-et').textContent = ETYKIETY[cz][0]; $('pc-w-pod').textContent = ETYKIETY[cz][1];
+    $('pc-w2-et').textContent = cz === 'zamiana' ? 'Wartość tego, co dostajesz' : 'Wartość Twojego udziału';
+    const w = obliczPcc({
+      czynnosc: cz, przedmiot, wartosc: liczba(val('wartosc')), wartosc2: liczba(val('wartosc2')), relacja,
+      zgloszenie: zazn('zgloszenie'), wczesniej: liczba(val('wczesniej')), zVat: zazn('zVat'), zagranica: zazn('zagranica'),
+      pierwsze: zazn('pierwsze'), lokale: zazn('lokale'), hipotekaNieustalona: zazn('nieustalona'), data: val('data'),
+    });
+    const wiersze: [string, string][] = [['Podstawa', zl(w.podstawa)], ['Stawka', w.stawka ? `${(w.stawka * 100).toLocaleString('pl-PL')}%` : cz === 'hipoteka' ? '19 zł stała' : '–']];
+    wiersze.push(['Kto płaci', ({ sprzedaz: 'kupujący', dozywocie: 'nabywca', pozyczka: 'pożyczkobiorca', hipoteka: 'ustanawiający hipotekę', zamiana: 'obie strony', zniesienie: 'kto dostaje ponad udział' } as Record<Czynnosc, string>)[cz]]);
+    wiersze.push(['Deklaracja PCC-3', w.deklaracja ? (w.termin ? `do ${data(w.termin)}` : 'w 14 dni') : (cz === 'sprzedaz' && przedmiot === 'nieruchomosc') || cz === 'dozywocie' ? 'pobiera notariusz' : 'nie trzeba']);
+    $('pc-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('pc-wynik'), w.podatek);
+
+    const uwagi = [...(w.zwolnienie ? [w.zwolnienie] : []), ...w.uwagi];
+    if (w.deklaracja) uwagi.push('Deklarację PCC-3 złożysz przez e-Urząd Skarbowy (e-PCC) albo w urzędzie skarbowym – w ciągu 14 dni od umowy, i w tym terminie zapłacisz podatek. Gdy termin wypada w weekend lub święto, przesuwa się na najbliższy dzień roboczy.');
+    if (cz === 'sprzedaz' && przedmiot === 'ruchomosc' && !w.zwolnienie) uwagi.push('Urząd może zakwestionować zaniżoną wartość. Jeśli biegły wyceni rzecz o ponad 33% wyżej, za jego opinię zapłacisz Ty (art. 6 ust. 4).');
+    if (cz === 'zamiana' && !w.zwolnienie) uwagi.push('Przy zamianie podatek ciąży na obu stronach i odpowiadają za niego solidarnie (art. 4 pkt 2, art. 5 ust. 2).');
+    const ul = $('pc-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

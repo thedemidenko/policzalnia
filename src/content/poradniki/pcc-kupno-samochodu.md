@@ -86,7 +86,7 @@ nazwa: pcc-auto
 - **Wartość do 1000 zł** – sprzedaż rzeczy ruchomej o wartości nieprzekraczającej 1000 zł jest zwolniona (art. 9 pkt 6).
 - **Darowizna** – auto otrzymane od rodziców czy rodzeństwa nie jest sprzedażą. Płaci się podatek od darowizn, a najbliższa rodzina jest z niego zwolniona po zgłoszeniu darowizny na SD-Z2 w ciągu 6 miesięcy; więcej w poradniku [darowizna od rodziców](/poradniki/darowizna-od-rodzicow/) i w [kalkulatorze podatku od spadku i darowizny](/firma/podatek-od-spadku-i-darowizny/).
 
-Uwaga: zakup **od członka rodziny** za pieniądze to zwykła sprzedaż – PCC trzeba zapłacić.
+Uwaga: zakup **od członka rodziny** za pieniądze to zwykła sprzedaż – PCC trzeba zapłacić. PCC od innych umów – pożyczki, zamiany czy zniesienia współwłasności – policzysz w [kalkulatorze PCC](/firma/pcc/).
 
 ## Jak ustalić wartość rynkową auta?
 

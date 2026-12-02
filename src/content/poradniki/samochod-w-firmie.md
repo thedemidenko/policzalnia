@@ -140,6 +140,6 @@ Przez 5 lat elektryk obniża podatek i składkę zdrowotną o ok. 23 000 zł wi�
 - **Auto wykupione z leasingu prywatnie** – ta sama zasada 6 lat (art. 10 ust. 2 pkt 4 i art. 14 ust. 2 pkt 19). Po 6 latach sprzedaż jest wolna od podatku.
 - **VAT** – samochód, od którego firma odliczyła VAT (także tylko 50%), sprzedaje się z 23% VAT.
 
-Kupujący auto od firmy na fakturę nie płaci PCC; przy zakupie od osoby prywatnej – 2% wartości rynkowej w 14 dni (więcej w poradniku [podatek od kupna samochodu](/poradniki/pcc-kupno-samochodu/)).
+Kupujący auto od firmy na fakturę nie płaci PCC; przy zakupie od osoby prywatnej – 2% wartości rynkowej w 14 dni (policzy go [kalkulator PCC](/firma/pcc/)) (więcej w poradniku [podatek od kupna samochodu](/poradniki/pcc-kupno-samochodu/)).
 
 Planując wymianę auta, warto policzyć cały cykl: zakup lub leasing, eksploatację i sprzedaż. Jeśli jeździsz w firmie autem pracownika albo autem prywatnym jako pracownik, stawki zwrotu sprawdzisz w [kalkulatorze kilometrówki](/praca/kilometrowka/).

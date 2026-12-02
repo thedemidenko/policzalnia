@@ -95,6 +95,8 @@ Kwota wolna nie odnawia się z każdą darowizną. Jeśli od tej samej osoby otr
 
 Przykład: siostrzeniec dostał od wujka 20 000 zł w 2024 r. (bez podatku – mieściło się w kwocie wolnej II grupy) i 20 000 zł w 2027 r. Podstawa to 40 000 zł, nadwyżka 12 910 zł, a podatek – 956 zł.
 
+Ta sama kwota 36 120 zł wyznacza też zwolnienie z PCC pożyczek w I grupie podatkowej – policzysz je w [kalkulatorze PCC](/firma/pcc/).
+
 ## Jak zgłosić darowiznę lub spadek do urzędu skarbowego?
 
 | Kto? | Formularz | Termin |
