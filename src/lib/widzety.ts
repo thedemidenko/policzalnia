@@ -1920,6 +1920,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // becikowe: zapomoga 1000 zł (do 1922 zł na osobę) + dodatek z tytułu urodzenia przy prawie do zasiłku rodzinnego
+  'becikowe': async () => {
+    const { becikowe, rokDochodu, PROG_BECIKOWE } = await import('./becikowe');
+    return (el) => {
+      const M = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      el.innerHTML = `<h3>Czy dostaniesz becikowe?</h3>
+        <label>Osoby w rodzinie (z noworodkiem) <output data-o="o"></output><input type="range" min="2" max="8" step="1" value="3" data-i="o"></label>
+        <label>Dochód netto rodziny miesięcznie <output data-o="d"></output><input type="range" min="0" max="15000" step="50" value="${el.dataset.dochod ?? 5400}" data-i="d"></label>
+        <label>Miesiąc narodzin w 2027 r.<select data-i="m">${M.map((m, k) => `<option value="${k + 1}"${k === 2 ? ' selected' : ''}>${m.replace('stycznia', 'styczeń').replace('lutego', 'luty').replace('marca', 'marzec').replace('kwietnia', 'kwiecień').replace('maja', 'maj').replace('czerwca', 'czerwiec').replace('lipca', 'lipiec').replace('sierpnia', 'sierpień').replace('września', 'wrzesień').replace('października', 'październik').replace('listopada', 'listopad').replace('grudnia', 'grudzień')}</option>`).join('')}</select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="c" checked> Opieka lekarza lub położnej od 10. tygodnia ciąży</label>
+        <label class="przelacznik"><input type="checkbox" data-i="n"> W rodzinie jest dziecko z orzeczeniem o niepełnosprawności</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const osoby = +i('o').value, d = +i('d').value, m = +i('m').value;
+        o('o').textContent = String(osoby); o('d').textContent = zl(d);
+        const r = becikowe({ osoby, dochod: d, opieka10: i('c').checked, niepelnosprawne: i('n').checked });
+        const rok = rokDochodu(2027, m);
+        if (!i('c').checked) { o('werdykt').textContent = 'Becikowe nie przysługuje'; o('opis').textContent = 'Warunkiem jest opieka lekarza lub położnej najpóźniej od 10. tygodnia ciąży do porodu, potwierdzona zaświadczeniem. Nie dotyczy to opiekunów prawnych i faktycznych ani rodziców adopcyjnych.'; return; }
+        o('werdykt').textContent = r.razem ? `${zl(r.razem)} – ${r.dodatek ? 'becikowe i dodatek z tytułu urodzenia' : 'becikowe'}` : 'Dochód za wysoki – becikowe nie przysługuje';
+        o('opis').textContent = `Dochód na osobę: ${f2(r.naOsobe)} (próg ${zl(PROG_BECIKOWE)}). Przy narodzinach w ${m >= 11 ? 'listopadzie lub grudniu' : 'styczniu–październiku'} 2027 r. liczy się przeciętny dochód netto z ${rok} r. ${r.dodatek ? 'Dochód mieści się też w kryterium zasiłku rodzinnego – razem z nim przysługuje dodatek z tytułu urodzenia dziecka (1000 zł).' : ''} Wniosek w gminie w 12 miesięcy od narodzin.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

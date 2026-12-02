@@ -119,7 +119,7 @@ nazwa: ulga-na-dzieci
 
 ![Rodzice z dzieckiem rozliczają PIT przy laptopie – ulga na dzieci](../../assets/poradniki/ulga-na-dzieci/rozliczenie.jpg)
 
-Ulga w PIT nie wyklucza [800 plus](/poradniki/800-plus/) – świadczenie wychowawcze jest wolne od podatku i nie wlicza się do limitu dochodu przy uldze.
+Ulga w PIT nie wyklucza [800 plus](/poradniki/800-plus/) ani [becikowego](/poradniki/becikowe/) – oba świadczenia są wolne od podatku i nie wliczają się do limitu dochodu przy uldze.
 
 ## Jak podzielić ulgę między rodziców?
 

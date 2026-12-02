@@ -83,7 +83,7 @@ Prawo do świadczenia ustala się **od miesiąca złożenia wniosku** – dlateg
 nazwa: 800-plus
 ```
 
-**Noworodek.** Jeśli wniosek wpłynie w ciągu **3 miesięcy od urodzenia** dziecka (albo objęcia go opieką, przysposobienia), świadczenie przysługuje **od miesiąca urodzenia** (art. 18 ust. 2a). Później – dopiero od miesiąca złożenia wniosku.
+**Noworodek.** Jeśli wniosek wpłynie w ciągu **3 miesięcy od urodzenia** dziecka (albo objęcia go opieką, przysposobienia), świadczenie przysługuje **od miesiąca urodzenia** (art. 18 ust. 2a). Później – dopiero od miesiąca złożenia wniosku. Rodziny z dochodem do 1922 zł netto na osobę mogą też dostać z gminy jednorazowe [becikowe](/poradniki/becikowe/) – 1000 zł.
 
 ![Mama składa wniosek o 800 plus w telefonie obok córki](../../assets/poradniki/800-plus/wniosek.jpg)
 
