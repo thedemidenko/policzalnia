@@ -46,6 +46,7 @@ import DodatekNocny from './kalkulatory/DodatekNocny.astro';
 import DodatekStazowy from './kalkulatory/DodatekStazowy.astro';
 import KosztyMieszkania from './kalkulatory/KosztyMieszkania.astro';
 import Pcc from './kalkulatory/Pcc.astro';
+import Akcyza from './kalkulatory/Akcyza.astro';
 import ZasilekBezrobotny from './kalkulatory/ZasilekBezrobotny.astro';
 import Kilometrowka from './kalkulatory/Kilometrowka.astro';
 import SpadkiDarowizny from './kalkulatory/SpadkiDarowizny.astro';
@@ -79,7 +80,7 @@ const KOMPONENTY = {
   inflacja: Inflacja,
   inwestycje: Inwestycje,
   ikze: Ikze,
-  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie, odprawa: Odprawa, 'zasilek-bezrobotny': ZasilekBezrobotny, kilometrowka: Kilometrowka, 'spadki-darowizny': SpadkiDarowizny, 'sprzedaz-mieszkania': SprzedazMieszkania, amortyzacja: Amortyzacja, 'zdrowotna-roczna': ZdrowotnaRoczna, waloryzacja: Waloryzacja, 'zwrot-pit': ZwrotPit, potracenia: Potracenia, 'zasilek-opiekunczy': ZasilekOpiekunczy, 'stawka-godzinowa': StawkaGodzinowa, 'dodatek-nocny': DodatekNocny, 'dodatek-stazowy': DodatekStazowy, 'koszty-mieszkania': KosztyMieszkania, pcc: Pcc,
+  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie, odprawa: Odprawa, 'zasilek-bezrobotny': ZasilekBezrobotny, kilometrowka: Kilometrowka, 'spadki-darowizny': SpadkiDarowizny, 'sprzedaz-mieszkania': SprzedazMieszkania, amortyzacja: Amortyzacja, 'zdrowotna-roczna': ZdrowotnaRoczna, waloryzacja: Waloryzacja, 'zwrot-pit': ZwrotPit, potracenia: Potracenia, 'zasilek-opiekunczy': ZasilekOpiekunczy, 'stawka-godzinowa': StawkaGodzinowa, 'dodatek-nocny': DodatekNocny, 'dodatek-stazowy': DodatekStazowy, 'koszty-mieszkania': KosztyMieszkania, pcc: Pcc, akcyza: Akcyza,
 } satisfies Record<KluczKalkulatora, unknown>;
 
 interface Props { klucz: KluczKalkulatora; kwota?: number }

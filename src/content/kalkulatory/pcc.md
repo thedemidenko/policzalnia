@@ -89,7 +89,7 @@ Podstawę i podatek **zaokrągla się do pełnych złotych** – końcówki poni
 Najważniejsze zwolnienia i wyłączenia:
 
 - **zakup od firmy**, która sprzedaje z VAT albo jest z niego zwolniona – np. auto z salonu czy komisu na fakturę, mieszkanie od dewelopera (art. 2 pkt 4),
-- **rzecz za granicą**, gdy umowę zawarto za granicą – np. auto kupione w Niemczech na niemieckiej umowie (art. 1 ust. 4); przy rejestracji w Polsce zapłacisz za to akcyzę,
+- **rzecz za granicą**, gdy umowę zawarto za granicą – np. auto kupione w Niemczech na niemieckiej umowie (art. 1 ust. 4); przy rejestracji w Polsce zapłacisz za to [akcyzę](/kredyty/akcyza-samochodu/),
 - **rzecz ruchoma do 1000 zł** (art. 9 pkt 6),
 - **pierwsze mieszkanie lub dom** na rynku wtórnym (art. 9 pkt 17) – szczegóły przy [kalkulatorze kosztów zakupu mieszkania](/kredyty/koszty-zakupu-mieszkania/),
 - **zamiana mieszkań lub domów w I grupie podatkowej** – np. między rodzicami a dziećmi (art. 9 pkt 5),

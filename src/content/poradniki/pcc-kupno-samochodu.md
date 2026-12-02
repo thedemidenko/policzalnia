@@ -82,7 +82,7 @@ nazwa: pcc-auto
 ## Kiedy nie trzeba płacić PCC za samochód?
 
 - **Zakup od firmy** – gdy sprzedaż jest opodatkowana **VAT** (faktura VAT albo **VAT marża** z komisu lub salonu) albo sprzedawca jest **zwolniony z VAT** – PCC nie ma (art. 2 pkt 4).
-- **Auto kupione za granicą** – umowa zawarta za granicą na samochód, który był za granicą, nie podlega polskiemu PCC (art. 1 ust. 4). PCC płaci się, gdy umowę podpisano w Polsce. Przy imporcie dochodzą jednak inne opłaty, np. akcyza.
+- **Auto kupione za granicą** – umowa zawarta za granicą na samochód, który był za granicą, nie podlega polskiemu PCC (art. 1 ust. 4) – zapłacisz za to akcyzę, którą policzy [kalkulator akcyzy](/kredyty/akcyza-samochodu/). PCC płaci się, gdy umowę podpisano w Polsce. Przy imporcie dochodzą jednak inne opłaty, np. akcyza.
 - **Wartość do 1000 zł** – sprzedaż rzeczy ruchomej o wartości nieprzekraczającej 1000 zł jest zwolniona (art. 9 pkt 6).
 - **Darowizna** – auto otrzymane od rodziców czy rodzeństwa nie jest sprzedażą. Płaci się podatek od darowizn, a najbliższa rodzina jest z niego zwolniona po zgłoszeniu darowizny na SD-Z2 w ciągu 6 miesięcy; więcej w poradniku [darowizna od rodziców](/poradniki/darowizna-od-rodzicow/) i w [kalkulatorze podatku od spadku i darowizny](/firma/podatek-od-spadku-i-darowizny/).
 
