@@ -112,6 +112,7 @@ Wniosek składa się w **gminie** (ośrodku pomocy społecznej albo dziale świa
 **Inne wsparcie dla rodziny dziecka z niepełnosprawnością:**
 
 - **zasiłek pielęgnacyjny** dla dziecka – 215,84 zł miesięcznie,
+- [renta socjalna](/poradniki/renta-socjalna/) – po 18. urodzinach, gdy dziecko jest całkowicie niezdolne do pracy,
 - [800 plus](/poradniki/800-plus/) – 800 zł miesięcznie, bez kryterium dochodowego,
 - [ulga rehabilitacyjna](/poradniki/ulga-rehabilitacyjna/) w PIT – m.in. wydatki na leki, turnusy i sprzęt dla dziecka,
 - dłuższy [urlop wychowawczy](/poradniki/urlop-wychowawczy/) – dodatkowe 36 miesięcy przy dziecku z orzeczeniem.

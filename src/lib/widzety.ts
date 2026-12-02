@@ -1971,6 +1971,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // renta socjalna 2027: kwota po waloryzacji, dodatek dopełniający, dorabianie (progi 70% i 130%)
+  'renta-socjalna': async () => {
+    const { rentaSocjalna2027, dorabianie, DODATEK_DOPELNIAJACY_2026, PROG_70, PROG_130 } = await import('./renta-socjalna');
+    const { nettoEmerytury } = await import('./emerytura');
+    const { WARIANTY } = await import('./waloryzacja');
+    return (el) => {
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      el.innerHTML = `<h3>Ile wyniesie renta socjalna w 2027 roku?</h3>
+        <label>Wskaźnik waloryzacji od 1 marca 2027 r.<select data-i="k">${WARIANTY.map((v, k) => `<option value="${v.wskaznik}"${k === 0 ? ' selected' : ''}>${String(v.wskaznik).replace('.', ',')}% – ${v.opis}</option>`).join('')}</select></label>
+        <label>Przychód z pracy miesięcznie (brutto) <output data-o="p"></output><input type="range" min="0" max="14000" step="100" value="0" data-i="p"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="d"> Orzeczona niezdolność do samodzielnej egzystencji (dodatek dopełniający)</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const r27 = rentaSocjalna2027(+i('k').value), p = +i('p').value;
+        o('p').textContent = zl(p);
+        const d = dorabianie(p, r27);
+        const t: string[] = [];
+        if (d.status === 'zawieszona') { o('werdykt').textContent = 'Renta socjalna zawieszona'; t.push(`Przychód ponad 130% przeciętnego wynagrodzenia (${f2(PROG_130)}) zawiesza rentę i dodatek dopełniający.`); }
+        else {
+          o('werdykt').textContent = `${f2(d.renta)} brutto od marca 2027 r. (${f2(d.netto)} na rękę)`;
+          t.push(d.status === 'zmniejszona' ? `Przychód ponad ${f2(PROG_70)} zmniejsza rentę o nadwyżkę, najwyżej o 989,41 zł.` : `Pełna renta – 100% najniższej renty (${f2(r27)} brutto, na rękę ${f2(nettoEmerytury(r27))}).`);
+          if (i('d').checked) t.push(`Do tego dodatek dopełniający – ${f2(DODATEK_DOPELNIAJACY_2026)} (kwota od marca 2026 r.; od marca 2027 r. wzrośnie o inflację)${d.status === 'zmniejszona' ? ' – przy dorabianiu też podlega zmniejszeniu' : ''}.`);
+        }
+        t.push('Progi dorabiania ZUS zmienia co kwartał – tu według kwot od 1 grudnia 2026 r.');
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

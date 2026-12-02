@@ -82,7 +82,7 @@ Każdy, kto **31 marca 2027 r.** ma prawo do jednego ze świadczeń (art. 2), m.
 
 - **emerytury lub renty** z ZUS (także renty rodzinnej, z tytułu niezdolności do pracy, renty wdowiej),
 - **emerytury lub renty rolniczej** z KRUS,
-- **renty socjalnej**,
+- **[renty socjalnej](/poradniki/renta-socjalna/)**,
 - **świadczenia lub zasiłku przedemerytalnego**, nauczycielskiego świadczenia kompensacyjnego, emerytury pomostowej,
 - **rodzicielskiego świadczenia uzupełniającego** (Mama 4+),
 - emerytury lub renty mundurowej, kombatanckiej, inwalidy wojennego.

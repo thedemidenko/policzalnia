@@ -95,4 +95,5 @@ Nie. Dodatki pielęgnacyjne są **zwolnione z podatku dochodowego** (art. 21 ust
 - **Zwolnienie z abonamentu RTV** – od miesiąca po 75. urodzinach, bez wniosku; szczegóły w poradniku [abonament RTV 2027](/poradniki/abonament-rtv/).
 - **13. emerytura** w kwietniu i **14. emerytura** jesienią – o kwotach piszemy w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
 - **Dodatek mieszkaniowy** z gminy – przy niskich dochodach; jak go policzyć, wyjaśniamy w poradniku [dodatek mieszkaniowy](/poradniki/dodatek-mieszkaniowy/).
+- **Renta socjalna** – dla dorosłych niezdolnych do pracy od dzieciństwa lub nauki; wyjaśniamy ją w poradniku [renta socjalna 2027](/poradniki/renta-socjalna/).
 - **Renta wdowia** – wdowa lub wdowiec z własną emeryturą może pobierać część renty rodzinnej; sprawdzisz to w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).
