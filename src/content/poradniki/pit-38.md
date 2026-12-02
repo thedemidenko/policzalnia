@@ -69,6 +69,8 @@ Podatek wynosi **19% dochodu**, czyli różnicy między przychodami ze sprzedaż
 - przy papierach kupionych po różnych cenach obowiązuje **FIFO** – sprzedaje się najpierw te kupione najwcześniej, osobno na każdym rachunku (art. 30b ust. 7–7a),
 - zyski i straty z **różnych rachunków i brokerów sumuje się** – strata na jednym rachunku obniża zysk na innym.
 
+Pełne rozliczenie – z kilkoma stratami z poprzednich lat, kryptowalutami i dywidendami – policzysz w [kalkulatorze podatku Belki](/oszczedzanie/podatek-belki/).
+
 ETF (fundusze notowane na giełdzie) rozlicza się tak samo jak akcje. ETF akumulujące nie wypłacają dywidend, więc podatek pojawia się dopiero przy sprzedaży. Podstawę i podatek zaokrągla się do pełnych złotych.
 
 **Polski dom maklerski** przysyła **PIT-8C** do końca lutego – są w nim przychody i koszty do przepisania do PIT-38. **Zagraniczny broker** PIT-8C nie wystawia – trzeba samodzielnie przeliczyć każdą transakcję na złote po kursie średnim NBP z ostatniego dnia roboczego przed dniem sprzedaży (przychód) i zakupu (koszt) – art. 11a. Część urzędów przyjmuje dzień zawarcia transakcji, a część dzień jej rozliczenia – ważne, żeby stosować jedną zasadę konsekwentnie.

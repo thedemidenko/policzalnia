@@ -95,7 +95,7 @@ Lokata 10 000 zł na 5% przy różnych okresach:
 
 ## Jak liczy się podatek Belki od lokaty?
 
-- Stawka to **19% od odsetek** (art. 30a ust. 1 pkt 3 ustawy o PIT). Bank pobiera podatek sam w dniu kapitalizacji odsetek – nie wykazujesz go w PIT.
+- Stawka to **19% od odsetek** (art. 30a ust. 1 pkt 3 ustawy o PIT). Bank pobiera podatek sam w dniu kapitalizacji odsetek – nie wykazujesz go w PIT. Podatek Belki od akcji, kryptowalut i dywidend z zagranicy policzysz w [kalkulatorze podatku Belki](/oszczedzanie/podatek-belki/).
 - Podstawę i podatek **zaokrągla się do pełnych groszy w górę** (art. 63 § 1a Ordynacji podatkowej). Z odsetek 126,03 zł podatek to 23,9457 zł, czyli **23,95 zł**. Kalkulatory, które zaokrąglają podatek normalnie, mogą pokazać o grosz za mało.
 - Przy kapitalizacji w trakcie lokaty podatek pobiera się przy **każdej kapitalizacji** – osobno od odsetek za każdy miesiąc czy dzień.
 - **Lokata firmowa** prowadzona na rachunku firmy nie podlega podatkowi Belki – odsetki są przychodem z działalności (art. 14 ust. 2 pkt 5 ustawy o PIT) i rozliczasz je razem z innymi przychodami.

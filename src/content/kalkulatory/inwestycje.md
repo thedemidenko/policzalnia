@@ -116,7 +116,7 @@ ROI mówi, ile zarobiono łącznie, CAGR – ile średnio rocznie, więc tylko C
 
 ## Podatek Belki, IKE i koszty
 
-- Od zysku ze sprzedaży akcji, ETF i jednostek funduszy płacisz **19% podatku** (rozliczasz go sam w PIT-38, jeśli inwestujesz przez polskie lub zagraniczne konto maklerskie). Od dywidend podatek pobiera zwykle broker.
+- Od zysku ze sprzedaży akcji, ETF i jednostek funduszy płacisz **19% podatku** (rozliczasz go sam w PIT-38, jeśli inwestujesz przez polskie lub zagraniczne konto maklerskie – kwotę ze stratami z poprzednich lat policzysz w [kalkulatorze podatku Belki](/oszczedzanie/podatek-belki/)). Od dywidend podatek pobiera zwykle broker.
 - W **IKE** nie ma podatku przy wypłacie po 60. roku życia, w **IKZE** płacisz 10% od całości, ale odliczasz wpłaty od dochodu. Od 2027 r. dochodzi **OKI** – zwolnienie do 100 000 zł wartości aktywów inwestycyjnych. Porównasz je w [kalkulatorze IKE](/oszczedzanie/ike/).
 - **Koszty mają znaczenie**: 1 punkt procentowy opłat rocznie (np. drogi fundusz zamiast ETF) przy 500 zł miesięcznie przez 30 lat zabiera ok. jednej piątej końcowej kwoty. Ustaw je w kalkulatorze.
 

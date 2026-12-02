@@ -23,3 +23,23 @@ describe('PIT-38', () => {
     expect(w.nadwyzkaZagranica).toBe(150);
   });
 });
+
+import { belkaOdsetki } from '../src/lib/pit38';
+describe('straty z kilku lat i odsetki', () => {
+  it('dwie straty: 10 000 (już odliczono 5000) i 8000 – po 50%: 5000 + 4000', () => {
+    const w = obliczPit38({ przychod: 50000, koszty: 20000, straty: [{ kwota: 10000, odliczono: 5000 }, { kwota: 8000 }] });
+    expect(w.odliczeniaStrat).toEqual([5000, 4000]);
+    expect(w.podstawa).toBe(21000);
+    expect(w.podatek).toBe(3990);
+  });
+  it('jednorazowo do 5 mln zł – cała strata 8000 naraz', () => {
+    const w = obliczPit38({ przychod: 50000, koszty: 20000, straty: [{ kwota: 8000 }], jednorazowo: true });
+    expect(w.odliczenieStraty).toBe(8000);
+  });
+  it('odliczenie nie większe niż dochód', () => {
+    expect(obliczPit38({ przychod: 3000, koszty: 0, straty: [{ kwota: 100000 }], jednorazowo: true }).odliczenieStraty).toBe(3000);
+  });
+  it('odsetki 123,45 zł – Belka 23,46 zł (w górę do grosza)', () => {
+    expect(belkaOdsetki(123.45)).toEqual({ podatek: 23.46, netto: 99.99 });
+  });
+});

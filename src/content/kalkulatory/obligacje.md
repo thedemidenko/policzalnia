@@ -138,7 +138,7 @@ Przy niskiej inflacji na 3 lata wygrywa **TOS** ze stałym oprocentowaniem. Przy
 
 ## Podatek Belki, IKE i OKI
 
-- Od odsetek płacisz **19% podatku Belki** – przy każdej wypłacie odsetek (ROR, DOR, COI) albo przy wykupie (EDO, TOS, ROS, ROD). Podatek pobiera agent emisji.
+- Od odsetek płacisz **19% podatku Belki** – przy każdej wypłacie odsetek (ROR, DOR, COI) albo przy wykupie (EDO, TOS, ROS, ROD). Podatek pobiera agent emisji. Podatek od innych inwestycji – akcji, ETF, kryptowalut – policzysz w [kalkulatorze podatku Belki](/oszczedzanie/podatek-belki/).
 - W **EDO** podatek płacisz raz, na końcu – do tego czasu pracuje cały zysk. Dlatego EDO na 10 lat daje więcej niż COI, nawet przy podobnym oprocentowaniu.
 - W **IKE i IKZE** (np. IKE-Obligacje) nie ma podatku Belki: 10 000 zł w EDO po 10 latach to 16 343 zł zamiast 15 138 zł. Przy wypłacie z IKE nie pobiera się też opłaty za wcześniejszy wykup.
 - Od 2027 r. obligacje oszczędnościowe można trzymać na **OKI** – są zwolnione z podatku Belki do 25 000 zł średniej wartości oszczędności w roku (więcej w [kalkulatorze lokat](/oszczedzanie/lokaty/)).

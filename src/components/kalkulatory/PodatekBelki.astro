@@ -1,0 +1,138 @@
+---
+// Rozliczenie za poprzedni rok podatkowy (PIT-38 składany do 30 kwietnia).
+const rokPod = new Date().getFullYear() - (new Date().getMonth() < 4 ? 1 : 0);
+const lata = [5, 4, 3, 2, 1].map((n) => rokPod - n);
+---
+<form id="k-blk" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co rozliczasz</legend>
+    <label><input type="radio" name="tryb" value="pit38" checked /><span>giełda, krypto, dywidendy (PIT-38)</span></label>
+    <label><input type="radio" name="tryb" value="odsetki" /><span>odsetki z lokaty, obligacji</span></label>
+  </fieldset>
+  <div data-tylko="odsetki" hidden>
+    <div class="pole">
+      <label for="bk-ods">Odsetki brutto</label>
+      <div class="kwota" data-jedn="zł"><input id="bk-ods" name="odsetki" type="text" inputmode="decimal" value="1000" /></div>
+    </div>
+  </div>
+  <div data-tylko="pit38">
+    <p class="pod-tytul"><b>Akcje, ETF, obligacje, kontrakty</b> – z PIT-8C i od zagranicznego brokera, za {rokPod} r.</p>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="bk-p">Przychody ze sprzedaży</label>
+        <div class="kwota" data-jedn="zł"><input id="bk-p" name="przychod" type="text" inputmode="decimal" value="50000" /></div>
+      </div>
+      <div class="pole">
+        <label for="bk-k">Koszty (zakup + prowizje)</label>
+        <div class="kwota" data-jedn="zł"><input id="bk-k" name="koszty" type="text" inputmode="decimal" value="40000" /></div>
+      </div>
+    </div>
+    <details class="wplaty">
+      <summary>Straty z lat {lata[0]}–{lata[4]}</summary>
+      {lata.map((r, i) => (
+        <div class="pole-para">
+          <div class="pole">
+            <label for={`bk-s${i}`}>Strata z {r} r.</label>
+            <div class="kwota" data-jedn="zł"><input id={`bk-s${i}`} name={`s${i}`} type="text" inputmode="decimal" placeholder="0" /></div>
+          </div>
+          <div class="pole">
+            <label for={`bk-o${i}`}>Już odliczono</label>
+            <div class="kwota" data-jedn="zł"><input id={`bk-o${i}`} name={`o${i}`} type="text" inputmode="decimal" placeholder="0" /></div>
+          </div>
+        </div>
+      ))}
+      <label class="przelacznik"><input type="checkbox" name="jednorazowo" value="1" /> Odliczam jednorazowo – do 5 mln zł (zamiast 50% straty rocznie)</label>
+    </details>
+    <details class="wplaty">
+      <summary>Kryptowaluty</summary>
+      <div class="pole-para">
+        <div class="pole">
+          <label for="bk-kp">Sprzedaż za złotówki i towary</label>
+          <div class="kwota" data-jedn="zł"><input id="bk-kp" name="kryptoPrzychod" type="text" inputmode="decimal" placeholder="0" /></div>
+        </div>
+        <div class="pole">
+          <label for="bk-kk">Zakupy w {rokPod} r.</label>
+          <div class="kwota" data-jedn="zł"><input id="bk-kk" name="kryptoKoszty" type="text" inputmode="decimal" placeholder="0" /></div>
+        </div>
+      </div>
+      <div class="pole">
+        <label for="bk-kn">Nadwyżka kosztów z PIT-38 za {rokPod - 1} r.</label>
+        <div class="kwota" data-jedn="zł"><input id="bk-kn" name="kryptoNadwyzka" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </details>
+    <details class="wplaty">
+      <summary>Dywidendy i odsetki z zagranicy</summary>
+      <div class="pole-para">
+        <div class="pole">
+          <label for="bk-d">Kwota brutto w złotych</label>
+          <div class="kwota" data-jedn="zł"><input id="bk-d" name="dywidendy" type="text" inputmode="decimal" placeholder="0" /></div>
+        </div>
+        <div class="pole">
+          <label for="bk-pob">Pobrano za granicą</label>
+          <div class="kwota" data-jedn="%"><input id="bk-pob" name="pobrano" type="text" inputmode="decimal" value="15" /></div>
+        </div>
+      </div>
+      <div class="pole">
+        <label for="bk-upo">Stawka z umowy o unikaniu podwójnego opodatkowania</label>
+        <div class="kwota" data-jedn="%"><input id="bk-upo" name="upo" type="text" inputmode="decimal" value="15" aria-describedby="bk-upo-pod" /></div>
+        <small id="bk-upo-pod">USA, Niemcy, Holandia – zwykle 15%. Więcej niż tyle w Polsce nie odliczysz.</small>
+      </div>
+    </details>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="bk-dl"></dl>
+  <ul class="uwagi" id="bk-uwagi" hidden></ul>
+  <div class="suma"><span id="bk-suma-et">Do zapłaty</span><strong id="bk-wynik" data-glowny="Do zapłaty"></strong></div>
+  <div class="stopka-paragonu" id="bk-stopka">policzalnia.pl · 19%</div>
+</div></div>
+<script>
+  import { belkaOdsetki, obliczPit38 } from '../../lib/pit38';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-blk') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const rokPod = new Date().getFullYear() - (new Date().getMonth() < 4 ? 1 : 0);
+
+  const przelicz = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = x.dataset.tylko !== tryb));
+    const uwagi: string[] = [];
+    if (tryb === 'odsetki') {
+      const o = liczba(val('odsetki')), b = belkaOdsetki(o);
+      $('bk-dl').innerHTML = `<dt>Odsetki brutto</dt><dd>${zl(o)}</dd><dt>Podatek Belki 19%</dt><dd>− ${zl(b.podatek)}</dd><dt>Na rękę</dt><dd>${zl(b.netto)}</dd>`;
+      $('bk-suma-et').textContent = 'Podatek Belki'; $('bk-wynik').dataset.glowny = 'Podatek Belki';
+      ustawKwote($('bk-wynik'), b.podatek);
+      uwagi.push('Od odsetek z polskiej lokaty, konta oszczędnościowego czy obligacji skarbowych podatek pobiera bank lub biuro maklerskie – nie wykazujesz go w PIT-38. Podatek zaokrągla się w górę do pełnego grosza.');
+      uwagi.push('Bez podatku Belki oszczędzasz na IKE i IKZE (przy wypłacie po 60./65. roku życia). Na OKI od 2027 r. zamiast Belki płaci się podatek od wartości aktywów ponad kwotę zwolnioną (25 000 zł oszczędności).');
+    } else {
+      const straty = [0, 1, 2, 3, 4].map((i) => ({ kwota: liczba(val(`s${i}`)), odliczono: liczba(val(`o${i}`)) })).filter((s) => s.kwota > 0);
+      const pob = liczba(val('pobrano')) / 100, upo = liczba(val('upo')) / 100;
+      const w = obliczPit38({
+        przychod: liczba(val('przychod')), koszty: liczba(val('koszty')), straty, jednorazowo: el('jednorazowo').checked,
+        kryptoPrzychod: liczba(val('kryptoPrzychod')), kryptoKoszty: liczba(val('kryptoKoszty')), kryptoNadwyzka: liczba(val('kryptoNadwyzka')),
+        dywidendy: liczba(val('dywidendy')), pobrano: pob, stawkaUpo: upo || 0.19,
+      });
+      const wiersze: [string, string][] = [[w.dochod < 0 ? 'Strata' : 'Dochód', zl(Math.abs(w.dochod))]];
+      if (w.odliczenieStraty) wiersze.push(['Stare straty', `− ${zl(w.odliczenieStraty)}`]);
+      wiersze.push(['Akcje, ETF', zl(w.podatek)]);
+      if (liczba(val('kryptoPrzychod')) || liczba(val('kryptoKoszty'))) wiersze.push(['Krypto', zl(w.kryptoPodatek)]);
+      if (liczba(val('dywidendy'))) wiersze.push(['Dywidendy', zl(w.dywidendyDoplata)]);
+      $('bk-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      $('bk-suma-et').textContent = 'Do zapłaty'; $('bk-wynik').dataset.glowny = 'Do zapłaty';
+      ustawKwote($('bk-wynik'), w.razem);
+      uwagi.push(`PIT-38 za ${rokPod} r. składasz od 15 lutego do 30 kwietnia ${rokPod + 1} r. i w tym terminie płacisz podatek.`);
+      if (w.strata) uwagi.push(`Strata ${zl(w.strata)} – wykaż ją w PIT-38. Odliczysz ją od zysków z akcji w ciągu 5 kolejnych lat: po 50% rocznie albo jednorazowo do 5 mln zł.`);
+      if (straty.length && !el('jednorazowo').checked) uwagi.push('Z każdej straty odliczysz w roku najwyżej połowę. Jednorazowo – do 5 mln zł – można odliczyć tylko raz w ciągu tych 5 lat.');
+      if (w.kryptoNaKolejnyRok) uwagi.push(`Nadwyżka kosztów kryptowalut ${zl(w.kryptoNaKolejnyRok)} przechodzi na kolejny rok – wykaż ją w PIT-38, bo inaczej przepadnie.`);
+      if (w.dochod > 0 && liczba(val('kryptoKoszty')) > liczba(val('kryptoPrzychod'))) uwagi.push('Stratą na kryptowalutach nie obniżysz zysku z akcji – to osobne źródła.');
+      if (w.nadwyzkaZagranica) uwagi.push(`Za granicą pobrano ${zl(w.nadwyzkaZagranica)} więcej, niż przewiduje umowa – tej nadwyżki nie odliczysz w Polsce; możesz o nią wnioskować w kraju wypłaty (lub złożyć formularz W-8BEN, by pobierano mniej).`);
+      uwagi.push('Kwoty w walutach przeliczasz po kursie średnim NBP z dnia roboczego przed transakcją. Dywidendy i odsetki z Polski rozlicza płatnik – ich nie wpisujesz.');
+    }
+    const ul = $('bk-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
