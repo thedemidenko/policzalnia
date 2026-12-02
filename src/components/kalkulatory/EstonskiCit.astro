@@ -1,0 +1,76 @@
+<form id="k-est" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="ec-z">Zysk firmy przed opodatkowaniem – rocznie</label>
+    <div class="kwota" data-jedn="zł"><input id="ec-z" name="zysk" type="text" inputmode="decimal" value="300000" aria-describedby="ec-z-pod" /></div>
+    <small id="ec-z-pod">Przychody minus koszty (w tym pensje pracowników).</small>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Stawka ryczałtu</legend>
+    <label><input type="radio" name="maly" value="1" checked /><span>10% – mały podatnik lub start</span></label>
+    <label><input type="radio" name="maly" value="0" /><span>20% – pozostali</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ec-w">Wypłacasz jako dywidendę</label>
+      <div class="kwota" data-jedn="%"><input id="ec-w" name="wyplata" type="text" inputmode="decimal" value="100" aria-describedby="ec-w-pod" /></div>
+      <small id="ec-w-pod">Reszta zostaje w spółce – bez podatku, dopóki jej nie wypłacisz.</small>
+    </div>
+    <div class="pole">
+      <label for="ec-k">Dodatkowe koszty spółki</label>
+      <div class="kwota" data-jedn="zł/rok"><input id="ec-k" name="koszty" type="text" inputmode="decimal" placeholder="0" aria-describedby="ec-k-pod" /></div>
+      <small id="ec-k-pod">Pełna księgowość, ZUS jedynego wspólnika sp. z o.o. itp.</small>
+    </div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="ec-dl"></dl>
+  <ul class="uwagi" id="ec-uwagi" hidden></ul>
+  <div class="suma"><span>Na rękę – estoński CIT</span><strong id="ec-wynik" data-glowny="Na rękę – estoński CIT"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · rok 2027</div>
+</div></div>
+<details class="rozbicie" open>
+  <summary>Porównanie z innymi formami</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Forma</th><th>Na rękę</th><th>Podatki i ZUS</th></tr></thead>
+    <tbody id="ec-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { estonskiCit, jdg, klasycznyCit } from '../../lib/estonski-cit';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-est') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pr = (n: number) => `${n.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
+
+  const przelicz = () => {
+    const zysk = liczba(val('zysk')), maly = val('maly') === '1';
+    const wyplata = Math.min(100, Math.max(0, liczba(val('wyplata')))) / 100, koszty = liczba(val('koszty'));
+    const e = estonskiCit({ zysk, maly, wyplata, kosztySpolki: koszty });
+    const k = klasycznyCit({ zysk, maly, wyplata, kosztySpolki: koszty });
+    const l = jdg(zysk, 'liniowy'), s = jdg(zysk, 'skala');
+    const wiersze: [string, string][] = [['Dywidenda brutto', zl(e.dywidenda)], [`Ryczałt ${maly ? 10 : 20}%`, `− ${zl(e.podatekSpolki)}`], ['PIT od dywidendy', `− ${zl(e.pitDywidendy)}`]];
+    if (e.zatrzymane) wiersze.push(['Zostaje w spółce', zl(e.zatrzymane)]);
+    wiersze.push(['Obciążenie', pr(e.obciazenie)]);
+    $('ec-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('ec-wynik'), e.naReke);
+    const rows: [string, number, number][] = [
+      ['Estoński CIT', e.naReke, e.podatekSpolki + e.pitDywidendy],
+      [`Klasyczny CIT ${maly ? 9 : 19}% + dywidenda`, k.naReke, k.podatekSpolki + k.pitDywidendy],
+      ['JDG – liniowy 19%', l.naReke, zysk - l.naReke],
+      ['JDG – skala 12/32%', s.naReke, zysk - s.naReke],
+    ];
+    const max = Math.max(...rows.map((r) => r[1]));
+    $('ec-tab').innerHTML = rows.map(([n, v, p]) => `<tr><td>${n}</td><td>${v === max ? `<b>${zl(v)}</b>` : zl(v)}</td><td>${zl(p)}</td></tr>`).join('');
+
+    const uwagi: string[] = [];
+    uwagi.push(`Liczymy kasowo: z każdych ${zl(110)} (przy 10%) do wypłaty spółka płaci ${zl(10)} ryczałtu, a wspólnik dostaje ${zl(100)} dywidendy i dopłaca 19% minus 90% ryczałtu. W wielu zestawieniach podaje się łączne obciążenie 20% i 25% – liczone od zysku przed ryczałtem.`);
+    uwagi.push('Warunki: m.in. co najmniej 3 etaty (albo wydatki na 3 umowy cywilne) dla osób niebędących wspólnikami – mały podatnik w 1. roku 1 etat, a nowa firma jest z tego zwolniona w roku startu i przez 2 kolejne lata – wspólnicy tylko osoby fizyczne, brak udziałów w innych spółkach i mniej niż połowa przychodów z odsetek, wierzytelności, praw autorskich czy obrotu instrumentami finansowymi.');
+    if (!koszty) uwagi.push('W porównaniu JDG płaci pełny ZUS i zdrowotną, a spółka – nie. Wpisz dodatkowe koszty spółki: spółka musi prowadzić pełną księgowość (droższą niż przy JDG), a jedyny wspólnik sp. z o.o. płaci ZUS jak przedsiębiorca.');
+    uwagi.push('Ukryte zyski (np. pożyczka dla wspólnika, darowizny, reprezentacja) i wydatki niezwiązane z działalnością są opodatkowane ryczałtem od razu, w miesiącu wydatku.');
+    const ul = $('ec-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

@@ -143,4 +143,4 @@ Ryzyko dotyczy przede wszystkim „etatu na fakturze”: stałe godziny, podleg�
 - **Nie opłaca się** przy niskich pensjach, gdy faktura równa się pensji brutto (a nie kosztowi pracodawcy), przy pracy dla byłego pracodawcy i gdy liczysz na stabilność, płatny urlop i chorobowe.
 - **Dla osób przed 26. urodzinami** etat jest korzystniejszy, bo ulga dla młodych zwalnia z PIT tylko pensję – nie przychód z firmy.
 
-Przed decyzją policz też [składki ZUS na każdym etapie](/firma/skladki-zus/) i sprawdź, czy przy Twoich przychodach nie lepszy jest [Mały ZUS Plus](/firma/maly-zus-plus/).
+Przed decyzją policz też [składki ZUS na każdym etapie](/firma/skladki-zus/) i sprawdź, czy przy Twoich przychodach nie lepszy jest [Mały ZUS Plus](/firma/maly-zus-plus/). Przy bardzo wysokich zyskach i zatrudnianiu pracowników porównaj JDG ze spółką w [kalkulatorze estońskiego CIT](/firma/estonski-cit/).
