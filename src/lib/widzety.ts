@@ -2035,6 +2035,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'zwolnienie-vat': async () => {
+    const { zwolnienieVat, kosztVatDlaKonsumentow } = await import('./zwolnienie-vat');
+    return (el) => {
+      const M = ['', 'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const MW = ['', 'styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
+      el.innerHTML = `<h3>Czy w 2027 roku zostaniesz przy zwolnieniu z VAT?</h3>
+        <label>Rodzaj działalności<select data-i="r"><option value="z">zwykłe usługi lub handel</option><option value="w">wyłączona ze zwolnienia (np. usługi prawnicze, doradcze, jubilerskie, windykacja, części do aut)</option></select></label>
+        <label>Sprzedaż w 2027 r. <output data-o="s"></output><input type="range" min="0" max="400000" step="5000" value="180000" data-i="s"></label>
+        <label>Start działalności<select data-i="m"><option value="1">prowadzę cały rok</option>${[2,3,4,5,6,7,8,9,10,11,12].map((m) => `<option value="${m}">od ${M[m]} 2027 r.</option>`).join('')}</select></label>
+        <label>Koszty firmy z VAT rocznie (brutto) <output data-o="k"></output><input type="range" min="0" max="150000" step="1000" value="20000" data-i="k"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small><small data-o="koszt"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const r = i('r').value, s = +i('s').value, m = +i('m').value, k = +i('k').value;
+        o('s').textContent = zl(s); o('k').textContent = zl(k);
+        const kv = kosztVatDlaKonsumentow(s, k);
+        o('koszt').textContent = `Gdyby VAT obejmował całą tę sprzedaż dla osób prywatnych przy tych samych cenach, VAT 23% zabrałby ok. ${zl(kv.vatNalezny)} rocznie, a odliczenie VAT od kosztów oddałoby ${zl(kv.vatNaliczony)} – na czysto ${zl(Math.max(0, kv.koszt))} mniej przychodu. Klientom firmowym VAT zwykle nie przeszkadza, bo go odliczają.`;
+        if (r === 'w') { o('werdykt').textContent = `VAT od pierwszej sprzedaży${m > 1 ? ` (od ${M[m]})` : ''}`; o('opis').textContent = 'Ta działalność jest wyłączona ze zwolnienia podmiotowego (art. 113 ust. 13 ustawy o VAT) – limit 240 000 zł jej nie dotyczy. Rejestracja VAT-R przed pierwszą sprzedażą.'; return; }
+        const z = zwolnienieVat(s, m);
+        if (z.miesiac === null) { o('werdykt').textContent = 'Zwolnienie z VAT przez cały 2027 r.'; o('opis').textContent = `Sprzedaż mieści się w limicie ${zl(z.limit)}${m > 1 ? ' (240 000 zł w proporcji do dni działalności w roku)' : ''}. Pilnuj sumy na bieżąco – liczy się sprzedaż bez VAT od początku roku.`; return; }
+        o('werdykt').textContent = `VAT od sprzedaży, która przekroczy ${zl(z.limit)} – przy równej sprzedaży w ${MW[z.miesiac]}`;
+        o('opis').textContent = `Zwolnienie traci moc od czynności, którą przekroczysz limit – VAT liczysz od całej tej transakcji (nie tylko od nadwyżki) i od każdej kolejnej. Zgłoszenie VAT-R złóż przed nią. Do zwolnienia wrócisz najwcześniej od 1 stycznia ${z.powrot} r.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

@@ -134,7 +134,7 @@ Druga strona medalu: taka działalność **nie daje ubezpieczenia**. Nie ma z ni
 
 ## Czy trzeba wystawiać faktury, prowadzić ewidencję i mieć kasę fiskalną?
 
-**VAT.** Osoba prowadząca działalność nierejestrowaną korzysta ze zwolnienia z VAT do 240 000 zł sprzedaży rocznie (art. 113 ust. 1), więc w praktyce nie płaci VAT. Zwolnienie nie dotyczy jednak m.in. usług prawniczych, doradczych, jubilerskich i ściągania długów oraz sprzedaży niektórych towarów (art. 113 ust. 13) – tu trzeba zarejestrować się jako podatnik VAT od pierwszej sprzedaży, więc działalność nierejestrowana jest w praktyce wykluczona.
+**VAT.** Osoba prowadząca działalność nierejestrowaną korzysta ze [zwolnienia z VAT](/poradniki/zwolnienie-z-vat/) do 240 000 zł sprzedaży rocznie (art. 113 ust. 1), więc w praktyce nie płaci VAT. Zwolnienie nie dotyczy jednak m.in. usług prawniczych, doradczych, jubilerskich i ściągania długów oraz sprzedaży niektórych towarów (art. 113 ust. 13) – tu trzeba zarejestrować się jako podatnik VAT od pierwszej sprzedaży, więc działalność nierejestrowana jest w praktyce wykluczona.
 
 **Ewidencja sprzedaży.** Podatnik zwolniony z VAT prowadzi ewidencję sprzedaży za każdy dzień – najpóźniej przed pierwszą sprzedażą w dniu następnym (art. 109 ust. 1). Wystarczy prosta tabela: data, za co, kwota. Przyda się też do pilnowania limitu i rozliczenia PIT.
 

@@ -109,7 +109,7 @@ Jeśli faktura jest w euro, dolarach czy innej walucie, VAT przelicza się na z�
 
 Od 1 stycznia 2026 r. **limit zwolnienia podmiotowego wynosi 240 000 zł** sprzedaży w roku (wcześniej 200 000 zł). Firma, która go nie przekracza, może być „zwolniona z VAT” – wystawia faktury bez podatku i nie składa JPK_V7. Po przekroczeniu limitu VAT trzeba naliczać już od transakcji, którą go przekroczono.
 
-Ze zwolnienia nie mogą korzystać – bez względu na obroty – m.in. prawnicy, doradcy, jubilerzy i firmy sprzedające np. paliwa, alkohol, elektronikę czy samochody (art. 113 ust. 13).
+Ze zwolnienia nie mogą korzystać – bez względu na obroty – m.in. prawnicy, doradcy, jubilerzy i firmy sprzedające np. paliwa, alkohol, części samochodowe czy elektronikę przez internet (art. 113 ust. 13). Jak liczyć limit przy starcie w trakcie roku i co dzieje się po jego przekroczeniu, wyjaśniamy w poradniku [zwolnienie z VAT](/poradniki/zwolnienie-z-vat/).
 
 ## Co jeszcze warto wiedzieć o VAT w firmie?
 

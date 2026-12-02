@@ -62,7 +62,7 @@ Zwolnienie z kasy nie dotyczy podatników, którzy w poprzednim roku już musiel
 
 ## Jak liczyć limit 20 000 zł?
 
-- Liczy się sprzedaż **netto** (bez VAT) dla **osób prywatnych i rolników ryczałtowych** – sprzedaży dla firm się nie wlicza.
+- Liczy się sprzedaż **netto** (bez VAT) dla **osób prywatnych i rolników ryczałtowych** – sprzedaży dla firm się nie wlicza. Ten limit nie ma związku z limitem [zwolnienia z VAT](/poradniki/zwolnienie-z-vat/) (240 000 zł) – można być zwolnionym z VAT i mimo to potrzebować kasy.
 - Przy **rozpoczęciu sprzedaży w trakcie roku** limit liczy się **proporcjonalnie** do okresu działalności – przy starcie od lipca to ok. 10 000 zł.
 - Nie wlicza się sprzedaży nieruchomości i niektórych czynności wymienionych w rozporządzeniu.
 
