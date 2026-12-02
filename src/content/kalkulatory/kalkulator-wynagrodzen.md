@@ -209,7 +209,7 @@ Wyższa wypłata przybliża też próg 120 000 zł – po dużej premii 32% moż
 | **Na rękę** | **3605,85 zł** | **3703,93 zł** |
 | Koszt pracodawcy | 5790,28 zł | 5963,77 zł |
 
-Minimalna stawka godzinowa na umowie zlecenia wynosi 31,40 zł w 2026 r. i 32,30 zł w 2027 r. Ile zostaje ze zlecenia, policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/).
+Minimalna stawka godzinowa na umowie zlecenia wynosi 31,40 zł w 2026 r. i 32,30 zł w 2027 r. Ile zostaje ze zlecenia, policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/). Płaca minimalna na rękę to zarazem kwota wolna od zajęcia komorniczego – ile komornik zabierze z wyższej pensji, sprawdzisz w [kalkulatorze potrąceń](/praca/potracenia-z-wynagrodzenia/).
 
 ## Co zmieni się w wynagrodzeniach w 2027 roku?
 

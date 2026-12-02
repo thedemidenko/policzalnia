@@ -89,6 +89,7 @@ content:
             - { value: zdrowotna-roczna, label: Składka zdrowotna – rozliczenie roczne }
             - { value: waloryzacja, label: Waloryzacja emerytur, 13. i 14. emerytura }
             - { value: zwrot-pit, label: Zwrot podatku – PIT-37 }
+            - { value: potracenia, label: Potrącenia i kwota wolna od komornika }
       - { name: title, label: Tytuł H1, type: string, required: true }
       - { name: nazwa_krotka, label: Nazwa krótka (menu, linki), type: string }
       - { name: meta_title, label: Meta title, type: string, required: true, description: "Kończy się „ | Policzalnia”; zamiast „:” piszemy „ - ”." }

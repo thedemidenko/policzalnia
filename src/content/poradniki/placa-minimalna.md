@@ -164,7 +164,7 @@ Za każdą godzinę pracy w porze nocnej przysługuje dodatek w wysokości 20% s
 
 ### Ile komornik może zabrać z pensji?
 
-Przy długach innych niż alimenty pracodawca nie może potrącić z pensji kwoty równej płacy minimalnej po składkach, zaliczce na podatek i wpłacie do PPK – w 2027 r. to **3703,93 zł** (bez PPK). Przy potrącaniu zaliczek udzielonych pracownikowi chronione jest 75% tej kwoty, a przy karach porządkowych – 90%. Na części etatu kwoty maleją proporcjonalnie. Przy alimentach kwoty wolnej nie ma.
+Przy długach innych niż alimenty pracodawca nie może potrącić z pensji kwoty równej płacy minimalnej po składkach, zaliczce na podatek i wpłacie do PPK – w 2027 r. to **3703,93 zł** (bez PPK). Przy potrącaniu zaliczek udzielonych pracownikowi chronione jest 75% tej kwoty, a przy karach porządkowych – 90%. Na części etatu kwoty maleją proporcjonalnie. Przy alimentach kwoty wolnej nie ma. Ile zostanie przy Twojej pensji, alimentach albo emeryturze, policzysz w [kalkulatorze potrąceń komorniczych](/praca/potracenia-z-wynagrodzenia/).
 
 Osobno chronione są pieniądze na koncie: co miesiąc **75% płacy minimalnej**, czyli 3712,50 zł, jest wolne od zajęcia komorniczego.
 

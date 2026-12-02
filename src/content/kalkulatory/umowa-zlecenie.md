@@ -109,3 +109,4 @@ Zleceniodawca musi ewidencjonować godziny i wypłacać wynagrodzenie co najmnie
 - **Emerytura** – składki emerytalna i rentowa budują twoje konto w ZUS jak przy etacie.
 - **L4 i macierzyński** – tylko przy dobrowolnej składce chorobowej, po 90 dniach ubezpieczenia.
 - **Urlopu wypoczynkowego ani okresu wypowiedzenia z Kodeksu pracy zlecenie nie daje** – chyba że strony zapiszą je w umowie.
+- **Ochrona przed komornikiem** – stałe zlecenie, z którego się utrzymujesz, chroni się jak pensję: zostaje kwota wolna równa płacy minimalnej na rękę (art. 833 § 2¹ KPC). Policzysz to w [kalkulatorze potrąceń komorniczych](/praca/potracenia-z-wynagrodzenia/).

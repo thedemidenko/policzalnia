@@ -105,7 +105,7 @@ Od 13. emerytury ZUS pobiera **składkę zdrowotną 9%** i **zaliczkę na podate
 
 13\. emerytura jest wliczana do rocznego rozliczenia w **PIT-40A**. Emeryt z niską emeryturą może dostać część tego podatku z powrotem w rozliczeniu rocznym – więcej w poradniku [PIT dla emeryta](/poradniki/pit-dla-emeryta/).
 
-13\. emerytury **nie można zająć** – nie podlega egzekucji ani potrąceniom. Nie wlicza się jej też do dochodu przy [dodatku mieszkaniowym](/poradniki/dodatek-mieszkaniowy/), pomocy społecznej i świadczeniu uzupełniającym (art. 8).
+13\. emerytury **nie można zająć** – nie podlega egzekucji ani potrąceniom. Ile komornik może zabrać ze zwykłej emerytury, policzysz w [kalkulatorze potrąceń komorniczych](/praca/potracenia-z-wynagrodzenia/). Nie wlicza się jej też do dochodu przy [dodatku mieszkaniowym](/poradniki/dodatek-mieszkaniowy/), pomocy społecznej i świadczeniu uzupełniającym (art. 8).
 
 ![Seniorzy robią zakupy na targu](../../assets/poradniki/13-emerytura/zakupy.jpg)
 

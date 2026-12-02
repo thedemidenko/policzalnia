@@ -55,7 +55,7 @@ draft: false
 Świadczenie z funduszu alimentacyjnego dostaje **osoba uprawniona do alimentów** – najczęściej dziecko, w którego imieniu wniosek składa rodzic – gdy spełnione są warunki (art. 2 i 9 ustawy o pomocy osobom uprawnionym do alimentów):
 
 - alimenty są ustalone **tytułem wykonawczym** – wyrokiem, postanowieniem o zabezpieczeniu, ugodą sądową albo przed mediatorem,
-- **egzekucja jest bezskuteczna** – przez ostatnie **2 miesiące** komornik nie ściągnął pełnych alimentów (bieżących i zaległych); bezskuteczna jest też egzekucja, której nie da się prowadzić, bo dłużnik mieszka za granicą,
+- **egzekucja jest bezskuteczna** – przez ostatnie **2 miesiące** komornik nie ściągnął pełnych alimentów (bieżących i zaległych) – ile może zająć z pensji czy emerytury dłużnika, pokazuje [kalkulator potrąceń komorniczych](/praca/potracenia-z-wynagrodzenia/); bezskuteczna jest też egzekucja, której nie da się prowadzić, bo dłużnik mieszka za granicą,
 - **dochód rodziny** nie przekracza kryterium (z zasadą „złotówka za złotówkę”),
 - dziecko ma **mniej niż 18 lat**, a jeśli uczy się w szkole lub na studiach – **mniej niż 25 lat**; przy orzeczeniu o **znacznym stopniu niepełnosprawności** – bez limitu wieku.
 

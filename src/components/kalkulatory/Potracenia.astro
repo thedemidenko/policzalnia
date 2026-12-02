@@ -1,0 +1,202 @@
+---
+const rok = new Date().getFullYear();
+---
+<form id="k-pot" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Z czego komornik potrąca</legend>
+    <label><input type="radio" name="zrodlo" value="pensja" checked /><span>pensja</span></label>
+    <label><input type="radio" name="zrodlo" value="zlecenie" /><span>zlecenie</span></label>
+    <label><input type="radio" name="zrodlo" value="emerytura" /><span>emerytura / renta</span></label>
+    <label><input type="radio" name="zrodlo" value="zasilek" /><span>zasiłek z ZUS</span></label>
+    <label><input type="radio" name="zrodlo" value="konto" /><span>konto</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="pt-kw" id="pt-kw-et">Wynagrodzenie brutto</label>
+      <div class="kwota" data-jedn="zł"><input id="pt-kw" name="kwota" type="text" inputmode="decimal" value="7000" aria-describedby="pt-kw-pod" /></div>
+      <small id="pt-kw-pod"></small>
+    </div>
+    <div class="pole" data-tylko="pensja zlecenie konto">
+      <label for="pt-rok">Rok</label>
+      <select id="pt-rok" name="rok"><option value={String(rok)}>{rok}</option><option value={String(rok + 1)}>{rok + 1}</option></select>
+    </div>
+    <div class="pole" data-tylko="emerytura zasilek">
+      <label for="pt-net">Na rękę (opcjonalnie)</label>
+      <div class="kwota" data-jedn="zł"><input id="pt-net" name="netto" type="text" inputmode="decimal" aria-describedby="pt-net-pod" /></div>
+      <small id="pt-net-pod">Kwota z decyzji lub przelewu – inaczej ją szacujemy.</small>
+    </div>
+  </div>
+  <div class="pole" data-tylko="pensja">
+    <label for="pt-etat">Wymiar etatu</label>
+    <select id="pt-etat" name="etat"><option value="1">pełny etat</option><option value="0.75">3/4 etatu</option><option value="0.5">1/2 etatu</option><option value="0.25">1/4 etatu</option></select>
+  </div>
+  <div class="pole" data-tylko="zasilek">
+    <label for="pt-dni">Za ile dni w miesiącu jest zasiłek</label>
+    <div class="kwota" data-jedn="dni"><input id="pt-dni" name="dni" type="text" inputmode="numeric" value="30" aria-describedby="pt-dni-pod" /></div>
+    <small id="pt-dni-pod">Przy zasiłku za część miesiąca kwoty wolne maleją proporcjonalnie (liczymy miesiąc jako 30 dni).</small>
+  </div>
+  <label class="przelacznik" data-tylko="zlecenie"><input type="checkbox" name="stale" value="1" checked /> Zlecenie stałe – wypłaty co miesiąc, z których się utrzymuję (albo jedyny dochód)</label>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="pt-al">Alimenty miesięcznie</label>
+      <div class="kwota" data-jedn="zł"><input id="pt-al" name="alimenty" type="text" inputmode="decimal" placeholder="0" aria-describedby="pt-al-pod" /></div>
+      <small id="pt-al-pod">Bieżące i zaległe – z tytułu wykonawczego.</small>
+    </div>
+    <div class="pole">
+      <label for="pt-dl">Inne długi u komornika</label>
+      <div class="kwota" data-jedn="zł"><input id="pt-dl" name="dlug" type="text" inputmode="decimal" value="20000" aria-describedby="pt-dl-pod" /></div>
+      <small id="pt-dl-pod">Łącznie z kosztami: kredyty, pożyczki, rachunki, podatki.</small>
+    </div>
+  </div>
+  <details class="wplaty" data-tylko="pensja">
+    <summary>Potrącenia przez pracodawcę</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pt-zal">Zaliczka do zwrotu</label>
+        <div class="kwota" data-jedn="zł"><input id="pt-zal" name="zaliczki" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="pt-kara">Kara pieniężna</label>
+        <div class="kwota" data-jedn="zł"><input id="pt-kara" name="kary" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pt-zp">Za zgodą – dla pracodawcy</label>
+        <div class="kwota" data-jedn="zł"><input id="pt-zp" name="zgodaPracodawca" type="text" inputmode="decimal" placeholder="0" aria-describedby="pt-zp-pod" /></div>
+        <small id="pt-zp-pod">Np. rata pożyczki z firmy.</small>
+      </div>
+      <div class="pole">
+        <label for="pt-zi">Za zgodą – dla innych</label>
+        <div class="kwota" data-jedn="zł"><input id="pt-zi" name="zgodaInne" type="text" inputmode="decimal" placeholder="0" aria-describedby="pt-zi-pod" /></div>
+        <small id="pt-zi-pod">Np. rata, składka ubezpieczenia.</small>
+      </div>
+    </div>
+  </details>
+  <details class="wplaty" data-tylko="pensja zlecenie">
+    <summary>Od czego zależy kwota wolna</summary>
+    <label class="przelacznik"><input type="checkbox" name="pit2" value="1" checked /> Złożony PIT-2 (kwota zmniejszająca 300 zł)</label>
+    <label class="przelacznik"><input type="checkbox" name="ppk" value="1" /> Oszczędzam w PPK</label>
+    <label class="przelacznik"><input type="checkbox" name="mlodzi" value="1" /> Ulga dla młodych (do 26 lat – bez PIT)</label>
+    <label class="przelacznik"><input type="checkbox" name="koszty" value="1" /> Koszty 300 zł – dojazd z innej miejscowości</label>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="pt-dl-wynik"></dl>
+  <ul class="uwagi" id="pt-uwagi" hidden></ul>
+  <div class="suma"><span>Zostaje Tobie</span><strong id="pt-wynik" data-glowny="Zostaje Tobie"></strong></div>
+  <div class="stopka-paragonu" id="pt-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import {
+    KWOTY_WOLNE_ZUS, kwotaWolnaKonta, miesiaceSplaty, minimalnaNetto, nettoPensji, potraceniaBezOchrony, potraceniaZPensji,
+    potraceniaZeSwiadczenia, szacunekNettoEmerytury, szacunekNettoZasilku, type Pozycja, type WynikPotracen,
+  } from '../../lib/potracenia';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-pot') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as RadioNodeList | HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const zazn = (n: string) => (el(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const NAZWY: Record<Pozycja['rodzaj'], string> = {
+    alimenty: 'Alimenty', egzekucja: 'Komornik – inne długi', zaliczki: 'Zaliczka', kary: 'Kara pieniężna',
+    zgodaPracodawca: 'Za zgodą – pracodawca', zgodaInne: 'Za zgodą – inni',
+  };
+  const ETYKIETY: Record<string, [string, string]> = {
+    pensja: ['Wynagrodzenie brutto', 'Miesięczna pensja przed potrąceniem składek i podatku.'],
+    zlecenie: ['Zlecenie na rękę', 'Kwota wypłaty po składkach i podatku.'],
+    emerytura: ['Emerytura lub renta brutto', 'Z decyzji ZUS, razem z dodatkami (bez dodatku pielęgnacyjnego).'],
+    zasilek: ['Zasiłek brutto za miesiąc', 'Chorobowy, opiekuńczy lub macierzyński wypłacany przez ZUS albo pracodawcę.'],
+    konto: ['Wpływy na konto w miesiącu', 'Suma wpływów na wszystkie rachunki w banku (bez 800 plus i świadczeń rodzinnych).'],
+  };
+  const DLACZEGO: Record<Pozycja['ogranicza'], string> = { brak: '', granica: 'granica', kwotaWolna: 'kwota wolna', lacznie: 'limit łączny' };
+
+  const przelicz = () => {
+    const zrodlo = val('zrodlo');
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = !x.dataset.tylko!.split(' ').includes(zrodlo)));
+    $('pt-kw-et').textContent = ETYKIETY[zrodlo][0];
+    $('pt-kw-pod').textContent = ETYKIETY[zrodlo][1];
+    const rok = +val('rok'), kwota = liczba(val('kwota'));
+    const ust = { rok, pit2: zazn('pit2'), ppk: zazn('ppk'), mlodzi: zazn('mlodzi'), podwyzszoneKoszty: zazn('koszty') };
+    const dlug = liczba(val('dlug'));
+    const z = {
+      alimenty: liczba(val('alimenty')), egzekucja: dlug,
+      ...(zrodlo === 'pensja' ? { zaliczki: liczba(val('zaliczki')), kary: liczba(val('kary')), zgodaPracodawca: liczba(val('zgodaPracodawca')), zgodaInne: liczba(val('zgodaInne')) } : {}),
+    };
+    const wiersze: [string, string][] = [];
+    const uwagi: string[] = [];
+    let w: WynikPotracen | null = null;
+    let stopka = 'policzalnia.pl';
+
+    if (zrodlo === 'pensja' || zrodlo === 'zlecenie') {
+      const kw = minimalnaNetto(ust);
+      const etat = zrodlo === 'pensja' ? +val('etat') : 1;
+      const netto = zrodlo === 'pensja' ? nettoPensji(kwota, ust) : kwota;
+      if (zrodlo === 'zlecenie' && !zazn('stale')) {
+        w = potraceniaBezOchrony(netto, z);
+        uwagi.push('Jednorazowe zlecenie lub umowa o dzieło nie korzystają z ochrony – komornik może zająć całą wypłatę. Ochrona działa, gdy wypłaty się powtarzają i służą utrzymaniu albo są jedynym dochodem (art. 833 § 2¹ KPC).');
+      } else {
+        w = potraceniaZPensji(netto, kw, z, etat);
+        if (zrodlo === 'zlecenie') uwagi.push('Stałe zlecenie chroni się jak pensję (art. 833 § 2¹ KPC). Komornikowi trzeba zwykle wykazać, że to stały dochód – np. umową i historią wypłat.');
+      }
+      wiersze.push([zrodlo === 'pensja' ? 'Na rękę' : 'Zlecenie na rękę', zl(w.netto)]);
+      if (w.kwotaWolna) wiersze.push([`Kwota wolna${etat < 1 ? ` (${val('etat').replace('0.', '0,')} etatu)` : ''}`, zl(w.kwotaWolna)]);
+      stopka = `policzalnia.pl · płaca minimalna ${rok}`;
+      if (z.alimenty) uwagi.push(`Przy alimentach nie ma kwoty wolnej – granica to 3/5 wypłaty na rękę (${zl(w.granice.alimenty)}). Z trzynastki i nagrody z zakładowego funduszu nagród alimenty można ściągnąć w całości (art. 87 § 5 KP).`);
+      if (dlug && zrodlo === 'pensja' || dlug && zazn('stale')) uwagi.push(`Na inne długi komornik zajmie najwyżej połowę wypłaty (${zl(w.granice.egzekucja)}), a razem z alimentami – 3/5. Zawsze musi zostać kwota wolna: płaca minimalna na rękę${ust.ppk ? ' po wpłacie do PPK' : ''}.`);
+    } else if (zrodlo === 'emerytura' || zrodlo === 'zasilek') {
+      const dni = Math.min(30, Math.max(1, liczba(val('dni')) || 30));
+      const udzial = zrodlo === 'zasilek' ? dni / 30 : 1;
+      const szac = zrodlo === 'emerytura' ? szacunekNettoEmerytury(kwota) : szacunekNettoZasilku(kwota);
+      (el('netto') as HTMLInputElement).placeholder = kwota ? szac.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+      const netto = liczba(val('netto')) || szac;
+      w = potraceniaZeSwiadczenia(kwota, netto, z, udzial);
+      wiersze.push(['Na rękę', zl(netto)]);
+      if (z.alimenty) wiersze.push(['Kwota wolna – alimenty', zl(w.pozycje[0]?.kwotaWolna ?? 0)]);
+      if (dlug) wiersze.push(['Kwota wolna – inne długi', zl(w.kwotaWolna)]);
+      uwagi.push(`ZUS potrąca na inne długi najwyżej 25% świadczenia brutto (${zl(w.granice.egzekucja)}), na alimenty – 60% (${zl(w.granice.alimenty)}). Kwoty wolne ${zl(KWOTY_WOLNE_ZUS.egzekucja)} i ${zl(KWOTY_WOLNE_ZUS.alimenty)} obowiązują do 28 lutego 2027 r. – od 1 marca rosną z waloryzacją.`);
+      if (zrodlo === 'zasilek') uwagi.push('Zasiłki z ubezpieczenia chorobowego zajmuje się jak emeryturę (art. 833 § 5 KPC). Wynagrodzenie chorobowe za pierwsze 33 dni (14 dni po 50. roku życia) to część pensji – liczy się je jak wynagrodzenie.');
+      if (zrodlo === 'emerytura') uwagi.push('Trzynastej i czternastej emerytury komornik nie zajmuje – ani dodatku pielęgnacyjnego.');
+      if (!liczba(val('netto'))) uwagi.push(zrodlo === 'emerytura' ? 'Kwotę na rękę szacujemy: składka zdrowotna 9% i zaliczka 12% minus 300 zł. Jeśli znasz kwotę z decyzji ZUS, wpisz ją.' : 'Kwotę na rękę szacujemy: zaliczka 12% bez kwoty zmniejszającej (zasiłki nie mają składek).');
+      stopka = 'policzalnia.pl · kwoty wolne ZUS od 1.03.2026';
+    } else {
+      const wolne = z.alimenty ? 0 : kwotaWolnaKonta(rok);
+      const doZajecia = Math.max(0, kwota - wolne);
+      const zajete = Math.min(doZajecia, (z.alimenty || 0) + dlug);
+      wiersze.push(['Wpływy w miesiącu', zl(kwota)], ['Wolne od zajęcia', zl(wolne)], ['Komornik zajmie', zl(zajete)]);
+      uwagi.push(z.alimenty
+        ? 'Przy egzekucji alimentów z konta nie ma kwoty wolnej – komornik może zająć całe saldo (art. 1083 § 2 KPC). Nie obejmuje to 800 plus i świadczeń rodzinnych.'
+        : `W każdym miesiącu wolne od zajęcia jest 75% płacy minimalnej – ${zl(wolne)} łącznie na wszystkich rachunkach w banku (art. 54 Prawa bankowego). 800 plus, świadczenia rodzinne i inne świadczenia z art. 833 § 6 KPC nie wliczają się – zajęcie ich nie obejmuje.`);
+      const dl = $('pt-dl-wynik');
+      dl.innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      ustawKwote($('pt-wynik'), kwota - zajete);
+      const mies = miesiaceSplaty(dlug, zajete);
+      if (mies && !z.alimenty) dl.insertAdjacentHTML('beforeend', `<dt>Spłata długu</dt><dd>${mies} mies.</dd>`);
+      $('pt-stopka').textContent = `policzalnia.pl · płaca minimalna ${rok}`;
+      const ul = $('pt-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+      return;
+    }
+
+    for (const p of w.pozycje) {
+      const powod = p.ogranicza !== 'brak' && p.rodzaj !== 'egzekucja' ? ` <small>(${DLACZEGO[p.ogranicza]})</small>` : '';
+      wiersze.push([NAZWY[p.rodzaj], `− ${zl(p.potracone)}${powod}`]);
+      if (p.ogranicza !== 'brak' && p.rodzaj !== 'egzekucja' && p.potracone < p.zadane) uwagi.push(`${NAZWY[p.rodzaj]}: potrącimy ${zl(p.potracone)} z ${zl(p.zadane)} – więcej nie można potrącić z tej wypłaty.`);
+    }
+    const e = w.pozycje.find((p) => p.rodzaj === 'egzekucja');
+    if (e) {
+      const mies = miesiaceSplaty(e.zadane, e.potracone);
+      wiersze.push(['Spłata długu', mies ? `ok. ${mies} mies.` : 'nie ruszy – kwota wolna']);
+      if (e.potracone === 0 && e.zadane > 0) uwagi.push('Z tej wypłaty komornik nie zajmie nic na inne długi – całą kwotę chroni kwota wolna (albo pochłonęły ją alimenty). Może za to sięgnąć po inne składniki majątku.');
+      if (mies) uwagi.push('Czas spłaty jest orientacyjny – odsetki i koszty egzekucji rosną, dopóki dług nie zostanie spłacony.');
+    }
+    wiersze.push(['Potrącenia razem', zl(w.potracone)]);
+    $('pt-dl-wynik').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('pt-wynik'), w.zostaje);
+    $('pt-stopka').textContent = stopka;
+    const ul = $('pt-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
