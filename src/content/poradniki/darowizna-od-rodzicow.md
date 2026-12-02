@@ -151,7 +151,7 @@ Darowizna mieszkania lub domu wymaga **aktu notarialnego** (art. 158 Kodeksu cyw
 
 ![Para z kluczami do mieszkania otrzymanego w darowiźnie](../../assets/poradniki/darowizna-od-rodzicow/mieszkanie.jpg)
 
-Kosztem jest taksa notarialna. Jej maksymalna wysokość zależy od wartości mieszkania (§ 3 rozporządzenia o taksie notarialnej):
+Kosztem jest taksa notarialna (koszty kupna mieszkania – z PCC i opłatami sądowymi – pokazuje [kalkulator kosztów zakupu](/kredyty/koszty-zakupu-mieszkania/)). Jej maksymalna wysokość zależy od wartości mieszkania (§ 3 rozporządzenia o taksie notarialnej):
 
 | Wartość mieszkania | Maksymalna taksa netto | Z VAT 23% |
 | --- | --- | --- |

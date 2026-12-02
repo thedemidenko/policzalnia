@@ -1,0 +1,118 @@
+<form id="k-kzm" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Rynek</legend>
+    <label><input type="radio" name="rynek" value="wtorny" checked /><span>wtórny (od osoby)</span></label>
+    <label><input type="radio" name="rynek" value="pierwotny" /><span>pierwotny (deweloper)</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="kz-cena">Cena mieszkania lub domu</label>
+      <div class="kwota" data-jedn="zł"><input id="kz-cena" name="cena" type="text" inputmode="decimal" value="600000" /></div>
+    </div>
+    <div class="pole">
+      <label for="kz-kr">Kwota kredytu</label>
+      <div class="kwota" data-jedn="zł"><input id="kz-kr" name="kredyt" type="text" inputmode="decimal" value="480000" aria-describedby="kz-kr-pod" /></div>
+      <small id="kz-kr-pod">0 – zakup za gotówkę.</small>
+    </div>
+  </div>
+  <label class="przelacznik" data-tylko="wtorny"><input type="checkbox" name="pierwsze" value="1" /> Pierwsze mieszkanie lub dom – zwolnienie z PCC 2%</label>
+  <fieldset class="segmenty" data-kredyt>
+    <legend>Oświadczenie o hipotece</legend>
+    <label><input type="radio" name="hipoteka" value="notariusz" checked /><span>w akcie u notariusza</span></label>
+    <label><input type="radio" name="hipoteka" value="sam" /><span>pisemnie, bez notariusza</span></label>
+  </fieldset>
+  <details class="wplaty">
+    <summary>Więcej opcji</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="kz-pos">Prowizja pośrednika</label>
+        <div class="kwota" data-jedn="%"><input id="kz-pos" name="posrednik" type="text" inputmode="decimal" placeholder="0" aria-describedby="kz-pos-pod" /></div>
+        <small id="kz-pos-pod">Netto – doliczymy 23% VAT.</small>
+      </div>
+      <div class="pole" data-kredyt>
+        <label for="kz-hip">Suma hipoteki</label>
+        <div class="kwota" data-jedn="zł"><input id="kz-hip" name="sumaHipoteki" type="text" inputmode="decimal" aria-describedby="kz-hip-pod" /></div>
+        <small id="kz-hip-pod">Z umowy kredytu – zwykle 150–200% kredytu.</small>
+      </div>
+    </div>
+    <div class="pole-para" data-kredyt>
+      <div class="pole">
+        <label for="kz-pb">Prowizja banku</label>
+        <div class="kwota" data-jedn="%"><input id="kz-pb" name="prowizjaBanku" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="kz-wyc">Wycena (operat)</label>
+        <div class="kwota" data-jedn="zł"><input id="kz-wyc" name="wycena" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="kz-wyp">Liczba wypisów</label>
+        <div class="kwota" data-jedn="szt."><input id="kz-wyp" name="wypisy" type="text" inputmode="numeric" value="4" /></div>
+      </div>
+      <div class="pole">
+        <label for="kz-str">Stron aktu</label>
+        <div class="kwota" data-jedn="str."><input id="kz-str" name="strony" type="text" inputmode="numeric" value="8" /></div>
+      </div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="kz-dl"></dl>
+  <ul class="uwagi" id="kz-uwagi" hidden></ul>
+  <div class="suma"><span>Koszty razem</span><strong id="kz-wynik" data-glowny="Koszty razem"></strong></div>
+  <div class="stopka-paragonu" id="kz-stopka">policzalnia.pl · stawki maksymalne</div>
+</div></div>
+<script>
+  import { kosztyZakupu, type Rynek } from '../../lib/koszty-mieszkania';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-kzm') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as RadioNodeList | HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const KROTKO: Record<string, string> = {
+    'Taksa notarialna – umowa sprzedaży': 'Taksa – umowa',
+    'VAT od taksy': 'VAT od taksy',
+    'Wypisy aktu': 'Wypisy',
+    'Wniosek do księgi wieczystej': 'Wniosek do KW',
+    'Taksa – oświadczenie o hipotece': 'Taksa – hipoteka',
+    'VAT od taksy za hipotekę': 'VAT – hipoteka',
+    'PCC 2% od ceny': 'PCC 2%',
+    'PCC od hipoteki': 'PCC – hipoteka',
+    'Założenie księgi wieczystej': 'Założenie KW',
+    'Wpis własności do księgi': 'Wpis własności',
+    'Wpis hipoteki do księgi': 'Wpis hipoteki',
+    'Prowizja pośrednika': 'Pośrednik',
+    'Prowizja banku': 'Prowizja banku',
+    'Wycena nieruchomości': 'Wycena',
+  };
+
+  const przelicz = () => {
+    const rynek = val('rynek') as Rynek, cena = liczba(val('cena')), kredyt = liczba(val('kredyt'));
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = x.dataset.tylko !== rynek));
+    form.querySelectorAll<HTMLElement>('[data-kredyt]').forEach((x) => (x.hidden = !kredyt));
+    (el('sumaHipoteki') as HTMLInputElement).placeholder = kredyt ? Math.round(kredyt * 1.5).toLocaleString('pl-PL') : '';
+    const w = kosztyZakupu({
+      cena, rynek, kredyt, pierwsze: (el('pierwsze') as HTMLInputElement).checked && rynek === 'wtorny',
+      sumaHipoteki: liczba(val('sumaHipoteki')), hipotekaUNotariusza: val('hipoteka') !== 'sam',
+      wypisy: liczba(val('wypisy')) || 0, stronAktu: liczba(val('strony')) || 8,
+      posrednik: liczba(val('posrednik')), prowizjaBanku: liczba(val('prowizjaBanku')), wycena: liczba(val('wycena')),
+    });
+    const wiersze = w.pozycje.map((p) => `<dt>${KROTKO[p.nazwa] ?? p.nazwa}${p.osobno ? '*' : ''}</dt><dd>${zl(p.kwota)}</dd>`);
+    wiersze.push(`<dt>U notariusza</dt><dd><b>${zl(w.uNotariusza)}</b></dd>`, `<dt>% ceny</dt><dd>${w.procentCeny.toLocaleString('pl-PL')}%</dd>`);
+    $('kz-dl').innerHTML = wiersze.join('');
+    ustawKwote($('kz-wynik'), w.razem);
+
+    const uwagi: string[] = [];
+    if (rynek === 'pierwotny') uwagi.push('Kupując od dewelopera, płacisz VAT w cenie mieszkania (8% lub 23%), więc PCC nie ma. Osobny akt to umowa deweloperska – jej taksa (też ½ stawki) nie jest tu doliczona; zapytaj, jak dzieli się ją z deweloperem.');
+    else if ((el('pierwsze') as HTMLInputElement).checked) uwagi.push('Zwolnienie z PCC przysługuje, jeśli żaden z kupujących nie miał dotąd (ani w dniu zakupu) mieszkania, domu ani spółdzielczego prawa do lokalu – ani udziału w nich. Wyjątek: udział do 50% odziedziczony.');
+    else uwagi.push(`PCC 2% (${zl(cena * 0.02)}) pobiera notariusz. Przy pierwszym mieszkaniu lub domu jest zwolnienie – zaznacz je wyżej, jeśli Cię dotyczy.`);
+    if (kredyt && w.oszczednoscHipoteka) uwagi.push(`Oświadczenie o ustanowieniu hipoteki na rzecz banku wystarczy złożyć na piśmie (art. 95 Prawa bankowego) – bez notariusza zaoszczędzisz ${zl(w.oszczednoscHipoteka)} taksy z VAT. Wniosek o wpis hipoteki złożysz wtedy sam (200 zł opłaty i 19 zł PCC).`);
+    if (w.pozycje.some((p) => p.osobno)) uwagi.push('* Płacisz osobno, nie u notariusza – przy własnym wniosku o wpis hipoteki.');
+    uwagi.push('To stawki maksymalne – notariusz może wziąć mniej, a taksę warto negocjować. Od 5 listopada 2026 r. wypis kosztuje 12 zł za stronę, a wniosek do księgi wieczystej 300 zł (wcześniej 6 zł i 200 zł).');
+    const ul = $('kz-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

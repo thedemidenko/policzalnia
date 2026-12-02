@@ -115,6 +115,8 @@ Gdy stopy rosną szybko, bufor rośnie – w lipcu 2022 r. wynosił 4 pp, co moc
 - **Wybierz stopę zmienną albo dłuższy okres stałej stopy** – bufor przy 10 latach stałej stopy jest niższy niż przy 5 latach.
 - **Porównaj banki** – różnice w ocenie zdolności sięgają kilkuset tysięcy złotych.
 
+Pamiętaj, że oprócz wkładu własnego trzeba mieć gotówkę na koszty transakcji – na rynku wtórnym ok. 2,5% ceny (głównie PCC). Policzysz je w [kalkulatorze kosztów zakupu mieszkania](/kredyty/koszty-zakupu-mieszkania/).
+
 ## Czy forma zatrudnienia ma znaczenie?
 
 Tak. Banki najchętniej akceptują **umowę o pracę na czas nieokreślony**. Umowa na czas określony zwykle wystarcza, gdy trwa jeszcze co najmniej kilka miesięcy albo była przedłużana. Przy **umowie zlecenia i o dzieło** banki wymagają zwykle ciągłości dochodu przez 6–12 miesięcy.

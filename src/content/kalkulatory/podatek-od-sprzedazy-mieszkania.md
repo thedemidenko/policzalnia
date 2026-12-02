@@ -71,7 +71,7 @@ Podatek to **19% dochodu** (art. 30e):
 
 1. **Przychód** = cena sprzedaży z umowy − koszty sprzedaży (art. 19).
 2. **Koszty** (art. 22 ust. 6c–6d):
-   - kupno – cena zakupu z kosztami (notariusz, PCC, prowizja) i udokumentowane nakłady,
+   - kupno – cena zakupu z kosztami (notariusz, PCC, prowizja – ich wysokość pokaże [kalkulator kosztów zakupu mieszkania](/kredyty/koszty-zakupu-mieszkania/)) i udokumentowane nakłady,
    - spadek – koszty nabycia poniesione przez spadkodawcę, nakłady i zapłacony podatek od spadków,
    - darowizna – nakłady i zapłacony podatek od darowizny.
 3. **Dochód** = przychód − koszty.
