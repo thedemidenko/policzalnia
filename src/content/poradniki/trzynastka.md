@@ -136,4 +136,4 @@ Trzynastka to **wynagrodzenie za pracę**, więc:
 
 Na rękę zostaje ok. **68%** kwoty brutto. Trzynastka **wlicza się** do kapitału emerytalnego w ZUS i – jako 1/12 – do podstawy zasiłku chorobowego (art. 42 ust. 3 ustawy zasiłkowej). **Nie wlicza się** do ekwiwalentu za urlop ani odprawy emerytalnej – rozporządzenie urlopowe pomija „nagrody z zakładowego funduszu nagród”, a tak ustawa nazywa trzynastkę (art. 6).
 
-Pensję na rękę w miesiącu wypłaty trzynastki sprawdzisz w [kalkulatorze wynagrodzeń](/praca/kalkulator-wynagrodzen/) – wpisz pensję powiększoną o trzynastkę.
+Pensję na rękę w miesiącu wypłaty trzynastki sprawdzisz w [kalkulatorze wynagrodzeń](/praca/kalkulator-wynagrodzen/) – wpisz pensję powiększoną o trzynastkę. Inaczej jest ze [świadczeniem urlopowym](/poradniki/swiadczenie-urlopowe/) w mniejszych firmach – od niego nie płaci się składek ZUS, tylko podatek, a [nagroda jubileuszowa](/poradniki/nagroda-jubileuszowa/) w budżetówce też nie jest objęta składkami.

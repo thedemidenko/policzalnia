@@ -120,7 +120,7 @@ Maj ma tylko 18 dni pracy, bo wypadają w nim 3 maja, Boże Ciało i dzień woln
 | 18–26 grudnia (święta) | 4 (20–23 grudnia) | 9 |
 | 24 grudnia 2027 – 6 stycznia 2028 | 8 (27–31 grudnia, 3–5 stycznia) | 14 |
 
-Do tego dochodzą **dni wolne za 1 maja i 25 grudnia** – jeśli pracodawca wyznaczy je przy długim weekendzie, urlopu trzeba mniej. Sprawdź najlepsze okresy dla swojej puli urlopu:
+Do tego dochodzą **dni wolne za 1 maja i 25 grudnia** – jeśli pracodawca wyznaczy je przy długim weekendzie, urlopu trzeba mniej. W mniejszej firmie bez funduszu socjalnego urlop trwający co najmniej 14 kolejnych dni kalendarzowych – np. od 30 października do 14 listopada – daje też prawo do [świadczenia urlopowego](/poradniki/swiadczenie-urlopowe/). Sprawdź najlepsze okresy dla swojej puli urlopu:
 
 ```widzet
 nazwa: dni-wolne

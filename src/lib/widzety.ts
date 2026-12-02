@@ -2164,6 +2164,30 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'swiadczenie-urlopowe': async () => {
+    const { swiadczenieUrlopowe } = await import('./swiadczenie-urlopowe');
+    return (el) => {
+      el.innerHTML = `<h3>Ile może wynieść twoje świadczenie urlopowe?</h3>
+        <label>Pracodawca<select data-i="f"><option value="m">mniej niż 50 etatów, bez funduszu socjalnego</option><option value="z">ma fundusz socjalny (ZFŚS) – m.in. 50+ etatów, budżetówka</option></select></label>
+        <label>Rodzaj zatrudnienia<select data-i="r"><option value="zwykly">zwykły pracownik</option><option value="szczegolne">praca w szczególnych warunkach lub o szczególnym charakterze</option><option value="mlodociany1">młodociany – 1. rok nauki</option><option value="mlodociany2">młodociany – 2. rok nauki</option><option value="mlodociany3">młodociany – 3. rok nauki</option></select></label>
+        <label>Etat<select data-i="e"><option value="1">pełny</option><option value="0.75">3/4</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="u" checked> w tym roku biorę co najmniej 14 kolejnych dni kalendarzowych urlopu</label>
+        <label class="przelacznik"><input type="checkbox" data-i="p32"> dochód w roku przekroczy 120 000 zł (PIT 32%)</label>
+        <div class="wz-wynik"><small>Najwyżej (limit z 2026 r.)</small><b data-o="kw"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const s = swiadczenieUrlopowe(2026, +i('e').value, i('r').value as 'zwykly', i('p32').checked ? 0.32 : 0.12)!;
+        if (i('f').value === 'z') { o('kw').textContent = 'Świadczenie urlopowe nie przysługuje'; o('opis').textContent = 'Pracodawca z funduszem socjalnym nie wypłaca świadczenia urlopowego – zamiast tego może dofinansować wypoczynek z ZFŚS („wczasy pod gruszą”) według regulaminu funduszu i twojej sytuacji życiowej.'; return; }
+        if (!i('u').checked) { o('kw').textContent = 'Świadczenie nie przysługuje'; o('opis').textContent = 'Warunkiem jest urlop wypoczynkowy trwający co najmniej 14 kolejnych dni kalendarzowych w danym roku (weekendy i święta w środku się liczą). Bez takiego urlopu pracodawca nie musi wypłacać świadczenia.'; return; }
+        o('kw').textContent = `${zl(s.brutto)} brutto · ok. ${zl(s.netto)} na rękę`;
+        o('opis').textContent = `To górna granica – kwotę ustala pracodawca. Od świadczenia nie płaci się składek ZUS ani zdrowotnej, tylko zaliczkę na PIT: ${zl(s.pit)}. Limit na 2027 r. GUS poda w lutym 2027 r. – przy rosnących płacach najpewniej będzie wyższy. Pracodawca może też nie wypłacać świadczenia, jeśli poinformuje o tym pracowników w styczniu (albo zapisze to w regulaminie wynagradzania lub układzie zbiorowym).`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
