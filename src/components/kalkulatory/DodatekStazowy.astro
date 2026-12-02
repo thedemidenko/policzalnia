@@ -1,0 +1,110 @@
+---
+const rok = new Date().getFullYear();
+const domRok = new Date().getMonth() === 11 ? rok + 1 : rok;
+---
+<form id="k-sta" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="ds-gr">Gdzie pracujesz</label>
+    <select id="ds-gr" name="grupa" aria-describedby="ds-gr-pod">
+      <option value="samorzad">urząd gminy, powiatu, województwa, jednostka samorządowa</option>
+      <option value="urzad">urząd państwowy (urzędnik państwowy)</option>
+      <option value="sluzba">służba cywilna (ministerstwa, urzędy wojewódzkie, skarbówka)</option>
+      <option value="nauczyciel">szkoła lub przedszkole – nauczyciel</option>
+      <option value="wlasne">firma z dodatkiem w regulaminie lub umowie</option>
+    </select>
+    <small id="ds-gr-pod"></small>
+  </div>
+  <div class="pole">
+    <label for="ds-zas">Wynagrodzenie zasadnicze brutto</label>
+    <div class="kwota" data-jedn="zł"><input id="ds-zas" name="zasadnicze" type="text" inputmode="decimal" value="6000" aria-describedby="ds-zas-pod" /></div>
+    <small id="ds-zas-pod">Sama pensja zasadnicza – bez dodatków i premii.</small>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ds-lat">Staż – pełne lata</label>
+      <div class="kwota" data-jedn="lat"><input id="ds-lat" name="lata" type="text" inputmode="numeric" value="8" /></div>
+    </div>
+    <div class="pole">
+      <label for="ds-mies">i miesiące</label>
+      <div class="kwota" data-jedn="mies."><input id="ds-mies" name="miesiace" type="text" inputmode="numeric" value="5" /></div>
+    </div>
+  </div>
+  <div data-wlasne hidden>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="ds-od">Od ilu lat stażu</label>
+        <div class="kwota" data-jedn="lat"><input id="ds-od" name="odLat" type="text" inputmode="numeric" value="3" /></div>
+      </div>
+      <div class="pole">
+        <label for="ds-st">Dodatek na start</label>
+        <div class="kwota" data-jedn="%"><input id="ds-st" name="start" type="text" inputmode="decimal" value="3" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="ds-kr">Wzrost co rok</label>
+        <div class="kwota" data-jedn="%"><input id="ds-kr" name="krok" type="text" inputmode="decimal" value="1" /></div>
+      </div>
+      <div class="pole">
+        <label for="ds-mx">Najwyżej</label>
+        <div class="kwota" data-jedn="%"><input id="ds-mx" name="maks" type="text" inputmode="decimal" value="20" /></div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" name="rok" value={String(domRok)} />
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="ds-dl"></dl>
+  <ul class="uwagi" id="ds-uwagi" hidden></ul>
+  <div class="suma"><span>Dodatek miesięcznie</span><strong id="ds-wynik" data-glowny="Dodatek miesięcznie"></strong></div>
+  <div class="stopka-paragonu" id="ds-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import { obliczDodatekStazowy, type GrupaStazowa } from '../../lib/dodatek-stazowy';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-sta') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const mies = (n: number) => {
+    const l = Math.floor(n / 12), m = n % 12;
+    const lt = l ? `${l} ${l === 1 ? 'rok' : l % 10 >= 2 && l % 10 <= 4 && (l % 100 < 10 || l % 100 >= 20) ? 'lata' : 'lat'}` : '';
+    const mt = m ? `${m} mies.` : '';
+    return [lt, mt].filter(Boolean).join(' ') || 'od razu';
+  };
+  const PODSTAWA: Record<GrupaStazowa, string> = {
+    samorzad: 'Ustawa o pracownikach samorządowych, art. 38: po 5 latach 5%, potem +1% co rok, najwyżej 20%.',
+    urzad: 'Ustawa o pracownikach urzędów państwowych, art. 22: po 5 latach 5%, potem +1% co rok, najwyżej 20%.',
+    sluzba: 'Ustawa o służbie cywilnej, art. 90: po 5 latach 5%, potem +1% co rok, najwyżej 20%.',
+    nauczyciel: 'Karta Nauczyciela, art. 33: 1% za każdy rok pracy od 4. roku pracy (po 3 latach 3%), najwyżej 20%.',
+    wlasne: 'Kodeks pracy nie przewiduje dodatku stażowego – wpisz zasady z regulaminu wynagradzania, układu zbiorowego lub umowy.',
+  };
+
+  const przelicz = () => {
+    const grupa = val('grupa') as GrupaStazowa;
+    ($('k-sta').querySelector('[data-wlasne]') as HTMLElement).hidden = grupa !== 'wlasne';
+    $('ds-gr-pod').textContent = PODSTAWA[grupa];
+    const zasadnicze = liczba(val('zasadnicze'));
+    const w = obliczDodatekStazowy({
+      grupa, zasadnicze, lata: liczba(val('lata')), miesiace: liczba(val('miesiace')), rok: +val('rok'),
+      wlasne: { odLat: liczba(val('odLat')), start: liczba(val('start')), krok: liczba(val('krok')), maks: liczba(val('maks')) || 100 },
+    });
+    const wiersze: [string, string][] = [['Stawka', `${w.procent.toLocaleString('pl-PL')}%`], ['Rocznie', zl(w.rocznie)]];
+    if (w.netto) wiersze.push(['Na rękę', `ok. ${zl(w.netto)}`]);
+    if (w.nastepny) wiersze.push(['Następna', `${w.nastepny.procent.toLocaleString('pl-PL')}% za ${mies(w.nastepny.zaMiesiecy)}`], ['Wtedy', zl(w.nastepny.dodatek)]);
+    if (w.maksZaMiesiecy) wiersze.push([`Maks. ${w.zasady.maks}%`, `za ${mies(w.maksZaMiesiecy)}`]);
+    $('ds-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('ds-wynik'), w.dodatek);
+    $('ds-stopka').textContent = `policzalnia.pl · ${w.procent}% z ${zl(zasadnicze)}`;
+
+    const uwagi: string[] = [];
+    if (w.procent === 0 && w.nastepny) uwagi.push(`Dodatek jeszcze nie przysługuje – pierwszy (${w.nastepny.procent}%) za ${mies(w.nastepny.zaMiesiecy)}.`);
+    if (grupa === 'samorzad') uwagi.push('Wyższą stawkę wypłaca się od 1. dnia miesiąca po nabyciu prawa (a gdy prawo powstało 1. dnia miesiąca – już za ten miesiąc). Dodatek przysługuje też za dni choroby i opieki, za które dostajesz zasiłek.');
+    if (grupa === 'samorzad' || grupa === 'sluzba') uwagi.push('Do stażu wlicza się wszystkie poprzednie okresy zatrudnienia i okresy, które inne przepisy zaliczają do stażu – od 2026 r. także m.in. zlecenia i działalność gospodarczą (art. 302¹ Kodeksu pracy). Trzeba je udokumentować u pracodawcy.');
+    if (grupa === 'nauczyciel' || grupa === 'urzad') uwagi.push('Jakie okresy (poza zatrudnieniem) wlicza się do stażu, określa rozporządzenie wykonawcze – w razie wątpliwości, np. co do zleceń czy działalności, zapytaj w kadrach.');
+    uwagi.push('Dodatek stażowy to część pensji – płaci się od niego składki i podatek – ale nie wlicza się go do płacy minimalnej.');
+    const ul = $('ds-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

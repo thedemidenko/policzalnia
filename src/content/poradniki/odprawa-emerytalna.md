@@ -99,7 +99,7 @@ nazwa: odprawa-emerytalna
 
 Odprawę liczy się **jak ekwiwalent za niewykorzystany urlop** (także w Karcie Nauczyciela i ustawach o pracownikach samorządowych, urzędach państwowych i służbie cywilnej):
 
-- **składniki stałe** – pensja zasadnicza, dodatek stażowy, funkcyjny – w wysokości z miesiąca wypłaty,
+- **składniki stałe** – pensja zasadnicza, [dodatek stażowy](/praca/dodatek-stazowy/), funkcyjny – w wysokości z miesiąca wypłaty,
 - **składniki zmienne** – premie, prowizje, nadgodziny – średnio z 3 miesięcy, a przy dużych wahaniach z 12 miesięcy.
 
 Nie wlicza się m.in. nagród jubileuszowych, jednorazowych nagród ani wynagrodzenia chorobowego. Przy **niepełnym etacie** odprawa to pensja z tego etatu – przy 1/2 etatu połowa pensji z pełnego.

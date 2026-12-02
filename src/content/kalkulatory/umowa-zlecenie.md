@@ -105,7 +105,7 @@ Zleceniodawca musi ewidencjonować godziny i wypłacać wynagrodzenie co najmnie
 
 ## Co daje umowa zlecenia od 2026 roku?
 
-- **Staż pracy** – od 2026 r. okresy zlecenia, za które płacone były składki emerytalna i rentowa, wliczają się do stażu pracy, np. do urlopu czy dodatku stażowego (policzysz go w [kalkulatorze stażu pracy](/praca/staz-pracy/)).
+- **Staż pracy** – od 2026 r. okresy zlecenia, za które płacone były składki emerytalna i rentowa, wliczają się do stażu pracy, np. do urlopu czy [dodatku stażowego](/praca/dodatek-stazowy/) (staż policzysz w [kalkulatorze stażu pracy](/praca/staz-pracy/)).
 - **Emerytura** – składki emerytalna i rentowa budują twoje konto w ZUS jak przy etacie.
 - **L4 i macierzyński** – tylko przy dobrowolnej składce chorobowej, po 90 dniach ubezpieczenia.
 - **Urlopu wypoczynkowego ani okresu wypowiedzenia z Kodeksu pracy zlecenie nie daje** – chyba że strony zapiszą je w umowie.

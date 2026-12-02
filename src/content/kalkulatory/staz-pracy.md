@@ -118,7 +118,7 @@ Do stażu, od którego zależy wymiar urlopu, dolicza się okres nauki – ale t
 | Wymiar urlopu | cały staż + szkoła | 20 dni poniżej 10 lat, 26 dni od 10 lat (art. 154 KP) |
 | Okres wypowiedzenia | staż u danego pracodawcy | 2 tygodnie (do 6 miesięcy), 1 miesiąc (od 6 miesięcy), 3 miesiące (od 3 lat) – art. 36 KP |
 | Odprawa przy zwolnieniu z przyczyn pracodawcy | staż u danego pracodawcy | 1 pensja (do 2 lat), 2 pensje (2–8 lat), 3 pensje (ponad 8 lat) |
-| Dodatek stażowy, [nagroda jubileuszowa](/poradniki/nagroda-jubileuszowa/) | zależnie od przepisów branżowych lub regulaminu | np. u pracowników samorządowych dodatek od 5 lat pracy, maks. 20% pensji zasadniczej; nagroda od 20 lat pracy |
+| [Dodatek stażowy](/praca/dodatek-stazowy/), [nagroda jubileuszowa](/poradniki/nagroda-jubileuszowa/) | zależnie od przepisów branżowych lub regulaminu | np. u pracowników samorządowych dodatek od 5 lat pracy, maks. 20% pensji zasadniczej; nagroda od 20 lat pracy |
 
 Do okresu wypowiedzenia liczy się staż u obecnego pracodawcy. Od 2026 r. obejmuje on także zlecenia albo usługi z działalności wykonywane wcześniej na rzecz tej samej firmy (art. 302¹ § 8 KP).
 
