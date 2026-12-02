@@ -46,7 +46,7 @@ draft: false
 1. **Stawka za godzinę** – przy pensji miesięcznej kalkulator dzieli ją przez wymiar czasu pracy w wybranym miesiącu (np. 160 godzin w lutym, 184 w lipcu 2026 r.). Przy stawce godzinowej bierze ją wprost.
 2. **Normalne wynagrodzenie** za każdą nadgodzinę – stawka × liczba nadgodzin. Stałe dodatki (np. stażowy, funkcyjny) podnoszą tę część.
 3. **Dodatek 50% albo 100%** – liczony od stawki z pensji zasadniczej (albo od 60% wynagrodzenia, jeśli w umowie nie wyodrębniono stawki).
-4. **Dodatek nocny** – za godziny między 21 a 7: 20% stawki z płacy minimalnej.
+4. **Dodatek nocny** – za godziny w porze nocnej (8 godzin między 21 a 7): 20% stawki z płacy minimalnej. Sam dodatek, także z grafiku zmian, policzysz w [kalkulatorze dodatku nocnego](/praca/dodatek-nocny/).
 
 Kalkulator pokaże też, ile **czasu wolnego** należy się zamiast pieniędzy, i ostrzeże, gdy przekroczysz roczny limit 150 nadgodzin.
 

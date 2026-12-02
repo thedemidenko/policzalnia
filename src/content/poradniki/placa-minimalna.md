@@ -160,7 +160,7 @@ Płaca minimalna to punkt odniesienia dla wielu innych kwot. Od 1 stycznia 2027 
 
 ### Ile wynosi dodatek za pracę w nocy?
 
-Za każdą godzinę pracy w porze nocnej przysługuje dodatek w wysokości 20% stawki godzinowej z płacy minimalnej. Stawka zależy od liczby godzin pracy w miesiącu: w maju 2027 r. (144 godziny) dodatek wyniesie ok. 6,88 zł, a w miesiącach ze 176 godzinami – ok. 5,63 zł. Dopłaty za nadgodziny policzysz w [kalkulatorze nadgodzin](/praca/nadgodziny/).
+Za każdą godzinę pracy w porze nocnej przysługuje dodatek w wysokości 20% stawki godzinowej z płacy minimalnej. Stawka zależy od liczby godzin pracy w miesiącu: w maju 2027 r. (144 godziny) dodatek wyniesie ok. 6,88 zł, a w miesiącach ze 176 godzinami – ok. 5,63 zł. Dodatek dla swojego grafiku zmian policzysz w [kalkulatorze dodatku nocnego](/praca/dodatek-nocny/), a dopłaty za nadgodziny – w [kalkulatorze nadgodzin](/praca/nadgodziny/).
 
 ### Ile komornik może zabrać z pensji?
 

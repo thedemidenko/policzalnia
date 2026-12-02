@@ -87,7 +87,7 @@ Dodatek liczy się od **stawki z osobistego zaszeregowania** – pensji zasadnic
 | 6000&nbsp;zł, Wigilia 2027 | 35,71&nbsp;zł | 571,36&nbsp;zł | 390&nbsp;zł |
 | 9000&nbsp;zł, Wigilia 2027 | 53,57&nbsp;zł | 857,12&nbsp;zł | 584&nbsp;zł |
 
-Brutto – normalne wynagrodzenie i dodatek 100% bez dnia wolnego; na rękę – w przybliżeniu. Stawka zależy od miesiąca: w styczniu 2027 r. jest tylko 152 godziny pracy, a w grudniu 168, więc ta sama pensja daje wyższą stawkę w styczniu. Sprawdź swoje święto:
+Brutto – normalne wynagrodzenie i dodatek 100% bez dnia wolnego; na rękę – w przybliżeniu. Stawka zależy od miesiąca: w styczniu 2027 r. jest tylko 152 godziny pracy, a w grudniu 168, więc ta sama pensja daje wyższą stawkę w styczniu. Za godziny przypadające w porze nocnej dochodzi jeszcze dodatek nocny – policzysz go w [kalkulatorze dodatku nocnego](/praca/dodatek-nocny/). Sprawdź swoje święto:
 
 ```widzet
 nazwa: praca-w-swieto

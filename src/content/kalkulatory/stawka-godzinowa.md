@@ -112,7 +112,7 @@ Są dwie różne zasady:
 - **Umowa zlecenia** i umowa o świadczenie usług – **32,30 zł brutto za każdą godzinę** (art. 8a ustawy o minimalnym wynagrodzeniu). Stawka nie zależy od miesiąca, a zleceniobiorca nie może zrzec się prawa do niej. Nie dotyczy m.in. zleceń, w których to wykonawca decyduje o miejscu i czasie pracy i dostaje wyłącznie prowizję.
 - **Umowa o pracę** – nie ma jednej stawki godzinowej. Pensja za pełny miesiąc pracy musi wynieść co najmniej **4950 zł**, a przy wynagrodzeniu godzinowym pracodawca dopłaca **wyrównanie za każdą godzinę** do płacy minimalnej podzielonej przez wymiar danego miesiąca (art. 7). Na niepełnym etacie minimum maleje proporcjonalnie (art. 8).
 
-Przykład: przy 32,30 zł za godzinę na etacie pensja w maju 2027 r. to 4651,20 zł (144 h), więc pracodawca dopłaci 298,80 zł wyrównania, a w styczniu (152 h) – 40,40 zł. Do płacy minimalnej nie wlicza się m.in. nagrody jubileuszowej, odprawy emerytalnej, wynagrodzenia za nadgodziny, dodatku nocnego, dodatku stażowego i dodatku za szczególne warunki pracy (art. 6 ust. 5). Więcej o płacy minimalnej 2027 – w [osobnym poradniku](/poradniki/placa-minimalna/).
+Przykład: przy 32,30 zł za godzinę na etacie pensja w maju 2027 r. to 4651,20 zł (144 h), więc pracodawca dopłaci 298,80 zł wyrównania, a w styczniu (152 h) – 40,40 zł. Do płacy minimalnej nie wlicza się m.in. nagrody jubileuszowej, odprawy emerytalnej, wynagrodzenia za nadgodziny, [dodatku nocnego](/praca/dodatek-nocny/), dodatku stażowego i dodatku za szczególne warunki pracy (art. 6 ust. 5). Więcej o płacy minimalnej 2027 – w [osobnym poradniku](/poradniki/placa-minimalna/).
 
 ## Ile to netto za godzinę na zleceniu?
 

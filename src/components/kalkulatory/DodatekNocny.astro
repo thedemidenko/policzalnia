@@ -1,0 +1,124 @@
+---
+import { MIESIACE } from '../../lib/wynagrodzenie';
+const teraz = new Date();
+const rok = teraz.getFullYear();
+const domRok = teraz.getMonth() === 11 ? rok + 1 : rok;
+const domMies = teraz.getMonth() === 11 ? 1 : teraz.getMonth() + 1;
+---
+<form id="k-noc" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co znasz</legend>
+    <label><input type="radio" name="tryb" value="godziny" checked /><span>godziny w nocy</span></label>
+    <label><input type="radio" name="tryb" value="zmiany" /><span>grafik zmian</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="dn-mies">Miesiąc</label>
+      <select id="dn-mies" name="miesiac">{MIESIACE.map((m, i) => <option value={String(i + 1)} selected={i + 1 === domMies}>{m}</option>)}</select>
+    </div>
+    <div class="pole">
+      <label for="dn-rok">Rok</label>
+      <select id="dn-rok" name="rok"><option value={String(rok)} selected={domRok === rok}>{rok}</option><option value={String(rok + 1)} selected={domRok === rok + 1}>{rok + 1}</option></select>
+    </div>
+  </div>
+  <div class="pole" data-tylko="godziny">
+    <label for="dn-godz">Godziny przepracowane w porze nocnej</label>
+    <div class="kwota" data-jedn="h"><input id="dn-godz" name="godziny" type="text" inputmode="decimal" value="80" /></div>
+  </div>
+  <div data-tylko="zmiany" hidden>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="dn-od">Zmiana od</label>
+        <input id="dn-od" name="od" type="time" value="22:00" />
+      </div>
+      <div class="pole">
+        <label for="dn-do">do</label>
+        <input id="dn-do" name="do" type="time" value="06:00" />
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="dn-pora">Pora nocna u pracodawcy</label>
+        <select id="dn-pora" name="pora"><option value="21">21:00–5:00</option><option value="22" selected>22:00–6:00</option><option value="23">23:00–7:00</option></select>
+      </div>
+      <div class="pole">
+        <label for="dn-ile">Liczba takich zmian</label>
+        <div class="kwota" data-jedn="zm."><input id="dn-ile" name="zmiany" type="text" inputmode="numeric" value="10" /></div>
+      </div>
+    </div>
+  </div>
+  <details class="wplaty">
+    <summary>Więcej opcji</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="dn-proc">Dodatek</label>
+        <div class="kwota" data-jedn="%"><input id="dn-proc" name="procent" type="text" inputmode="decimal" value="20" aria-describedby="dn-proc-pod" /></div>
+        <small id="dn-proc-pod">20% z Kodeksu pracy – wyżej, jeśli tak mówi regulamin lub układ.</small>
+      </div>
+      <div class="pole">
+        <label for="dn-pen">Twoja pensja brutto</label>
+        <div class="kwota" data-jedn="zł"><input id="dn-pen" name="pensja" type="text" inputmode="decimal" placeholder="opcjonalnie" aria-describedby="dn-pen-pod" /></div>
+        <small id="dn-pen-pod">Policzymy, ile dodatek daje na rękę.</small>
+      </div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="dn-dl"></dl>
+  <ul class="uwagi" id="dn-uwagi" hidden></ul>
+  <div class="suma"><span>Dodatek brutto</span><strong id="dn-wynik" data-glowny="Dodatek brutto"></strong></div>
+  <div class="stopka-paragonu" id="dn-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie">
+  <summary id="dn-rok-tyt">Cały rok</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Miesiąc</th><th>Wymiar</th><th>Za godz.</th><th>Dodatek</th></tr></thead>
+    <tbody id="dn-tab"></tbody>
+    <tfoot id="dn-tab-suma"></tfoot>
+  </table></div>
+</details>
+<script>
+  import { godzinyNocneZmiany, obliczDodatekNocny, rokNocny } from '../../lib/dodatek-nocny';
+  import { MIESIACE, MIESIACE_W, placaMinimalna } from '../../lib/wynagrodzenie';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-noc') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const h = (n: number) => `${n.toLocaleString('pl-PL')} h`;
+
+  const przelicz = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = x.dataset.tylko !== tryb));
+    const rok = +val('rok'), mies = +val('miesiac'), procent = liczba(val('procent')) || 20, pensja = liczba(val('pensja'));
+    const uwagi: string[] = [];
+    let godziny = liczba(val('godziny'));
+    const wiersze: [string, string][] = [];
+    if (tryb === 'zmiany') {
+      const z = godzinyNocneZmiany(val('od'), val('do'), +val('pora'));
+      const ile = Math.max(0, Math.floor(liczba(val('zmiany'))));
+      godziny = Math.round(z.nocne * ile * 100) / 100;
+      wiersze.push(['Nocne w zmianie', `${h(z.nocne)} z ${h(z.zmiana)}`], ['Zmian', String(ile)]);
+      if (z.nocne >= 3) uwagi.push(`Masz co najmniej 3 godziny pracy w porze nocnej na zmianę – jeśli tak wygląda Twój rozkład w każdej dobie, jesteś „pracującym w nocy”. Przy pracach szczególnie niebezpiecznych lub z dużym wysiłkiem Twój czas pracy nie może wtedy przekroczyć 8 godzin na dobę.`);
+      if (z.zmiana > 12) uwagi.push('Zmiana dłuższa niż 12 godzin – sprawdź, czy pozwala na to Twój system czasu pracy.');
+    }
+    const w = obliczDodatekNocny({ rok, miesiac: mies, godzinyNocne: godziny, procent, pensja });
+    wiersze.push(['Godzin w nocy', h(godziny)], ['Za godzinę', zl(w.stawka)]);
+    if (w.netto !== undefined) wiersze.push(['Na rękę ok.', zl(w.netto)]);
+    $('dn-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('dn-wynik'), w.dodatek);
+    $('dn-stopka').textContent = `policzalnia.pl · ${MIESIACE[mies - 1]} ${rok} · ${procent.toLocaleString('pl-PL')}%`;
+
+    const r = rokNocny(rok, godziny, procent);
+    $('dn-rok-tyt').textContent = `Cały ${rok} r. przy ${h(godziny)} w nocy co miesiąc`;
+    $('dn-tab').innerHTML = r.map((m) => `<tr><td>${MIESIACE[m.miesiac - 1]}</td><td>${m.godziny}</td><td>${zl(m.stawka)}</td><td>${zl(m.dodatek)}</td></tr>`).join('');
+    $('dn-tab-suma').innerHTML = `<tr><td>Rok</td><td></td><td></td><td><b>${zl(r.reduce((s, m) => s + m.dodatek, 0))}</b></td></tr>`;
+
+    uwagi.unshift(`Dodatek to ${procent.toLocaleString('pl-PL')}% stawki godzinowej z płacy minimalnej (${zl(placaMinimalna(rok))}) podzielonej przez wymiar czasu pracy w ${MIESIACE_W[mies - 1]} – nie zależy od Twojej pensji. Im mniej godzin pracy w miesiącu, tym wyższy dodatek za godzinę.`);
+    if (w.netto === undefined) uwagi.push('Dodatek jest częścią pensji – płaci się od niego składki ZUS, zdrowotną i podatek. Na rękę zostaje ok. 68–70%; wpisz pensję w „Więcej opcji”, żeby to policzyć.');
+    uwagi.push('Nadgodziny w nocy to osobny dodatek – 100% Twojego wynagrodzenia za każdą godzinę, oprócz dodatku nocnego. Dodatku nocnego nie wlicza się do płacy minimalnej.');
+    const ul = $('dn-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
