@@ -78,7 +78,7 @@ Według art. 130 Kodeksu pracy wymiar czasu pracy w okresie rozliczeniowym to:
 1. **40 godzin × liczba pełnych tygodni** plus **8 godzin × dni od poniedziałku do piątku**, które zostały do końca okresu,
 2. minus **8 godzin za każde święto** przypadające w innym dniu niż niedziela – także w sobotę.
 
-Dlatego liczba dni roboczych „z kalendarza” (253 w 2026 r.) różni się od wymiaru czasu pracy (251 dni). Za święto w sobotę pracodawca musi wyznaczyć inny dzień wolny – najczęściej piątek przed albo poniedziałek po. Przy niepełnym etacie wymiar liczy się proporcjonalnie, np. 1004 godziny na pół etatu w 2026 r.
+Dlatego liczba dni roboczych „z kalendarza” (253 w 2026 r.) różni się od wymiaru czasu pracy (251 dni). Za święto w sobotę pracodawca musi wyznaczyć inny dzień wolny – najczęściej piątek przed albo poniedziałek po. Przy niepełnym etacie wymiar liczy się proporcjonalnie, np. 1004 godziny na pół etatu w 2026 r. Od liczby godzin zależy wypłata przy stawce godzinowej i stawka za godzinę przy stałej pensji – obie przeliczysz w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/).
 
 ## Dni robocze a terminy w urzędzie i sądzie
 

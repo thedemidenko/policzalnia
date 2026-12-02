@@ -71,7 +71,7 @@ Dodatek liczy się od stawki z osobistego zaszeregowania (pensji zasadniczej). J
 
 **Przykład 2 – nadgodziny w nocy.** Pensja 8800 zł, luty 2026 r. (stawka 55 zł/h), 4 nadgodziny w nocy: 220 zł normalnego wynagrodzenia + 220 zł dodatku 100% + 4 × 6,01 zł dodatku nocnego = **464,04 zł**.
 
-**Przykład 3 – stawka godzinowa.** Pracownik zarabia 40 zł za godzinę, ma 6 nadgodzin w zwykłe dni i 2 w niedzielę: 8 × 40 zł + 6 × 20 zł + 2 × 40 zł = **520 zł**.
+**Przykład 3 – stawka godzinowa.** Pracownik zarabia 40 zł za godzinę, ma 6 nadgodzin w zwykłe dni i 2 w niedzielę: 8 × 40 zł + 6 × 20 zł + 2 × 40 zł = **520 zł**. Ile wynosi sama pensja przy stawce godzinowej w każdym miesiącu roku, pokaże [kalkulator stawki godzinowej](/praca/stawka-godzinowa/).
 
 ## Wymiar czasu pracy i stawka za godzinę w 2026 roku
 

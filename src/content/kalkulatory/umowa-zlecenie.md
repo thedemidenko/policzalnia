@@ -101,7 +101,7 @@ Osoba prowadząca **działalność gospodarczą** płaci obowiązkowe składki z
 | 2026 | **31,40 zł** | 5024 zł |
 | 2027 | **32,30 zł** | 5168 zł |
 
-Zleceniodawca musi ewidencjonować godziny i wypłacać wynagrodzenie co najmniej raz w miesiącu. Stawki minimalnej nie stosuje się, gdy to zleceniobiorca decyduje o miejscu i czasie pracy, a wynagrodzenie zależy wyłącznie od rezultatu (prowizja). Jeśli wpiszesz w kalkulatorze liczbę godzin, sprawdzi, czy stawka nie jest za niska.
+Zleceniodawca musi ewidencjonować godziny i wypłacać wynagrodzenie co najmniej raz w miesiącu. Stawki minimalnej nie stosuje się, gdy to zleceniobiorca decyduje o miejscu i czasie pracy, a wynagrodzenie zależy wyłącznie od rezultatu (prowizja). Jeśli wpiszesz w kalkulatorze liczbę godzin, sprawdzi, czy stawka nie jest za niska. Ile to miesięcznie i na rękę za godzinę w kolejnych miesiącach, pokaże [kalkulator stawki godzinowej](/praca/stawka-godzinowa/).
 
 ## Co daje umowa zlecenia od 2026 roku?
 

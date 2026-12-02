@@ -1,0 +1,122 @@
+---
+import { MIESIACE } from '../../lib/wynagrodzenie';
+const teraz = new Date();
+const rok = teraz.getFullYear();
+// w grudniu domyślnie styczeń kolejnego roku
+const domRok = teraz.getMonth() === 11 ? rok + 1 : rok;
+const domMies = teraz.getMonth() === 11 ? 1 : teraz.getMonth() + 1;
+---
+<form id="k-stg" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co znasz</legend>
+    <label><input type="radio" name="kierunek" value="godzinowa" checked /><span>stawkę za godzinę</span></label>
+    <label><input type="radio" name="kierunek" value="miesieczna" /><span>pensję miesięczną</span></label>
+  </fieldset>
+  <fieldset class="segmenty">
+    <legend>Umowa</legend>
+    <label><input type="radio" name="umowa" value="uop" checked /><span>umowa o pracę</span></label>
+    <label><input type="radio" name="umowa" value="zlecenie" /><span>zlecenie</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="sg-kw" id="sg-kw-et">Stawka brutto za godzinę</label>
+      <div class="kwota" data-jedn="zł"><input id="sg-kw" name="kwota" type="text" inputmode="decimal" value="40" /></div>
+    </div>
+    <div class="pole">
+      <label for="sg-rok">Rok</label>
+      <select id="sg-rok" name="rok"><option value={String(rok)} selected={domRok === rok}>{rok}</option><option value={String(rok + 1)} selected={domRok === rok + 1}>{rok + 1}</option></select>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="sg-mies">Miesiąc</label>
+      <select id="sg-mies" name="miesiac">{MIESIACE.map((m, i) => <option value={String(i + 1)} selected={i + 1 === domMies}>{m}</option>)}</select>
+    </div>
+    <div class="pole" data-tylko="uop">
+      <label for="sg-etat">Etat</label>
+      <select id="sg-etat" name="etat"><option value="1">pełny</option><option value="0.75">3/4</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select>
+    </div>
+    <div class="pole" data-tylko="zlecenie">
+      <label for="sg-godz">Godzin w miesiącu</label>
+      <div class="kwota" data-jedn="h"><input id="sg-godz" name="godziny" type="text" inputmode="decimal" placeholder="jak etat" /></div>
+    </div>
+  </div>
+  <details class="wplaty">
+    <summary>Więcej opcji</summary>
+    <label class="przelacznik"><input type="checkbox" name="mlodzi" value="1" /> Mam mniej niż 26 lat (ulga dla młodych – bez PIT)</label>
+    <label class="przelacznik" data-tylko="uop"><input type="checkbox" name="ppk" value="1" /> Oszczędzam w PPK</label>
+    <label class="przelacznik" data-tylko="zlecenie"><input type="checkbox" name="chorobowe" value="1" checked /> Dobrowolna składka chorobowa</label>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="sg-dl"></dl>
+  <ul class="uwagi" id="sg-uwagi" hidden></ul>
+  <div class="suma"><span id="sg-suma-et">Na rękę</span><strong id="sg-wynik" data-glowny="Na rękę"></strong></div>
+  <div class="stopka-paragonu" id="sg-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" open>
+  <summary id="sg-rok-tyt">Miesiąc po miesiącu</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Miesiąc</th><th>Godziny</th><th>Brutto</th><th>Na rękę</th><th>Za godz. netto</th></tr></thead>
+    <tbody id="sg-tab"></tbody>
+    <tfoot id="sg-suma-rok"></tfoot>
+  </table></div>
+</details>
+<script>
+  import { minimalnaGodzinowaEtat, podsumujRok, sredniaGodzin, zGodzinowej, zMiesiecznej, type UmowaStawki } from '../../lib/stawka-godzinowa';
+  import { stawkaGodzinowaMin } from '../../lib/zlecenie';
+  import { placaMinimalna, MIESIACE, MIESIACE_W } from '../../lib/wynagrodzenie';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-stg') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as RadioNodeList | HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const zazn = (n: string) => (el(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+  const h = (n: number) => `${n.toLocaleString('pl-PL')} h`;
+  const zlh = (n: number) => `${zl(n)}/h`;
+
+  const przelicz = () => {
+    const kierunek = val('kierunek'), umowa = val('umowa') as UmowaStawki;
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = x.dataset.tylko !== umowa));
+    $('sg-kw-et').textContent = kierunek === 'godzinowa' ? 'Stawka brutto za godzinę' : 'Pensja brutto miesięcznie';
+    const rok = +val('rok'), mies = +val('miesiac'), kwota = liczba(val('kwota'));
+    const u = { rok, umowa, etat: +val('etat') || 1, godzinyZlecenia: liczba(val('godziny')), mlodzi: zazn('mlodzi'), ppk: zazn('ppk'), chorobowe: zazn('chorobowe') };
+    const rokM = kierunek === 'godzinowa' ? zGodzinowej(kwota, u) : zMiesiecznej(kwota, u);
+    const m = rokM[mies - 1], suma = podsumujRok(rokM);
+    const wiersze: [string, string][] = [['Godzin pracy', h(m.godziny)]];
+    if (kierunek === 'godzinowa') wiersze.push(['Pensja brutto', zl(m.brutto - m.wyrownanie)]);
+    else wiersze.push(['Za godzinę brutto', zlh(m.stawka)]);
+    if (m.wyrownanie) wiersze.push(['Wyrównanie', `+ ${zl(m.wyrownanie)}`]);
+    wiersze.push(['Na rękę', zl(m.netto)], ['Netto za godz.', zlh(m.nettoZaGodzine)], ['Koszt firmy', zl(m.koszt)]);
+    $('sg-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const glowny = kierunek === 'godzinowa' ? 'Na rękę' : 'Za godzinę brutto';
+    $('sg-suma-et').textContent = glowny; $('sg-wynik').dataset.glowny = glowny;
+    ustawKwote($('sg-wynik'), kierunek === 'godzinowa' ? m.netto : m.stawka, kierunek === 'godzinowa' ? zl : zlh);
+    $('sg-stopka').textContent = `policzalnia.pl · ${MIESIACE[mies - 1]} ${rok}`;
+
+    $('sg-rok-tyt').textContent = kierunek === 'godzinowa' ? `Wypłaty w ${rok} r. przy ${zlh(kwota)}` : `Stawka za godzinę w ${rok} r. przy ${zl(kwota)}`;
+    $('sg-tab').innerHTML = rokM.map((x) => `<tr${x.miesiac === mies ? ' class="biezacy"' : ''}><td>${MIESIACE[x.miesiac - 1]}</td><td>${x.godziny.toLocaleString('pl-PL')}</td><td>${zl(x.brutto)}</td><td>${zl(x.netto)}</td><td>${zl(x.nettoZaGodzine)}</td></tr>`).join('');
+    $('sg-suma-rok').innerHTML = `<tr><td>Rok</td><td>${suma.godziny.toLocaleString('pl-PL')}</td><td>${zl(suma.brutto)}</td><td><b>${zl(suma.netto)}</b></td><td>${zl(suma.nettoZaGodzine)}</td></tr>`;
+
+    const uwagi: string[] = [];
+    if (umowa === 'uop') {
+      const min = minimalnaGodzinowaEtat(rok, mies);
+      if (kierunek === 'godzinowa') uwagi.push(`Na etacie wypłata za godzinę zmienia się z liczbą godzin w miesiącu – w ${rok} r. od ${h(Math.min(...rokM.map((x) => x.godziny)))} do ${h(Math.max(...rokM.map((x) => x.godziny)))}. Średnio miesiąc ma ${h(r2s(sredniaGodzin(rok) * u.etat))}.`);
+      else uwagi.push(`Przy stałej pensji stawka za godzinę jest różna w każdym miesiącu – im mniej godzin pracy (np. przez święta), tym więcej za godzinę.`);
+      if (m.wyrownanie) uwagi.push(`Pensja wychodzi poniżej płacy minimalnej ${u.etat < 1 ? 'dla tego etatu ' : ''}(${zl(placaMinimalna(rok) * u.etat)}), więc pracodawca dopłaca wyrównanie – w ${MIESIACE_W[mies - 1]} najniższa stawka to ${zlh(min)} (art. 7 ustawy o minimalnym wynagrodzeniu).`);
+      else uwagi.push(`Najniższa stawka na etacie w ${MIESIACE_W[mies - 1]} ${rok} r. to ${zlh(min)} – płaca minimalna ${zl(placaMinimalna(rok))} podzielona przez wymiar czasu pracy.`);
+      if (suma.wyrownanie) uwagi.push(`W całym roku wyrównania do płacy minimalnej wyniosą ${zl(suma.wyrownanie)}.`);
+    } else {
+      const min = stawkaGodzinowaMin(rok);
+      if (m.ponizejMinimum) uwagi.push(`Stawka jest niższa niż minimalna stawka godzinowa na zleceniu – w ${rok} r. ${zlh(min)}. Zleceniobiorcy i tak należy się co najmniej ${zlh(min)} za każdą godzinę i nie może się tego prawa zrzec (art. 8a ustawy o minimalnym wynagrodzeniu).`);
+      else uwagi.push(`Minimalna stawka na zleceniu w ${rok} r. to ${zlh(min)} brutto – nie zależy od miesiąca. Nie dotyczy m.in. zleceń, w których sam decydujesz o miejscu i czasie pracy i dostajesz wyłącznie prowizję.`);
+      if (!u.godzinyZlecenia) uwagi.push('Bez podanej liczby godzin przyjmujemy wymiar pełnego etatu w danym miesiącu.');
+    }
+    uwagi.push(umowa === 'uop' ? 'Na rękę liczymy dla każdego miesiąca osobno – z PIT-2 i kosztami 250 zł, bez przekroczenia progu 120 000 zł w ciągu roku.' : 'Na rękę liczymy dla każdego miesiąca osobno – ze składkami ZUS, kosztami 20% i bez PIT-2 (gdy zlecenie to Twój jedyny tytuł do ubezpieczeń).');
+    const ul = $('sg-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  const r2s = (n: number) => Math.round(n * 100) / 100;
+  podlaczKalkulator(form, przelicz);
+</script>

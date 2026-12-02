@@ -190,7 +190,7 @@ Przy 7000 zł brutto z PPK na rękę zostaje **4949,67 zł** (o 152 zł mniej), 
 
 Na części etatu płaca minimalna przysługuje proporcjonalnie – na pół etatu to **2403 zł brutto** w 2026 r. Na rękę zostaje **1886,93 zł**: kwota zmniejszająca 300 zł z PIT-2 w całości pokrywa zaliczkę, więc podatku nie ma. Pracodawca nie płaci przy tej pensji Funduszu Pracy (jest niższa od pełnej płacy minimalnej), więc etat kosztuje go 2836,26 zł.
 
-Pełny etat w 2026 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesiącu. Płaca minimalna daje więc ok. 28,72 zł brutto i 21,55 zł na rękę za godzinę. Swoją stawkę godzinową zobaczysz na stronach z gotowymi wyliczeniami dla popularnych kwot.
+Pełny etat w 2026 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesiącu. Płaca minimalna daje więc ok. 28,72 zł brutto i 21,55 zł na rękę za godzinę. Swoją stawkę godzinową zobaczysz na stronach z gotowymi wyliczeniami dla popularnych kwot, a pensję na stawkę w każdym miesiącu roku (i odwrotnie) przeliczysz w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/).
 
 ## Ile zostaje z premii albo trzynastki?
 

@@ -123,7 +123,7 @@ Przy części etatu pracodawca nie płaci Funduszu Pracy, bo pensja jest niższa
 
 Przy umowie zlecenia i umowie o świadczenie usług za każdą godzinę trzeba zapłacić co najmniej **32,30 zł brutto**. Przy 160 godzinach w miesiącu to 5168 zł brutto, czyli 3930,11 zł na rękę – gdy zlecenie jest jedynym źródłem składek, z dobrowolną chorobową i PIT-2.
 
-Stawki godzinowej nie stosuje się m.in., gdy zleceniobiorca sam decyduje o miejscu i czasie pracy i dostaje wyłącznie prowizję. Nie dotyczy też umowy o dzieło. Ile zostaje na rękę ze zlecenia w różnych sytuacjach (student, etat u innego pracodawcy), policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/).
+Stawki godzinowej nie stosuje się m.in., gdy zleceniobiorca sam decyduje o miejscu i czasie pracy i dostaje wyłącznie prowizję. Nie dotyczy też umowy o dzieło. Na etacie minimalna stawka zależy od liczby godzin w miesiącu – od 28,13 zł do 34,38 zł w 2027 r.; przeliczysz ją w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/). Ile zostaje na rękę ze zlecenia w różnych sytuacjach (student, etat u innego pracodawcy), policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/).
 
 ## Co nie wlicza się do płacy minimalnej?
 
