@@ -1,0 +1,62 @@
+<form id="k-wyg" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="wg-rodzaj">Skąd wygrana?</label>
+    <select id="wg-rodzaj" name="rodzaj">
+      <option value="lotto" selected>Lotto, Eurojackpot, zdrapka, loteria, zakład bukmacherski</option>
+      <option value="kasyno">kasyno, automaty, poker, ruletka, bingo</option>
+      <option value="konkurs">konkurs w radiu, TV, prasie lub z nauki, kultury, sportu</option>
+      <option value="premiowa">nagroda w sprzedaży premiowej (za zakupy)</option>
+      <option value="inny">inny konkurs (np. w firmie, w internecie)</option>
+    </select>
+  </div>
+  <div class="pole">
+    <label for="wg-k" id="wg-k-et">Kwota wygranej</label>
+    <div class="kwota" data-jedn="zł"><input id="wg-k" name="kwota" type="text" inputmode="decimal" value="10000" /></div>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="rzecz" value="1" /> Nagroda rzeczowa (np. samochód, telewizor)</label>
+  <label class="przelacznik"><input type="checkbox" name="pozaUE" value="1" /> Wygrana spoza Unii Europejskiej i EOG</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="wg-dl"></dl>
+  <ul class="uwagi" id="wg-uwagi" hidden></ul>
+  <div class="suma"><span id="wg-suma-et">Podatek od wygranej</span><strong id="wg-wynik" data-glowny="Podatek od wygranej"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · 10%</div>
+</div></div>
+<script>
+  import { doplataNaPodatek, podatekOdWygranej, type RodzajWygranej } from '../../lib/podatek-od-wygranej';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-wyg') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const rodzaj = val('rodzaj') as RodzajWygranej, kwota = liczba(val('kwota')), rzecz = el('rzecz').checked, pozaUE = el('pozaUE').checked;
+    $('wg-k-et').textContent = rzecz ? 'Wartość nagrody (cena rynkowa)' : 'Kwota wygranej';
+    const w = podatekOdWygranej(kwota, rodzaj, !pozaUE);
+    const uwagi: string[] = [];
+    const wiersze: [string, string][] = [[rzecz ? 'Wartość nagrody' : 'Wygrana', zl(kwota)]];
+    if (w.podatek === null) {
+      wiersze.push(['Podatek', 'w PIT-36, wg skali']);
+      $('wg-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      $('wg-wynik').textContent = 'skala 12/32%'; $('wg-wynik').dataset.wartosc = 'skala 12/32%'; delete $('wg-wynik').dataset.n;
+      uwagi.push('Zryczałtowane 10% dotyczy tylko wygranych z UE i EOG. Wygraną spoza tego obszaru wykazuje się w zeznaniu rocznym jako przychód z innych źródeł – podatek według skali 12% i 32%, z odliczeniem podatku zapłaconego za granicą na zasadach umowy z danym krajem.');
+    } else {
+      if (w.zwolniona) wiersze.push(['Zwolnienie', rodzaj === 'kasyno' ? 'bez limitu' : `do ${zl(w.limit as number)}`]);
+      else wiersze.push(['Podatek 10%', `− ${zl(w.podatek)}`]);
+      if (!rzecz) wiersze.push(['Na rękę', zl(w.naReke)]);
+      $('wg-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      ustawKwote($('wg-wynik'), w.podatek);
+      if (rodzaj === 'lotto') uwagi.push(w.zwolniona ? 'Wygrane w grach liczbowych, loteriach i zakładach wzajemnych do 2280 zł jednorazowo są zwolnione z podatku.' : 'Po przekroczeniu 2280 zł podatek 10% liczy się od całej wygranej, nie od nadwyżki. Pobiera go organizator (np. Totalizator, bukmacher) przy wypłacie – nie trzeba nic wpisywać w zeznaniu.');
+      if (rodzaj === 'kasyno') uwagi.push('Wygrane w kasynie, na automatach, w karty, kości, ruletkę i bingo są zwolnione bez limitu – pod warunkiem, że gra jest prowadzona legalnie, przez podmiot z zezwoleniem w Polsce, innym kraju UE lub EOG. Wygrane u operatora bez zezwolenia nie są zwolnione – od nich należy się 10%.');
+      if (rodzaj === 'konkurs' || rodzaj === 'premiowa') uwagi.push(`Zwolnione do 2000 zł jednorazowej wartości – powyżej 10% od całości.${rodzaj === 'premiowa' ? ' Zwolnienie nie dotyczy nagród otrzymanych w związku z własną działalnością gospodarczą – te są przychodem firmy.' : ''}`);
+      if (rodzaj === 'inny') uwagi.push('Konkursy spoza mediów, nauki, kultury, sztuki, dziennikarstwa i sportu nie mają zwolnienia – 10% od pierwszej złotówki. Czy konkurs w internecie liczy się jak konkurs w mediach, bywa sporne – w razie wątpliwości organizator pobierze podatek. Nagrody w konkursach w pracy od pracodawcy to zwykle przychód ze stosunku pracy, opodatkowany według skali.');
+      if (rzecz && w.podatek) uwagi.push(`Od nagrody rzeczowej organizator nie ma z czego pobrać podatku. Dlatego zwykle dodaje nagrodę pieniężną w wysokości 1/9 wartości rzeczy – ${zl(doplataNaPodatek(kwota))} – i pobiera ją w całości na podatek (10% od ${zl(kwota + doplataNaPodatek(kwota))}). Bez takiej dopłaty może poprosić o wpłatę podatku przed wydaniem nagrody.`);
+      uwagi.push('Podatek pobiera i wpłaca organizator (płatnik), więc wygranej z UE i EOG nie wykazuje się w zeznaniu rocznym. Podatek zaokrągla się do pełnych złotych.');
+    }
+    const ul = $('wg-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

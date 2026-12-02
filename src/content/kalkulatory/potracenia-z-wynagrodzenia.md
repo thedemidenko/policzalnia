@@ -148,6 +148,8 @@ Do **świadczeń powtarzających się, które służą utrzymaniu albo są jedyn
 
 Przepis nie wymienia umów z nazwy, więc o ochronie decyduje charakter wypłat – komornikowi warto pokazać umowę i historię przelewów. **Jednorazowe zlecenie albo umowę o dzieło komornik może zająć w całości.** Ile wynosi zlecenie na rękę, policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/).
 
+Od każdej kwoty ściągniętej z pensji komornik pobiera od dłużnika opłatę 10%, minimum 200 zł – ile to w Twojej sprawie, policzysz w [kalkulatorze kosztów komorniczych](/firma/koszty-komornicze/).
+
 ## Ile komornik może zabrać z emerytury i renty?
 
 Z emerytur i rent potrąca **ZUS**, według ustawy o emeryturach i rentach z FUS. Granice liczy się od kwoty **brutto** (art. 140 ust. 7), a kwota wolna to minimum, które musi zostać **na rękę** (art. 141):

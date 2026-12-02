@@ -1,0 +1,74 @@
+<form id="k-kom" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co liczysz?</legend>
+    <label><input type="radio" name="tryb" value="egzekucja" checked /><span>opłatę od ściągniętego długu</span></label>
+    <label><input type="radio" name="tryb" value="umorzenie" /><span>umorzenie na wniosek wierzyciela</span></label>
+  </fieldset>
+  <div class="pole">
+    <label for="kk-k" id="kk-k-et">Kwota ściągnięta przez komornika</label>
+    <div class="kwota" data-jedn="zł"><input id="kk-k" name="kwota" type="text" inputmode="decimal" value="10000" aria-describedby="kk-k-pod" /></div>
+    <small id="kk-k-pod">Dług z odsetkami i kosztami procesu – tak, jak w tytule wykonawczym.</small>
+  </div>
+  <div class="pole" data-tylko="egzekucja">
+    <label for="kk-s">Jak dług został ściągnięty?</label>
+    <select id="kk-s" name="sposob">
+      <option value="miesiac">dłużnik sam wpłacił komornikowi w ciągu miesiąca od zawiadomienia</option>
+      <option value="pensja" selected>z pensji, konta, emerytury, wierzytelności albo wpłata po miesiącu</option>
+      <option value="inny">z ruchomości, nieruchomości lub w inny sposób</option>
+    </select>
+  </div>
+  <div class="pole" data-tylko="umorzenie" hidden>
+    <label for="kk-u">Kiedy i dlaczego wierzyciel wycofuje wniosek?</label>
+    <select id="kk-u" name="umorzenie">
+      <option value="przed">przed doręczeniem dłużnikowi zawiadomienia o egzekucji</option>
+      <option value="wMiesiac" selected>dłużnik spłacił lub zawarł ugodę w ciągu miesiąca od zawiadomienia</option>
+      <option value="poMiesiacu">dłużnik spłacił lub zawarł ugodę po upływie miesiąca</option>
+      <option value="rezygnacja">wierzyciel rezygnuje z innych przyczyn</option>
+    </select>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="kk-dl"></dl>
+  <ul class="uwagi" id="kk-uwagi" hidden></ul>
+  <div class="suma"><span id="kk-suma-et">Opłata egzekucyjna</span><strong id="kk-wynik" data-glowny="Opłata egzekucyjna"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · ustawa o kosztach komorniczych</div>
+</div></div>
+<script>
+  import { MIN, oplataEgzekucyjna, oplataUmorzenie, type Sposob, type Umorzenie } from '../../lib/koszty-komornicze';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-kom') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pr = (n: number) => `${(n * 100).toLocaleString('pl-PL')}%`;
+
+  const przelicz = () => {
+    const tryb = val('tryb'), kwota = liczba(val('kwota'));
+    form.querySelectorAll<HTMLElement>('[data-tylko]').forEach((x) => (x.hidden = x.dataset.tylko !== tryb));
+    $('kk-k-et').textContent = tryb === 'umorzenie' ? 'Kwota pozostała do ściągnięcia' : 'Kwota ściągnięta przez komornika';
+    const uwagi: string[] = [];
+    if (tryb === 'egzekucja') {
+      const sposob = val('sposob') as Sposob, w = oplataEgzekucyjna(kwota, sposob);
+      const minimum = w.oplata === MIN[sposob] && kwota * w.proc < MIN[sposob];
+      $('kk-dl').innerHTML = [['Ściągnięty dług', zl(kwota)], ['Stawka', minimum ? `minimum ${zl(MIN[sposob])}` : pr(w.proc)], ['Płaci', 'dłużnik'], ['Dłużnik oddaje razem', zl(w.razem)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      $('kk-suma-et').textContent = 'Opłata egzekucyjna'; $('kk-wynik').dataset.glowny = 'Opłata egzekucyjna';
+      ustawKwote($('kk-wynik'), w.oplata);
+      if (sposob === 'miesiac') uwagi.push('Opłata 3% (minimum 150 zł) dotyczy tylko kwoty, którą dłużnik sam wpłaci komornikowi – do rąk lub na jego konto – w ciągu miesiąca od doręczenia zawiadomienia o wszczęciu egzekucji. Pieniądze przelane bezpośrednio wierzycielowi nie są wyegzekwowane, ale wtedy wierzyciel umarza egzekucję, a dłużnik płaci 5% od tego, co zostało.');
+      else uwagi.push(`Komornik pobiera od dłużnika 10% ściągniętej kwoty, nie mniej niż ${zl(MIN[sposob])}${sposob === 'pensja' ? ' przy egzekucji z pensji, konta, emerytury lub wierzytelności i przy wpłacie po upływie miesiąca' : ' przy egzekucji z ruchomości, nieruchomości i innymi sposobami'}. Spłata w ciągu miesiąca od zawiadomienia obniża opłatę do 3%.`);
+      uwagi.push('Opłaty stosunkowe w jednej sprawie wynoszą od 150 do 50 000 zł. Wartość długu zaokrągla się w górę do pełnego złotego.');
+    } else {
+      const u = val('umorzenie') as Umorzenie, w = oplataUmorzenie(kwota, u);
+      $('kk-dl').innerHTML = [['Pozostało do ściągnięcia', zl(kwota)], ['Stawka', u === 'przed' ? 'stała' : w.oplata === 200 && kwota * (w.proc ?? 0) < 200 ? `minimum ${zl(200)}` : pr(w.proc ?? 0)], ['Płaci', w.placi]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      $('kk-suma-et').textContent = 'Opłata za umorzenie'; $('kk-wynik').dataset.glowny = 'Opłata za umorzenie';
+      ustawKwote($('kk-wynik'), w.oplata);
+      if (u === 'przed') uwagi.push('Gdy wierzyciel wycofa wniosek, zanim dłużnik dostanie zawiadomienie o wszczęciu egzekucji, płaci tylko 100 zł.');
+      if (u === 'wMiesiac') uwagi.push('Spłata lub porozumienie z wierzycielem w ciągu miesiąca od zawiadomienia: opłata 5% od kwoty pozostałej do ściągnięcia (minimum 200 zł) obciąża dłużnika. Wierzyciel musi to wykazać komornikowi.');
+      if (u === 'poMiesiacu') uwagi.push('Spłata lub porozumienie po upływie miesiąca od zawiadomienia: dłużnik płaci 10% kwoty pozostałej do ściągnięcia (minimum 200 zł) – tyle samo, co przy egzekucji. Spłata komornikowi zamiast wierzycielowi kosztuje tak samo.');
+      if (u === 'rezygnacja') uwagi.push('Gdy wierzyciel umarza egzekucję bez spłaty długu, płaci 5% kwoty pozostałej do ściągnięcia, minimum 200 zł. Przy oczywiście niecelowym wszczęciu egzekucji lub wskazaniu osoby, która nie jest dłużnikiem, komornik pobiera od wierzyciela 10%.');
+    }
+    uwagi.push('Do opłaty dochodzą wydatki komornika – m.in. 20 zł ryczałtu za dojazd w granicach miejscowości (gdy ponad 10 km), koszty przejazdu poza nią, ogłoszeń i biegłych, a także 50 zł za nagranie czynności, gdy wierzyciel o nie wnosi.');
+    const ul = $('kk-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

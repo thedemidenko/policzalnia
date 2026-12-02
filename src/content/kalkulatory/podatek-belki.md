@@ -78,7 +78,7 @@ Przykłady podatku od zysku z akcji i ETF:
 | 120&nbsp;000&nbsp;zł | 95&nbsp;000&nbsp;zł | 25&nbsp;000&nbsp;zł | 4750&nbsp;zł |
 | 30&nbsp;000&nbsp;zł | 34&nbsp;000&nbsp;zł | strata 4000&nbsp;zł | 0&nbsp;zł |
 
-Kosztem jest cena zakupu sprzedanych papierów (według zasady FIFO) i prowizje. Kwoty w walutach przelicza się po kursie średnim NBP z ostatniego dnia roboczego przed transakcją (art. 11a ust. 2). Gdy dochody opodatkowane 19% i według skali przekroczą razem 1 mln zł w roku, dochodzi danina solidarnościowa – 4% od nadwyżki.
+Kosztem jest cena zakupu sprzedanych papierów (według zasady FIFO) i prowizje. Kwoty w walutach przelicza się po kursie średnim NBP z ostatniego dnia roboczego przed transakcją (art. 11a ust. 2). Gdy dochody opodatkowane 19% i według skali przekroczą razem 1 mln zł w roku, dochodzi danina solidarnościowa – 4% od nadwyżki. Wygrane w Lotto, zakładach i konkursach nie są objęte podatkiem Belki – organizator pobiera od nich 10%, co pokaże [kalkulator podatku od wygranej](/oszczedzanie/podatek-od-wygranej/).
 
 ## Jak odliczyć stratę z akcji z poprzednich lat?
 

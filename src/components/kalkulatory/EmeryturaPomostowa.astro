@@ -1,0 +1,84 @@
+<form id="k-pom" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Płeć</legend>
+    <label><input type="radio" name="plec" value="m" checked /><span>mężczyzna</span></label>
+    <label><input type="radio" name="plec" value="k" /><span>kobieta</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ep-rok">Rok urodzenia</label>
+      <div class="kwota" data-jedn="r."><input id="ep-rok" name="rok" type="text" inputmode="numeric" value="1966" /></div>
+    </div>
+    <div class="pole">
+      <label for="ep-wiek">Wiek w dniu wniosku</label>
+      <div class="kwota" data-jedn="lat"><input id="ep-wiek" name="wiek" type="text" inputmode="numeric" value="60" /></div>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ep-sz">Praca w szczególnych warunkach</label>
+      <div class="kwota" data-jedn="lat"><input id="ep-sz" name="szczegolne" type="text" inputmode="decimal" value="20" aria-describedby="ep-sz-pod" /></div>
+      <small id="ep-sz-pod">Lub o szczególnym charakterze – według załączników do ustawy.</small>
+    </div>
+    <div class="pole">
+      <label for="ep-st">Staż składkowy i nieskładkowy</label>
+      <div class="kwota" data-jedn="lat"><input id="ep-st" name="staz" type="text" inputmode="decimal" value="35" /></div>
+    </div>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="po2008" value="1" checked /> Praca w szczególnych warunkach także po 31 grudnia 2008 r.</label>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ep-kp">Kapitał początkowy (zwaloryzowany)</label>
+      <div class="kwota" data-jedn="zł"><input id="ep-kp" name="kp" type="text" inputmode="decimal" value="250000" aria-describedby="ep-kp-pod" /></div>
+      <small id="ep-kp-pod">Z informacji o koncie na PUE/eZUS.</small>
+    </div>
+    <div class="pole">
+      <label for="ep-ko">Składki na koncie (zwaloryzowane)</label>
+      <div class="kwota" data-jedn="zł"><input id="ep-ko" name="konto" type="text" inputmode="decimal" value="350000" /></div>
+    </div>
+  </div>
+  <div class="pole">
+    <label for="ep-sub">Środki na subkoncie</label>
+    <div class="kwota" data-jedn="zł"><input id="ep-sub" name="subkonto" type="text" inputmode="decimal" placeholder="0" /></div>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="ofe" value="1" /> Członkostwo w OFE – składki z konta mnożone przez 19,52/12,22</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="ep-dl"></dl>
+  <ul class="uwagi" id="ep-uwagi" hidden></ul>
+  <div class="suma"><span>Emerytura pomostowa brutto</span><strong id="ep-wynik" data-glowny="Emerytura pomostowa brutto"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · tablice GUS</div>
+</div></div>
+<script>
+  import { emeryturaPomostowa } from '../../lib/emerytura-pomostowa';
+  import { MINIMALNA } from '../../lib/emerytura';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-pom') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const mies = (n: number) => `${n.toLocaleString('pl-PL', { maximumFractionDigits: 1 })} mies.`;
+
+  const przelicz = () => {
+    const kobieta = val('plec') === 'k';
+    const w = emeryturaPomostowa({
+      kobieta, wiek: liczba(val('wiek')), rokUrodzenia: liczba(val('rok')), szczegolne: liczba(val('szczegolne')), staz: liczba(val('staz')),
+      po2008: el('po2008').checked, kapitalPoczatkowy: liczba(val('kp')), konto: liczba(val('konto')), subkonto: liczba(val('subkonto')), ofe: el('ofe').checked,
+    });
+    const wiersze: [string, string][] = [['Podstawa (kapitał)', zl(w.podstawa)], ['Dzielnik – wiek 60 lat', mies(w.dzielnik)], ['Wyliczona kwota', zl(w.wyliczona)]];
+    if (w.podwyzszona) wiersze.push(['Podwyższenie do najniższej', zl(MINIMALNA)]);
+    wiersze.push(['Na rękę (ok.)', zl(w.netto)], ['Prawo do', `${w.koniecWiek}. roku życia`]);
+    $('ep-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('ep-wynik'), w.brutto);
+    const uwagi: string[] = [];
+    const brak = w.warunki.filter((x) => !x.ok);
+    uwagi.push(brak.length ? `Brakuje warunku: ${brak.map((x) => x.opis).join('; ')}. Kwota pokazuje, ile wyniosłaby emerytura pomostowa po ich spełnieniu.` : 'Warunki z art. 4 ustawy są spełnione – ZUS sprawdzi jeszcze, czy praca była wykonywana stale i w pełnym wymiarze oraz czy jest w wykazie z załączników do ustawy.');
+    uwagi.push(`Kapitał dzieli się zawsze przez średnie dalsze trwanie życia dla 60 lat, bez względu na wiek w dniu wniosku. Emerytura nie może być niższa niż najniższa emerytura – ${zl(MINIMALNA)}.`);
+    uwagi.push(`Emerytura pomostowa wygasa w dniu nabycia zwykłej emerytury, najpóźniej po ukończeniu ${kobieta ? 60 : 65} lat. Do tego czasu przysługuje ${w.lataPobierania ? `przez ok. ${w.lataPobierania} ${w.lataPobierania === 1 ? 'rok' : w.lataPobierania < 5 ? 'lata' : 'lat'}` : 'krótko'}. O zwykłą emeryturę trzeba złożyć wniosek – kapitał nie jest pomniejszany o wypłacone emerytury pomostowe.`);
+    uwagi.push('Świadczenie jest zawieszane, gdy praca u dotychczasowego pracodawcy trwa bez rozwiązania umowy albo po podjęciu pracy w szczególnych warunkach (także na zleceniu). Dorabianie powyżej 70% przeciętnego wynagrodzenia zmniejsza emeryturę pomostową, a powyżej 130% – zawiesza ją.');
+    const ul = $('ep-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

@@ -105,6 +105,10 @@ content:
             - { value: ip-box, label: IP Box }
             - { value: renta-niezdolnosc, label: Renta z tytułu niezdolności do pracy }
             - { value: podatek-nieruchomosci, label: Podatek od nieruchomości }
+            - { value: emerytura-pomostowa, label: Emerytura pomostowa }
+            - { value: podatek-od-wygranej, label: Podatek od wygranej }
+            - { value: przedawnienie, label: Przedawnienie długu }
+            - { value: koszty-komornicze, label: Koszty komornicze }
       - { name: title, label: Tytuł H1, type: string, required: true }
       - { name: nazwa_krotka, label: Nazwa krótka (menu, linki), type: string }
       - { name: meta_title, label: Meta title, type: string, required: true, description: "Kończy się „ | Policzalnia”; zamiast „:” piszemy „ - ”." }

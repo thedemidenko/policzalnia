@@ -78,6 +78,8 @@ Zasada: dochody **na skali** (12% i 32%) rozlicza się razem w jednym zeznaniu �
 - **PIT-36L, PIT-28, PIT-38, PIT-39** – składa się **dodatkowo**, osobno od PIT-37 lub PIT-36.
 - **Załącznik PIT/O** – gdy odliczasz ulgi (na dzieci, internet, IKZE, darowizny…), PIT/ZG – przy dochodach z zagranicy.
 
+Wygranych w Lotto, zakładach i konkursach z Unii Europejskiej nie wpisuje się do żadnego zeznania – 10% podatku pobiera organizator. Ile wyniesie, sprawdzisz w [kalkulatorze podatku od wygranej](/oszczedzanie/podatek-od-wygranej/).
+
 Sprawdź, co Ciebie dotyczy:
 
 ```widzet

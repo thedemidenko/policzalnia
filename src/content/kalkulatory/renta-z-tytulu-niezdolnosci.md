@@ -101,7 +101,7 @@ Warunki z art. 57 ustawy:
 - **niezdolność powstała w czasie ubezpieczenia** (lub w ciągu 18 miesięcy od jego ustania) – tego warunku nie stosuje się przy 20 latach stażu kobiety i 25 latach mężczyzny i całkowitej niezdolności,
 - **brak prawa do emerytury**.
 
-Przy niezdolności spowodowanej **wypadkiem w drodze do lub z pracy** nie trzeba mieć wymaganego stażu (art. 57a). Renta może być **stała** albo **okresowa** – na czas wskazany w decyzji (art. 59).
+Przy niezdolności spowodowanej **wypadkiem w drodze do lub z pracy** nie trzeba mieć wymaganego stażu (art. 57a). Renta może być **stała** albo **okresowa** – na czas wskazany w decyzji (art. 59). Przy zbiegu renty z emeryturą pomostową wypłaca się jedno świadczenie – wyższe lub wybrane; drugie policzysz w [kalkulatorze emerytury pomostowej](/praca/emerytura-pomostowa/).
 
 ## Skąd wziąć wskaźnik wysokości podstawy?
 

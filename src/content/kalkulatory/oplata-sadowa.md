@@ -83,6 +83,8 @@ Przykłady ponad 20 000 zł:
 
 Do 22 września 2025 r. górny limit wynosił 200 000 zł – od 23 września 2025 r. jest to **100 000 zł**. Konsument pozywający bank (np. w sprawie kredytu frankowego) płaci przy wartości ponad 20 000 zł **stałe 1000 zł** (art. 13a).
 
+Zanim złożysz pozew, sprawdź w [kalkulatorze przedawnienia](/firma/przedawnienie/), czy dług nie jest już przedawniony – od konsumenta sąd nie zasądzi przedawnionego roszczenia.
+
 ## Ile kosztuje e-sąd i postępowanie nakazowe?
 
 Pozew w **elektronicznym postępowaniu upominawczym** (e-sąd) i pozew spełniający warunki **postępowania nakazowego** (np. na podstawie weksla czy zaakceptowanego rachunku) kosztują **1/4 opłaty** (art. 19 ust. 2). To dobre rozwiązanie przy bezspornych długach. Jeśli jednak pozwany wniesie **zarzuty od nakazu zapłaty**, płaci 3/4 opłaty – konsument najwyżej 750 zł (art. 19 ust. 4) – a sprawa toczy się dalej w zwykłym trybie.
@@ -107,4 +109,4 @@ Na podstawie art. 79 sąd z urzędu zwraca:
 - **3/4 opłaty** – przy ugodzie przed mediatorem po rozpoczęciu rozprawy,
 - **połowę opłaty** – gdy pozew zostanie cofnięty przed rozpoczęciem posiedzenia, na które sprawę skierowano.
 
-Osoba, która nie może ponieść kosztów bez uszczerbku dla utrzymania siebie i rodziny, może złożyć **wniosek o zwolnienie od kosztów sądowych** z oświadczeniem o stanie rodzinnym i majątkowym. Spór o zachowek z rodziną? Najpierw policz jego wysokość w [kalkulatorze zachowku](/firma/zachowek/).
+Osoba, która nie może ponieść kosztów bez uszczerbku dla utrzymania siebie i rodziny, może złożyć **wniosek o zwolnienie od kosztów sądowych** z oświadczeniem o stanie rodzinnym i majątkowym. Spór o zachowek z rodziną? Najpierw policz jego wysokość w [kalkulatorze zachowku](/firma/zachowek/). Gdy dłużnik nie zapłaci mimo wyroku, sprawa trafia do komornika – jego opłatę pokaże [kalkulator kosztów komorniczych](/firma/koszty-komornicze/).

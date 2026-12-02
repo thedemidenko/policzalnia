@@ -160,4 +160,4 @@ Dlatego przy działalności szczególnie warto oszczędzać samodzielnie – np.
 - **Nie rezygnuj z [PPK](/oszczedzanie/ppk/)** – pracodawca i państwo dokładają pieniądze do Twoich wpłat.
 - **Sprawdź stan konta w eZUS** – upewnij się, że ZUS ma wszystkie okresy pracy i kapitał początkowy.
 
-Jeśli choroba nie pozwala pracować do wieku emerytalnego, ZUS może przyznać rentę z tytułu niezdolności do pracy – jej wysokość policzysz w [kalkulatorze renty](/praca/renta-z-tytulu-niezdolnosci/).
+Jeśli choroba nie pozwala pracować do wieku emerytalnego, ZUS może przyznać rentę z tytułu niezdolności do pracy – jej wysokość policzysz w [kalkulatorze renty](/praca/renta-z-tytulu-niezdolnosci/). Osoby z co najmniej 15 latami pracy w szczególnych warunkach lub o szczególnym charakterze mogą wcześniej, od 55 lat (kobiety) albo 60 lat (mężczyźni), przejść na [emeryturę pomostową](/praca/emerytura-pomostowa/).

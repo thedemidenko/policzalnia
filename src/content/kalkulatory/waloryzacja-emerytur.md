@@ -77,6 +77,8 @@ Przykładowe emerytury przy wskaźniku 103,48%:
 | 4000 zł | 4139,20 zł | 139,20 zł | 3569,67 zł |
 | 5000 zł | 5174,00 zł | 174,00 zł | 4387,34 zł |
 
+Tym samym wskaźnikiem waloryzuje się renty z tytułu niezdolności do pracy i [emerytury pomostowe](/praca/emerytura-pomostowa/).
+
 ## Ile wyniesie 13. emerytura w 2027 roku?
 
 13\. emerytura to **kwota najniższej emerytury obowiązującej od 1 marca** – w 2027 r. ok. 2047–2057 zł brutto, zależnie od wskaźnika. Przysługuje każdemu, kto 31 marca ma prawo do emerytury lub renty (także renty rodzinnej, socjalnej, świadczenia przedemerytalnego). ZUS wypłaca ją **z urzędu w kwietniu**, razem z emeryturą. Przy wielu świadczeniach przysługuje jedna 13. emerytura. Wszystko o 13. emeryturze – kto dostanie, renta rodzinna, podatek – w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).

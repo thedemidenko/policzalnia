@@ -89,6 +89,8 @@ Przykładowe kwoty podatku:
 | 300 000 zł | 17 855 zł | 31 927 zł | 57 620 zł |
 | 500 000 zł | 31 855 zł | 55 927 zł | 97 620 zł |
 
+Wygrana w grze lub konkursie nie jest darowizną – od niej pobiera się 10% podatku dochodowego, co policzysz w [kalkulatorze podatku od wygranej](/oszczedzanie/podatek-od-wygranej/). Darowiznę z wygranych pieniędzy rozlicza się już według zasad z tej strony.
+
 ## Jak działa zasada 5 lat?
 
 Kwota wolna nie odnawia się z każdą darowizną. Jeśli od tej samej osoby otrzymujesz kilka darowizn, do wartości ostatniej dolicza się wszystkie otrzymane w tym samym roku i w 5 latach wcześniej (art. 9 ust. 2). Kwotę wolną odejmuje się raz – od sumy – a od wyliczonego podatku odejmuje się podatek zapłacony wcześniej.

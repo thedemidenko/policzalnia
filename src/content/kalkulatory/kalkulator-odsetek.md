@@ -154,7 +154,7 @@ Możesz wydrukować wynik kalkulatora albo zapisać go jako PDF i dołączyć do
 
 ## Jak żądać odsetek w sądzie?
 
-W pozwie nie trzeba podawać wyliczonej kwoty odsetek (opłata od pozwu zależy od kwoty głównej – policzysz ją w [kalkulatorze opłaty sądowej](/firma/oplata-sadowa/)). Wystarczy żądanie zapłaty należności „wraz z odsetkami ustawowymi za opóźnienie od dnia [pierwszy dzień opóźnienia] do dnia zapłaty” – w transakcjach handlowych „z odsetkami ustawowymi za opóźnienie w transakcjach handlowych”. Sąd zasądzi odsetki aż do dnia faktycznej spłaty, a komornik wyliczy ich wysokość. Kalkulator przyda się wtedy, gdy chcesz wcześniej sprawdzić wartość roszczenia albo wezwać dłużnika do zapłaty przed sprawą.
+W pozwie nie trzeba podawać wyliczonej kwoty odsetek (opłata od pozwu zależy od kwoty głównej – policzysz ją w [kalkulatorze opłaty sądowej](/firma/oplata-sadowa/)). Wystarczy żądanie zapłaty należności „wraz z odsetkami ustawowymi za opóźnienie od dnia [pierwszy dzień opóźnienia] do dnia zapłaty” – w transakcjach handlowych „z odsetkami ustawowymi za opóźnienie w transakcjach handlowych”. Sąd zasądzi odsetki aż do dnia faktycznej spłaty, a komornik wyliczy ich wysokość. Kalkulator przyda się wtedy, gdy chcesz wcześniej sprawdzić wartość roszczenia albo wezwać dłużnika do zapłaty przed sprawą. Samo wezwanie nie przerywa biegu przedawnienia – ile czasu zostało na pozew, pokaże [kalkulator przedawnienia](/firma/przedawnienie/).
 
 ## Na co uważać przy liczeniu odsetek?
 
