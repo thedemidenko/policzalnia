@@ -114,6 +114,7 @@ Ze zwolnienia nie mogą korzystać – bez względu na obroty – m.in. prawnicy
 ## Co jeszcze warto wiedzieć o VAT w firmie?
 
 - **KSeF** – od 2026 r. faktury dla firm wystawia się w Krajowym Systemie e-Faktur: najwięksi podatnicy od 1 lutego, pozostali od 1 kwietnia 2026 r. Najmniejsi (sprzedaż do 10 000 zł miesięcznie) mają czas do końca 2026 r.
+- **Kasa fiskalna** – przy sprzedaży dla osób prywatnych powyżej 20 000 zł rocznie, a w niektórych branżach od pierwszej sprzedaży; zasady i ulgę 700 zł opisujemy w poradniku [kasa fiskalna 2027](/poradniki/kasa-fiskalna/).
 - **Podzielona płatność (MPP)** – obowiązkowa przy fakturach powyżej 15 000 zł brutto na towary i usługi z załącznika nr 15 (np. elektronika, paliwa, usługi budowlane). Faktura musi mieć wtedy dopisek „mechanizm podzielonej płatności”.
 - **Odliczenie VAT od samochodu** – przy aucie osobowym używanym także prywatnie odliczysz 50% VAT od zakupu, leasingu i paliwa.
 - **Termin zapłaty VAT** – do 25. dnia miesiąca po okresie rozliczeniowym. Spóźnisz się – zapłacisz odsetki, które policzysz w [kalkulatorze odsetek podatkowych](/firma/odsetki-podatkowe/).

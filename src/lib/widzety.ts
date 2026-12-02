@@ -2004,6 +2004,37 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // kasa fiskalna 2027: limit 20 000 zł (proporcjonalny przy starcie), od kiedy kasa, czynności obowiązkowe, ulga 700 zł
+  'kasa-fiskalna': async () => {
+    const { odKiedyKasa, ulgaNaKase } = await import('./kasa-fiskalna');
+    return (el) => {
+      const M = ['', 'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const MW = ['', 'styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
+      el.innerHTML = `<h3>Czy potrzebujesz kasy fiskalnej w 2027 roku?</h3>
+        <label>Rodzaj sprzedaży<select data-i="r"><option value="z">zwykła sprzedaż towarów lub usług</option><option value="o">z listy „zawsze z kasą” (np. fryzjer, gastronomia, naprawa aut, elektronika)</option><option value="p">tylko usługi, wszystkie płatności przelewem</option></select></label>
+        <label>Sprzedaż dla osób prywatnych w 2027 r. (netto) <output data-o="s"></output><input type="range" min="0" max="120000" step="1000" value="30000" data-i="s"></label>
+        <label>Start sprzedaży<select data-i="m"><option value="1">prowadzę cały rok</option>${[2,3,4,5,6,7,8,9,10,11,12].map((m) => `<option value="${m}">od ${M[m]} 2027 r.</option>`).join('')}</select></label>
+        <label>Cena kasy netto <output data-o="c"></output><input type="range" min="300" max="3000" step="50" value="1200" data-i="c"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const r = i('r').value, s = +i('s').value, m = +i('m').value, c = +i('c').value;
+        o('s').textContent = zl(s); o('c').textContent = zl(c);
+        const ulga = ulgaNaKase(c);
+        const uw = `Ulga na zakup kasy: ${zl(ulga)} (90% ceny netto, najwyżej 700 zł) – jeśli kupisz ją najpóźniej 6 miesięcy od rozpoczęcia ewidencji.`;
+        if (r === 'o') { o('werdykt').textContent = `Kasa od pierwszej sprzedaży${m > 1 ? ` (od ${M[m]})` : ''}`; o('opis').textContent = `Ta czynność jest wyłączona ze zwolnień – kasa jest potrzebna niezależnie od obrotów. ${uw}`; return; }
+        if (r === 'p') { o('werdykt').textContent = 'Kasa niepotrzebna'; o('opis').textContent = 'Usługi dla osób prywatnych są zwolnione z kasy, gdy cała zapłata wpływa na rachunek bankowy, a z dokumentów wynika, za jaką usługę (poz. 42 załącznika). Usługa opłacona gotówką nie korzysta z tego zwolnienia – wtedy liczy się limit 20 000 zł.'; return; }
+        const k = odKiedyKasa(s, m);
+        if (k.od === null && k.miesiacPrzekroczenia === null) { o('werdykt').textContent = 'Kasa niepotrzebna w 2027 r.'; o('opis').textContent = `Sprzedaż mieści się w limicie ${zl(k.limit)}${m > 1 ? ' (20 000 zł w proporcji do miesięcy działalności)' : ''}. Pilnuj limitu na bieżąco – po przekroczeniu masz 2 miesiące na kasę.`; return; }
+        o('werdykt').textContent = `Kasa od 1 ${M[k.od!]} ${(k as { rok?: number }).rok ?? 2027} r.`;
+        o('opis').textContent = `Przy równej sprzedaży limit ${zl(k.limit)} przekroczysz w ${MW[k.miesiacPrzekroczenia!]}. Zwolnienie traci moc po upływie 2 kolejnych miesięcy. ${uw}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

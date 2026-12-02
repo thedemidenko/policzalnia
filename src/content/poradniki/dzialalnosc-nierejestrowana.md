@@ -140,7 +140,7 @@ Druga strona medalu: taka działalność **nie daje ubezpieczenia**. Nie ma z ni
 
 **Faktury.** Przy sprzedaży zwolnionej z VAT faktura nie jest obowiązkowa – trzeba ją wystawić na **żądanie klienta** (art. 106b ust. 3). Od 1 stycznia 2027 r. faktury dla firm wystawia się wyłącznie w **KSeF** – kończy się wyjątek dla podatników ze sprzedażą do 10 000 zł miesięcznie. Do KSeF potrzebny jest NIP. Faktury dla osób prywatnych nie muszą trafiać do KSeF. Szczegóły KSeF – w poradniku [KSeF od 1 stycznia 2027](/poradniki/ksef-2027/).
 
-**Kasa fiskalna.** Sprzedaż dla osób prywatnych jest zwolniona z kasy, dopóki w roku nie przekroczy **20 000 zł** (rozporządzenie obowiązuje do końca 2027 r.). Bez względu na kwotę kasę trzeba mieć m.in. przy:
+**[Kasa fiskalna](/poradniki/kasa-fiskalna/).** Sprzedaż dla osób prywatnych jest zwolniona z kasy, dopóki w roku nie przekroczy **20 000 zł** (rozporządzenie obowiązuje do końca 2027 r.). Bez względu na kwotę kasę trzeba mieć m.in. przy:
 
 - usługach fryzjerskich, kosmetycznych i kosmetologicznych,
 - naprawie samochodów, wymianie opon, myciu aut,
