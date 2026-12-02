@@ -99,6 +99,10 @@ Progi liczy się od przeciętnego wynagrodzenia z poprzedniego kwartału – ZUS
 
 ![Mężczyzna na wózku pracuje przy laptopie – dorabianie do renty socjalnej](../../assets/poradniki/renta-socjalna/praca.jpg)
 
+## Czy rentę socjalną można łączyć ze świadczeniem wspierającym?
+
+Tak. Osoba z decyzją o poziomie potrzeby wsparcia (co najmniej 70 punktów) może pobierać z ZUS także świadczenie wspierające – od 40% do 220% renty socjalnej, bez kryterium dochodowego. Ile wyniesie przy Twojej punktacji, sprawdzisz w [kalkulatorze świadczenia wspierającego](/praca/swiadczenie-wspierajace/).
+
 ## Czy rentę socjalną można łączyć z rentą rodzinną?
 
 Tak – ale łączna kwota renty rodzinnej i socjalnej nie może przekroczyć **300% najniższej renty** z tytułu całkowitej niezdolności do pracy (art. 9). Renta socjalna jest obniżana tak, by zmieścić się w tym limicie (nie mniej niż do 10% najniższej renty). Jeśli sama renta rodzinna przekracza 300% najniższej renty, renta socjalna nie przysługuje. Jak liczy się rentę rodzinną, wyjaśniamy w poradniku [renta rodzinna 2027](/poradniki/renta-rodzinna/).

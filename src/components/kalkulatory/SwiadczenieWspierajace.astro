@@ -1,0 +1,64 @@
+---
+import { RENTA_SOCJALNA } from '../../lib/swiadczenie-wspierajace';
+const rok = new Date().getFullYear();
+const domRok = new Date().getMonth() === 11 ? rok + 1 : rok;
+---
+<form id="k-swsp" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="sw-p">Punkty w decyzji o poziomie potrzeby wsparcia</label>
+    <div class="kwota" data-jedn="pkt"><input id="sw-p" name="punkty" type="text" inputmode="numeric" value="85" aria-describedby="sw-p-pod" /></div>
+    <small id="sw-p-pod">Decyzję wydaje wojewódzki zespół do spraw orzekania o niepełnosprawności (WZON) – od 70 do 100 punktów.</small>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="pielegnacyjne" value="1" /> Mój opiekun pobiera świadczenie pielęgnacyjne przyznane przed 2024 r.</label>
+  <details class="wplaty">
+    <summary>Pierwszy, niepełny miesiąc</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="sw-d">Za ile dni</label>
+        <div class="kwota" data-jedn="dni"><input id="sw-d" name="dni" type="text" inputmode="numeric" placeholder="cały" /></div>
+      </div>
+      <div class="pole">
+        <label for="sw-dm">Dni w miesiącu</label>
+        <select id="sw-dm" name="dniMiesiaca"><option>31</option><option>30</option><option>29</option><option>28</option></select>
+      </div>
+    </div>
+  </details>
+  <input type="hidden" name="rok" value={String(domRok)} />
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="sw-dl"></dl>
+  <ul class="uwagi" id="sw-uwagi" hidden></ul>
+  <div class="suma"><span>Świadczenie miesięcznie</span><strong id="sw-wynik" data-glowny="Świadczenie miesięcznie"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · renta socjalna {RENTA_SOCJALNA.toLocaleString('pl-PL')} zł</div>
+</div></div>
+<script>
+  import { kwotaWspierajace, nastepnyProg, procentWspierajace, RENTA_SOCJALNA, SWIADCZENIE_PIELEGNACYJNE, zaCzescMiesiaca } from '../../lib/swiadczenie-wspierajace';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-swsp') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const pkt = Math.round(liczba(val('punkty'))), pr = procentWspierajace(pkt), kwota = kwotaWspierajace(pkt);
+    const wiersze: [string, string][] = [['Punkty', String(pkt)], ['Procent renty', pr ? `${Math.round(pr * 100)}%` : '–'], ['Rocznie', zl(kwota * 12)]];
+    const dni = liczba(val('dni'));
+    if (kwota && dni > 0) wiersze.push([`Za ${dni} dni`, zl(zaCzescMiesiaca(kwota, Math.min(dni, +val('dniMiesiaca')), +val('dniMiesiaca')))]);
+    const n = nastepnyProg(pkt);
+    if (n && pkt >= 70) wiersze.push([`Od ${n.punkty} pkt`, zl(n.kwota)]);
+    $('sw-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('sw-wynik'), kwota);
+
+    const uwagi: string[] = [];
+    if (pkt < 70) uwagi.push('Świadczenie przysługuje od 70 punktów w decyzji o poziomie potrzeby wsparcia. Przy niższym wyniku możesz ubiegać się o rentę socjalną, zasiłek pielęgnacyjny lub dodatek pielęgnacyjny.');
+    else uwagi.push(`Kwota to ${Math.round(pr * 100)}% renty socjalnej (${zl(RENTA_SOCJALNA)}), zaokrąglona w górę do pełnego złotego. Rośnie 1 marca razem z waloryzacją rent.`);
+    if ((form.elements.namedItem('pielegnacyjne') as HTMLInputElement).checked && kwota) {
+      const pl = SWIADCZENIE_PIELEGNACYJNE[+val('rok')] ?? SWIADCZENIE_PIELEGNACYJNE[2027];
+      uwagi.push(`Jeśli dostaniesz świadczenie wspierające, opiekun straci świadczenie pielęgnacyjne (${zl(pl)} w ${val('rok')} r.) – nie można pobierać obu. Przy ${pkt} pkt ${kwota > pl ? `wspierające jest wyższe o ${zl(kwota - pl)}` : `pielęgnacyjne jest wyższe o ${zl(pl - kwota)} – wniosek o wspierające może się nie opłacać`}.`);
+    }
+    uwagi.push('Świadczenie jest wolne od podatku, nie zależy od dochodu i można je łączyć z pracą, rentą socjalną czy emeryturą. Wypłaca je ZUS; wniosek składa się elektronicznie (PUE ZUS, bank, portal Emp@tia) po uzyskaniu decyzji WZON.');
+    const ul = $('sw-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

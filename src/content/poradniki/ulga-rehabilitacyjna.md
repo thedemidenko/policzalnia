@@ -58,6 +58,8 @@ Z ulgi (art. 26 ust. 1 pkt 6 ustawy o PIT) korzysta **osoba z niepełnosprawnoś
 
 Ulga przysługuje też **podatnikowi, który ma taką osobę na utrzymaniu** (art. 26 ust. 7e) – jeśli jest ona z nim albo z jego małżonkiem w **I grupie podatkowej** (dzieci, rodzice, małżonek, rodzeństwo, teściowie, zięć, synowa…) albo to dziecko przyjęte na wychowanie, a jej **roczny dochód nie przekracza 12-krotności renty socjalnej** z grudnia. W 2026 r. to **23 741,88 zł** (12 × 1978,49 zł). Do tego dochodu nie wlicza się m.in. zasiłku pielęgnacyjnego, 13. i 14. emerytury ani alimentów na dzieci. Rodzic dziecka z orzeczeniem może niezależnie od ulgi dostać z gminy [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/) – 3488 zł miesięcznie w 2027 r.
 
+Ulga przysługuje niezależnie od innych świadczeń – np. od [świadczenia wspierającego](/praca/swiadczenie-wspierajace/), które samo jest wolne od podatku.
+
 ## Co można odliczyć w uldze rehabilitacyjnej?
 
 **Ryczałtowo, bez rachunków** (art. 26 ust. 7a pkt 7, 8, 14 i ust. 7c):
