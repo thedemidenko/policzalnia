@@ -81,6 +81,8 @@ nazwa: etat-na-b2b
 
 Dokładne porównanie z Twoimi kosztami, dniami urlopu, chorobową i składką emerytalną zrobisz w [kalkulatorze B2B](/firma/kalkulator-b2b/). Wybór między ryczałtem a liniowym wyjaśniamy w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
 
+Programiści, którzy tworzą oprogramowanie w ramach prac badawczo-rozwojowych, mogą na B2B (liniowy lub skala) obniżyć podatek do 5% dzięki IP Box – oszczędność policzysz w [kalkulatorze IP Box](/firma/ip-box/).
+
 ## Co jeśli przechodzisz na B2B u tego samego pracodawcy?
 
 To najczęstszy scenariusz – i najbardziej ograniczony. Jeśli na B2B wykonujesz dla byłego pracodawcy te same czynności co na etacie, przepisy odbierają kilka preferencji: Jak to wygląda od strony firmy – ile naprawdę kosztuje etat w porównaniu z B2B – pokazujemy w poradniku [koszt pracownika 2027](/poradniki/koszt-pracownika/).

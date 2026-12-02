@@ -17,6 +17,9 @@ export interface DaneNieruchomosci {
   grunt: number;
   /** inne budynki: garaż wolnostojący, budynek gospodarczy, domek letniskowy (m²) */
   inne?: number;
+  /** grunt i budynki (części) zajęte na działalność gospodarczą (m²) */
+  gruntFirma?: number;
+  budynekFirma?: number;
   /** stawki gminy – domyślnie maksymalne */
   stawki?: Partial<(typeof STAWKI_MAX)[2027]>;
 }
@@ -27,8 +30,9 @@ export function podatekNieruchomosci(x: DaneNieruchomosci) {
   const budynki = pow * s.mieszkalne;
   const grunt = Math.max(0, x.grunt) * s.gruntPozostaly;
   const inne = Math.max(0, x.inne ?? 0) * s.budynekInny;
-  const razem = Math.round(budynki + grunt + inne);
+  const firma = Math.max(0, x.gruntFirma ?? 0) * s.gruntFirma + Math.max(0, x.budynekFirma ?? 0) * s.budynekFirma;
+  const razem = Math.round(budynki + grunt + inne + firma);
   const jednorazowo = razem <= 100;
   const rata = jednorazowo ? razem : Math.round((razem / 4) * 100) / 100;
-  return { powierzchnia: pow, budynki: Math.round(budynki * 100) / 100, grunt: Math.round(grunt * 100) / 100, inne: Math.round(inne * 100) / 100, razem, jednorazowo, rata };
+  return { powierzchnia: pow, budynki: Math.round(budynki * 100) / 100, grunt: Math.round(grunt * 100) / 100, inne: Math.round(inne * 100) / 100, firma: Math.round(firma * 100) / 100, razem, jednorazowo, rata };
 }

@@ -131,6 +131,6 @@ Tej taksy można uniknąć: **oświadczenie właściciela o ustanowieniu hipotek
 - **Pośrednik** – zwykle 1,5–3% ceny + 23% VAT; przy 600 000 zł i 2,5% to 18 450 zł.
 - **Opłaty sądowe za księgę wieczystą** – 200 zł za wpis własności, 100 zł za założenie nowej księgi (rynek pierwotny); notariusz pobiera je razem z taksą.
 - **Wypisy aktu** – dla Ciebie, sprzedającego i banku; przy 8 stronach 96 zł + VAT za wypis.
-- **Podatek od nieruchomości** i opłaty dla wspólnoty – płacisz już jako właściciel; stawki opisujemy w poradniku [podatek od nieruchomości](/poradniki/podatek-od-nieruchomosci/).
+- **Podatek od nieruchomości** i opłaty dla wspólnoty – płacisz już jako właściciel; stawki opisujemy w poradniku [podatek od nieruchomości](/poradniki/podatek-od-nieruchomosci/), a kwotę policzy [kalkulator podatku od nieruchomości](/kredyty/podatek-od-nieruchomosci/).
 
 Jeśli kiedyś sprzedasz mieszkanie przed upływem 5 lat od końca roku zakupu, koszty notarialne i PCC obniżą podatek – szczegóły w [kalkulatorze podatku od sprzedaży mieszkania](/firma/podatek-od-sprzedazy-mieszkania/).

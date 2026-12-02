@@ -1,0 +1,102 @@
+<form id="k-zach" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Czy zmarły zostawił małżonka?</legend>
+    <label><input type="radio" name="malzonek" value="1" checked /><span>tak</span></label>
+    <label><input type="radio" name="malzonek" value="0" /><span>nie</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="za-d">Żyjące dzieci</label>
+      <div class="kwota" data-jedn="os."><input id="za-d" name="dzieci" type="text" inputmode="numeric" value="2" /></div>
+    </div>
+    <div class="pole">
+      <label for="za-w">Wnuki po zmarłych dzieciach</label>
+      <input id="za-w" name="wnuki" type="text" placeholder="np. 2, 1" aria-describedby="za-w-pod" />
+      <small id="za-w-pod">Liczba wnuków po każdym zmarłym dziecku, po przecinku.</small>
+    </div>
+  </div>
+  <div class="pole-para" data-bez-dzieci hidden>
+    <div class="pole">
+      <label for="za-r">Żyjący rodzice</label>
+      <select id="za-r" name="rodzice"><option value="2">dwoje</option><option value="1">jedno</option><option value="0">żadne</option></select>
+    </div>
+    <div class="pole">
+      <label for="za-rz">Rodzeństwo</label>
+      <div class="kwota" data-jedn="os."><input id="za-rz" name="rodzenstwo" type="text" inputmode="numeric" placeholder="0" /></div>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="za-s">Wartość spadku</label>
+      <div class="kwota" data-jedn="zł"><input id="za-s" name="spadek" type="text" inputmode="decimal" value="600000" aria-describedby="za-s-pod" /></div>
+      <small id="za-s-pod">Majątek minus długi zmarłego.</small>
+    </div>
+    <div class="pole">
+      <label for="za-dar">Darowizny do doliczenia</label>
+      <div class="kwota" data-jedn="zł"><input id="za-dar" name="darowizny" type="text" inputmode="decimal" placeholder="0" aria-describedby="za-dar-pod" /></div>
+      <small id="za-dar-pod">Np. mieszkanie podarowane jednemu z dzieci.</small>
+    </div>
+  </div>
+  <details class="wplaty" open>
+    <summary>Twój zachowek</summary>
+    <div class="pole">
+      <label for="za-kto">Kim jesteś</label>
+      <select id="za-kto" name="kto"></select>
+    </div>
+    <label class="przelacznik"><input type="checkbox" name="dwieTrzecie" value="1" /> Jestem małoletni (zstępny) albo trwale niezdolny do pracy – 2/3 zamiast 1/2</label>
+    <div class="pole">
+      <label for="za-ot">Co już dostałeś od zmarłego</label>
+      <div class="kwota" data-jedn="zł"><input id="za-ot" name="otrzymal" type="text" inputmode="decimal" placeholder="0" aria-describedby="za-ot-pod" /></div>
+      <small id="za-ot-pod">Darowizny, zapis windykacyjny, część spadku z testamentu.</small>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="za-dl"></dl>
+  <ul class="uwagi" id="za-uwagi" hidden></ul>
+  <div class="suma"><span>Zachowek do zapłaty</span><strong id="za-wynik" data-glowny="Zachowek do zapłaty"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · KC art. 931–1000</div>
+</div></div>
+<details class="rozbicie" open>
+  <summary>Kto dziedziczy z ustawy</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Osoba</th><th>Udział</th><th>Kwota</th><th>Zachowek</th></tr></thead>
+    <tbody id="za-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { dziedziczenie, ulamekTekst, zachowek } from '../../lib/zachowek';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-zach') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const wnuki = val('wnuki').split(/[,; ]+/).map((x) => parseInt(x, 10)).filter((x) => x > 0);
+    const dzieci = Math.max(0, Math.floor(liczba(val('dzieci'))));
+    const bez = dzieci === 0 && !wnuki.length;
+    (form.querySelector('[data-bez-dzieci]') as HTMLElement).hidden = !bez;
+    const r = dziedziczenie({ malzonek: val('malzonek') === '1', dzieci, wnukiPoZmarlych: wnuki, rodzice: +val('rodzice'), rodzenstwo: Math.floor(liczba(val('rodzenstwo'))) });
+    const spadek = liczba(val('spadek')), dar = liczba(val('darowizny'));
+    const sel = form.elements.namedItem('kto') as HTMLSelectElement;
+    const poprz = sel.value;
+    const upr = r.spadkobiercy.filter((s) => s.zachowekUprawniony);
+    sel.innerHTML = upr.map((s) => `<option${s.kto === poprz ? ' selected' : ''}>${s.kto}</option>`).join('') || '<option>–</option>';
+    $('za-tab').innerHTML = r.spadkobiercy.map((s) => `<tr><td>${s.kto}</td><td>${ulamekTekst(s.udzial)}</td><td>${zl(Math.round(spadek * s.udzial * 100) / 100)}</td><td>${s.zachowekUprawniony ? zl(zachowek({ spadek, darowizny: dar, udzial: s.udzial }).nalezny) : 'nie przysługuje'}</td></tr>`).join('') || '<tr><td colspan="4">–</td></tr>';
+    const ja = upr.find((s) => s.kto === sel.value) ?? upr[0];
+    const uwagi: string[] = [];
+    if (r.uwaga) uwagi.push(r.uwaga);
+    if (ja) {
+      const w = zachowek({ spadek, darowizny: dar, udzial: ja.udzial, dwieTrzecie: (form.elements.namedItem('dwieTrzecie') as HTMLInputElement).checked, otrzymal: liczba(val('otrzymal')) });
+      $('za-dl').innerHTML = [['Udział ustawowy', ulamekTekst(ja.udzial)], ['Podstawa', zl(w.substrat)], ['Ułamek zachowku', w.ulamek > 0.6 ? '2/3' : '1/2'], ['Należny zachowek', zl(w.nalezny)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      ustawKwote($('za-wynik'), w.doZaplaty);
+      uwagi.push('Zachowek należy się zstępnym, małżonkowi i rodzicom, którzy dziedziczyliby z ustawy – gdy testament lub darowizny ich pominęły. Rodzeństwu nie przysługuje.');
+      if (dar) uwagi.push('Do podstawy dolicza się darowizny zmarłego – z wyjątkiem drobnych i tych sprzed ponad 10 lat na rzecz osób, które nie są spadkobiercami ani uprawnionymi do zachowku. Wartość liczy się według stanu z chwili darowizny i cen z chwili ustalania zachowku.');
+      uwagi.push('Roszczenie przedawnia się po 5 latach od ogłoszenia testamentu (wobec obdarowanych – od otwarcia spadku). Kwoty to szacunek – w sporze wartości ustala sąd.');
+    } else { $('za-dl').innerHTML = ''; ustawKwote($('za-wynik'), 0); }
+    const ul = $('za-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

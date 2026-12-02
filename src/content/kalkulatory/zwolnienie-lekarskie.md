@@ -92,7 +92,7 @@ Limit 14 dni dotyczy pracownika od roku następującego po roku, w którym skoń
 ## Kiedy nie dostaniesz pieniędzy za L4?
 
 - **Przed upływem okresu wyczekiwania** – 30 dni ubezpieczenia na umowie o pracę, 90 dni przy dobrowolnym chorobowym (zlecenie, JDG). Wyjątki: wypadek w drodze do lub z pracy, absolwenci zgłoszeni do ubezpieczenia w ciągu 90 dni od ukończenia nauki, osoby z co najmniej 10-letnim wcześniejszym ubezpieczeniem obowiązkowym.
-- **Po wyczerpaniu okresu zasiłkowego** – 182 dni (270 w ciąży i przy gruźlicy).
+- **Po wyczerpaniu okresu zasiłkowego** – 182 dni (270 w ciąży i przy gruźlicy). Potem można ubiegać się o świadczenie rehabilitacyjne albo [rentę z tytułu niezdolności do pracy](/praca/renta-z-tytulu-niezdolnosci/).
 - **Za pracę zarobkową albo aktywność niezgodną z celem zwolnienia** – traci się zasiłek za całe zwolnienie. Od 13 kwietnia 2026 r. przepisy wprost dopuszczają zwykłe czynności dnia codziennego i incydentalne sprawy wymagane ważnymi okolicznościami (polecenie szefa się do nich nie zalicza).
 - **W JDG przy zaległościach w ZUS** powyżej 1% płacy minimalnej – do czasu spłaty (prawo przedawnia się po 6 miesiącach).
 - **Za czas urlopu bezpłatnego i wychowawczego.**

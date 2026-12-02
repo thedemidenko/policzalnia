@@ -19,3 +19,9 @@ describe('podatek od nieruchomości 2027', () => {
     expect(podatekNieruchomosci({ mieszkalne: 100, grunt: 0, stawki: { mieszkalne: 1 } }).razem).toBe(100);
   });
 });
+
+describe('część firmowa', () => {
+  it('dom 120 m² + gabinet 20 m² na firmę, działka 800 m² – 1525 zł', () => {
+    expect(podatekNieruchomosci({ mieszkalne: 120, budynekFirma: 20, grunt: 800 }).razem).toBe(1525);
+  });
+});

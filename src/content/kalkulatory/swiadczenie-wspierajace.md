@@ -102,3 +102,5 @@ Porównując, weź pod uwagę, że świadczenie pielęgnacyjne dostaje opiekun (
 ## Jakie inne wsparcie przysługuje?
 
 Świadczenie wspierające można łączyć z innymi świadczeniami. Emeryt lub rencista po 75. roku życia albo z orzeczeniem o niezdolności do samodzielnej egzystencji dostaje z ZUS [dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/), a wydatki na rehabilitację, leki czy dojazdy można odliczyć w [uldze rehabilitacyjnej](/poradniki/ulga-rehabilitacyjna/). Świadczenia nie zajmie komornik – jest na liście świadczeń wolnych od egzekucji (więcej przy [kalkulatorze potrąceń](/praca/potracenia-z-wynagrodzenia/)).
+
+Świadczenie wspierające można pobierać razem z rentą z tytułu niezdolności do pracy – ile wyniesie renta przy Twoim stażu, policzysz w [kalkulatorze renty](/praca/renta-z-tytulu-niezdolnosci/).

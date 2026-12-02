@@ -100,6 +100,11 @@ content:
             - { value: podatek-belki, label: Podatek Belki – PIT-38 }
             - { value: estonski-cit, label: Estoński CIT czy JDG }
             - { value: swiadczenie-wspierajace, label: Świadczenie wspierające }
+            - { value: zachowek, label: Zachowek i dziedziczenie ustawowe }
+            - { value: oplata-sadowa, label: Opłata sądowa od pozwu }
+            - { value: ip-box, label: IP Box }
+            - { value: renta-niezdolnosc, label: Renta z tytułu niezdolności do pracy }
+            - { value: podatek-nieruchomosci, label: Podatek od nieruchomości }
       - { name: title, label: Tytuł H1, type: string, required: true }
       - { name: nazwa_krotka, label: Nazwa krótka (menu, linki), type: string }
       - { name: meta_title, label: Meta title, type: string, required: true, description: "Kończy się „ | Policzalnia”; zamiast „:” piszemy „ - ”." }

@@ -87,6 +87,8 @@ Przy domu zwykle więcej kosztuje **działka niż budynek**, a garaż wolnostoj�
 nazwa: podatek-nieruchomosci
 ```
 
+Z garażem, częścią firmową i stawkami Twojej gminy policzysz podatek w [kalkulatorze podatku od nieruchomości](/kredyty/podatek-od-nieruchomosci/).
+
 ![Bloki mieszkalne – podatek od mieszkania i udziału w gruncie](../../assets/poradniki/podatek-od-nieruchomosci/blok.jpg)
 
 ## Co wlicza się do powierzchni użytkowej?

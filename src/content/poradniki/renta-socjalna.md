@@ -62,6 +62,8 @@ Całkowitą niezdolność do pracy orzeka **lekarz orzecznik ZUS**. Gdy jest trw
 
 Renta socjalna **nie przysługuje** (art. 7), gdy ktoś ma prawo do **emerytury, renty z tytułu niezdolności do pracy**, renty inwalidzkiej, świadczenia lub zasiłku przedemerytalnego albo jest właścicielem gospodarstwa rolnego powyżej 5 ha przeliczeniowych.
 
+Kto pracował i opłacał składki, a niezdolność do pracy powstała później, może dostać z ZUS rentę z tytułu niezdolności do pracy – jej wysokość pokaże [kalkulator renty](/praca/renta-z-tytulu-niezdolnosci/).
+
 ## Ile wynosi renta socjalna w 2027 roku?
 
 Renta socjalna to **100% najniższej renty z tytułu całkowitej niezdolności do pracy** (art. 6) – rośnie więc z każdą marcową waloryzacją, z urzędu:

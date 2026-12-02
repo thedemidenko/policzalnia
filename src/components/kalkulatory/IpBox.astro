@@ -1,0 +1,72 @@
+<form id="k-ipb" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="ib-d">Dochód z kwalifikowanego IP w roku</label>
+    <div class="kwota" data-jedn="zł"><input id="ib-d" name="dochod" type="text" inputmode="decimal" value="200000" aria-describedby="ib-d-pod" /></div>
+    <small id="ib-d-pod">Np. przychód z praw do programu komputerowego minus koszty jego uzyskania.</small>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Twoja forma opodatkowania poza IP Box</legend>
+    <label><input type="radio" name="forma" value="0.19" checked /><span>liniowy 19%</span></label>
+    <label><input type="radio" name="forma" value="0.32" /><span>skala – 32%</span></label>
+    <label><input type="radio" name="forma" value="0.12" /><span>skala – 12%</span></label>
+  </fieldset>
+  <details class="wplaty">
+    <summary>Wskaźnik nexus – koszty prac B+R</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="ib-a">a – własna działalność B+R</label>
+        <div class="kwota" data-jedn="zł"><input id="ib-a" name="a" type="text" inputmode="decimal" value="30000" /></div>
+      </div>
+      <div class="pole">
+        <label for="ib-b">b – B+R od niepowiązanych</label>
+        <div class="kwota" data-jedn="zł"><input id="ib-b" name="b" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="ib-c">c – B+R od powiązanych</label>
+        <div class="kwota" data-jedn="zł"><input id="ib-c" name="c" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="ib-dd">d – zakup gotowego IP</label>
+        <div class="kwota" data-jedn="zł"><input id="ib-dd" name="d" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="ib-dl"></dl>
+  <ul class="uwagi" id="ib-uwagi" hidden></ul>
+  <div class="suma"><span>Oszczędność na podatku</span><strong id="ib-wynik" data-glowny="Oszczędność na podatku"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · art. 30ca PIT</div>
+</div></div>
+<script>
+  import { ipBox } from '../../lib/ip-box';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-ipb') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const stawka = +val('forma');
+    const w = ipBox({ dochodIp: liczba(val('dochod')), koszty: { a: liczba(val('a')), b: liczba(val('b')), c: liczba(val('c')), d: liczba(val('d')) }, stawkaZwykla: stawka });
+    $('ib-dl').innerHTML = [
+      ['Nexus', w.nexus.toLocaleString('pl-PL', { maximumFractionDigits: 4 })],
+      ['Dochód po 5%', zl(w.kwalifikowany)],
+      ['Podatek IP Box', zl(w.podatekIp)],
+      ...(w.reszta ? [[`Reszta po ${Math.round(stawka * 100)}%`, zl(w.podatekReszta)]] : []),
+      ['Bez IP Box', zl(w.bezIpBox)],
+    ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('ib-wynik'), w.oszczednosc);
+    const uwagi = [
+      'IP Box obejmuje dochód z kwalifikowanych praw, m.in. autorskiego prawa do programu komputerowego, patentu czy wzoru użytkowego – wytworzonych, rozwiniętych lub ulepszonych w ramach Twojej działalności badawczo-rozwojowej.',
+      'Warunki: działalność gospodarcza na skali lub liniowym (nie na ryczałcie), odrębna ewidencja dochodu z każdego prawa i kosztów B+R, rozliczenie w zeznaniu rocznym. Przed skorzystaniem warto mieć interpretację indywidualną.',
+      'Wskaźnik nexus obniża ulgę, gdy kupujesz prace B+R od podmiotów powiązanych albo gotowe prawo (c, d). Przy samych własnych pracach wynosi 1.',
+      'Kalkulator liczy tylko podatek dochodowy – składka zdrowotna zależy od Twojej formy opodatkowania.',
+    ];
+    const ul = $('ib-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

@@ -81,7 +81,7 @@ Porównanie przy wypłacie całego zysku (2027 r.; JDG z pełnym ZUS i składką
 | 300&nbsp;000&nbsp;zł | 245&nbsp;455&nbsp;zł | 237&nbsp;500&nbsp;zł | 221&nbsp;130&nbsp;zł | 212&nbsp;124&nbsp;zł |
 | 500&nbsp;000&nbsp;zł | 409&nbsp;091&nbsp;zł | 395&nbsp;833&nbsp;zł | 368&nbsp;550&nbsp;zł | 364&nbsp;439&nbsp;zł |
 
-Różnica jest mniejsza, niż sugeruje tabela, bo spółka ma **dodatkowe koszty**: pełną księgowość i obowiązek zatrudnienia pracowników. Jedyny wspólnik sp. z o.o. płaci ponadto ZUS jak przedsiębiorca. Z drugiej strony składki JDG budują emeryturę i dają prawo do zasiłków. Wpisz te koszty w kalkulatorze, żeby porównanie było uczciwe. Kiedy na JDG opłaca się ryczałt zamiast liniowego, wyjaśniamy w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
+Różnica jest mniejsza, niż sugeruje tabela, bo spółka ma **dodatkowe koszty**: pełną księgowość i obowiązek zatrudnienia pracowników. Jedyny wspólnik sp. z o.o. płaci ponadto ZUS jak przedsiębiorca. Z drugiej strony składki JDG budują emeryturę i dają prawo do zasiłków. Wpisz te koszty w kalkulatorze, żeby porównanie było uczciwe. Kiedy na JDG opłaca się ryczałt zamiast liniowego, wyjaśniamy w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/). Twórcy oprogramowania na JDG mogą też skorzystać z [IP Box](/firma/ip-box/) – 5% podatku od dochodu z praw do programów.
 
 ## Kto może przejść na estoński CIT?
 

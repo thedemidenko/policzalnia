@@ -1,0 +1,96 @@
+<form id="k-pnr" class="pola" autocomplete="off">
+  <div class="pole-para">
+    <div class="pole">
+      <label for="pn-m">Mieszkanie lub dom</label>
+      <div class="kwota" data-jedn="m²"><input id="pn-m" name="mieszkalne" type="text" inputmode="decimal" value="120" aria-describedby="pn-m-pod" /></div>
+      <small id="pn-m-pod">Powierzchnia użytkowa – pomieszczenia od 2,20 m wysokości.</small>
+    </div>
+    <div class="pole">
+      <label for="pn-n">Skosy 1,40–2,20 m</label>
+      <div class="kwota" data-jedn="m²"><input id="pn-n" name="niskie" type="text" inputmode="decimal" placeholder="0" aria-describedby="pn-n-pod" /></div>
+      <small id="pn-n-pod">Liczone w 50%; niższe – wcale.</small>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="pn-g">Grunt</label>
+      <div class="kwota" data-jedn="m²"><input id="pn-g" name="grunt" type="text" inputmode="decimal" value="600" aria-describedby="pn-g-pod" /></div>
+      <small id="pn-g-pod">Działka albo udział w gruncie pod blokiem.</small>
+    </div>
+    <div class="pole">
+      <label for="pn-i">Garaż wolnostojący, budynek gospodarczy</label>
+      <div class="kwota" data-jedn="m²"><input id="pn-i" name="inne" type="text" inputmode="decimal" placeholder="0" /></div>
+    </div>
+  </div>
+  <details class="wplaty">
+    <summary>Część na działalność gospodarczą</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pn-bf">Budynek – na firmę</label>
+        <div class="kwota" data-jedn="m²"><input id="pn-bf" name="budynekFirma" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="pn-gf">Grunt – na firmę</label>
+        <div class="kwota" data-jedn="m²"><input id="pn-gf" name="gruntFirma" type="text" inputmode="decimal" placeholder="0" /></div>
+      </div>
+    </div>
+  </details>
+  <details class="wplaty">
+    <summary>Stawki Twojej gminy</summary>
+    <p><small>Domyślnie maksymalne stawki na 2027 r. Stawki gminy znajdziesz w uchwale na jej stronie lub w BIP.</small></p>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pn-sm">Mieszkalne – zł/m²</label>
+        <input id="pn-sm" name="sMieszkalne" type="text" inputmode="decimal" placeholder="1,29" />
+      </div>
+      <div class="pole">
+        <label for="pn-sg">Grunt – zł/m²</label>
+        <input id="pn-sg" name="sGrunt" type="text" inputmode="decimal" placeholder="0,80" />
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pn-si">Inne budynki – zł/m²</label>
+        <input id="pn-si" name="sInne" type="text" inputmode="decimal" placeholder="12,33" />
+      </div>
+      <div class="pole">
+        <label for="pn-sf">Budynki firmowe – zł/m²</label>
+        <input id="pn-sf" name="sFirma" type="text" inputmode="decimal" placeholder="36,49" />
+      </div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="pn-dl"></dl>
+  <ul class="uwagi" id="pn-uwagi" hidden></ul>
+  <div class="suma"><span>Podatek na 2027 rok</span><strong id="pn-wynik" data-glowny="Podatek na 2027 rok"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · M.P. 2026 poz. 741</div>
+</div></div>
+<script>
+  import { podatekNieruchomosci } from '../../lib/podatek-nieruchomosci';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-pnr') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const opc = (n: string) => (val(n).trim() ? liczba(val(n)) : undefined);
+
+  const przelicz = () => {
+    const stawki = Object.fromEntries(Object.entries({ mieszkalne: opc('sMieszkalne'), gruntPozostaly: opc('sGrunt'), budynekInny: opc('sInne'), budynekFirma: opc('sFirma') }).filter(([, v]) => v !== undefined));
+    const w = podatekNieruchomosci({ mieszkalne: liczba(val('mieszkalne')), niskie: liczba(val('niskie')), grunt: liczba(val('grunt')), inne: liczba(val('inne')), budynekFirma: liczba(val('budynekFirma')), gruntFirma: liczba(val('gruntFirma')), stawki });
+    const wiersze: [string, string][] = [['Budynek mieszkalny', zl(w.budynki)], ['Grunt', zl(w.grunt)]];
+    if (w.inne) wiersze.push(['Inne budynki', zl(w.inne)]);
+    if (w.firma) wiersze.push(['Część firmowa', zl(w.firma)]);
+    wiersze.push([w.jednorazowo ? 'Płatne jednorazowo' : 'Rata (4 raty)', w.jednorazowo ? 'do 15 marca' : zl(w.rata)]);
+    $('pn-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('pn-wynik'), w.razem);
+    const uwagi = [
+      'Podatek wyliczy gmina i przyśle decyzję – płacisz w 4 ratach do 15 marca, 15 maja, 15 września i 15 listopada, a do 100 zł jednorazowo do 15 marca. Kwotę zaokrągla się do pełnych złotych.',
+      'Kalkulator domyślnie liczy stawki maksymalne na 2027 r. – Twoja gmina może mieć niższe. Wpisz je w „Stawki Twojej gminy”, żeby wynik był dokładny.',
+      'Garaż wolnostojący czy budynek gospodarczy mają stawkę „innych budynków” – prawie 10 razy wyższą niż dom. Część domu zajęta na firmę jest opodatkowana stawką firmową.',
+    ];
+    const ul = $('pn-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

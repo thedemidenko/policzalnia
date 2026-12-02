@@ -120,7 +120,7 @@ Małżonkowie mogą też złożyć w urzędzie skarbowym **pisemne oświadczenie
 
 ## Czy od najmu można odliczyć koszty lub ulgi?
 
-**Kosztów nie można.** Ryczałt płaci się od przychodu, więc remont, meble, odsetki od kredytu hipotecznego, ubezpieczenie czy [podatek od nieruchomości](/poradniki/podatek-od-nieruchomosci/) nie zmniejszają podatku.
+**Kosztów nie można.** Ryczałt płaci się od przychodu, więc remont, meble, odsetki od kredytu hipotecznego, ubezpieczenie czy [podatek od nieruchomości](/kredyty/podatek-od-nieruchomosci/) nie zmniejszają podatku.
 
 Od przychodu z najmu można odliczyć tylko wybrane ulgi (art. 11 ustawy o ryczałcie), m.in.: Pełną listę ulg w PIT opisujemy w poradniku [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).
 

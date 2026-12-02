@@ -159,3 +159,5 @@ Dlatego przy działalności szczególnie warto oszczędzać samodzielnie – np.
 - **Odkładaj na IKZE i IKE** – osoba z pensją 7000 zł, która chce mieć 60% ostatniej pensji, powinna odkładać ok. 1450 zł miesięcznie (przy realnym zysku 2% rocznie). Policzysz to w [kalkulatorze IKZE](/oszczedzanie/ikze/) i [kalkulatorze IKE](/oszczedzanie/ike/).
 - **Nie rezygnuj z [PPK](/oszczedzanie/ppk/)** – pracodawca i państwo dokładają pieniądze do Twoich wpłat.
 - **Sprawdź stan konta w eZUS** – upewnij się, że ZUS ma wszystkie okresy pracy i kapitał początkowy.
+
+Jeśli choroba nie pozwala pracować do wieku emerytalnego, ZUS może przyznać rentę z tytułu niezdolności do pracy – jej wysokość policzysz w [kalkulatorze renty](/praca/renta-z-tytulu-niezdolnosci/).

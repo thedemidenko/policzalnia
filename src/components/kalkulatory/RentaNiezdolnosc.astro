@@ -1,0 +1,68 @@
+<form id="k-rnz" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Orzeczenie</legend>
+    <label><input type="radio" name="rodzaj" value="calkowita" checked /><span>całkowita niezdolność</span></label>
+    <label><input type="radio" name="rodzaj" value="czesciowa" /><span>częściowa niezdolność</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="rn-s">Lata składkowe</label>
+      <div class="kwota" data-jedn="lat"><input id="rn-s" name="skladkowe" type="text" inputmode="decimal" value="18" aria-describedby="rn-s-pod" /></div>
+      <small id="rn-s-pod">Praca, działalność, zlecenie ze składkami, urlop macierzyński.</small>
+    </div>
+    <div class="pole">
+      <label for="rn-n">Lata nieskładkowe</label>
+      <div class="kwota" data-jedn="lat"><input id="rn-n" name="nieskladkowe" type="text" inputmode="decimal" value="2" aria-describedby="rn-n-pod" /></div>
+      <small id="rn-n-pod">Studia, L4, urlop wychowawczy – najwyżej 1/3 składkowych.</small>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="rn-w">Wiek w dniu wniosku</label>
+      <div class="kwota" data-jedn="lat"><input id="rn-w" name="wiek" type="text" inputmode="numeric" value="40" /></div>
+    </div>
+    <div class="pole">
+      <label for="rn-x">Zarobki do średniej krajowej</label>
+      <div class="kwota" data-jedn="%"><input id="rn-x" name="wskaznik" type="text" inputmode="decimal" value="100" aria-describedby="rn-x-pod" /></div>
+      <small id="rn-x-pod">Wskaźnik wysokości podstawy: 100% = średnia krajowa, najwyżej 250%.</small>
+    </div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="rn-dl"></dl>
+  <ul class="uwagi" id="rn-uwagi" hidden></ul>
+  <div class="suma"><span>Renta brutto</span><strong id="rn-wynik" data-glowny="Renta brutto"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · kwota bazowa 7770,04 zł</div>
+</div></div>
+<script>
+  import { obliczRente, KWOTA_BAZOWA } from '../../lib/renta-niezdolnosc';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-rnz') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const cz = val('rodzaj') === 'czesciowa';
+    const w = obliczRente({ wskaznik: liczba(val('wskaznik')), skladkowe: liczba(val('skladkowe')), nieskladkowe: liczba(val('nieskladkowe')), wiek: liczba(val('wiek')), czesciowa: cz });
+    const wiersze: [string, string][] = [
+      ['24% kwoty bazowej', zl(w.czesci.bazowa)],
+      ['Za lata składkowe', zl(w.czesci.skladkowe)],
+      ['Za nieskładkowe', zl(w.czesci.nieskladkowe)],
+      [`Lata do 60 (${w.lataHipotetyczne.toLocaleString('pl-PL')})`, zl(w.czesci.hipotetyczne)],
+    ];
+    if (cz) wiersze.push(['Częściowa (75%)', zl(w.wyliczona)]);
+    wiersze.push(['Na rękę ok.', zl(w.netto)]);
+    $('rn-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('rn-wynik'), w.brutto);
+    const uwagi: string[] = [];
+    if (!w.stazOk) uwagi.push(`W tym wieku potrzebujesz co najmniej ${w.wymaganyStaz} ${w.wymaganyStaz === 1 ? 'roku' : 'lat'} okresów składkowych i nieskładkowych (art. 58) – bez tego renta nie przysługuje, chyba że niezdolność spowodował wypadek w drodze do lub z pracy.`);
+    else if (w.wymaganyStaz === 5) uwagi.push('Po 30. roku życia 5 lat stażu musi przypadać w ciągu 10 lat przed wnioskiem lub powstaniem niezdolności do pracy (art. 58 ust. 2).');
+    if (w.podwyzszona) uwagi.push(`Wyliczona kwota (${zl(w.wyliczona)}) jest niższa niż najniższa renta – ZUS podnosi ją do ${zl(w.najnizsza)}.`);
+    uwagi.push(`Wzór z art. 62: 24% kwoty bazowej (${zl(KWOTA_BAZOWA)} od 1 marca 2026 r.) plus 1,3% podstawy za każdy rok składkowy i 0,7% za nieskładkowy oraz za lata brakujące do 25, ale tylko do 60. roku życia. Podstawa to Twój wskaźnik zarobków × kwota bazowa (${zl(w.podstawa)}).`);
+    uwagi.push('Dokładny wskaźnik ZUS liczy z 10 kolejnych lat wybranych z ostatnich 20 (albo z 20 lat całej kariery) – zobaczysz go w decyzji ZUS. Kwotę na rękę liczymy jak przy emeryturze: zdrowotna 9% i PIT po kwocie zmniejszającej.');
+    const ul = $('rn-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

@@ -176,8 +176,12 @@ Tak, w dwóch sytuacjach:
 - **Zachowek.** Przy obliczaniu zachowku dolicza się do spadku darowizny zmarłego (art. 993 Kodeksu cywilnego). Darowizny dla spadkobierców i osób uprawnionych do zachowku – a więc dla dzieci – dolicza się **bez względu na to, kiedy je zrobiono**. Limit 10 lat dotyczy tylko darowizn dla innych osób (art. 994). Wartość darowizny liczy się według stanu z chwili darowizny i cen z chwili ustalania zachowku.
 - **Dział spadku między dziećmi.** Przy dziedziczeniu ustawowym dzieci zaliczają na swoją część spadku darowizny od rodzica (art. 1039), chyba że rodzic zwolnił z tego obowiązku – warto to zapisać w umowie darowizny.
 
+Ile wyniesie zachowek z doliczoną darowizną, policzysz w [kalkulatorze zachowku](/firma/zachowek/).
+
 ## Czy rodzice mogą odwołać darowiznę?
 
 Tylko wyjątkowo – gdy obdarowany dopuścił się wobec darczyńcy **rażącej niewdzięczności** (art. 898 Kodeksu cywilnego). Odwołanie składa się na piśmie, najpóźniej rok od dnia, w którym darczyńca dowiedział się o niewdzięczności, i nie jest możliwe, jeśli darczyńca przebaczył (art. 899–900). Zmiana zdania czy potrzeba pieniędzy nie wystarczy.
 
 Podatek od darowizny od rodziny dalszej niż grupa zerowa – np. od cioci czy chrzestnego – policzysz w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/).
+
+Gdy spór o darowiznę albo zachowek trafia do sądu, opłatę od pozwu policzysz w [kalkulatorze opłaty sądowej](/firma/oplata-sadowa/).

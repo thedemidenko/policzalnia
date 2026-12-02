@@ -217,4 +217,4 @@ Ta sama zasada „byłego pracodawcy” dotyczy podatku liniowego – przy usłu
 5. Sprawdź, czy nie przekraczasz **limitu ryczałtu** – na 2027 r. to 2 mln euro, czyli ok. 8,75 mln zł przychodu w 2026 r.
 6. Zgłoś zmianę w **CEIDG do 20 lutego 2027 r.** albo pozostań przy obecnej formie.
 
-Przy zyskach rzędu kilkuset tysięcy złotych rocznie i zatrudnianiu pracowników warto też policzyć spółkę na estońskim CIT – porównanie z JDG pokaże [kalkulator estońskiego CIT](/firma/estonski-cit/).
+Przy zyskach rzędu kilkuset tysięcy złotych rocznie i zatrudnianiu pracowników warto też policzyć spółkę na estońskim CIT – porównanie z JDG pokaże [kalkulator estońskiego CIT](/firma/estonski-cit/). Programiści na liniowym lub skali mogą dodatkowo skorzystać z ulgi [IP Box](/firma/ip-box/) – ale nie na ryczałcie.

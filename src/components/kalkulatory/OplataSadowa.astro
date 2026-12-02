@@ -1,0 +1,53 @@
+<form id="k-ops" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="os-w">Wartość przedmiotu sporu</label>
+    <div class="kwota" data-jedn="zł"><input id="os-w" name="wps" type="text" inputmode="decimal" value="50000" aria-describedby="os-w-pod" /></div>
+    <small id="os-w-pod">Kwota, której żądasz (bez odsetek i kosztów), zaokrąglona w górę do złotego.</small>
+  </div>
+  <div class="pole">
+    <label for="os-p">Pismo</label>
+    <select id="os-p" name="pismo">
+      <option value="pozew">pozew (zwykły)</option>
+      <option value="nakazowe">pozew w postępowaniu nakazowym (np. z weksla, faktury zaakceptowanej)</option>
+      <option value="epu">pozew w e-sądzie (EPU)</option>
+      <option value="apelacja">apelacja</option>
+      <option value="zarzuty">zarzuty od nakazu zapłaty</option>
+      <option value="sprzeciw">sprzeciw od wyroku zaocznego</option>
+      <option value="zazalenie">zażalenie</option>
+    </select>
+  </div>
+  <label class="przelacznik" data-poz><input type="checkbox" name="bank" value="1" /> Jestem konsumentem i pozywam bank (np. frankowicz)</label>
+  <label class="przelacznik" data-zarz hidden><input type="checkbox" name="konsument" value="1" checked /> Jestem konsumentem (nakaz wydano przeciwko mnie)</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="os-dl"></dl>
+  <ul class="uwagi" id="os-uwagi" hidden></ul>
+  <div class="suma"><span>Opłata sądowa</span><strong id="os-wynik" data-glowny="Opłata sądowa"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · w górę do złotego</div>
+</div></div>
+<script>
+  import { oplataSadowa, ULAMKI, type Pismo } from '../../lib/oplata-sadowa';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-ops') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const UL: Record<number, string> = { 1: 'cała', 0.25: '1/4', 0.75: '3/4', 0.5: '1/2', 0.2: '1/5' };
+
+  const przelicz = () => {
+    const pismo = val('pismo') as Pismo, bank = (form.elements.namedItem('bank') as HTMLInputElement).checked;
+    (form.querySelector('[data-zarz]') as HTMLElement).hidden = pismo !== 'zarzuty';
+    const kons = pismo === 'zarzuty' && (form.elements.namedItem('konsument') as HTMLInputElement).checked;
+    const w = oplataSadowa(liczba(val('wps')), pismo, bank, kons);
+    $('os-dl').innerHTML = [['WPS', zl(w.wps)], ['Pełna opłata', zl(w.pelna)], ['Część', UL[ULAMKI[pismo]]]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('os-wynik'), w.oplata);
+    const uwagi: string[] = [];
+    uwagi.push(w.wps <= 20000 ? 'Do 20 000 zł opłata jest stała – od 30 zł do 1000 zł (art. 13 ust. 1).' : bank ? 'Konsument w sporze z bankiem płaci przy wartości ponad 20 000 zł stałe 1000 zł (art. 13a).' : 'Powyżej 20 000 zł opłata to 5% wartości sporu, najwyżej 100 000 zł (od 23 września 2025 r.; wcześniej 200 000 zł).');
+    if (kons && w.oplata === 750) uwagi.push('Konsument wnoszący zarzuty od nakazu zapłaty w postępowaniu nakazowym płaci najwyżej 750 zł (art. 19 ust. 4).');
+    if (pismo === 'epu' || pismo === 'nakazowe') uwagi.push('W e-sądzie i postępowaniu nakazowym płacisz 1/4 opłaty – ale gdy pozwany wniesie zarzuty od nakazu, płaci 3/4, a sprawa trafia do zwykłego postępowania.');
+    uwagi.push('Sąd zwraca całą opłatę, gdy cofniesz pozew przed wysłaniem jego odpisu pozwanemu albo zawrzesz ugodę przed rozpoczęciem rozprawy; 3/4 – przy ugodzie przed mediatorem po rozpoczęciu rozprawy; połowę – gdy cofniesz pozew przed rozpoczęciem posiedzenia (art. 79). Przy trudnej sytuacji można wnioskować o zwolnienie od kosztów.');
+    const ul = $('os-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

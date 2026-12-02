@@ -110,3 +110,5 @@ Po złożeniu zeznania SD-3 urząd skarbowy wydaje decyzję, a podatek płaci si
 ## Co grozi za niezgłoszoną darowiznę?
 
 Jeżeli darowizna wychodzi na jaw dopiero w czasie kontroli, czynności sprawdzających albo postępowania podatkowego – np. gdy podatnik powołuje się na nią, wyjaśniając źródło pieniędzy – a podatek nie był zapłacony, nabycie jest opodatkowane stawką **20% od całej wartości** (art. 15 ust. 4). Nie ma wtedy kwoty wolnej ani zwolnienia dla najbliższej rodziny. Dlatego warto zgłosić darowiznę w terminie, nawet jeśli podatek wyniesie zero.
+
+Jak dzieli się spadek bez testamentu i ile wynosi zachowek osób pominiętych w testamencie, sprawdzisz w [kalkulatorze zachowku i dziedziczenia](/firma/zachowek/).
