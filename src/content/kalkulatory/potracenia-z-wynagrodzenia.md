@@ -171,7 +171,7 @@ Kwoty wolne ogłasza Prezes ZUS i **od 1 marca co roku podnosi je o wskaźnik wa
 
 ## Czy komornik może zająć zasiłek chorobowy?
 
-Tak, ale na innych zasadach niż pensję. Do zasiłków z ubezpieczenia chorobowego – chorobowego, opiekuńczego, macierzyńskiego – stosuje się przepisy o egzekucji z emerytur (art. 833 § 5 KPC): **25% brutto** na inne długi i **60%** na alimenty, z kwotami wolnymi jak przy emeryturze. Gdy zasiłek przysługuje tylko za część miesiąca, kwoty wolne przyjmuje się proporcjonalnie do liczby dni – kalkulator ma na to pole.
+Tak, ale na innych zasadach niż pensję. Do zasiłków z ubezpieczenia chorobowego – chorobowego, [opiekuńczego](/praca/zasilek-opiekunczy/), macierzyńskiego – stosuje się przepisy o egzekucji z emerytur (art. 833 § 5 KPC): **25% brutto** na inne długi i **60%** na alimenty, z kwotami wolnymi jak przy emeryturze. Gdy zasiłek przysługuje tylko za część miesiąca, kwoty wolne przyjmuje się proporcjonalnie do liczby dni – kalkulator ma na to pole.
 
 **Wynagrodzenie chorobowe** wypłacane przez pracodawcę za pierwsze 33 dni choroby w roku (14 dni po 50. roku życia) to część pensji – potrąca się z niego jak z wynagrodzenia. Ile wynosi L4, policzysz w [kalkulatorze zwolnienia lekarskiego](/praca/zwolnienie-lekarskie/).
 

@@ -40,6 +40,7 @@ import RentaWdowia from './kalkulatory/RentaWdowia.astro';
 import Wypowiedzenie from './kalkulatory/Wypowiedzenie.astro';
 import Odprawa from './kalkulatory/Odprawa.astro';
 import Potracenia from './kalkulatory/Potracenia.astro';
+import ZasilekOpiekunczy from './kalkulatory/ZasilekOpiekunczy.astro';
 import ZasilekBezrobotny from './kalkulatory/ZasilekBezrobotny.astro';
 import Kilometrowka from './kalkulatory/Kilometrowka.astro';
 import SpadkiDarowizny from './kalkulatory/SpadkiDarowizny.astro';
@@ -73,7 +74,7 @@ const KOMPONENTY = {
   inflacja: Inflacja,
   inwestycje: Inwestycje,
   ikze: Ikze,
-  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie, odprawa: Odprawa, 'zasilek-bezrobotny': ZasilekBezrobotny, kilometrowka: Kilometrowka, 'spadki-darowizny': SpadkiDarowizny, 'sprzedaz-mieszkania': SprzedazMieszkania, amortyzacja: Amortyzacja, 'zdrowotna-roczna': ZdrowotnaRoczna, waloryzacja: Waloryzacja, 'zwrot-pit': ZwrotPit, potracenia: Potracenia,
+  'umowy-terminowe': UmowyTerminowe, 'odsetki-zus': OdsetkiZus, 'dieta-zagraniczna': DietaZagraniczna, 'maly-zus': MalyZus, 'wspolne-rozliczenie': WspolneRozliczenie, ryczalt: Ryczalt, wynagrodzenie: Wynagrodzenie, 'skladki-zus': SkladkiZus, b2b: B2b, hipoteczny: Hipoteczny, zdolnosc: Zdolnosc, gotowkowy: Gotowkowy, emerytura: Emerytura, 'renta-wdowia': RentaWdowia, wypowiedzenie: Wypowiedzenie, odprawa: Odprawa, 'zasilek-bezrobotny': ZasilekBezrobotny, kilometrowka: Kilometrowka, 'spadki-darowizny': SpadkiDarowizny, 'sprzedaz-mieszkania': SprzedazMieszkania, amortyzacja: Amortyzacja, 'zdrowotna-roczna': ZdrowotnaRoczna, waloryzacja: Waloryzacja, 'zwrot-pit': ZwrotPit, potracenia: Potracenia, 'zasilek-opiekunczy': ZasilekOpiekunczy,
 } satisfies Record<KluczKalkulatora, unknown>;
 
 interface Props { klucz: KluczKalkulatora; kwota?: number }

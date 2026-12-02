@@ -1,0 +1,122 @@
+---
+const dzis = new Date();
+const pon = new Date(dzis); pon.setDate(dzis.getDate() + ((8 - dzis.getDay()) % 7 || 7));
+const pt = new Date(pon); pt.setDate(pon.getDate() + 4);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+---
+<form id="k-opk" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Forma zatrudnienia</legend>
+    <label><input type="radio" name="forma" value="uop" checked /><span>umowa o pracę</span></label>
+    <label><input type="radio" name="forma" value="zlecenie" /><span>zlecenie</span></label>
+    <label><input type="radio" name="forma" value="jdg" /><span>działalność</span></label>
+  </fieldset>
+  <div class="pole">
+    <label for="ok-br" id="ok-br-et">Przeciętne wynagrodzenie brutto</label>
+    <div class="kwota" data-jedn="zł"><input id="ok-br" name="brutto" type="text" inputmode="decimal" value="6000" aria-describedby="ok-br-pod" /></div>
+    <small id="ok-br-pod"></small>
+  </div>
+  <div class="pole">
+    <label for="ok-op">Na kogo opieka</label>
+    <select id="ok-op" name="opieka" aria-describedby="ok-op-pod">
+      <option value="dziecko">dziecko do 8 lat (zamknięty żłobek, przedszkole, szkoła) lub chore do 14 lat – 60 dni</option>
+      <option value="niepelnosprawne">chore dziecko z orzeczeniem o niepełnosprawności, 14–18 lat – 30 dni</option>
+      <option value="rodzina">inny chory członek rodziny (małżonek, rodzic, dziecko 14+) – 14 dni</option>
+    </select>
+    <small id="ok-op-pod">Limit roczny – wspólny dla obojga rodziców i wszystkich dzieci.</small>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ok-od">Opieka od</label>
+      <input id="ok-od" name="od" type="date" value={iso(pon)} />
+    </div>
+    <div class="pole">
+      <label for="ok-do">do</label>
+      <input id="ok-do" name="do" type="date" value={iso(pt)} />
+    </div>
+  </div>
+  <details class="wplaty">
+    <summary>Dni wykorzystane już w tym roku</summary>
+    <small>Wpisz dni zasiłku opiekuńczego wzięte w tym roku – Twoje i drugiego rodzica razem.</small>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="ok-wd">Na dzieci do 14 lat</label>
+        <div class="kwota" data-jedn="dni"><input id="ok-wd" name="wDziecko" type="text" inputmode="numeric" placeholder="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="ok-wr">Na innych członków rodziny</label>
+        <div class="kwota" data-jedn="dni"><input id="ok-wr" name="wRodzina" type="text" inputmode="numeric" placeholder="0" /></div>
+      </div>
+    </div>
+    <div class="pole">
+      <label for="ok-wn">Na dziecko z orzeczeniem 14–18 lat</label>
+      <div class="kwota" data-jedn="dni"><input id="ok-wn" name="wNiepelnosprawne" type="text" inputmode="numeric" placeholder="0" /></div>
+    </div>
+    <label class="przelacznik" data-dzieci><input type="checkbox" name="dzieciDo14" value="1" checked /> Mam dziecko poniżej 14 lat</label>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="ok-wynik-dl"></dl>
+  <ul class="uwagi" id="ok-uwagi" hidden></ul>
+  <p class="blad" id="ok-blad" hidden></p>
+  <div class="suma"><span>Zasiłek na rękę</span><strong id="ok-wynik" data-glowny="Zasiłek na rękę"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · 80% podstawy</div>
+</div></div>
+<script>
+  import { dniKalendarzowe, LIMITY, obliczZasilekOpiekunczy, type FormaOpieki, type Opieka } from '../../lib/zasilek-opiekunczy';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-opk') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as RadioNodeList | HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pl = (n: number) => `${n} ${n === 1 ? 'dzień' : 'dni'}`;
+  const ETYKIETY: Record<FormaOpieki, [string, string]> = {
+    uop: ['Przeciętne wynagrodzenie brutto', 'Średnia z 12 miesięcy przed opieką (przy stałej pensji – po prostu pensja). Liczymy też, o ile spadnie pensja.'],
+    zlecenie: ['Przeciętny przychód ze zlecenia', 'Średnio z 12 miesięcy, od którego płacisz składkę chorobową (dobrowolną).'],
+    jdg: ['Podstawa składki chorobowej', 'Kwota zadeklarowana w ZUS – przy zasiłku liczy się średnia z 12 miesięcy.'],
+  };
+
+  const przelicz = () => {
+    const forma = val('forma') as FormaOpieki, opieka = val('opieka') as Opieka;
+    $('ok-br-et').textContent = ETYKIETY[forma][0];
+    $('ok-br-pod').textContent = ETYKIETY[forma][1];
+    (form.querySelector('[data-dzieci]') as HTMLElement).hidden = opieka === 'dziecko';
+    const { dni, weekendowe } = dniKalendarzowe(val('od'), val('do'));
+    const brutto = liczba(val('brutto'));
+    const blad = !brutto ? 'Wpisz wynagrodzenie.' : !dni ? 'Sprawdź daty – „do” nie może być wcześniej niż „od”.' : '';
+    $('ok-blad').hidden = !blad; $('ok-blad').textContent = blad;
+    if (blad) { $('ok-wynik-dl').innerHTML = ''; $('ok-uwagi').hidden = true; $('ok-wynik').textContent = '–'; return; }
+    const rok = +val('od').slice(0, 4) || new Date().getFullYear();
+    const w = obliczZasilekOpiekunczy({
+      forma, brutto, dni, opieka, rok, dzieciDo14: (el('dzieciDo14') as HTMLInputElement).checked,
+      wykorzystane: { dziecko: liczba(val('wDziecko')), rodzina: liczba(val('wRodzina')), niepelnosprawne: liczba(val('wNiepelnosprawne')) },
+    });
+    const wiersze: [string, string][] = [
+      ['Dni opieki', `${dni}${weekendowe ? ` (${weekendowe} weekend.)` : ''}`],
+      ['Podstawa', zl(w.podstawa)],
+      ['Za dzień', zl(w.stawkaDzienna)],
+    ];
+    if (w.dniPonadLimit) wiersze.push(['Bez zasiłku', pl(w.dniPonadLimit)]);
+    wiersze.push(['Zasiłek brutto', zl(w.zasilek)], ['PIT', `− ${zl(w.zaliczka)}`]);
+    if (w.potraceniePensji !== undefined) wiersze.push(['Pensja niższa', `− ${zl(w.potraceniePensji)}`], ['Strata netto', `ok. ${zl(w.strataNetto ?? 0)}`]);
+    wiersze.push(['Zostaje dni', String(Math.max(0, w.wolneWLimicie - w.dniPlatne))]);
+    $('ok-wynik-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('ok-wynik'), w.netto);
+
+    const uwagi: string[] = [];
+    if (weekendowe) uwagi.push(`Zasiłek – i limit ${LIMITY[opieka]} dni – liczy się za każdy dzień, także weekendowy. Opieka od piątku do poniedziałku zużywa 4 dni z limitu.`);
+    if (w.dniPonadLimit) uwagi.push(`W tym roku zostało ${pl(w.wolneWLimicie)} zasiłku w tej kategorii – za pozostałe ${pl(w.dniPonadLimit)} zasiłek nie przysługuje. Pracownikowi przysługuje jeszcze bezpłatny urlop opiekuńczy – 5 dni w roku na opiekę nad dzieckiem, rodzicem lub małżonkiem.`);
+    if (forma === 'uop') {
+      uwagi.push('Pracodawca obniża pensję o 1/30 za każdy dzień zasiłku, a zasiłek nie ma składek ZUS – dlatego na rękę tracisz niewiele. „Strata netto” to o ile mniej dostaniesz na rękę niż za normalny miesiąc pracy – w przybliżeniu (PIT-2, koszty 250 zł).');
+      if (opieka === 'dziecko') uwagi.push('Na dziecko do 14 lat przysługują też 2 dni (albo 16 godzin) zwolnienia od pracy w roku z pełną pensją (art. 188 KP) – warto je wziąć przed zasiłkiem, który daje 80%.');
+      uwagi.push('Zasiłek wypłaca ZUS, a u pracodawcy zgłaszającego do ubezpieczenia chorobowego ponad 20 osób – pracodawca, razem z pensją.');
+    } else {
+      uwagi.push(`${forma === 'jdg' ? 'W działalności' : 'Na zleceniu'} zasiłek przysługuje tylko przy opłacanej dobrowolnej składce chorobowej – ale bez okresu wyczekiwania: od pierwszego dnia ubezpieczenia.`);
+    }
+    uwagi.push('Zasiłku nie dostaniesz, jeśli w domu jest inny członek rodziny, który może zapewnić opiekę – ten warunek nie dotyczy chorego dziecka do 2 lat.');
+    const ul = $('ok-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>
