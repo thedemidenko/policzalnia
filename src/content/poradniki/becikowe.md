@@ -86,7 +86,7 @@ nazwa: becikowe
 
 ## Czym jest dodatek z tytułu urodzenia dziecka?
 
-To **drugie 1000 zł** – ale przysługuje tylko rodzinom, które mają prawo do **zasiłku rodzinnego** (art. 9 ustawy). Kryterium jest dużo niższe:
+To **drugie 1000 zł** – ale przysługuje tylko rodzinom, które mają prawo do **[zasiłku rodzinnego](/poradniki/zasilek-rodzinny/)** (art. 9 ustawy). Kryterium jest dużo niższe:
 
 - **674 zł netto na osobę**,
 - **764 zł na osobę**, gdy w rodzinie jest dziecko z orzeczeniem o niepełnosprawności.

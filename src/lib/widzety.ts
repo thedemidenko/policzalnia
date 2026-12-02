@@ -2130,6 +2130,40 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'zasilek-rodzinny': async () => {
+    const { zasilekRodzinny } = await import('./zasilek-rodzinny');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie zasiłek rodzinny z dodatkami?</h3>
+        <label>Dzieci do 5 lat <output data-o="a"></output><input type="range" min="0" max="5" step="1" value="1" data-i="a"></label>
+        <label>Dzieci 5–17 lat <output data-o="b"></output><input type="range" min="0" max="6" step="1" value="1" data-i="b"></label>
+        <label>Dzieci 18–23 lata, które się uczą <output data-o="c"></output><input type="range" min="0" max="4" step="1" value="0" data-i="c"></label>
+        <label>Osoby w rodzinie (razem z rodzicami) <output data-o="o"></output><input type="range" min="2" max="10" step="1" value="4" data-i="o"></label>
+        <label>Dochód netto rodziny miesięcznie (z 2025 r.) <output data-o="d"></output><input type="range" min="0" max="8000" step="50" value="2600" data-i="d"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="orz"> dziecko z orzeczeniem o niepełnosprawności</label>
+        <label class="przelacznik"><input type="checkbox" data-i="sam"> samotny rodzic – drugi rodzic nie żyje, jest nieznany albo sąd oddalił powództwo o alimenty</label>
+        <div class="wz-wynik"><small data-o="kr"></small><b data-o="kw"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const a = +i('a').value, b = +i('b').value, c = +i('c').value, dz = a + b + c;
+        const min = dz + 1;
+        if (+i('o').value < min) i('o').value = String(min);
+        const os = +i('o').value, d = +i('d').value;
+        o('a').textContent = String(a); o('b').textContent = String(b); o('c').textContent = String(c); o('o').textContent = String(os); o('d').textContent = zl(d);
+        const r = zasilekRodzinny({ do5: a, do18: b, do24: c, osoby: os, dochod: d, orzeczenie: i('orz').checked, samotne: i('sam').checked });
+        o('kr').textContent = `Próg dla rodziny: ${zl(r.limit)} netto (${os} × ${zl(r.kryterium)}) · dochód na osobę: ${zl(Math.round((d / os) * 100) / 100)}`;
+        if (dz === 0) { o('kw').textContent = 'Dodaj dzieci'; o('opis').textContent = ''; return; }
+        if (r.miesiecznie === 0) { o('kw').textContent = 'Zasiłek nie przysługuje'; o('opis').textContent = `Dochód przekracza próg o ${zl(r.przekroczenie)} – po odjęciu tej kwoty od zasiłków z dodatkami zostaje mniej niż 20 zł miesięcznie.`; return; }
+        o('kw').textContent = `${zl(r.miesiecznie)} miesięcznie · ${zl(r.rocznie)} rocznie`;
+        o('opis').textContent = r.pomniejszone
+          ? `Dochód przekracza próg o ${zl(r.przekroczenie)} – zasiłki z dodatkami (z dodatkiem szkolnym w 1/12) zmniejszają się o tę kwotę: złotówka za złotówkę.`
+          : `Zasiłki${dz >= 3 ? ', dodatek dla rodziny wielodzietnej' : ''}${i('sam').checked ? ', dodatek dla samotnego rodzica' : ''} – plus ${zl(r.rokSzkolny)} dodatku na rozpoczęcie roku szkolnego raz w roku (przyjmujemy, że dzieci od 5 lat chodzą do szkoły lub zerówki). Kwoty obowiązują do 31 października 2027 r.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
