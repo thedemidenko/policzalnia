@@ -58,7 +58,7 @@ Muszą być spełnione trzy warunki:
 2. **opieka medyczna** (lekarz lub położna) **najpóźniej od 10. tygodnia ciąży** do porodu – nie dotyczy opiekunów i rodziców adopcyjnych,
 3. **wniosek w ciągu 12 miesięcy** od narodzin dziecka.
 
-Becikowe nie przysługuje, gdy członkowi rodziny przysługuje podobne świadczenie za granicą (chyba że przepisy o koordynacji stanowią inaczej). **Samotny rodzic** musi co do zasady mieć zasądzone alimenty od drugiego rodzica – chyba że ojciec dziecka jest nieznany, rodzic nie żyje, powództwo o alimenty oddalono albo sąd zobowiązał jednego z rodziców do pokrywania całych kosztów utrzymania (art. 15b ust. 4).
+Becikowe nie przysługuje, gdy członkowi rodziny przysługuje podobne świadczenie za granicą (chyba że przepisy o koordynacji stanowią inaczej). **Samotny rodzic** musi co do zasady mieć zasądzone alimenty od drugiego rodzica – chyba że ojciec dziecka jest nieznany, rodzic nie żyje, powództwo o alimenty oddalono albo sąd zobowiązał jednego z rodziców do pokrywania całych kosztów utrzymania (art. 15b ust. 4). Gdy drugi rodzic nie płaci zasądzonych alimentów, gmina może wypłacać je z [funduszu alimentacyjnego](/poradniki/fundusz-alimentacyjny/).
 
 ## Jakie jest kryterium dochodowe becikowego?
 

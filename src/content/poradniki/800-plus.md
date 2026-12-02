@@ -56,7 +56,7 @@ draft: false
 - **opiekunowi faktycznemu**, prawnemu albo tymczasowemu,
 - **rodzinie zastępczej**, rodzinnemu domowi dziecka, placówce opiekuńczo-wychowawczej, domowi pomocy społecznej.
 
-Gdy o świadczenie wystąpią oboje rodzice, ZUS wypłaca je temu, kto **faktycznie opiekuje się dzieckiem**; przy równej opiece – temu, kto pierwszy złożył wniosek (art. 22). Przy **opiece naprzemiennej** orzeczonej przez sąd każdy z rodziców dostaje **połowę – 400 zł** (art. 5 ust. 2a).
+Gdy o świadczenie wystąpią oboje rodzice, ZUS wypłaca je temu, kto **faktycznie opiekuje się dzieckiem**; przy równej opiece – temu, kto pierwszy złożył wniosek (art. 22). Przy **opiece naprzemiennej** orzeczonej przez sąd każdy z rodziców dostaje **połowę – 400 zł** (art. 5 ust. 2a). 800 plus nie zastępuje alimentów – gdy drugi rodzic ich nie płaci, a egzekucja jest bezskuteczna, pomaga [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/).
 
 | Liczba dzieci | Miesięcznie | Rocznie |
 | --- | --- | --- |

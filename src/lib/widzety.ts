@@ -2097,6 +2097,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'fundusz-alimentacyjny': async () => {
+    const { swiadczenieFA, terminFA, KRYTERIUM_FA } = await import('./fundusz-alimentacyjny');
+    return (el) => {
+      const MW = ['', 'styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
+      const MO = ['', 'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      el.innerHTML = `<h3>Ile dostaniesz z funduszu alimentacyjnego na 2027/2028?</h3>
+        <label>Zasądzone alimenty na dziecko miesięcznie <output data-o="a"></output><input type="range" min="100" max="2000" step="50" value="800" data-i="a"></label>
+        <label>Dzieci z zasądzonymi alimentami <output data-o="d"></output><input type="range" min="1" max="5" step="1" value="1" data-i="d"></label>
+        <label>Osoby w rodzinie (razem z tobą) <output data-o="o"></output><input type="range" min="2" max="8" step="1" value="2" data-i="o"></label>
+        <label>Dochód netto rodziny miesięcznie (z 2026 r.) <output data-o="n"></output><input type="range" min="0" max="12000" step="100" value="3600" data-i="n"></label>
+        <label>Wniosek złożony w<select data-i="m"><option value="7">lipcu 2027 (tylko elektronicznie)</option><option value="8" selected>sierpniu 2027</option><option value="9">wrześniu 2027</option><option value="10">październiku 2027</option><option value="11">listopadzie 2027</option><option value="12">grudniu 2027</option><option value="1">styczniu 2028</option></select></label>
+        <div class="wz-wynik"><small data-o="na"></small><b data-o="kw"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const a = +i('a').value, d = Math.min(+i('d').value, +i('o').value - 1), os = +i('o').value, n = +i('n').value, m = +i('m').value;
+        o('a').textContent = zl(a); o('d').textContent = String(d); o('o').textContent = String(os); o('n').textContent = zl(n);
+        const naOs = Math.round((n / os) * 100) / 100;
+        const s = swiadczenieFA(a, naOs);
+        o('na').textContent = `Dochód na osobę: ${zl(naOs)} (kryterium ${zl(KRYTERIUM_FA)})`;
+        if (s.kwota === 0) { o('kw').textContent = 'Świadczenie nie przysługuje'; o('opis').textContent = `Dochód przekracza kryterium o ${zl(s.przekroczenie)} na osobę – po odjęciu tej kwoty od ${zl(s.pelne)} zostaje mniej niż 100 zł, a takiego świadczenia się nie wypłaca.`; return; }
+        const t = terminFA(m);
+        o('kw').textContent = `${zl(s.kwota)} na dziecko${d > 1 ? ` · ${zl(s.kwota * d)} razem` : ''} miesięcznie`;
+        const zl1 = s.przekroczenie > 0 ? `Dochód przekracza kryterium o ${zl(s.przekroczenie)} na osobę – o tyle mniej na każde dziecko (zasada „złotówka za złotówkę”). ` : a > 1000 ? 'Świadczenie wynosi najwyżej 1000 zł, nawet przy wyższych alimentach. ' : '';
+        o('opis').textContent = zl1 + (t.stracone === 0
+          ? `Świadczenie od października 2027 r., pierwsza wypłata do ${t.wyplata}${m === 10 ? ' (z wyrównaniem za październik)' : m === 9 ? ' (z wyrównaniem za październik)' : ''}.`
+          : `Prawo od miesiąca wniosku – od ${MO[t.od]}. Przy wniosku w ${MW[m]} przepada ${t.stracone} ${t.stracone === 1 ? 'miesiąc' : 'miesiące'} (${zl(s.kwota * d * t.stracone)}). Wypłata do ${t.wyplata}.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

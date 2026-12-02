@@ -110,7 +110,7 @@ Samotny rodzic – panna, kawaler, wdowa, wdowiec, osoba rozwiedziona lub w sepa
 - pełnoletnie do 25 lat, które się uczy (i nie ma dochodów ponad limit),
 - pełnoletnie pobierające zasiłek pielęgnacyjny lub rentę socjalną.
 
-Nie przysługuje to rodzicowi, który wychowuje dziecko wspólnie z drugim rodzicem, także w pieczy naprzemiennej. Korzyść jest taka sama jak przy małżeństwie z osobą bez dochodu – np. przy dochodzie 60 000 zł podatek spada z 3600 zł do zera.
+Nie przysługuje to rodzicowi, który wychowuje dziecko wspólnie z drugim rodzicem, także w pieczy naprzemiennej. Korzyść jest taka sama jak przy małżeństwie z osobą bez dochodu – np. przy dochodzie 60 000 zł podatek spada z 3600 zł do zera. Samotny rodzic, który nie dostaje zasądzonych alimentów, może też ubiegać się o [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/) – do 1000 zł miesięcznie na dziecko.
 
 ## Ulga na dzieci przy wspólnym rozliczeniu
 
