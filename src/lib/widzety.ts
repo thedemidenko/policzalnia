@@ -2064,6 +2064,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'nagroda-jubileuszowa': async () => {
+    const { nagrodaJubileuszowa, nastepnyJubileusz } = await import('./nagroda-jubileuszowa');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie twoja nagroda jubileuszowa?</h3>
+        <label>Gdzie pracujesz?<select data-i="s"><option value="b">urząd, samorząd, służba cywilna, szkoła (nauczyciel)</option><option value="p">firma prywatna lub inna jednostka</option></select></label>
+        <label>Staż pracy – lata <output data-o="l"></output><input type="range" min="0" max="45" step="1" value="18" data-i="l"></label>
+        <label>Staż pracy – miesiące <output data-o="m"></output><input type="range" min="0" max="11" step="1" value="6" data-i="m"></label>
+        <label>Wynagrodzenie miesięczne brutto <output data-o="w"></output><input type="range" min="4000" max="20000" step="100" value="7000" data-i="w"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="p32"> dochód w roku przekroczy 120 000 zł (PIT 32%)</label>
+        <div class="wz-wynik"><small data-o="kiedy"></small><b data-o="kw"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const lat = (n: number) => (n === 1 ? 'rok' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'lata' : 'lat');
+      const mies = (n: number) => (n === 1 ? 'miesiąc' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'miesiące' : 'miesięcy');
+      const licz = () => {
+        const l = +i('l').value, m = +i('m').value, w = +i('w').value, st = i('p32').checked ? 0.32 : 0.12;
+        o('l').textContent = `${l} ${lat(l)}`; o('m').textContent = `${m} ${mies(m)}`; o('w').textContent = zl(w);
+        const j = nastepnyJubileusz(l, m);
+        if (!j) { o('kiedy').textContent = 'Staż 45 lat i więcej'; o('kw').textContent = 'To już ostatni jubileusz'; o('opis').textContent = 'Najwyższa nagroda – 400% pensji – przysługuje po 45 latach pracy. Kolejnych stopni przepisy nie przewidują.'; return; }
+        const n = nagrodaJubileuszowa(w, j.procent, st);
+        const za = j.brakMiesiecy >= 12 ? `${Math.floor(j.brakMiesiecy / 12)} ${lat(Math.floor(j.brakMiesiecy / 12))}${j.brakMiesiecy % 12 ? ` i ${j.brakMiesiecy % 12} ${mies(j.brakMiesiecy % 12)}` : ''}` : `${j.brakMiesiecy} ${mies(j.brakMiesiecy)}`;
+        o('kiedy').textContent = `Najbliższy jubileusz: ${j.lata} lat pracy (${j.procent}% pensji) – za ${za}`;
+        o('kw').textContent = `${zl(n.brutto)} brutto · ok. ${zl(n.netto)} na rękę`;
+        const em = j.przyEmeryturze && i('s').value === 'b' ? ' Do jubileuszu brakuje mniej niż 12 miesięcy – pracownik samorządowy, który teraz odchodzi na emeryturę lub rentę, dostaje nagrodę w dniu rozwiązania umowy.' : '';
+        o('opis').textContent = (i('s').value === 'p'
+          ? 'Kodeks pracy nie przewiduje nagrody jubileuszowej – w firmie przysługuje tylko, gdy przewiduje ją regulamin wynagradzania, układ zbiorowy albo umowa. Kwota pokazuje wariant ze skalą z budżetówki.'
+          : `Od nagrody nie płaci się składek ZUS ani zdrowotnej – potrąca się tylko zaliczkę na PIT (${Math.round(st * 100)}%): ${zl(n.pit)}. U pracowników samorządowych podstawą jest pensja liczona jak ekwiwalent za urlop, ze stałymi dodatkami.`) + em;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

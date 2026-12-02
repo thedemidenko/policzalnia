@@ -91,7 +91,7 @@ Do podstawy wchodzi wynagrodzenie, które **pracownik otrzymał** w 2026 r. – 
 | --- | --- |
 | pensja zasadnicza | wynagrodzenie chorobowe i zasiłek chorobowy |
 | dodatek stażowy, funkcyjny, motywacyjny | zasiłek macierzyński i opiekuńczy |
-| premie regulaminowe | nagroda jubileuszowa |
+| premie regulaminowe | [nagroda jubileuszowa](/poradniki/nagroda-jubileuszowa/) |
 | wynagrodzenie za nadgodziny | odprawy |
 | wynagrodzenie za urlop wypoczynkowy | ekwiwalent za niewykorzystany urlop |
 | dodatek za pracę w nocy | trzynastka za 2025 r. |

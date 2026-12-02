@@ -92,7 +92,7 @@ Stosuje się współczynnik z roku, w którym kończy się umowa – także do u
 | Pensja zasadnicza, stałe dodatki (np. funkcyjny, stażowy) | w wysokości z miesiąca odejścia |
 | Premie miesięczne, prowizje, nadgodziny, dodatek nocny | średnia z 3 miesięcy przed odejściem |
 | Premie kwartalne, półroczne, roczne | średnia z 12 miesięcy przed odejściem |
-| Nagroda jubileuszowa, odprawa, wynagrodzenie za urlop i chorobowe, jednorazowe nagrody | nie wlicza się |
+| [Nagroda jubileuszowa](/poradniki/nagroda-jubileuszowa/), odprawa, wynagrodzenie za urlop i chorobowe, jednorazowe nagrody | nie wlicza się |
 
 Jeśli w ciągu 3 miesięcy przed odejściem była choroba albo urlop, składniki zmienne przelicza się tak, jakby przepracowano pełny okres.
 
