@@ -82,7 +82,7 @@ nazwa: pielegnacyjny
 
 - **Zakład opiekuńczo-leczniczy (ZOL) i pielęgnacyjno-opiekuńczy (ZPO)** – w czasie pobytu w takiej placówce dodatek nie przysługuje, chyba że osoba przebywa poza nią **dłużej niż 2 tygodnie w miesiącu** (art. 75 ust. 4). Przepis nie wymienia domów pomocy społecznej.
 - **Brak prawa do emerytury lub renty** – dodatek jest dodatkiem do świadczenia, więc nie dostanie go osoba bez emerytury lub renty.
-- **Zasiłek pielęgnacyjny z gminy** – zasiłku pielęgnacyjnego (świadczenia rodzinnego) nie wypłaca się osobie uprawnionej do dodatku pielęgnacyjnego. Emeryt, który pobierał zasiłek pielęgnacyjny, po 75. urodzinach dostaje zamiast niego dodatek z ZUS.
+- **Zasiłek pielęgnacyjny z gminy** – zasiłku pielęgnacyjnego (świadczenia rodzinnego) nie wypłaca się osobie uprawnionej do dodatku pielęgnacyjnego. Emeryt, który pobierał zasiłek pielęgnacyjny, po 75. urodzinach dostaje zamiast niego dodatek z ZUS. Czym innym jest [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/) – 3488 zł dla rodzica dziecka z orzeczeniem.
 
 ## Czy od dodatku pielęgnacyjnego płaci się podatek?
 

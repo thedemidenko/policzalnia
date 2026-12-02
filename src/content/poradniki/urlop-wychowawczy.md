@@ -54,7 +54,7 @@ Urlop wychowawczy przysługuje **pracownikowi zatrudnionemu co najmniej 6 miesi�
 
 - **Wymiar**: do **36 miesięcy** łącznie dla obojga rodziców.
 - **Termin**: najpóźniej do **końca roku kalendarzowego, w którym dziecko kończy 6 lat**.
-- **Dziecko z niepełnosprawnością** (z orzeczeniem): dodatkowo do 36 miesięcy, najdłużej do 18. urodzin.
+- **Dziecko z niepełnosprawnością** (z orzeczeniem): dodatkowo do 36 miesięcy, najdłużej do 18. urodzin; rodzic może też dostać [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/) – 3488 zł miesięcznie w 2027 r.
 - **Wyłączny miesiąc**: każdemu z rodziców przysługuje **1 miesiąc**, którego nie można przenieść na drugiego. Jeśli z urlopu korzysta tylko jeden rodzic, ma do dyspozycji 35 miesięcy – chyba że drugi rodzic nie żyje, nie ma władzy rodzicielskiej albo został jej pozbawiony (wtedy cała pula 36 miesięcy).
 - **Podział**: urlop można wziąć w **maksymalnie 5 częściach**; oboje rodzice mogą korzystać z niego jednocześnie.
 

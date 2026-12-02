@@ -106,7 +106,7 @@ Obywatele innych państw UE i osoby objęte koordynacją zabezpieczenia społecz
 - **aktywność zawodowa w Polsce** w miesiącu poprzedzającym – praca albo działalność; świadczenie za dany miesiąc wypłaca się po weryfikacji poprzedniego,
 - **realizacja obowiązku szkolnego** lub przedszkolnego przez dziecko w Polsce.
 
-Warunek aktywności zawodowej nie dotyczy rodzin, w których dziecko jest **obywatelem polskim** albo ma **orzeczenie o niepełnosprawności**. Przy braku pracy, ale z ubezpieczeniem zdrowotnym z określonego tytułu, świadczenie przysługuje jeszcze przez 3 miesiące (6 przy trojgu i więcej dzieci) – raz w okresie świadczeniowym.
+Warunek aktywności zawodowej nie dotyczy rodzin, w których dziecko jest **obywatelem polskim** albo ma **orzeczenie o niepełnosprawności**. Rodzic dziecka z orzeczeniem może też dostać z gminy [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/). Przy braku pracy, ale z ubezpieczeniem zdrowotnym z określonego tytułu, świadczenie przysługuje jeszcze przez 3 miesiące (6 przy trojgu i więcej dzieci) – raz w okresie świadczeniowym.
 
 ![Dzieci z plecakami w drodze do szkoły](../../assets/poradniki/800-plus/szkola.jpg)
 

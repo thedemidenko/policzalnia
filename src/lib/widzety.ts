@@ -1949,6 +1949,28 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // świadczenie pielęgnacyjne 2027: 3488 zł, +100% na każde kolejne dziecko z orzeczeniem, składki z gminy
+  'pielegnacyjne': async () => {
+    const { pielegnacyjne } = await import('./pielegnacyjne');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie świadczenie pielęgnacyjne w 2027 roku?</h3>
+        <label>Dzieci z orzeczeniem pod Twoją opieką <output data-o="n"></output><input type="range" min="1" max="4" step="1" value="1" data-i="n"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = el.querySelector<HTMLInputElement>('[data-i="n"]')!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const n = +i.value; o('n').textContent = String(n);
+        const a = pielegnacyjne(2026, n), b = pielegnacyjne(2027, n);
+        const rows: [string, number, number][] = [['2026 r.', a.miesiecznie, 4], ['2027 r.', b.miesiecznie, 2]];
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t} – miesięcznie</span><span class="ws-pasek"><i style="--w:${((v / b.miesiecznie) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `${zl(b.miesiecznie)} miesięcznie, ${zl(b.rocznie)} w 2027 r.`;
+        o('opis').textContent = `${n > 1 ? `Na drugie i każde kolejne dziecko świadczenie rośnie o 100% – ${n} × ${zl(b.kwota)}. ` : ''}Bez kryterium dochodowego i bez podatku. Gmina opłaca składki emerytalne i rentowe od kwoty świadczenia – na konto w ZUS trafia ok. ${zl(b.skladkaEmerytalna)} miesięcznie (jeśli nie masz innego tytułu do ubezpieczeń). Możesz pracować bez limitu zarobków.`;
+      };
+      i.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
