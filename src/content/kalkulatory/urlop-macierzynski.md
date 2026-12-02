@@ -139,5 +139,6 @@ Od zasiłku macierzyńskiego **nie płaci się składek ZUS ani zdrowotnej** –
 | Wniosek o urlop ojcowski | co najmniej 7 dni przed rozpoczęciem |
 | Urlop ojcowski | do ukończenia przez dziecko 12 miesięcy |
 | Urlop rodzicielski | do końca roku, w którym dziecko kończy 6 lat |
+| Wniosek o [800 plus](/poradniki/800-plus/) na noworodka | do 3 miesięcy od urodzenia – wtedy świadczenie od miesiąca urodzenia |
 
 Na urlopie rodzicielskim można **pracować na część etatu** (do połowy). Zasiłek zmniejsza się wtedy proporcjonalnie do wymiaru pracy, a urlop wydłuża. Po urlopie rodzicielskim można jeszcze wziąć bezpłatny [urlop wychowawczy](/poradniki/urlop-wychowawczy/) – do 36 miesięcy, ze składkami emerytalnymi z budżetu.

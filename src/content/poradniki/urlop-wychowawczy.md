@@ -70,7 +70,7 @@ Podstawa składek (art. 18 ust. 5b i 14):
 - **nie więcej** niż przeciętna pensja z 12 miesięcy przed urlopem,
 - **nie mniej** niż 75% płacy minimalnej – w 2027 r. 3712,50 zł.
 
-Rodziny o niskich dochodach mogą w tym czasie ubiegać się w gminie o świadczenia rodzinne, w tym dodatek do zasiłku rodzinnego z tytułu opieki nad dzieckiem w okresie urlopu wychowawczego.
+Niezależnie od urlopu na każde dziecko przysługuje [800 plus](/poradniki/800-plus/) – bez kryterium dochodowego. Rodziny o niskich dochodach mogą w tym czasie ubiegać się w gminie o świadczenia rodzinne, w tym dodatek do zasiłku rodzinnego z tytułu opieki nad dzieckiem w okresie urlopu wychowawczego.
 
 ![Mama pracuje zdalnie z dzieckiem na kolanach](../../assets/poradniki/urlop-wychowawczy/praca.jpg)
 

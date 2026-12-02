@@ -117,4 +117,5 @@ Po urlopie rodzicielskim każdy z rodziców może wziąć bezpłatny urlop wycho
 
 - 2 dni (albo 16 godzin) **zwolnienia na opiekę nad dzieckiem do 14 lat** w każdym roku – z zachowaniem wynagrodzenia (art. 188),
 - [zasiłek opiekuńczy](/praca/zwolnienie-lekarskie/) na chore dziecko – 80% podstawy,
-- [ulga na dzieci](/poradniki/ulga-na-dzieci/) w zeznaniu PIT – 1112,04 zł rocznie na pierwsze i drugie dziecko.
+- [ulga na dzieci](/poradniki/ulga-na-dzieci/) w zeznaniu PIT – 1112,04 zł rocznie na pierwsze i drugie dziecko,
+- [800 plus](/poradniki/800-plus/) – wniosek na noworodka złożony w 3 miesiące od urodzenia daje świadczenie od miesiąca urodzenia.

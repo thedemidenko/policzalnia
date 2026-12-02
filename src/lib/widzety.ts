@@ -1892,6 +1892,34 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // 800 plus: termin wniosku na okres czerwiec 2027 – maj 2028, termin wypłaty, utracone miesiące
+  '800-plus': async () => {
+    const { plan800 } = await import('./800-plus');
+    return (el) => {
+      const M = ['', '', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień'];
+      el.innerHTML = `<h3>Kiedy złożyć wniosek o 800 plus na 2027/2028?</h3>
+        <label>Liczba dzieci do 18 lat <output data-o="n"></output><input type="range" min="1" max="8" step="1" value="2" data-i="n"></label>
+        <label>Wniosek złożę w<select data-i="m">${[2, 3, 4, 5, 6, 7, 8].map((m) => `<option value="${m}"${m === 3 ? ' selected' : ''}>${M[m]} 2027</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const n = +i('n').value, m = +i('m').value;
+        o('n').textContent = String(n);
+        const p = plan800(n, m);
+        const rows: [string, number, number][] = [['możliwe w okresie', p.rocznie, 4], ['dostaniesz', p.suma, 2]];
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / p.rocznie) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = p.utracone ? `Stracisz ${zl(p.strata)} – ${p.utracone} ${p.utracone === 1 ? 'miesiąc' : 'miesiące'} bez świadczenia` : `Pierwsza wypłata najpóźniej ${p.termin}`;
+        o('opis').textContent = p.utracone
+          ? `Przy wniosku w ${['', '', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu'][m]} prawo do 800 plus przysługuje dopiero od tego miesiąca, a czerwiec${p.utracone > 1 ? ' i lipiec' : ''} przepada. Wypłata do ${p.termin}. Złóż wniosek do 30 czerwca, żeby dostać świadczenie za cały okres.`
+          : `${n} × 800 zł × 12 miesięcy = ${zl(p.suma)} za okres od czerwca 2027 do maja 2028 r.${m <= 4 ? ' Wniosek złożony do 30 kwietnia – ZUS wypłaci świadczenie za czerwiec najpóźniej 30 czerwca.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');
