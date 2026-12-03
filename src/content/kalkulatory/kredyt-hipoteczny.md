@@ -164,6 +164,8 @@ Przy wcześniejszej spłacie całkowity koszt kredytu spada o odsetki i inne kos
 
 Przeniesienie kredytu do innego banku liczymy w poradniku [refinansowanie kredytu hipotecznego](/poradniki/refinansowanie-kredytu-hipotecznego/).
 
+Przy nadpłacie wybierasz, czy [skrócić okres, czy obniżyć ratę](/poradniki/skrocic-okres-czy-obnizyc-rate/). Przy kłopotach ze spłatą pomogą poradniki [wakacje kredytowe](/poradniki/wakacje-kredytowe/) i [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/).
+
 ## Jakie są dodatkowe koszty zakupu mieszkania?
 
 Poza wkładem własnym przygotuj pieniądze na:

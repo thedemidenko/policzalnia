@@ -206,3 +206,5 @@ Do wpisu hipoteki nowy bank może podnieść marżę. Im szybciej złożysz wnio
 ## Refinansować czy nadpłacać?
 
 To nie są rywale. Refinansowanie obniża cenę długu, nadpłata – sam dług. Najpierw sprawdź tańszą stopę, a zaoszczędzone 250 zł miesięcznie przeznacz na nadpłatę. Porównanie z inwestowaniem znajdziesz w poradniku [nadpłacać kredyt czy inwestować](/poradniki/nadplacac-kredyt-czy-inwestowac/).
+
+Rata jest za wysoka tylko przejściowo? Sprawdź koszt [wakacji kredytowych](/poradniki/wakacje-kredytowe/). Kilka mniejszych długów połączy [konsolidacja](/poradniki/konsolidacja-kredytow/).

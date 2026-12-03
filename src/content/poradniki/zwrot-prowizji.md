@@ -189,3 +189,5 @@ Porównanie z inwestowaniem opisujemy w poradniku [nadpłacać kredyt czy inwest
 - **Żądanie całej prowizji.** Należy się tylko część za skrócony okres.
 - **Oddanie sprawy firmie za duży procent.** Sama reklamacja jest bezpłatna.
 - **Zgoda na ugodę bez wyliczenia.** Najpierw sprawdź, ile wynosi pełna kwota.
+
+Spłacasz stare kredyty nowym? Policz całość w poradniku [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/).

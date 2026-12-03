@@ -256,3 +256,5 @@ Proporcje dopasuj do oprocentowania kredytu i swojej odporności na ryzyko.
 6. Wracaj do decyzji **raz w roku** i po każdej dużej zmianie stóp procentowych.
 
 Przed nadpłatą sprawdź, czy kredytu nie da się potanić: [refinansowanie kredytu hipotecznego](/poradniki/refinansowanie-kredytu-hipotecznego/). Jeśli dopiero wybierasz, porównaj, czy [kupić, czy wynajmować mieszkanie](/poradniki/kupic-czy-wynajmowac-mieszkanie/).
+
+Wybierasz nadpłatę? Zdecyduj jeszcze, czy [skrócić okres, czy obniżyć ratę](/poradniki/skrocic-okres-czy-obnizyc-rate/).

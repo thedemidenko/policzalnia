@@ -249,7 +249,56 @@ const prowizja: Pismo = {
   },
 };
 
+/** Ile zostaje na tę ratę: dochód − wydatki − raty innych kredytów. */
+export const nadwyzka = (d: Dane) => r2(liczba(d.dochod) - liczba(d.wydatki) - liczba(d.inne));
+const restr: Pismo = {
+  slug: 'wniosek-o-restrukturyzacje-kredytu', nazwa: 'Wniosek o restrukturyzację kredytu', plik: 'wniosek-o-restrukturyzacje-kredytu',
+  grupy: [
+    ['Ty i bank', [...osoba(), { k: 'bank', e: 'Bank', p: 'Bank S.A.' }, { k: 'bankadr', e: 'Adres banku' }, ...GDZIE]],
+    ['Kredyt', [
+      { k: 'rodzaj', e: 'Rodzaj kredytu', typ: 'select', opcje: [['hipoteczny', 'hipoteczny'], ['gotowkowy', 'gotówkowy, ratalny, karta lub limit']] },
+      { k: 'nr', e: 'Numer umowy' }, { k: 'od', e: 'Data zawarcia umowy', typ: 'date' },
+      { k: 'raty', e: 'Obecna rata miesięczna (zł)', typ: 'number' }, { k: 'zal', e: 'Zaległość (zł)', typ: 'number', pomoc: 'Puste pole oznacza brak zaległości.' },
+      { k: 'wezw', e: 'Dzień otrzymania wezwania do zapłaty', typ: 'date', pomoc: 'Wpisz, jeśli bank już wysłał wezwanie.' },
+    ]],
+    ['Budżet domowy', [
+      { k: 'osob', e: 'Liczba osób w gospodarstwie', typ: 'number' }, { k: 'dochod', e: 'Dochód netto gospodarstwa miesięcznie (zł)', typ: 'number' },
+      { k: 'wydatki', e: 'Wydatki na utrzymanie miesięcznie (zł)', typ: 'number' }, { k: 'inne', e: 'Raty innych kredytów (zł)', typ: 'number' },
+    ]],
+    ['O co prosisz', [
+      { k: 'co', e: 'Zmiana', typ: 'select', opcje: [['okres', 'dłuższy okres i niższa rata'], ['zaw', 'czasowe zawieszenie całych rat'], ['kap', 'czasowa spłata samych odsetek'], ['zalegl', 'rozłożenie zaległości na raty']] },
+      { k: 'mies', e: 'Na ile miesięcy?', typ: 'number', gdy: (d) => d.co !== 'okres' },
+      { k: 'prop', e: 'Proponowana rata (zł)', typ: 'number', pomoc: 'Puste pole: wstawimy kwotę, która zostaje z budżetu.', gdy: (d) => d.co === 'okres' },
+      { k: 'powod', e: 'Dlaczego nie możesz spłacać?', typ: 'textarea', p: 'utrata pracy dnia…, choroba, niższe dochody od…' },
+      { k: 'plan', e: 'Kiedy i dzięki czemu sytuacja się poprawi?', typ: 'textarea', p: 'nowa umowa o pracę od…, koniec innego kredytu w…' },
+    ]],
+  ],
+  tresc: (d) => {
+    const hip = (d.rodzaj || 'hipoteczny') === 'hipoteczny', n = nadwyzka(d), prop = liczba(d.prop) || Math.max(0, n), m = liczba(d.mies);
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'bank')}\n${v(d, 'bankadr')}`, s: 'adresat', b: true }, { t: 'Wniosek o restrukturyzację zadłużenia', s: 'tytul' }];
+    l.push({ t: `Dotyczy umowy kredytu ${hip ? 'hipotecznego' : ''} nr ${v(d, 'nr')}, zawartej dnia ${jestData(d.od) ? dataSlownie(d.od) : `${KROPKI}.`}`.replace('  ', ' ') });
+    l.push({ t: `Na podstawie ${hip ? 'art. 33 ustawy z dnia 23 marca 2017 r. o kredycie hipotecznym oraz o nadzorze nad pośrednikami kredytu hipotecznego i agentami' : 'art. 75c ustawy z dnia 29 sierpnia 1997 r. – Prawo bankowe'} wnoszę o restrukturyzację zadłużenia.${jestData(d.wezw) ? ` Wezwanie do zapłaty dotarło do mnie dnia ${dataSlownie(d.wezw)}` : ''}` });
+    l.push({ t: 'Wniosek', s: 'sekcja' }, { t: d.co === 'zaw' ? `Proszę o zawieszenie spłaty całych rat na ${m || KROPKI} mies. oraz o wskazanie wpływu zawieszenia na wysokość rat i okres kredytu.` : d.co === 'kap' ? `Proszę o zawieszenie spłaty części kapitałowej na ${m || KROPKI} mies. W tym czasie będę płacić odsetki.` : d.co === 'zalegl' ? `Proszę o rozłożenie zaległości ${kw(liczba(d.zal))} na ${m || KROPKI} rat miesięcznych${liczba(d.zal) && m ? ` po ok. ${zl(r2(liczba(d.zal) / m))}` : ''}, płatnych razem z bieżącymi ratami.` : `Proszę o wydłużenie okresu kredytowania i obniżenie raty do kwoty ok. ${kw(prop)} miesięcznie.` });
+    l.push({ t: 'Sytuacja finansowa', s: 'sekcja' }, { t: `Przyczyna trudności: ${bez(v(d, 'powod'))}.` });
+    for (const [e, k] of [['osoby w gospodarstwie', 'osob']] as const) l.push({ t: `– ${e}: ${v(d, k)},`, s: 'punkt' });
+    l.push({ t: `– dochód netto gospodarstwa: ${kw(liczba(d.dochod))} miesięcznie,`, s: 'punkt' }, { t: `– wydatki na utrzymanie: ${kw(liczba(d.wydatki))} miesięcznie,`, s: 'punkt' });
+    if (liczba(d.inne)) l.push({ t: `– raty innych kredytów: ${zl(liczba(d.inne))} miesięcznie,`, s: 'punkt' });
+    l.push({ t: `– na ratę tego kredytu zostaje: ${liczba(d.dochod) ? zl(Math.max(0, n)) : `${KROPKI} zł`}, obecna rata: ${kw(liczba(d.raty))}${liczba(d.zal) ? `, zaległość: ${zl(liczba(d.zal))}` : ''}.`, s: 'punkt' });
+    if ((d.plan ?? '').trim()) l.push({ t: `Przewidywana poprawa: ${bez(v(d, 'plan'))}.` });
+    l.push({ t: 'Proszę o pisemną odpowiedź, a w razie odmowy – o szczegółowe wyjaśnienie przyczyn, do czego zobowiązuje ' + (hip ? 'art. 34 ustawy o kredycie hipotecznym.' : 'art. 75c ust. 5 Prawa bankowego.') + (hip ? ' Proszę też o informację, czy mogę uzyskać wsparcie z Funduszu Wsparcia Kredytobiorców.' : '') });
+    l.push({ t: 'Do czasu rozpatrzenia wniosku proszę o niepodejmowanie działań windykacyjnych i niewypowiadanie umowy.' });
+    l.push({ t: 'Załączniki: potwierdzenie dochodów, zestawienie wydatków, dokumenty potwierdzające przyczynę trudności.' }, podpis('podpis kredytobiorcy'));
+    return l;
+  },
+  uwagi: (d) => {
+    const u: string[] = [], n = nadwyzka(d);
+    if (jestData(d.wezw)) u.push('Wniosek złóż w 14 dni roboczych od otrzymania wezwania.');
+    if (liczba(d.dochod) && liczba(d.wydatki)) u.push(n > 0 ? `Na ratę zostaje ${zl(n)} miesięcznie.` : 'Po wydatkach nic nie zostaje na ratę. Rozważ zawieszenie rat, Fundusz Wsparcia Kredytobiorców albo poradę o upadłości konsumenckiej.');
+    return u;
+  },
+};
+
 /** Przywraca kropkę w „2026 r” uciętą przez bez() w środku zdania i skleja rok z „r.” twardą spacją. */
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

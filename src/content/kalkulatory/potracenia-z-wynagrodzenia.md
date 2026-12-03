@@ -196,3 +196,5 @@ Egzekucji nie podlegają m.in. (art. 833 § 6 KPC i ustawy szczególne):
 Komornik nie zajmuje też podstawowych przedmiotów urządzenia domowego, ubrań i pościeli w niezbędnej liczbie ani narzędzi potrzebnych do osobistej pracy (art. 829 KPC). Jeśli dług rośnie przez odsetki szybciej, niż spłaca go komornik, ich wysokość pokaże [kalkulator odsetek ustawowych](/oszczedzanie/kalkulator-odsetek/).
 
 Zanim komornik zacznie potrącenia, wierzyciel musi uzyskać wyrok albo nakaz zapłaty – ile kosztuje pozew (także w e-sądzie), pokaże [kalkulator opłaty sądowej](/firma/oplata-sadowa/).
+
+Dług wobec banku? Wcześniejsze możliwości opisuje poradnik [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/).

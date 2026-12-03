@@ -195,3 +195,5 @@ Często tak, ale na zasadach banku. Zwykle potrzebny jest aneks i ponowna ocena 
 5. Wpisz dane do [kalkulatora kredytu hipotecznego](/kredyty/kredyt-hipoteczny/) i obejrzyj harmonogram.
 
 Nie masz jeszcze mieszkania? Policz, czy lepiej [kupić, czy wynajmować](/poradniki/kupic-czy-wynajmowac-mieszkanie/).
+
+Nadpłacasz? Porównaj, czy [skrócić okres, czy obniżyć ratę](/poradniki/skrocic-okres-czy-obnizyc-rate/).

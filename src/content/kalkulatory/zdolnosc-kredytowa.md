@@ -126,3 +126,5 @@ Pamiętaj, że oprócz wkładu własnego trzeba mieć gotówkę na koszty transa
 Tak. Banki najchętniej akceptują **umowę o pracę na czas nieokreślony**. Umowa na czas określony zwykle wystarcza, gdy trwa jeszcze co najmniej kilka miesięcy albo była przedłużana. Przy **umowie zlecenia i o dzieło** banki wymagają zwykle ciągłości dochodu przez 6–12 miesięcy.
 
 Przy **działalności gospodarczej** bank liczy dochód z zeznań podatkowych, zwykle po co najmniej 12–24 miesiącach prowadzenia firmy. Na ryczałcie liczy się przychód pomniejszony o podatek i składki, co często daje niższą zdolność niż sugerowałaby faktura. Ile zostaje na rękę z różnych umów, policzysz w [kalkulatorze wynagrodzeń](/praca/kalkulator-wynagrodzen/) i [kalkulatorze B2B](/firma/kalkulator-b2b/).
+
+Zdolność obniża suma rat – sprawdź, czy pomoże [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/).

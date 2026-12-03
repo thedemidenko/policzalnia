@@ -35,6 +35,8 @@ poradniki:
   - zwrot-prowizji
   - raty-rowne-czy-malejace
   - nadplacac-kredyt-czy-inwestowac
+  - skrocic-okres-czy-obnizyc-rate
+  - konsolidacja-kredytow
   - stala-czy-zmienna-stopa
   - sprzedaz-mieszkania-przed-5-latami
 zrodla:
@@ -83,6 +85,8 @@ Wiele poradników pisze, że **skrócenie okresu jest zawsze lepsze**. Daje wię
 **Strategia mix** łączy oba warianty: wybierasz w banku niższą ratę, a różnicę do dotychczasowej raty nadpłacasz co miesiąc. Przy ratach równych efekt jest **dokładnie taki sam jak przy skróceniu okresu** (110 395 zł oszczędności w przykładzie), a różnica polega na bezpieczeństwie – obowiązkowa rata jest niższa, więc w gorszym miesiącu możesz nie dopłacać. Kalkulator pokazuje wszystkie trzy warianty obok siebie.
 
 Wybierz **niższą ratę**, jeśli zależy ci na płynności budżetu albo zdolności kredytowej. Wybierz **krótszy okres**, jeśli i tak nie będziesz dopłacać różnicy – wtedy oszczędzisz najwięcej.
+
+Warianty dla różnych kwot i strategię mix porównuje poradnik [skrócić okres czy obniżyć ratę](/poradniki/skrocic-okres-czy-obnizyc-rate/).
 
 ## Kiedy najlepiej nadpłacać kredyt?
 

@@ -206,3 +206,5 @@ Niższe oprocentowanie też ma znaczenie. Przy ofercie 5,05% zdolność wynosi 5
 - **Nie bierz maksimum.** Zostaw zapas na wzrost stóp i [koszty zakupu](/kredyty/koszty-zakupu-mieszkania/).
 
 Ile gotówki przygotować poza zdolnością, pokazuje poradnik [wkład własny](/poradniki/wklad-wlasny/).
+
+Kilka rat obniża zdolność – policz, co zmieni [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/).

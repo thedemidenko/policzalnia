@@ -5,6 +5,111 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // nadpłata: krótszy okres czy niższa rata
+  'okres-czy-rata': async () => {
+    const { obliczNadplate, opisMiesiecy } = await import('./nadplata');
+    return (el) => {
+      el.innerHTML = `<h3>Krótszy okres czy niższa rata?</h3>
+        <label>Zostało do spłaty <output data-o="s"></output><input type="range" min="10000" max="1000000" step="10000" value="400000" data-i="s"></label>
+        <label>Zostało lat <output data-o="n"></output><input type="range" min="1" max="35" step="1" value="25" data-i="n"></label>
+        <label>Oprocentowanie <output data-o="p"></output><input type="range" min="1" max="15" step="0.1" value="6" data-i="p"></label>
+        <label>Jednorazowa nadpłata <output data-o="k"></output><input type="range" min="1000" max="300000" step="1000" value="50000" data-i="k"></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const k = Math.min(i('k'), i('s') - 1);
+        o('s').textContent = zl(i('s')); o('n').textContent = String(i('n')); o('p').textContent = `${i('p').toLocaleString('pl-PL')}%`; o('k').textContent = zl(k);
+        const x = obliczNadplate({ saldo: i('s'), stopa: i('p'), rat: i('n') * 12, jednorazowa: k }), [a, b] = x.warianty, max = Math.max(a.oszczednosc, b.oszczednosc, 1);
+        o('w').innerHTML = ([['Oszczędność: krótszy okres', a.oszczednosc, 2], ['Oszczędność: niższa rata', b.oszczednosc, 0]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((Math.max(0, v) / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Krótszy okres daje ${zl(Math.max(0, a.oszczednosc - b.oszczednosc))} więcej`;
+        o('opis').textContent = `Wariant 1: koniec wcześniej o ${opisMiesiecy(x.baza.rat - a.rat)}, rata ${zl(a.rataPo)} bez zmian. Wariant 2: rata spada o ${zl(x.baza.rataPocz - b.rataPo)} do ${zl(b.rataPo)}. Jeśli tę różnicę co miesiąc nadpłacasz, efekt jest taki jak w wariancie 1.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // zawieszenie rat: koszt i nowa rata
+  'wakacje-kredytowe': async () => {
+    const { odrocz } = await import('./odroczenie');
+    return (el) => {
+      el.innerHTML = `<h3>Ile kosztuje przerwa w spłacie?</h3>
+        <label>Zostało do spłaty <output data-o="s"></output><input type="range" min="5000" max="1000000" step="5000" value="400000" data-i="s"></label>
+        <label>Zostało lat <output data-o="n"></output><input type="range" min="1" max="35" step="1" value="25" data-i="n"></label>
+        <label>Oprocentowanie <output data-o="p"></output><input type="range" min="1" max="15" step="0.1" value="6" data-i="p"></label>
+        <label>Przerwa (miesiące) <output data-o="m"></output><input type="range" min="1" max="12" step="1" value="3" data-i="m"></label>
+        <label>Co zawieszasz<select data-i="c"><option value="cala">całą ratę (odsetki dopisane do długu)</option><option value="kapital">tylko kapitał (płacisz odsetki)</option></select></label>
+        <label>Po przerwie<select data-i="q"><option value="okres">spłata kończy się później</option><option value="rata">koniec bez zmian, wyższa rata</option></select></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const g = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const mies = +g('n') * 12, m = Math.min(+g('m'), mies - 1);
+        o('s').textContent = zl(+g('s')); o('n').textContent = g('n'); o('p').textContent = `${(+g('p')).toLocaleString('pl-PL')}%`; o('m').textContent = String(m);
+        const x = odrocz({ saldo: +g('s'), stopa: +g('p'), miesiace: mies, przerwa: m, co: g('c') as 'cala' | 'kapital', potem: g('q') as 'okres' | 'rata' }), max = Math.max(x.rata, x.rataPo);
+        o('w').innerHTML = ([['Rata dziś', x.rata, 1], ['W czasie przerwy', x.wTrakcie, 2], ['Rata po przerwie', x.rataPo, 0]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Dopłacisz ${zl(x.koszt)} do końca kredytu`;
+        o('opis').textContent = `W czasie przerwy w kieszeni zostaje ${zl(x.ulga)}. Odsetki niezapłacone w przerwie doliczamy do długu co miesiąc, stopa bez zmian, raty równe. Bank może liczyć inaczej.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // Fundusz Wsparcia Kredytobiorców
+  'fwk': async () => {
+    const { fwk } = await import('./fwk');
+    return (el) => {
+      el.innerHTML = `<h3>Czy możesz dostać pomoc z Funduszu?</h3>
+        <label>Dochód netto gospodarstwa <output data-o="d"></output><input type="range" min="0" max="20000" step="100" value="7000" data-i="d"></label>
+        <label>Osoby w gospodarstwie <output data-o="n"></output><input type="range" min="1" max="8" step="1" value="3" data-i="n"></label>
+        <label>Rata kredytu mieszkaniowego <output data-o="r"></output><input type="range" min="500" max="8000" step="50" value="2800" data-i="r"></label>
+        <label>Kredytobiorca zarejestrowany jako bezrobotny<select data-i="b"><option value="">nie</option><option value="1">tak</option></select></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const g = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const NAZWY: Record<string, string> = { bezrobocie: 'status bezrobotnego', rata: 'rata powyżej 40% dochodu', dochod: 'dochód po racie w limicie' };
+      const licz = () => {
+        o('d').textContent = zl(+g('d')); o('n').textContent = g('n'); o('r').textContent = zl(+g('r'));
+        const x = fwk({ dochod: +g('d'), osob: +g('n'), rata: +g('r'), bezrobotny: !!g('b') }), max = Math.max(x.zostaje, x.prog, 1);
+        o('w').innerHTML = ([['Dochód po zapłaceniu raty', Math.max(0, x.zostaje), 0], ['Limit dla tej liczby osób', x.prog, 2]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = x.ok ? `Spełniasz warunek: ${x.powody.map((p) => NAZWY[p]).join(', ')}` : 'Żaden z trzech warunków nie jest spełniony';
+        o('opis').textContent = x.ok ? `Wsparcie do ${zl(x.wsparcieMies)} przez najwyżej 40 miesięcy (${zl(x.razem)}). Zwrot po 2 latach: ${zl(x.rataZwrotu)} miesięcznie. Po 134 ratach w terminie umarza się ${zl(x.umorzenie)}. Sprawdź jeszcze wyłączenia, np. inne mieszkanie.` : `Rata to ${Number.isFinite(x.rdd) ? x.rdd.toLocaleString('pl-PL', { maximumFractionDigits: 1 }) : 'ponad 100'}% dochodu, a próg to ponad 40%.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // konsolidacja: rata i koszt
+  'konsolidacja': async () => {
+    const { konsoliduj } = await import('./konsolidacja');
+    return (el) => {
+      el.innerHTML = `<h3>Czy konsolidacja się opłaci?</h3>
+        <label>Suma długów <output data-o="s"></output><input type="range" min="5000" max="250000" step="1000" value="53000" data-i="s"></label>
+        <label>Średnie oprocentowanie dziś <output data-o="a"></output><input type="range" min="3" max="15" step="0.25" value="12" data-i="a"></label>
+        <label>Średnio zostało miesięcy <output data-o="n"></output><input type="range" min="6" max="96" step="3" value="27" data-i="n"></label>
+        <label>Nowe oprocentowanie <output data-o="b"></output><input type="range" min="5" max="15" step="0.25" value="9" data-i="b"></label>
+        <label>Nowy okres (miesiące) <output data-o="m"></output><input type="range" min="12" max="120" step="6" value="60" data-i="m"></label>
+        <label>Prowizja <output data-o="p"></output><input type="range" min="0" max="12" step="0.5" value="0" data-i="p"></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pr = (n: number) => `${n.toLocaleString('pl-PL')}%`;
+      const licz = () => {
+        o('s').textContent = zl(i('s')); o('a').textContent = pr(i('a')); o('n').textContent = String(i('n')); o('b').textContent = pr(i('b')); o('m').textContent = String(i('m')); o('p').textContent = pr(i('p'));
+        const x = konsoliduj([{ saldo: i('s'), stopa: i('a'), miesiace: i('n') }], { stopa: i('b'), miesiace: i('m'), prowizja: i('p') });
+        const mr = Math.max(x.rataDzis, x.rataNowa), mk = Math.max(x.kosztDzis, x.kosztNowy);
+        o('w').innerHTML = ([['Raty dziś', x.rataDzis, 1, mr], ['Nowa rata', x.rataNowa, 2, mr], ['Koszt bez zmian', x.kosztDzis, 1, mk], ['Koszt po konsolidacji', x.kosztNowy, 0, mk]] as [string, number, number, number][]).map(([t, v, c, m]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / m) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = x.roznica >= 0 ? `Taniej o ${zl(x.roznica)}` : `Drożej o ${zl(-x.roznica)}`;
+        o('opis').textContent = `Rata ${x.ulga >= 0 ? 'niższa' : 'wyższa'} o ${zl(Math.abs(x.ulga))}. Koszt to odsetki i prowizja do końca spłaty. Uproszczenie: jedna średnia stopa i jeden okres dla obecnych długów.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // wkład własny: ile gotówki na start i kiedy ją uzbierasz
   'wklad-wlasny': async () => {
     const { planWkladu, gwarancjaRKM } = await import('./wklad');

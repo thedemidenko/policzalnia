@@ -129,3 +129,5 @@ Tak – w ciągu **14 dni od zawarcia umowy**, bez podania przyczyny. Wystarczy 
 Unijna dyrektywa o kredycie konsumenckim (CCD2) miała być stosowana od **20 listopada 2026 r.**, ale Polska jeszcze jej nie wdrożyła. Projekt nowej ustawy przejęło Ministerstwo Sprawiedliwości – w wykazie prac rządu ma termin przyjęcia w 2027 r. Zapowiadane zmiany to m.in. objęcie ochroną kredytów do ok. 100 tys. euro i usług „kup teraz, zapłać później”.
 
 Do czasu wejścia w życie nowych przepisów obowiązują obecne: limit kosztów, odsetki maksymalne, obniżenie kosztów przy wcześniejszej spłacie i 14 dni na odstąpienie od umowy. Zaktualizujemy kalkulator, gdy nowa ustawa zostanie uchwalona.
+
+Masz kilka kredytów? Policz, czy opłaca się [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/). Przy problemach ze spłatą sprawdź [wakacje kredytowe](/poradniki/wakacje-kredytowe/) i [wniosek o restrukturyzację](/wzory/wniosek-o-restrukturyzacje-kredytu/).

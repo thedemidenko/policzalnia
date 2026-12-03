@@ -98,3 +98,5 @@ Oprócz opłaty komornikowi przysługuje zwrot wydatków (art. 6 i 15), m.in.:
 Wydatki wykłada wierzyciel jako zaliczkę, a komornik ściąga je potem od dłużnika. Zanim sprawa trafi do komornika, wierzyciel płaci opłatę od pozwu – policzysz ją w [kalkulatorze opłaty sądowej](/firma/oplata-sadowa/). Czy dług nie jest już przedawniony, sprawdzisz w [kalkulatorze przedawnienia](/firma/przedawnienie/).
 
 Zanim dojdzie do egzekucji, wystarczy czasem [wezwanie do zapłaty](/wzory/wezwanie-do-zaplaty/).
+
+Zanim sprawa trafi do komornika, zobacz, co zrobić, gdy [nie masz z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/).
