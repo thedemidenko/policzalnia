@@ -115,3 +115,5 @@ Kto chce płacić VAT mimo prawa do zwolnienia, **rezygnuje ze zwolnienia** – 
 - **Kasa fiskalna** – to osobny obowiązek z osobnym limitem: 20 000 zł sprzedaży dla osób prywatnych. Szczegóły w poradniku [kasa fiskalna](/poradniki/kasa-fiskalna/).
 - **Zakup usług z zagranicy** – np. reklam w zagranicznych serwisach – to import usług. Zwolniony podatnik musi wtedy zarejestrować się jako **podatnik VAT-UE** (art. 97 ust. 3) i rozliczyć VAT od tego zakupu.
 - **Podatek dochodowy** – zwolnienie z VAT nie ma związku z PIT. Przy niskich kosztach często opłaca się [ryczałt](/firma/ryczalt/); porównanie form opodatkowania znajdziesz w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
+
+Po utracie zwolnienia przydadzą się [terminy JPK i VAT na 2027 rok](/terminarz/vat/).

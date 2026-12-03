@@ -167,3 +167,5 @@ Jeśli wpłata nie wystarcza na całą zaległość z odsetkami, ZUS zalicza ją
 Odsetki finansujesz w całości z własnych środków – także od składek pracownika, które potrącono z wynagrodzenia. Nie są kosztem uzyskania przychodu.
 
 Co grozi za zaległości, jak rozłożyć dług na raty, ile kosztuje układ ratalny i kiedy ZUS umarza składki – opisujemy w poradniku [Zaległości w ZUS – raty, umorzenie, przedawnienie](/poradniki/zaleglosci-w-zus/).
+
+Żeby uniknąć odsetek, dodaj do telefonu [terminy ZUS na 2027 rok](/terminarz/zus/).

@@ -139,6 +139,6 @@ Kalkulator pokazuje wszystkie trzy efekty obok siebie.
 
 ## Jak zgłosić Mały ZUS Plus?
 
-Do **31 stycznia** złóż w ZUS formularz ZUS ZUA (albo ZZA, jeśli nie podlegasz ubezpieczeniom społecznym) z kodem tytułu ubezpieczenia zaczynającym się od **05 90** (lub 05 92). Przy rozpoczęciu lub wznowieniu działalności w trakcie roku masz na to 7 dni. W raporcie lub deklaracji za styczeń podajesz formę opodatkowania, przychód, dochód z poprzedniego roku i ustaloną podstawę.
+Do **31 stycznia** złóż w ZUS formularz ZUS ZUA (albo ZZA, jeśli nie podlegasz ubezpieczeniom społecznym) z kodem tytułu ubezpieczenia zaczynającym się od **05 90** (lub 05 92). 31 stycznia 2027 r. to niedziela, więc bezpieczniej zrobić to do 29 stycznia – zobacz [terminy ZUS w 2027 roku](/terminarz/zus/). Przy rozpoczęciu lub wznowieniu działalności w trakcie roku masz na to 7 dni. W raporcie lub deklaracji za styczeń podajesz formę opodatkowania, przychód, dochód z poprzedniego roku i ustaloną podstawę.
 
 Przy korzystaniu z ulgi w 2025 r. i zachowaniu prawa do niej nie musisz się wyrejestrowywać i zgłaszać ponownie – wystarczą dokumenty rozliczeniowe. Z ulgi można zrezygnować w każdej chwili – od miesiąca rezygnacji do końca roku płacisz wtedy pełny ZUS.

@@ -151,7 +151,7 @@ Nie będzie też progu 24% – dochód z działalności na skali powyżej 120 00
 
 Termin jest taki sam dla ryczałtu i liniowego:
 
-- **do 20 lutego 2027 r.** – jeśli pierwszy przychód w 2027 r. osiągniesz w styczniu,
+- **do 20 lutego 2027 r.** – jeśli pierwszy przychód w 2027 r. osiągniesz w styczniu; to sobota, więc termin upływa w poniedziałek 22 lutego (art. 12 § 5 Ordynacji podatkowej), a pozostałe daty podaje [terminarz PIT](/terminarz/pit/),
 - **do 20. dnia miesiąca następującego po miesiącu pierwszego przychodu** – jeśli pierwszy przychód przyjdzie później,
 - **do końca roku** – jeśli pierwszy przychód przypadnie w grudniu.
 

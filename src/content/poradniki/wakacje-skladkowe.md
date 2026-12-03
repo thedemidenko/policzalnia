@@ -189,3 +189,5 @@ Ile wynoszą wszystkie składki w Twojej firmie miesiąc po miesiącu – z waka
 ## Co się stanie, jeśli nie spełniasz warunków?
 
 ZUS może sprawdzić oświadczenia z wniosku – także po czasie, w ramach kontroli. Jeśli okaże się, że warunki nie były spełnione (np. przekroczony limit przychodu albo praca dla byłego pracodawcy), wyda **decyzję** i trzeba będzie zapłacić składki za miesiąc wakacji z **odsetkami za zwłokę**. Oświadczenia składa się pod rygorem odpowiedzialności karnej, więc przed wysłaniem wniosku sprawdź przychody z obu poprzednich lat i informacje o pomocy de minimis. Jeśli powstanie zaległość, jak wyjść z długu w ZUS, wyjaśniamy w poradniku [Zaległości w ZUS](/poradniki/zaleglosci-w-zus/).
+
+Pozostałe daty składek podają [terminy ZUS w 2027 roku](/terminarz/zus/).

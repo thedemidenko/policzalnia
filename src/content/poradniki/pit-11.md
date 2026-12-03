@@ -206,3 +206,5 @@ Za 2026 rok – według obowiązujących przepisów **tak** (stan na 3 grudnia 2
 - **Sprawdź wspólne rozliczenie** – gdy zarobki małżonków się różnią, pomoże [kalkulator wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
 - **Zachowaj dokument** do końca 2032 r. – do przedawnienia podatku za 2026 r. Przydaje się też przy kredycie.
 - **Policz zwrot** – kiedy przyjdą pieniądze, sprawdzisz w poradniku [zwrot podatku](/poradniki/zwrot-podatku/).
+
+Pozostałe obowiązki kadr, od PIT-4R po ZFŚS, zawierają [terminy pracodawcy 2027](/terminarz/pracodawca/).

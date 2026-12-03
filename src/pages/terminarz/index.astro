@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import Faq from '../../components/Faq.astro';
+import Autor from '../../components/Autor.astro';
+import Fiszka from '../../components/Fiszka.astro';
+import ListaTerminow from '../../components/ListaTerminow.astro';
+import { breadcrumbs, faqPage, graf } from '../../lib/schema';
+import { KATEGORIE, MIES, TERMINY, dzien, dzienTyg } from '../../lib/terminy';
+
+const strony = (await getCollection('terminarz', (t) => !t.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Terminarz', url: '/terminarz/' }];
+const jeden = (pre: string, m: number) => TERMINY.find((t) => t.id.startsWith(`${pre}-${String(m).padStart(2, '0')}`))!;
+const skrot = MIES.map((m, i) => ({ m, k: ['zus15', 'zus20', 'jpk'].map((p) => jeden(p, i + 1)) }));
+const przes = TERMINY.filter((t) => t.czemu).length;
+const faq = [
+  { pytanie: 'Co zrobić, gdy termin podatkowy wypada w sobotę lub niedzielę?', odpowiedz: 'Termin przechodzi na następny dzień roboczy (art. 12 § 5 Ordynacji podatkowej). Tak samo działa to przy składkach ZUS. W terminarzu podajemy już przesunięte daty i powód przesunięcia.' },
+  { pytanie: 'Do kiedy trzeba rozliczyć PIT za 2026 rok?', odpowiedz: 'Do 30 kwietnia 2027 r., czyli do piątku. Ten termin dotyczy PIT-36, PIT-36L, PIT-37, PIT-38, PIT-39 i PIT-28 oraz dopłaty podatku.' },
+  { pytanie: 'Do kiedy płaci się ZUS i VAT w 2027 roku?', odpowiedz: 'Przedsiębiorcy płacą ZUS do 20. dnia miesiąca, a spółki z o.o. do 15. dnia. VAT i JPK_V7 mają termin do 25. dnia. Gdy data wypada w dzień wolny, obowiązuje następny dzień roboczy.' },
+  { pytanie: 'Czy Wigilia przesuwa terminy podatkowe?', odpowiedz: 'Tak, 24 grudnia jest dniem ustawowo wolnym od 2025 r. W 2027 r. JPK_V7 i VAT za listopad mają termin 27 grudnia, bo 25 grudnia to sobota i święto.' },
+  { pytanie: 'Jak dodać terminy podatkowe do kalendarza w telefonie?', odpowiedz: 'Zaznacz, co cię dotyczy, i pobierz plik .ics. Po otwarciu doda on terminy do Kalendarza Google, Apple lub Outlooka, z przypomnieniem dwa dni wcześniej.' },
+];
+const zrodla = [
+  { nazwa: 'Ordynacja podatkowa – art. 12 § 5 (tekst jednolity Dz.U. 2026 poz. 622)', url: 'https://eli.gov.pl/eli/DU/2026/622/ogl' },
+  { nazwa: 'Ustawa o systemie ubezpieczeń społecznych – art. 47 (tekst jednolity Dz.U. 2026 poz. 1474)', url: 'https://eli.gov.pl/eli/DU/2026/1474/ogl' },
+  { nazwa: 'Ustawa o VAT – art. 99, 100 i 103 (tekst jednolity Dz.U. 2026 poz. 1263)', url: 'https://eli.gov.pl/eli/DU/2026/1263/ogl' },
+  { nazwa: 'Ustawa o PIT (tekst jednolity Dz.U. 2026 poz. 592)', url: 'https://eli.gov.pl/eli/DU/2026/592/ogl' },
+  { nazwa: 'Ustawa z 15 maja 2026 r. – nowe terminy wysyłki ksiąg w JPK (Dz.U. 2026 poz. 779)', url: 'https://eli.gov.pl/eli/DU/2026/779/ogl' },
+  { nazwa: 'ZUS – termin składania dokumentów i opłacania składek', url: 'https://www.zus.pl/firmy/rozliczenia-z-zus/dokumenty-rozliczeniowe/termin-skladania-dokumentow-i-oplacania-skladek' },
+];
+---
+<Base title="Terminarz podatkowy 2027 - ZUS, PIT, VAT i JPK | Policzalnia" description="Terminy podatkowe 2027 z przesunięciami na dni robocze: ZUS, PIT, VAT, JPK, CIT i PPK. Wybierz, co cię dotyczy, i dodaj daty do kalendarza w telefonie." schema={graf(breadcrumbs(sciezka), faqPage(faq))}>
+  <Okruszki sciezka={sciezka} />
+  <h1>Terminarz podatkowy 2027</h1>
+  <p class="wsk-odpowiedz">W 2027 r. przedsiębiorcy płacą <b>ZUS i PIT do 20. dnia</b>, a <b>VAT i JPK do 25. dnia</b> miesiąca. Zeznanie PIT składa się do <b>30 kwietnia</b>. Daty poniżej uwzględniają weekendy i święta – przesuwają one {przes} z {TERMINY.length} terminów na liście.</p>
+  <form class="ter-filtry" data-ter-filtry>
+    <fieldset><legend>Co cię dotyczy?</legend>{Object.entries(KATEGORIE).map(([k, n]) => <label><input type="checkbox" name="kat" value={k} /><span>{n}</span></label>)}</fieldset>
+    <div>
+      <fieldset><legend>PIT i ryczałt rozliczasz…</legend><label><input type="radio" name="pit" value="pit-m" checked /><span>co miesiąc</span></label><label><input type="radio" name="pit" value="pit-k" /><span>co kwartał</span></label></fieldset>
+      <fieldset><legend>VAT rozliczasz…</legend><label><input type="radio" name="vat" value="vat-m" checked /><span>co miesiąc</span></label><label><input type="radio" name="vat" value="vat-k" /><span>co kwartał</span></label></fieldset>
+    </div>
+    <div class="ter-najblizszy" data-najblizszy aria-live="polite" hidden></div>
+    <p class="ter-akcje"><button class="przycisk glowny" type="button" data-ter-pobierz><span>Pobierz do kalendarza (<span data-ter-ile>{TERMINY.length}</span>)</span></button><button class="przycisk" type="button" onclick="print()">Drukuj</button></p>
+  </form>
+  <article class="tresc">
+    <h2 id="kalendarz">Jakie są terminy podatkowe w 2027 roku?</h2>
+    <ListaTerminow lista={TERMINY} />
+    <h2>Kiedy płaci się ZUS i VAT w kolejnych miesiącach 2027 roku?</h2>
+    <div class="tabela-tresc"><table><thead><tr><th>Miesiąc</th><th>ZUS spółek</th><th>ZUS i PIT przedsiębiorców</th><th>VAT i JPK_V7</th></tr></thead><tbody>{skrot.map((s) => <tr><td>{s.m}</td>{s.k.map((t) => <td>{t.czemu ? <b>{dzien(t.data)}</b> : dzien(t.data)} ({dzienTyg(t.data).slice(0, 3)}.)</td>)}</tr>)}</tbody></table></div>
+    <p>Pogrubione daty są przesunięte, bo ustawowy dzień wypada w weekend lub święto. Wszystkie wolne dni roku pokazuje poradnik <a href="/poradniki/dni-wolne-2027/">dni wolne w 2027 roku</a>.</p>
+    <h2>Co nowego w terminach na 2027 rok?</h2>
+    <ul>
+      <li><b>Pierwszy JPK z księgą przychodów.</b> Czynni podatnicy VAT, którzy wysyłają JPK_V7M co miesiąc, do 30 kwietnia prześlą księgę lub ewidencję za 2026 r. Przy <a href="/poradniki/pit-36/">PIT-36</a> i <a href="/poradniki/pit-28/">PIT-28</a> to ten sam dzień co zeznanie.</li>
+      <li><b>Księgi rachunkowe później niż zeznanie.</b> Pełne księgi za 2026 r. wysyła się do 31 lipca. To sobota, więc termin upływa 2 sierpnia (Dz.U. 2026 poz. 779).</li>
+      <li><b>Autozapis do PPK.</b> Do końca lutego pracodawca informuje o nim osoby, które zrezygnowały. Od 1 marca można złożyć nową <a href="/poradniki/rezygnacja-z-ppk-czy-warto/">rezygnację z PPK</a>.</li>
+      <li><b>KSeF dla wszystkich firm.</b> Od 1 stycznia kończy się wyjątek dla najmniejszych – szczegóły w poradniku o <a href="/poradniki/ksef-2027/">KSeF w 2027 roku</a>.</li>
+    </ul>
+    <h2>Co grozi za spóźnienie z podatkiem lub składką?</h2>
+    <p>Od zaległości rosną odsetki. Ile wyniosą, policzysz w kalkulatorach <a href="/firma/odsetki-podatkowe/">odsetek podatkowych</a> i <a href="/firma/odsetki-zus/">odsetek ZUS</a>. Za niezłożoną deklarację grozi też kara skarbowa, której można uniknąć przez czynny żal, zanim urząd sam wykryje spóźnienie.</p>
+    <h2>Czego nie ma w terminarzu?</h2>
+    <p>Pomijamy terminy liczone od zdarzenia, na przykład od kupna auta, spadku czy zatrudnienia. Nie ma też akcyzy, Intrastatu, schematów podatkowych i obowiązków branżowych. Spółki z innym rokiem podatkowym niż kalendarzowy liczą terminy roczne od jego końca.</p>
+  </article>
+  <section class="powiazane"><h2>Terminy według tematu</h2><ul class="fiszki">{strony.map((s) => <Fiszka href={`/terminarz/${s.data.slug}/`} tytul={s.data.nazwa_krotka} opis={s.data.opis} sekcja={s.data.sekcja} strzalka="Zobacz →" />)}</ul></section>
+  <Faq faq={faq} />
+  <Autor autor={{ collection: 'autorzy', id: 'redakcja' }} updated={new Date('2026-12-03')} zrodla={zrodla} />
+</Base>
+<script>
+  import { uruchomTerminarz } from '../../lib/terminarz-klient';
+  uruchomTerminarz();
+</script>

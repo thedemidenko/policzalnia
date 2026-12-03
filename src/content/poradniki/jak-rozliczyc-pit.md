@@ -142,3 +142,5 @@ W zeznaniu wpisujesz **numer KRS** organizacji z wykazu organizacji pożytku pub
 Wystarczy złożyć **korektę** – w Twoim e-PIT, przez e-Deklaracje lub na papierze, zaznaczając cel złożenia „korekta”. Za 2026 r. można to zrobić aż do przedawnienia podatku, czyli **do końca 2032 r.** Jeśli korekta zwiększa podatek, dopłaca się różnicę z odsetkami za zwłokę. Nowe zasady nadpłat i wzór czynnego żalu na spóźniony PIT są w poradniku [korekta PIT i czynny żal](/poradniki/korekta-pit/). Korekta złożona do 31 maja 2027 r. pozwala jeszcze przekazać 1,5% organizacji pożytku publicznego.
 
 Masz też inne zeznania? Zyski z akcji i kryptowalut rozliczysz według poradnika [PIT-38 za 2026](/poradniki/pit-38/), a sprzedaż mieszkania – według poradnika o [sprzedaży mieszkania przed 5 latami](/poradniki/sprzedaz-mieszkania-przed-5-latami/).
+
+Zaliczki, PIT-11 i zeznania w jednym miejscu pokazują [terminy PIT 2027](/terminarz/pit/).

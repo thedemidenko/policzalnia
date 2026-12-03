@@ -77,7 +77,7 @@ Przykład na skali: dochód za 2026 r. 120 000 zł, składka roczna 10 800 zł, 
 
 Roczne rozliczenie wykazuje się w **dokumencie rozliczeniowym ZUS za kwiecień 2027 r.** – za miesiąc, w którym mija termin złożenia zeznania PIT (art. 81 ust. 2k ustawy o świadczeniach opieki zdrowotnej). Termin płatności dopłaty to **20 maja 2027 r.**
 
-Nadpłatę ZUS zwraca na wniosek, który po złożeniu rozliczenia sam przygotowuje na profilu w eZUS – wystarczy go podpisać elektronicznie (podpis zaufany, kwalifikowany albo osobisty) i wysłać.
+Nadpłatę ZUS zwraca na wniosek, który po złożeniu rozliczenia sam przygotowuje na profilu w eZUS – wystarczy go podpisać elektronicznie (podpis zaufany, kwalifikowany albo osobisty) i wysłać. Jest na to miesiąc od terminu zeznania (art. 81 ust. 2n) – bezpiecznie do końca maja; inne daty podają [terminy ZUS](/terminarz/zus/).
 
 ## Ile składki zdrowotnej można odliczyć od podatku?
 

@@ -164,3 +164,5 @@ Mimo zapowiedzi bez zmian zostają m.in.:
 | maj | 1 maja w sobotę – dodatkowy dzień wolny; długie weekendy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/) |
 | 20 maja | roczne rozliczenie składki zdrowotnej za 2026 r. |
 | 1 czerwca | waloryzacja zasiłku dla bezrobotnych |
+
+Kiedy w nowym roku zapłacić podatki i składki, pokazuje [terminarz podatkowy 2027](/terminarz/) z plikiem do kalendarza.

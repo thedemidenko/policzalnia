@@ -118,3 +118,5 @@ Ze zwolnienia nie mogą korzystać – bez względu na obroty – m.in. prawnicy
 - **Podzielona płatność (MPP)** – obowiązkowa przy fakturach powyżej 15 000 zł brutto na towary i usługi z załącznika nr 15 (np. elektronika, paliwa, usługi budowlane). Faktura musi mieć wtedy dopisek „mechanizm podzielonej płatności”.
 - **Odliczenie VAT od samochodu** – przy aucie osobowym używanym także prywatnie odliczysz 50% VAT od zakupu, leasingu i paliwa.
 - **Termin zapłaty VAT** – do 25. dnia miesiąca po okresie rozliczeniowym. Spóźnisz się – zapłacisz odsetki, które policzysz w [kalkulatorze odsetek podatkowych](/firma/odsetki-podatkowe/).
+
+Kiedy wysłać JPK_V7 i zapłacić podatek, pokazują [terminy VAT i JPK 2027](/terminarz/vat/).

@@ -91,6 +91,7 @@ header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srg
 .logo:hover { color: var(--tusz); }
 .menu { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .menu a { white-space: nowrap; color: var(--tusz); text-decoration: none; font-weight: 550; font-size: .95rem; padding: 8px 12px; border-radius: 999px; border: 1.5px solid transparent; }
+@media (min-width: 901px) and (max-width: 1320px) { .menu { gap: 0; } .menu a { font-size: .86rem; padding: 8px 9px; } }
 .menu a:hover { border-color: var(--tusz); }
 .menu a[aria-current] { background: var(--tusz); color: var(--papier); }
 @media (max-width: 760px) {
@@ -611,3 +612,35 @@ footer p { margin: 0; font-size: .85rem; opacity: .65; max-width: 70ch; }
 .wsk-skala { position: relative; height: 12px; margin-top: 14px; border: 1.5px solid var(--tusz); border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--dlugopis) 12%, var(--kartka)), var(--dlugopis)); }
 .wsk-skala i { position: absolute; top: 50%; width: 18px; height: 18px; translate: -50% -50%; border-radius: 50%; background: var(--zakreslacz); border: 2px solid var(--tusz); transition: left .25s; }
 @media (max-width: 560px) { .wsk-plotno .wl-os { font-size: 19px; } .wsk-linia { stroke-width: 4; } }
+
+/* ===== Terminarz (/terminarz/) ===== */
+.ter-akcje { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.ter-najblizszy { display: grid; gap: 3px; padding: 14px 18px; border: 1.5px solid var(--tusz); border-radius: var(--r); background: color-mix(in srgb, var(--zakreslacz) 30%, var(--kartka)); }
+.ter-najblizszy[hidden] { display: none; }
+.ter-najblizszy b { font-size: 1.2rem; }
+.ter-najblizszy span { font-size: .92rem; line-height: 1.45; }
+.ter-filtry { display: grid; gap: 14px; margin: 20px 0; padding: 18px 20px; border: 1.5px solid var(--tusz); border-radius: var(--r); background: var(--kartka); box-shadow: 4px 4px 0 var(--tusz); }
+.ter-filtry > div:not(.ter-najblizszy) { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.ter-filtry fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ter-filtry legend { padding: 0; margin-bottom: 8px; font-weight: 650; font-size: .92rem; }
+.ter-filtry label { position: relative; cursor: pointer; }
+.ter-filtry input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.ter-filtry label span { display: block; padding: 8px 15px; border: 1.5px solid var(--tusz); border-radius: 999px; font: 600 .88rem var(--font); }
+.ter-filtry input:checked + span { background: var(--tusz); color: var(--papier); }
+.ter-filtry input:focus-visible + span { outline: 3px solid var(--dlugopis); outline-offset: 2px; }
+.ter-filtry .ter-akcje { margin: 0; }
+.ter-miesiac[hidden], .tresc .ter-lista li[hidden] { display: none; }
+.ter-miesiac h3 { margin: 1.5em 0 .5em; text-transform: capitalize; }
+.tresc .ter-lista ul { list-style: none; margin: 0; padding: 0; border: 1.5px solid var(--tusz); border-radius: 12px; background: var(--kartka); overflow: hidden; }
+.tresc .ter-lista li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; margin: 0; padding: 13px 16px; border-top: 1px solid var(--linia); }
+.tresc .ter-lista li::before, .tresc .ter-lista li::marker { content: none; }
+.tresc .ter-lista li:first-child { border-top: 0; }
+.ter-lista time { display: grid; align-content: start; }
+.ter-lista time b { font: 700 1.5rem var(--mono); line-height: 1.1; }
+.ter-lista time span { font-size: .8rem; color: var(--olowek); }
+.tresc .ter-lista p { margin: 2px 0 4px; font-size: .93rem; line-height: 1.45; }
+.ter-lista small { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: .78rem; color: var(--olowek); }
+.ter-lista em { font-style: normal; font-weight: 650; color: var(--tusz); background: color-mix(in srgb, var(--zakreslacz) 45%, transparent); padding: 1px 8px; border-radius: 999px; }
+.ter-lista li.minal { opacity: .55; }
+@media (max-width: 560px) { .tresc .ter-lista li { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 12px; } .ter-lista time span { font-size: .72rem; } }
+@media print { .ter-filtry, .ter-akcje, .ter-najblizszy { display: none !important; } .tresc:has(.ter-lista) { display: block !important; } .tresc:has(.ter-lista) > :not(.ter-lista, #kalendarz) { display: none !important; } .ter-lista li { break-inside: avoid; padding: 4px 10px !important; } .ter-lista p, #zgoda { display: none !important; } .tresc .ter-lista ul { overflow: visible; } }

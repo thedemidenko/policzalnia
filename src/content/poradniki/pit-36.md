@@ -210,3 +210,5 @@ Alternatywą są e-Deklaracje i programy księgowe. Błędy naprawisz później 
 - **danina solidarnościowa** – przy dochodach ponad 1 000 000 zł składa się jeszcze DSF-1 i płaci 4% nadwyżki.
 
 Kto płaci pełne składki, może je sprawdzić miesiąc po miesiącu w [kalkulatorze składek ZUS](/firma/skladki-zus/) – zapłacone kwoty są potrzebne w zeznaniu.
+
+Pozostałe daty podatku dochodowego zbierają [terminy PIT 2027](/terminarz/pit/), a wysyłkę ksiąg – [terminy JPK](/terminarz/vat/).

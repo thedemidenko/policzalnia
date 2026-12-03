@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import Faq from '../../components/Faq.astro';
+import Autor from '../../components/Autor.astro';
+import Reklama from '../../components/Reklama.astro';
+import Fiszka from '../../components/Fiszka.astro';
+import ListaTerminow from '../../components/ListaTerminow.astro';
+import { breadcrumbs, faqPage, graf } from '../../lib/schema';
+import { wybor } from '../../lib/terminy';
+
+export async function getStaticPaths() {
+  return (await getCollection('terminarz', (t) => !t.data.draft)).map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Terminarz', url: '/terminarz/' }, { nazwa: d.nazwa_krotka, url: `/terminarz/${d.slug}/` }];
+const spis = [{ slug: 'kalendarz', text: d.naglowek_listy }, ...headings.filter((h) => h.depth === 2)];
+const kalkW = await getCollection('kalkulatory', (e) => !e.data.draft);
+const kalk = d.kalkulatory.map((s) => kalkW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const porW = await getCollection('poradniki', (e) => !e.data.draft);
+const por = d.poradniki.map((s) => porW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const inne = (await getCollection('terminarz', (t) => !t.data.draft && t.data.slug !== d.slug)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const zmiana = d.updated.toISOString().slice(0, 10);
+const plik = `/terminarz/${d.slug}.ics`;
+---
+<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} sidebar>
+  <Okruszki sciezka={sciezka} />
+  <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/terminarz/">Terminarz</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
+  <h1>{d.title}</h1>
+  <p class="wsk-odpowiedz" set:html={d.odpowiedz} />
+  <div class="ter-najblizszy" data-najblizszy hidden></div>
+  <p class="ter-akcje"><a class="przycisk glowny" href={plik} download>Dodaj do kalendarza (.ics)</a><a class="przycisk" href={`webcal://policzalnia.pl${plik}`}>Subskrybuj</a></p>
+  {spis.length > 2 && <details class="spis-tresci"><summary>Spis treści</summary><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+  <article class="tresc">
+    <h2 id="kalendarz">{d.naglowek_listy}</h2>
+    <ListaTerminow lista={wybor(d.slug)} />
+    <Content />
+  </article>
+  <Reklama slot="przed-faq" />
+  <Faq faq={d.faq} />
+  {kalk.length > 0 && <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>}
+  {por.length > 0 && <section class="powiazane"><h2>Przeczytaj też</h2><ul class="fiszki">{por.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} sekcja="poradniki" strzalka="Czytaj →" />)}</ul></section>}
+  <section class="powiazane"><h2>Inne terminy</h2><ul class="fiszki"><Fiszka href="/terminarz/" tytul="Cały terminarz 2027" opis="Z filtrami i własnym plikiem do kalendarza." sekcja="firma" strzalka="Zobacz →" />{inne.map((i) => <Fiszka href={`/terminarz/${i.data.slug}/`} tytul={i.data.nazwa_krotka} opis={i.data.opis} sekcja={i.data.sekcja} strzalka="Zobacz →" />)}</ul></section>
+  <Autor autor={d.autor} updated={d.updated} zrodla={d.zrodla} />
+  <Fragment slot="sidebar">
+    {kalk[0] && <div class="sidebar-kalk" data-sekcja={kalk[0].data.sekcja}><small>Policz na swoich liczbach</small><b>{kalk[0].data.nazwa_krotka ?? kalk[0].data.title}</b><a class="przycisk glowny" href={`/${kalk[0].data.sekcja}/${kalk[0].data.slug}/`}>Policz →</a></div>}
+    <nav class="sidebar-spis" aria-label="Spis treści"><small>Na tej stronie</small><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+  </Fragment>
+</Base>
+<script>
+  import { uruchomTerminarz } from '../../lib/terminarz-klient';
+  uruchomTerminarz();
+</script>

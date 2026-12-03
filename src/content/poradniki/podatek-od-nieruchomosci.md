@@ -110,11 +110,11 @@ Osobom fizycznym podatek **ustala decyzją** wójt, burmistrz albo prezydent mia
 | Rata | Termin |
 | --- | --- |
 | I | **15 marca 2027 r.** |
-| II | 15 maja 2027 r. |
+| II | 17 maja 2027 r. (15 maja to sobota) |
 | III | 15 września 2027 r. |
 | IV | 15 listopada 2027 r. |
 
-Jeśli podatek **nie przekracza 100 zł**, płaci się go **jednorazowo do 15 marca** (art. 6 ust. 11a). Całość można zapłacić od razu także przy wyższej kwocie. Płaci się przelewem na rachunek podany w decyzji (w wielu gminach to indywidualny numer konta), w kasie urzędu albo – jeśli gmina tak ustaliła – u inkasenta, np. sołtysa.
+Jeśli podatek **nie przekracza 100 zł**, płaci się go **jednorazowo do 15 marca** (art. 6 ust. 11a). Całość można zapłacić od razu także przy wyższej kwocie. Raty możesz dodać do telefonu z [terminarza podatkowego](/terminarz/). Płaci się przelewem na rachunek podany w decyzji (w wielu gminach to indywidualny numer konta), w kasie urzędu albo – jeśli gmina tak ustaliła – u inkasenta, np. sołtysa.
 
 Gdy gmina wyliczyłaby podatek niższy niż koszt doręczenia listu poleconego za potwierdzeniem odbioru, decyzji w ogóle się nie wydaje (art. 6 ust. 8a).
 

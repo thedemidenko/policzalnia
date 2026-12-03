@@ -1,0 +1,23 @@
+---
+import { MIES, dzien, dzienTyg, type Termin } from '../lib/terminy';
+interface Props { lista: Termin[] }
+const { lista } = Astro.props;
+const grupy = MIES.map((m, i) => ({ m, l: lista.filter((t) => +t.data.slice(5, 7) === i + 1) })).filter((g) => g.l.length);
+---
+<div class="ter-lista">
+  {grupy.map((g) => (
+    <section class="ter-miesiac">
+      <h3>{g.m} {g.l[0].data.slice(0, 4)}</h3>
+      <ul>{g.l.map((t) => (
+        <li data-id={t.id} data-data={t.data} data-kat={t.kat.join(' ')} data-war={t.wariant}>
+          <time datetime={t.data}><b>{+t.data.slice(8)}</b><span>{dzienTyg(t.data)}</span></time>
+          <div>
+            <b class="ter-tytul">{t.href ? <a href={t.href}>{t.tytul}</a> : t.tytul}</b>
+            <p>{t.opis}</p>
+            <small>{t.czemu && <em>przesunięty: {dzien(t.ustawowo)} to {t.czemu}</em>}{t.podstawa}</small>
+          </div>
+        </li>
+      ))}</ul>
+    </section>
+  ))}
+</div>

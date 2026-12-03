@@ -155,3 +155,5 @@ Kwoty B2B bez kosztów firmy (księgowość, sprzęt), z dobrowolną chorobową,
 B2B jest dla firmy najprostsze kosztowo – płaci tylko fakturę, a VAT odlicza. Ryzyko pojawia się, gdy współpraca wygląda jak etat: praca osobiście, pod kierownictwem, w miejscu i czasie wyznaczonym przez firmę. Od **8 lipca 2026 r.** okręgowy inspektor pracy może wtedy wydać decyzję stwierdzającą istnienie stosunku pracy. Dla firmy to ryzyko obowiązków pracodawcy wstecz – m.in. składek i urlopu.
 
 Opłacalność B2B z perspektywy współpracownika – z kosztami, urlopem, chorobowym i składką na emeryturę – porównasz w [kalkulatorze B2B](/firma/kalkulator-b2b/), a o różnicach między ryczałtem i liniowym piszemy w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
+
+Kiedy zapłacić składki i zaliczki za pracowników, podają [terminy pracodawcy w 2027 roku](/terminarz/pracodawca/).

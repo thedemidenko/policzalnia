@@ -167,3 +167,5 @@ Składkę zdrowotną na skali, liniowym i ryczałcie rozlicza się dodatkowo **r
 | Minimalna zdrowotna (skala, liniowy) | 432,54 zł | 445,50 zł od lutego |
 
 Podstawy na 2027 r. wynikają z prognozowanego przeciętnego wynagrodzenia (10 033 zł) i płacy minimalnej (4950 zł). Zdrowotną na ryczałcie na 2027 r. poznamy po publikacji przez GUS przeciętnego wynagrodzenia z IV kwartału 2026 r. – do tego czasu kalkulator liczy ją według kwot z 2026 r.
+
+Daty płatności na cały rok, z przesunięciami za weekendy, podaje strona [terminy ZUS 2027](/terminarz/zus/).

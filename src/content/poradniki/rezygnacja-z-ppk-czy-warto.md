@@ -225,3 +225,5 @@ To nie jest wybór „albo–albo”. IKE i IKZE nie mają wpłat pracodawcy ani
 4. Jeśli zostajesz – nic nie rób. Autozapis cię nie dotyczy.
 5. Jeśli mimo wszystko rezygnujesz – złóż deklarację **od 1 marca 2027 r.**, nie wcześniej, i pamiętaj, że pieniądze zostają na koncie.
 6. Policz swój przypadek w [kalkulatorze PPK](/oszczedzanie/ppk/) – pokaże, ile uzbierasz i ile dostaniesz przy zwrocie.
+
+Daty autozapisu po stronie firmy podają [terminy pracodawcy 2027](/terminarz/pracodawca/).
