@@ -185,3 +185,5 @@ Tylko wyjątkowo – gdy obdarowany dopuścił się wobec darczyńcy **rażącej
 Podatek od darowizny od rodziny dalszej niż grupa zerowa – np. od cioci czy chrzestnego – policzysz w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/).
 
 Gdy spór o darowiznę albo zachowek trafia do sądu, opłatę od pozwu policzysz w [kalkulatorze opłaty sądowej](/firma/oplata-sadowa/).
+
+Darowizna na zakup? Sprawdź, co bank uzna za [wkład własny](/poradniki/wklad-wlasny/).

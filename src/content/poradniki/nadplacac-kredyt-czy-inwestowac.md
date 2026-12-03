@@ -254,3 +254,5 @@ Proporcje dopasuj do oprocentowania kredytu i swojej odporności na ryzyko.
 4. Upewnij się, że masz **poduszkę finansową** i nie masz droższych długów.
 5. Wpisz swoje liczby do [kalkulatora nadpłaty](/kredyty/nadplata-kredytu/) w opcji porównania z inwestowaniem i zdecyduj, czy nadpłacasz całość, część czy nic.
 6. Wracaj do decyzji **raz w roku** i po każdej dużej zmianie stóp procentowych.
+
+Przed nadpłatą sprawdź, czy kredytu nie da się potanić: [refinansowanie kredytu hipotecznego](/poradniki/refinansowanie-kredytu-hipotecznego/). Jeśli dopiero wybierasz, porównaj, czy [kupić, czy wynajmować mieszkanie](/poradniki/kupic-czy-wynajmowac-mieszkanie/).

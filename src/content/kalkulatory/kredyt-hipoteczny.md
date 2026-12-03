@@ -32,6 +32,9 @@ powiazane:
   - inflacja
   - lokaty
 poradniki:
+  - wklad-wlasny
+  - refinansowanie-kredytu-hipotecznego
+  - kupic-czy-wynajmowac-mieszkanie
   - raty-rowne-czy-malejace
   - jak-zwiekszyc-zdolnosc-kredytowa
   - stala-czy-zmienna-stopa
@@ -139,6 +142,8 @@ Banki stosują Rekomendację S nadzoru finansowego: standardem jest **wkład 20%
 
 Kredyt bez wkładu własnego jest możliwy tylko z gwarancją wkładu – udziela jej Bank Gospodarstwa Krajowego w programie dla rodzin kupujących pierwsze mieszkanie. Warunki i limity sprawdź w banku, który współpracuje z BGK.
 
+Źródła pieniędzy i pełny rachunek na start opisuje poradnik [wkład własny](/poradniki/wklad-wlasny/).
+
 ## Czym jest RRSO?
 
 **Rzeczywista roczna stopa oprocentowania** obejmuje wszystkie koszty kredytu – odsetki, prowizję i obowiązkowe ubezpieczenia – i pozwala porównać oferty. Przy kredycie 480 000 zł na 25 lat i oprocentowaniu 5,28%:
@@ -156,6 +161,8 @@ Tak – w całości albo w części, w każdej chwili. Zasady opłaty (rekompens
 - **stopa okresowo stała** – opłata jest możliwa przez cały okres stałej stopy, ale nie wyższa niż koszty banku związane ze spłatą.
 
 Przy wcześniejszej spłacie całkowity koszt kredytu spada o odsetki i inne koszty za okres, o który skrócono umowę. Ile oszczędzisz na nadpłacie, policzysz w [kalkulatorze nadpłaty kredytu](/kredyty/nadplata-kredytu/).
+
+Przeniesienie kredytu do innego banku liczymy w poradniku [refinansowanie kredytu hipotecznego](/poradniki/refinansowanie-kredytu-hipotecznego/).
 
 ## Jakie są dodatkowe koszty zakupu mieszkania?
 

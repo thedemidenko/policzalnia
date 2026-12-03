@@ -229,3 +229,5 @@ To nie jest wybór „albo–albo”. IKE i IKZE nie mają wpłat pracodawcy ani
 Daty autozapisu po stronie firmy podają [terminy pracodawcy 2027](/terminarz/pracodawca/).
 
 Urzędową deklarację wypełnisz online na stronie [rezygnacja z PPK – wzór](/wzory/rezygnacja-z-ppk/).
+
+Pieniądze z PPK mogą pomóc w zakupie mieszkania – zasady opisuje poradnik [wkład własny](/poradniki/wklad-wlasny/).

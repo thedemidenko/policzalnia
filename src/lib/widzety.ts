@@ -5,6 +5,95 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // wkład własny: ile gotówki na start i kiedy ją uzbierasz
+  'wklad-wlasny': async () => {
+    const { planWkladu, gwarancjaRKM } = await import('./wklad');
+    return (el) => {
+      el.innerHTML = `<h3>Ile pieniędzy trzeba na start?</h3>
+        <label>Cena mieszkania <output data-o="c"></output><input type="range" min="150000" max="1200000" step="10000" value="500000" data-i="c"></label>
+        <label>Wkład własny<select data-i="p"><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option></select></label>
+        <label>Zakup<select data-i="r"><option value="wtorny">używane, pierwsze mieszkanie (bez PCC)</option><option value="pcc">używane, z PCC 2%</option><option value="pierwotny">od dewelopera</option></select></label>
+        <label>Już masz <output data-o="m"></output><input type="range" min="0" max="300000" step="5000" value="40000" data-i="m"></label>
+        <label>Odkładasz co miesiąc <output data-o="o"></output><input type="range" min="300" max="8000" step="100" value="2000" data-i="o"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const cena = +i('c').value, mam = +i('m').value, mies = +i('o').value, r = i('r').value;
+        o('c').textContent = zl(cena); o('m').textContent = zl(mam); o('o').textContent = zl(mies);
+        const w = planWkladu({ cena, procent: +i('p').value, rynek: r === 'pierwotny' ? 'pierwotny' : 'wtorny', pierwsze: r !== 'pcc', rezerwa: 20000, mam, miesiecznie: mies, zysk: 3.4 });
+        const max = Math.max(w.razem, mam, 1);
+        o('s').innerHTML = ([['Wkład własny', w.wklad, 0], ['Notariusz, sąd, podatki, wycena', w.koszty, 1], ['Rezerwa na start', 20000, 3], ['Razem potrzeba', w.razem, 0], ['Masz dziś', mam, 2]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const m = w.miesiace, lata = m === null ? 0 : Math.floor(m / 12);
+        o('werdykt').textContent = m === null ? 'Przy tej kwocie potrwa to ponad 50 lat' : m === 0 ? 'Masz już wystarczająco' : `Uzbierasz za ${lata ? `${lata} l. ` : ''}${m % 12 ? `${m % 12} mies.` : ''}`.trim();
+        const g = gwarancjaRKM(cena, Math.min(mam, cena * 0.2));
+        o('opis').textContent = `Oszczędności na 3,4% rocznie po podatku, cena bez zmian. ${g.gwarancja && g.miesciSie ? `W rodzinnym kredycie mieszkaniowym gwarancja mogłaby pokryć brakujące ${zl(g.gwarancja)} wkładu (opłata ${zl(g.oplata)}), jeśli spełniasz warunki.` : ''}`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // kupić czy wynajmować: majątek obu gospodarstw po latach
+  'kupic-czy-wynajac': async () => {
+    const { kupicCzyWynajac } = await import('./kupic-czy-wynajac');
+    return (el) => {
+      el.innerHTML = `<h3>Kupić czy wynajmować – policz</h3>
+        <label>Cena mieszkania <output data-o="c"></output><input type="range" min="200000" max="1200000" step="10000" value="500000" data-i="c"></label>
+        <label>Czynsz za podobne (dla właściciela) <output data-o="z"></output><input type="range" min="1000" max="7000" step="50" value="2400" data-i="z"></label>
+        <label>Wkład własny <output data-o="w"></output><input type="range" min="10" max="60" step="5" value="20" data-i="w"></label>
+        <label>Oprocentowanie kredytu <output data-o="p"></output><input type="range" min="2" max="10" step="0.1" value="6" data-i="p"></label>
+        <label>Wzrost cen mieszkań rocznie <output data-o="g"></output><input type="range" min="-3" max="7" step="0.5" value="2" data-i="g"></label>
+        <label>Zysk z oszczędności po podatku <output data-o="i"></output><input type="range" min="0" max="9" step="0.5" value="4" data-i="i"></label>
+        <label>Ile lat zostajesz <output data-o="l"></output><input type="range" min="1" max="30" step="1" value="10" data-i="l"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pr = (n: number) => `${n.toLocaleString('pl-PL')}%`;
+      const licz = () => {
+        const cena = i('c');
+        o('c').textContent = zl(cena); o('z').textContent = zl(i('z')); o('w').textContent = pr(i('w')); o('p').textContent = pr(i('p')); o('g').textContent = pr(i('g')); o('i').textContent = pr(i('i')); o('l').textContent = String(i('l'));
+        const w = kupicCzyWynajac({ cena, wklad: (cena * i('w')) / 100, stopa: i('p'), lataKredytu: 30, kosztyZakupu: cena * 0.03, czynsz: i('z'), utrzymanie: 1, wzrostCen: i('g'), wzrostCzynszu: 2.5, zysk: i('i'), lata: i('l'), kosztSprzedazy: 2 });
+        const max = Math.max(w.majatekKupujacy, w.majatekNajemca, 1);
+        o('s').innerHTML = ([['Majątek po zakupie', w.majatekKupujacy, 0], ['Majątek po najmie', w.majatekNajemca, 1]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((Math.max(0, v) / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const r = Math.round(Math.abs(w.roznica));
+        o('werdykt').textContent = r < 2000 ? 'Wychodzi prawie tak samo' : w.roznica > 0 ? `Zakup lepszy o ${zl(r)}` : `Najem lepszy o ${zl(r)}`;
+        o('opis').textContent = `Koszt własności na start ${zl(w.kosztKupna1)} miesięcznie (rata ${zl(w.rata)} + 1% ceny rocznie na utrzymanie). Koszty zakupu 3%, sprzedaży 2%, czynsz rośnie o 2,5% rocznie, kredyt na 30 lat. Obie strony wydają tyle samo, a różnicę odkładają.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // refinansowanie: rata, zwrot kosztów i zysk po 5 latach
+  'refinansowanie': async () => {
+    const { refinansuj } = await import('./refinansowanie');
+    return (el) => {
+      el.innerHTML = `<h3>Czy przeniesienie kredytu się opłaci?</h3>
+        <label>Zostało do spłaty <output data-o="s"></output><input type="range" min="50000" max="1200000" step="10000" value="400000" data-i="s"></label>
+        <label>Zostało lat <output data-o="n"></output><input type="range" min="2" max="35" step="1" value="25" data-i="n"></label>
+        <label>Dzisiejsze oprocentowanie <output data-o="a"></output><input type="range" min="3" max="12" step="0.05" value="7" data-i="a"></label>
+        <label>Nowe oprocentowanie <output data-o="b"></output><input type="range" min="3" max="12" step="0.05" value="6" data-i="b"></label>
+        <label>Koszty przeniesienia <output data-o="k"></output><input type="range" min="0" max="10000" step="100" value="1500" data-i="k"></label>
+        <label>Opłata za wcześniejszą spłatę <output data-o="r"></output><input type="range" min="0" max="3" step="0.1" value="0" data-i="r"></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pr = (n: number) => `${n.toLocaleString('pl-PL', { maximumFractionDigits: 2 })}%`;
+      const licz = () => {
+        o('s').textContent = zl(i('s')); o('n').textContent = String(i('n')); o('a').textContent = pr(i('a')); o('b').textContent = pr(i('b')); o('k').textContent = zl(i('k')); o('r').textContent = pr(i('r'));
+        const w = refinansuj({ saldo: i('s'), miesiace: i('n') * 12, stara: i('a'), nowa: i('b'), koszty: i('k'), rekompensata: i('r') });
+        const max = Math.max(w.rataStara, w.rataNowa);
+        o('w').innerHTML = ([['Rata dziś', w.rataStara, 1], ['Rata po przeniesieniu', w.rataNowa, 2]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const m5 = Math.min(60, i('n') * 12), z = w.zysk(m5);
+        o('werdykt').textContent = w.zwrotPo === null ? 'Koszty się nie zwrócą' : `Koszty zwrócą się po ${w.zwrotPo} mies.`;
+        o('opis').textContent = `${z >= 0 ? 'Zysk' : 'Strata'} po ${m5 / 12} latach: ${zl(Math.abs(z))} (mniej odsetek minus ${zl(w.kosztyRazem)} kosztów). Ten sam okres spłaty, oprocentowanie bez zmian.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot prowizji po wcześniejszej spłacie: lib kalkulatora kredytu gotówkowego
   'zwrot-prowizji': async () => {
     const { oblicz, zwrotPrzySplacie } = await import('./gotowkowy');

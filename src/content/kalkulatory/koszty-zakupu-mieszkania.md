@@ -136,3 +136,5 @@ Tej taksy można uniknąć: **oświadczenie właściciela o ustanowieniu hipotek
 Jeśli kiedyś sprzedasz mieszkanie przed upływem 5 lat od końca roku zakupu, koszty notarialne i PCC obniżą podatek – szczegóły w [kalkulatorze podatku od sprzedaży mieszkania](/firma/podatek-od-sprzedazy-mieszkania/).
 
 Jeśli brakuje zdolności, zobacz, [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/).
+
+Na decyzję wpływają też [wkład własny](/poradniki/wklad-wlasny/) i porównanie, czy lepiej [kupić, czy wynajmować mieszkanie](/poradniki/kupic-czy-wynajmowac-mieszkanie/).

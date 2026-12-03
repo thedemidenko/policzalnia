@@ -193,3 +193,5 @@ Często tak, ale na zasadach banku. Zwykle potrzebny jest aneks i ponowna ocena 
 3. Sprawdź opłatę za nadpłaty i sposób ich zlecania.
 4. Policz odsetki nie tylko do końca, lecz także **po 5 i 10 latach**.
 5. Wpisz dane do [kalkulatora kredytu hipotecznego](/kredyty/kredyt-hipoteczny/) i obejrzyj harmonogram.
+
+Nie masz jeszcze mieszkania? Policz, czy lepiej [kupić, czy wynajmować](/poradniki/kupic-czy-wynajmowac-mieszkanie/).

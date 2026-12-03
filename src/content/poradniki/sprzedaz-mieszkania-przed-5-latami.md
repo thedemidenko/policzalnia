@@ -127,3 +127,5 @@ Wszystkie wydatki trzeba **udokumentować** – faktury, akty notarialne, potwie
 - Sprzedaż w ramach **działalności gospodarczej** (np. mieszkanie wpisane do środków trwałych) rozlicza się na zasadach firmowych, a nie w PIT-39.
 
 Planujesz zakup nowego mieszkania na kredyt? Ratę i zdolność sprawdzisz w [kalkulatorze kredytu hipotecznego](/kredyty/kredyt-hipoteczny/).
+
+Przy krótkim pobycie zakup może się nie opłacić – zob. [kupić czy wynajmować mieszkanie](/poradniki/kupic-czy-wynajmowac-mieszkanie/).

@@ -201,3 +201,5 @@ Przy stopie zmiennej bank liczy zdolność kredytową tak, jakby oprocentowanie 
 - stała przez cały okres kredytu – bez bufora.
 
 Typowa stała na 5 lat nie zwiększa więc zdolności kredytowej, a ponieważ jej oprocentowanie jest wyższe, może ją nawet nieco obniżyć. Swoją zdolność przy obu wariantach sprawdzisz w [kalkulatorze zdolności kredytowej](/kredyty/zdolnosc-kredytowa/).
+
+Jeśli inny bank daje lepsze warunki, policz [refinansowanie kredytu hipotecznego](/poradniki/refinansowanie-kredytu-hipotecznego/).

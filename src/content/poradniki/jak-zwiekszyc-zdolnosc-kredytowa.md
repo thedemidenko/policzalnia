@@ -204,3 +204,5 @@ Niższe oprocentowanie też ma znaczenie. Przy ofercie 5,05% zdolność wynosi 5
 - **Nie bierz pożyczki na wkład własny.** Jej rata obniży zdolność.
 - **Nie konsoliduj w ciemno.** Dłuższy dług obniża ratę, ale może kosztować znacznie więcej.
 - **Nie bierz maksimum.** Zostaw zapas na wzrost stóp i [koszty zakupu](/kredyty/koszty-zakupu-mieszkania/).
+
+Ile gotówki przygotować poza zdolnością, pokazuje poradnik [wkład własny](/poradniki/wklad-wlasny/).

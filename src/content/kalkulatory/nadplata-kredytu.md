@@ -120,6 +120,8 @@ Kiedy wybrać który rodzaj spłaty, wyjaśnia poradnik [raty równe czy maleją
 
 Zwrot kosztów pobranych z góry opisuje poradnik [zwrot prowizji](/poradniki/zwrot-prowizji/), a reklamację przygotuje [wzór wniosku o zwrot prowizji](/wzory/wniosek-o-zwrot-prowizji/).
 
+Zanim nadpłacisz, sprawdź też [refinansowanie kredytu hipotecznego](/poradniki/refinansowanie-kredytu-hipotecznego/).
+
 ## Nadpłacać kredyt czy inwestować?
 
 Nadpłata kredytu działa jak inwestycja z **pewną stopą zwrotu równą oprocentowaniu kredytu – i bez podatku**. Żeby inwestowanie wyszło lepiej, musi dawać więcej:
