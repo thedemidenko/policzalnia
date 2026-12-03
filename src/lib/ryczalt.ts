@@ -100,7 +100,9 @@ export function obliczRyczalt(x: DaneR): WynikR {
 
   // odliczenia proporcjonalnie do przychodów z różnych stawek (art. 11 ust. 3)
   const pozycje: PozycjaR[] = rows.map((p) => {
-    const st = stawka(p.stawka)!;
+    const st0 = stawka(p.stawka)!;
+    // 15% od nadwyżki przy podmiocie powiązanym dopiero od przychodów 2027 (Dz.U. 2026 poz. 1585, art. 4)
+    const st = st0.id === 'najem-pow' && x.rok < 2027 ? { ...st0, stawkaPowyzej: 12.5 } : st0;
     const odl = przychod > 0 ? r2((odliczenia * p.kwota) / przychod) : 0;
     const podstawa = zl0(Math.max(0, p.kwota - odl));
     let podatek: number;
@@ -114,7 +116,9 @@ export function obliczRyczalt(x: DaneR): WynikR {
   const obciazenie = przychod > 0 ? r2(((przychod - naReke) / przychod) * 100) : 0;
   const stawkaEfektywna = przychod > 0 ? r2((podatek / przychod) * 100) : 0;
   if (zd.niepewne) uwagi.push(`Składkę zdrowotną na ${x.rok} r. policzyliśmy według stawek z ${x.rok - 1} r. – nowe kwoty zależą od przeciętnego wynagrodzenia, które GUS poda w styczniu.`);
-  if (pozycje.some((p) => p.stawka.stawkaPowyzej) && pozycje.some((p) => p.stawka.stawkaPowyzej && p.podstawa > (p.stawka.prog ?? 0))) uwagi.push('Od przychodu z najmu i noclegów ponad 100 000 zł stawka rośnie do 12,5%.');
+  if (pozycje.some((p) => p.stawka.stawkaPowyzej) && pozycje.some((p) => p.stawka.stawkaPowyzej && p.podstawa > (p.stawka.prog ?? 0))) uwagi.push('Od przychodu z najmu i noclegów ponad 100 000 zł stawka rośnie do 12,5% (od 2027 r. 15%, gdy przychód pochodzi od podmiotu powiązanego).');
+  if (pozycje.some((p) => p.stawka.id === 'najem-pow')) uwagi.push(x.rok < 2027 ? 'Stawka 15% dla podmiotów powiązanych obowiązuje od przychodów z 2027 r. – za 2026 r. liczymy 12,5%.' : 'Od 2027 r. najem własności intelektualnej podmiotowi powiązanemu (poza prawami autorskimi) to 17% – wybierz tę stawkę osobno.');
+  if (pozycje.some((p) => p.stawka.id === 'najem-pow') && pozycje.some((p) => p.stawka.id === 'najem')) uwagi.push('Przy najmie i podmiotowi powiązanemu, i innym osobom kalkulator liczy próg 100 000 zł osobno dla każdej pozycji – sposób podziału progu potwierdź w Krajowej Informacji Skarbowej.');
   if (przychod > 0 && odliczenia >= przychod) uwagi.push('Składki są wyższe niż przychód – podatek wynosi 0 zł, a nadwyżki składek nie da się przenieść na kolejny rok.');
   if (x.zus === 'start') uwagi.push('Ulga na start trwa 6 pełnych miesięcy – potem przez 24 miesiące płacisz preferencyjny ZUS.');
 

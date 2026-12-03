@@ -2,7 +2,7 @@
 import { STAWKI } from '../../lib/ryczalt';
 const rok = new Date().getFullYear();
 const formy: [string, string][] = [
-  ...STAWKI.filter((s) => s.id !== 'najem' && s.stawka >= 5.5).map((s) => [`r${s.id}`, `ryczałt ${s.nazwa.replace(/^[\d,]+% – /, `${String(s.stawka).replace('.', ',')}% – `)}`] as [string, string]),
+  ...STAWKI.filter((s) => !s.id.startsWith('najem') && s.stawka >= 5.5).map((s) => [`r${s.id}`, `ryczałt ${s.nazwa.replace(/^[\d,]+% – /, `${String(s.stawka).replace('.', ',')}% – `)}`] as [string, string]),
   ['liniowy', 'podatek liniowy 19%'],
   ['skala', 'skala (12% i 32%)'],
 ];

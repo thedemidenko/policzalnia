@@ -9,7 +9,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
   'ryczalt-czy-liniowy': async () => {
     const { obliczRyczalt, STAWKI } = await import('./ryczalt');
     return (el) => {
-      const stawki = STAWKI.filter((s) => s.id !== 'najem');
+      const stawki = STAWKI.filter((s) => !s.id.startsWith('najem'));
       el.innerHTML = `<h3>Ryczałt, liniowy czy skala – policz</h3>
         <label>Przychód miesięcznie <output data-o="p"></output><input type="range" min="3000" max="80000" step="500" value="${el.dataset.przychod ?? 20000}" data-i="p"></label>
         <label>Koszty (% przychodu) <output data-o="k"></output><input type="range" min="0" max="90" step="1" value="${el.dataset.koszty ?? 10}" data-i="k"></label>

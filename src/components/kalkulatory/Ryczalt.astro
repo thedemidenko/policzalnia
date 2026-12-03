@@ -93,6 +93,7 @@ const opcjeStawek = STAWKI.map((s) => ({ id: s.id, n: s.nazwa }));
   const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
   const $ = (id: string) => document.getElementById(id)!;
   const proc = (n: number) => `${n.toLocaleString('pl-PL', { maximumFractionDigits: 2 })}%`;
+  const etSt = (s: { stawka: number; stawkaPowyzej?: number }) => (s.stawkaPowyzej ? `${proc(s.stawka).replace('%', '')}/${proc(s.stawkaPowyzej)}` : proc(s.stawka));
   const params = new URLSearchParams(location.search);
 
   // --- wiersze przychodów s1/k1, s2/k2…
@@ -123,7 +124,7 @@ const opcjeStawek = STAWKI.map((s) => ({ id: s.id, n: s.nazwa }));
     const traf = DZIALALNOSCI.filter((d) => sl.every((x) => norm(`${d.n} ${d.k}`).includes(x))).slice(0, 8);
     wyn.hidden = false;
     wyn.innerHTML = traf.length
-      ? traf.map((d) => `<li><button type="button" data-s="${d.s}"><strong>${stawka(d.s)!.id === 'najem' ? '8,5% / 12,5%' : proc(stawka(d.s)!.stawka)}</strong> ${d.n} <small>${d.k}</small></button></li>`).join('')
+      ? traf.map((d) => `<li><button type="button" data-s="${d.s}"><strong>${etSt(stawka(d.s)!)}</strong> ${d.n} <small>${d.k}</small></button></li>`).join('')
       : '<li class="ry-brak">Brak wyników – większość usług to 8,5%, handel 3%, produkcja i budowlanka 5,5%. W razie wątpliwości sprawdź kod PKWiU usługi.</li>';
   });
   wyn.addEventListener('click', (e) => {
@@ -153,7 +154,7 @@ const opcjeStawek = STAWKI.map((s) => ({ id: s.id, n: s.nazwa }));
     $('ry-zdr').textContent = d(w.zdrowotna);
     $('ry-podst').textContent = d(w.podstawa);
     const st = [...new Set(w.pozycje.map((p) => p.stawka.id))];
-    $('ry-pod-et').textContent = st.length === 1 ? `Ryczałt ${stawka(st[0])!.id === 'najem' ? '8,5/12,5%' : proc(stawka(st[0])!.stawka)}` : 'Ryczałt';
+    $('ry-pod-et').textContent = st.length === 1 ? `Ryczałt ${etSt(w.pozycje[0].stawka)}` : 'Ryczałt';
     $('ry-pod').textContent = d(w.podatek);
     $('ry-obc').textContent = `${proc(w.obciazenie)} przychodu`;
     $('ry-suma-et').textContent = m ? 'Na rękę / mies.' : 'Na rękę / rok';
@@ -165,7 +166,7 @@ const opcjeStawek = STAWKI.map((s) => ({ id: s.id, n: s.nazwa }));
 
     const tabSt = $('ry-tab-st') as HTMLDetailsElement;
     tabSt.hidden = w.pozycje.length < 2; tabSt.open = w.pozycje.length > 1;
-    $('ry-st').innerHTML = w.pozycje.map((p) => `<tr><td>${p.stawka.id === 'najem' ? '8,5/12,5%' : proc(p.stawka.stawka)}</td><td>${d(p.przychod)}<br><small>odliczenia ${d(p.odliczenia)}</small></td><td>${d(p.podatek)}</td></tr>`).join('');
+    $('ry-st').innerHTML = w.pozycje.map((p) => `<tr><td>${etSt(p.stawka)}</td><td>${d(p.przychod)}<br><small>odliczenia ${d(p.odliczenia)}</small></td><td>${d(p.podatek)}</td></tr>`).join('');
 
     const por = $('ry-tab-por');
     por.hidden = !w.porownanie;

@@ -27,6 +27,12 @@ describe('ryczałt od przychodów ewidencjonowanych', () => {
     const p = w.pozycje[0];
     expect(p.podatek).toBe(Math.round((100000 * 8.5 + (p.podstawa - 100000) * 12.5)) / 100);
   });
+  it('najem podmiotowi powiązanemu: 15% od nadwyżki od 2027, w 2026 jeszcze 12,5%', () => {
+    const licz = (rok: number) => obliczRyczalt({ rok, przychody: [{ stawka: 'najem-pow', kwota: 150000 }], zus: 'start' }).pozycje[0];
+    const a = licz(2027), b = licz(2026);
+    expect(a.podatek).toBe(Math.round((100000 * 8.5 + (a.podstawa - 100000) * 15)) / 100);
+    expect(b.podatek).toBe(Math.round((100000 * 8.5 + (b.podstawa - 100000) * 12.5)) / 100);
+  });
   it('porównanie z liniowym i skalą przy kosztach', () => {
     const w = obliczRyczalt({ rok: 2026, przychody: [{ stawka: '12', kwota: 180000 }], zus: 'pelny', koszty: 20000 });
     expect(w.porownanie?.map((f) => f.nazwa)).toEqual(['Ryczałt', 'Podatek liniowy 19%', 'Skala 12% / 32%']);
@@ -35,7 +41,7 @@ describe('ryczałt od przychodów ewidencjonowanych', () => {
     expect(l.zdrowotna).toBe(6707.07); // 4,9% × (180 000 − 21 661,64 − 21 459,48)
   });
   it('lista stawek i działalności', () => {
-    expect(STAWKI.map((s) => s.stawka)).toEqual([17, 15, 14, 12, 10, 8.5, 8.5, 5.5, 3, 2]);
+    expect(STAWKI.map((s) => s.stawka)).toEqual([17, 15, 14, 12, 10, 8.5, 8.5, 8.5, 5.5, 3, 2]);
     expect(DZIALALNOSCI.find((d) => d.n.startsWith('programista'))?.s).toBe('12');
     expect(DZIALALNOSCI.every((d) => STAWKI.some((s) => s.id === d.s))).toBe(true);
   });
