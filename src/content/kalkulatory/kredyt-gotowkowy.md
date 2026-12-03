@@ -15,7 +15,7 @@ faq:
   - pytanie: Jakie jest maksymalne oprocentowanie kredytu gotówkowego?
     odpowiedz: Odsetki maksymalne wynoszą dwukrotność odsetek ustawowych, czyli przy stopie referencyjnej NBP 3,75% – 14,5% w skali roku. Prowizja i inne koszty pozaodsetkowe nie mogą przekroczyć 10% kwoty plus 10% kwoty za każdy rok kredytu, łącznie najwyżej 45% kwoty.
   - pytanie: Czy przy wcześniejszej spłacie kredytu gotówkowego bank zwraca prowizję?
-    odpowiedz: Tak. Przy wcześniejszej spłacie całkowity koszt kredytu spada o koszty przypadające na okres, o który skrócono umowę – także prowizję i ubezpieczenie zapłacone z góry. Spłacając po 2 latach kredyt na 4 lata z prowizją 2400 zł, odzyskasz ok. 1200 zł prowizji i nie zapłacisz pozostałych odsetek.
+    odpowiedz: Co do zasady tak – całkowity koszt spada o koszty za okres, o który skrócono umowę. Liniowo z 2400 zł prowizji kredytu na 4 lata po 2 latach wraca ok. 1200 zł. Po wyroku TSUE z 19 listopada 2026 r. (C-239/25) bank może jednak kwestionować zwrot kosztów niezależnych od czasu umowy.
   - pytanie: Czy ubezpieczenie kredytu gotówkowego jest obowiązkowe?
     odpowiedz: Zwykle nie, ale bank może dać niższe oprocentowanie przy ubezpieczeniu. Zawsze porównuj RRSO i całkowity koszt – w rankingu Bankier.pl z listopada 2026 r. ten sam kredyt 100 000 zł na 5 lat kosztował bez ubezpieczenia od 20,5 do 41,2 tys. zł, a z ubezpieczeniem – od 24,2 do 58 tys. zł.
   - pytanie: Czy można odstąpić od umowy kredytu gotówkowego?
@@ -30,6 +30,7 @@ powiazane:
   - leasing
   - inflacja
 poradniki:
+  - zwrot-prowizji
   - ulga-termomodernizacyjna
   - nadplacac-kredyt-czy-inwestowac
 zrodla:
@@ -109,15 +110,15 @@ Koszty ponad limit się nie należą – jeśli bank ich zażądał, możesz dom
 
 ## Czy można wcześniej spłacić kredyt gotówkowy?
 
-Tak, w każdej chwili – w całości albo w części. Ustawa o kredycie konsumenckim przewiduje, że całkowity koszt kredytu **spada o koszty przypadające na okres, o który skrócono umowę** – także o prowizję i ubezpieczenie zapłacone z góry.
+Tak, w każdej chwili – w całości albo w części. Ustawa o kredycie konsumenckim przewiduje, że całkowity koszt kredytu **spada o koszty przypadające na okres, o który skrócono umowę**. Sąd Najwyższy zaliczył do nich prowizję, ale po wyroku TSUE z 19 listopada 2026 r. banki mogą to kwestionować. Wyjaśnia to poradnik [zwrot prowizji za wcześniejszą spłatę](/poradniki/zwrot-prowizji/), a pismo przygotuje [wzór wniosku](/wzory/wniosek-o-zwrot-prowizji/).
 
-> **Przykład.** Kredyt 30 000 zł na 4 lata, oprocentowanie 7,9%, prowizja 8% (2400 zł) doliczona do kredytu. Spłacając całość po 2 latach (17 473 zł), nie zapłacisz 1474 zł odsetek, a bank powinien zwrócić ok. 1200 zł prowizji.
+> **Przykład.** Kredyt 30 000 zł na 4 lata, oprocentowanie 7,9%, prowizja 8% (2400 zł) doliczona do kredytu. Spłacając całość po 2 latach (17 473 zł), nie zapłacisz 1474 zł odsetek, a liniowo liczony zwrot prowizji to ok. 1200 zł.
 
 Bank może pobrać opłatę za wcześniejszą spłatę tylko przy **stałym oprocentowaniu**, gdy w ciągu 12 miesięcy spłacasz więcej niż trzykrotność przeciętnego wynagrodzenia – najwyżej 1% spłacanej kwoty (0,5%, gdy do końca umowy zostaje mniej niż rok). Ile oszczędzisz na częściowej nadpłacie, policzysz w [kalkulatorze nadpłaty kredytu](/kredyty/nadplata-kredytu/).
 
 ## Raty równe czy malejące?
 
-Przy 30 000 zł na 4 lata i 9,5% rata równa wynosi 753,69 zł, a pierwsza malejąca – 862,50 zł. Raty malejące kosztują mniej (5819 zł wobec 6177 zł odsetek), ale na początku są wyższe. Większość banków oferuje przy kredytach gotówkowych tylko raty równe.
+Ogólne porównanie zawiera poradnik [raty równe czy malejące](/poradniki/raty-rowne-czy-malejace/). Przy 30 000 zł na 4 lata i 9,5% rata równa wynosi 753,69 zł, a pierwsza malejąca – 862,50 zł. Raty malejące kosztują mniej (5819 zł wobec 6177 zł odsetek), ale na początku są wyższe. Większość banków oferuje przy kredytach gotówkowych tylko raty równe.
 
 ## Czy można odstąpić od umowy kredytu?
 
@@ -127,4 +128,4 @@ Tak – w ciągu **14 dni od zawarcia umowy**, bez podania przyczyny. Wystarczy 
 
 Unijna dyrektywa o kredycie konsumenckim (CCD2) miała być stosowana od **20 listopada 2026 r.**, ale Polska jeszcze jej nie wdrożyła. Projekt nowej ustawy przejęło Ministerstwo Sprawiedliwości – w wykazie prac rządu ma termin przyjęcia w 2027 r. Zapowiadane zmiany to m.in. objęcie ochroną kredytów do ok. 100 tys. euro i usług „kup teraz, zapłać później”.
 
-Do czasu wejścia w życie nowych przepisów obowiązują obecne: limit kosztów, odsetki maksymalne, zwrot kosztów przy wcześniejszej spłacie i 14 dni na odstąpienie od umowy. Zaktualizujemy kalkulator, gdy nowa ustawa zostanie uchwalona.
+Do czasu wejścia w życie nowych przepisów obowiązują obecne: limit kosztów, odsetki maksymalne, obniżenie kosztów przy wcześniejszej spłacie i 14 dni na odstąpienie od umowy. Zaktualizujemy kalkulator, gdy nowa ustawa zostanie uchwalona.

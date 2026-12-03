@@ -15,7 +15,7 @@ faq:
   - pytanie: Czy bank może pobrać prowizję za nadpłatę kredytu hipotecznego?
     odpowiedz: Przy zmiennym oprocentowaniu tylko przez 36 miesięcy od zawarcia umowy i najwyżej 3% nadpłacanej kwoty, nie więcej niż odsetki od tej kwoty za rok. Po trzech latach nadpłata jest bezpłatna. Przy stałym oprocentowaniu bank może pobrać rekompensatę w okresie stałej stopy – nie wyższą niż jego koszty.
   - pytanie: Czy nadpłata kredytu gotówkowego się opłaca?
-    odpowiedz: Tak, jeśli oprocentowanie kredytu jest wyższe niż to, co zarobisz na tych pieniądzach. Bank musi obniżyć koszty kredytu (odsetki, prowizje, ubezpieczenie) o część przypadającą na okres, o który skrócono umowę. Prowizję za nadpłatę może pobrać tylko przy stałym oprocentowaniu – maks. 1% (0,5%, gdy do końca umowy został rok lub mniej).
+    odpowiedz: Tak, jeśli oprocentowanie kredytu jest wyższe niż to, co zarobisz na tych pieniądzach. Koszty kredytu spadają o część przypadającą na okres, o który skrócono umowę, choć zwrot prowizji bywa sporny. Prowizję za nadpłatę może pobrać tylko przy stałym oprocentowaniu – maks. 1% (0,5%, gdy do końca umowy został rok lub mniej).
   - pytanie: Kiedy najlepiej nadpłacać kredyt?
     odpowiedz: Jak najwcześniej – na początku spłaty największą część raty stanowią odsetki. 30 000 zł nadpłaty przy pierwszej racie oszczędza 110 395 zł, po 5 latach – 74 343 zł, po 10 latach – 46 581 zł, a po 15 latach – 25 642 zł. Najlepiej nadpłacać w dniu płatności raty.
   - pytanie: Nadpłacać kredyt czy inwestować?
@@ -32,6 +32,8 @@ powiazane:
   - inflacja
   - kalkulator-odsetek
 poradniki:
+  - zwrot-prowizji
+  - raty-rowne-czy-malejace
   - nadplacac-kredyt-czy-inwestowac
   - stala-czy-zmienna-stopa
   - sprzedaz-mieszkania-przed-5-latami
@@ -104,6 +106,8 @@ Przy ratach malejących część kapitałowa raty jest stała, a odsetki maleją
 
 Przy ratach malejących strategia mix (płacisz stale pierwszą ratę 2750 zł) skraca kredyt najmocniej, bo różnica między pierwszą a bieżącą ratą rośnie z każdym miesiącem.
 
+Kiedy wybrać który rodzaj spłaty, wyjaśnia poradnik [raty równe czy malejące](/poradniki/raty-rowne-czy-malejace/).
+
 ## Czy bank może pobrać prowizję za nadpłatę?
 
 **Kredyt hipoteczny** (art. 40 ustawy o kredycie hipotecznym):
@@ -113,6 +117,8 @@ Przy ratach malejących strategia mix (płacisz stale pierwszą ratę 2750 zł) 
 - po 3 latach (przy zmiennej stopie) nadpłata jest **bezpłatna**. Wiele banków nie pobiera opłaty w ogóle – sprawdź tabelę opłat i umowę.
 
 **Kredyt gotówkowy i inny konsumencki** (art. 50 ustawy o kredycie konsumenckim): prowizja jest możliwa tylko przy **stałym oprocentowaniu** i gdy w ciągu 12 miesięcy spłacasz przed terminem więcej niż trzykrotność przeciętnego wynagrodzenia. Wynosi maksymalnie **1%** (0,5%, gdy do końca umowy został rok lub mniej). Bank musi też **obniżyć koszty kredytu** – prowizję, ubezpieczenie i inne opłaty – o część przypadającą na okres, o który skrócono umowę (art. 49).
+
+Zwrot kosztów pobranych z góry opisuje poradnik [zwrot prowizji](/poradniki/zwrot-prowizji/), a reklamację przygotuje [wzór wniosku o zwrot prowizji](/wzory/wniosek-o-zwrot-prowizji/).
 
 ## Nadpłacać kredyt czy inwestować?
 

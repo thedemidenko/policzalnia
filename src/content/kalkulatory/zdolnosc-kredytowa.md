@@ -29,6 +29,8 @@ powiazane:
   - kalkulator-wynagrodzen
   - inflacja
 poradniki:
+  - jak-zwiekszyc-zdolnosc-kredytowa
+  - raty-rowne-czy-malejace
   - stala-czy-zmienna-stopa
   - nadplacac-kredyt-czy-inwestowac
 zrodla:
@@ -114,6 +116,8 @@ Gdy stopy rosną szybko, bufor rośnie – w lipcu 2022 r. wynosił 4 pp, co moc
 - **Dodaj drugiego kredytobiorcę** – jego dochód podnosi limit, choć zwiększa też koszty utrzymania.
 - **Wybierz stopę zmienną albo dłuższy okres stałej stopy** – bufor przy 10 latach stałej stopy jest niższy niż przy 5 latach.
 - **Porównaj banki** – różnice w ocenie zdolności sięgają kilkuset tysięcy złotych.
+
+Plan na 6 miesięcy i efekt każdego kroku opisuje poradnik [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/).
 
 Pamiętaj, że oprócz wkładu własnego trzeba mieć gotówkę na koszty transakcji – na rynku wtórnym ok. 2,5% ceny (głównie PCC). Policzysz je w [kalkulatorze kosztów zakupu mieszkania](/kredyty/koszty-zakupu-mieszkania/).
 

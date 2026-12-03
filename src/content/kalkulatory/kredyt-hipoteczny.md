@@ -32,6 +32,8 @@ powiazane:
   - inflacja
   - lokaty
 poradniki:
+  - raty-rowne-czy-malejace
+  - jak-zwiekszyc-zdolnosc-kredytowa
   - stala-czy-zmienna-stopa
   - nadplacac-kredyt-czy-inwestowac
   - sprzedaz-mieszkania-przed-5-latami
@@ -113,6 +115,8 @@ Stała stopa jest dziś droższa o ok. 0,8 punktu procentowego – płacisz ok. 
 | Raty malejące | 3712 zł | 1607,04 zł | 317 856 zł |
 
 Raty malejące oszczędzają **ok. 67,6 tys. zł odsetek**, bo kapitał spłaca się szybciej. Pierwsza rata jest jednak wyższa o 827 zł, a bank ocenia zdolność kredytową według najwyższej raty – przy ratach malejących dostaniesz mniejszy kredyt. Podobny efekt jak raty malejące dają regularne nadpłaty – policzysz je w [kalkulatorze nadpłaty kredytu](/kredyty/nadplata-kredytu/).
+
+Więcej przykładów jest w poradniku [raty równe czy malejące](/poradniki/raty-rowne-czy-malejace/).
 
 ## Co jeśli stopy procentowe wzrosną?
 

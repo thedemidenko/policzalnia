@@ -191,7 +191,7 @@ Prawie zawsze tak – i to w pierwszej kolejności. Kredyt gotówkowy na 50 000 
 - przy **skróceniu okresu** oszczędza **6075 zł** odsetek i kończy kredyt 14 miesięcy wcześniej,
 - przy **obniżeniu raty** oszczędza 2991 zł, a rata spada do 867 zł miesięcznie.
 
-Żeby pobić nadpłatę kredytu na 11%, inwestycja poza IKE musiałaby dawać ok. 13,6% rocznie – i to co roku. Dodatkowo przy wcześniejszej spłacie bank musi obniżyć całkowity koszt kredytu o koszty przypadające na okres, o który skraca się umowa (art. 49 ustawy o kredycie konsumenckim). Prowizję za wcześniejszą spłatę może pobrać tylko przy stałym oprocentowaniu i nadpłacie ponad trzykrotność przeciętnego wynagrodzenia w ciągu 12 miesięcy – maksymalnie 1% (0,5%, gdy do końca umowy został rok lub mniej).
+Żeby pobić nadpłatę kredytu na 11%, inwestycja poza IKE musiałaby dawać ok. 13,6% rocznie – i to co roku. Dodatkowo przy wcześniejszej spłacie bank musi obniżyć całkowity koszt kredytu o koszty przypadające na okres, o który skraca się umowa (art. 49 ustawy o kredycie konsumenckim) – zob. [zwrot prowizji](/poradniki/zwrot-prowizji/). Prowizję za wcześniejszą spłatę może pobrać tylko przy stałym oprocentowaniu i nadpłacie ponad trzykrotność przeciętnego wynagrodzenia w ciągu 12 miesięcy – maksymalnie 1% (0,5%, gdy do końca umowy został rok lub mniej).
 
 ## Czy małe nadpłaty mają sens?
 
@@ -225,9 +225,11 @@ Przy porównaniu z inwestowaniem liczy się to, co zrobisz z pieniędzmi późni
 
 Dobrym kompromisem jest **strategia mix**: wybierasz niższą ratę, a różnicę do dawnej raty nadpłacasz co miesiąc. Masz niższą ratę obowiązkową – w gorszym miesiącu możesz nadpłatę wstrzymać – a w dobrym czasie efekt jak przy skróceniu okresu. Porównanie wszystkich trzech wariantów pokazuje [kalkulator nadpłaty kredytu](/kredyty/nadplata-kredytu/).
 
+Podobny efekt jak raty malejące dają regularne nadpłaty – liczymy to w poradniku [raty równe czy malejące](/poradniki/raty-rowne-czy-malejace/).
+
 ## Co zmienią spadki stóp procentowych?
 
-Przy kredycie o zmiennym oprocentowaniu „zysk” z nadpłaty zmienia się razem z WIBOR-em (który ma zastąpić wskaźnik POLSTR). W listopadzie 2026 r. [stopa referencyjna NBP](/wskazniki/stopy-procentowe-nbp/) wynosi 3,75%, WIBOR 3M ok. 3,89%, a średnie oprocentowanie nowych kredytów mieszkaniowych – 5,95%. Kolejne posiedzenie Rady Polityki Pieniężnej zaplanowano na 1–2 grudnia 2026 r.
+Przy kredycie o zmiennym oprocentowaniu „zysk” z nadpłaty zmienia się razem z WIBOR-em (który ma zastąpić wskaźnik POLSTR). W grudniu 2026 r. [stopa referencyjna NBP](/wskazniki/stopy-procentowe-nbp/) wynosi 3,75%, WIBOR 3M ok. 3,89%, a średnie oprocentowanie nowych kredytów mieszkaniowych – 5,95%. Na posiedzeniu 1–2 grudnia 2026 r. Rada Polityki Pieniężnej nie zmieniła stóp.
 
 Jeśli stopy spadną, kredyt potanieje i próg opłacalności inwestycji też spadnie. Przy oprocentowaniu 5% inwestycja poza IKE musi dawać już tylko ok. 6,2% rocznie, a w IKE – ponad 5%. Przy kredycie ze stałym oprocentowaniem (zwykle na 5 lat) rachunek jest pewny do końca okresu stałej stopy, a później zależy od nowej oferty banku.
 

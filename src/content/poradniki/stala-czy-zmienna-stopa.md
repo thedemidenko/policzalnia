@@ -181,6 +181,8 @@ Przed końcem okresu stałej stopy bank proponuje nową stałą stopę na kolejn
 
 ## Ile kosztuje wcześniejsza spłata przy stałej i zmiennej stopie?
 
+Stopa wpływa też na kwotę, jaką pożyczy bank – zob. [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/).
+
 Zasady prowizji za wcześniejszą spłatę (rekompensaty) określa art. 40 ustawy o kredycie hipotecznym:
 
 | | Stopa zmienna | Stopa stała |

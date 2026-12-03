@@ -2,6 +2,7 @@
 import type { Akapit } from './docx';
 import { obliczWypowiedzenie, type Probny, type Rodzaj } from './wypowiedzenie';
 import { obliczOdsetki, rekompensataEur } from './odsetki';
+import { zwrotLiniowy } from './zwrot-prowizji';
 import { r2, zl } from './format';
 
 export type Dane = Record<string, string>;
@@ -221,7 +222,34 @@ const wezwanie: Pismo = {
   uwagi: (d) => { const s = sumaWezwania(d); return s.o ? [`Odsetki do daty pisma: ${zl(s.o)}. Razem: ${zl(s.razem)}.`] : []; },
 };
 
+const kosztyKredytu = (d: Dane) => r2(liczba(d.prow) + liczba(d.ubez) + liczba(d.inne));
+const prowizja: Pismo = {
+  slug: 'wniosek-o-zwrot-prowizji', nazwa: 'Wniosek o zwrot prowizji', plik: 'wniosek-o-zwrot-prowizji',
+  grupy: [
+    ['Ty i bank', [...osoba(), { k: 'bank', e: 'Bank lub firma pożyczkowa', p: 'Bank S.A.' }, { k: 'bankadr', e: 'Adres banku' }, ...GDZIE]],
+    ['Umowa', [{ k: 'nr', e: 'Numer umowy' }, { k: 'od', e: 'Data zawarcia umowy', typ: 'date' }, { k: 'koniec', e: 'Planowany koniec spłaty', typ: 'date' }, { k: 'splata', e: 'Dzień wcześniejszej spłaty', typ: 'date' }]],
+    ['Koszty zapłacone lub skredytowane', [{ k: 'prow', e: 'Prowizja (zł)', typ: 'number' }, { k: 'ubez', e: 'Ubezpieczenie za cały okres (zł)', typ: 'number', pomoc: 'Wpisz tylko opłacone z góry.' }, { k: 'inne', e: 'Inne opłaty (zł)', typ: 'number' }]],
+    ['Zwrot', [{ k: 'jest', e: 'Bank oddał już (zł)', typ: 'number' }, { k: 'konto', e: 'Numer rachunku' }]],
+  ],
+  tresc: (d) => {
+    const k = kosztyKredytu(d), w = zwrotLiniowy(k, d.od, d.koniec, d.splata), jest = liczba(d.jest), nal = w ? Math.max(0, r2(w.zwrot - jest)) : 0;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'bank')}\n${v(d, 'bankadr')}`, s: 'adresat', b: true }, { t: 'Reklamacja\nWniosek o zwrot kosztów po wcześniejszej spłacie kredytu', s: 'tytul' }];
+    l.push({ t: `Dotyczy umowy kredytu konsumenckiego nr ${v(d, 'nr')}, zawartej dnia ${jestData(d.od) ? dataSlownie(d.od) : `${KROPKI}.`} Termin spłaty wynikający z umowy: ${jestData(d.koniec) ? dataSlownie(d.koniec) : `${KROPKI}.`} Kredyt został spłacony w całości dnia ${jestData(d.splata) ? dataSlownie(d.splata) : `${KROPKI}.`}` });
+    l.push({ t: `Na podstawie art. 49 ust. 1 ustawy z dnia 12 maja 2011 r. o kredycie konsumenckim wnoszę o zwrot kosztów za okres, o który skrócono umowę, w kwocie ${kw(nal)}.` });
+    l.push({ t: 'Wyliczenie', s: 'sekcja' }, { t: `– koszty pobrane z góry: prowizja ${kw(liczba(d.prow))}${liczba(d.ubez) ? `, ubezpieczenie ${zl(liczba(d.ubez))}` : ''}${liczba(d.inne) ? `, inne opłaty ${zl(liczba(d.inne))}` : ''}${k > liczba(d.prow) && liczba(d.prow) ? `, razem ${zl(k)}` : ''},`, s: 'punkt' });
+    l.push({ t: `– okres umowy: ${w ? w.dniUmowy : KROPKI} dni, okres skrócenia: ${w ? w.dniSkrocenia : KROPKI} dni,`, s: 'punkt' }, { t: `– należny zwrot: ${kw(k)} : ${w ? w.dniUmowy : KROPKI} × ${w ? w.dniSkrocenia : KROPKI} = ${kw(w?.zwrot ?? 0)}${jest ? `, pomniejszony o już zwrócone ${zl(jest)}` : ''}.`, s: 'punkt' });
+    l.push({ t: 'Uzasadnienie', s: 'sekcja' }, { t: 'Zgodnie z uchwałą Sądu Najwyższego z 12 grudnia 2019 r. (III CZP 45/19) obniżenie całkowitego kosztu kredytu obejmuje także prowizję. Wyrok TSUE z 19 listopada 2026 r. (C-239/25 i C-355/25) nie wyłącza tego prawa samoczynnie. Jeżeli Państwa zdaniem część kosztów nie zależy od czasu trwania umowy, proszę wskazać, które to koszty i w jakim dokumencie ich podział został mi podany przed zawarciem umowy.' });
+    l.push({ t: `Kwotę proszę przelać na rachunek: ${v(d, 'konto')}. O odpowiedź proszę w terminie 30 dni od otrzymania reklamacji.` }, podpis('podpis kredytobiorcy'));
+    return l;
+  },
+  uwagi: (d) => {
+    const k = kosztyKredytu(d), w = zwrotLiniowy(k, d.od, d.koniec, d.splata);
+    if (w) { const n = Math.max(0, r2(w.zwrot - liczba(d.jest))); return [n ? `Wniosek o ${zl(n)}. Umowa skrócona o ${w.dniSkrocenia} z ${w.dniUmowy} dni.` : 'Bank oddał już co najmniej tyle, ile wynika z wyliczenia.']; }
+    return k && jestData(d.od) && jestData(d.koniec) && jestData(d.splata) ? ['Spłata musi wypadać między zawarciem umowy a jej planowanym końcem.'] : [];
+  },
+};
+
 /** Przywraca kropkę w „2026 r” uciętą przez bez() w środku zdania i skleja rok z „r.” twardą spacją. */
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

@@ -167,7 +167,7 @@ Stopy procentowe NBP wpływają na oszczędności różnie, zależnie od tego, g
 | Obligacje OTS i TOS | oprocentowanie stałe – obniżka ich nie dotyczy |
 | Obligacje COI i EDO | od 2. roku zależą od inflacji, a nie od stóp NBP |
 
-Jeśli spodziewasz się obniżek stóp, korzystniej jest zablokować oprocentowanie na dłużej – w obligacjach TOS (stałe 4,40% przez 3 lata) albo na dłuższej lokacie. Przy wzroście stóp lepiej wypadają ROR i DOR, które podążają za stopą NBP. Najbliższe posiedzenie Rady Polityki Pieniężnej odbywa się 1–2 grudnia 2026 r.
+Jeśli spodziewasz się obniżek stóp, korzystniej jest zablokować oprocentowanie na dłużej – w obligacjach TOS (stałe 4,40% przez 3 lata) albo na dłuższej lokacie. Przy wzroście stóp lepiej wypadają ROR i DOR, które podążają za stopą NBP. Na posiedzeniu 1–2 grudnia 2026 r. Rada Polityki Pieniężnej nie zmieniła stóp.
 
 ## Co jest bezpieczniejsze – lokata czy obligacje?
 

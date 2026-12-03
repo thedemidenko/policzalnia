@@ -106,7 +106,7 @@ const okresy = [6, 12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];
     const spl = +val('splata');
     if (spl > 0 && spl < d.miesiace) {
       const z = zwrotPrzySplacie(d, w, spl);
-      uwagi.push(`Spłacając całość po ${spl} mies. (${zl(z.saldo)}), nie zapłacisz ${zl(z.oszczednoscOdsetek)} odsetek, a bank powinien zwrócić ok. ${zl(z.zwrot)} prowizji i ubezpieczenia jednorazowego – proporcjonalnie do skróconego okresu.`);
+      uwagi.push(`Spłacając całość po ${spl} mies. (${zl(z.saldo)}), nie zapłacisz ${zl(z.oszczednoscOdsetek)} odsetek, a zwrot prowizji i ubezpieczenia liczony proporcjonalnie do skróconego okresu to ok. ${zl(z.zwrot)} (bank może kwestionować go po wyroku TSUE C-239/25).`);
     }
     const ul = $('g-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((u) => `<li>${u}</li>`).join('');
 

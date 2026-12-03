@@ -5,6 +5,95 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // zwrot prowizji po wcześniejszej spłacie: lib kalkulatora kredytu gotówkowego
+  'zwrot-prowizji': async () => {
+    const { oblicz, zwrotPrzySplacie } = await import('./gotowkowy');
+    return (el) => {
+      el.innerHTML = `<h3>Ile prowizji może wrócić?</h3>
+        <label>Kwota kredytu <output data-o="k"></output><input type="range" min="5000" max="200000" step="1000" value="50000" data-i="k"></label>
+        <label>Prowizja <output data-o="p"></output><input type="range" min="0.5" max="20" step="0.5" value="5" data-i="p"></label>
+        <label>Okres umowy<select data-i="n">${[24, 36, 48, 60, 72, 84, 96, 120].map((n) => `<option value="${n}"${n === 60 ? ' selected' : ''}>${n / 12} lat${n < 60 ? 'a' : ''}</option>`).join('')}</select></label>
+        <label>Spłata po <output data-o="m"></output><input type="range" min="1" max="59" step="1" value="24" data-i="m"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const n = +i('n').value; i('m').max = String(n - 1);
+        const k = +i('k').value, p = +i('p').value, m = Math.min(+i('m').value, n - 1);
+        o('k').textContent = zl(k); o('p').textContent = `${p.toLocaleString('pl-PL')}%`; o('m').textContent = `${m} mies.`;
+        const x = { kwota: k, miesiace: n, oprocentowanie: 9.5, prowizja: p, kredytowane: true }, w = oblicz(x), z = zwrotPrzySplacie(x, w, m);
+        const max = Math.max(w.prowizja, 1);
+        o('s').innerHTML = ([['Prowizja w umowie', w.prowizja, 0], ['Do zwrotu', z.zwrot, 2], ['Zostaje w banku', w.prowizja - z.zwrot, 1]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Do zwrotu ok. ${zl(z.zwrot)} prowizji`;
+        o('opis').textContent = `Metoda liniowa w miesiącach, kredyt konsumencki spłacony w całości. Bank może kwestionować zwrot po wyroku TSUE z 19.11.2026. Przyszłych odsetek nie płacisz niezależnie od prowizji.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // raty równe czy malejące: lib kredytu hipotecznego
+  'rowne-czy-malejace': async () => {
+    const { oblicz } = await import('./hipoteczny');
+    return (el) => {
+      el.innerHTML = `<h3>Raty równe czy malejące – policz</h3>
+        <label>Kwota kredytu <output data-o="k"></output><input type="range" min="50000" max="1200000" step="10000" value="400000" data-i="k"></label>
+        <label>Oprocentowanie <output data-o="p"></output><input type="range" min="2" max="12" step="0.05" value="6" data-i="p"></label>
+        <label>Okres spłaty <output data-o="l"></output><input type="range" min="5" max="35" step="1" value="25" data-i="l"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const kwota = +i('k').value, p = +i('p').value, lata = +i('l').value;
+        o('k').textContent = zl(kwota); o('p').textContent = `${p.toLocaleString('pl-PL')}%`; o('l').textContent = `${lata} lat`;
+        const f = (raty: 'rowne' | 'malejace') => oblicz({ kwota, lata, raty, typ: 'zmienne', wskaznik: p, marza: 0 });
+        const r = f('rowne'), m = f('malejace'), mr = m.pierwszaRata, mo = r.odsetki;
+        o('s').innerHTML = ([['Rata równa', r.pierwszaRata, mr, 0], ['Pierwsza malejąca', m.pierwszaRata, mr, 1], ['Ostatnia malejąca', m.ostatniaRata, mr, 1], ['Odsetki – równe', r.odsetki, mo, 0], ['Odsetki – malejące', m.odsetki, mo, 1]] as [string, number, number, number][]).map(([t, v, x, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / x) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const nr = m.harmonogram.findIndex((q, j) => q.rata < r.harmonogram[j].rata) + 1;
+        o('werdykt').textContent = `Malejące: odsetki niższe o ${zl(r.odsetki - m.odsetki)}`;
+        o('opis').textContent = `Na początku rata malejąca jest wyższa o ${zl(m.pierwszaRata - r.pierwszaRata)}. Niższa od równej staje się od ${nr}. raty. Przy stałym oprocentowaniu przez cały okres.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // jak zwiększyć zdolność: efekt każdego kroku (lib kalkulatora zdolności)
+  'zwieksz-zdolnosc': async () => {
+    const { obliczZdolnosc } = await import('./zdolnosc');
+    const { WSKAZNIKI, DOMYSLNE } = await import('./hipoteczny');
+    return (el) => {
+      el.innerHTML = `<h3>Który krok da najwięcej?</h3>
+        <label>Dochód netto gospodarstwa <output data-o="d"></output><input type="range" min="4000" max="30000" step="100" value="8000" data-i="d"></label>
+        <label>Kredytobiorcy<select data-i="n"><option value="1">1 osoba</option><option value="2">2 osoby</option></select></label>
+        <label>Raty innych kredytów <output data-o="r"></output><input type="range" min="0" max="4000" step="50" value="500" data-i="r"></label>
+        <label>Limity kart i debetów <output data-o="l"></output><input type="range" min="0" max="60000" step="1000" value="10000" data-i="l"></label>
+        <label>Okres kredytu <output data-o="t"></output><input type="range" min="10" max="35" step="1" value="25" data-i="t"></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const opr = Math.round((WSKAZNIKI.polstr1m.wartosc + DOMYSLNE.marza) * 100) / 100;
+      const licz = () => {
+        const dochod = +i('d').value, kredytobiorcy = +i('n').value, raty = +i('r').value, limity = +i('l').value, lata = +i('t').value;
+        o('d').textContent = zl(dochod); o('r').textContent = zl(raty); o('l').textContent = zl(limity); o('t').textContent = `${lata} lat`;
+        const b = { dochod, kredytobiorcy, osoby: kredytobiorcy, raty, limity, lata, oprocentowanie: opr, typ: 'zmienne' as const, data: new Date().toISOString().slice(0, 10), rok: 2026 };
+        const k = (z: Partial<typeof b>) => obliczZdolnosc({ ...b, ...z }).kwota, baza = k({});
+        const kroki: [string, number][] = [['Dziś', baza]];
+        if (limity) kroki.push(['Bez kart i debetów', k({ limity: 0 })]);
+        if (raty) kroki.push(['Bez innych rat', k({ raty: 0 })]);
+        if (lata < 30) kroki.push(['Okres 30 lat', k({ lata: 30 })]);
+        kroki.push(['Dochód +500 zł', k({ dochod: dochod + 500 })], ['Bez rat i kart, min. 30 lat', k({ raty: 0, limity: 0, lata: Math.max(30, lata) })]);
+        const max = Math.max(...kroki.map((q) => q[1]), 1);
+        o('s').innerHTML = kroki.map(([t, v], j) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${j ? 1 : 0})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const n = kroki.slice(1, -1).sort((x, y) => y[1] - x[1])[0];
+        o('werdykt').textContent = n[1] > baza ? `Najwięcej daje: ${n[0].toLowerCase()} (+${zl(n[1] - baza)})` : 'Same te kroki nie wystarczą';
+        o('opis').textContent = `Zasady Rekomendacji S, stopa zmienna ${opr.toLocaleString('pl-PL')}% z buforem, gospodarstwo bez dzieci. Banki stosują też własne zasady.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // ryczałt czy liniowy (i skala): lib kalkulatora ryczałtu – na rękę rocznie przy tych samych przychodach, kosztach i ZUS
   'ryczalt-czy-liniowy': async () => {
     const { obliczRyczalt, STAWKI } = await import('./ryczalt');
