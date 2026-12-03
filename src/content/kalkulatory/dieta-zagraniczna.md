@@ -1,14 +1,14 @@
 ---
 slug: dieta-zagraniczna
 sekcja: praca
-title: Dieta zagraniczna 2026 - kalkulator delegacji zagranicznej i stawki dla wszystkich państw
+title: Dieta zagraniczna 2027 - kalkulator delegacji zagranicznej i stawki dla wszystkich państw
 nazwa_krotka: Kalkulator diety zagranicznej
-meta_title: "Dieta zagraniczna 2026 - kalkulator i stawki | Policzalnia"
+meta_title: "Dieta zagraniczna 2027 - kalkulator i stawki | Policzalnia"
 meta_description: "Policz dietę zagraniczną dla 120 państw: niepełne doby, posiłki, hotel lub ryczałt, kilka państw, część krajowa i kurs NBP pobierany automatycznie."
 kalkulator: dieta-zagraniczna
 lead: Wybierz państwo, wpisz godzinę wylotu lub przekroczenia granicy i powrotu, a kalkulator policzy dietę zagraniczną według rozporządzenia – z niepełnymi dobami, posiłkami, noclegiem, ryczałtami na dojazdy i komunikację, częścią krajową i przeliczeniem na złote po kursie NBP. Policzysz też podróż do kilku państw i rozliczenie zaliczki.
 faq:
-  - pytanie: Ile wynosi dieta zagraniczna w 2026 roku?
+  - pytanie: Ile wynosi dieta zagraniczna w 2026 i 2027 roku?
     odpowiedz: Zależy od państwa docelowego. Na przykład w Niemczech to 49 EUR za dobę, we Francji 55 EUR, w Czechach 41 EUR, w Wielkiej Brytanii 45 GBP, a w USA 59 USD. Stawki obowiązują bez zmian od 29 listopada 2022 r. Dla państw, których nie ma w tabeli, dieta wynosi 41 EUR.
   - pytanie: Jak liczyć dietę zagraniczną za niepełną dobę?
     odpowiedz: Za każdą pełną dobę przysługuje cała dieta. Za niepełną dobę – do 8 godzin 1/3 diety, ponad 8 do 12 godzin połowa diety, a ponad 12 godzin cała dieta. W podróży zagranicznej nie ma minimalnego czasu, więc nawet za kilka godzin za granicą przysługuje 1/3 diety.
@@ -45,7 +45,7 @@ zrodla:
   - nazwa: Narodowy Bank Polski – kursy średnie walut (tabela A)
     url: https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/
 autor: redakcja
-updated: 2026-11-26
+updated: 2026-12-03
 draft: false
 ---
 
@@ -60,9 +60,9 @@ Wynik zobaczysz w walucie i w złotych, razem z rozliczeniem krok po kroku i kwo
 
 Co załatwić przed wyjazdem (A1, zaliczka, ubezpieczenie), kiedy można odmówić wyjazdu i jak liczyć czas pracy w podróży – opisujemy w poradniku [Delegacja zagraniczna krok po kroku](/poradniki/delegacja-zagraniczna/).
 
-## Ile wynosi dieta zagraniczna w 2026 roku?
+## Ile wynosi dieta zagraniczna w 2026 i 2027 roku?
 
-Dietę i limit na nocleg określa załącznik do rozporządzenia w sprawie podróży służbowych. Obecne stawki obowiązują od **29 listopada 2022 r.** i w 2026 r. się nie zmieniły. Najczęstsze kierunki:
+Dietę i limit na nocleg określa załącznik do rozporządzenia w sprawie podróży służbowych. Obecne stawki obowiązują od **29 listopada 2022 r.** i do 3 grudnia 2026 r. nie ogłoszono ich zmiany na 2027 r.. Najczęstsze kierunki:
 
 | Państwo | Dieta za dobę | Limit na nocleg |
 | --- | --- | --- |

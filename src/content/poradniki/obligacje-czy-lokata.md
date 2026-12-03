@@ -1,7 +1,7 @@
 ---
 slug: obligacje-czy-lokata
-title: Obligacje skarbowe czy lokata – gdzie trzymać oszczędności w 2026 roku?
-meta_title: Obligacje czy lokata 2026 - co się bardziej opłaca | Policzalnia
+title: Obligacje skarbowe czy lokata – gdzie trzymać oszczędności w 2027 roku?
+meta_title: Obligacje czy lokata 2027 - co się bardziej opłaca | Policzalnia
 meta_description: "Obligacje skarbowe czy lokata? Porównanie na 3 miesiące, rok, 4 i 10 lat – oprocentowanie, inflacja, podatek Belki, bezpieczeństwo i OKI od 2027 r."
 lead: Na krótko dobra lokata potrafi wygrać z obligacjami, ale już od kilku lat obligacje indeksowane inflacją zostawiają ją w tyle. Porównujemy obie formy na liczbach z listopada 2026 roku – z podatkiem Belki, opłatami za wcześniejszy wykup i scenariuszami inflacji.
 sekcja: oszczedzanie
@@ -42,7 +42,7 @@ zrodla:
     url: https://direct.money.pl/artykuly/porady/nbp-pokazal-dane-o-lokatach-90-mld-zl-wplat-i-wyhamowanie-spadku-stawek
 autor: redakcja
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-03
 draft: false
 ---
 

@@ -1,7 +1,7 @@
 ---
 slug: ike-czy-ikze
 title: IKE czy IKZE – co wybrać w 2026 i 2027 roku?
-meta_title: "IKE czy IKZE 2026 - co się bardziej opłaca | Policzalnia"
+meta_title: "IKE czy IKZE 2027 - co się bardziej opłaca | Policzalnia"
 meta_description: "IKE czy IKZE? Porównanie na liczbach – limity 2026 i 2027, ulga w PIT, podatek przy wypłacie, ryczałt i JDG, OKI od 2027 r. Z kalkulatorem."
 lead: IKZE daje ulgę w podatku od razu, IKE – brak podatku przy wypłacie. Liczymy, przy jakiej stawce podatku wygrywa które konto, co zmienia ryczałt, wiek i nowe OKI od 2027 roku – i dlaczego najczęściej warto mieć oba.
 sekcja: oszczedzanie
@@ -40,7 +40,7 @@ zrodla:
     url: https://www.analizy.pl/tylko-u-nas/39385/ike-i-ikze-podsumowanie-2025
 autor: redakcja
 date: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-03
 draft: false
 ---
 

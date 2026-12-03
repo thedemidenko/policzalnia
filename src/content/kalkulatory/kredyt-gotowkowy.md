@@ -1,9 +1,9 @@
 ---
 slug: kredyt-gotowkowy
 sekcja: kredyty
-title: Kalkulator kredytu gotówkowego 2026 - rata, RRSO i całkowity koszt
+title: Kalkulator kredytu gotówkowego 2027 - rata, RRSO i całkowity koszt
 nazwa_krotka: Kalkulator kredytu gotówkowego
-meta_title: "Kalkulator kredytu gotówkowego 2026 - rata, RRSO | Policzalnia"
+meta_title: "Kalkulator kredytu gotówkowego 2027 - rata, RRSO | Policzalnia"
 meta_description: "Policz ratę, RRSO i całkowity koszt kredytu gotówkowego z prowizją i ubezpieczeniem. Sprawdź limity kosztów z ustawy, zwrot prowizji i harmonogram spłaty."
 kalkulator: gotowkowy
 lead: Wpisz kwotę, okres, oprocentowanie i prowizję, a kalkulator policzy ratę kredytu gotówkowego, odsetki, całkowity koszt i RRSO – także z ubezpieczeniem i prowizją doliczaną do kredytu. Sprawdzi, czy koszty mieszczą się w limitach z ustawy o kredycie konsumenckim, i pokaże, ile odzyskasz przy wcześniejszej spłacie.
@@ -42,7 +42,7 @@ zrodla:
   - nazwa: PKF Polska – wdrożenie dyrektywy CCD2 w Polsce, stan prac nad ustawą
     url: https://www.pkfpolska.pl/wdrozenie-dyrektywy-ccd2-w-polsce-%E2%80%93-przebieg-prac-nad-ustawa-o-kredycie-konsumenckim-i-aktualny-status-projektu-7537
 autor: redakcja
-updated: 2026-11-28
+updated: 2026-12-03
 draft: false
 ---
 

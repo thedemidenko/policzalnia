@@ -1,9 +1,9 @@
 ---
 slug: odsetki-podatkowe
 sekcja: firma
-title: Kalkulator odsetek podatkowych 2026 - za zwłokę w VAT, PIT i CIT
+title: Kalkulator odsetek podatkowych 2027 - za zwłokę w VAT, PIT i CIT
 nazwa_krotka: Kalkulator odsetek podatkowych
-meta_title: "Kalkulator odsetek podatkowych 2026 - VAT, PIT | Policzalnia"
+meta_title: "Kalkulator odsetek podatkowych 2027 - VAT, PIT | Policzalnia"
 meta_description: "Policz odsetki od zaległości podatkowych – stawka 10,5%, obniżona lub podwyższona, kilka zaległości, wpłaty częściowe i zaokrąglenie jak w urzędzie."
 kalkulator: odsetki-podatkowe
 lead: Wpisz kwotę zaległego podatku, termin płatności i dzień zapłaty, a kalkulator policzy odsetki za zwłokę tak, jak robi to urząd skarbowy – z podziałem na okresy stawek, zaokrągleniem do pełnych złotych i progiem 8,70 zł. Policzysz też kilka zaległości naraz i wpłaty częściowe.
@@ -46,7 +46,7 @@ zrodla:
   - nazwa: Ministerstwo Finansów – kalkulator odsetek za zwłokę i opłaty prolongacyjnej
     url: https://www.podatki.gov.pl/kalkulatory-podatkowe/kalkulator-odsetek-za-zwloke-od-zaleglosci-podatkowych-oraz-oplaty-prolongacyjnej/
 autor: redakcja
-updated: 2026-11-24
+updated: 2026-12-03
 draft: false
 ---
 
@@ -68,7 +68,9 @@ Czego nie znajdziesz w innych kalkulatorach:
 
 Wynik z tabelą okresów wydrukujesz albo zapiszesz jako PDF przyciskiem „Drukuj / PDF”.
 
-## Ile wynoszą odsetki podatkowe w 2026 roku?
+## Ile wynoszą odsetki podatkowe w 2026 roku i na początku 2027?
+
+Po grudniowym posiedzeniu RPP (1–2 grudnia 2026 r.) stopy się nie zmieniły, więc na początek 2027 r. stawka podstawowa nadal wynosi 10,50% – do najbliższej zmiany stopy lombardowej.
 
 Stawka podstawowa to **200% stopy lombardowej NBP plus 2 punkty procentowe**, ale nie mniej niż 8% (art. 56 § 1 Ordynacji). Zmienia się automatycznie w dniu, w którym Rada Polityki Pieniężnej zmienia stopę lombardową, a Minister Finansów ogłasza nowe stawki w Monitorze Polskim. Od 5 marca 2026 r. stopa lombardowa wynosi 4,25%.
 

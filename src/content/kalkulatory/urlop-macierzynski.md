@@ -1,14 +1,14 @@
 ---
 slug: urlop-macierzynski
 sekcja: praca
-title: Kalkulator urlopu macierzyńskiego i rodzicielskiego 2026 - daty i zasiłek
+title: Kalkulator urlopu macierzyńskiego i rodzicielskiego 2027 - daty i zasiłek
 nazwa_krotka: Urlop macierzyński i rodzicielski
-meta_title: "Kalkulator urlopu macierzyńskiego 2026 - zasiłek | Policzalnia"
+meta_title: "Kalkulator urlopu macierzyńskiego 2027 - zasiłek | Policzalnia"
 meta_description: "Zaplanuj urlop macierzyński, rodzicielski i ojcowski z datami i policz zasiłek na etacie albo w JDG. 81,5% czy 100% + 70%, minimum 1000 zł."
 kalkulator: macierzynski
 lead: Wpisz datę porodu i wynagrodzenie, a kalkulator rozpisze urlop macierzyński, rodzicielski i ojcowski z datami oraz policzy zasiłek dla mamy i taty – i podpowie, czy bardziej opłaca się 81,5% przez cały urlop, czy 100% i 70%.
 faq:
-  - pytanie: Ile trwa urlop macierzyński i rodzicielski w 2026 roku?
+  - pytanie: Ile trwa urlop macierzyński i rodzicielski w 2026 i 2027 roku?
     odpowiedz: Przy jednym dziecku urlop macierzyński trwa 20 tygodni, a rodzicielski 41 tygodni – razem 61 tygodni. Z rodzicielskiego 9 tygodni jest zarezerwowanych dla taty, więc mama może wykorzystać łącznie najwyżej 52 tygodnie. Przy bliźniętach macierzyński trwa 31 tygodni, a rodzicielski 43.
   - pytanie: Co się bardziej opłaca – 81,5% czy 100% i 70%?
     odpowiedz: Przy wykorzystaniu całego urlopu oba warianty dają prawie tę samą kwotę – 100% i 70% wychodzi kilkadziesiąt złotych więcej. 81,5% daje równe kwoty przez cały rok, a 100% i 70% więcej w pierwszych 20 tygodniach. Jeśli mama nie weźmie rodzicielskiego, przy wniosku o 81,5% ZUS i tak wyrówna zasiłek do 100%.

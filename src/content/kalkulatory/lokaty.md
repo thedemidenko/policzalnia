@@ -1,9 +1,9 @@
 ---
 slug: lokaty
 sekcja: oszczedzanie
-title: Kalkulator lokat 2026 - zysk z lokaty po podatku Belki, także na OKI
+title: Kalkulator lokat 2027 - zysk z lokaty po podatku Belki, także na OKI
 nazwa_krotka: Kalkulator lokat
-meta_title: "Kalkulator lokat 2026 - zysk po podatku Belki | Policzalnia"
+meta_title: "Kalkulator lokat 2027 - zysk po podatku Belki | Policzalnia"
 meta_description: "Oblicz zysk z lokaty po podatku Belki – na dni, miesiące lub lata. Kapitalizacja, lokaty odnawialne, OKI od 2027, inflacja i porównanie ofert."
 kalkulator: lokaty
 lead: Wpisz kwotę, oprocentowanie i okres, a kalkulator policzy odsetki, podatek Belki i zysk na czysto – z dokładnością do grosza, tak jak bank. Sprawdzisz też lokatę odnawialną i rentierską, zysk na OKI od 2027 r., realny zysk po inflacji i to, ile trzeba wpłacić, żeby zarobić konkretną kwotę.
@@ -12,7 +12,7 @@ faq:
     odpowiedz: Przy oprocentowaniu 5% w skali roku – 405 zł na czysto za rok (500 zł odsetek minus 95 zł podatku Belki). Na lokacie 3-miesięcznej zarobisz 101,25 zł, a na 6-miesięcznej 202,50 zł.
   - pytanie: Czy oprocentowanie lokaty jest w skali roku?
     odpowiedz: Tak. Banki zawsze podają oprocentowanie w skali roku, także przy lokatach na 1 czy 3 miesiące. Lokata 3-miesięczna na 6% daje więc za 3 miesiące 1,5%, a nie 6%.
-  - pytanie: Ile wynosi podatek Belki od lokaty w 2026 roku?
+  - pytanie: Ile wynosi podatek Belki od lokaty w 2026 i 2027 roku?
     odpowiedz: 19% od odsetek. Bank pobiera go sam przy wypłacie albo kapitalizacji odsetek, więc nie musisz go rozliczać w PIT. Podatek zaokrągla się w górę do pełnego grosza.
   - pytanie: Czy podatek Belki zostanie zniesiony?
     odpowiedz: Nie. Od 1 stycznia 2027 r. działa jednak OKI (Osobiste Konto Inwestycyjne) – lokaty i rachunki prowadzone na OKI są zwolnione z podatku Belki. Zamiast niego płaci się w 2027 r. 0,85% rocznie od średniej wartości oszczędności ponad 25 000 zł.
@@ -48,7 +48,7 @@ zrodla:
   - nazwa: GUS – wskaźniki cen towarów i usług konsumpcyjnych
     url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/
 autor: redakcja
-updated: 2026-11-26
+updated: 2026-12-03
 draft: false
 ---
 

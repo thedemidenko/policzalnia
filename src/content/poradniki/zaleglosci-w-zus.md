@@ -1,7 +1,7 @@
 ---
 slug: zaleglosci-w-zus
 title: Zaległości w ZUS – co grozi i jak wyjść z długu? Raty, umorzenie, przedawnienie
-meta_title: "Zaległości w ZUS 2026 - raty i umorzenie | Policzalnia"
+meta_title: "Zaległości w ZUS 2027 - raty i umorzenie | Policzalnia"
 meta_description: "Zaległości w ZUS – odsetki, co grozi, ile kosztuje układ ratalny, kiedy ZUS umarza składki i po ilu latach dług się przedawnia. Z kalkulatorem rat."
 lead: Dług w ZUS nie znika sam – co roku rośnie o ok. 10,5% odsetek, a przedsiębiorcy z zaległościami tracą prawo do zasiłku. Dobra wiadomość jest taka, że ZUS chętnie rozkłada składki na raty, a odsetki przestają rosnąć już od dnia po złożeniu wniosku. Wyjaśniamy, co zrobić krok po kroku i ile to kosztuje.
 sekcja: firma
@@ -42,7 +42,7 @@ zrodla:
     url: https://nbp.pl/polityka-pieniezna/
 autor: redakcja
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 

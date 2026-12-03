@@ -1,9 +1,9 @@
 ---
 slug: procent-skladany
 sekcja: oszczedzanie
-title: Kalkulator procentu składanego 2026 - z wpłatami, podatkiem Belki i inflacją
+title: Kalkulator procentu składanego 2027 - z wpłatami, podatkiem Belki i inflacją
 nazwa_krotka: Kalkulator procentu składanego
-meta_title: "Kalkulator procentu składanego 2026 z wpłatami | Policzalnia"
+meta_title: "Kalkulator procentu składanego 2027 z wpłatami | Policzalnia"
 meta_description: "Policz procent składany z kapitałem i regularnymi wpłatami – kapitalizacja, podatek Belki, IKE, inflacja, wykres i ile wpłacać, żeby dojść do celu."
 kalkulator: procent-skladany
 lead: Wpisz kapitał na start, regularną wpłatę, oprocentowanie i liczbę lat, a kalkulator pokaże, ile uzbierasz dzięki procentowi składanemu – po podatku i w dzisiejszych pieniądzach. Porównasz lokatę, fundusz, IKE i IKZE, sprawdzisz, ile wpłacać, żeby dojść do celu, i zobaczysz na wykresie, jak rośnie kapitał.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: CKE – materiały dodatkowe do matury (Wybrane wzory matematyczne)
     url: https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/materialy-dodatkowe/
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 

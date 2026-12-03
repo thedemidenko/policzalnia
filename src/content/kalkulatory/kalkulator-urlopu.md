@@ -1,14 +1,14 @@
 ---
 slug: kalkulator-urlopu
 sekcja: praca
-title: Kalkulator urlopu wypoczynkowego 2026 - ile dni urlopu ci przysługuje
+title: Kalkulator urlopu wypoczynkowego 2027 - ile dni urlopu ci przysługuje
 nazwa_krotka: Kalkulator urlopu
-meta_title: "Kalkulator urlopu 2026 - wymiar 20 czy 26 dni | Policzalnia"
+meta_title: "Kalkulator urlopu 2027 - wymiar 20 czy 26 dni | Policzalnia"
 meta_description: "Sprawdź, ile dni urlopu ci przysługuje – na pełnym i niepełnym etacie, po zmianie pracy i w pierwszej pracy. Urlop proporcjonalny w dniach i godzinach."
 kalkulator: urlop
 lead: Wybierz swoją sytuację, etat i staż, a kalkulator policzy wymiar urlopu wypoczynkowego na ten rok – w dniach i godzinach, z urlopem proporcjonalnym po zmianie pracy i harmonogramem nabywania dni w pierwszej pracy.
 faq:
-  - pytanie: Ile dni urlopu przysługuje w 2026 roku?
+  - pytanie: Ile dni urlopu przysługuje w 2026 i 2027 roku?
     odpowiedz: 20 dni przy stażu krótszym niż 10 lat i 26 dni przy stażu co najmniej 10 lat (art. 154 § 1 Kodeksu pracy). Do stażu wlicza się też lata szkoły, np. 8 lat za studia, a od 2026 r. również zlecenia i działalność gospodarczą.
   - pytanie: Ile urlopu przysługuje na pół etatu?
     odpowiedz: Proporcjonalnie do etatu, z zaokrągleniem w górę do pełnego dnia. Na pół etatu to 10 dni (80 godzin) przy stażu poniżej 10 lat albo 13 dni (104 godziny) przy stażu co najmniej 10 lat.
@@ -40,7 +40,7 @@ zrodla:
   - nazwa: Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych, art. 19 (ISAP)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19971230776
 autor: redakcja
-updated: 2026-11-24
+updated: 2026-12-03
 draft: false
 ---
 
@@ -56,7 +56,7 @@ Do tego wymiar etatu, staż (poniżej albo powyżej 10 lat, albo dzień, w któr
 
 Wynik dostajesz w dniach i w godzinach – 1 dzień urlopu to 8 godzin pracy.
 
-## Ile dni urlopu przysługuje w 2026 roku?
+## Ile dni urlopu przysługuje w 2026 i 2027 roku?
 
 | Staż urlopowy | Pełny etat | 3/4 etatu | 1/2 etatu | 1/4 etatu |
 | --- | --- | --- | --- | --- |

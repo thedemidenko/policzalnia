@@ -1,9 +1,9 @@
 ---
 slug: ike
 sekcja: oszczedzanie
-title: Kalkulator IKE 2026 - ile zyskasz bez podatku Belki i ile możesz wpłacić
+title: Kalkulator IKE 2027 - ile zyskasz bez podatku Belki i ile możesz wpłacić
 nazwa_krotka: Kalkulator IKE
-meta_title: "Kalkulator IKE 2026 - zysk i limit 28 260 zł | Policzalnia"
+meta_title: "Kalkulator IKE 2027 - zysk i limit 30 099 zł | Policzalnia"
 meta_description: "Policz, ile uzbierasz na IKE i ile oszczędzisz na podatku Belki przy ETF, obligacjach i lokacie. Limity 2026 i 2027, warunki wypłaty, IKE czy IKZE."
 kalkulator: ike
 lead: Wpisz, ile chcesz odkładać co miesiąc, swój wiek i stopę zwrotu, a kalkulator pokaże, ile będziesz mieć na IKE w wieku 60 lat i ile więcej niż na zwykłym koncie, gdzie obowiązuje podatek Belki. Porówna też IKE z IKZE przy twoim progu podatkowym i policzy, ile możesz jeszcze wpłacić w tym roku.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: podatki.gov.pl – ulga na IKZE
     url: https://www.podatki.gov.pl/ulgi/ulga-na-ikze-pit
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 

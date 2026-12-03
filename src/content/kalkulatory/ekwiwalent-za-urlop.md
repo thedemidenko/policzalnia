@@ -1,14 +1,14 @@
 ---
 slug: ekwiwalent-za-urlop
 sekcja: praca
-title: Kalkulator ekwiwalentu za urlop 2026 - współczynnik 20,92
+title: Kalkulator ekwiwalentu za urlop 2027 - współczynnik 20,92
 nazwa_krotka: Kalkulator ekwiwalentu za urlop
-meta_title: "Ekwiwalent za urlop 2026 - kalkulator, współczynnik | Policzalnia"
-meta_description: "Policz ekwiwalent za niewykorzystany urlop przy odejściu z pracy – urlop proporcjonalny, premie, niepełny etat i współczynnik 20,92 na 2026 rok."
+meta_title: "Ekwiwalent za urlop 2027 - kalkulator, współczynnik | Policzalnia"
+meta_description: "Policz ekwiwalent za niewykorzystany urlop przy odejściu z pracy – urlop proporcjonalny, premie, niepełny etat i współczynnik 20,92 na 2026 i 2027 rok."
 kalkulator: ekwiwalent
 lead: Wpisz ostatni dzień pracy i pensję, a kalkulator policzy, ile dni urlopu ci zostało, i ile pracodawca musi za nie zapłacić – z premiami, niepełnym etatem i współczynnikiem na właściwy rok.
 faq:
-  - pytanie: Ile wynosi współczynnik ekwiwalentu za urlop w 2026 roku?
+  - pytanie: Ile wynosi współczynnik ekwiwalentu za urlop w 2026 i 2027 roku?
     odpowiedz: 20,92 przy pełnym etacie (251 dni pracy ÷ 12). Przy niepełnym etacie współczynnik obniża się proporcjonalnie, np. 15,69 przy 3/4 etatu i 10,46 przy 1/2 etatu. W 2027 r. też wyniesie 20,92.
   - pytanie: Jak obliczyć ekwiwalent za urlop?
     odpowiedz: Podziel miesięczne wynagrodzenie przez współczynnik (20,92), wynik przez 8 godzin, a stawkę za godzinę pomnóż przez liczbę godzin niewykorzystanego urlopu. Przy 7000 zł i 5 dniach urlopu to 7000 ÷ 20,92 ÷ 8 × 40 = 1673,20 zł brutto.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: Rozporządzenie zmieniające – dobowa norma i niepełny etat (Dz.U. 2009 nr 174 poz. 1353)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20091741353
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Kalkulator liczy ekwiwalent według rozporządzenia urlopowego:
 
 Liczbę dni możesz wpisać sam albo wybrać „policz za mnie”. Wtedy kalkulator ustali **urlop proporcjonalny** za rok odejścia (1/12 wymiaru za każdy rozpoczęty miesiąc pracy), doda urlop zaległy i odejmie dni już wykorzystane.
 
-## Ile wynosi współczynnik urlopowy w 2026 roku?
+## Ile wynosi współczynnik urlopowy w 2026 i 2027 roku?
 
 Współczynnik to liczba dni pracy w roku podzielona przez 12. Od 365 dni odejmuje się niedziele, święta i dni wolne wynikające z pięciodniowego tygodnia pracy (soboty oraz dni wolne za święta w sobotę). W 2026 r. zostaje **251 dni**, więc współczynnik wynosi 251 ÷ 12 = **20,92**.
 

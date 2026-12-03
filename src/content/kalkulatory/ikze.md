@@ -1,9 +1,9 @@
 ---
 slug: ikze
 sekcja: oszczedzanie
-title: Kalkulator IKZE 2026 - zwrot podatku dokładnie z twojego dochodu i oszczędzanie do 65 lat
+title: Kalkulator IKZE 2027 - zwrot podatku dokładnie z twojego dochodu i oszczędzanie do 65 lat
 nazwa_krotka: Kalkulator IKZE
-meta_title: "Kalkulator IKZE 2026 - zwrot podatku i limit | Policzalnia"
+meta_title: "Kalkulator IKZE 2027 - zwrot podatku i limit | Policzalnia"
 meta_description: "Policz zwrot podatku z IKZE dla swojego dochodu – na skali, liniowym i ryczałcie, także w JDG. Limity 2026 i 2027, wypłata po 65 lat, IKZE czy IKE."
 kalkulator: ikze
 lead: Wpisz dochód, formę opodatkowania i wpłatę, a kalkulator policzy, ile podatku odzyskasz dzięki IKZE – dokładnie, z kwotą wolną i progami skali, a nie przez proste „wpłata × 12%”. W drugim trybie zobaczysz, ile uzbierasz do 65 lat po 10% ryczałcie i czy IKZE da więcej niż IKE – zależnie od tego, co zrobisz ze zwrotem podatku.
@@ -45,7 +45,7 @@ zrodla:
   - nazwa: podatki.gov.pl – ulga na IKZE
     url: https://www.podatki.gov.pl/ulgi/ulga-na-ikze-pit
 autor: redakcja
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 

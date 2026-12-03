@@ -1,9 +1,9 @@
 ---
 slug: obligacje
 sekcja: oszczedzanie
-title: Kalkulator obligacji skarbowych 2026 - EDO, COI, TOS, ROR, DOR i rodzinne
+title: Kalkulator obligacji skarbowych 2027 - EDO, COI, TOS, ROR, DOR i rodzinne
 nazwa_krotka: Kalkulator obligacji skarbowych
-meta_title: "Kalkulator obligacji skarbowych 2026 - EDO, COI | Policzalnia"
+meta_title: "Kalkulator obligacji skarbowych 2027 - EDO, COI | Policzalnia"
 meta_description: "Policz zysk z obligacji skarbowych po podatku Belki – EDO, COI, TOS, ROR, DOR, OTS, ROS i ROD. Wcześniejszy wykup, inflacja, IKE i porównanie serii."
 kalkulator: obligacje
 lead: Wpisz kwotę, wybierz obligacje i okres oszczędzania, a kalkulator policzy, ile dostaniesz na rękę – po podatku Belki i opłacie za wcześniejszy wykup, dokładnie według listów emisyjnych Ministerstwa Finansów. Porówna wszystkie serie na ten sam okres, pokaże, ile dostaniesz przy wykupie po każdym roku, i uwzględni inflację, którą wpiszesz na kolejne lata.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: Ordynacja podatkowa – art. 63 § 1a (zaokrąglanie podatku)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19971370926
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 

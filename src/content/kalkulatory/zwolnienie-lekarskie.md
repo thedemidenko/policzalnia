@@ -1,9 +1,9 @@
 ---
 slug: zwolnienie-lekarskie
 sekcja: praca
-title: Kalkulator L4 2026 - ile dostanę na zwolnieniu lekarskim
+title: Kalkulator L4 2026 i 2027 - ile dostanę na zwolnieniu lekarskim
 nazwa_krotka: Kalkulator L4
-meta_title: "Kalkulator L4 2026 - chorobowe i zasiłek 80% | Policzalnia"
+meta_title: "Kalkulator L4 2026 i 2027 - chorobowe i zasiłek 80% | Policzalnia"
 meta_description: "Policz, ile dostaniesz za L4 na etacie, zleceniu i w JDG – dni płatne przez pracodawcę i ZUS, 80% lub 100%, okres zasiłkowy i kwota na rękę."
 kalkulator: l4
 lead: Wpisz wynagrodzenie i liczbę dni zwolnienia, a kalkulator policzy wynagrodzenie chorobowe i zasiłek z ZUS – z podziałem na dni płatne przez pracodawcę i przez ZUS, stawką 80% albo 100% i kwotą na rękę.
@@ -41,7 +41,7 @@ zrodla:
   - nazwa: ZUS – nowe przepisy w zasiłkach i orzekaniu
     url: https://www.zus.pl/-/nowe-przepisy-w-zasi%C5%82kach-i-orzekaniu-co-si%C4%99-zmienia-i-od-kiedy-
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 
@@ -87,7 +87,7 @@ Limit 14 dni dotyczy pracownika od roku następującego po roku, w którym skoń
 
 **Przykład 3 – długie zwolnienie.** Pracownik miał już w tym roku 25 dni L4 i dostaje kolejne 20 dni. Pracodawca zapłaci za 8 dni (do limitu 33), a za pozostałe 12 dni zasiłek z ZUS – w tej samej wysokości.
 
-**Przykład 4 – działalność gospodarcza.** Przedsiębiorca płacący składki od najniższej podstawy (5652 zł w 2026 r.) dostaje 5652 − 13,71% = 4877,11 zł ÷ 30 × 80% = **130,06 zł za dzień** – za 10 dni 1300,60 zł brutto.
+**Przykład 4 – działalność gospodarcza.** Przedsiębiorca płacący składki od najniższej podstawy (5652 zł w 2026 r.) dostaje 5652 − 13,71% = 4877,11 zł ÷ 30 × 80% = **130,06 zł za dzień** – za 10 dni 1300,60 zł brutto. W 2027 r. najniższa podstawa rośnie do 6019,80 zł, co daje docelowo 138,52 zł za dzień – stopniowo, bo zasiłek liczy się ze średniej z 12 miesięcy.
 
 ## Kiedy nie dostaniesz pieniędzy za L4?
 

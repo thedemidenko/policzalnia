@@ -1,9 +1,9 @@
 ---
 slug: kredyt-hipoteczny
 sekcja: kredyty
-title: Kalkulator kredytu hipotecznego 2026 - rata, odsetki, RRSO i harmonogram
+title: Kalkulator kredytu hipotecznego 2027 - rata, odsetki, RRSO i harmonogram
 nazwa_krotka: Kalkulator kredytu hipotecznego
-meta_title: "Kalkulator kredytu hipotecznego 2026 - rata | Policzalnia"
+meta_title: "Kalkulator kredytu hipotecznego 2027 - rata | Policzalnia"
 meta_description: "Policz ratę kredytu hipotecznego – POLSTR lub WIBOR, stała albo zmienna stopa, raty równe i malejące, wkład własny, RRSO, wzrost stóp i harmonogram spłaty."
 kalkulator: hipoteczny
 lead: Wpisz cenę mieszkania, wkład własny i okres spłaty, a kalkulator policzy ratę kredytu hipotecznego, sumę odsetek i RRSO – przy stopie zmiennej (POLSTR albo WIBOR plus marża) lub okresowo stałej, z ratami równymi albo malejącymi. Pokaże też, jak zmieni się rata, gdy stopy wzrosną, i harmonogram spłaty rok po roku.
@@ -45,7 +45,7 @@ zrodla:
   - nazwa: Bankier.pl – ranking kredytów hipotecznych z okresowo stałym oprocentowaniem, listopad 2026
     url: https://www.bankier.pl/wiadomosc/Ranking-kredytow-hipotecznych-listopad-2026-9226720.html
 autor: redakcja
-updated: 2026-11-28
+updated: 2026-12-03
 draft: false
 ---
 

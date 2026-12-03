@@ -1,9 +1,9 @@
 ---
 slug: kalkulator-b2b
 sekcja: firma
-title: B2B czy umowa o pracę 2026 - kalkulator, ile fakturować, żeby się opłacało
+title: B2B czy umowa o pracę 2026 i 2027 - kalkulator, ile fakturować, żeby się opłacało
 nazwa_krotka: Kalkulator B2B czy umowa o pracę
-meta_title: "B2B czy umowa o pracę 2026 - kalkulator | Policzalnia"
+meta_title: "B2B czy umowa o pracę 2026 i 2027 - kalkulator | Policzalnia"
 meta_description: "Porównaj etat i B2B na swoich liczbach – na rękę, koszt firmy, próg opłacalności faktury, ryczałt, liniowy i skala, ZUS, urlop, L4 i emerytura w 2026 i 2027."
 kalkulator: b2b
 lead: Wpisz pensję brutto z etatu i fakturę z oferty B2B, a kalkulator porówna, ile zostaje na rękę w roku, ile kosztujesz firmę i od jakiej faktury B2B zaczyna się opłacać – dla ryczałtu, liniowego i skali, z ZUS na każdym etapie, płatnym urlopem, L4 i składkami na emeryturę.
@@ -45,7 +45,7 @@ zrodla:
   - nazwa: Ustawa z 11 marca 2026 r. o zmianie ustawy o Państwowej Inspekcji Pracy (Dz.U. 2026 poz. 473)
     url: https://eli.gov.pl/eli/DU/2026/473/ogl
 autor: redakcja
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 

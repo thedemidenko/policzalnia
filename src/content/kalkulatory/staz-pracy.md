@@ -1,9 +1,9 @@
 ---
 slug: staz-pracy
 sekcja: praca
-title: Kalkulator stażu pracy 2026 - z umowami zlecenia i działalnością
+title: Kalkulator stażu pracy 2027 - z umowami zlecenia i działalnością
 nazwa_krotka: Kalkulator stażu pracy
-meta_title: "Kalkulator stażu pracy 2026 - staż urlopowy | Policzalnia"
+meta_title: "Kalkulator stażu pracy 2027 - staż urlopowy | Policzalnia"
 meta_description: "Zsumuj okresy pracy na etacie, zleceniu i w działalności według zasad od 2026 r. Doliczy lata szkoły i pokaże, od kiedy masz 26 dni urlopu."
 kalkulator: staz
 lead: Wpisz okresy pracy ze świadectw i zaświadczeń, a kalkulator policzy staż w latach, miesiącach i dniach, porówna go z dawnymi zasadami i pokaże, od którego dnia przysługuje ci 26 dni urlopu.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: Ministerstwo Rodziny, Pracy i Polityki Społecznej – staż pracy na nowych zasadach
     url: https://www.gov.pl/web/rodzina/staz-pracy-qa
 autor: redakcja
-updated: 2026-11-24
+updated: 2026-12-03
 draft: false
 ---
 

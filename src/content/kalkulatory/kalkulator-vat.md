@@ -1,9 +1,9 @@
 ---
 slug: kalkulator-vat
 sekcja: firma
-title: Kalkulator VAT 2026 - netto, brutto i kwota VAT, także dla faktury
+title: Kalkulator VAT 2027 - netto, brutto i kwota VAT, także dla faktury
 nazwa_krotka: Kalkulator VAT
-meta_title: "Kalkulator VAT 2026 - netto brutto, 23% 8% 5% | Policzalnia"
+meta_title: "Kalkulator VAT 2027 - netto brutto, 23% 8% 5% | Policzalnia"
 meta_description: "Przelicz netto na brutto i odwrotnie, wylicz VAT z kwoty brutto. Faktura z kilkoma stawkami, VAT w walucie po kursie NBP i kwota słownie."
 kalkulator: vat
 lead: Wpisz kwotę netto, brutto albo samą kwotę VAT i wybierz stawkę – resztę policzymy od razu. Możesz też podliczyć całą fakturę z kilkoma stawkami, przeliczyć VAT z faktury w euro po kursie NBP i skopiować kwotę słownie.
@@ -12,9 +12,9 @@ faq:
     odpowiedz: Pomnóż brutto przez stawkę i podziel przez 100 plus stawka – przy 23% to brutto × 23/123. Z 1230 zł brutto VAT wynosi 230 zł, a netto 1000 zł. Błędem jest liczenie 23% od brutto – wyszłoby 282,90 zł.
   - pytanie: Jak obliczyć brutto z netto?
     odpowiedz: Pomnóż netto przez 1 plus stawka VAT – przy 23% przez 1,23, przy 8% przez 1,08, przy 5% przez 1,05. Z 1000 zł netto przy 23% wychodzi 1230 zł brutto.
-  - pytanie: Jakie są stawki VAT w 2026 roku?
-    odpowiedz: Podstawowa 23%, obniżone 8% i 5% oraz 0% (głównie eksport i dostawy do innych krajów UE). Część sprzedaży jest zwolniona z VAT (zw). W 2026 r. stawki się nie zmieniły – prezydent zawetował w listopadzie podwyżkę VAT na niektóre napoje.
-  - pytanie: Ile wynosi limit zwolnienia z VAT w 2026 roku?
+  - pytanie: Jakie są stawki VAT w 2026 i 2027 roku?
+    odpowiedz: Podstawowa 23%, obniżone 8% i 5% oraz 0% (głównie eksport i dostawy do innych krajów UE). Część sprzedaży jest zwolniona z VAT (zw). W 2026 r. stawki się nie zmieniły i na 2027 r. też nie uchwalono zmian, które by obowiązywały – prezydent zawetował w listopadzie podwyżkę VAT na niektóre napoje.
+  - pytanie: Ile wynosi limit zwolnienia z VAT w 2026 i 2027 roku?
     odpowiedz: 240 000 zł sprzedaży w roku (do 2025 r. 200 000 zł). Przedsiębiorca, który go nie przekracza, może nie płacić VAT. Zwolnienie nie dotyczy m.in. usług prawniczych, doradczych, jubilerskich i sprzedaży niektórych towarów.
   - pytanie: Czy na fakturze trzeba podawać kwotę słownie?
     odpowiedz: Nie – od 2014 r. przepisy tego nie wymagają. Kwotę słownie wpisuje się zwykle w umowach, rachunkach, poleceniach przelewu albo dokumentach kasowych, dlatego kalkulator ją podaje.
@@ -42,7 +42,7 @@ zrodla:
   - nazwa: podatki.gov.pl – stawki VAT
     url: https://www.podatki.gov.pl/vat/
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 
@@ -55,7 +55,7 @@ Kalkulator ma dwa tryby:
 
 W sekcji **„Faktura w walucie obcej”** wybierz walutę i datę obowiązku podatkowego – kurs NBP pobierze się sam, a kalkulator pokaże VAT i brutto w złotych. Pod wynikiem znajdziesz **kwotę słownie**, przydatną do umów i przelewów.
 
-## Jakie są stawki VAT w 2026 roku?
+## Jakie są stawki VAT w 2026 i 2027 roku?
 
 | Stawka | Co obejmuje (przykłady) |
 | --- | --- |

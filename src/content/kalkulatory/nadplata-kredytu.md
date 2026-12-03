@@ -1,9 +1,9 @@
 ---
 slug: nadplata-kredytu
 sekcja: kredyty
-title: Kalkulator nadpłaty kredytu 2026 - ile zaoszczędzisz, krótszy okres czy niższa rata
+title: Kalkulator nadpłaty kredytu 2027 - ile zaoszczędzisz, krótszy okres czy niższa rata
 nazwa_krotka: Kalkulator nadpłaty kredytu
-meta_title: "Kalkulator nadpłaty kredytu 2026 - okres czy rata | Policzalnia"
+meta_title: "Kalkulator nadpłaty kredytu 2027 - okres czy rata | Policzalnia"
 meta_description: "Policz, ile zaoszczędzisz na nadpłacie kredytu – jednorazowej lub co miesiąc. Krótszy okres, niższa rata albo mix, prowizja i porównanie z inwestowaniem."
 kalkulator: nadplata
 lead: Wpisz kapitał do spłaty, oprocentowanie i nadpłatę – jednorazową albo regularną – a kalkulator policzy, ile zaoszczędzisz na odsetkach, o ile skrócisz kredyt albo ile spadnie rata. Porównasz krótszy okres, niższą ratę i strategię mix, sprawdzisz wpływ zmiany oprocentowania i to, czy lepiej nadpłacać, czy inwestować.
@@ -41,7 +41,7 @@ zrodla:
   - nazwa: Ustawa o kredycie konsumenckim – art. 48–51 (Dz.U. 2025 poz. 1362)
     url: https://eli.gov.pl/eli/DU/2025/1362/ogl
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 

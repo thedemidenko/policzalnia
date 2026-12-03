@@ -1,16 +1,16 @@
 ---
 slug: leasing
 sekcja: kredyty
-title: Kalkulator leasingu samochodu 2026 - rata, wykup, limit 100 000 zł i podatki
+title: Kalkulator leasingu samochodu 2027 - rata, wykup, limit 100 000 zł i podatki
 nazwa_krotka: Kalkulator leasingu
-meta_title: "Kalkulator leasingu samochodu 2026 - rata i wykup | Policzalnia"
+meta_title: "Kalkulator leasingu samochodu 2027 - rata i wykup | Policzalnia"
 meta_description: "Policz ratę leasingu auta, sumę opłat i oprocentowanie. Dla firmy limit 100 000 zł, VAT 50% lub 100% i rata po podatkach. Także leasing konsumencki."
 kalkulator: leasing
 lead: Wpisz cenę auta, opłatę wstępną, wykup i okres, a kalkulator policzy ratę leasingu, sumę opłat i koszt finansowania. Dla firmy pokaże też, ile raty wrzucisz w koszty przy limicie 100 000 zł, ile VAT odliczysz i ile naprawdę zapłacisz po podatkach. Z oferty możesz przepisać samą ratę albo sumę opłat – policzymy, jakie to oprocentowanie.
 faq:
   - pytanie: Ile wynosi rata leasingu samochodu za 100 tys. zł?
     odpowiedz: Około 1969 zł netto (2422 zł brutto) miesięcznie przy 10% opłaty wstępnej, 10% wykupu, 48 ratach i oprocentowaniu 6,89%. Firma na podatku liniowym, która odlicza 50% VAT, wydaje na ratę realnie ok. 1735 zł.
-  - pytanie: Jaki jest limit leasingu samochodu w 2026 roku?
+  - pytanie: Jaki jest limit leasingu samochodu w 2026 i 2027 roku?
     odpowiedz: 100 000 zł dla aut spalinowych i hybryd z emisją CO₂ od 50 g/km, 150 000 zł dla hybryd plug-in poniżej 50 g/km i 225 000 zł dla aut elektrycznych i wodorowych. Do limitu liczy się cena netto plus VAT, którego nie odliczasz.
   - pytanie: Czy nowy limit 100 000 zł dotyczy umów leasingu zawartych przed 2026 rokiem?
     odpowiedz: Tak. Dla leasingu nie ma przepisu przejściowego – od 1 stycznia 2026 r. nowy limit stosuje się do rat płaconych także w starych umowach. Potwierdza to Ministerstwo Finansów i interpretacje dyrektora KIS.
@@ -46,7 +46,7 @@ zrodla:
   - nazwa: GPW Benchmark – stawki WIBOR
     url: https://www.gpwbenchmark.pl/
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 

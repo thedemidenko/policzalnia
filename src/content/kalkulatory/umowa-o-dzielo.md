@@ -1,14 +1,14 @@
 ---
 slug: umowa-o-dzielo
 sekcja: praca
-title: Kalkulator umowy o dzieło 2026 - brutto, netto i koszty 50%
+title: Kalkulator umowy o dzieło 2027 - brutto, netto i koszty 50%
 nazwa_krotka: Kalkulator umowy o dzieło
-meta_title: "Kalkulator umowy o dzieło 2026 - netto 20% i 50% | Policzalnia"
+meta_title: "Kalkulator umowy o dzieło 2027 - netto 20% i 50% | Policzalnia"
 meta_description: "Przelicz umowę o dzieło z brutto na netto i odwrotnie – koszty 20% i 50%, limit 120 000 zł, PIT-2, ryczałt do 200 zł i dzieło u własnego pracodawcy."
 kalkulator: dzielo
 lead: Wpisz kwotę z umowy o dzieło, a kalkulator policzy, ile dostaniesz na rękę – albo ile wpisać w umowę, żeby dostać konkretną kwotę. Z kosztami 20% lub 50%, PIT-2, ryczałtem do 200 zł i limitem kosztów autorskich.
 faq:
-  - pytanie: Ile wynosi netto z umowy o dzieło w 2026 roku?
+  - pytanie: Ile wynosi netto z umowy o dzieło w 2026 i 2027 roku?
     odpowiedz: Przy kosztach 20% na rękę zostaje 90,4% kwoty brutto – z 5000 zł to 4520 zł. Przy kosztach autorskich 50% – 94%, czyli 4700 zł. Jeśli złożysz zamawiającemu PIT-2, dostaniesz o 300 zł więcej (miesięcznie, raz u jednego płatnika).
   - pytanie: Czy od umowy o dzieło płaci się ZUS?
     odpowiedz: Nie – umowa o dzieło nie podlega składkom ZUS ani składce zdrowotnej. Wyjątek to dzieło zawarte z własnym pracodawcą albo wykonywane na jego rzecz – wtedy składki są takie jak przy umowie o pracę.

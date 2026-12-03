@@ -1,6 +1,6 @@
 ---
 slug: nadplacac-kredyt-czy-inwestowac
-title: Nadpłacać kredyt czy inwestować? Liczymy, co się bardziej opłaca w 2026 roku
+title: Nadpłacać kredyt czy inwestować? Liczymy, co się bardziej opłaca w 2027 roku
 meta_title: "Nadpłacać kredyt czy inwestować - co się opłaca | Policzalnia"
 meta_description: "Nadpłata kredytu czy inwestowanie? Próg opłacalności z podatkiem Belki i w IKE, Bezpieczny kredyt 2%, kredyt gotówkowy i małe nadpłaty – na liczbach."
 lead: Nadpłata kredytu to jedyna „inwestycja” z gwarantowanym zyskiem równym oprocentowaniu kredytu – bez podatku i bez ryzyka. Inwestowanie może dać więcej, ale nie musi. Sprawdzamy na liczbach, jaki zysk pobije nadpłatę, kiedy inwestowanie wygrywa i dlaczego dla większości kredytobiorców najlepsza jest kolejność, a nie wybór.
@@ -42,7 +42,7 @@ zrodla:
     url: https://finwire.pl/artykuly/oprocentowanie-najlepszych-lokat-listopad-2026
 autor: redakcja
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 

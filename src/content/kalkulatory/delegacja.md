@@ -1,22 +1,22 @@
 ---
 slug: delegacja
 sekcja: praca
-title: Kalkulator delegacji krajowej 2026 - dieta, noclegi i kilometrówka
+title: Kalkulator delegacji krajowej 2027 - dieta, noclegi i kilometrówka
 nazwa_krotka: Kalkulator delegacji
-meta_title: "Kalkulator delegacji krajowej 2026 - dieta, nocleg | Policzalnia"
+meta_title: "Kalkulator delegacji krajowej 2027 - dieta, nocleg | Policzalnia"
 meta_description: "Rozlicz delegację krajową: dieta 45 zł z potrąceniem za posiłki, nocleg lub ryczałt, kilometrówka, komunikacja miejska i zaliczka. Wynik od razu."
 kalkulator: delegacja
 lead: Wpisz godzinę wyjazdu i powrotu, posiłki, nocleg i przejazd, a kalkulator rozliczy delegację krajową według rozporządzenia – z dietą, ryczałtami, kilometrówką i kwotą do wypłaty po odjęciu zaliczki.
 faq:
-  - pytanie: Ile wynosi dieta krajowa w 2026 roku?
-    odpowiedz: 45 zł za dobę podróży – tyle samo od 1 stycznia 2023 r. Rząd przygotował projekt podwyżki do 60 zł od 2027 r., ale do czasu ogłoszenia rozporządzenia w Dzienniku Ustaw obowiązuje 45 zł.
+  - pytanie: Ile wynosi dieta krajowa w 2026 i 2027 roku?
+    odpowiedz: 45 zł za dobę podróży (stan na 3 grudnia 2026 r.) – tyle samo od 1 stycznia 2023 r. Rząd przygotował projekt podwyżki do 60 zł od 2027 r., ale do czasu ogłoszenia rozporządzenia w Dzienniku Ustaw obowiązuje 45 zł.
   - pytanie: Od ilu godzin należy się dieta?
     odpowiedz: Przy podróży do jednej doby – od 8 godzin. Za 8–12 godzin przysługuje połowa diety (22,50 zł), a za ponad 12 godzin cała (45 zł). Przy dłuższej podróży każda pełna doba to 45 zł, a za ostatnią niepełną dobę do 8 godzin 22,50 zł, ponad 8 godzin 45 zł.
   - pytanie: O ile zmniejsza się dieta za posiłki?
     odpowiedz: Śniadanie zmniejsza dietę o 25% (11,25 zł), obiad o 50% (22,50 zł), kolacja o 25% (11,25 zł). Potrącenie liczy się od pełnej diety, także wtedy, gdy przysługuje tylko połowa. Liczą się też posiłki w cenie hotelu.
-  - pytanie: Ile wynosi ryczałt za nocleg w 2026 roku?
+  - pytanie: Ile wynosi ryczałt za nocleg w 2026 i 2027 roku?
     odpowiedz: 67,50 zł (150% diety) za każdy nocleg bez rachunku, jeśli nocleg trwał co najmniej 6 godzin między 21:00 a 7:00 i pracodawca nie zapewnił noclegu. Za hotel z rachunkiem przysługuje zwrot do 900 zł za dobę hotelową.
-  - pytanie: Ile wynosi kilometrówka w 2026 roku?
+  - pytanie: Ile wynosi kilometrówka w 2026 i 2027 roku?
     odpowiedz: Maksymalnie 1,15 zł za km samochodem z silnikiem powyżej 900 cm³, 0,89 zł do 900 cm³, 0,69 zł motocyklem i 0,42 zł motorowerem. Pracodawca może ustalić niższą stawkę. Na przejazd prywatnym autem potrzebna jest jego zgoda.
   - pytanie: Czy dieta z delegacji jest opodatkowana?
     odpowiedz: Nie, do wysokości z rozporządzenia – diety i inne należności z tytułu podróży służbowej są zwolnione z PIT i składek ZUS. Jeśli firma płaci więcej (np. 60 zł diety), nadwyżka ponad 45 zł jest przychodem pracownika.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: Kodeks pracy, art. 77⁵ (ISAP)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
 autor: redakcja
-updated: 2026-11-24
+updated: 2026-12-03
 draft: false
 ---
 
@@ -57,7 +57,7 @@ Wpisz **datę i godzinę wyjazdu oraz powrotu**, a kalkulator sam ustali:
 
 Dodaj posiłki zapewnione za darmo, nocleg (ryczałt albo hotel z rachunkiem), przejazd samochodem prywatnym, bilety i inne wydatki. W sekcji „Zaliczka i stawki firmy” odejmiesz zaliczkę i wpiszesz stawki z regulaminu, jeśli firma płaci więcej niż przepisy. Rozliczenie wydrukujesz przyciskiem „Drukuj / PDF”.
 
-## Ile wynosi dieta i ryczałty w 2026 roku?
+## Ile wynosi dieta i ryczałty w 2026 i 2027 roku?
 
 | Należność | Wzór | Kwota |
 | --- | --- | --- |

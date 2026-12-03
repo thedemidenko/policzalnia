@@ -1,9 +1,9 @@
 ---
 slug: odsetki-zus
 sekcja: firma
-title: Kalkulator odsetek ZUS 2026 - od zaległych składek, osobno dla każdego funduszu
+title: Kalkulator odsetek ZUS 2027 - od zaległych składek, osobno dla każdego funduszu
 nazwa_krotka: Kalkulator odsetek ZUS
-meta_title: "Kalkulator odsetek ZUS 2026 - zaległe składki | Policzalnia"
+meta_title: "Kalkulator odsetek ZUS 2027 - zaległe składki | Policzalnia"
 meta_description: "Policz odsetki od zaległych składek ZUS tak jak ZUS – osobno dla miesięcy i funduszy, stawka 10,5%, próg 49 zł, wpłaty częściowe i raty."
 kalkulator: odsetki-zus
 lead: Wpisz nieopłacone składki za jeden lub kilka miesięcy i dzień zapłaty, a kalkulator policzy odsetki za zwłokę tak, jak robi to ZUS – osobno dla każdego miesiąca i funduszu, z progiem 1% płacy minimalnej i zaokrągleniem do pełnych złotych. Pokaże też, do kiedy możesz zapłacić bez odsetek i ile dopłacisz, jeśli zapłacisz później.
@@ -48,7 +48,7 @@ zrodla:
   - nazwa: ZUS – Nowe terminy opłacania składek (od rozliczenia za styczeń 2022 r.)
     url: https://www.zus.pl/-/nowe-terminy-oplacania-skladek
 autor: redakcja
-updated: 2026-11-26
+updated: 2026-12-03
 draft: false
 ---
 

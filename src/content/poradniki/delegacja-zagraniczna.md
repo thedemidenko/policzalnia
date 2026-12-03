@@ -1,7 +1,7 @@
 ---
 slug: delegacja-zagraniczna
 title: Delegacja zagraniczna krok po kroku – od polecenia wyjazdu do rozliczenia
-meta_title: "Delegacja zagraniczna 2026 krok po kroku | Policzalnia"
+meta_title: "Delegacja zagraniczna 2027 krok po kroku | Policzalnia"
 meta_description: "Delegacja zagraniczna krok po kroku – co przysługuje, od kiedy liczyć czas, zaliczka i kurs, A1, czas pracy i podatek. Pełny przykład rozliczenia."
 lead: Wyjazd służbowy za granicę to więcej niż dieta w euro. Trzeba ustalić zaliczkę, zadbać o zaświadczenie A1 i ubezpieczenie, dobrze policzyć czas podróży, a po powrocie zmieścić się w 14 dniach z rozliczeniem. Przeprowadzamy przez całą delegację – z pełnym przykładem wyjazdu do Niemiec.
 sekcja: praca
@@ -44,7 +44,7 @@ zrodla:
     url: https://www.portalfk.pl/podroze-sluzbowe/60-zl-diety-krajowej-i-wyzsze-limity-noclegow-rzad-szykuje-zmiany-w-rozliczaniu-podrozy-sluzbowych-51497.html
 autor: redakcja
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 

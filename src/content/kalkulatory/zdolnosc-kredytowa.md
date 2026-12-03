@@ -1,9 +1,9 @@
 ---
 slug: zdolnosc-kredytowa
 sekcja: kredyty
-title: Kalkulator zdolności kredytowej 2026 - ile kredytu hipotecznego dostanę
+title: Kalkulator zdolności kredytowej 2027 - ile kredytu hipotecznego dostanę
 nazwa_krotka: Kalkulator zdolności kredytowej
-meta_title: "Zdolność kredytowa 2026 - kalkulator | Policzalnia"
+meta_title: "Zdolność kredytowa 2027 - kalkulator | Policzalnia"
 meta_description: "Sprawdź, ile kredytu hipotecznego dostaniesz przy swoich zarobkach albo ile musisz zarabiać na kredyt – według zasad KNF: limit raty, bufor i koszty życia."
 kalkulator: zdolnosc
 lead: Wpisz dochód netto, liczbę osób w gospodarstwie i inne raty, a kalkulator policzy, ile kredytu hipotecznego możesz dostać – według zasad, które banki stosują za Rekomendacją S nadzoru finansowego. Działa też odwrotnie – pokaże, ile trzeba zarabiać na kredyt o wybranej kwocie.
@@ -39,7 +39,7 @@ zrodla:
   - nazwa: Totalmoney.pl – ranking zdolności kredytowej, listopad 2026
     url: https://www.totalmoney.pl/artykuly/ranking-zdolnosci-kredytowej
 autor: redakcja
-updated: 2026-11-28
+updated: 2026-12-03
 draft: false
 ---
 

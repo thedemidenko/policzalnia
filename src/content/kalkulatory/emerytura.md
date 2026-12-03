@@ -1,9 +1,9 @@
 ---
 slug: emerytura
 sekcja: praca
-title: Kalkulator emerytury 2026 - ile wyniesie moja emerytura z ZUS
+title: Kalkulator emerytury 2026 i 2027 - ile wyniesie moja emerytura z ZUS
 nazwa_krotka: Kalkulator emerytury
-meta_title: "Kalkulator emerytury 2026 - ile wyniesie emerytura | Policzalnia"
+meta_title: "Kalkulator emerytury 2026 i 2027 - ile z ZUS? | Policzalnia"
 meta_description: "Sprawdź, ile wyniesie Twoja emerytura z ZUS brutto i na rękę – w dzisiejszych złotych, z tablicą GUS 2026, minimalną emeryturą i wiekiem przejścia."
 kalkulator: emerytura
 lead: Wpisz wiek, pensję i staż pracy, a kalkulator oszacuje Twoją emeryturę z ZUS – brutto i na rękę, w dzisiejszych złotych – według wzoru z ustawy i aktualnej tablicy GUS. Pokaże też, ile zyskasz, pracując dłużej, i ile trzeba odkładać, żeby emerytura wyniosła 60% ostatniej pensji.
@@ -45,7 +45,7 @@ zrodla:
   - nazwa: Infor.pl – waloryzacja emerytur w marcu 2026 r. i najniższa emerytura
     url: https://kadry.infor.pl/kadry/ubezpieczenia/emerytury_i_renty/7501198,waloryzacja-emerytur-juz-w-marcu-2026-tabela-ile-wynosi-wskaznik-waloryzacji.html
 autor: redakcja
-updated: 2026-11-28
+updated: 2026-12-03
 draft: false
 ---
 
