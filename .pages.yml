@@ -154,6 +154,33 @@ content:
       - { name: updated, label: Data aktualizacji, type: date }
       - { name: draft, label: Szkic, type: boolean, default: true }
 
+  - name: wskazniki
+    label: Wskaźniki
+    type: collection
+    path: src/content/wskazniki
+    filename: "{fields.slug}.md"
+    view: { fields: [nazwa_krotka, updated, draft], primary: nazwa_krotka }
+    fields:
+      - { name: slug, label: Adres (nie zmieniać), type: string, required: true }
+      - { name: title, label: Tytuł, type: string, required: true }
+      - { name: nazwa_krotka, label: Nazwa krótka, type: string, required: true }
+      - { name: meta_title, label: Meta title, type: string, required: true }
+      - { name: meta_description, label: Meta description, type: text, required: true }
+      - { name: sekcja, label: Dział, type: string, required: true }
+      - { name: kolejnosc, label: Kolejność, type: number }
+      - { name: wartosc, label: "Wartość na liście (token, np. {{ref}})", type: string, required: true }
+      - { name: opis, label: Opis na liście, type: string, required: true }
+      - { name: odpowiedz, label: Odpowiedź pod tytułem, type: text, required: true }
+      - { name: kafle, label: Kafelki (wartość | opis), type: string, list: true }
+      - { name: kalkulatory, label: Kalkulatory (adresy), type: string, list: true }
+      - { name: poradniki, label: Poradniki (adresy), type: string, list: true }
+      - { name: body, label: Treść, type: rich-text }
+      - { name: faq, component: faq }
+      - { name: zrodla, component: zrodla }
+      - { name: autor, label: Autor, type: reference, options: { collection: autorzy, value: "{slug}", label: "{imie}" }, required: true }
+      - { name: updated, label: Data aktualizacji, type: date, required: true }
+      - { name: draft, label: Szkic, type: boolean, default: true }
+
   - name: dzialy
     label: Działy
     type: collection

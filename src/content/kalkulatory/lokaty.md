@@ -118,7 +118,7 @@ Kapitalizacja dzienna daje najwięcej odsetek, ale przy kwocie 10 000 zł zysk n
 Od **1 stycznia 2027 r.** działają Osobiste Konta Inwestycyjne (ustawa z 3 lipca 2026 r., Dz.U. poz. 1098). Lokaty i rachunki bankowe w złotych prowadzone w ramach OKI są **zwolnione z podatku Belki**. Zamiast niego płaci się **podatek od wartości aktywów**:
 
 - zwolnienie dla oszczędności (lokaty, rachunki, obligacje skarbowe) do **25 000 zł średniej wartości w roku** – w ramach łącznego limitu 100 000 zł dla całego OKI,
-- od nadwyżki – w 2027 r. **0,85%** rocznie (stawka wpisana wprost w ustawę, art. 43), a od 2028 r. **19% stopy referencyjnej NBP** z 31 października poprzedniego roku, zaokrąglone w dół (przy dzisiejszej stopie 3,75% byłoby to 0,71%),
+- od nadwyżki – w 2027 r. **0,85%** rocznie (stawka wpisana wprost w ustawę, art. 43), a od 2028 r. **19% [stopy referencyjnej NBP](/wskazniki/stopy-procentowe-nbp/)** z 31 października poprzedniego roku, zaokrąglone w dół (przy dzisiejszej stopie 3,75% byłoby to 0,71%),
 - podatek rozlicza się w zeznaniu w e-Urzędzie Skarbowym od 15 marca do 31 maja następnego roku.
 
 Lokata na rok na 5% – podatek Belki czy OKI:
@@ -147,7 +147,7 @@ Przy kwotach powyżej 100 000 euro (ok. 448 000 zł) pamiętaj o limicie gwaranc
 
 ## Lokata a inflacja – czy lokata się opłaca?
 
-Zysk z lokaty trzeba porównać z inflacją. W październiku 2026 r. ceny rosły o **3,5% rok do roku** (GUS). Lokata 10 000 zł na 5% daje po roku 405 zł na czysto, czyli 4,05% – po uwzględnieniu inflacji realny zysk to tylko **53 zł**. Lokata na 4% (3,24% netto) przy takiej inflacji już traci na wartości. Kalkulator pokazuje realny zysk – inflację zmienisz w „Więcej opcji”.
+Zysk z lokaty trzeba porównać z inflacją. W październiku 2026 r. ceny rosły o **3,5% rok do roku** (GUS). Lokata 10 000 zł na 5% daje po roku 405 zł na czysto, czyli 4,05% – po uwzględnieniu [inflacji](/wskazniki/inflacja/) realny zysk to tylko **53 zł**. Lokata na 4% (3,24% netto) przy takiej inflacji już traci na wartości. Kalkulator pokazuje realny zysk – inflację zmienisz w „Więcej opcji”.
 
 ## Lokata odnawialna, promocyjna i na nowe środki
 

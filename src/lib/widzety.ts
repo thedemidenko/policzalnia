@@ -2286,6 +2286,69 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // /wskazniki/ – pensja na tle mediany, średniej i decyli GUS
+  'pensja-na-tle': async () => {
+    const { percentyl, DECYLE, MIESIAC_DECYLI, kwota } = await import('./wskazniki-klient');
+    return (el) => {
+      el.innerHTML = `<h3>Gdzie jest twoja pensja?</h3><label>Pensja brutto (zł)<input type="number" min="0" step="100" value="${el.dataset.kwota ?? 8000}" data-i="b"></label><label>Porównaj z<select data-i="p"><option value="0">wszystkimi zatrudnionymi</option><option value="1">mężczyznami</option><option value="2">kobietami</option></select></label><div class="wz-wynik"><b data-o="w"></b><small data-o="o"></small></div><div class="wsk-skala" aria-hidden="true"><i></i></div>`;
+      const licz = () => {
+        const b = Math.max(0, +el.querySelector<HTMLInputElement>('[data-i="b"]')!.value || 0), k = +el.querySelector<HTMLSelectElement>('[data-i="p"]')!.value;
+        const p = percentyl(b, k), m = DECYLE[4][k], r = (b / m - 1) * 100;
+        el.querySelector('[data-o="w"]')!.textContent = p.od === 0 ? 'W dolnych 10% zarobków' : p.od === 90 ? 'W górnych 10% zarobków' : `Więcej niż ok. ${Math.round(p.od)}% osób`;
+        el.querySelector('[data-o="o"]')!.textContent = `Mediana tej grupy to ${kwota(m)} – twoja pensja jest o ${Math.abs(r).toLocaleString('pl-PL', { maximumFractionDigits: 1 })}% ${r >= 0 ? 'wyższa' : 'niższa'}. Dane GUS za ${MIESIAC_DECYLI.split('-').reverse().join('.')}, między progami decyli szacunek.`;
+        el.querySelector<HTMLElement>('.wsk-skala i')!.style.left = `${p.od === 0 ? 5 : p.od === 90 ? 95 : p.od}%`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // /wskazniki/ – rata kredytu po zmianie stóp
+  'stopy-rata': async () => {
+    const { rataPrzy, kwota } = await import('./wskazniki-klient');
+    return (el) => {
+      el.innerHTML = `<h3>Jak zmieni się twoja rata?</h3><label>Pozostały kredyt (zł)<input type="number" min="0" step="10000" value="500000" data-i="k"></label><label>Pozostały okres (lata)<input type="number" min="1" max="40" step="1" value="25" data-i="l"></label><label>Oprocentowanie teraz (%)<input type="number" min="0" max="25" step="0.05" value="6" data-i="o"></label><label>Zmiana oprocentowania <output data-o="z"></output><input type="range" min="-3" max="3" step="0.25" value="-0.25" data-i="z"></label><div class="wz-wynik"><b data-o="w"></b><small data-o="o"></small></div>`;
+      const i = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0;
+      const o = (k: string) => el.querySelector<HTMLElement>(`div [data-o="${k}"], output[data-o="${k}"]`)!;
+      const licz = () => {
+        const k = Math.max(0, i('k')), l = Math.max(1, i('l')), z = i('z'), a = rataPrzy(k, l, i('o')), b = rataPrzy(k, l, i('o'), z);
+        o('z').textContent = `${z > 0 ? '+' : z < 0 ? '−' : ''}${Math.abs(z).toLocaleString('pl-PL')} pp`;
+        o('w').textContent = `${kwota(a)} → ${kwota(b)}`;
+        o('o').textContent = z === 0 ? 'Rata bez zmian.' : `Rata równa ${b > a ? 'wyższa' : 'niższa'} o ${kwota(Math.abs(b - a))} miesięcznie, czyli o ${kwota(Math.abs(b - a) * 12)} rocznie.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // /wskazniki/ – podwyżka a inflacja
+  'podwyzka-realna': async () => {
+    const { realnie, INFLACJA_RR, kwota } = await import('./wskazniki-klient');
+    return (el) => {
+      el.innerHTML = `<h3>Czy podwyżka pokryła inflację?</h3><label>Pensja rok temu (zł)<input type="number" min="1" step="100" value="6000" data-i="a"></label><label>Pensja teraz (zł)<input type="number" min="0" step="100" value="6300" data-i="b"></label><label>Inflacja rok do roku (%)<input type="number" step="0.1" value="${INFLACJA_RR}" data-i="i"></label><div class="wz-wynik"><b data-o="w"></b><small data-o="o"></small></div>`;
+      const i = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0;
+      const licz = () => {
+        const a = Math.max(1, i('a')), b = i('b'), r = realnie((b / a - 1) * 100, i('i')), pot = a * (1 + i('i') / 100);
+        el.querySelector('[data-o="w"]')!.textContent = `Realnie ${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
+        el.querySelector('[data-o="o"]')!.textContent = `Żeby kupić tyle samo co rok temu, trzeba zarabiać ${kwota(Math.round(pot))} – ${b >= pot ? `masz o ${kwota(Math.round(b - pot))} więcej` : `brakuje ${kwota(Math.round(pot - b))}`}.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // /wskazniki/ – kiedy pensja przekroczy limit 30-krotności
+  'limit-30': async () => {
+    const { przekroczenie30, kwota, limitRoku } = await import('./wskazniki-klient');
+    const M = ['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
+    return (el) => {
+      el.innerHTML = `<h3>Kiedy przekroczysz limit 30-krotności?</h3><label>Pensja brutto miesięcznie (zł)<input type="number" min="0" step="500" value="30000" data-i="b"></label><label>Rok<select data-i="r"><option>2027</option><option>2026</option></select></label><div class="wz-wynik"><b data-o="w"></b><small data-o="o"></small></div>`;
+      const licz = () => {
+        const b = Math.max(0, +el.querySelector<HTMLInputElement>('[data-i="b"]')!.value || 0), r = +el.querySelector<HTMLSelectElement>('[data-i="r"]')!.value, w = przekroczenie30(b, r);
+        el.querySelector('[data-o="w"]')!.textContent = w ? `Limit przekroczysz w ${M[w.miesiac - 1]} ${r}` : 'Limit nie zostanie przekroczony';
+        el.querySelector('[data-o="o"]')!.textContent = w ? `Od ${kwota(w.nadwyzka)} nadwyżki nie zapłacisz składek emerytalnej i rentowej: ${kwota(w.skladki)} po twojej stronie i ${kwota(w.firma)} po stronie pracodawcy. Od tej kwoty nadal płaci się chorobową, zdrowotną i podatek.` : `Limit to ${kwota(limitRoku(r))}, czyli ${kwota(limitRoku(r) / 12)} brutto miesięcznie przy równej pensji.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

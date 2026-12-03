@@ -1,0 +1,99 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import Faq from '../../components/Faq.astro';
+import Autor from '../../components/Autor.astro';
+import Reklama from '../../components/Reklama.astro';
+import Fiszka from '../../components/Fiszka.astro';
+import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
+import { WYKRESY, podstaw, podstawHtml } from '../../lib/wskazniki';
+
+export async function getStaticPaths() {
+  const items = await getCollection('wskazniki', (w) => !w.data.draft);
+  return items.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { headings } = await render(entry);
+const html = podstawHtml(entry.rendered?.html ?? '');
+const url = `/wskazniki/${d.slug}/`;
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wskaźniki', url: '/wskazniki/' }, { nazwa: d.nazwa_krotka, url }];
+const faq = d.faq.map((f) => ({ pytanie: podstaw(f.pytanie), odpowiedz: podstaw(f.odpowiedz) }));
+const opis = podstaw(d.meta_description);
+const spis = headings.filter((h) => h.depth === 2);
+const autor = await getEntry(d.autor);
+const kalkW = await getCollection('kalkulatory', (e) => !e.data.draft);
+const kalk = d.kalkulatory.map((s) => kalkW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const porW = await getCollection('poradniki', (e) => !e.data.draft);
+const por = d.poradniki.map((s) => porW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const inne = (await getCollection('wskazniki', (w) => !w.data.draft && w.data.slug !== d.slug)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const zmiana = d.updated.toISOString().slice(0, 10);
+const schema = graf(
+  breadcrumbs(sciezka),
+  {
+    '@type': 'Dataset', name: d.title.replace(/\?$/, ''), description: opis, url: abs(url), inLanguage: 'pl-PL', dateModified: zmiana, isAccessibleForFree: true,
+    creator: autor ? { '@type': 'Organization', name: 'Policzalnia', url: abs('/') } : undefined,
+    isBasedOn: d.zrodla.map((z) => z.url),
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs(`/wskazniki/${d.slug}.csv`) }],
+  },
+  faqPage(faq),
+);
+const w = WYKRESY[d.slug];
+---
+<Base title={podstaw(d.meta_title)} description={opis} schema={schema} sidebar>
+  <Okruszki sciezka={sciezka} />
+  <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/wskazniki/">Wskaźniki</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
+  <h1>{d.title}</h1>
+  <p class="wsk-odpowiedz" set:html={podstaw(d.odpowiedz)} />
+  <div class="liczby-kafle">{d.kafle.map((k) => { const [a, b] = podstaw(k).split(' | '); return <div class="lk-kafel"><b>{a}</b><span>{b}</span></div>; })}</div>
+
+  <figure class="wykres wsk-wykres" data-wykres={JSON.stringify(w)}>
+    <figcaption>{w.tytul}</figcaption>
+    <div class="wsk-zakresy" role="group" aria-label="Zakres wykresu">{w.zakresy.map(([n, l]) => <button type="button" data-lata={l} aria-pressed="false">{n}</button>)}</div>
+    <div class="wsk-plotno"></div>
+    <div class="wl-legenda"></div>
+    <p class="wykres-zrodlo">{w.zrodlo}. <a href={`/wskazniki/${d.slug}.csv`} download>Pobierz dane (CSV)</a></p>
+  </figure>
+
+  {spis.length > 2 && (
+    <details class="spis-tresci"><summary>Spis treści</summary><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
+  )}
+  <article class="tresc" set:html={html} />
+  <Reklama slot="przed-faq" />
+  <Faq faq={faq} />
+  {kalk.length > 0 && <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>}
+  {por.length > 0 && <section class="powiazane"><h2>Przeczytaj też</h2><ul class="fiszki">{por.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} sekcja="poradniki" strzalka="Czytaj →" />)}</ul></section>}
+  <section class="powiazane"><h2>Inne wskaźniki</h2><ul class="fiszki">{inne.map((i) => <Fiszka href={`/wskazniki/${i.data.slug}/`} tytul={i.data.nazwa_krotka} opis={`${podstaw(i.data.wartosc)} – ${podstaw(i.data.opis)}`} sekcja={i.data.sekcja} strzalka="Zobacz →" />)}</ul></section>
+  <Autor autor={d.autor} updated={d.updated} zrodla={d.zrodla} />
+  <Fragment slot="sidebar">
+    {kalk[0] && <div class="sidebar-kalk" data-sekcja={kalk[0].data.sekcja}><small>Policz na swoich liczbach</small><b>{kalk[0].data.nazwa_krotka ?? kalk[0].data.title}</b><a class="przycisk glowny" href={`/${kalk[0].data.sekcja}/${kalk[0].data.slug}/`}>Policz →</a></div>}
+    {spis.length > 2 && <nav class="sidebar-spis" aria-label="Spis treści"><small>Na tej stronie</small><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
+  </Fragment>
+</Base>
+<script>
+  import { WIDZETY } from '../../lib/widzety';
+  import { rysujWykres } from '../../lib/wykres-klient';
+  document.querySelectorAll<HTMLElement>('[data-wykres]').forEach(rysujWykres);
+  document.querySelectorAll<HTMLElement>('[data-widzet]').forEach(async (el, n) => {
+    const w = WIDZETY[el.dataset.widzet ?? ''];
+    if (!w) return;
+    (await w())(el);
+    el.querySelectorAll('label').forEach((l, i) => {
+      const pole = l.querySelector<HTMLInputElement | HTMLSelectElement>('input, select');
+      if (pole && !pole.id) { pole.id = `wz${n}-${i}`; l.htmlFor = pole.id; }
+    });
+  });
+  // najbliższa decyzja RPP według daty u czytelnika (strona bywa budowana rzadziej)
+  document.querySelectorAll<HTMLElement>('[data-rpp]').forEach((el) => {
+    const t = el.dataset.rpp!.split(',').find((x) => x >= new Date().toISOString().slice(0, 10));
+    if (t) el.textContent = new Date(t).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) + '\u00a0r.';
+  });
+  // wyszukiwarka powiatów (bez polskich znaków też znajdzie)
+  const pole = document.querySelector<HTMLInputElement>('#pow-szukaj');
+  if (pole) {
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
+    const wiersze = [...document.querySelectorAll<HTMLElement>('.wsk-powiaty tbody tr')].map((tr) => ({ tr, t: norm(tr.textContent ?? '') }));
+    pole.addEventListener('input', () => { const q = norm(pole.value.trim()); wiersze.forEach(({ tr, t }) => (tr.hidden = !!q && !t.includes(q))); });
+  }
+</script>

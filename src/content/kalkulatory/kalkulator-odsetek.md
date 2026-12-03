@@ -71,7 +71,7 @@ Dodatkowo możesz wpisać **wpłaty częściowe** dłużnika, a przy transakcjac
 
 ## Ile wynoszą odsetki ustawowe w 2026 roku?
 
-Od 1 stycznia 2016 r. odsetki ustawowe są powiązane ze stopą referencyjną NBP i zmieniają się automatycznie razem z nią. Od 5 marca 2026 r. stopa referencyjna wynosi 3,75%.
+Od 1 stycznia 2016 r. odsetki ustawowe są powiązane ze stopą referencyjną NBP i zmieniają się automatycznie razem z nią. Od 5 marca 2026 r. [stopa referencyjna](/wskazniki/stopy-procentowe-nbp/) wynosi 3,75%.
 
 | Rodzaj odsetek | Wzór | Stawka od 5.03.2026 |
 | --- | --- | --- |

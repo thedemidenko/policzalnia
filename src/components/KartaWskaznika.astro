@@ -1,0 +1,5 @@
+---
+interface Props { href: string; nazwa: string; wartosc: string; opis: string; sekcja: string }
+const { href, nazwa, wartosc, opis, sekcja } = Astro.props;
+---
+<li><a class="wsk-karta" href={href} data-sekcja={sekcja}><small>{nazwa}</small><b>{wartosc}</b><span>{opis}</span></a></li>

@@ -116,7 +116,7 @@ Za podatnika mogą zapłacić małżonek, dzieci, rodzice, dziadkowie, rodzeńst
 
 ## Ile wynoszą odsetki po terminie?
 
-Od 1 maja 2027 r. naliczają się odsetki za zwłokę. Na grudzień 2026 r. stawka to **10,5%** rocznie – dwukrotność stopy lombardowej plus 2 punkty procentowe (art. 56 Ordynacji). Zmienia się razem ze stopami NBP.
+Od 1 maja 2027 r. naliczają się odsetki za zwłokę. Na grudzień 2026 r. stawka to **10,5%** rocznie – dwukrotność stopy lombardowej plus 2 punkty procentowe (art. 56 Ordynacji). Zmienia się razem ze [stopami NBP](/wskazniki/stopy-procentowe-nbp/).
 
 | Dopłata | Po 31 dniach | Po 62 dniach | Po 184 dniach |
 | --- | --- | --- | --- |

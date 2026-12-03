@@ -71,7 +71,7 @@ Pod wynikiem znajdziesz **porównanie wszystkich serii** na ten sam okres, tabel
 
 \* Nie więcej niż narosłe odsetki – zawsze odzyskasz 100 zł za obligację. W ROR, DOR i COI ograniczenie dotyczy tylko pierwszego okresu odsetkowego.
 
-Jedna obligacja kosztuje **100 zł** (99,90 zł przy zamianie). Stopa referencyjna NBP wynosi dziś 3,75%, a inflacja za październik 2026 r. – 3,5%. Opłaty dotyczą obligacji z bieżącej oferty – starsze serie mogą mieć inne.
+Jedna obligacja kosztuje **100 zł** (99,90 zł przy zamianie). [Stopa referencyjna NBP](/wskazniki/stopy-procentowe-nbp/) wynosi dziś 3,75%, a [inflacja](/wskazniki/inflacja/) w listopadzie 2026 r. według szybkiego szacunku – 3,1%. Opłaty dotyczą obligacji z bieżącej oferty – starsze serie mogą mieć inne.
 
 ## Ile zarobisz na obligacjach? 10 000 zł przy inflacji 3%
 

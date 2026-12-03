@@ -4,10 +4,13 @@ import Base from '../layouts/Base.astro';
 import Fiszka from '../components/Fiszka.astro';
 import KartaPoradnika from '../components/KartaPoradnika.astro';
 import { DZIALY, czasCzytania } from '../lib/poradniki';
+import KartaWskaznika from '../components/KartaWskaznika.astro';
+import { podstaw } from '../lib/wskazniki';
 import site from '../site.json';
 const dzialy = (await getCollection('dzialy')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const kalk = (await getCollection('kalkulatory', (e) => !e.data.draft)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pl'));
 const poradniki = (await getCollection('poradniki', (p) => !p.data.draft)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date)).slice(0, 4);
+const wsk = (await getCollection('wskazniki', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -59,6 +62,14 @@ const schema = {
     <p class="brak-wynikow" id="brak">Nie mamy jeszcze takiego kalkulatora. <a href="/kontakt/">Napisz, czego szukasz</a>, a dodamy go do listy.</p>
   </div>
 
+  <section class="dzial-blok" data-sekcja="poradniki" id="wskazniki-glowna">
+    <div class="dzial-naglowek">
+      <h2>Aktualne wskaźniki</h2>
+      <a href="/wskazniki/">Wszystkie wskaźniki →</a>
+    </div>
+    <ul class="wsk-karty">{wsk.map((w) => <KartaWskaznika href={`/wskazniki/${w.data.slug}/`} nazwa={w.data.nazwa_krotka} wartosc={podstaw(w.data.wartosc)} opis={podstaw(w.data.opis)} sekcja={w.data.sekcja} />)}</ul>
+  </section>
+
   {poradniki.length > 0 && (
     <section class="dzial-blok" data-sekcja="poradniki" id="poradniki-glowna">
       <div class="dzial-naglowek">
@@ -86,7 +97,7 @@ const schema = {
       blok.hidden = !!q && wBloku === 0; ile += wBloku;
     });
     brak.style.display = q && ile === 0 ? 'block' : 'none';
-    const por = document.getElementById('poradniki-glowna'); if (por) por.hidden = !!q;
+    ['poradniki-glowna', 'wskazniki-glowna'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = !!q; });
     info.textContent = q ? (ile ? `Znaleziono: ${ile}` : '') : '';
   });
   input.addEventListener('keydown', (e) => {

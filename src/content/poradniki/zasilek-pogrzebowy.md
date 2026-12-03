@@ -58,7 +58,7 @@ draft: false
 
 **7000 zł** (art. 80 ustawy o emeryturach i rentach z FUS). Tę kwotę wprowadziła ustawa z 9 maja 2025 r. – od 1 stycznia 2026 r., po 15 latach z zasiłkiem na poziomie 4000 zł. Wyższa kwota przysługuje po osobach zmarłych **od 1 stycznia 2026 r.**; liczy się kwota z dnia śmierci (art. 80 ust. 7).
 
-Zasiłek **waloryzuje się od 1 marca** – ale tylko wtedy, gdy średnioroczna inflacja w poprzednim roku przekroczy **5%** (wskaźnik wyższy niż 105). Inflację za 2026 r. GUS ogłosi w styczniu 2027 r.; jeśli będzie niższa niż 5%, w 2027 r. zasiłek zostanie na poziomie 7000 zł.
+Zasiłek **waloryzuje się od 1 marca** – ale tylko wtedy, gdy średnioroczna [inflacja](/wskazniki/inflacja/) w poprzednim roku przekroczy **5%** (wskaźnik wyższy niż 105). Inflację za 2026 r. GUS ogłosi w styczniu 2027 r.; jeśli będzie niższa niż 5%, w 2027 r. zasiłek zostanie na poziomie 7000 zł.
 
 Taką samą kwotę – 7000 zł – dostają rodziny policjantów, żołnierzy zawodowych, strażaków i innych funkcjonariuszy z ich służb; ich zasiłek rośnie na tych samych zasadach co w ZUS.
 

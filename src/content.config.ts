@@ -68,6 +68,32 @@ const poradniki = defineCollection({
   }),
 });
 
+const wskazniki = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/wskazniki' }),
+  schema: z.object({
+    /** w treści, kafelkach, FAQ i opisach działają tokeny {{klucz}} i bloki {{blok:nazwa}} z src/lib/wskazniki.ts */
+    slug: z.string(),
+    title: z.string(),
+    nazwa_krotka: z.string(),
+    meta_title: z.string(),
+    meta_description: z.string(),
+    sekcja: z.enum(SEKCJE),
+    kolejnosc: z.number().default(0),
+    /** wartość i opis na stronie zbiorczej */
+    wartosc: z.string(),
+    opis: z.string(),
+    odpowiedz: z.string(),
+    kafle: z.array(z.string()).default([]),
+    kalkulatory: z.array(z.string()).default([]),
+    poradniki: z.array(z.string()).default([]),
+    faq,
+    zrodla,
+    autor: reference('autorzy'),
+    updated: z.coerce.date(),
+    draft: z.boolean().default(true),
+  }),
+});
+
 const strony = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/strony' }),
   schema: z.object({
@@ -89,4 +115,4 @@ const autorzy = defineCollection({
   }),
 });
 
-export const collections = { kalkulatory, dzialy, poradniki, strony, autorzy };
+export const collections = { kalkulatory, dzialy, poradniki, wskazniki, strony, autorzy };

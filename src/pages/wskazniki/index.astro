@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import KartaWskaznika from '../../components/KartaWskaznika.astro';
+import { breadcrumbs, graf } from '../../lib/schema';
+import { BLOKI, TOKENY, podstaw } from '../../lib/wskazniki';
+const wsk = (await getCollection('wskazniki', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wskaźniki', url: '/wskazniki/' }];
+const inne = [
+  { href: '/poradniki/placa-minimalna/', nazwa: 'Płaca minimalna od 1.01.2027', wartosc: '4\u00a0950\u00a0zł', opis: 'brutto, 32,30 zł za godzinę na zleceniu', sekcja: 'praca' },
+  { href: '/oszczedzanie/kalkulator-odsetek/', nazwa: 'Odsetki za opóźnienie', wartosc: TOKENY.op, opis: 'ustawowe, rocznie', sekcja: 'oszczedzanie' },
+  { href: '/firma/odsetki-podatkowe/', nazwa: 'Odsetki podatkowe', wartosc: TOKENY.podatkowe, opis: 'od zaległości w urzędzie skarbowym i ZUS', sekcja: 'firma' },
+  { href: '/poradniki/praca-na-emeryturze/', nazwa: 'Dorabianie do emerytury', wartosc: TOKENY.dor_dolny, opis: 'miesięcznie bez zmniejszenia świadczenia', sekcja: 'praca' },
+];
+---
+<Base title="Wskaźniki i stawki - płace, stopy, inflacja, ZUS | Policzalnia" description={podstaw('Aktualne wskaźniki: przeciętne wynagrodzenie {{kw}}, mediana {{med}}, stopa NBP {{ref}}, inflacja {{inf}} i limity ZUS – z historią i wykresami.')} schema={graf(breadcrumbs(sciezka))}>
+  <Okruszki sciezka={sciezka} />
+  <h1>Wskaźniki i stawki</h1>
+  <p class="lead">Najważniejsze liczby o pensjach, cenach, stopach procentowych i składkach – z datą, historią, wykresem i plikiem do pobrania. Te same dane zasilają nasze kalkulatory.</p>
+  <ul class="wsk-karty">
+    {wsk.map((w) => <KartaWskaznika href={`/wskazniki/${w.data.slug}/`} nazwa={w.data.nazwa_krotka} wartosc={podstaw(w.data.wartosc)} opis={podstaw(w.data.opis)} sekcja={w.data.sekcja} />)}
+    {inne.map((i) => <KartaWskaznika {...i} />)}
+  </ul>
+  <article class="tresc">
+    <h2>Jakie są najważniejsze stawki w 2026 i 2027 roku?</h2>
+    <Fragment set:html={BLOKI.limity} />
+    <p>Kwoty na 2027 r. są ogłoszone w Dzienniku Ustaw i Monitorze Polskim. Stawkę zdrowotną ryczałtowców na 2027 r. poznamy w styczniu, gdy GUS ogłosi przeciętne wynagrodzenie z IV kwartału. Pełną listę zmian zebraliśmy w poradniku <a href="/poradniki/zmiany-od-1-stycznia-2027/">co się zmienia od 1 stycznia 2027 r.</a></p>
+    <h2>Kiedy zmieniają się wskaźniki?</h2>
+    <ul>
+      <li><b>Co miesiąc:</b> inflacja (szybki szacunek pod koniec miesiąca, pełne dane około 15. dnia), płace w firmach, mediana zarobków oraz decyzje RPP – poza sierpniem.</li>
+      <li><b>Co kwartał:</b> przeciętne wynagrodzenie, a razem z nim limity dorabiania do emerytury i renty.</li>
+      <li><b>Raz w roku:</b> płaca minimalna, podstawy i limity ZUS (od stycznia), składka zdrowotna (od lutego) oraz emerytury i renty (od marca).</li>
+    </ul>
+    <p>Skąd bierzemy dane i jak je sprawdzamy, opisujemy w <a href="/metodologia/">metodologii</a>.</p>
+  </article>
+</Base>

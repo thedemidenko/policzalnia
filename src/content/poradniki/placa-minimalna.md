@@ -40,9 +40,11 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/38/ogl
   - nazwa: Ustawa o szczególnych zasadach rozwiązywania z pracownikami stosunków pracy z przyczyn niedotyczących pracowników – art. 8 (Dz.U. 2026 poz. 1195)
     url: https://eli.gov.pl/eli/DU/2026/1195/ogl
+  - nazwa: ZUS – minimalne wynagrodzenie za pracę od 2003 r. (wykaz z numerami Dz.U.)
+    url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/wskazniki/minimalne-wynagrodzenie-za-prace-od-2003-r
 autor: redakcja
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-03
 draft: false
 ---
 
@@ -195,6 +197,44 @@ zrodlo: Rozporządzenia Rady Ministrów w sprawie minimalnego wynagrodzenia (w l
 ```
 
 Od 2019 r. płaca minimalna wzrosła ponad dwukrotnie – z 2250 do 4950 zł. W 2023 i 2024 r. rosła dwa razy w roku (od stycznia i od lipca), bo inflacja przekraczała próg, przy którym ustawa przewiduje drugą podwyżkę. W 2026 i 2027 r. podwyżki wyniosły już tylko po 3%.
+
+### Ile wynosiła płaca minimalna od 1999 roku?
+
+| Od | Brutto | Wzrost | Stawka godzinowa | Do średniej z tego roku |
+| --- | --- | --- | --- | --- |
+| 1 stycznia 2027 r. | 4 950 zł | +3,0% | 32,30 zł | – |
+| 1 stycznia 2026 r. | 4 806 zł | +3,0% | 31,40 zł | – |
+| 1 stycznia 2025 r. | 4 666 zł | +8,5% | 30,50 zł | 52,4% |
+| 1 lipca 2024 r. | 4 300 zł | +1,4% | 28,10 zł | 52,6% |
+| 1 stycznia 2024 r. | 4 242 zł | +17,8% | 27,70 zł | 51,8% |
+| 1 lipca 2023 r. | 3 600 zł | +3,2% | 23,50 zł | 50,3% |
+| 1 stycznia 2023 r. | 3 490 zł | +15,9% | 22,80 zł | 48,8% |
+| 1 stycznia 2022 r. | 3 010 zł | +7,5% | 19,70 zł | 47,4% |
+| 1 stycznia 2021 r. | 2 800 zł | +7,7% | 18,30 zł | 49,4% |
+| 1 stycznia 2020 r. | 2 600 zł | +15,6% | 17 zł | 50,3% |
+| 1 stycznia 2019 r. | 2 250 zł | +7,1% | 14,70 zł | 45,7% |
+| 1 stycznia 2018 r. | 2 100 zł | +5,0% | 13,70 zł | 45,8% |
+| 1 stycznia 2017 r. | 2 000 zł | +8,1% | 13 zł | 46,8% |
+| 1 stycznia 2016 r. | 1 850 zł | +5,7% | – | 45,7% |
+| 1 stycznia 2015 r. | 1 750 zł | +4,2% | – | 44,9% |
+| 1 stycznia 2014 r. | 1 680 zł | +5,0% | – | 44,4% |
+| 1 stycznia 2013 r. | 1 600 zł | +6,7% | – | 43,8% |
+| 1 stycznia 2012 r. | 1 500 zł | +8,2% | – | 42,6% |
+| 1 stycznia 2011 r. | 1 386 zł | +5,2% | – | 40,8% |
+| 1 stycznia 2010 r. | 1 317 zł | +3,2% | – | 40,8% |
+| 1 stycznia 2009 r. | 1 276 zł | +13,3% | – | 41,1% |
+| 1 stycznia 2008 r. | 1 126 zł | +20,3% | – | 38,2% |
+| 1 stycznia 2007 r. | 936 zł | +4,1% | – | 34,8% |
+| 1 stycznia 2006 r. | 899,10 zł | +5,9% | – | 36,3% |
+| 1 stycznia 2005 r. | 849 zł | +3,0% | – | 35,7% |
+| 1 stycznia 2004 r. | 824 zł | +3,0% | – | 36,0% |
+| 1 stycznia 2003 r. | 800 zł | +5,3% | – | 36,3% |
+| 1 stycznia 2001 r. | 760 zł | +8,6% | – | 36,9% |
+| 1 marca 2000 r. | 700 zł | +4,5% | – | 36,4% |
+| 1 listopada 1999 r. | 670 zł | +3,1% | – | 39,3% |
+| 1 stycznia 1999 r. | 650 zł | – | – | 38,1% |
+
+Do końca 2002 r. obowiązywało „najniższe wynagrodzenie”, od 2003 r. – minimalne wynagrodzenie za pracę według ustawy z 2002 r. Stawkę godzinową dla zleceń wprowadzono w 2017 r. Ostatnia kolumna porównuje kwotę z [przeciętnym wynagrodzeniem](/wskazniki/przecietne-wynagrodzenie/) w danym roku. Ile zarabia typowa osoba, pokazuje [mediana zarobków](/wskazniki/mediana-zarobkow/).
 
 ## Kiedy pracownik dostanie wyższą pensję?
 

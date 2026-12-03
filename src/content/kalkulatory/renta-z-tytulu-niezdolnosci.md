@@ -105,6 +105,6 @@ Przy niezdolności spowodowanej **wypadkiem w drodze do lub z pracy** nie trzeba
 
 ## Skąd wziąć wskaźnik wysokości podstawy?
 
-ZUS liczy go z **10 kolejnych lat kalendarzowych wybranych z ostatnich 20** przed wnioskiem albo – na wniosek – z dowolnych 20 lat całej kariery: dla każdego roku dzieli Twoje roczne zarobki ze składkami przez roczne przeciętne wynagrodzenie i bierze średnią (art. 15). W przybliżeniu: jeśli zarabiałeś mniej więcej średnią krajową, wpisz 100%, jeśli dwukrotność – 200%. Dokładny wskaźnik zobaczysz w decyzji ZUS.
+ZUS liczy go z **10 kolejnych lat kalendarzowych wybranych z ostatnich 20** przed wnioskiem albo – na wniosek – z dowolnych 20 lat całej kariery: dla każdego roku dzieli Twoje roczne zarobki ze składkami przez roczne [przeciętne wynagrodzenie](/wskazniki/przecietne-wynagrodzenie/) i bierze średnią (art. 15). W przybliżeniu: jeśli zarabiałeś mniej więcej średnią krajową, wpisz 100%, jeśli dwukrotność – 200%. Dokładny wskaźnik zobaczysz w decyzji ZUS.
 
 Osoby niezdolne do pracy od dzieciństwa albo nauki zamiast renty z ZUS mogą dostać [rentę socjalną](/poradniki/renta-socjalna/), a przy decyzji o poziomie potrzeby wsparcia – także [świadczenie wspierające](/praca/swiadczenie-wspierajace/). O tym, ile wynosi zasiłek chorobowy przed orzeczeniem renty, piszemy przy [kalkulatorze L4](/praca/zwolnienie-lekarskie/).

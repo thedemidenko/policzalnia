@@ -67,7 +67,7 @@ Zdolność według zasad Rekomendacji S – kredyt na 30 lat, oprocentowanie zmi
 | 12 000 zł | 835 000 zł | 668 000 zł | 668 000 zł |
 | 15 000 zł | 1 043 000 zł | 1 043 000 zł | 1 043 000 zł |
 
-Para z tym samym łącznym dochodem dostaje często mniej niż singiel – bo dochód **na osobę** jest niższy niż przeciętne wynagrodzenie netto (ok. 6620 zł), więc bank przyjmuje limit raty 40%, a nie 50%. Przy niskich dochodach rodziny z dziećmi ogranicza z kolei koszt utrzymania.
+Para z tym samym łącznym dochodem dostaje często mniej niż singiel – bo dochód **na osobę** jest niższy niż [przeciętne wynagrodzenie](/wskazniki/przecietne-wynagrodzenie/) netto (ok. 6620 zł), więc bank przyjmuje limit raty 40%, a nie 50%. Przy niskich dochodach rodziny z dziećmi ogranicza z kolei koszt utrzymania.
 
 > **Uwaga.** Banki różnią się mocno. W rankingu Totalmoney z listopada 2026 r. para bez dzieci z 10 000 zł netto mogła dostać nawet ok. 861 tys. zł, a rodzina 2+2 z 12 000 zł – ok. 949 tys. zł. Najbardziej liberalne banki akceptują ratę wyższą niż 40–50% dochodu – kalkulator pokazuje też wariant z limitem 60%.
 

@@ -107,7 +107,7 @@ Jak liczymy w kalkulatorze:
 | 2024 | 3,6% |
 | 2025 | 3,6% |
 
-Pełną tabelę od 1950 r. i odczyty z ostatnich 12 miesięcy znajdziesz pod kalkulatorem. Cel inflacyjny NBP to **2,5%** z dopuszczalnym odchyleniem ±1 punkt procentowy.
+Najnowszy odczyt i wykres znajdziesz na stronie [inflacja w Polsce](/wskazniki/inflacja/). Pełną tabelę od 1950 r. i odczyty z ostatnich 12 miesięcy znajdziesz pod kalkulatorem. Cel inflacyjny NBP to **2,5%** z dopuszczalnym odchyleniem ±1 punkt procentowy.
 
 ## Czy twoja pensja realnie wzrosła?
 

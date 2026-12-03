@@ -60,7 +60,7 @@ Kalkulator policzy składkę należną za cały rok, porówna ją z wpłatami i 
 | ryczałt – przychód 60 000–300 000 zł | 12 × 830,58 zł = 9966,96 zł | 100% przeciętnego wynagrodzenia |
 | ryczałt – przychód ponad 300 000 zł | 12 × 1495,04 zł = 17 940,48 zł | 180% przeciętnego wynagrodzenia |
 
-Minimum na skali i liniowym to 9% płacy minimalnej (4806 zł w 2026 r.). Kwoty ryczałtowe liczy się od przeciętnego wynagrodzenia w sektorze przedsiębiorstw z IV kwartału 2025 r. z wypłatami z zysku – 9228,64 zł.
+Minimum na skali i liniowym to 9% płacy minimalnej (4806 zł w 2026 r.). Kwoty ryczałtowe liczy się od [przeciętnego wynagrodzenia w sektorze przedsiębiorstw](/wskazniki/przecietne-wynagrodzenie/) z IV kwartału 2025 r. z wypłatami z zysku – 9228,64 zł.
 
 Na **skali i liniowym** zdrowotną płaci się w roku składkowym od lutego do stycznia – rozliczenie za 2026 r. obejmuje składki za luty 2026 – styczeń 2027 r. Na **ryczałcie** rok składkowy to rok kalendarzowy.
 

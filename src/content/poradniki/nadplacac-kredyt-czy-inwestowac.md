@@ -227,7 +227,7 @@ Dobrym kompromisem jest **strategia mix**: wybierasz niższą ratę, a różnic�
 
 ## Co zmienią spadki stóp procentowych?
 
-Przy kredycie o zmiennym oprocentowaniu „zysk” z nadpłaty zmienia się razem z WIBOR-em (który ma zastąpić wskaźnik POLSTR). W listopadzie 2026 r. stopa referencyjna NBP wynosi 3,75%, WIBOR 3M ok. 3,89%, a średnie oprocentowanie nowych kredytów mieszkaniowych – 5,95%. Kolejne posiedzenie Rady Polityki Pieniężnej zaplanowano na 1–2 grudnia 2026 r.
+Przy kredycie o zmiennym oprocentowaniu „zysk” z nadpłaty zmienia się razem z WIBOR-em (który ma zastąpić wskaźnik POLSTR). W listopadzie 2026 r. [stopa referencyjna NBP](/wskazniki/stopy-procentowe-nbp/) wynosi 3,75%, WIBOR 3M ok. 3,89%, a średnie oprocentowanie nowych kredytów mieszkaniowych – 5,95%. Kolejne posiedzenie Rady Polityki Pieniężnej zaplanowano na 1–2 grudnia 2026 r.
 
 Jeśli stopy spadną, kredyt potanieje i próg opłacalności inwestycji też spadnie. Przy oprocentowaniu 5% inwestycja poza IKE musi dawać już tylko ok. 6,2% rocznie, a w IKE – ponad 5%. Przy kredycie ze stałym oprocentowaniem (zwykle na 5 lat) rachunek jest pewny do końca okresu stałej stopy, a później zależy od nowej oferty banku.
 

@@ -105,7 +105,7 @@ Prognozowane przeciętne wynagrodzenie na 2027 r. to 10 033 zł, a podstawa peł
 | preferencyjny ZUS (podstawa 30% płacy minimalnej) | 456,18 zł | 469,85 zł |
 | minimalna zdrowotna na skali i liniowym | 432,54 zł | 445,50 zł (od lutego) |
 
-Kwoty zdrowotnej na ryczałcie na 2027 r. będą znane w drugiej połowie stycznia, po publikacji przez GUS przeciętnego wynagrodzenia za IV kwartał 2026 r. Limit 30-krotności, po którym nie płaci się składek emerytalnej i rentowej, rośnie do **300 990 zł**. Swoje składki policzysz w [kalkulatorze składek ZUS](/firma/skladki-zus/), a rozliczenie zdrowotnej za 2026 r. (do 20 maja 2027 r.) – w [kalkulatorze rozliczenia zdrowotnej](/firma/skladka-zdrowotna/).
+Kwoty zdrowotnej na ryczałcie na 2027 r. będą znane w drugiej połowie stycznia, po publikacji przez GUS przeciętnego wynagrodzenia za IV kwartał 2026 r. [Limit 30-krotności](/wskazniki/limity-zus/), po którym nie płaci się składek emerytalnej i rentowej, rośnie do **300 990 zł**. Swoje składki policzysz w [kalkulatorze składek ZUS](/firma/skladki-zus/), a rozliczenie zdrowotnej za 2026 r. (do 20 maja 2027 r.) – w [kalkulatorze rozliczenia zdrowotnej](/firma/skladka-zdrowotna/).
 
 ![Kobieta liczy domowy budżet na 2027 rok](../../assets/poradniki/zmiany-2027/budzet.jpg)
 

@@ -151,7 +151,7 @@ Przez dziewięć miesięcy na rękę jest 10 555,58 zł, w październiku 9167,58
 
 ## Dlaczego pod koniec roku netto rośnie?
 
-Składki emerytalną i rentową płaci się tylko do **limitu 30-krotności** prognozowanego przeciętnego wynagrodzenia – **282 600 zł w 2026 r.** i **300 990 zł w 2027 r.** Po przekroczeniu limitu do końca roku nie płaci ich ani pracownik, ani pracodawca. Zostają składka chorobowa i zdrowotna, a po stronie pracodawcy – wypadkowa, Fundusz Pracy i FGŚP, które liczy się od całej pensji, bez limitu.
+Składki emerytalną i rentową płaci się tylko do **[limitu 30-krotności](/wskazniki/limity-zus/)** prognozowanego przeciętnego wynagrodzenia – **282 600 zł w 2026 r.** i **300 990 zł w 2027 r.** Po przekroczeniu limitu do końca roku nie płaci ich ani pracownik, ani pracodawca. Zostają składka chorobowa i zdrowotna, a po stronie pracodawcy – wypadkowa, Fundusz Pracy i FGŚP, które liczy się od całej pensji, bez limitu.
 
 Limit dotyczy osób, które zarabiają ponad **23 550 zł brutto miesięcznie** (w 2027 r. – 25 082,50 zł). Przy 30 000 zł brutto w październiku składki pobiera się już tylko od części pensji, a od listopada wcale: netto rośnie z 15 653,17 zł do 16 809,08 zł, a potem do 17 646,15 zł miesięcznie. Ponieważ w tym samym roku działa też próg 32%, wypłaty mogą się zmieniać kilka razy – tabela w kalkulatorze pokazuje każdy miesiąc.
 
@@ -219,3 +219,7 @@ Minimalna stawka godzinowa na umowie zlecenia wynosi 31,40 zł w 2026 r. i 32,30
 - **Bez zmian** – stawki składek, kwota zmniejszająca podatek (300 zł miesięcznie), koszty 250/300 zł i limit ulg zerowego PIT (85 528 zł).
 
 Wybierz w kalkulatorze rok 2027, żeby zobaczyć pensję od stycznia. Ile dostaniesz za chorobowe przy tej pensji, policzysz w [kalkulatorze L4](/praca/zwolnienie-lekarskie/), a dopłatę za nadgodziny – w [kalkulatorze nadgodzin](/praca/nadgodziny/).
+
+## Czy twoja pensja jest wysoka na tle innych?
+
+Porównaj kwotę brutto z [medianą zarobków](/wskazniki/mediana-zarobkow/) – według wieku, województwa i powiatu. Średnią krajową, używaną w przepisach, znajdziesz na stronie [przeciętne wynagrodzenie](/wskazniki/przecietne-wynagrodzenie/).

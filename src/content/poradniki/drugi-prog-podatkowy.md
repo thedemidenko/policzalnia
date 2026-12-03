@@ -96,7 +96,7 @@ Na umowie o pracę w 2027 r. – od **11 880 zł brutto miesięcznie**. Tyle trz
 | 20 000 zł | sierpniu | 13 963,78 zł | 10 561,78 zł | 37 711 zł |
 | 25 000 zł | czerwcu | 17 371,97 zł | 13 107,97 zł | 54 278 zł |
 
-Wyliczenia dla umowy o pracę z PIT-2, kosztami 250 zł, bez PPK. Premie, nagrody i wpłaty pracodawcy do PPK zwiększają dochód, więc próg może wypaść wcześniej. Przy pensjach powyżej ok. 25 100 zł brutto pod koniec roku działa jeszcze limit 30-krotności (300 990 zł w 2027 r.) – po jego przekroczeniu znikają składki emerytalna i rentowa, więc pensja na rękę znów rośnie. Ile zostaje z premii świątecznej (także w drugim progu), opisujemy w poradniku [premia i bony świąteczne](/poradniki/premia-swiateczna/).
+Wyliczenia dla umowy o pracę z PIT-2, kosztami 250 zł, bez PPK. Premie, nagrody i wpłaty pracodawcy do PPK zwiększają dochód, więc próg może wypaść wcześniej. Przy pensjach powyżej ok. 25 100 zł brutto pod koniec roku działa jeszcze [limit 30-krotności](/wskazniki/limity-zus/) (300 990 zł w 2027 r.) – po jego przekroczeniu znikają składki emerytalna i rentowa, więc pensja na rękę znów rośnie. Ile zostaje z premii świątecznej (także w drugim progu), opisujemy w poradniku [premia i bony świąteczne](/poradniki/premia-swiateczna/).
 
 ```widzet
 nazwa: drugi-prog
@@ -106,7 +106,7 @@ Dokładny rozkład miesiąc po miesiącu dla dowolnej pensji (także z PPK, kosz
 
 ## Ile tracisz po przekroczeniu progu?
 
-Po przekroczeniu progu z każdej podwyżki zostaje mniej. Z 1000 zł brutto podwyżki pracownik dostaje na rękę:
+Po przekroczeniu progu z każdej podwyżki zostaje mniej. Ile osób zarabia tak dużo, pokazują [decyle i mediana zarobków](/wskazniki/mediana-zarobkow/). Z 1000 zł brutto podwyżki pracownik dostaje na rękę:
 
 | | Poniżej progu (12%) | Powyżej progu (32%) |
 | --- | --- | --- |

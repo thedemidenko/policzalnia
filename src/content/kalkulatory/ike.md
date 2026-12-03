@@ -67,7 +67,7 @@ Kalkulator pokaże kwotę na IKE, ile byłoby bez IKE, ile zostaje dzięki zwoln
 | IKZE | 11 304 zł | 12 039,60 zł |
 | IKZE – osoby prowadzące działalność | 16 956 zł | 18 059,40 zł |
 
-Limit IKE to trzykrotność, a IKZE 1,2-krotność (1,8-krotność dla przedsiębiorców) prognozowanego przeciętnego wynagrodzenia na dany rok – w 2027 r. to 10 033 zł. Limit liczy się na rok kalendarzowy według daty zaksięgowania wpłaty, więc wpłatę na rok 2026 zrób z zapasem przed 31 grudnia. Niewykorzystanego limitu nie przenosi się na kolejny rok.
+Limit IKE to trzykrotność, a IKZE 1,2-krotność (1,8-krotność dla przedsiębiorców) prognozowanego [przeciętnego wynagrodzenia](/wskazniki/przecietne-wynagrodzenie/) na dany rok – w 2027 r. to 10 033 zł. Limit liczy się na rok kalendarzowy według daty zaksięgowania wpłaty, więc wpłatę na rok 2026 zrób z zapasem przed 31 grudnia. Niewykorzystanego limitu nie przenosi się na kolejny rok.
 
 ## Ile zyskasz na IKE?
 

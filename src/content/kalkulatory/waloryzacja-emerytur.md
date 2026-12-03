@@ -58,7 +58,7 @@ Ostateczny wskaźnik waloryzacji rząd ogłosi w **lutym 2027 r.** – wtedy zak
 
 ## Ile wzrosną emerytury od 1 marca 2027 roku?
 
-Emerytury i renty waloryzuje się co roku 1 marca – mnoży się je przez wskaźnik waloryzacji, który zależy od inflacji dla gospodarstw emerytów i od realnego wzrostu wynagrodzeń w poprzednim roku (co najmniej 20% tego wzrostu). Warianty na 2027 r.:
+Emerytury i renty waloryzuje się co roku 1 marca – mnoży się je przez wskaźnik waloryzacji, który zależy od [inflacji](/wskazniki/inflacja/) dla gospodarstw emerytów i od realnego wzrostu wynagrodzeń w poprzednim roku (co najmniej 20% tego wzrostu). Warianty na 2027 r.:
 
 | Wskaźnik | Źródło | Najniższa emerytura |
 | --- | --- | --- |

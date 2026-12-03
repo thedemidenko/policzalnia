@@ -212,7 +212,7 @@ Tak – przez **wypłatę transferową**. Pieniądze przechodzą z jednego IKE n
 3. **Konto z wysokimi opłatami.** 2–3% opłaty rocznie potrafi „zjeść” większość korzyści podatkowej – na koncie maklerskim z ETF-ami koszty są zwykle kilkakrotnie niższe.
 4. **Pieniądze potrzebne wcześniej na IKZE.** Wypłata przed 65. rokiem życia oznacza podatek od całej kwoty według twojej stawki.
 5. **Wpłata w ostatniej chwili.** Przelew zlecony 31 grudnia może zostać zaksięgowany w styczniu – i nie wejdzie do limitu ani do ulgi za dany rok.
-6. **Zbyt bezpieczne inwestycje przy długim horyzoncie.** Konto emerytalne na lokacie przez 30 lat zwykle ledwo nadąża za inflacją. Przy wielu latach do emerytury warto rozważyć część w akcjach lub ETF-ach.
+6. **Zbyt bezpieczne inwestycje przy długim horyzoncie.** Konto emerytalne na lokacie przez 30 lat zwykle ledwo nadąża za [inflacją](/wskazniki/inflacja/). Przy wielu latach do emerytury warto rozważyć część w akcjach lub ETF-ach.
 
 ## Ile Polacy oszczędzają na IKE i IKZE?
 

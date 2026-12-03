@@ -75,7 +75,7 @@ Składki społeczne liczy się od podstawy, która zależy od etapu prowadzenia 
 | **Razem z chorobową** | **1926,76 zł** | **456,18 zł** |
 | Razem bez chorobowej | 1788,29 zł | 420,86 zł |
 
-Podstawa pełnego ZUS to 60% prognozowanego przeciętnego wynagrodzenia (9420 zł), a preferencyjnego – 30% płacy minimalnej (4806 zł). Funduszu Pracy nie płaci się przy preferencyjnym ZUS (podstawa niższa od płacy minimalnej) ani gdy kobieta skończyła 55, a mężczyzna 60 lat.
+Podstawa pełnego ZUS to 60% [prognozowanego przeciętnego wynagrodzenia](/wskazniki/limity-zus/) (9420 zł), a preferencyjnego – 30% płacy minimalnej (4806 zł). Funduszu Pracy nie płaci się przy preferencyjnym ZUS (podstawa niższa od płacy minimalnej) ani gdy kobieta skończyła 55, a mężczyzna 60 lat.
 
 Do składek społecznych zawsze dochodzi **składka zdrowotna** – w 2026 r. co najmniej 432,54 zł miesięcznie. Najmniej, ile płaci przedsiębiorca na pełnym ZUS, to więc **2359,30 zł** miesięcznie, a na preferencyjnym – **888,72 zł**.
 

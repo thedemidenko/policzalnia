@@ -72,7 +72,7 @@ Wnioski:
 
 - **przy niższych pensjach B2B się nie opłaca** – przy 8000 zł brutto potrzebna faktura jest wyższa niż cały koszt etatu dla firmy, więc pracodawca nic na tym nie zyskuje,
 - **od ok. 12 000 zł brutto** faktura równa kosztowi etatu wyrównuje kwotę na rękę,
-- **przy wysokich zarobkach** B2B wygrywa, zwłaszcza na ryczałcie – przy 20 000 zł brutto wystarczy faktura o ok. 4500 zł niższa niż koszt etatu,
+- **przy wysokich zarobkach** (porównaj swoje z [medianą zarobków](/wskazniki/mediana-zarobkow/)) B2B wygrywa, zwłaszcza na ryczałcie – przy 20 000 zł brutto wystarczy faktura o ok. 4500 zł niższa niż koszt etatu,
 - **preferencyjny ZUS** w pierwszych 2 latach obniża potrzebną fakturę o ok. 1800 zł – ale nie przysługuje przy pracy dla byłego pracodawcy.
 
 ```widzet

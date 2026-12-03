@@ -124,4 +124,4 @@ Na zleceniu od stawki brutto odchodzą składki ZUS (13,71% z chorobową albo 11
 | 40&nbsp;zł | 6080&nbsp;zł | 4270,25&nbsp;zł | 28,09&nbsp;zł |
 | 50&nbsp;zł | 7600&nbsp;zł | 5337,82&nbsp;zł | 35,12&nbsp;zł |
 
-Student lub uczeń do 26 lat nie płaci składek ani – dzięki uldze dla młodych – podatku, więc dostaje całą stawkę brutto. Inne sytuacje (zlecenie obok etatu, u własnego pracodawcy) policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/), a porównanie z fakturą B2B – w [kalkulatorze B2B](/firma/kalkulator-b2b/).
+Student lub uczeń do 26 lat nie płaci składek ani – dzięki uldze dla młodych – podatku, więc dostaje całą stawkę brutto. Inne sytuacje (zlecenie obok etatu, u własnego pracodawcy) policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/), a porównanie z fakturą B2B – w [kalkulatorze B2B](/firma/kalkulator-b2b/). Czy twoja pensja jest wyższa niż w okolicy, sprawdzisz przez [medianę zarobków](/wskazniki/mediana-zarobkow/) w powiatach.

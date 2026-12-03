@@ -149,7 +149,7 @@ Od emerytury ZUS potrąca **składkę zdrowotną 9%** i **zaliczkę na podatek**
 
 ## Jaka emerytura z działalności gospodarczej?
 
-Przedsiębiorca płaci składki od **podstawy, a nie od dochodu** – przy pełnym ZUS od 5652 zł w 2026 r. (60% prognozowanego przeciętnego wynagrodzenia). Mężczyzna, który dziś ma 35 lat i całe życie płaci pełny ZUS, może liczyć na ok. **3740 zł brutto** (ok. 3255 zł na rękę) w dzisiejszych złotych – bez względu na to, ile zarabia firma. Przy preferencyjnym ZUS albo Małym ZUS Plus emerytura wychodzi zwykle w okolicach najniższej.
+Przedsiębiorca płaci składki od **podstawy, a nie od dochodu** – przy pełnym ZUS od 5652 zł w 2026 r. (60% [prognozowanego przeciętnego wynagrodzenia](/wskazniki/limity-zus/)). Mężczyzna, który dziś ma 35 lat i całe życie płaci pełny ZUS, może liczyć na ok. **3740 zł brutto** (ok. 3255 zł na rękę) w dzisiejszych złotych – bez względu na to, ile zarabia firma. Przy preferencyjnym ZUS albo Małym ZUS Plus emerytura wychodzi zwykle w okolicach najniższej.
 
 Dlatego przy działalności szczególnie warto oszczędzać samodzielnie – np. na [IKZE](/oszczedzanie/ikze/), gdzie wpłaty obniżają podatek. Porównanie etatu i B2B, także pod kątem emerytury, znajdziesz w [kalkulatorze B2B](/firma/kalkulator-b2b/).
 

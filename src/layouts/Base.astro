@@ -48,6 +48,7 @@ const sekcja = Astro.url.pathname.split('/')[1];
         <nav class="menu" aria-label="Działy">
           {dzialy.map((d) => <a href={`/${d.data.slug}/`} aria-current={sekcja === d.data.slug ? 'true' : undefined}>{d.data.title}</a>)}
           <a href="/poradniki/" aria-current={sekcja === 'poradniki' ? 'true' : undefined}>Poradniki</a>
+          <a href="/wskazniki/" aria-current={sekcja === 'wskazniki' ? 'true' : undefined}>Wskaźniki</a>
         </nav>
       </div>
     </header>
@@ -58,7 +59,7 @@ const sekcja = Astro.url.pathname.split('/')[1];
     <footer>
       <div class="wrap">
         <Logo />
-        <nav aria-label="Działy">{dzialy.map((d) => <a href={`/${d.data.slug}/`}>{d.data.title}</a>)}<a href="/poradniki/">Poradniki</a></nav>
+        <nav aria-label="Działy">{dzialy.map((d) => <a href={`/${d.data.slug}/`}>{d.data.title}</a>)}<a href="/poradniki/">Poradniki</a><a href="/wskazniki/">Wskaźniki</a></nav>
         <nav aria-label="Informacje">{strony.map((s) => <a href={`/${s.data.slug}/`}>{s.data.title}</a>)}<a href="#" data-zgoda>Ustawienia cookies</a></nav>
         <p>© {new Date().getFullYear()} {site.name}. Wyniki kalkulatorów mają charakter informacyjny i nie stanowią porady podatkowej.</p>
       </div>
