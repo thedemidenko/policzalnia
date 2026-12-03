@@ -67,7 +67,7 @@
 
     const uwagi: string[] = [];
     uwagi.push(`Liczymy kasowo: z każdych ${zl(110)} (przy 10%) do wypłaty spółka płaci ${zl(10)} ryczałtu, a wspólnik dostaje ${zl(100)} dywidendy i dopłaca 19% minus 90% ryczałtu. W wielu zestawieniach podaje się łączne obciążenie 20% i 25% – liczone od zysku przed ryczałtem.`);
-    uwagi.push('Warunki: m.in. co najmniej 3 etaty (albo wydatki na 3 umowy cywilne) dla osób niebędących wspólnikami – mały podatnik w 1. roku 1 etat, a nowa firma jest z tego zwolniona w roku startu i przez 2 kolejne lata – wspólnicy tylko osoby fizyczne, brak udziałów w innych spółkach i mniej niż połowa przychodów z odsetek, wierzytelności, praw autorskich czy obrotu instrumentami finansowymi.');
+    uwagi.push('Warunki: m.in. co najmniej 3 etaty (albo wydatki 3 przeciętnych pensji miesięcznie na umowy z co najmniej 3 osobami) dla osób niebędących wspólnikami – mały podatnik w 1. roku 1 etat, a nowa firma jest z tego zwolniona w roku startu i przez 2 kolejne lata – wspólnicy tylko osoby fizyczne, brak udziałów w innych spółkach i mniej niż połowa przychodów z odsetek, wierzytelności, praw autorskich czy obrotu instrumentami finansowymi.');
     if (!koszty) uwagi.push('W porównaniu JDG płaci pełny ZUS i zdrowotną, a spółka – nie. Wpisz dodatkowe koszty spółki: spółka musi prowadzić pełną księgowość (droższą niż przy JDG), a jedyny wspólnik sp. z o.o. płaci ZUS jak przedsiębiorca.');
     uwagi.push('Ukryte zyski (np. pożyczka dla wspólnika, darowizny, reprezentacja) i wydatki niezwiązane z działalnością są opodatkowane ryczałtem od razu, w miesiącu wydatku.');
     const ul = $('ec-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');

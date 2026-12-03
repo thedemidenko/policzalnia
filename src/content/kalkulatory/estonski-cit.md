@@ -13,7 +13,7 @@ faq:
   - pytanie: Jakie jest łączne opodatkowanie przy estońskim CIT?
     odpowiedz: Licząc od kwoty, którą spółka przeznacza na wypłatę – ok. 18,2% u małego podatnika i ok. 20,8% u pozostałych. Często podaje się 20% i 25% – licząc ryczałt od zysku przed jego zapłatą. Dla porównania klasyczny CIT z dywidendą to 26,3% (9% + 19%) albo 34,4% (19% + 19%).
   - pytanie: Kto może przejść na estoński CIT?
-    odpowiedz: Spółka z o.o., akcyjna, prosta spółka akcyjna, komandytowa lub komandytowo-akcyjna, której wspólnikami są wyłącznie osoby fizyczne, która zatrudnia co najmniej 3 osoby na etat (albo wydaje równowartość 3 przeciętnych pensji na umowy cywilne z 3 osobami), nie ma udziałów w innych spółkach i nie czerpie połowy przychodów z odsetek, wierzytelności czy praw autorskich.
+    odpowiedz: Spółka z o.o., akcyjna, prosta spółka akcyjna, komandytowa lub komandytowo-akcyjna, której wspólnikami są wyłącznie osoby fizyczne, która zatrudnia co najmniej 3 osoby na etat (albo wydaje równowartość 3 przeciętnych pensji na umowy z co najmniej 3 osobami), nie ma udziałów w innych spółkach i nie czerpie połowy przychodów z odsetek, wierzytelności czy praw autorskich.
   - pytanie: Czy nowa spółka musi zatrudniać 3 osoby na estońskim CIT?
     odpowiedz: Nie od razu. Firma rozpoczynająca działalność jest zwolniona z warunku zatrudnienia w roku startu i przez 2 kolejne lata, ale od drugiego roku musi co roku zwiększać zatrudnienie o co najmniej 1 etat. Mały podatnik w pierwszym roku na estońskim CIT spełnia warunek przy 1 etacie.
   - pytanie: Czy estoński CIT opłaca się bardziej niż JDG?
@@ -102,8 +102,22 @@ Ulgi w warunku zatrudnienia: **nowa firma** jest z niego zwolniona w roku rozpoc
 
 Oprócz wypłacanego zysku ryczałtem objęte są (art. 28m):
 
-- **ukryte zyski** – świadczenia na rzecz wspólnika lub podmiotów z nim powiązanych inne niż dywidenda, m.in. pożyczka dla wspólnika, transakcje z nim po cenach niższych od rynkowych, a także darowizny i wydatki na reprezentację (art. 28m ust. 3); nie są nimi pensje z umowy o pracę i umowy zlecenia (ust. 4),
-- **wydatki niezwiązane z działalnością gospodarczą**,
+- **ukryte zyski** – świadczenia na rzecz wspólnika lub podmiotów z nim powiązanych inne niż dywidenda, m.in. pożyczka dla wspólnika, transakcje z nim po cenach niższych od rynkowych, a także darowizny i wydatki na reprezentację (art. 28m ust. 3). Od 2027 r. ustawa mówi wprost, że źródło pieniędzy nie ma znaczenia – ukrytym zyskiem może być też świadczenie pokryte z zysków sprzed ryczałtu. Nie są nimi pensje z umowy o pracę i umowy zlecenia (ust. 4),
+- **wydatki niezwiązane z działalnością gospodarczą** – od 2027 r. z definicją w ustawie (art. 28m ust. 3a): wydatki w innym celu niż osiągnięcie przychodów albo zachowanie lub zabezpieczenie ich źródła oraz opłaty i należności publicznoprawne o charakterze sankcyjnym,
 - **zysk niewypłacony** – przy rezygnacji z ryczałtu od zysków z tego okresu.
 
 Od ukrytych zysków i wydatków niezwiązanych z działalnością podatek płaci się w miesiącu wydatku. Ile wynosi podatek od innych dochodów kapitałowych – np. od dywidend z akcji – policzysz w [kalkulatorze podatku Belki](/oszczedzanie/podatek-belki/).
+
+## Co zmienia się w estońskim CIT od 2027 roku?
+
+Ustawa z 5 listopada 2026 r. (Dz.U. 2026 poz. 1585) obowiązuje od 1 stycznia 2027 r. Główne zmiany:
+
+| Zmiana | Przepis |
+| --- | --- |
+| do warunku wydatków na wynagrodzenia (3 przeciętne pensje miesięcznie) liczą się umowy o pracę i inne umowy z co najmniej 3 osobami | art. 28j ust. 1 pkt 3 lit. b CIT |
+| koniec obowiązku sprawozdania finansowego przy przejściu na ryczałt w trakcie roku | uchylony art. 28j ust. 5 CIT |
+| ukryte zyski bez względu na źródło finansowania | art. 28m ust. 3 CIT |
+| definicja wydatków niezwiązanych z działalnością | art. 28m ust. 3a CIT |
+| brak odliczenia 90% lub 70% ryczałtu od PIT, gdy spółka zapłaciła ryczałt na podstawie art. 28h ust. 4 – od zysku wypłaconego po zakończeniu ryczałtu | art. 30a ust. 19a PIT |
+
+**Termin 31 stycznia 2027 r.** Spółka, która przeszła na estoński CIT w trakcie roku i nie sporządziła na czas sprawozdania finansowego, może to naprawić. Wystarczy, że do tego dnia sporządzi je zgodnie z ustawą o rachunkowości i prześle elektronicznie Szefowi KAS (art. 5 ustawy). Wtedy może też skorygować deklarację złożoną dlatego, że urząd zakwestionował ryczałt. Jeśli z tego powodu wydano już decyzję, można wnioskować o wznowienie postępowania – w ciągu miesiąca od wejścia ustawy w życie albo od dnia, w którym decyzja stała się ostateczna.
