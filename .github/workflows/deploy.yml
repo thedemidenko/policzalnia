@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # domyślny rok i miesiąc kalkulatorów bierze się z daty budowania – przebudowa 1. dnia miesiąca (UTC)
+    - cron: '20 0 1 * *'
 
 permissions:
   contents: read
