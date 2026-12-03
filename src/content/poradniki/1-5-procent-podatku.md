@@ -99,9 +99,9 @@ Tak – z każdego zeznania rocznego:
 | Zeznanie | Kto składa |
 | --- | --- |
 | PIT-37 | pracownicy, zleceniobiorcy, emeryci z ulgami |
-| PIT-36 | przedsiębiorcy na skali, osoby z dochodami z zagranicy |
+| [PIT-36](/poradniki/pit-36/) | przedsiębiorcy na skali, osoby z [dochodami z zagranicy](/poradniki/dochody-z-zagranicy/) |
 | PIT-36L | przedsiębiorcy na podatku liniowym |
-| PIT-28 | ryczałt – firma i najem prywatny (art. 21b ustawy o ryczałcie) |
+| [PIT-28](/poradniki/pit-28/) | ryczałt – firma i najem prywatny (art. 21b ustawy o ryczałcie) |
 | PIT-38 | zyski z akcji, ETF-ów, kryptowalut |
 | PIT-39 | sprzedaż nieruchomości |
 

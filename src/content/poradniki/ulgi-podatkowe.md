@@ -64,7 +64,7 @@ draft: false
 | ulga termomodernizacyjna | do 53 000 zł łącznie na wszystkie budynki | dochodu |
 | ulga zabytkowa | 50% wydatków na zabytek | dochodu |
 | składki związkowe | do 840 zł | dochodu |
-| ulga abolicyjna | przy dochodach z zagranicy | podatku |
+| ulga abolicyjna | przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/) | podatku |
 
 **Od dochodu czy od podatku?** Ulga od dochodu zmniejsza podstawę opodatkowania, więc daje oszczędność równą stawce podatku – 12% (albo 32% w drugim progu). Ulga od podatku – na dzieci i abolicyjna – obniża podatek złotówka za złotówkę.
 
@@ -122,9 +122,9 @@ Limit 85 528 zł jest **wspólny** dla wszystkich czterech ulg. Pracodawca stosu
 ## Jak i gdzie wpisać ulgi w zeznaniu?
 
 - Ulgi wpisuje się w załączniku **PIT/O** do PIT-37 albo PIT-36 (w Twoim e-PIT – w zakładce ulg, system wypełni PIT/O).
-- Na **podatku liniowym** (PIT-36L) odliczysz m.in. IKZE, ulgę termomodernizacyjną i zabytkową – bez ulgi na dzieci.
-- Na **ryczałcie** (PIT-28) odliczasz od przychodu m.in. internet, IKZE, darowizny, rehabilitacyjną i termomodernizacyjną – bez ulgi na dzieci.
+- Na **podatku liniowym** ([PIT-36L](/poradniki/pit-36/)) odliczysz m.in. IKZE, ulgę termomodernizacyjną i zabytkową – bez ulgi na dzieci.
+- Na **ryczałcie** ([PIT-28](/poradniki/pit-28/)) odliczasz od przychodu m.in. internet, IKZE, darowizny, rehabilitacyjną i termomodernizacyjną – bez ulgi na dzieci.
 - Zachowaj **dokumenty** (faktury, potwierdzenia przelewów) przez 5 lat – urząd może o nie poprosić.
-- Zapomniana ulga? Złóż **korektę** zeznania – za 2026 r. do końca 2032 r.
+- Zapomniana ulga? Złóż **[korektę](/poradniki/korekta-pit/)** zeznania – za 2026 r. do końca 2032 r.
 
 Ile wyniesie zwrot z ulgami dla Twoich PIT-11, policzysz w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/), a całą procedurę rozliczenia opisujemy w poradniku [jak rozliczyć PIT za 2026](/poradniki/jak-rozliczyc-pit/).

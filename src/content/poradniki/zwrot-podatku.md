@@ -60,11 +60,12 @@ Zeznanie złożysz od 15 lutego – jak to zrobić krok po kroku w Twoim e-PIT, 
 | --- | --- |
 | przez internet (Twój e-PIT, e-Deklaracje, program) | **45 dni** od złożenia |
 | na papierze (w urzędzie lub pocztą) | 3 miesiące od złożenia |
-| korekta przez internet | 45 dni od korekty |
+| korekta przez internet, do 30 kwietnia | 45 dni od korekty |
+| korekta po 30 kwietnia | 2 miesiące od korekty |
 
 Zeznanie złożone przed 15 lutego 2027 r. uznaje się za złożone 15 lutego. Najwcześniejszy ustawowy termin zwrotu przy rozliczeniu przez internet to więc **1 kwietnia 2027 r.** W praktyce urzędy często zwracają pieniądze szybciej – nawet w kilka dni.
 
-Jeśli urząd się spóźni, nadpłata jest **oprocentowana jak zaległość podatkowa** – od dnia jej powstania. Nie trzeba o to wnioskować.
+Od 1 października 2026 r. do korekty z nadpłatą nie trzeba dołączać wniosku – wyjaśniamy to w poradniku [korekta PIT](/poradniki/korekta-pit/). Jeśli urząd się spóźni, nadpłata jest **oprocentowana jak zaległość podatkowa** – od dnia jej powstania. Nie trzeba o to wnioskować.
 
 Zwrot przychodzi na rachunek bankowy wskazany w zeznaniu albo w e-Urzędzie Skarbowym. Bez rachunku urząd może wysłać przekaz pocztowy, ale potrąci jego koszt.
 
@@ -133,4 +134,4 @@ Dopłata pojawia się, gdy zaliczki w ciągu roku były zbyt niskie. Najczęstsz
 - **ulga dla młodych u kilku płatników** – każdy stosuje zwolnienie do pełnego limitu 85 528 zł, a nadwyżkę trzeba rozliczyć w zeznaniu,
 - **utrata prawa do ulgi** – np. przy jednym dziecku i łącznym dochodzie małżonków ponad 112 000 zł.
 
-Dopłatę trzeba zapłacić do 30 kwietnia 2027 r. W zeznaniu możesz też przekazać 1,5% podatku wybranej organizacji pożytku publicznego – to nie zmniejsza zwrotu ani nie zwiększa dopłaty.
+Dopłatę trzeba zapłacić do 30 kwietnia 2027 r. Gdzie ją przelać, ile wynoszą odsetki i jak dostać raty, opisuje poradnik [dopłata podatku](/poradniki/doplata-podatku/). W zeznaniu możesz też przekazać 1,5% podatku wybranej organizacji pożytku publicznego – to nie zmniejsza zwrotu ani nie zwiększa dopłaty.

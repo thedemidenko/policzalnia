@@ -115,7 +115,7 @@ Wszystkie wydatki trzeba **udokumentować** – faktury, akty notarialne, potwie
 
 - **Kolejność transakcji.** Ulga obejmuje wydatki poniesione **od dnia sprzedaży**. Kto najpierw kupi nowe mieszkanie za gotówkę, a dopiero potem sprzeda stare, nie odliczy tego zakupu. Bezpieczniej: najpierw sprzedaż, potem zakup – albo zakup na kredyt, który spłaci się pieniędzmi ze sprzedaży.
 - **Mieszkanie na wynajem.** Urzędy skarbowe uważają, że zakup mieszkania na wynajem nie służy **własnym** celom mieszkaniowym. Część sądów administracyjnych ocenia to łagodniej, ale to droga przez spór. Bezpieczniej, gdy nowe mieszkanie służy zaspokojeniu własnych potrzeb mieszkaniowych.
-- **Termin 3 lat** – jeśli pieniędzy nie wydasz w terminie, trzeba złożyć korektę PIT-39 i zapłacić podatek od niewydanej części z **odsetkami za zwłokę**.
+- **Termin 3 lat** – jeśli pieniędzy nie wydasz w terminie, trzeba złożyć [korektę](/poradniki/korekta-pit/) PIT-39 i zapłacić podatek od niewydanej części z **odsetkami za zwłokę**.
 
 ![Przeprowadzka do nowego mieszkania kupionego za pieniądze ze sprzedaży](../../assets/poradniki/sprzedaz-mieszkania-przed-5-latami/przeprowadzka.jpg)
 

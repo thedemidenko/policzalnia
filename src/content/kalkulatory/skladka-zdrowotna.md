@@ -87,4 +87,4 @@ Nadpłatę ZUS zwraca na wniosek, który po złożeniu rozliczenia sam przygotow
 | podatek liniowy | od dochodu, do 14 100 zł za 2026 r. |
 | ryczałt | 50% zapłaconej składki od przychodu |
 
-Odliczenie rozlicza się w zeznaniu PIT-36L albo PIT-28 za 2026 r. Wybór formy opodatkowania na kolejny rok warto policzyć razem ze składkami – pomoże w tym [kalkulator B2B](/firma/kalkulator-b2b/) i poradnik [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
+Odliczenie rozlicza się w zeznaniu [PIT-36L](/poradniki/pit-36/) albo [PIT-28](/poradniki/pit-28/) za 2026 r. Wybór formy opodatkowania na kolejny rok warto policzyć razem ze składkami – pomoże w tym [kalkulator B2B](/firma/kalkulator-b2b/) i poradnik [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).

@@ -96,7 +96,7 @@ nazwa: najem-ryczalt
 
 - **Wpłaty** – za każdy miesiąc, w którym czynsz wpłynął, do **20. dnia następnego miesiąca**; za grudzień – do **20 stycznia** (art. 21 ust. 1). Ryczałt liczy się od kwoty otrzymanej w danym miesiącu.
 - **Wpłaty kwartalne** – można je stosować przy przychodach do równowartości 200 000 euro w poprzednim roku: do 20. dnia miesiąca po kwartale (za IV kwartał – do 20 stycznia). O wyborze informuje się w zeznaniu PIT-28.
-- **Zeznanie PIT-28** – od **15 lutego do 30 kwietnia** następnego roku (art. 21 ust. 2). Za 2027 r. – do 30 kwietnia 2028 r.
+- **Zeznanie PIT-28** – od **15 lutego do 30 kwietnia** następnego roku (art. 21 ust. 2); gdy obok najmu jest firma, pomoże poradnik [PIT-28](/poradniki/pit-28/). Za 2027 r. – do 30 kwietnia 2028 r.
 
 Ryczałt wpłaca się na indywidualny mikrorachunek podatkowy – jego numer można wygenerować na stronie podatki.gov.pl. Spóźnione wpłaty oznaczają odsetki za zwłokę.
 

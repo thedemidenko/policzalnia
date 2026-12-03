@@ -75,8 +75,8 @@ Zasada: dochody **na skali** (12% i 32%) rozlicza się razem w jednym zeznaniu �
 
 - **PIT-37** – gdy wszystkie dochody na skali pochodzą od **płatników**: pracodawcy, zleceniodawcy, ZUS.
 - **PIT-36** – gdy obok tego masz **firmę na skali**, dochody **z zagranicy**, [działalność nierejestrowaną](/poradniki/dzialalnosc-nierejestrowana/) albo inne przychody bez płatnika – wtedy etat też wpisujesz do PIT-36 (zamiast PIT-37).
-- **PIT-36L, PIT-28, PIT-38, PIT-39** – składa się **dodatkowo**, osobno od PIT-37 lub PIT-36.
-- **Załącznik PIT/O** – gdy odliczasz ulgi (na dzieci, internet, IKZE, darowizny…), PIT/ZG – przy dochodach z zagranicy.
+- **[PIT-36L](/poradniki/pit-36/), [PIT-28](/poradniki/pit-28/), PIT-38, PIT-39** – składa się **dodatkowo**, osobno od PIT-37 lub PIT-36.
+- **Załącznik PIT/O** – gdy odliczasz ulgi (na dzieci, internet, IKZE, darowizny…), PIT/ZG – przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/).
 
 Wygranych w Lotto, zakładach i konkursach z Unii Europejskiej nie wpisuje się do żadnego zeznania – 10% podatku pobiera organizator. Ile wyniesie, sprawdzisz w [kalkulatorze podatku od wygranej](/oszczedzanie/podatek-od-wygranej/).
 
@@ -135,10 +135,10 @@ W zeznaniu wpisujesz **numer KRS** organizacji z wykazu organizacji pożytku pub
 ## Kiedy przyjdzie zwrot i jak zapłacić dopłatę?
 
 - **Zwrot** – w ciągu **45 dni** od złożenia zeznania elektronicznie i w ciągu **3 miesięcy** przy zeznaniu papierowym (art. 77 § 1 Ordynacji podatkowej). Przy wysłaniu do 15 lutego zwrot przychodzi najpóźniej 1 kwietnia 2027 r.
-- **Dopłata** – do 30 kwietnia 2027 r., na indywidualny mikrorachunek podatkowy (jego numer wygenerujesz na podatki.gov.pl albo zapłacisz bezpośrednio w e-Urzędzie Skarbowym).
+- **Dopłata** – do 30 kwietnia 2027 r., na indywidualny mikrorachunek podatkowy (jego numer wygenerujesz na podatki.gov.pl albo zapłacisz bezpośrednio w e-Urzędzie Skarbowym). Brakuje pieniędzy? Zobacz, jak działa [dopłata podatku na raty](/poradniki/doplata-podatku/).
 
 ## Jak poprawić błąd w złożonym zeznaniu?
 
-Wystarczy złożyć **korektę** – w Twoim e-PIT, przez e-Deklaracje lub na papierze, zaznaczając cel złożenia „korekta”. Za 2026 r. można to zrobić aż do przedawnienia podatku, czyli **do końca 2032 r.** Jeśli korekta zwiększa podatek, dopłaca się różnicę z odsetkami za zwłokę. Korekta złożona do 31 maja 2027 r. pozwala jeszcze przekazać 1,5% organizacji pożytku publicznego.
+Wystarczy złożyć **korektę** – w Twoim e-PIT, przez e-Deklaracje lub na papierze, zaznaczając cel złożenia „korekta”. Za 2026 r. można to zrobić aż do przedawnienia podatku, czyli **do końca 2032 r.** Jeśli korekta zwiększa podatek, dopłaca się różnicę z odsetkami za zwłokę. Nowe zasady nadpłat i wzór czynnego żalu na spóźniony PIT są w poradniku [korekta PIT i czynny żal](/poradniki/korekta-pit/). Korekta złożona do 31 maja 2027 r. pozwala jeszcze przekazać 1,5% organizacji pożytku publicznego.
 
 Masz też inne zeznania? Zyski z akcji i kryptowalut rozliczysz według poradnika [PIT-38 za 2026](/poradniki/pit-38/), a sprzedaż mieszkania – według poradnika o [sprzedaży mieszkania przed 5 latami](/poradniki/sprzedaz-mieszkania-przed-5-latami/).

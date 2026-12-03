@@ -2209,6 +2209,83 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
+  'odsetki-korekta': async () => {
+    const { kosztOpoznienia } = await import('./pit-roczny');
+    return (el) => {
+      el.innerHTML = `<h3>Ile odsetek od dopłaty po terminie?</h3><label>Kwota dopłaty (zł)<input type="number" min="0" step="1" value="3000" data-i="k"></label><label>Dni po 30 kwietnia<input type="number" min="0" step="1" value="100" data-i="d"></label><div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = kosztOpoznienia(i('k'), i('d'));
+        o('werdykt').textContent = w.podstawowe ? `Odsetki: ${zl(w.podstawowe)}` : 'Odsetek nie ma – kwota do 8,70 zł';
+        o('opis').textContent = w.podstawowe ? `Przy korekcie na warunkach stawki obniżonej: ${zl(w.polowa)}. Stawki 10,5% i 5,25% – według stanu na grudzień 2026 r.` : 'Odsetek do 8,70 zł nie nalicza się.';
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  'raty-podatku': async () => {
+    const { ratyPodatku } = await import('./pit-roczny');
+    return (el) => {
+      el.innerHTML = `<h3>Ile kosztuje rozłożenie podatku na raty?</h3><label>Dopłata podatku (zł)<input type="number" min="0" step="1" value="6000" data-i="k"></label><label>Liczba rat<input type="number" min="0" step="1" value="6" data-i="n"></label><div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = ratyPodatku(i('k'), Math.min(60, i('n')));
+        o('werdykt').textContent = `Opłata prolongacyjna: ${zl(w.oplata)}`;
+        o('opis').textContent = `Rata ok. ${zl(w.rata)}, razem ${zl(w.razem)}. Raty co 30 dni od terminu płatności, stawka 5,25% – o wysokości i liczbie rat decyduje urząd.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  'dochody-zagraniczne': async () => {
+    const { dochodyZagraniczne } = await import('./pit-roczny');
+    return (el) => {
+      el.innerHTML = `<h3>Ile podatku w Polsce od dochodu z zagranicy?</h3><label>Dochód z Polski (zł)<input type="number" min="0" step="100" value="40000" data-i="p"></label><label>Dochód z zagranicy (zł)<input type="number" min="0" step="100" value="60000" data-i="z"></label><label>Podatek zapłacony za granicą (zł)<input type="number" min="0" step="100" value="2000" data-i="t"></label><div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = dochodyZagraniczne({ polska: i('p'), zagranica: i('z'), podatekZagraniczny: i('t') });
+        o('werdykt').textContent = `Odliczenie: ${zl(w.poUldze)} · progresja: ${zl(w.progresja)}`;
+        o('opis').textContent = `Podatek przy odliczeniu proporcjonalnym ${zl(w.proporcjonalne)} minus ulga abolicyjna ${zl(w.ulga)}. Podatek łączny za 2026 r., przed odjęciem zaliczek, bez innych ulg.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  'firma-rocznie': async () => {
+    const { firmaRocznie } = await import('./pit-roczny');
+    return (el) => {
+      el.innerHTML = `<h3>Podatek firmy za 2026 rok – skala czy liniowy?</h3><label>Dochód (przychód minus koszty, zł)<input type="number" min="0" step="1000" value="180000" data-i="d"></label><label>Składki społeczne poza kosztami (zł)<input type="number" min="0" step="100" value="21318" data-i="s"></label><label>Zapłacona składka zdrowotna (zł)<input type="number" min="0" step="100" value="8000" data-i="h"></label><label>Zaliczki za 2026 r. (zł)<input type="number" min="0" step="100" value="28000" data-i="z"></label><div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = firmaRocznie({ dochod: i('d'), spoleczne: i('s'), zdrowotna: i('h') }), z = Math.round(i('z'));
+        const r = (p: number) => (z >= p ? `zwrot ${zl(z - p)}` : `dopłata ${zl(p - z)}`);
+        o('werdykt').textContent = `Skala ${zl(w.skala)} · liniowy ${zl(w.liniowy)}`;
+        o('opis').textContent = `PIT-36: ${r(w.skala)}. PIT-36L: ${r(w.liniowy)}, po odliczeniu ${zl(w.odliczona)} składki zdrowotnej. Bez ulg i wspólnego rozliczenia.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  'pit-28': async () => {
+    const { pit28 } = await import('./pit-roczny');
+    return (el) => {
+      el.innerHTML = `<h3>PIT-28 – zwrot czy dopłata?</h3><label>Przychód za 2026 r. (zł)<input type="number" min="0" step="1000" value="200000" data-i="p"></label><label>Stawka ryczałtu (%)<input type="number" min="0" step="0.5" value="12" data-i="r"></label><label>Zapłacone składki społeczne (zł)<input type="number" min="0" step="1" value="21318" data-i="s"></label><label>Zapłacona składka zdrowotna (zł)<input type="number" min="0" step="1" value="9844" data-i="h"></label><label>Wpłacony ryczałt (zł)<input type="number" min="0" step="1" value="21500" data-i="w"></label><div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = pit28({ przychod: i('p'), stawka: i('r'), spoleczne: i('s'), zdrowotna: i('h'), wplacone: i('w') });
+        o('werdykt').textContent = w.wynik > 0 ? `Zwrot: ${zl(w.wynik)}` : w.wynik < 0 ? `Dopłata: ${zl(-w.wynik)}` : 'Rozliczenie na zero';
+        o('opis').textContent = `Podstawa ${zl(w.podstawa)} (odliczona połowa zdrowotnej: ${zl(w.polowa)}), ryczałt za rok ${zl(w.podatek)}. Jedna stawka, bez ulg.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

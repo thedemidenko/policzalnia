@@ -152,7 +152,7 @@ Kolejność kroków podaje Ministerstwo Finansów:
 4. **Zgłoś brak.** Pisemnie do urzędu skarbowego właściwego dla miejsca zamieszkania, pod bezpłatnym numerem 800 060 000, mailem na adres powiadomKAS@mf.gov.pl albo przez formularz elektroniczny.
 5. **Rozlicz się mimo braku.** Zeznanie złóż do 30 kwietnia 2027 r. na podstawie pasków płacowych, umów, rachunków i przelewów.
 
-Przy rozliczeniu bez PIT-11 pamiętaj, że przelew na konto to kwota **netto**. Przychód trzeba odtworzyć jako brutto – pomoże w tym [kalkulator wynagrodzeń](/praca/kalkulator-wynagrodzen/), który pokazuje też składki i zaliczkę. Gdy PIT-11 dotrze później i kwoty będą inne, składa się korektę zeznania (art. 81 Ordynacji podatkowej).
+Przy rozliczeniu bez PIT-11 pamiętaj, że przelew na konto to kwota **netto**. Przychód trzeba odtworzyć jako brutto – pomoże w tym [kalkulator wynagrodzeń](/praca/kalkulator-wynagrodzen/), który pokazuje też składki i zaliczkę. Gdy PIT-11 dotrze później i kwoty będą inne, składa się [korektę zeznania](/poradniki/korekta-pit/) (art. 81 Ordynacji podatkowej).
 
 > **Uwaga.** Twój e-PIT może nie pokazywać dochodu, którego płatnik nie zgłosił. Jeśli zeznanie zostanie zaakceptowane automatycznie bez tego dochodu, trzeba je skorygować – odpowiada za nie podatnik, a nie urząd.
 
@@ -173,7 +173,7 @@ Sam nieaktualny adres nie zmienia podatku, ale może opóźnić kontakt z urzęd
 
 ## Jak rozliczyć kilka PIT-11?
 
-Wszystkie PIT-11 z danego roku – z dwóch etatów, zlecenia i dzieła – łączy się w **jednym zeznaniu**. Przychody, koszty, składki i zaliczki sumuje się w odpowiednich wierszach. Trzy sytuacje najczęściej kończą się dopłatą:
+Wszystkie PIT-11 z danego roku – z dwóch etatów, zlecenia i dzieła – łączy się w **jednym zeznaniu**. Przychody, koszty, składki i zaliczki sumuje się w odpowiednich wierszach. Trzy sytuacje najczęściej kończą się [dopłatą](/poradniki/doplata-podatku/):
 
 - **PIT-2 u dwóch płatników na pełną kwotę** – każdy odejmował 300 zł, a za cały rok przysługuje 3600 zł,
 - **podwójne koszty** – przy zmianie pracy w połowie miesiąca dwie firmy mogły odliczyć koszty za ten sam miesiąc,

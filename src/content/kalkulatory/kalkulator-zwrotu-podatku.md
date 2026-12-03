@@ -113,8 +113,8 @@ Dopłatę trzeba zapłacić do **30 kwietnia 2027 r.** Więcej przyczyn i sposob
 
 Kalkulator obejmuje dochody opodatkowane skalą: etat, zlecenie, dzieło, emeryturę i rentę. Nie obejmuje:
 
-- **działalności gospodarczej na skali** (PIT-36) – zaliczki przedsiębiorca wpłaca sam, a składka zdrowotna liczy się inaczej,
-- **podatku liniowego i ryczałtu** – to osobne zeznania (PIT-36L, PIT-28),
+- **działalności gospodarczej na skali** ([PIT-36](/poradniki/pit-36/)) – zaliczki przedsiębiorca wpłaca sam, a składka zdrowotna liczy się inaczej,
+- **podatku liniowego i ryczałtu** – to osobne zeznania (PIT-36L, [PIT-28](/poradniki/pit-28/)),
 - **dochodów z zagranicy** – wymagają metody wyłączenia z progresją albo odliczenia proporcjonalnego,
 - **akcji, ETF i kryptowalut** – te rozlicza się w osobnym zeznaniu [PIT-38](/poradniki/pit-38/),
 - **wygranych w grach i konkursach** z UE – od nich organizator pobiera 10% i nie wpisuje się ich do zeznania; policzysz go w [kalkulatorze podatku od wygranej](/oszczedzanie/podatek-od-wygranej/).

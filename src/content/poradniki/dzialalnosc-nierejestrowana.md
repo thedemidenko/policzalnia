@@ -109,7 +109,7 @@ Firmę można też zarejestrować wcześniej, z własnej woli – działalność
 
 Przychody z działalności nierejestrowanej to w PIT **przychody z innych źródeł**. Rozlicza się je:
 
-- w zeznaniu **PIT-36** za dany rok – do **30 kwietnia** następnego roku (za 2027 r. – do 30 kwietnia 2028 r.),
+- w zeznaniu **[PIT-36](/poradniki/pit-36/)** za dany rok – do **30 kwietnia** następnego roku (za 2027 r. – do 30 kwietnia 2028 r.),
 - według **skali 12% i 32%**, razem z innymi dochodami (np. z etatu),
 - po odjęciu udokumentowanych **kosztów** (materiały, opakowania, wysyłka, narzędzia),
 - **bez zaliczek** w ciągu roku.
