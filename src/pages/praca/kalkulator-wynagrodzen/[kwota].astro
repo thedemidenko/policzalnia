@@ -70,8 +70,8 @@ const sasiedzi = KWOTY_STRON.slice(Math.max(0, i - 2), i + 3).filter((x) => x !=
 const tabSasiedzi = sasiedzi.map((x) => ({ k: x, netto: obliczRok({ ...baza, brutto: x }).miesiace[0].netto }));
 
 const specjalna = k === minRok ? `To płaca minimalna w ${rok} r.` : nast && k === placaMinimalna(nast) ? `To płaca minimalna od 1 stycznia ${nast} r.` : '';
-const title = `${K} brutto ile to netto w ${rok} roku?`;
-const metaTitle = `${k} zł brutto ile to netto w ${rok} roku | Policzalnia`;
+const title = `${K} brutto ile to netto w ${rok}${nast ? ` i ${nast}` : ""} roku?`;
+const metaTitle = `${k} zł brutto ile to netto w ${rok}${nast ? ` i ${nast}` : ""} roku | Policzalnia`;
 const metaDesc = `${K} brutto to ${zl(m.netto)} na rękę na umowie o pracę w ${rok} r. Składki, podatek, koszt pracodawcy, wynik do 26 lat, z PPK i na zleceniu.`;
 const url = adresKwoty(k);
 
