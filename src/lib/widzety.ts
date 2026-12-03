@@ -2188,6 +2188,27 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // PIT-11 → PIT-37: kwoty z pozycji wzoru PIT-11(29), bez ulg i innych dochodów
+  'pit-11': async () => {
+    const { rozliczPit11 } = await import('./pit-11');
+    return (el) => {
+      el.innerHTML = `<h3>Przepisz PIT-11 – będzie zwrot czy dopłata?</h3>
+        <label>Przychód z etatu (poz. 29)<input type="number" min="0" step="0.01" value="72000" data-i="p"></label>
+        <label>Koszty uzyskania (poz. 30)<input type="number" min="0" step="0.01" value="3000" data-i="k"></label>
+        <label>Składki na ubezpieczenia społeczne (poz. 95)<input type="number" min="0" step="0.01" value="9871.20" data-i="s"></label>
+        <label>Zaliczka pobrana przez płatnika (poz. 33)<input type="number" min="0" step="1" value="7092" data-i="z"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = rozliczPit11({ przychod: i('p'), koszty: i('k'), skladki: i('s'), zaliczka: i('z') });
+        o('werdykt').textContent = w.wynik > 0 ? `Zwrot: ${zl(w.wynik)}` : w.wynik < 0 ? `Dopłata: ${zl(-w.wynik)}` : 'Rozliczenie na zero';
+        o('opis').textContent = `Podstawa ${zl(w.podstawa)}, podatek za rok ${zl(w.podatek)}. Bez ulg, wspólnego rozliczenia i innych dochodów – za 2026 r.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // zwrot podatku z IKZE: dochód + wpłata (suwak) + forma opodatkowania
   'ikze-zwrot': async () => {
     const { zwrotPodatku } = await import('./ikze');

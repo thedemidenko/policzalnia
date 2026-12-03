@@ -119,7 +119,7 @@ W świadectwie są m.in. okres zatrudnienia, wymiar etatu, tryb i podstawa prawn
 
 ## Co z PIT-11 i podatkiem po zwolnieniu?
 
-- **PIT-11** pracodawca przekazuje do **końca lutego** następnego roku – również byłym pracownikom.
+- **[PIT-11](/poradniki/pit-11/)** pracodawca przekazuje do **końca lutego** następnego roku – również byłym pracownikom.
 - Jeśli praca skończyła się w trakcie roku, można złożyć **pisemny wniosek** o wcześniejszy PIT-11 – pracodawca ma na to **14 dni** (art. 39 ust. 2 ustawy o PIT). Przydaje się np. przy wyjeździe za granicę.
 - U **nowego pracodawcy** warto złożyć PIT-2, żeby zaliczki uwzględniały kwotę zmniejszającą podatek. Przy dwóch pracodawcach w jednym roku zeznanie zwykle kończy się zwrotem lub niewielką dopłatą – sprawdź w poradniku o [zwrocie podatku](/poradniki/zwrot-podatku/).
 

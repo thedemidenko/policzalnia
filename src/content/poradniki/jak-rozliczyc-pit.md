@@ -67,7 +67,7 @@ Zeznania roczne za 2026 r. składa się **od 15 lutego do 30 kwietnia 2027 r.** 
 
 Zeznanie wysłane przed 15 lutego **uznaje się za złożone 15 lutego** – nie trzeba czekać. Uwaga na starsze artykuły podające koniec lutego jako termin dla PIT-28 – to nieaktualne zasady.
 
-W tym samym terminie trzeba **zapłacić dopłatę** podatku. Pracodawcy i zleceniodawcy muszą przekazać PIT-11 do końca lutego – warto poczekać na wszystkie, zanim wyślesz zeznanie.
+W tym samym terminie trzeba **zapłacić dopłatę** podatku. Pracodawcy i zleceniodawcy muszą przekazać [PIT-11](/poradniki/pit-11/) do końca lutego – warto poczekać na wszystkie, zanim wyślesz zeznanie.
 
 ## Który formularz PIT wybrać?
 

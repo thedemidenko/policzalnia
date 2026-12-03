@@ -56,7 +56,7 @@ Wynik pokazuje podatek ze skali, ulgę na dzieci, podatek należny, zaliczki i *
 
 ## Skąd wziąć dane do kalkulatora?
 
-Z informacji **PIT-11**, którą pracodawca i zleceniodawca muszą przekazać do **końca lutego 2027 r.** Emeryci i renciści dostają z ZUS **PIT-40A** (ZUS sam rozlicza podatek) albo PIT-11A. Te same dane widać w usłudze **Twój e-PIT** po zalogowaniu od 15 lutego.
+Z informacji **[PIT-11](/poradniki/pit-11/)**, którą pracodawca i zleceniodawca muszą przekazać do **końca lutego 2027 r.** Emeryci i renciści dostają z ZUS **PIT-40A** (ZUS sam rozlicza podatek) albo PIT-11A. Te same dane widać w usłudze **Twój e-PIT** po zalogowaniu od 15 lutego.
 
 Na co uważać przy przepisywaniu:
 

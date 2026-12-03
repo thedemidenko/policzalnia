@@ -119,7 +119,7 @@ Warunki w praktyce:
 
 ## Jak koszty wpływają na rozliczenie PIT?
 
-- **PIT-11** od pracodawcy pokazuje koszty zastosowane w ciągu roku – w Twoim e-PIT trafiają do zeznania automatycznie.
+- **[PIT-11](/poradniki/pit-11/)** od pracodawcy pokazuje koszty zastosowane w ciągu roku – w Twoim e-PIT trafiają do zeznania automatycznie.
 - **Podwyższone koszty** – jeśli warunki były spełnione, a pracodawca stosował 250 zł, w PIT-37 można przyjąć 300 zł (z zachowaniem limitu 3600 zł).
 - **Kilka etatów** – gdy pracodawcy łącznie zastosowali więcej niż 4500 zł (5400 zł), w zeznaniu wpisuje się koszty w granicach limitu.
 - **Ulgi zerowego PIT** – przy uldze dla młodych, na powrót, 4+ i dla seniorów koszty odlicza się tylko od opodatkowanej części przychodu (art. 22 ust. 3b) – więcej w poradniku [ulga dla młodych](/poradniki/ulga-dla-mlodych/).

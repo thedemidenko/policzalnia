@@ -78,7 +78,7 @@ Koszty autorskie 50% stosuje się do wynagrodzenia za **przeniesienie praw autor
 
 ## Jak rozliczyć umowę o dzieło w PIT?
 
-- Zamawiający pobiera **zaliczkę 12%** niezależnie od wysokości kwoty i do końca lutego wysyła ci **PIT-11**.
+- Zamawiający pobiera **zaliczkę 12%** niezależnie od wysokości kwoty i do końca lutego wysyła ci **[PIT-11](/poradniki/pit-11/)**.
 - Dochód z dzieła wpisujesz w **PIT-37** (albo PIT-36) razem z innymi dochodami. Jeśli roczny dochód przekroczy 120 000 zł, od nadwyżki zapłacisz 32%.
 - Możesz złożyć zamawiającemu **PIT-2** – wtedy co miesiąc obniża zaliczkę o 300 zł (albo 150 zł lub 100 zł, jeśli PIT-2 składasz u dwóch lub trzech płatników). Łącznie w roku kwota zmniejszająca to 3600 zł.
 - **Ulga dla młodych nie obejmuje umowy o dzieło** – nawet osoba przed 26. urodzinami płaci od niej podatek.

@@ -132,7 +132,7 @@ Trzynastka to **wynagrodzenie za pracę**, więc:
 
 - pobiera się od niej **składki ZUS** pracownika (13,71%), **zdrowotną** (9%) i **zaliczkę na podatek** – 12%, a po przekroczeniu 120 000 zł dochodu od początku roku 32%,
 - pracodawca płaci od niej swoje składki – jak od pensji,
-- wypłacona w 2027 r. trafia do **PIT-11 za 2027 r.** (liczy się data wypłaty, a nie rok, za który przysługuje).
+- wypłacona w 2027 r. trafia do **[PIT-11](/poradniki/pit-11/) za 2027 r.** (liczy się data wypłaty, a nie rok, za który przysługuje).
 
 Na rękę zostaje ok. **68%** kwoty brutto. Trzynastka **wlicza się** do kapitału emerytalnego w ZUS i – jako 1/12 – do podstawy zasiłku chorobowego (art. 42 ust. 3 ustawy zasiłkowej). **Nie wlicza się** do ekwiwalentu za urlop ani odprawy emerytalnej – rozporządzenie urlopowe pomija „nagrody z zakładowego funduszu nagród”, a tak ustawa nazywa trzynastkę (art. 6).
 
