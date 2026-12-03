@@ -56,7 +56,7 @@ Wypłata to wyjątek: nie można jej odłożyć za weekend. Liczbę dni pracy w 
 | od 1 marca | stare rezygnacje nie działają, można złożyć nowe |
 | od 1 kwietnia | wpłaty za osoby, które nie zrezygnowały ponownie |
 
-28 lutego to niedziela. Nie licz na przesunięcie – przekaż informację do piątku, 26 lutego. Argumenty za i przeciw zbiera poradnik [rezygnacja z PPK](/poradniki/rezygnacja-z-ppk-czy-warto/), a wysokość wpłat policzy [kalkulator PPK](/praca/ppk/).
+28 lutego to niedziela. Nie licz na przesunięcie – przekaż informację do piątku, 26 lutego. Argumenty za i przeciw zbiera poradnik [rezygnacja z PPK](/poradniki/rezygnacja-z-ppk-czy-warto/), a wysokość wpłat policzy [kalkulator PPK](/oszczedzanie/ppk/).
 
 ## Które terminy liczy się od zdarzenia?
 
@@ -69,3 +69,5 @@ Wypłata to wyjątek: nie można jej odłożyć za weekend. Liczbę dni pracy w 
 ## Co pracodawca musi zmienić od 1 stycznia 2027 roku?
 
 Płaca minimalna rośnie do 4950 zł, a stawka na zleceniu do 32,30 zł. Trzeba sprawdzić pensje, stawki nocne i potrącenia. Pozostałe nowości zebraliśmy w poradniku [co się zmienia od 1 stycznia 2027](/poradniki/zmiany-od-1-stycznia-2027/), a dni wolne do grafiku – w [dniach wolnych 2027](/poradniki/dni-wolne-2027/).
+
+Pracownikom można podać [urzędowy wzór rezygnacji z PPK](/wzory/rezygnacja-z-ppk/).

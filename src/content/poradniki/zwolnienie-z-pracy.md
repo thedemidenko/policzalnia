@@ -144,3 +144,5 @@ Zakaz przestaje obowiązywać wcześniej, jeśli ustały przyczyny, dla których
 - **Świadectwo pracy** – sprostowanie w ciągu 14 dni, a żądanie wydania świadectwa – w każdym czasie przed przedawnieniem.
 
 Przy problemach z wypłatą można też złożyć skargę do Państwowej Inspekcji Pracy – inspektor może nakazać wypłatę należnych pieniędzy.
+
+Gdy to ty chcesz odejść, skorzystaj ze [wzoru wypowiedzenia](/wzory/wypowiedzenie-umowy-o-prace/).

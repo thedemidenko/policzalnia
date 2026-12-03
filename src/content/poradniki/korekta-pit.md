@@ -223,3 +223,5 @@ Grzywna za wykroczenie to od 1/10 do 20-krotności płacy minimalnej (art. 48). 
 - **numer konta do zwrotu** – tu zwykle nie trzeba korekty, wystarczy aktualizacja rachunku (ZAP-3 lub e-Urząd Skarbowy).
 
 Przed wysłaniem porównaj obie wersje pole po polu. Korekta jest tak samo wiążąca jak pierwsze zeznanie, więc poprawiony błąd nie powinien przynieść nowego.
+
+Zeznanie w ogóle nie zostało złożone w terminie? Przygotuj [czynny żal](/wzory/czynny-zal/).

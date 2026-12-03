@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import Faq from '../../components/Faq.astro';
+import Autor from '../../components/Autor.astro';
+import Reklama from '../../components/Reklama.astro';
+import Fiszka from '../../components/Fiszka.astro';
+import { breadcrumbs, faqPage, graf } from '../../lib/schema';
+import { PISMA, domyslne } from '../../lib/pisma';
+
+export async function getStaticPaths() {
+  return (await getCollection('wzory', (t) => !t.data.draft)).map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wzory pism', url: '/wzory/' }, { nazwa: d.nazwa_krotka, url: `/wzory/${d.slug}/` }];
+const spis = headings.filter((h) => h.depth === 2);
+const kalkW = await getCollection('kalkulatory', (e) => !e.data.draft);
+const kalk = d.kalkulatory.map((s) => kalkW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const porW = await getCollection('poradniki', (e) => !e.data.draft);
+const por = d.poradniki.map((s) => porW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const inne = (await getCollection('wzory', (t) => !t.data.draft && t.data.slug !== d.slug)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const zmiana = d.updated.toISOString().slice(0, 10);
+const p = PISMA[d.slug];
+const pusty = p.tresc(domyslne(p));
+---
+<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))}>
+  <Okruszki sciezka={sciezka} />
+  <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/wzory/">Wzory pism</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
+  <h1>{d.title}</h1>
+  <p class="wsk-odpowiedz" set:html={d.odpowiedz} />
+  <div class="pi-uklad">
+    <form class="pi-form" data-pismo={d.slug} autocomplete="off">
+      {p.grupy.map(([nazwa, pola]) => (
+        <fieldset><legend>{nazwa}</legend>{pola.map((f) => f.typ === 'checkbox'
+          ? <label class="pi-check"><input type="checkbox" name={f.k} /><span>{f.e}</span></label>
+          : <label><span>{f.e}</span>{f.typ === 'select'
+              ? <select name={f.k}>{f.opcje!.map(([k, n]) => <option value={k}>{n}</option>)}</select>
+              : f.typ === 'textarea' ? <textarea name={f.k} rows="3" placeholder={f.p}></textarea>
+              : <input type={f.typ ?? 'text'} name={f.k} placeholder={f.p} value={f.wart} {...(f.typ === 'number' ? { min: 0, step: 'any', inputmode: 'decimal' } : {})} />}{f.pomoc && <small>{f.pomoc}</small>}</label>)}
+        </fieldset>
+      ))}
+      <button class="przycisk maly" type="reset">Wyczyść</button>
+    </form>
+    <div class="pi-prawa">
+      <p class="pi-uwagi" data-uwagi aria-live="polite" hidden></p>
+      <div class="ter-akcje"><button class="przycisk glowny" type="button" data-word>Pobierz Word</button><button class="przycisk" type="button" data-druk>Drukuj lub zapisz PDF</button><a class="przycisk" href={`/wzory/${d.slug}.docx`} download>Pusty wzór</a></div>
+      <div class="pi-kartka" data-podglad>{pusty.map((a) => a.s === 'tytul' ? <h2 class={`pi-${a.s}`}>{a.t}</h2> : <p class:list={[`pi-${a.s ?? 'tekst'}`, { 'pi-b': a.b }]}>{a.t}</p>)}</div>
+      <p class="pi-prywatnosc">Pismo powstaje w twojej przeglądarce. Niczego nie wysyłamy ani nie zapisujemy.</p>
+    </div>
+  </div>
+  {spis.length > 2 && <details class="spis-tresci"><summary>Spis treści</summary><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+  <article class="tresc">
+    <Content />
+  </article>
+  <Reklama slot="przed-faq" />
+  <Faq faq={d.faq} />
+  {kalk.length > 0 && <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>}
+  {por.length > 0 && <section class="powiazane"><h2>Przeczytaj też</h2><ul class="fiszki">{por.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} sekcja="poradniki" strzalka="Czytaj →" />)}</ul></section>}
+  <section class="powiazane"><h2>Inne wzory pism</h2><ul class="fiszki">{inne.map((i) => <Fiszka href={`/wzory/${i.data.slug}/`} tytul={i.data.nazwa_krotka} opis={i.data.opis} sekcja={i.data.sekcja} strzalka="Wypełnij →" />)}</ul></section>
+  <Autor autor={d.autor} updated={d.updated} zrodla={d.zrodla} />
+</Base>
+<script>
+  import { uruchomPismo } from '../../lib/pisma-klient';
+  const f = document.querySelector<HTMLFormElement>('form[data-pismo]');
+  if (f) uruchomPismo(f);
+</script>

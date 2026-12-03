@@ -191,3 +191,5 @@ Odsetki płacisz **sam, bez wezwania**, razem z zaległym podatkiem – najlepie
 Spóźnienie z podatkiem może być też wykroczeniem lub przestępstwem skarbowym. Jeśli chcesz uniknąć kary, złóż w urzędzie [**czynny żal**](/poradniki/korekta-pit/) i zapłać zaległość z odsetkami – czynny żal chroni przed karą, ale nie zwalnia z odsetek. Zaległy podatek przedawnia się z końcem roku, w którym minęło 5 lat od końca roku, w którym upłynął termin płatności – datę sprawdzisz w [kalkulatorze przedawnienia](/firma/przedawnienie/).
 
 Wszystkie daty, po których rosną odsetki, zbiera [terminarz podatkowy 2027](/terminarz/), a podatek dochodowy – [terminy PIT](/terminarz/pit/).
+
+Przy spóźnieniu przydadzą się też pisma: [czynny żal](/wzory/czynny-zal/) i [wniosek o rozłożenie podatku na raty](/wzory/wniosek-o-raty-podatku/).

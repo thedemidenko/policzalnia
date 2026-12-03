@@ -167,3 +167,5 @@ W pozwie nie trzeba podawać wyliczonej kwoty odsetek (opłata od pozwu zależy 
 **Przedawnienie.** Roszczenie o odsetki przedawnia się co do zasady po 3 latach, ale nie później niż roszczenie o należność główną. Termin przedawnienia kończy się w ostatnim dniu roku kalendarzowego.
 
 **Zaległości wobec urzędu skarbowego i ZUS.** Do zaległości podatkowych i składek stosuje się odsetki za zwłokę z Ordynacji podatkowej, liczone według innych zasad – do tego służy osobny kalkulator odsetek podatkowych.
+
+Wynik możesz od razu wpisać do pisma – zobacz [wezwanie do zapłaty z odsetkami](/wzory/wezwanie-do-zaplaty/).

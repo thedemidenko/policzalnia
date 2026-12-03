@@ -145,3 +145,5 @@ Wpłata dodatkowa do 2% od ciebie i do 2,5% od pracodawcy podnosi kwotę na konc
 - PPK podlega dziedziczeniu – po śmierci uczestnika środki trafiają do wskazanych osób albo spadkobierców, bez podatku od spadku.
 
 Terminy autozapisu i comiesięcznych wpłat zawierają [terminy pracodawcy 2027](/terminarz/pracodawca/).
+
+Jeśli mimo wyliczeń rezygnujesz, użyj [wzoru deklaracji rezygnacji z PPK](/wzory/rezygnacja-z-ppk/).

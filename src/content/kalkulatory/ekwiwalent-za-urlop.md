@@ -109,3 +109,5 @@ Czy lepiej wykorzystać urlop w okresie wypowiedzenia, czy wziąć ekwiwalent �
 ## Co, jeśli pracodawca nie wypłacił ekwiwalentu?
 
 Ekwiwalent jest wymagalny w dniu rozwiązania umowy. Jeśli nie został wypłacony, wezwij pracodawcę do zapłaty na piśmie, a potem możesz złożyć skargę do Państwowej Inspekcji Pracy albo pozew do sądu pracy. Roszczenie **przedawnia się po 3 latach** od dnia, w którym umowa się skończyła. Od spóźnionej wypłaty należą się odsetki ustawowe za opóźnienie – policzysz je w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/).
+
+Odchodzisz z pracy? Przyda się [wypowiedzenie umowy – wzór Word i PDF](/wzory/wypowiedzenie-umowy-o-prace/).

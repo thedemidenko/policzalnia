@@ -68,6 +68,29 @@ const poradniki = defineCollection({
   }),
 });
 
+const wzory = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/wzory' }),
+  schema: z.object({
+    /** slug = klucz w src/lib/pisma.ts (PISMA) */
+    slug: z.string(),
+    title: z.string(),
+    nazwa_krotka: z.string(),
+    meta_title: z.string(),
+    meta_description: z.string(),
+    sekcja: z.enum(SEKCJE),
+    kolejnosc: z.number().default(0),
+    opis: z.string(),
+    odpowiedz: z.string(),
+    kalkulatory: z.array(z.string()).default([]),
+    poradniki: z.array(z.string()).default([]),
+    faq,
+    zrodla,
+    autor: reference('autorzy'),
+    updated: z.coerce.date(),
+    draft: z.boolean().default(true),
+  }),
+});
+
 const terminarz = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/terminarz' }),
   schema: z.object({
@@ -139,4 +162,4 @@ const autorzy = defineCollection({
   }),
 });
 
-export const collections = { kalkulatory, dzialy, poradniki, wskazniki, terminarz, strony, autorzy };
+export const collections = { kalkulatory, dzialy, poradniki, wskazniki, terminarz, wzory, strony, autorzy };

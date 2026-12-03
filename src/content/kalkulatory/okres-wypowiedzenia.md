@@ -113,3 +113,5 @@ Przykład: praca od 10 czerwca 2026 r., wypowiedzenie doręczone 30 listopada 20
 - **Urlop** – pracownik musi wykorzystać urlop, jeśli pracodawca go udzieli w okresie wypowiedzenia (art. 167¹ KP). Niewykorzystany urlop pracodawca wypłaca jako [ekwiwalent](/praca/ekwiwalent-za-urlop/).
 
 Pracodawca nie może wypowiedzieć umowy w czasie urlopu i innej usprawiedliwionej nieobecności pracownika (np. zwolnienia lekarskiego) ani pracownikowi, któremu brakuje nie więcej niż 4 lata do wieku emerytalnego, jeśli okres zatrudnienia pozwoli mu uzyskać emeryturę (art. 39 i 41 KP). Ochrona ta nie obowiązuje przy upadłości lub likwidacji pracodawcy.
+
+Pismo z wpisaną datą rozwiązania umowy przygotuje [wzór wypowiedzenia umowy o pracę](/wzory/wypowiedzenie-umowy-o-prace/).

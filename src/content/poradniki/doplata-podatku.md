@@ -181,3 +181,5 @@ Zobowiązanie przedawnia się po 5 latach od końca roku, w którym minął term
 - **Sprawdź się w grudniu.** Jeszcze przed końcem roku można dokonać darowizny lub wpłaty na IKZE, które zmniejszą podatek.
 
 Dopłata, która pojawia się co roku w podobnej wysokości, to po prostu odłożona część podatku. Gdy masz pieniądze na lokacie do kwietnia, bywa nawet korzystna – ważne, by nie było zaskoczenia.
+
+Pismo do urzędu ułoży formularz [wniosek o raty podatku](/wzory/wniosek-o-raty-podatku/).

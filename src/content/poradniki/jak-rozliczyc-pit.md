@@ -144,3 +144,5 @@ Wystarczy złożyć **korektę** – w Twoim e-PIT, przez e-Deklaracje lub na pa
 Masz też inne zeznania? Zyski z akcji i kryptowalut rozliczysz według poradnika [PIT-38 za 2026](/poradniki/pit-38/), a sprzedaż mieszkania – według poradnika o [sprzedaży mieszkania przed 5 latami](/poradniki/sprzedaz-mieszkania-przed-5-latami/).
 
 Zaliczki, PIT-11 i zeznania w jednym miejscu pokazują [terminy PIT 2027](/terminarz/pit/).
+
+Po terminie pomoże [wzór czynnego żalu](/wzory/czynny-zal/), a przy braku pieniędzy na dopłatę [wniosek o raty podatku](/wzory/wniosek-o-raty-podatku/).

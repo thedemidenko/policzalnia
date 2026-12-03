@@ -1,0 +1,227 @@
+// Wzory pism: pola formularza i treść dokumentu. Wszystko liczy się w przeglądarce, dane nie są wysyłane.
+import type { Akapit } from './docx';
+import { obliczWypowiedzenie, type Probny, type Rodzaj } from './wypowiedzenie';
+import { obliczOdsetki, rekompensataEur } from './odsetki';
+import { r2, zl } from './format';
+
+export type Dane = Record<string, string>;
+export interface Pole { k: string; e: string; typ?: 'text' | 'date' | 'number' | 'textarea' | 'select' | 'checkbox'; opcje?: [string, string][]; p?: string; wart?: string; gdy?: (d: Dane) => boolean; pomoc?: string }
+export interface Pismo { slug: string; nazwa: string; plik: string; grupy: [string, Pole[]][]; tresc: (d: Dane) => Akapit[]; uwagi?: (d: Dane) => string[] }
+
+const KROPKI = '……………………………';
+const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+const jestData = (s?: string) => !!s && /^\d{4}-\d\d-\d\d$/.test(s);
+export const dataSlownie = (s?: string) => (jestData(s) ? `${+s!.slice(8)} ${MIES[+s!.slice(5, 7) - 1]} ${s!.slice(0, 4)} r.` : KROPKI);
+const v = (d: Dane, k: string, pusty = KROPKI) => (d[k] ?? '').trim() || pusty;
+const liczba = (s?: string) => { const n = Number((s ?? '').replace(/[\s ]/g, '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : 0; };
+const kw = (n: number) => (n ? zl(n) : `${KROPKI} zł`);
+const miejsce = (d: Dane): Akapit => ({ t: `${v(d, 'miejsc')}, ${dataSlownie(d.data)}`, s: 'prawo' });
+const podpis = (opis: string): Akapit => ({ t: `${KROPKI}\n${opis}`, s: 'podpis' });
+const GDZIE: Pole[] = [{ k: 'miejsc', e: 'Miejscowość', p: 'Kraków' }, { k: 'data', e: 'Data pisma', typ: 'date' }];
+const osoba = (opis = 'Imię i nazwisko'): Pole[] => [{ k: 'kto', e: opis, p: 'Jan Kowalski' }, { k: 'adres', e: 'Adres', p: 'ul. Polna 1, 30-001 Kraków' }];
+const bez = (s: string) => s.replace(/[.\s]+$/, '');
+
+const wypowiedzenie: Pismo = {
+  slug: 'wypowiedzenie-umowy-o-prace', nazwa: 'Wypowiedzenie umowy o pracę', plik: 'wypowiedzenie-umowy-o-prace',
+  grupy: [
+    ['Rodzaj pisma', [
+      { k: 'tryb', e: 'Jak chcesz odejść?', typ: 'select', opcje: [['wyp', 'za wypowiedzeniem'], ['por', 'za porozumieniem stron']] },
+      { k: 'rodzaj', e: 'Umowa', typ: 'select', opcje: [['nieokreslony', 'na czas nieokreślony'], ['okreslony', 'na czas określony'], ['probny', 'na okres próbny']] },
+      { k: 'probny', e: 'Długość okresu próbnego', typ: 'select', opcje: [['do2tyg', 'do 2 tygodni'], ['ponad2tyg', 'powyżej 2 tygodni, poniżej 3 miesięcy'], ['3mies', '3 miesiące']], gdy: (d) => d.rodzaj === 'probny' && d.tryb !== 'por' },
+    ]],
+    ['Ty i pracodawca', [...osoba(), { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy', p: 'ul. Długa 5, 30-002 Kraków' }]],
+    ['Daty', [
+      ...GDZIE,
+      { k: 'umowa', e: 'Data zawarcia umowy', typ: 'date' },
+      { k: 'start', e: 'Początek pracy w tej firmie', typ: 'date', pomoc: 'Liczy się cały staż u tego pracodawcy, także z wcześniejszych umów.', gdy: (d) => d.tryb !== 'por' && d.rodzaj !== 'probny' },
+      { k: 'koniec', e: 'Koniec umowy terminowej', typ: 'date', gdy: (d) => d.tryb !== 'por' && d.rodzaj !== 'nieokreslony' },
+      { k: 'dor', e: 'Dzień doręczenia pisma pracodawcy', typ: 'date', gdy: (d) => d.tryb !== 'por' },
+      { k: 'rozw', e: 'Proponowany ostatni dzień pracy', typ: 'date', gdy: (d) => d.tryb === 'por' },
+    ]],
+    ['Dodatki', [
+      { k: 'zwol', e: 'Proszę o zwolnienie z obowiązku pracy w okresie wypowiedzenia', typ: 'checkbox', gdy: (d) => d.tryb !== 'por' },
+      { k: 'urlop', e: 'Chcę wykorzystać zaległy i bieżący urlop', typ: 'checkbox' },
+    ]],
+  ],
+  tresc: (d) => {
+    const por = d.tryb === 'por', w = wynikWyp(d);
+    const umowa = `umowę o pracę zawartą ${dataSlownie(d.umowa) === KROPKI ? `dnia ${KROPKI}` : `dnia ${dataSlownie(d.umowa)}`} na ${d.rodzaj === 'probny' ? 'okres próbny' : d.rodzaj === 'okreslony' ? 'czas określony' : 'czas nieokreślony'}`;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}`, s: 'tekst' }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: por ? 'Propozycja rozwiązania umowy o pracę za porozumieniem stron' : 'Wypowiedzenie umowy o pracę', s: 'tytul' }];
+    if (por) l.push({ t: `Na podstawie art. 30 § 1 pkt 1 Kodeksu pracy proponuję rozwiązać ${umowa} pomiędzy mną a ${v(d, 'prac')}, na mocy porozumienia stron, z dniem ${dataSlownie(d.rozw)}` });
+    else l.push({ t: `Na podstawie art. 30 § 1 pkt 2 Kodeksu pracy wypowiadam ${umowa} pomiędzy mną a ${v(d, 'prac')}, z zachowaniem ${w ? `okresu wypowiedzenia wynoszącego ${w.nazwa}` : `okresu wypowiedzenia wynoszącego ${KROPKI}`}. Umowa rozwiąże się z dniem ${w ? dataSlownie(w.rozwiazanie) : KROPKI}` });
+    if (d.zwol && !por) l.push({ t: 'Proszę o zwolnienie mnie z obowiązku świadczenia pracy do końca okresu wypowiedzenia, z zachowaniem prawa do wynagrodzenia (art. 36² Kodeksu pracy).' });
+    if (d.urlop) l.push({ t: `Proszę o udzielenie mi przed rozwiązaniem umowy należnego urlopu wypoczynkowego.` });
+    l.push(podpis('podpis pracownika'));
+    l.push({ t: por ? `Wyrażam zgodę na rozwiązanie umowy na powyższych warunkach.\n\n${KROPKI}\ndata i podpis pracodawcy` : `Potwierdzam otrzymanie pisma.\n\n${KROPKI}\ndata i podpis pracodawcy` });
+    return l;
+  },
+  uwagi: (d) => {
+    if (d.tryb === 'por') return ['Porozumienie działa dopiero po zgodzie pracodawcy. Bez niej umowa trwa dalej.'];
+    const w = wynikWyp(d);
+    if (!w) return [];
+    const u = [`Okres wypowiedzenia: ${w.nazwa}. Ostatni dzień umowy: ${dataSlownie(w.rozwiazanie)}`];
+    if (w.wydluzony) u.push('W trakcie wypowiedzenia przekroczysz próg stażu, dlatego okres jest dłuższy.');
+    if (w.wczesniejKoniecUmowy) u.push('Umowa terminowa skończy się wcześniej niż okres wypowiedzenia.');
+    return u;
+  },
+};
+export function wynikWyp(d: Dane) {
+  const rodzaj = (d.rodzaj || 'nieokreslony') as Rodzaj;
+  if (!jestData(d.dor) || (rodzaj !== 'probny' && !jestData(d.start)) || (jestData(d.start) && d.start > d.dor)) return null;
+  return obliczWypowiedzenie({ rodzaj, start: jestData(d.start) ? d.start : d.dor, doreczenie: d.dor, kto: 'pracownik', probny: (d.probny || 'do2tyg') as Probny, koniecUmowy: jestData(d.koniec) && rodzaj !== 'nieokreslony' ? d.koniec : undefined });
+}
+
+const ppk: Pismo = {
+  slug: 'rezygnacja-z-ppk', nazwa: 'Rezygnacja z PPK', plik: 'rezygnacja-z-ppk',
+  grupy: [
+    ['Uczestnik PPK', [{ k: 'imie', e: 'Imię (imiona)', p: 'JAN' }, { k: 'nazw', e: 'Nazwisko', p: 'KOWALSKI' }, { k: 'pesel', e: 'PESEL', pomoc: 'Bez numeru PESEL – data urodzenia.' }, { k: 'dok', e: 'Numer dokumentu', pomoc: 'Tylko przy braku polskiego obywatelstwa.' }]],
+    ['Podmiot zatrudniający', [{ k: 'prac', e: 'Nazwa pracodawcy lub zleceniodawcy', p: 'FIRMA SP. Z O.O.' }, { k: 'data', e: 'Data podpisania', typ: 'date' }]],
+  ],
+  tresc: (d) => {
+    const W = (k: string) => v(d, k).toLocaleUpperCase('pl');
+    return [
+      { t: 'DEKLARACJA O REZYGNACJI Z DOKONYWANIA WPŁAT\nDO PRACOWNICZYCH PLANÓW KAPITAŁOWYCH (PPK)', s: 'tytul' },
+      { t: 'Deklarację należy wypełnić wielkimi literami.\nDeklarację składa się podmiotowi zatrudniającemu1).', s: 'srodek' },
+      { t: '1. Dane dotyczące uczestnika PPK', s: 'sekcja' },
+      { t: `Imię (imiona): ${W('imie')}\nNazwisko: ${W('nazw')}\nNumer PESEL, a w przypadku osób nieposiadających numeru PESEL data urodzenia: ${W('pesel')}\nSeria i numer dowodu osobistego lub numer paszportu albo innego dokumentu potwierdzającego tożsamość w przypadku osób nieposiadających obywatelstwa polskiego: ${d.dok?.trim() ? W('dok') : '–'}` },
+      { t: '2. Nazwa podmiotu zatrudniającego', s: 'sekcja' }, { t: W('prac') },
+      { t: '3. Oświadczenie uczestnika PPK', s: 'sekcja' },
+      { t: 'Oświadczam, że rezygnuję z dokonywania wpłat do PPK oraz posiadam wiedzę o konsekwencjach złożenia niniejszej deklaracji, w tym:' },
+      { t: '1) nieotrzymania wpłaty powitalnej w wysokości 250 zł, należnej uczestnikom PPK (dotyczy uczestnika PPK, który nie nabył uprawnienia do wpłaty powitalnej przed złożeniem deklaracji);', s: 'punkt' },
+      { t: '2) nieotrzymywania dopłat rocznych do PPK w wysokości 240 zł, należnych uczestnikom PPK po spełnieniu warunków określonych w art. 32 ustawy z dnia 4 października 2018 r. o pracowniczych planach kapitałowych (Dz. U. z 2023 r. poz. 46, z późn. zm.);', s: 'punkt' },
+      { t: '3) nieotrzymywania wpłat podstawowych finansowanych przez podmiot zatrudniający w wysokości 1,5% wynagrodzenia.', s: 'punkt' },
+      { t: `${jestData(d.data) ? dataSlownie(d.data) : ''}\n${KROPKI}\ndata i podpis uczestnika PPK`, s: 'podpis' },
+      { t: `${KROPKI}\ndata złożenia deklaracji podmiotowi zatrudniającemu` },
+      { t: '1) Podmiot zatrudniający oznacza:\na) pracodawcę, o którym mowa w art. 3 ustawy z dnia 26 czerwca 1974 r. – Kodeks pracy (Dz. U. z 2023 r. poz. 1465) – w stosunku do osób zatrudnionych, o których mowa w art. 2 ust. 1 pkt 18 lit. a ustawy z dnia 4 października 2018 r. o pracowniczych planach kapitałowych (Dz. U. z 2023 r. poz. 46, z późn. zm.), jeżeli posiada NIP lub REGON,\nb) nakładcę – w stosunku do osób zatrudnionych, o których mowa w art. 2 ust. 1 pkt 18 lit. b ustawy z dnia 4 października 2018 r. o pracowniczych planach kapitałowych,\nc) rolnicze spółdzielnie produkcyjne lub spółdzielnie kółek rolniczych – w stosunku do osób zatrudnionych, o których mowa w art. 2 ust. 1 pkt 18 lit. c ustawy z dnia 4 października 2018 r. o pracowniczych planach kapitałowych,\nd) zleceniodawcę – w stosunku do osób zatrudnionych, o których mowa w art. 2 ust. 1 pkt 18 lit. d ustawy z dnia 4 października 2018 r. o pracowniczych planach kapitałowych, jeżeli posiada numer NIP lub REGON,\ne) podmiot, w którym działa rada nadzorcza – w stosunku do osób zatrudnionych, o których mowa w art. 2 ust. 1 pkt 18 lit. e ustawy z dnia 4 października 2018 r. o pracowniczych planach kapitałowych,\nf) płatnika – jeżeli pracodawca, o którym mowa w lit. a, lub zleceniodawca, o którym mowa w lit. d, nie posiada NIP lub REGON.', s: 'maly' },
+    ];
+  },
+  uwagi: (d) => (jestData(d.data) && d.data >= '2026-12-01' && d.data < '2027-03-01' ? ['Deklaracja złożona przed 1 marca 2027 r. przestanie działać przy autozapisie. Żeby nie płacić dalej, złóż ją ponownie od 1 marca.'] : []),
+};
+
+const CZYNY: Record<string, [string, (o: string, k: string) => string, string]> = {
+  zeznanie: ['niezłożenie zeznania PIT w terminie', (o) => `zeznanie podatkowe ${o} nie zostało przeze mnie złożone w ustawowym terminie`, 'PIT-37 za 2025 r.'],
+  jpk: ['niewysłanie JPK_V7 w terminie', (o) => `plik JPK_V7 ${o} nie został przeze mnie przesłany w ustawowym terminie`, 'za październik 2026 r.'],
+  wplata: ['niezapłacenie podatku w terminie', (o, k) => `podatek ${o}${k} nie został przeze mnie zapłacony w ustawowym terminie`, 'PIT za wrzesień 2026 r.'],
+  inne: ['inny czyn', (o) => o, 'zeznanie SD-3 o darowiźnie z 5 maja 2026 r. nie zostało złożone'],
+};
+const zal: Pismo = {
+  slug: 'czynny-zal', nazwa: 'Czynny żal', plik: 'czynny-zal',
+  grupy: [
+    ['Ty i urząd', [...osoba('Imię i nazwisko lub firma'), { k: 'nip', e: 'PESEL lub NIP' }, { k: 'us', e: 'Urząd skarbowy', p: 'Kraków-Podgórze' }, ...GDZIE]],
+    ['Co się stało?', [
+      { k: 'czyn', e: 'Czego dotyczy pismo?', typ: 'select', opcje: Object.entries(CZYNY).map(([k, x]) => [k, x[0]]) },
+      { k: 'opis', e: 'Co dokładnie?', p: 'PIT-37 za 2025 r.', pomoc: 'Druk i okres, a przy innym czynie – pełny opis zdaniem.' },
+      { k: 'termin', e: 'Termin minął', typ: 'date' },
+      { k: 'kwota', e: 'Kwota niezapłaconego podatku (zł)', typ: 'number', pomoc: 'Puste, gdy nie było nic do zapłaty.' },
+      { k: 'powod', e: 'Dlaczego doszło do opóźnienia?', typ: 'textarea', p: 'Choroba i pobyt w szpitalu od 20 kwietnia do 10 maja 2026 r.' },
+      { k: 'inni', e: 'Osoby współdziałające', p: 'puste = nikt', pomoc: 'Przepis wymaga ich ujawnienia.' },
+    ]],
+    ['Naprawienie', [
+      { k: 'zloz', e: 'Zaległy dokument', typ: 'select', opcje: [['teraz', 'składam razem z pismem'], ['byl', 'został już złożony'], ['brak', 'nie dotyczy']] },
+      { k: 'zlozdata', e: 'Dzień złożenia', typ: 'date', gdy: (d) => d.zloz === 'byl' },
+      { k: 'zapl', e: 'Podatek z odsetkami', typ: 'select', opcje: [['tak', 'zapłacony'], ['nie', 'zapłacę w terminie wyznaczonym przez urząd'], ['brak', 'nie było nic do zapłaty']] },
+      { k: 'zapldata', e: 'Dzień zapłaty', typ: 'date', gdy: (d) => (d.zapl || 'tak') === 'tak' },
+    ]],
+  ],
+  tresc: (d) => {
+    const c = CZYNY[d.czyn || 'zeznanie'], k = liczba(d.kwota), l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}\nPESEL/NIP: ${v(d, 'nip')}` }, { t: `Naczelnik Urzędu Skarbowego\n${v(d, 'us')}`, s: 'adresat', b: true }, { t: 'Zawiadomienie o popełnieniu czynu zabronionego\n(czynny żal)', s: 'tytul' }];
+    l.push({ t: `Na podstawie art. 16 § 1 Kodeksu karnego skarbowego zawiadamiam, że ${c[1](bez(v(d, 'opis')), k ? ` w kwocie ${kw(k)}` : '')}. Termin upłynął ${jestData(d.termin) ? `dnia ${dataSlownie(d.termin)}` : `dnia ${KROPKI}.`}` });
+    if (d.czyn !== 'wplata' && k) l.push({ t: `Kwota niezapłaconego w terminie podatku wynosi ${kw(k)}.` });
+    l.push({ t: `Okoliczności czynu: ${bez(v(d, 'powod'))}.` });
+    l.push({ t: d.inni?.trim() ? `W popełnieniu czynu współdziałały następujące osoby: ${bez(d.inni)}.` : 'W popełnieniu czynu nie współdziałały ze mną inne osoby.' });
+    if ((d.zloz || 'teraz') === 'teraz') l.push({ t: 'Zaległy dokument składam razem z tym zawiadomieniem.' });
+    if (d.zloz === 'byl') l.push({ t: `Zaległy dokument został złożony dnia ${dataSlownie(d.zlozdata)}` });
+    const z = d.zapl || 'tak';
+    l.push({ t: z === 'tak' ? `Należność wraz z odsetkami za zwłokę została zapłacona dnia ${dataSlownie(d.zapldata)}` : z === 'nie' ? 'Należność wraz z odsetkami za zwłokę zapłacę w całości w terminie wyznaczonym przez organ.' : 'Opisany czyn nie spowodował uszczuplenia należności publicznoprawnej.' });
+    l.push({ t: 'Proszę o niepociąganie mnie do odpowiedzialności za opisany czyn.' }, podpis('podpis'));
+    if (z === 'tak') l.push({ t: 'Załącznik: potwierdzenie zapłaty.', s: 'maly' });
+    return l;
+  },
+  uwagi: (d) => ((d.zapl || 'tak') === 'brak' && liczba(d.kwota) ? ['Podana jest kwota podatku, a zaznaczono brak należności do zapłaty.'] : []),
+};
+
+export function harmonogram(kwota: number, n: number, od: string): { data: string; kwota: number }[] {
+  if (!kwota || n < 1 || !jestData(od)) return [];
+  const rata = Math.floor((kwota * 100) / n) / 100, [r, m, dz] = od.split('-').map(Number);
+  return Array.from({ length: n }, (_, i) => {
+    const t = r * 12 + m - 1 + i, R = Math.floor(t / 12), M = (t % 12) + 1, D = Math.min(dz, new Date(Date.UTC(R, M, 0)).getUTCDate());
+    return { data: `${R}-${String(M).padStart(2, '0')}-${String(D).padStart(2, '0')}`, kwota: i === n - 1 ? r2(kwota - rata * (n - 1)) : rata };
+  });
+}
+const raty: Pismo = {
+  slug: 'wniosek-o-raty-podatku', nazwa: 'Wniosek o raty podatku', plik: 'wniosek-o-raty-podatku',
+  grupy: [
+    ['Ty i urząd', [...osoba('Imię i nazwisko lub firma'), { k: 'nip', e: 'PESEL lub NIP' }, { k: 'tel', e: 'Telefon (nieobowiązkowo)' }, { k: 'us', e: 'Urząd skarbowy', p: 'Kraków-Podgórze' }, ...GDZIE]],
+    ['Podatek', [
+      { k: 'stan', e: 'Czy termin zapłaty minął?', typ: 'select', opcje: [['tak', 'tak, to zaległość'], ['nie', 'nie, jeszcze trwa']] },
+      { k: 'podatek', e: 'Jaki podatek i za jaki okres?', p: 'podatek dochodowy z PIT-36 za 2026 r.' },
+      { k: 'kwota', e: 'Kwota podatku (zł)', typ: 'number' },
+      { k: 'termin', e: 'Termin zapłaty', typ: 'date' },
+    ]],
+    ['Propozycja rat', [{ k: 'n', e: 'Liczba rat', typ: 'number', wart: '6' }, { k: 'od', e: 'Termin pierwszej raty', typ: 'date' }]],
+    ['Uzasadnienie', [
+      { k: 'powod', e: 'Dlaczego nie możesz zapłacić od razu?', typ: 'textarea', p: 'utrata głównego klienta w styczniu 2027 r. i spadek przychodu o połowę' },
+      { k: 'skutek', e: 'Co by się stało przy zapłacie całości?', typ: 'textarea', p: 'zabrakłoby pieniędzy na czynsz i leki' },
+      { k: 'splata', e: 'Z czego spłacisz raty?', typ: 'textarea', p: 'z wynagrodzenia 6000 zł na rękę miesięcznie' },
+      { k: 'firma', e: 'Prowadzisz działalność?', typ: 'select', opcje: [['nie', 'nie'], ['minimis', 'tak – proszę o pomoc de minimis'], ['bezpom', 'tak – ulga niebędąca pomocą publiczną']] },
+      { k: 'zal', e: 'Załączniki', p: 'wyciąg z konta, umowa kredytu, faktury za leki' },
+    ]],
+  ],
+  tresc: (d) => {
+    const k = liczba(d.kwota), n = Math.min(60, Math.floor(liczba(d.n) || 0)), zaleg = (d.stan || 'tak') === 'tak', h = harmonogram(k, n, d.od);
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}\nPESEL/NIP: ${v(d, 'nip')}${d.tel?.trim() ? `\ntel. ${d.tel.trim()}` : ''}` }, { t: `Naczelnik Urzędu Skarbowego\n${v(d, 'us')}`, s: 'adresat', b: true }, { t: zaleg ? 'Wniosek o rozłożenie na raty zaległości podatkowej' : 'Wniosek o rozłożenie na raty zapłaty podatku', s: 'tytul' }];
+    l.push({ t: `Na podstawie art. 67a § 1 pkt ${zaleg ? 2 : 1} Ordynacji podatkowej wnoszę o rozłożenie na ${n || KROPKI} ${n === 1 ? 'ratę' : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'raty' : 'rat'} ${zaleg ? 'zaległości podatkowej' : 'zapłaty podatku'}: ${bez(v(d, 'podatek'))}, w kwocie ${kw(k)}${zaleg ? ' wraz z odsetkami za zwłokę' : ''}. Termin płatności ${zaleg ? 'upłynął' : 'upływa'} dnia ${jestData(d.termin) ? dataSlownie(d.termin) : `${KROPKI}.`}` });
+    l.push({ t: 'Proponowane raty', s: 'sekcja' });
+    if (h.length) { h.forEach((x, i) => l.push({ t: `${i + 1}) ${kw(x.kwota)} – do ${dataSlownie(x.data)}`, s: 'punkt' })); if (zaleg) l.push({ t: 'Odsetki za zwłokę proszę doliczyć proporcjonalnie do rat.' }); } else l.push({ t: `${KROPKI}${KROPKI}${KROPKI}` });
+    l.push({ t: 'Uzasadnienie', s: 'sekcja' }, { t: `Nie mogę zapłacić całej kwoty jednorazowo. Przyczyna: ${bez(v(d, 'powod'))}.` }, { t: `Skutki jednorazowej zapłaty: ${bez(v(d, 'skutek'))}.` }, { t: `Źródło spłaty rat: ${bez(v(d, 'splata'))}. Pozwoli to zapłacić podatek w całości, bez egzekucji i jej kosztów.` }, { t: 'Opisane okoliczności stanowią ważny interes podatnika w rozumieniu art. 67a § 1 Ordynacji podatkowej.' });
+    if (d.firma === 'minimis') l.push({ t: 'Prowadzę działalność gospodarczą. Wnoszę o udzielenie ulgi jako pomocy de minimis (art. 67b § 1 pkt 2 Ordynacji podatkowej). Załączam wymagane informacje o otrzymanej pomocy.' });
+    if (d.firma === 'bezpom') l.push({ t: 'Prowadzę działalność gospodarczą. Wnoszę o udzielenie ulgi, która nie stanowi pomocy publicznej (art. 67b § 1 pkt 1 Ordynacji podatkowej).' });
+    l.push(podpis('podpis'));
+    if (d.zal?.trim()) l.push({ t: `Załączniki: ${bez(d.zal)}.`, s: 'maly' });
+    return l;
+  },
+  uwagi: (d) => {
+    const h = harmonogram(liczba(d.kwota), Math.min(60, Math.floor(liczba(d.n) || 0)), d.od);
+    return h.length ? [`Rata: ${zl(h[0].kwota)}. Do tego dojdzie opłata prolongacyjna, a przy zaległości także odsetki.`] : [];
+  },
+};
+
+export function sumaWezwania(d: Dane) {
+  const k = liczba(d.kwota), r = d.ods || 'opoznienie';
+  let o = 0;
+  if (k && r !== 'nie' && jestData(d.termin) && jestData(d.data) && d.data > d.termin) o = obliczOdsetki(k, d.termin, d.data, r as 'opoznienie' | 'handlowe').odsetki;
+  return { k, o: r2(o), razem: r2(k + o) };
+}
+const wezwanie: Pismo = {
+  slug: 'wezwanie-do-zaplaty', nazwa: 'Wezwanie do zapłaty', plik: 'wezwanie-do-zaplaty',
+  grupy: [
+    ['Kto kogo wzywa?', [{ k: 'kto', e: 'Wierzyciel (ty)', p: 'Jan Kowalski' }, { k: 'adres', e: 'Adres wierzyciela' }, { k: 'dl', e: 'Dłużnik', p: 'Firma sp. z o.o.' }, { k: 'dladr', e: 'Adres dłużnika' }, ...GDZIE]],
+    ['Dług', [
+      { k: 'tytul', e: 'Za co?', p: 'faktura nr 12/2026 z 1 października 2026 r.' },
+      { k: 'kwota', e: 'Kwota główna (zł)', typ: 'number' },
+      { k: 'termin', e: 'Termin zapłaty minął', typ: 'date' },
+      { k: 'ods', e: 'Odsetki', typ: 'select', opcje: [['opoznienie', 'ustawowe za opóźnienie'], ['handlowe', 'w transakcjach handlowych (firma – firma)'], ['nie', 'bez odsetek']], pomoc: 'Liczymy je do daty pisma.' },
+      { k: 'euro', e: 'Doliczam rekompensatę 40, 70 lub 100 euro', typ: 'checkbox', gdy: (d) => d.ods === 'handlowe' },
+    ]],
+    ['Zapłata', [{ k: 'dni', e: 'Dni na zapłatę od otrzymania', typ: 'number', wart: '7' }, { k: 'konto', e: 'Numer rachunku' }, { k: 'ostatnie', e: 'To ostateczne wezwanie przed sądem', typ: 'checkbox' }]],
+  ],
+  tresc: (d) => {
+    const s = sumaWezwania(d), hand = d.ods === 'handlowe', dni = Math.floor(liczba(d.dni)) || 7;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'dl')}\n${v(d, 'dladr')}`, s: 'adresat', b: true }, { t: d.ostatnie ? 'Ostateczne przedsądowe wezwanie do zapłaty' : 'Wezwanie do zapłaty', s: 'tytul' }];
+    l.push({ t: `Wzywam do zapłaty kwoty ${kw(s.razem)} w terminie ${dni} dni od dnia otrzymania tego wezwania.` });
+    l.push({ t: 'Na kwotę składają się:' }, { t: `– należność główna: ${kw(s.k)}, z tytułu: ${bez(v(d, 'tytul'))}, wymagalna od następnego dnia po ${jestData(d.termin) ? dataSlownie(d.termin) : KROPKI}`, s: 'punkt' });
+    if (d.ods !== 'nie') l.push({ t: `– odsetki ustawowe za opóźnienie${hand ? ' w transakcjach handlowych' : ''} naliczone do ${jestData(d.data) ? dataSlownie(d.data) : KROPKI}: ${s.o ? zl(s.o) : `${KROPKI} zł`}`, s: 'punkt' });
+    if (d.ods !== 'nie') l.push({ t: `Od następnego dnia do dnia zapłaty należą się dalsze odsetki od należności głównej (${hand ? 'art. 7 ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych' : 'art. 481 Kodeksu cywilnego'}).` });
+    if (hand && d.euro) l.push({ t: `Niezależnie od powyższego wzywam do zapłaty równowartości ${s.k ? rekompensataEur(s.k) : KROPKI} euro tytułem rekompensaty za koszty odzyskiwania należności (art. 10 ust. 1 powołanej ustawy), przeliczonej po średnim kursie NBP z ostatniego dnia roboczego miesiąca poprzedzającego miesiąc, w którym świadczenie stało się wymagalne.` });
+    l.push({ t: `Wpłaty proszę dokonać na rachunek: ${v(d, 'konto')}.` });
+    l.push({ t: `W razie braku zapłaty sprawa zostanie skierowana na drogę sądową bez kolejnego wezwania, co narazi Państwa na dodatkowe koszty postępowania sądowego i egzekucyjnego. Wezwanie stanowi próbę pozasądowego rozwiązania sporu (art. 187 § 1 pkt 3 Kodeksu postępowania cywilnego).` });
+    l.push({ t: 'Jeżeli należność została już zapłacona, proszę o przesłanie potwierdzenia.' }, podpis('podpis wierzyciela'));
+    return l;
+  },
+  uwagi: (d) => { const s = sumaWezwania(d); return s.o ? [`Odsetki do daty pisma: ${zl(s.o)}. Razem: ${zl(s.razem)}.`] : []; },
+};
+
+/** Przywraca kropkę w „2026 r” uciętą przez bez() w środku zdania i skleja rok z „r.” twardą spacją. */
+const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

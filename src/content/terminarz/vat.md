@@ -65,3 +65,5 @@ Przedsiębiorcy zwolnieni z VAT, w 2027 r. przy sprzedaży do 240 000 zł. Po ut
 ## Co grozi za spóźniony JPK lub VAT?
 
 Od niezapłaconego podatku rosną odsetki – policzysz je w [kalkulatorze odsetek podatkowych](/firma/odsetki-podatkowe/). Za brak pliku grozi kara z Kodeksu karnego skarbowego. Chroni przed nią czynny żal złożony, zanim urząd sam wykryje zaległość.
+
+Pismo na spóźniony JPK przygotuje [wzór czynnego żalu](/wzory/czynny-zal/).

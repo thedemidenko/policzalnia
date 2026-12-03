@@ -154,6 +154,30 @@ content:
       - { name: updated, label: Data aktualizacji, type: date }
       - { name: draft, label: Szkic, type: boolean, default: true }
 
+  - name: wzory
+    label: Wzory pism
+    type: collection
+    path: src/content/wzory
+    filename: "{fields.slug}.md"
+    view: { fields: [nazwa_krotka, updated, draft], primary: nazwa_krotka }
+    fields:
+      - { name: slug, label: Adres (nie zmieniać), type: string, required: true }
+      - { name: title, label: Tytuł, type: string, required: true }
+      - { name: nazwa_krotka, label: Nazwa krótka, type: string, required: true }
+      - { name: meta_title, label: Meta title, type: string, required: true }
+      - { name: meta_description, label: Meta description, type: text, required: true }
+      - { name: sekcja, label: Dział, type: string, required: true }
+      - { name: kolejnosc, label: Kolejność, type: number }
+      - { name: opis, label: Opis na liście, type: string, required: true }
+      - { name: odpowiedz, label: Krótka odpowiedź, type: text, required: true }
+      - { name: kalkulatory, label: Kalkulatory, type: string, list: true }
+      - { name: poradniki, label: Poradniki, type: string, list: true }
+      - { name: faq, label: FAQ, type: object, list: true, fields: [{ name: pytanie, label: Pytanie, type: string }, { name: odpowiedz, label: Odpowiedź, type: text }] }
+      - { name: zrodla, label: Źródła, type: object, list: true, fields: [{ name: nazwa, label: Nazwa, type: string }, { name: url, label: Adres, type: string }] }
+      - { name: autor, label: Autor, type: string }
+      - { name: updated, label: Aktualizacja, type: date }
+      - { name: draft, label: Szkic, type: boolean }
+      - { name: body, label: Treść, type: rich-text }
   - name: terminarz
     label: Terminarz
     type: collection

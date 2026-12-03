@@ -9,6 +9,7 @@ export async function GET() {
   const por = await getCollection('poradniki', (p) => !p.data.draft);
   const wsk = await getCollection('wskazniki', (w) => !w.data.draft);
   const ter = await getCollection('terminarz', (t) => !t.data.draft);
+  const wz = await getCollection('wzory', (t) => !t.data.draft);
   const dzialy = await getCollection('dzialy');
   const strony = await getCollection('strony');
   // lastmod listingów = najnowsza zmiana wśród stron, które na nich są
@@ -25,6 +26,8 @@ export async function GET() {
     ...wsk.map((w) => [`/wskazniki/${w.data.slug}/`, w.data.updated]),
     ['/terminarz/', max(ter.map((t) => t.data.updated))],
     ...ter.map((t) => [`/terminarz/${t.data.slug}/`, t.data.updated]),
+    ['/wzory/', max(wz.map((t) => t.data.updated))],
+    ...wz.map((t) => [`/wzory/${t.data.slug}/`, t.data.updated]),
     ...strony.map((s) => [`/${s.data.slug}/`, undefined]),
   ] as [string, Date | undefined][];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${iso(d)}</url>`).join('\n')}\n</urlset>\n`;

@@ -227,3 +227,5 @@ To nie jest wybór „albo–albo”. IKE i IKZE nie mają wpłat pracodawcy ani
 6. Policz swój przypadek w [kalkulatorze PPK](/oszczedzanie/ppk/) – pokaże, ile uzbierasz i ile dostaniesz przy zwrocie.
 
 Daty autozapisu po stronie firmy podają [terminy pracodawcy 2027](/terminarz/pracodawca/).
+
+Urzędową deklarację wypełnisz online na stronie [rezygnacja z PPK – wzór](/wzory/rezygnacja-z-ppk/).

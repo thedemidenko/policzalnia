@@ -64,3 +64,5 @@ Kto nic nie zgłosi, zostaje przy dotychczasowej formie. Co się opłaca, pokazu
 ## Co zrobić po terminie zeznania?
 
 Złóż zeznanie jak najszybciej, dołącz czynny żal i zapłać podatek z odsetkami. Policzy je [kalkulator odsetek podatkowych](/firma/odsetki-podatkowe/). Błąd w złożonym zeznaniu naprawia [korekta PIT](/poradniki/korekta-pit/). Przy braku pieniędzy można wystąpić o raty – pisze o tym poradnik [dopłata podatku](/poradniki/doplata-podatku/).
+
+Gotowe pisma na spóźnienie to [czynny żal](/wzory/czynny-zal/) i [wniosek o raty](/wzory/wniosek-o-raty-podatku/).

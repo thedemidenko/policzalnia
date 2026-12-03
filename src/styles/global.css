@@ -91,7 +91,7 @@ header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srg
 .logo:hover { color: var(--tusz); }
 .menu { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .menu a { white-space: nowrap; color: var(--tusz); text-decoration: none; font-weight: 550; font-size: .95rem; padding: 8px 12px; border-radius: 999px; border: 1.5px solid transparent; }
-@media (min-width: 901px) and (max-width: 1320px) { .menu { gap: 0; } .menu a { font-size: .86rem; padding: 8px 9px; } }
+@media (min-width: 761px) and (max-width: 1400px) { .menu { gap: 0; } .menu a { font-size: .84rem; padding: 8px 8px; } }
 .menu a:hover { border-color: var(--tusz); }
 .menu a[aria-current] { background: var(--tusz); color: var(--papier); }
 @media (max-width: 760px) {
@@ -644,3 +644,40 @@ footer p { margin: 0; font-size: .85rem; opacity: .65; max-width: 70ch; }
 .ter-lista li.minal { opacity: .55; }
 @media (max-width: 560px) { .tresc .ter-lista li { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 12px; } .ter-lista time span { font-size: .72rem; } }
 @media print { .ter-filtry, .ter-akcje, .ter-najblizszy { display: none !important; } .tresc:has(.ter-lista) { display: block !important; } .tresc:has(.ter-lista) > :not(.ter-lista, #kalendarz) { display: none !important; } .ter-lista li { break-inside: avoid; padding: 4px 10px !important; } .ter-lista p, #zgoda { display: none !important; } .tresc .ter-lista ul { overflow: visible; } }
+
+/* ===== Wzory pism (/wzory/) ===== */
+.pi-uklad { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 22px 0 30px; }
+.pi-form { display: grid; gap: 18px; padding: 18px 20px; border: 1.5px solid var(--tusz); border-radius: var(--r); background: var(--kartka); }
+.pi-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+.pi-form legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 1.02rem; }
+.pi-form label { display: grid; gap: 5px; font-size: .9rem; font-weight: 600; }
+.pi-form label[hidden] { display: none; }
+.pi-form label small { font-weight: 400; color: var(--olowek); font-size: .8rem; line-height: 1.4; }
+.pi-form input:not([type=checkbox]), .pi-form select, .pi-form textarea { font: 500 1rem var(--font); width: 100%; min-width: 0; padding: 9px 12px; border: 1.5px solid var(--tusz); border-radius: 9px; background: var(--papier); color: var(--tusz); }
+.pi-form textarea { resize: vertical; }
+.pi-form .pi-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+.pi-form .pi-check input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--dlugopis); }
+.pi-form > .przycisk { justify-self: start; }
+.pi-prawa { position: sticky; top: 84px; }
+.pi-prawa .ter-akcje { margin-top: 0; }
+.pi-uwagi { margin: 0 0 14px; padding: 11px 15px; border: 1.5px solid var(--tusz); border-radius: 10px; background: color-mix(in srgb, var(--zakreslacz) 30%, var(--kartka)); font-size: .93rem; line-height: 1.45; }
+.pi-uwagi[hidden] { display: none; }
+.pi-kartka { background: #fff; color: #111; border: 1.5px solid var(--tusz); padding: 34px 38px; max-height: 76vh; overflow-y: auto; font: 400 .9rem/1.5 "Times New Roman", Times, serif; box-shadow: 4px 4px 0 var(--tusz); }
+.pi-kartka p, .pi-kartka h2 { white-space: pre-line; overflow-wrap: anywhere; margin: 0 0 .75em; color: #111; }
+.pi-kartka .pi-tytul { font: 700 1.1rem/1.35 "Times New Roman", Times, serif; text-align: center; letter-spacing: 0; margin: 1.1em 0; }
+.pi-kartka .pi-prawo { text-align: right; margin-bottom: 1.4em; }
+.pi-kartka .pi-srodek { text-align: center; }
+.pi-kartka .pi-adresat { margin-left: 50%; }
+.pi-kartka .pi-sekcja, .pi-kartka .pi-b { font-weight: 700; }
+.pi-kartka .pi-punkt { padding-left: 1.2em; }
+.pi-kartka .pi-podpis { margin: 2.2em 0 1em 50%; text-align: center; }
+.pi-kartka .pi-maly { font-size: .75rem; line-height: 1.35; }
+.pi-prywatnosc { font-size: .84rem; color: var(--olowek); margin: 12px 0 0; }
+@media (max-width: 860px) { .pi-uklad { grid-template-columns: minmax(0, 1fr); } .pi-prawa { position: static; } .pi-kartka { padding: 22px 18px; max-height: none; } }
+@media print {
+  body:has(.pi-kartka) main > :not(.pi-uklad), .pi-form, .pi-prawa > :not(.pi-kartka), body:has(.pi-kartka) #zgoda { display: none !important; }
+  .pi-uklad { display: block; margin: 0; } .pi-prawa { position: static; }
+  .pi-kartka { border: 0; box-shadow: none; padding: 0; max-height: none; overflow: visible; font-size: 11.5pt; }
+  .pi-kartka .pi-maly { font-size: 7.5pt; line-height: 1.2; margin: 0; }
+  .pi-kartka .pi-podpis { break-inside: avoid; }
+}

@@ -131,3 +131,5 @@ Uwaga na **skrócenie okresu wypowiedzenia**: przy likwidacji lub redukcji praco
 - **Urlop** – w okresie wypowiedzenia pracodawca może wysłać Cię na zaległy i bieżący urlop (art. 167¹). Za niewykorzystany urlop przysługuje ekwiwalent – przy porozumieniu „od razu” zwykle za cały zaległy urlop. Ile to pieniędzy, policzysz w poradniku [urlop czy ekwiwalent](/poradniki/urlop-czy-ekwiwalent/).
 - **Świadectwo pracy** – pracodawca wydaje je w dniu, w którym kończy się umowa (art. 97). Znajdzie się w nim tryb i podstawa prawna rozwiązania umowy – na tej podstawie urząd pracy ustala prawo do zasiłku.
 - **Dni na szukanie pracy** – przy wypowiedzeniu od pracodawcy przysługują 2 dni robocze (przy 2-tygodniowym i 1-miesięcznym wypowiedzeniu) albo 3 dni (przy 3-miesięcznym) z zachowaniem pensji (art. 37).
+
+Gotowe pismo w obu wariantach przygotujesz na stronie [wzór wypowiedzenia umowy o pracę](/wzory/wypowiedzenie-umowy-o-prace/).

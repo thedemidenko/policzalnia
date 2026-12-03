@@ -110,3 +110,5 @@ Na podstawie art. 79 sąd z urzędu zwraca:
 - **połowę opłaty** – gdy pozew zostanie cofnięty przed rozpoczęciem posiedzenia, na które sprawę skierowano.
 
 Osoba, która nie może ponieść kosztów bez uszczerbku dla utrzymania siebie i rodziny, może złożyć **wniosek o zwolnienie od kosztów sądowych** z oświadczeniem o stanie rodzinnym i majątkowym. Spór o zachowek z rodziną? Najpierw policz jego wysokość w [kalkulatorze zachowku](/firma/zachowek/). Gdy dłużnik nie zapłaci mimo wyroku, sprawa trafia do komornika – jego opłatę pokaże [kalkulator kosztów komorniczych](/firma/koszty-komornicze/).
+
+Przed pozwem wyślij [przedsądowe wezwanie do zapłaty](/wzory/wezwanie-do-zaplaty/).

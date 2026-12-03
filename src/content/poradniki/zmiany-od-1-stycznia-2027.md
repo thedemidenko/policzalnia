@@ -166,3 +166,5 @@ Mimo zapowiedzi bez zmian zostają m.in.:
 | 1 czerwca | waloryzacja zasiłku dla bezrobotnych |
 
 Kiedy w nowym roku zapłacić podatki i składki, pokazuje [terminarz podatkowy 2027](/terminarz/) z plikiem do kalendarza.
+
+Przed marcowym autozapisem do PPK przyda się [deklaracja rezygnacji z PPK](/wzory/rezygnacja-z-ppk/).

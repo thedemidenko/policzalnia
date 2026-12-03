@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import Fiszka from '../../components/Fiszka.astro';
+import Faq from '../../components/Faq.astro';
+import { breadcrumbs, faqPage, graf } from '../../lib/schema';
+const strony = (await getCollection('wzory', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wzory pism', url: '/wzory/' }];
+const faq = [
+  { pytanie: 'Czy wzory pism są bezpłatne?', odpowiedz: 'Tak. Nie trzeba się rejestrować ani podawać adresu e-mail. Wypełnione pismo pobierzesz jako plik Word albo wydrukujesz i zapiszesz jako PDF.' },
+  { pytanie: 'Czy moje dane trafiają na serwer?', odpowiedz: 'Nie. Dokument powstaje w twojej przeglądarce, a po zamknięciu strony wpisane dane znikają.' },
+  { pytanie: 'Czy pismo trzeba podpisać odręcznie?', odpowiedz: 'Pismo papierowe – tak. Elektronicznie wystarczy podpis wymagany dla danego pisma, np. kwalifikowany przy wypowiedzeniu umowy o pracę. Sposób złożenia opisujemy przy każdym wzorze.' },
+  { pytanie: 'Czy można zmienić treść wzoru?', odpowiedz: 'Tak, plik Word jest w pełni edytowalny. Wyjątkiem jest deklaracja rezygnacji z PPK, bo jej treść określa rozporządzenie.' },
+];
+---
+<Base title="Wzory pism do wypełnienia online - Word i PDF | Policzalnia" description="Bezpłatne wzory pism: wypowiedzenie umowy, rezygnacja z PPK, czynny żal, raty podatku, wezwanie do zapłaty. Wypełnij online i pobierz Word lub PDF." schema={graf(breadcrumbs(sciezka), faqPage(faq))}>
+  <Okruszki sciezka={sciezka} />
+  <h1>Wzory pism do wypełnienia online</h1>
+  <p class="lead">Wpisz dane, a pismo ułoży się samo – z policzonym okresem wypowiedzenia, odsetkami lub ratami. Pobierzesz plik Word albo zapiszesz PDF, bez rejestracji.</p>
+  <ul class="fiszki">{strony.map((s) => <Fiszka href={`/wzory/${s.data.slug}/`} tytul={s.data.nazwa_krotka} opis={s.data.opis} sekcja={s.data.sekcja} strzalka="Wypełnij →" />)}</ul>
+  <article class="tresc">
+    <h2>Które pismo wybrać?</h2>
+    <div class="tabela-tresc"><table><thead><tr><th>Sytuacja</th><th>Pismo</th></tr></thead><tbody>
+      <tr><td>Odchodzisz z pracy</td><td><a href="/wzory/wypowiedzenie-umowy-o-prace/">wypowiedzenie lub porozumienie stron</a></td></tr>
+      <tr><td>Nie chcesz wpłat do PPK po autozapisie</td><td><a href="/wzory/rezygnacja-z-ppk/">deklaracja rezygnacji</a></td></tr>
+      <tr><td>Minął termin zeznania, JPK lub podatku</td><td><a href="/wzory/czynny-zal/">czynny żal</a></td></tr>
+      <tr><td>Nie masz z czego zapłacić podatku</td><td><a href="/wzory/wniosek-o-raty-podatku/">wniosek o raty</a></td></tr>
+      <tr><td>Ktoś nie oddaje ci pieniędzy</td><td><a href="/wzory/wezwanie-do-zaplaty/">wezwanie do zapłaty z odsetkami</a></td></tr>
+    </tbody></table></div>
+    <h2>Jak sprawdzamy wzory?</h2>
+    <p>Treść opieramy na ustawach i rozporządzeniach, do których link jest pod każdym wzorem. Daty i kwoty liczą te same mechanizmy, co nasze kalkulatory. Wzór nie zastępuje porady prawnej w sprawie spornej lub nietypowej.</p>
+  </article>
+  <Faq faq={faq} />
+</Base>

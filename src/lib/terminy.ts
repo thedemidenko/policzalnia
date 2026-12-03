@@ -29,7 +29,7 @@ export function terminy(rok = ROK): Termin[] {
     const pop = m === 1 ? `grudzień ${rok - 1}` : MIES[m - 2], kwartal = (m - 1) % 3 === 0, kw = KW[((m + 10) % 12) / 3 | 0] + (m === 1 ? ` kwartał ${rok - 1}` : ' kwartał');
     dodaj('zus15', `${p(m)}-15`, `ZUS spółek i innych osób prawnych za ${pop}`, 'Dokumenty rozliczeniowe i składki spółek z o.o., akcyjnych, fundacji, stowarzyszeń i spółdzielni.', ['spolka'], 'art. 47 ust. 1 pkt 3 ustawy systemowej');
     dodaj('zus20', `${p(m)}-20`, `ZUS przedsiębiorców za ${pop}`, 'Składki własne oraz za pracowników i zleceniobiorców – firmy jednoosobowe i spółki osobowe.', ['jdg', 'pracodawca'], 'art. 47 ust. 1 pkt 4 ustawy systemowej', { href: '/firma/skladki-zus/' });
-    dodaj('ppk15', `${p(m)}-15`, 'Przekazanie wpłat do PPK', 'Wpłaty pobrane w poprzednim miesiącu.', ['pracodawca'], 'art. 28 ustawy o PPK', { href: '/praca/ppk/' });
+    dodaj('ppk15', `${p(m)}-15`, 'Przekazanie wpłat do PPK', 'Wpłaty pobrane w poprzednim miesiącu.', ['pracodawca'], 'art. 28 ustawy o PPK', { href: '/oszczedzanie/ppk/' });
     dodaj('pit4', `${p(m)}-20`, `Zaliczki PIT od wypłat za ${pop}`, 'Podatek pobrany od pensji, zleceń i dzieł.', ['pracodawca'], 'art. 38 ust. 1 i art. 42 ust. 1 ustawy o PIT');
     dodaj('pitm', `${p(m)}-20`, `Zaliczka PIT albo ryczałt za ${pop}`, 'Skala, liniowy i ryczałt rozliczane co miesiąc.', ['jdg'], 'art. 44 ust. 6 ustawy o PIT, art. 21 ust. 1 ustawy o ryczałcie', { wariant: 'pit-m', href: '/firma/kalkulator-b2b/' });
     if (kwartal) dodaj('pitk', `${p(m)}-20`, `Zaliczka PIT albo ryczałt za ${kw}`, 'Mali podatnicy i zaczynający, którzy rozliczają się co kwartał.', ['jdg'], 'art. 44 ust. 3g ustawy o PIT, art. 21 ust. 1b ustawy o ryczałcie', { wariant: 'pit-k' });
