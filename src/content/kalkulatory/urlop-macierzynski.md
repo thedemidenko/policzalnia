@@ -44,7 +44,7 @@ zrodla:
   - nazwa: ZUS – wysokość zasiłku macierzyńskiego
     url: https://www.zus.pl/pl/swiadczenia/zasilki/zasilek-macierzynski/wysokosc
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 
@@ -110,7 +110,7 @@ Różnica to zaledwie 28 zł – dlatego wybór wariantu to głównie decyzja, c
 
 W JDG podstawą jest **średnia zadeklarowana podstawa składek** z 12 miesięcy przed porodem, też pomniejszona o 13,71%. Zasiłek przysługuje tylko przy dobrowolnym ubezpieczeniu chorobowym.
 
-**Przykład 2 – pełny ZUS.** Najniższa podstawa składek w 2026 r. to 5652 zł (60% prognozowanego przeciętnego wynagrodzenia). Podstawa zasiłku: 4877,11 zł, czyli 3974,84 zł miesięcznie przy 81,5% albo 4877,11 zł i 3413,98 zł przy 100% i 70%. Kto płacił składki od wyższej podstawy (maksymalnie 23 550 zł), dostanie odpowiednio więcej.
+**Przykład 2 – pełny ZUS.** Najniższa podstawa składek w 2026 r. to 5652 zł (60% prognozowanego przeciętnego wynagrodzenia). Podstawa zasiłku: 4877,11 zł, czyli 3974,84 zł miesięcznie przy 81,5% albo 4877,11 zł i 3413,98 zł przy 100% i 70%. Kto płacił składki od wyższej podstawy (maksymalnie 23 550 zł; w 2027 r. najniższa podstawa to 6019,80 zł, a najwyższa 25 082,50 zł), dostanie odpowiednio więcej.
 
 **Przykład 3 – mały ZUS.** Przy podstawie 1441,80 zł (30% płacy minimalnej) zasiłek 81,5% wyniósłby 1013,97 zł brutto, czyli ok. 892 zł na rękę. Ponieważ to mniej niż świadczenie rodzicielskie, **ZUS podwyższa go do 1000 zł na rękę**.
 

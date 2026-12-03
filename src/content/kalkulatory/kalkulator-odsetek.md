@@ -46,7 +46,7 @@ zrodla:
   - nazwa: NBP – API kursów walut (kurs EUR do rekompensaty)
     url: https://api.nbp.pl/
 autor: redakcja
-updated: 2026-11-24
+updated: 2026-12-03
 draft: false
 ---
 
@@ -101,7 +101,7 @@ Kalkulator zna pełną historię zmian od 2016 r. Za okresy wcześniejsze – a�
 
 ## Jak liczyć odsetki w transakcjach handlowych?
 
-W transakcjach między przedsiębiorcami stawka nie zmienia się razem z każdą decyzją Rady Polityki Pieniężnej. Przyjmuje się stopę referencyjną obowiązującą **1 stycznia** (dla I półrocza) albo **1 lipca** (dla II półrocza) i dodaje 10 punktów procentowych. Przez całe półrocze stawka jest stała.
+W transakcjach między przedsiębiorcami stawka nie zmienia się razem z każdą decyzją Rady Polityki Pieniężnej. Przyjmuje się stopę referencyjną obowiązującą **1 stycznia** (dla I półrocza) albo **1 lipca** (dla II półrocza) i dodaje 10 punktów procentowych. Przez całe półrocze stawka jest stała. Po grudniowym posiedzeniu RPP (1–2 grudnia 2026 r., stopy bez zmian) stopa referencyjna nadal wynosi 3,75%, więc w **I półroczu 2027 r.** odsetki handlowe wyniosą 13,75% (dłużnik – podmiot leczniczy: 11,75%), o ile stopa nie zmieni się przed 1 stycznia.
 
 Oprócz odsetek wierzycielowi należy się **rekompensata za koszty odzyskiwania należności** – bez wzywania i bez wykazywania kosztów:
 

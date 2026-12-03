@@ -1,13 +1,15 @@
 ---
 slug: dni-robocze
 sekcja: praca
-title: Kalkulator dni roboczych 2026 - dni robocze między datami i wymiar czasu pracy
+title: Kalkulator dni roboczych 2026 i 2027 - dni robocze między datami i wymiar czasu pracy
 nazwa_krotka: Kalkulator dni roboczych
-meta_title: "Kalkulator dni roboczych 2026 - między datami | Policzalnia"
-meta_description: "Policz dni robocze między datami albo datę za X dni roboczych. Święta z Wigilią, wymiar czasu pracy w godzinach i tabela 2026 – 251 dni i 2008 h."
+meta_title: "Kalkulator dni roboczych 2027 - między datami | Policzalnia"
+meta_description: "Policz dni robocze między datami albo datę za X dni roboczych. Święta z Wigilią, wymiar czasu pracy w godzinach i tabele 2026 i 2027 – po 251 dni i 2008 h."
 kalkulator: dni-robocze
 lead: Wpisz dwie daty, a kalkulator policzy dni robocze, weekendy, święta i wymiar czasu pracy w godzinach. Możesz też sprawdzić, jaka data wypada za 14 dni roboczych, i zobaczyć wymiar czasu pracy na cały rok.
 faq:
+  - pytanie: Ile jest dni roboczych w 2027 roku?
+    odpowiedz: Wymiar czasu pracy wynosi 251 dni (2008 godzin). Od poniedziałku do piątku jest 253 dni bez świąt, ale 1 maja i 25 grudnia wypadają w sobotę i za każde z nich należy się inny dzień wolny. Najmniej godzin ma maj (144), a najwięcej – po 176 – marzec, kwiecień i miesiące od czerwca do września.
   - pytanie: Ile jest dni roboczych w 2026 roku?
     odpowiedz: 253 dni od poniedziałku do piątku, które nie są świętami. Wymiar czasu pracy wynosi jednak 251 dni (2008 godzin), bo dwa święta wypadają w sobotę (15 sierpnia i 26 grudnia), a za każde z nich pracodawca musi dać inny dzień wolny.
   - pytanie: Ile godzin pracy jest w 2026 roku?
@@ -38,7 +40,7 @@ zrodla:
   - nazwa: Ustawa o dniach wolnych od pracy (ISAP)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19510040028
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 
@@ -50,6 +52,26 @@ Kalkulator ma dwa tryby:
 - **Data za X dni roboczych** – wpisz datę i liczbę dni, a kalkulator wskaże dzień, w którym kończy się termin. Liczy od dnia następnego, pomijając weekendy i święta. Wpisz liczbę ujemną, żeby cofnąć się w czasie.
 
 Pod wynikiem zobaczysz tabelę wymiaru czasu pracy na cały rok z wybranej daty. Kalendarz świąt jest liczony automatycznie, z ruchomymi świętami (Wielkanoc, Boże Ciało) i Wigilią, która od 2025 r. jest dniem wolnym.
+
+## Ile dni roboczych i godzin pracy jest w 2027 roku?
+
+| Miesiąc | Dni pracy | Godziny | Święta |
+| --- | --- | --- | --- |
+| styczeń | 19 | 152 | 1.01 Nowy Rok, 6.01 Trzech Króli |
+| luty | 20 | 160 | – |
+| marzec | 22 | 176 | 28.03 Wielkanoc, 29.03 Poniedziałek Wielkanocny |
+| kwiecień | 22 | 176 | – |
+| maj | 18 | 144 | 1.05 Święto Pracy (sobota), 3.05 Konstytucji 3 Maja, 16.05 Zielone Świątki, 27.05 Boże Ciało |
+| czerwiec | 22 | 176 | – |
+| lipiec | 22 | 176 | – |
+| sierpień | 22 | 176 | 15.08 Wniebowzięcie NMP (niedziela) |
+| wrzesień | 22 | 176 | – |
+| październik | 21 | 168 | – |
+| listopad | 20 | 160 | 1.11 Wszystkich Świętych, 11.11 Święto Niepodległości |
+| grudzień | 21 | 168 | 24.12 Wigilia, 25–26.12 Boże Narodzenie (sobota i niedziela) |
+| **Razem** | **251** | **2008** | |
+
+Najmniej godzin ma maj. Kalendarz świąt, długie weekendy z liczbą dni urlopu do wzięcia i niedziele handlowe zebraliśmy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
 
 ## Ile dni roboczych i godzin pracy jest w 2026 roku?
 
@@ -68,8 +90,6 @@ Pod wynikiem zobaczysz tabelę wymiaru czasu pracy na cały rok z wybranej daty.
 | listopad | 20 | 160 | 1.11 Wszystkich Świętych (niedziela), 11.11 Święto Niepodległości |
 | grudzień | 20 | 160 | 24.12 Wigilia, 25–26.12 Boże Narodzenie (26.12 sobota) |
 | **Razem** | **251** | **2008** | |
-
-W 2027 r. wymiar też wyniesie **2008 godzin** (251 dni) – najmniej w maju (144 godziny), bo wypadają w nim aż cztery święta, w tym 1 maja w sobotę. Kalendarz świąt, długie weekendy z liczbą dni urlopu do wzięcia i niedziele handlowe zebraliśmy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
 
 ## Jak liczy się wymiar czasu pracy?
 

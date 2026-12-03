@@ -3,7 +3,7 @@ slug: umowa-zlecenie
 sekcja: praca
 title: Kalkulator umowy zlecenia 2026 i 2027 - brutto, netto i koszt zleceniodawcy
 nazwa_krotka: Kalkulator umowy zlecenia
-meta_title: "Kalkulator umowy zlecenia 2026 - netto, student | Policzalnia"
+meta_title: "Kalkulator umowy zlecenia 2026 i 2027 - netto | Policzalnia"
 meta_description: "Przelicz zlecenie z brutto na netto i odwrotnie – student do 26 lat, zbieg z etatem, chorobowe, ulga dla młodych, stawka 31,40 zł i koszt zleceniodawcy."
 kalkulator: zlecenie
 lead: Wybierz swoją sytuację i wpisz kwotę, a kalkulator policzy składki ZUS, zdrowotną, podatek i kwotę na rękę ze zlecenia – albo ile brutto wpisać w umowę, żeby dostać konkretną kwotę. Pokaże też, ile zlecenie kosztuje firmę.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: Rozporządzenie w sprawie minimalnego wynagrodzenia na 2027 r. (Dz.U. 2026 poz. 1213)
     url: https://eli.gov.pl/eli/DU/2026/1213
 autor: redakcja
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 

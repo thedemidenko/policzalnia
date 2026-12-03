@@ -36,7 +36,7 @@ zrodla:
   - nazwa: Ministerstwo Finansów – dochody z umowy zlecenia lub o dzieło
     url: https://www.podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-umowy-zlecenia-lub-o-dzielo
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 
@@ -92,6 +92,6 @@ Koszty autorskie 50% stosuje się do wynagrodzenia za **przeniesienie praw autor
 | Składka zdrowotna | nie | tak |
 | Koszty | 20% albo 50% autorskie | 20% albo 50% autorskie |
 | Ulga dla młodych | nie | tak |
-| Płaca minimalna za godzinę | nie dotyczy | 31,40 zł w 2026 r. |
+| Płaca minimalna za godzinę | nie dotyczy | 31,40 zł w 2026 r., 32,30 zł w 2027 r. |
 
 O tym, jaka to umowa, decyduje jej treść i sposób wykonywania, a nie nazwa. ZUS może uznać „dzieło” za zlecenie, jeśli w praktyce chodziło o powtarzalne czynności bez konkretnego rezultatu – i naliczyć zaległe składki.

@@ -41,9 +41,11 @@ zrodla:
     url: https://www.pit.pl/?p=22863
   - nazwa: Akademia LTCA – wyrok NSA z 30 stycznia 2026 r., II FSK 559/23 – media refakturowane bez marży nie są przychodem
     url: https://akademialtca.pl/blog/najemca-placi-za-media-nsa-to-nie-jest-przychod-wynajmujacego-ryczaltowca
+  - nazwa: Ustawa z 5 listopada 2026 r. o zmianie ustaw o PIT, CIT i ryczałcie (Dz.U. 2026 poz. 1585)
+    url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-03
 draft: false
 ---
 
@@ -82,7 +84,7 @@ Wynajem mieszkania na cele mieszkaniowe jest zwolniony z VAT (art. 43 ust. 1 pkt
 | 6000 zł | 6120 zł | 510 zł |
 | 10 000 zł | 11 000 zł | 850 zł, od XI 1250 zł |
 
-Próg 100 000 zł liczy się **narastająco od początku roku**. Przy czynszu 10 000 zł miesięcznie przychód przekracza 100 000 zł w listopadzie – od tej nadwyżki wpłata rośnie do 12,5%. Policz swój przypadek:
+Próg 100 000 zł liczy się **narastająco od początku roku**. Przy czynszu 10 000 zł miesięcznie przychód przekracza 100 000 zł w listopadzie – od tej nadwyżki wpłata rośnie do 12,5%. Od 2027 r. przy najmie **podmiotowi powiązanemu** (np. własnej spółce) stawka od nadwyżki wynosi **15%** (Dz.U. 2026 poz. 1585). Policz swój przypadek:
 
 ```widzet
 nazwa: najem-ryczalt

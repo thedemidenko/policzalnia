@@ -20,12 +20,12 @@ Preferencyjny / Mały ZUS Plus min. podstawa (30% płacy min.): 1 441,80 → 1 4
 Emerytalna 9,76+9,76 · rentowa 1,5+6,5 · chorobowa 2,45 (pracownik) · wypadkowa domyślna 1,67 (IV 2026 – III 2027) · FP 2,45 · FGŚP 0,10 · zdrowotna 9% (podstawa: brutto − społeczne pracownika, nieodliczalna) · PPK 2% + 1,5%.
 
 ## Składka zdrowotna JDG
-Reforma obniżająca – zawetowana (https://www.gazetaprawna.pl/podatki/artykuly/10785884). Od 2026 minimum = 9% × 100% płacy minimalnej (432,54 zł; od II 2027: 445,50 zł – WZOR). Liniowy 4,9%, limit odliczenia 2026: 14 100 zł (2027 NIEZNANE). Ryczałt: podstawa = przeciętne wynagrodzenie IV kw. poprzedniego roku – 2026: 9 228,64 zł (498,35 / 830,58 / 1 495,04 zł); od II 2027 NIEZNANE (GUS ok. 20–22.01.2027).
+Reforma obniżająca – zawetowana (https://www.gazetaprawna.pl/podatki/artykuly/10785884). Od 2026 minimum = 9% × 100% płacy minimalnej (432,54 zł; od II 2027: 445,50 zł – WZOR). Liniowy 4,9%, limit odliczenia 2026: 14 100 zł ; 2027: 15 100 zł (OGL, M.P. 2026 poz. 1163). Ryczałt: podstawa = przeciętne wynagrodzenie IV kw. poprzedniego roku – 2026: 9 228,64 zł (498,35 / 830,58 / 1 495,04 zł); od II 2027 NIEZNANE (GUS ok. 20–22.01.2027).
 
 ## PIT
 2026: 12% do 120 000, 32% powyżej; kwota zmniejszająca 3 600; liniowy 19%; KUP 250/300 zł; ulga dla młodych 85 528; danina 4% > 1 mln.
 
-**2027 – USTAWA z 5.11.2026 czeka na prezydenta (termin 27.11.2026):** 12% do 130 000, 24% 130–150 tys., 32% > 150 tys.; danina 5%; ryczałt – limit 250 tys. EUR. Przy wecie zostaje 12/32 i 120 000. W `stawki.json` oba warianty, `wariant: "do_decyzji"` – **po 27.11 ustawić**.
+**2027 – USTAWA z 5.11.2026 zawetowana 27.11.2026 (zostaje 12/32%); osobna ustawa Dz.U. 2026 poz. 1585 podpisana:** 12% do 130 000, 24% 130–150 tys., 32% > 150 tys.; danina 5%; ryczałt – limit 250 tys. EUR. Przy wecie zostaje 12/32 i 120 000. W `stawki.json` oba warianty, `wariant: "do_decyzji"` – **po 27.11 ustawić**.
 Źródła: https://takitax.pl/sejm-ponownie-uchwalil-pit-ryczalt-2027/ · https://spectax.pl/aktualnosci/zmiany-pit-ryczalt-2027-podpis-czy-weto/
 
 ## Odsetki
@@ -48,8 +48,8 @@ Dz.U. 2025 poz. 1423: zlecenia, JDG, agencyjne wliczane do stażu – od 1.01.20
 1. PIT 2027 – decyzja prezydenta do 27.11.2026.
 2. Limit 50% KUP (prawa autorskie) przy nowej skali – 120 czy 130 tys. (art. 22 ust. 9a = górna granica 1. przedziału; src/lib/dzielo.ts LIMIT_KUP50 = 120 000 – zmienić, jeśli wejdzie nowa skala).
 3. Zdrowotna ryczałt od II 2027 – GUS w styczniu.
-4. Limit odliczenia zdrowotnej (liniowy) 2027 – MF w grudniu.
+4. ~~Limit odliczenia zdrowotnej 2027~~ – 15 100 zł.
 5. Dieta 60 zł – Dz.U. w grudniu.
 6. Stawka wypadkowa od 1.04.2027.
-7. RPP 1–2.12.2026.
+7. ~~RPP 1–2.12.2026~~ – bez zmian, ref. 3,75%.
 8. Numer Dz.U. płacy minimalnej 2026 (2025 poz. 1242) – niezweryfikowany.

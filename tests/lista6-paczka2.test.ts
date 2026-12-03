@@ -24,6 +24,10 @@ describe('emerytura pomostowa (art. 4, 14)', () => {
   });
 });
 
+it('emerytura pomostowa – kobieta 62 lata: prawo już ustało', () => {
+  expect(emeryturaPomostowa({ kobieta: true, wiek: 62, rokUrodzenia: 1964, szczegolne: 20, staz: 30, po2008: true, kapitalPoczatkowy: 0, konto: 500000 }).spelnia).toBe(false);
+});
+
 describe('podatek od wygranej', () => {
   it('Lotto do 2280 zł zwolnione, powyżej 10% od całości', () => {
     expect(podatekOdWygranej(2280, 'lotto').podatek).toBe(0);
@@ -43,6 +47,12 @@ describe('przedawnienie', () => {
   it('3 lata firma: 10.05.2024 → 31.12.2027; 2 lata sprzedaż → 31.12.2026', () => {
     expect(dataPrzedawnienia('firma', '2024-05-10')).toBe('2027-12-31');
     expect(dataPrzedawnienia('sprzedaz', '2024-05-10')).toBe('2026-12-31');
+  });
+  it('długi sprzed 9.07.2018 – przepisy przejściowe', () => {
+    expect(dataPrzedawnienia('ogolne', '2016-03-01')).toBe('2024-12-31');
+    expect(dataPrzedawnienia('wyrok', '2010-05-10')).toBe('2020-05-10');
+    expect(dataPrzedawnienia('firma', '2014-01-10')).toBe('2017-01-10');
+    expect(dataPrzedawnienia('firma', '2016-01-10')).toBe('2019-12-31');
   });
   it('praca – 3 lata od wymagalności, bez końca roku', () => expect(dataPrzedawnienia('praca', '2024-05-10')).toBe('2027-05-10'));
   it('podatek – 5 lat od końca roku płatności', () => expect(dataPrzedawnienia('podatek', '2021-04-30')).toBe('2026-12-31'));

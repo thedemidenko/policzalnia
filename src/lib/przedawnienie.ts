@@ -17,6 +17,9 @@ export const TERMINY: Record<Roszczenie, { lata: number; nazwa: string; koniecRo
   podatek: { lata: 5, nazwa: 'zaległy podatek (zobowiązanie podatkowe)', koniecRoku: true, podstawa: 'art. 70 Ordynacji' },
 };
 
+// Dz.U. 2018 poz. 1104 art. 5: nowe terminy dla roszczeń nieprzedawnionych 9.07.2018; skrócony (10 → 6 lat) biegnie
+// od 9.07.2018, chyba że dawny upływa wcześniej. Ust. 3 (roszczenia konsumentów – dawne zasady) opisuje komponent.
+const NOWELA = '2018-07-09';
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 /** Data przedawnienia. `od` – dzień wymagalności (podatek: termin płatności); przerwanie – dzień, od którego biegnie na nowo. */
@@ -25,6 +28,13 @@ export function dataPrzedawnienia(rodzaj: Roszczenie, od: string): string | null
   const d = new Date(`${od}T12:00:00Z`);
   if (Number.isNaN(+d)) return null;
   if (rodzaj === 'podatek') return `${d.getUTCFullYear() + 5}-12-31`;
+  if (od < NOWELA && rodzaj !== 'praca') {
+    const dziesiec = rodzaj === 'ogolne' || rodzaj === 'wyrok';
+    const p = new Date(d); p.setUTCFullYear(p.getUTCFullYear() + (dziesiec ? 10 : t.lata));
+    const dawny = iso(p);
+    if (dawny < NOWELA) return dawny;
+    if (dziesiec) return dawny < '2024-12-31' ? dawny : '2024-12-31';
+  }
   if (t.koniecRoku && t.lata >= 2) return `${d.getUTCFullYear() + t.lata}-12-31`;
   const k = new Date(d); k.setUTCFullYear(k.getUTCFullYear() + t.lata);
   return iso(k);

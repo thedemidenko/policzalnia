@@ -74,9 +74,9 @@
     ustawKwote($('ep-wynik'), w.brutto);
     const uwagi: string[] = [];
     const brak = w.warunki.filter((x) => !x.ok);
-    uwagi.push(brak.length ? `Brakuje warunku: ${brak.map((x) => x.opis).join('; ')}. Kwota pokazuje, ile wyniosłaby emerytura pomostowa po ich spełnieniu.` : 'Warunki z art. 4 ustawy są spełnione – ZUS sprawdzi jeszcze, czy praca była wykonywana stale i w pełnym wymiarze oraz czy jest w wykazie z załączników do ustawy.');
+    uwagi.push(brak.length ? `Niespełnione: ${brak.map((x) => x.opis).join('; ')}. Kwota pokazuje, ile wyniosłaby emerytura pomostowa przy spełnionych warunkach.` : 'Warunki z art. 4 ustawy są spełnione – ZUS sprawdzi jeszcze, czy praca była wykonywana stale i w pełnym wymiarze oraz czy jest w wykazie z załączników do ustawy.');
     uwagi.push(`Kapitał dzieli się zawsze przez średnie dalsze trwanie życia dla 60 lat, bez względu na wiek w dniu wniosku. Emerytura nie może być niższa niż najniższa emerytura – ${zl(MINIMALNA)}.`);
-    uwagi.push(`Emerytura pomostowa wygasa w dniu nabycia zwykłej emerytury, najpóźniej po ukończeniu ${kobieta ? 60 : 65} lat. Do tego czasu przysługuje ${w.lataPobierania ? `przez ok. ${w.lataPobierania} ${w.lataPobierania === 1 ? 'rok' : w.lataPobierania < 5 ? 'lata' : 'lat'}` : 'krótko'}. O zwykłą emeryturę trzeba złożyć wniosek – kapitał nie jest pomniejszany o wypłacone emerytury pomostowe.`);
+    uwagi.push(`Emerytura pomostowa wygasa w dniu nabycia zwykłej emerytury, najpóźniej po ukończeniu ${kobieta ? 60 : 65} lat. ${w.lataPobierania ? `Do tego czasu zostaje ok. ${w.lataPobierania} ${w.lataPobierania === 1 ? 'rok' : w.lataPobierania < 5 ? 'lata' : 'lat'}.` : 'Ten wiek jest już osiągnięty.'} O zwykłą emeryturę trzeba złożyć wniosek – kapitał nie jest pomniejszany o wypłacone emerytury pomostowe.`);
     uwagi.push('Świadczenie jest zawieszane, gdy praca u dotychczasowego pracodawcy trwa bez rozwiązania umowy albo po podjęciu pracy w szczególnych warunkach (także na zleceniu). Dorabianie powyżej 70% przeciętnego wynagrodzenia zmniejsza emeryturę pomostową, a powyżej 130% – zawiesza ją.');
     const ul = $('ep-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
   };

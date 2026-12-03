@@ -1,9 +1,9 @@
 ---
 slug: nadgodziny
 sekcja: praca
-title: Kalkulator nadgodzin 2026 - ile zapłacą za nadgodziny z dodatkiem 50% i 100%
+title: Kalkulator nadgodzin 2026 i 2027 - ile zapłacą za nadgodziny z dodatkiem 50% i 100%
 nazwa_krotka: Kalkulator nadgodzin
-meta_title: "Kalkulator nadgodzin 2026 - dodatek 50% i 100% | Policzalnia"
+meta_title: "Kalkulator nadgodzin 2027 - dodatek 50% i 100% | Policzalnia"
 meta_description: "Policz wynagrodzenie za nadgodziny ze stawką z wymiaru miesiąca, dodatkiem 50% lub 100% i nocnym. Zobacz też, ile czasu wolnego należy się zamiast tego."
 kalkulator: nadgodziny
 lead: Wpisz pensję albo stawkę godzinową, miesiąc i liczbę nadgodzin, a kalkulator policzy wynagrodzenie z dodatkiem 50% albo 100% i dodatkiem nocnym – ze stawką liczoną od wymiaru czasu pracy w wybranym miesiącu.
@@ -37,7 +37,7 @@ zrodla:
   - nazwa: Kodeks pracy, art. 151–151¹¹ (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-03
 draft: false
 ---
 
@@ -73,7 +73,7 @@ Dodatek liczy się od stawki z osobistego zaszeregowania (pensji zasadniczej). J
 
 **Przykład 3 – stawka godzinowa.** Pracownik zarabia 40 zł za godzinę, ma 6 nadgodzin w zwykłe dni i 2 w niedzielę: 8 × 40 zł + 6 × 20 zł + 2 × 40 zł = **520 zł**. Ile wynosi sama pensja przy stawce godzinowej w każdym miesiącu roku, pokaże [kalkulator stawki godzinowej](/praca/stawka-godzinowa/).
 
-## Wymiar czasu pracy i stawka za godzinę w 2026 roku
+## Jaki jest wymiar czasu pracy i stawka za godzinę w 2026 roku?
 
 | Miesiąc | Godziny | Stawka przy 7000 zł | Dodatek nocny |
 | --- | --- | --- | --- |
@@ -82,7 +82,17 @@ Dodatek liczy się od stawki z osobistego zaszeregowania (pensji zasadniczej). J
 | marzec, wrzesień, październik | 176 | 39,77 zł | 5,46 zł |
 | lipiec | 184 | 38,04 zł | 5,22 zł |
 
-Pełny wymiar czasu pracy z listą świąt znajdziesz w [kalkulatorze dni roboczych](/praca/dni-robocze/).
+## Jaka jest stawka za godzinę i dodatek nocny w 2027 roku?
+
+| Miesiąc | Godziny | Stawka przy 7000 zł | Dodatek nocny |
+| --- | --- | --- | --- |
+| maj | 144 | 48,61 zł | 6,88 zł |
+| styczeń | 152 | 46,05 zł | 6,51 zł |
+| luty, listopad | 160 | 43,75 zł | 6,19 zł |
+| październik, grudzień | 168 | 41,67 zł | 5,89 zł |
+| marzec, kwiecień, czerwiec–wrzesień | 176 | 39,77 zł | 5,63 zł |
+
+Dodatek nocny rośnie, bo od 1 stycznia 2027 r. płaca minimalna wynosi 4950 zł. Pełny wymiar czasu pracy z listą świąt znajdziesz w [kalkulatorze dni roboczych](/praca/dni-robocze/).
 
 ## Czas wolny zamiast pieniędzy za nadgodziny
 

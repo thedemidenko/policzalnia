@@ -36,8 +36,10 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
   - nazwa: NBP – kurs średni EUR z 1.10.2025 (4,2586 zł) i 1.10.2026 (4,3770 zł), tabela A
     url: https://api.nbp.pl/
+  - nazwa: Ustawa z 5 listopada 2026 r. o zmianie ustaw o PIT, CIT i ryczałcie (Dz.U. 2026 poz. 1585)
+    url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
-updated: 2026-11-29
+updated: 2026-12-03
 draft: false
 ---
 
@@ -107,4 +109,4 @@ Odpisy od samochodu osobowego są kosztem podatkowym tylko w części, która od
 | emisja CO₂ poniżej 50 g/km (np. hybryda plug-in) | 150 000 zł |
 | emisja CO₂ 50 g/km i więcej (spalinowy, zwykła hybryda) | 100 000 zł |
 
-Przykład: auto spalinowe za 200 000 zł netto – odpis roczny 40 000 zł, ale kosztem jest tylko połowa, czyli 20 000 zł (100 000 / 200 000). Emisję CO₂ sprawdza się w centralnej ewidencji pojazdów. Samochód osobowy można amortyzować tylko liniowo. Porównanie z leasingiem znajdziesz w [kalkulatorze leasingu](/kredyty/leasing/). Wszystkie zasady – VAT, 75% wydatków, leasing czy zakup i sprzedaż auta – zebraliśmy w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/).
+Przykład: auto spalinowe za 200 000 zł netto – odpis roczny 40 000 zł, ale kosztem jest tylko połowa, czyli 20 000 zł (100 000 / 200 000). Emisję CO₂ potwierdza centralna ewidencja pojazdów albo świadectwo zgodności, dopuszczenie pojazdu lub dokument TDT (Dz.U. 2026 poz. 1585, dla dochodów od 2026 r.). Od 2027 r. stawkę amortyzacji można obniżyć lub podwyższyć za dany rok najpóźniej do terminu złożenia zeznania (art. 22i ust. 9). Samochód osobowy można amortyzować tylko liniowo. Porównanie z leasingiem znajdziesz w [kalkulatorze leasingu](/kredyty/leasing/). Wszystkie zasady – VAT, 75% wydatków, leasing czy zakup i sprzedaż auta – zebraliśmy w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/).

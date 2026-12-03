@@ -37,8 +37,10 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/554/ogl
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 30a ust. 1 pkt 4 i ust. 19 (tekst jednolity Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
+  - nazwa: Ustawa z 5 listopada 2026 r. o zmianie ustaw o PIT, CIT i ryczałcie (Dz.U. 2026 poz. 1585)
+    url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
-updated: 2026-12-02
+updated: 2026-12-03
 draft: false
 ---
 
@@ -79,7 +81,7 @@ Porównanie przy wypłacie całego zysku (2027 r.; JDG z pełnym ZUS i składką
 | 120&nbsp;000&nbsp;zł | 98&nbsp;182&nbsp;zł | 95&nbsp;000&nbsp;zł | 88&nbsp;452&nbsp;zł | 72&nbsp;933&nbsp;zł |
 | 200&nbsp;000&nbsp;zł | 163&nbsp;636&nbsp;zł | 158&nbsp;333&nbsp;zł | 147&nbsp;420&nbsp;zł | 135&nbsp;093&nbsp;zł |
 | 300&nbsp;000&nbsp;zł | 245&nbsp;455&nbsp;zł | 237&nbsp;500&nbsp;zł | 221&nbsp;130&nbsp;zł | 212&nbsp;124&nbsp;zł |
-| 500&nbsp;000&nbsp;zł | 409&nbsp;091&nbsp;zł | 395&nbsp;833&nbsp;zł | 368&nbsp;550&nbsp;zł | 364&nbsp;439&nbsp;zł |
+| 500&nbsp;000&nbsp;zł | 409&nbsp;091&nbsp;zł | 395&nbsp;833&nbsp;zł | 368&nbsp;550&nbsp;zł | 364&nbsp;629&nbsp;zł |
 
 Różnica jest mniejsza, niż sugeruje tabela, bo spółka ma **dodatkowe koszty**: pełną księgowość i obowiązek zatrudnienia pracowników. Jedyny wspólnik sp. z o.o. płaci ponadto ZUS jak przedsiębiorca. Z drugiej strony składki JDG budują emeryturę i dają prawo do zasiłków. Wpisz te koszty w kalkulatorze, żeby porównanie było uczciwe. Kiedy na JDG opłaca się ryczałt zamiast liniowego, wyjaśniamy w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/). Twórcy oprogramowania na JDG mogą też skorzystać z [IP Box](/firma/ip-box/) – 5% podatku od dochodu z praw do programów.
 
@@ -89,7 +91,7 @@ Warunki z art. 28j ustawy o CIT:
 
 - **forma** – spółka z o.o., akcyjna, prosta spółka akcyjna, komandytowa albo komandytowo-akcyjna,
 - **wspólnicy** – wyłącznie osoby fizyczne,
-- **zatrudnienie** – co najmniej **3 osoby na etat** (niebędące wspólnikami) przez 300 dni w roku albo miesięczne wydatki na umowy cywilne z co najmniej 3 osobami w wysokości 3 przeciętnych wynagrodzeń,
+- **zatrudnienie** – co najmniej **3 osoby na etat** (niebędące wspólnikami) przez 300 dni w roku albo miesięczne wydatki na umowy cywilne (od 2027 r. – na umowy o pracę lub inne umowy) z co najmniej 3 osobami w wysokości 3 przeciętnych wynagrodzeń,
 - **przychody** – mniej niż 50% z odsetek, wierzytelności, leasingu, poręczeń, praw autorskich, instrumentów finansowych i niektórych transakcji z podmiotami powiązanymi,
 - **brak udziałów** w innych spółkach i funduszach,
 - **zawiadomienie** do urzędu skarbowego do końca pierwszego miesiąca roku, od którego spółka ma być na ryczałcie.

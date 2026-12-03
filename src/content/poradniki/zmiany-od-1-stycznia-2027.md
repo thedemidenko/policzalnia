@@ -45,9 +45,11 @@ zrodla:
     url: https://www.knf.gov.pl/dla_rynku/Wskazniki_referencyjne/aktualnosci?articleId=98941&p_id=18
   - nazwa: Ministerstwo Finansów – KSeF, limit poniżej 10 000 zł
     url: https://ksef.podatki.gov.pl/ponizej-10-000-zl/
+  - nazwa: Ustawa z 5 listopada 2026 r. o zmianie ustaw o PIT, CIT i ryczałcie (Dz.U. 2026 poz. 1585)
+    url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-03
 draft: false
 ---
 
@@ -132,6 +134,10 @@ OKI może założyć każda osoba pełnoletnia. Czy OKI opłaca się bardziej ni
 - **Amortyzacja jednorazowa de minimis** – limit 50 000 euro to w 2027 r. 219 000 zł (2026 r. – 213 000 zł). Plan odpisów policzysz w [kalkulatorze amortyzacji](/firma/amortyzacja/).
 - **Koniec ulgi prosprzedażowej.** Od 2027 r. nie można odliczać kosztów zwiększenia sprzedaży własnych produktów (art. 26gb ustawy o PIT) – do kosztów poniesionych do 31 grudnia 2026 r. stosuje się dotychczasowe zasady.
 - **Ulga na robotyzację przedłużona** – zamiast do końca 2026 r. obowiązuje w latach 2022–2036.
+- **Wyższy limit zdrowotnej na liniowym** – w 2027 r. od dochodu można odliczyć do 15 100 zł składki (w 2026 r. – 14 100 zł).
+- **Ryczałt od najmu podmiotowi powiązanemu** – 15% zamiast 12,5% od nadwyżki ponad 100 000 zł.
+- **Stawki amortyzacji** – obniżenie lub podwyższenie za dany rok najpóźniej do terminu złożenia zeznania.
+- **Estoński CIT** – zmieniony warunek zatrudnienia: do limitu 3 przeciętnych wynagrodzeń liczą się też umowy o pracę.
 - **Wyższy ZUS** – patrz wyżej.
 
 ![Przedsiębiorczyni przegląda faktury przy laptopie – KSeF od 2027 roku](../../assets/poradniki/zmiany-2027/faktury.jpg)
@@ -145,7 +151,7 @@ Mimo zapowiedzi bez zmian zostają m.in.:
 - **ulgi zerowego PIT** i **[ulga na dzieci](/poradniki/ulga-na-dzieci/)**,
 - **stawki kilometrówki** – 1,15 zł i 0,89 zł za km,
 - **[zasiłek pogrzebowy](/poradniki/zasilek-pogrzebowy/)** – 7000 zł; wzrośnie od marca tylko przy inflacji za 2026 r. powyżej 5%,
-- **dieta w delegacji krajowej** – 45 zł; rozporządzenie podnoszące ją do 60 zł nie zostało jeszcze ogłoszone (stan na 29 listopada 2026 r.).
+- **dieta w delegacji krajowej** – 45 zł; rozporządzenie podnoszące ją do 60 zł nie zostało jeszcze ogłoszone (stan na 3 grudnia 2026 r.).
 
 ## Co jeszcze zmieni się w 2027 roku?
 

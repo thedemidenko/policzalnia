@@ -33,12 +33,14 @@ poradniki:
 zrodla:
   - nazwa: Kodeks cywilny – art. 117–125, 554, 646, 751 (tekst jednolity Dz.U. 2026 poz. 795)
     url: https://eli.gov.pl/eli/DU/2026/795/ogl
+  - nazwa: Ustawa z 13 kwietnia 2018 r. o zmianie Kodeksu cywilnego – art. 5 (Dz.U. 2018 poz. 1104)
+    url: https://eli.gov.pl/eli/DU/2018/1104/ogl
   - nazwa: Kodeks pracy – art. 291, 295 (tekst jednolity Dz.U. 2026 poz. 1245)
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl
   - nazwa: Ordynacja podatkowa – art. 70 (tekst jednolity Dz.U. 2026 poz. 622)
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
-updated: 2026-12-02
+updated: 2026-12-03
 draft: false
 ---
 
@@ -82,7 +84,9 @@ Bieg przedawnienia zaczyna się od dnia wymagalności (art. 120 KC). Gdy termin 
 | 10&nbsp;stycznia&nbsp;2025 | sprzedaż przez firmę – 2 lata | 31&nbsp;grudnia&nbsp;2027 |
 | 10&nbsp;stycznia&nbsp;2024 | zaległa pensja – 3 lata (KP) | 10&nbsp;stycznia&nbsp;2027 |
 
-Czy przesunięcie na koniec roku dotyczy też terminów szczególnych – sprzedaży, dzieła czy wyroku – bywa sporne. Bezpieczniej przyjąć, że wierzyciel może dochodzić długu do 31 grudnia. Kodeks pracy nie przewiduje przesunięcia – pensja przedawnia się dokładnie po 3 latach. Dla roszczeń wymagalnych przed 9 lipca 2018 r. obowiązywały dawne przepisy – m.in. ogólny termin 10 lat bez przesunięcia na koniec roku.
+Czy przesunięcie na koniec roku dotyczy też terminów szczególnych – sprzedaży, dzieła czy wyroku – bywa sporne. Bezpieczniej przyjąć, że wierzyciel może dochodzić długu do 31 grudnia. Kodeks pracy nie przewiduje przesunięcia – pensja przedawnia się dokładnie po 3 latach.
+
+Dla **długów sprzed 9 lipca 2018 r.** są przepisy przejściowe (art. 5 ustawy z 13 kwietnia 2018 r.). Dawny termin 10 lat – ogólny i dla wyroków – skrócono do 6 lat liczonych od 9 lipca 2018 r., chyba że 10 lat mijało wcześniej. Takie długi, jeśli biegu nie przerwano ani nie zawieszono, przedawniły się więc najpóźniej 31 grudnia 2024 r. Wyjątek: gdy wierzycielem jest **konsument**, obowiązują dawne zasady.
 
 ## Co przerywa i zawiesza bieg przedawnienia?
 

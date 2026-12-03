@@ -44,8 +44,10 @@ zrodla:
     url: https://www.zus.pl/-/nowe-wysoko%C5%9Bci-sk%C5%82adek-na-ubezpieczenia-spo%C5%82eczne-w-2026-r.
   - nazwa: Ustawa o PIT – art. 26, 27, 30c (liniowy i skala do porównania)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350
+  - nazwa: Ustawa z 5 listopada 2026 r. o zmianie ustaw o PIT, CIT i ryczałcie (Dz.U. 2026 poz. 1585)
+    url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
-updated: 2026-11-26
+updated: 2026-12-03
 draft: false
 ---
 
@@ -111,7 +113,7 @@ Połowę zapłaconej składki zdrowotnej odliczasz od przychodu. Przy przychodzi
 
 ## Najem na ryczałcie – 8,5% i 12,5%
 
-Przychody z najmu, noclegów, wynajmu aut bez kierowcy i badań B+R są opodatkowane stawką **8,5% do 100 000 zł** i **12,5% od nadwyżki**. Przykład: najem w firmie z przychodem 150 000 zł rocznie, bez składek społecznych (ulga na start) – podstawa po odliczeniu połowy zdrowotnej to 145 017 zł, a ryczałt 8500 zł + 5627 zł = 14 127 zł.
+Przychody z najmu, noclegów, wynajmu aut bez kierowcy i badań B+R są opodatkowane stawką **8,5% do 100 000 zł** i **12,5% od nadwyżki** – a od 2027 r. przy najmie podmiotowi powiązanemu (np. własnej spółce) **15% od nadwyżki**. Przykład: najem w firmie z przychodem 150 000 zł rocznie, bez składek społecznych (ulga na start) – podstawa po odliczeniu połowy zdrowotnej to 145 017 zł, a ryczałt 8500 zł + 5627 zł = 14 127 zł.
 
 Prywatny najem (poza firmą) też rozlicza się wyłącznie ryczałtem 8,5/12,5%, ale bez składek ZUS – ten przypadek kalkulator traktuje jak działalność.
 
@@ -126,7 +128,7 @@ Na ryczałcie płacisz podatek od przychodu, ale niższą stawką. Na liniowym (
 | 36 000 zł (3000 zł/mies.) | 92 485 zł | 93 114 zł | **98 919 zł** |
 | 60 000 zł (5000 zł/mies.) | 68 485 zł | 74 267 zł | **80 135 zł** |
 
-Kwoty „na rękę” po kosztach, składkach i podatku. Skala liczona bez ulg (np. na dzieci) i bez wspólnego rozliczenia – z nimi wypada jeszcze lepiej. Na liniowym nie przysługuje kwota wolna, ale część składki zdrowotnej (do 14 100 zł rocznie w 2026 r.) zmniejsza dochód.
+Kwoty „na rękę” po kosztach, składkach i podatku. Skala liczona bez ulg (np. na dzieci) i bez wspólnego rozliczenia – z nimi wypada jeszcze lepiej. Na liniowym nie przysługuje kwota wolna, ale część składki zdrowotnej (do 14 100 zł w 2026 r., 15 100 zł w 2027 r.) zmniejsza dochód.
 
 Progi kosztów dla każdej stawki, przykłady zawodów, terminy zmiany formy na 2027 r. i nowy limit ryczałtu opisujemy w poradniku [Ryczałt czy podatek liniowy w 2027 roku](/poradniki/ryczalt-czy-liniowy/). Gdy firma rośnie i zatrudnia ludzi, alternatywą jest spółka na ryczałcie od dochodów spółek – porównasz ją w [kalkulatorze estońskiego CIT](/firma/estonski-cit/).
 

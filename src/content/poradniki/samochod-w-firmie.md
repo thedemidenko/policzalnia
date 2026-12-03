@@ -35,9 +35,11 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1263/ogl
   - nazwa: Interpretacja indywidualna dyrektora KIS 0115-KDIT3.4011.890.2025.1.DP – limit 100 000 zł także w umowach leasingu zawartych przed 2026 r.
     url: https://eureka.mf.gov.pl/
+  - nazwa: Ustawa z 5 listopada 2026 r. o zmianie ustaw o PIT, CIT i ryczałcie (Dz.U. 2026 poz. 1585)
+    url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-03
 draft: false
 ---
 
@@ -50,7 +52,7 @@ draft: false
 
 ## Jakie limity obowiązują dla samochodu w firmie w 2027 roku?
 
-Od 1 stycznia 2026 r. limit wartości samochodu osobowego zależy od napędu i emisji CO₂ zapisanej w centralnej ewidencji pojazdów (art. 23 ust. 1 pkt 4 i 47a ustawy o PIT). W 2027 r. limity się nie zmieniają:
+Od 1 stycznia 2026 r. limit wartości samochodu osobowego zależy od napędu i emisji CO₂ zapisanej w centralnej ewidencji pojazdów lub potwierdzonej m.in. świadectwem zgodności (art. 23 ust. 1 pkt 4 i 47a ustawy o PIT). W 2027 r. limity się nie zmieniają:
 
 | Samochód | Limit dla amortyzacji i leasingu |
 | --- | --- |

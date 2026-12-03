@@ -42,7 +42,7 @@ zrodla:
     url: https://pro.rp.pl/podatki/art45379451-dobre-dla-podatnikow-zmiany-w-skali-pit-zle-w-ryczalcie-sejm-uchwalil-nowelizacje
 autor: redakcja
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 
@@ -135,7 +135,7 @@ Przy takich kosztach ryczałt przegrywa wyraźnie, a skala wygrywa dzięki kwoci
 
 ## Co oznacza weto prezydenta dla wyboru na 2027 rok?
 
-5 listopada 2026 r. Sejm uchwalił pakiet zmian w PIT, CIT i ryczałcie, ale **27 listopada 2026 r. prezydent go zawetował**. W 2027 r. obowiązują więc obecne przepisy:
+5 listopada 2026 r. Sejm uchwalił pakiet zmian w PIT, CIT i ryczałcie, ale **27 listopada 2026 r. prezydent go zawetował**. Osobną, węższą ustawę z tego samego dnia (Dz.U. 2026 poz. 1585) podpisał – nie zmienia ona skali ani limitu ryczałtu. W 2027 r. zostają więc:
 
 | | Obowiązuje w 2027 r. (po wecie) | Zawetowana ustawa |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ Zmianę zgłaszasz we **wniosku o zmianę wpisu w CEIDG** (online albo w urzędz
 Składka zdrowotna często przesądza o wyniku:
 
 - **Ryczałt** – stała miesięczna kwota zależna od rocznego przychodu: w 2026 r. **498,35 zł** (do 60 000 zł), **830,58 zł** (do 300 000 zł) i **1495,04 zł** (powyżej 300 000 zł). Połowę zapłaconej składki odliczasz od przychodu. Kwoty na 2027 r. ZUS poda w styczniu, po ogłoszeniu przeciętnego wynagrodzenia przez GUS.
-- **Liniowy** – 4,9% dochodu, nie mniej niż minimalna kwota miesięczna. Zapłaconą składkę odliczasz od dochodu do limitu (14 100 zł w 2026 r.).
+- **Liniowy** – 4,9% dochodu, nie mniej niż minimalna kwota miesięczna. Zapłaconą składkę odliczasz od dochodu do limitu (14 100 zł w 2026 r., 15 100 zł w 2027 r.).
 - **Skala** – 9% dochodu, nie mniej niż minimalna kwota, bez odliczenia.
 
 Przy wysokich dochodach liniowy i ryczałt mają przewagę nad skalą właśnie dzięki niższej zdrowotnej. Przy niskich – skala wygrywa, bo minimalna zdrowotna na skali jest niższa niż najniższa kwota na ryczałcie, a do tego jest kwota wolna od podatku.

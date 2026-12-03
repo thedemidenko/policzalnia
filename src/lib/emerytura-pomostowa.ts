@@ -33,6 +33,7 @@ export function emeryturaPomostowa(x: DanePomostowej) {
     { ok: x.rokUrodzenia > 1948, opis: 'urodzenie po 31 grudnia 1948 r.' },
     { ok: x.szczegolne >= 15, opis: 'co najmniej 15 lat pracy w szczególnych warunkach lub o szczególnym charakterze' },
     { ok: x.wiek >= wiekMin, opis: `wiek co najmniej ${wiekMin} lat` },
+    { ok: x.wiek < koniec, opis: `wiek poniżej ${koniec} lat (później przysługuje zwykła emerytura)` },
     { ok: x.staz >= stazMin, opis: `staż co najmniej ${stazMin} lat (składkowy i nieskładkowy)` },
     { ok: x.po2008, opis: 'praca w szczególnych warunkach po 31 grudnia 2008 r.' },
   ];

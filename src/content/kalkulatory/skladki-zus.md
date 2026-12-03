@@ -3,7 +3,7 @@ slug: skladki-zus
 sekcja: firma
 title: Kalkulator składek ZUS 2026 i 2027 - ile zapłaci przedsiębiorca
 nazwa_krotka: Kalkulator składek ZUS
-meta_title: "Składki ZUS 2026 przedsiębiorcy - kalkulator | Policzalnia"
+meta_title: "Składki ZUS 2026 i 2027 przedsiębiorcy - kalkulator | Policzalnia"
 meta_description: "Policz składki ZUS i zdrowotną w JDG na 2026 i 2027 – ulga na start, preferencyjny, pełny ZUS, skala, liniowy, ryczałt, wakacje składkowe i rozpiska miesięcy."
 kalkulator: skladki-zus
 lead: Wybierz etap składek i formę opodatkowania, a kalkulator policzy składki społeczne, Fundusz Pracy i składkę zdrowotną w jednoosobowej działalności – miesiąc po miesiącu, z wakacjami składkowymi, progami ryczałtu i rocznym rozliczeniem zdrowotnej.
@@ -47,7 +47,7 @@ zrodla:
   - nazwa: ZUS – zwolnienie z opłacenia składek (wakacje składkowe)
     url: https://www.zus.pl/-/zwolnienie-z-op%C5%82acania-sk%C5%82adek-zus-wakacje-sk%C5%82adkowe
 autor: redakcja
-updated: 2026-11-27
+updated: 2026-12-03
 draft: false
 ---
 
@@ -144,7 +144,7 @@ Wakacje nie obejmują składki zdrowotnej. Jeśli płacisz od wyższej podstawy,
 ## Czy składki ZUS można odliczyć od podatku?
 
 - **Składki społeczne** odliczysz w całości – od dochodu (skala, liniowy), od przychodu (ryczałt) albo zaliczysz do kosztów.
-- **Zdrowotna na liniowym** – odliczysz od dochodu do limitu 14 100 zł w 2026 r.
+- **Zdrowotna na liniowym** – odliczysz od dochodu do limitu 14 100 zł w 2026 r. i 15 100 zł w 2027 r.
 - **Zdrowotna na ryczałcie** – odliczysz od przychodu 50% zapłaconej składki.
 - **Zdrowotna na skali** – nie odliczysz jej.
 
