@@ -118,4 +118,4 @@ Inaczej jest z **nadgodzinami w święto** – praca ponad normę w niedzielę l
 
 W 2027 r. **1 maja i 25 grudnia wypadają w sobotę** – każde z nich obniża wymiar czasu pracy o 8 godzin (art. 130 § 2), więc pracodawca musi dać za nie inny dzień wolny także tym, którzy w ogóle nie pracują w soboty.
 
-Grudzień 2027 r. to 168 godzin pracy, a Wigilia wypada w piątek. Pełny kalendarz świąt i wymiar czasu pracy w każdym miesiącu znajdziesz w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/), a pensję na rękę z dodatkami – w [kalkulatorze wynagrodzeń](/praca/kalkulator-wynagrodzen/).
+Grudzień 2027 r. to 168 godzin pracy, a Wigilia wypada w piątek. Pełny kalendarz świąt i wymiar czasu pracy w każdym miesiącu znajdziesz w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/), a pensję na rękę z dodatkami – w [kalkulatorze wynagrodzeń](/praca/kalkulator-wynagrodzen/). Wymiar godzin w każdym kwartale 2027 r. pokazujemy w poradniku [czas pracy](/poradniki/czas-pracy/).

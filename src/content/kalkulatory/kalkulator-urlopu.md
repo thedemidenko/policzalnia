@@ -107,7 +107,7 @@ Przepisy wprost tego nie regulują, więc w praktyce liczy się urlop **osobno d
 
 ## Ile dni urlopu przysługuje na żądanie?
 
-**4 dni w roku** – ale w ramach zwykłego urlopu, nie ponad niego. Pracodawca musi je dać w terminie, który wskażesz, jeśli zgłosisz żądanie najpóźniej w dniu rozpoczęcia urlopu (art. 167² Kodeksu pracy). Limit 4 dni dotyczy całego roku, nawet jeśli zmieniasz pracę.
+**4 dni w roku** – ale w ramach zwykłego urlopu, nie ponad niego. Pracodawca musi je dać w terminie, który wskażesz, jeśli zgłosisz żądanie najpóźniej w dniu rozpoczęcia urlopu (art. 167² Kodeksu pracy). Limit 4 dni dotyczy całego roku, nawet jeśli zmieniasz pracę. Jak i do której godziny zgłosić takie wolne i kiedy szef może odmówić, opisujemy w poradniku [urlop na żądanie](/poradniki/urlop-na-zadanie/).
 
 ## Do kiedy trzeba wykorzystać zaległy urlop?
 

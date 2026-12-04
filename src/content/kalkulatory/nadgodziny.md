@@ -107,4 +107,4 @@ W obu przypadkach dodatku 50% ani 100% już się nie wypłaca.
 - **48 godzin tygodniowo średnio** – czas pracy razem z nadgodzinami w okresie rozliczeniowym, co w praktyce daje najwyżej ok. 416 nadgodzin w roku.
 - **11 godzin odpoczynku na dobę** i **35 godzin w tygodniu** – nadgodziny nie mogą ich naruszać (poza akcjami ratowniczymi i usuwaniem awarii).
 
-Nadgodzin z powodu potrzeb pracodawcy nie wolno zlecać na stanowiskach z przekroczonymi normami szkodliwych czynników, kobietom w ciąży, a bez zgody – rodzicom dzieci do 8 lat.
+Nadgodzin z powodu potrzeb pracodawcy nie wolno zlecać na stanowiskach z przekroczonymi normami szkodliwych czynników, kobietom w ciąży, a bez zgody – rodzicom dzieci do 8 lat. Jak liczy się wymiar i okres rozliczeniowy, wyjaśniamy w poradniku [czas pracy](/poradniki/czas-pracy/).

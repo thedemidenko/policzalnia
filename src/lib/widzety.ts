@@ -5,6 +5,91 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // wymiar czasu pracy w okresie rozliczeniowym (art. 130 KP)
+  'czas-pracy': async () => {
+    const { wymiarOkresu } = await import('./czas-pracy');
+    return (el) => {
+      const rok = +(el.dataset.rok ?? 2027);
+      const MS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+      el.innerHTML = `<h3>Ile godzin masz do przepracowania w ${rok} roku?</h3>
+        <label>Okres rozliczeniowy<select data-i="n"><option value="1">1 miesiąc</option><option value="2">2 miesiące</option><option value="3">3 miesiące</option><option value="4">4 miesiące</option><option value="12">12 miesięcy</option></select></label>
+        <label>Od miesiąca<select data-i="m">${MS.map((m, k) => `<option value="${k + 1}">${m}</option>`).join('')}</select></label>
+        <label>Etat<select data-i="e"><option value="1">pełny</option><option value="0.875">7/8</option><option value="0.75">3/4</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select></label>
+        <label>Dni urlopu lub L4 w tym okresie <output data-o="u"></output><input type="range" min="0" max="40" step="1" value="0" data-i="u"></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const v = (k: string) => +el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const f = (n: number) => n.toLocaleString('pl-PL', { maximumFractionDigits: 2 });
+      const licz = () => {
+        const n = v('n'), x = wymiarOkresu(rok, v('m'), n, v('e'), v('u'));
+        o('u').textContent = `${v('u')} dni`;
+        const max = Math.max(...x.miesiace.map((m) => m.godzinyEtat), 1);
+        o('w').innerHTML = x.miesiace.map((m) => `<div class="ws-wiersz"><span class="ws-et">${m.nazwa}${m.rok !== rok ? ` ${m.rok}` : ''}</span><span class="ws-pasek"><i style="--w:${((m.godzinyEtat / max) * 100).toFixed(1)}%;--k:var(--w${m.godziny < 160 ? 1 : 0})"></i></span><b>${f(m.godzinyEtat)} h</b></div>`).join('');
+        o('werdykt').textContent = `Wymiar: ${f(x.godziny)} h${x.nieobecnosc ? `, do przepracowania ${f(x.doPracy)} h` : ''}`;
+        o('opis').textContent = `${f(x.godziny / 8)} dni po 8 h pełnego etatu w okresie ${n === 1 ? 'miesięcznym' : `${n}-miesięcznym`}.${x.nieobecnosc ? ` Urlop lub L4 obniża wymiar o ${f(x.nieobecnosc)} h (art. 130 § 3 KP).` : ''} Razem z nadgodzinami pełny etat może pracować w tym okresie najwyżej ok. ${f(Math.floor(x.limit48))} h (przeciętnie 48 h tygodniowo).`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // ile dni urlopu na żądanie zostało i ile godzin zabiorą z puli (art. 167², 154² KP)
+  'urlop-na-zadanie': async () => {
+    const { urlopNaZadanie } = await import('./urlop-na-zadanie');
+    return (el) => {
+      el.innerHTML = `<h3>Ile urlopu na żądanie ci zostało?</h3>
+        <label>Urlop w roku<select data-i="b"><option value="20">20 dni (staż poniżej 10 lat)</option><option value="26">26 dni (staż od 10 lat)</option></select></label>
+        <label>Etat<select data-i="e"><option value="1">pełny</option><option value="0.75">3/4</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select></label>
+        <label>Długość twojej zmiany <output data-o="z"></output><input type="range" min="2" max="12" step="1" value="8" data-i="z"></label>
+        <label>Wykorzystane dni urlopu w tym roku <output data-o="w"></output><input type="range" min="0" max="26" step="1" value="0" data-i="w"></label>
+        <label>W tym dni na żądanie <output data-o="u"></output><input type="range" min="0" max="4" step="1" value="0" data-i="u"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const v = (k: string) => +el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const d = (n: number) => `${n} ${n === 1 ? 'dzień' : 'dni'}`;
+      const licz = () => {
+        const u = Math.min(v('u'), v('w')), x = urlopNaZadanie({ baza: v('b'), etat: v('e'), zmiana: v('z'), wykorzystane: v('w'), uz: u });
+        o('z').textContent = `${v('z')} h`; o('w').textContent = d(v('w')); o('u').textContent = d(u);
+        o('werdykt').textContent = x.uzZostalo ? `Zostało ${d(x.uzZostalo)} na żądanie` : 'Nie masz już urlopu na żądanie w tym roku';
+        o('opis').textContent = `Pula urlopu: ${x.pulaDni} dni, czyli ${x.pulaGodz} h. Zostało ${x.zostaloGodz} h.${x.uzZostalo ? ` Każdy dzień na żądanie zabierze ${v('z')} h – łącznie ${x.godzinUz} h, tyle co ${x.dniKodeksowe.toLocaleString('pl-PL')} dnia po 8 h.` : ''}${x.ogranicza === 'pula' ? ' Ogranicza cię pula urlopu, a nie limit 4 dni.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // odzyskanie długu: odsetki, opłata sądowa, przedawnienie, komornik
+  'odzyskaj-dlug': async () => {
+    const { kosztyDlugu } = await import('./odzyskanie-dlugu');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Ile możesz odzyskać i ile to kosztuje?</h3>
+        <label>Kwota długu <output data-o="k"></output><input type="range" min="500" max="100000" step="500" value="5000" data-i="k"></label>
+        <label>Od terminu zwrotu minęło <output data-o="m"></output><input type="range" min="0" max="84" step="1" value="12" data-i="m"></label>
+        <label>Kto pożyczył<select data-i="r"><option value="ogolne">osoba prywatna (6 lat)</option><option value="firma">firma, np. faktura (3 lata)</option></select></label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const v = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const M = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const dt = (s: string) => `${+s.slice(8)} ${M[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+      const licz = () => {
+        const k = +v('k'), m = +v('m'), d = new Date(`${dzis}T12:00:00Z`);
+        d.setUTCMonth(d.getUTCMonth() - m);
+        const x = kosztyDlugu({ kwota: k, wymagalnosc: d.toISOString().slice(0, 10), dzis, rodzaj: v('r') as 'ogolne' | 'firma' });
+        o('k').textContent = zl(k); o('m').textContent = m === 0 ? 'termin dziś' : `${m} mies.`;
+        const w: [string, number, number][] = [['Dług', k, 0], ['Odsetki ustawowe do dziś', x.odsetki, 2], ['Opłata w e-sądzie (1/4)', x.epu, 1], ['Opłata od zwykłego pozwu', x.pozew, 1]];
+        const max = Math.max(...w.map((r) => r[1]), 1);
+        o('s').innerHTML = w.map(([t, val, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((val / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(val)}</b></div>`).join('');
+        o('werdykt').textContent = x.przedawnione ? `Dług prawdopodobnie się przedawnił (${dt(x.przedawnienie!)})` : `Możesz żądać ${zl(x.razem)} – masz czas do ${dt(x.przedawnienie!)}`;
+        o('opis').textContent = `Opłatę sądową odzyskasz od dłużnika, jeśli wygrasz. Komornik pobierze od dłużnika ${zl(x.komornik)} (10%, min. 200 zł przy zajęciu pensji lub konta), a 3% (${zl(x.komornikMiesiac)}), jeśli dłużnik zapłaci w miesiąc. Przedawnienie przerywa m.in. pozew i uznanie długu.${m > 36 ? ' Dług starszy niż 3 lata nie przejdzie przez e-sąd – zostaje zwykły pozew.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // nadpłata: krótszy okres czy niższa rata
   'okres-czy-rata': async () => {
     const { obliczNadplate, opisMiesiecy } = await import('./nadplata');

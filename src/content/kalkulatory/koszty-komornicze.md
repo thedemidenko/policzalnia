@@ -54,7 +54,7 @@ Kalkulator stosuje stawki, minima i maksimum z ustawy o kosztach komorniczych i 
 
 ## Ile bierze komornik od ściągniętego długu?
 
-Opłatę egzekucyjną ściąga się **od dłużnika** (art. 27 ustawy o kosztach komorniczych). Jej wysokość zależy od tego, jak dług został ściągnięty (art. 28):
+Opłatę egzekucyjną ściąga się **od dłużnika** (art. 27 ustawy o kosztach komorniczych). Jej wysokość zależy od tego, jak dług został ściągnięty (art. 28): Jak dojść do tego etapu, pokazujemy w poradniku [jak odzyskać dług](/poradniki/jak-odzyskac-dlug/).
 
 | Ściągnięta kwota | Wpłata w miesiąc (3%) | Pensja, konto (10%) | Ruchomości, inne (10%) |
 | --- | --- | --- | --- |

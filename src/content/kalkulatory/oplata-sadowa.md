@@ -87,7 +87,7 @@ Zanim złożysz pozew, sprawdź w [kalkulatorze przedawnienia](/firma/przedawnie
 
 ## Ile kosztuje e-sąd i postępowanie nakazowe?
 
-Pozew w **elektronicznym postępowaniu upominawczym** (e-sąd) i pozew spełniający warunki **postępowania nakazowego** (np. na podstawie weksla czy zaakceptowanego rachunku) kosztują **1/4 opłaty** (art. 19 ust. 2). To dobre rozwiązanie przy bezspornych długach. Jeśli jednak pozwany wniesie **zarzuty od nakazu zapłaty**, płaci 3/4 opłaty – konsument najwyżej 750 zł (art. 19 ust. 4) – a sprawa toczy się dalej w zwykłym trybie.
+Pozew w **elektronicznym postępowaniu upominawczym** (e-sąd) i pozew spełniający warunki **postępowania nakazowego** (np. na podstawie weksla czy zaakceptowanego rachunku) kosztują **1/4 opłaty** (art. 19 ust. 2). To dobre rozwiązanie przy bezspornych długach. Jeśli jednak pozwany wniesie **zarzuty od nakazu zapłaty**, płaci 3/4 opłaty – konsument najwyżej 750 zł (art. 19 ust. 4) – a sprawa toczy się dalej w zwykłym trybie. Którą drogę wybrać przy pożyczce dla znajomego, wyjaśniamy w poradniku [jak odzyskać dług](/poradniki/jak-odzyskac-dlug/).
 
 ## Ile kosztują inne pisma?
 

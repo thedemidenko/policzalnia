@@ -93,7 +93,7 @@ Najmniej godzin ma maj. Kalendarz świąt, długie weekendy z liczbą dni urlopu
 
 ## Jak liczy się wymiar czasu pracy?
 
-Według art. 130 Kodeksu pracy wymiar czasu pracy w okresie rozliczeniowym to:
+Według art. 130 Kodeksu pracy wymiar czasu pracy w okresie rozliczeniowym to: Okresy rozliczeniowe, systemy pracy, dobę pracowniczą i odpoczynek omawiamy w poradniku [czas pracy 2027](/poradniki/czas-pracy/).
 
 1. **40 godzin × liczba pełnych tygodni** plus **8 godzin × dni od poniedziałku do piątku**, które zostały do końca okresu,
 2. minus **8 godzin za każde święto** przypadające w innym dniu niż niedziela – także w sobotę.

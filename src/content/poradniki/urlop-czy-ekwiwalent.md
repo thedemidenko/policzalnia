@@ -178,7 +178,7 @@ Za każdy dzień opóźnienia należą się odsetki ustawowe za opóźnienie –
 
 ## Czy niewykorzystany urlop przepada?
 
-Nie z końcem roku. Urlop należy wykorzystać w roku, w którym pracownik nabył do niego prawo (art. 161), a jeśli to się nie uda – **najpóźniej do 30 września następnego roku** (art. 168). Po tym terminie urlop nie znika – pracodawca nadal musi go udzielić, a za niedopełnienie tego obowiązku grozi mu grzywna.
+Nie z końcem roku. Urlop należy wykorzystać w roku, w którym pracownik nabył do niego prawo (art. 161), a jeśli to się nie uda – **najpóźniej do 30 września następnego roku** (art. 168). Po tym terminie urlop nie znika – pracodawca nadal musi go udzielić, a za niedopełnienie tego obowiązku grozi mu grzywna. Osobne zasady mają 4 dni [urlopu na żądanie](/poradniki/urlop-na-zadanie/).
 
 Roszczenie o udzielenie urlopu **przedawnia się po 3 latach**. Dla bezpieczeństwa lepiej wykorzystywać zaległy urlop na bieżąco – zwłaszcza że przy odejściu z pracy ekwiwalent obejmuje tylko nieprzedawnione dni. Jak rozplanować urlop przy świętach w 2027 r., pokazujemy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
 
