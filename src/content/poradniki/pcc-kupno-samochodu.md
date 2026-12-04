@@ -115,4 +115,4 @@ Jeśli urząd uzna wartość za zaniżoną (art. 6 ust. 3–4):
 
 Sprzedający osoba prywatna **nie płaci PCC**. Podatek dochodowy (PIT) płaci tylko wtedy, gdy sprzedaje auto **przed upływem pół roku**, licząc od końca miesiąca, w którym je kupił – i ma na tym zysk. Później sprzedaż jest wolna od PIT.
 
-Auto w firmie rozlicza się inaczej – zasady VAT i kosztów opisujemy w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/), a ratę przy zakupie na raty policzysz w [kalkulatorze leasingu](/kredyty/leasing/) albo [kredytu gotówkowego](/kredyty/kredyt-gotowkowy/).
+Auto w firmie rozlicza się inaczej – zasady VAT i kosztów opisujemy w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/), a ratę przy zakupie na raty policzysz w [kalkulatorze leasingu](/kredyty/leasing/) albo [kredytu gotówkowego](/kredyty/kredyt-gotowkowy/). Co wychodzi taniej – leasing czy kredyt – porównujemy w poradniku [leasing czy kredyt na samochód](/poradniki/leasing-czy-kredyt/).

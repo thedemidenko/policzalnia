@@ -184,7 +184,7 @@ W leasingu konsumenckim płacisz raty z VAT i nie masz żadnych ulg. Przy **tym 
 - **wykupu** – część ceny spłacasz na końcu, więc rata jest niższa, ale odsetek więcej. Przy aucie za 150 000 zł brutto (10% wpłaty, 48 mies., 6,89%) kredyt bez balonu ma ratę 3225,86 zł, a leasing z 10% wykupu – 2953,55 zł, za to kosztuje łącznie o 1929 zł więcej,
 - **marży i prowizji** – sprawdź tabelę opłat, bo oferta nie zawsze zawiera ubezpieczenie, rejestrację czy GAP,
 - **własności** – w leasingu właścicielem do wykupu jest leasingodawca, który zwykle wymaga AC i serwisu w swojej sieci; przy kredycie auto jest twoje od początku,
-- **formalności** – leasingodawcy często mają uproszczoną ocenę klienta, ale też sprawdzają BIK.
+- **formalności** – leasingodawcy często mają uproszczoną ocenę klienta, ale też sprawdzają BIK. Pełne porównanie dla osoby prywatnej i firmy, z tabelami kosztów, znajdziesz w poradniku [leasing czy kredyt na samochód](/poradniki/leasing-czy-kredyt/).
 
 ## Leasing operacyjny czy finansowy?
 

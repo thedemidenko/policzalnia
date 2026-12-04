@@ -101,7 +101,7 @@ Ten sam laptop metodą degresywną: 5400 zł w 2027 r., 3960 zł w 2028 r. i 264
 
 ## Ile wynosi limit amortyzacji samochodu osobowego?
 
-Odpisy od samochodu osobowego są kosztem podatkowym tylko w części, która odpowiada wartości do limitu (art. 23 ust. 1 pkt 4). Akcyza zapłacona za auto sprowadzone z zagranicy to koszt związany z zakupem, który zwiększa wartość początkową (art. 22g ust. 3; przy imporcie spoza UE przepis wymienia ją wprost) – policzysz ją w [kalkulatorze akcyzy](/kredyty/akcyza-samochodu/).
+Odpisy od samochodu osobowego są kosztem podatkowym tylko w części, która odpowiada wartości do limitu (art. 23 ust. 1 pkt 4). Akcyza zapłacona za auto sprowadzone z zagranicy to koszt związany z zakupem, który zwiększa wartość początkową (art. 22g ust. 3; przy imporcie spoza UE przepis wymienia ją wprost) – policzysz ją w [kalkulatorze akcyzy](/kredyty/akcyza-samochodu/). Czy przy aucie lepiej amortyzować zakup na kredyt, czy wziąć leasing, sprawdzisz w poradniku [leasing czy kredyt na samochód](/poradniki/leasing-czy-kredyt/).
 
 | Samochód | Limit wartości |
 | --- | --- |

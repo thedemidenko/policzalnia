@@ -61,7 +61,7 @@ Ustawa o PIT przewiduje cztery ulgi, nazywane zerowym PIT. Każda zwalnia z poda
 | **Dla rodzin 4+** | rodzice co najmniej czworga dzieci | etat, zlecenie, działalność, zasiłek macierzyński |
 | **Dla seniorów** | kobiety 60+ i mężczyźni 65+, którzy nie pobierają emerytury | etat, zlecenie, działalność, zasiłek macierzyński |
 
-Działalność gospodarcza jest objęta ulgą, jeśli rozliczasz ją skalą, podatkiem liniowym, ryczałtem albo IP Box. Ulga nie obejmuje m.in. umowy o dzieło, najmu, emerytur, zasiłku chorobowego ani przychodów opodatkowanych ryczałtem w zleceniach do 200 zł.
+Działalność gospodarcza jest objęta ulgą, jeśli rozliczasz ją skalą, podatkiem liniowym, ryczałtem albo IP Box. Ulga nie obejmuje m.in. umowy o dzieło, najmu, emerytur, zasiłku chorobowego ani przychodów opodatkowanych ryczałtem w zleceniach do 200 zł. Dlatego student często dostaje więcej ze zlecenia niż z dzieła – porównanie w poradniku [kiedy można zawrzeć umowę o dzieło](/poradniki/umowa-o-dzielo-kiedy-mozna/).
 
 **Limit 85 528 zł jest wspólny** dla wszystkich czterech ulg – osoba, która spełnia warunki dwóch z nich (np. 25-letni rodzic czworga dzieci), i tak zwolni najwyżej 85 528 zł.
 

@@ -118,7 +118,7 @@ Kiedy co się opłaca:
 - **auto powyżej limitu** – leasing ma przewagę, bo limit nie obejmuje odsetek; przy zakupie część każdego odpisu przepada,
 - **ryczałt** – kosztów się nie odlicza, więc liczy się tylko cena finansowania i odliczony VAT; często tańszy jest zakup za gotówkę.
 
-Ratę leasingu, koszty podatkowe i realny koszt po podatkach policzysz w [kalkulatorze leasingu](/kredyty/leasing/), a plan odpisów przy zakupie – w [kalkulatorze amortyzacji](/firma/amortyzacja/).
+Ratę leasingu, koszty podatkowe i realny koszt po podatkach policzysz w [kalkulatorze leasingu](/kredyty/leasing/), a plan odpisów przy zakupie – w [kalkulatorze amortyzacji](/firma/amortyzacja/). Porównanie leasingu z kredytem na konkretnych kwotach pokazujemy w poradniku [leasing czy kredyt na samochód](/poradniki/leasing-czy-kredyt/).
 
 ## Elektryk czy spalinowy – co się bardziej opłaca w firmie?
 

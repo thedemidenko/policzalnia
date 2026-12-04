@@ -131,6 +131,6 @@ Ile realnie wynoszą składki przy różnych formach i czy warto opłacać choro
 
 Tak. Od **8 lipca 2026 r.** okręgowy inspektor pracy może wydać **decyzję stwierdzającą istnienie stosunku pracy**, jeśli współpraca w rzeczywistości ma cechy etatu. O tym, czy to etat, decyduje sposób wykonywania pracy, a nie nazwa umowy – według Kodeksu pracy stosunek pracy to praca wykonywana osobiście, pod kierownictwem, w miejscu i czasie wyznaczonym przez pracodawcę i za wynagrodzeniem. Od decyzji można odwołać się do sądu pracy.
 
-Sygnały ostrzegawcze to m.in. sztywne godziny pracy, podległość przełożonemu jak na etacie, brak możliwości pracy dla innych klientów, rozliczanie za czas obecności zamiast za efekty i te same obowiązki co przed przejściem. Bezpieczniej jest, gdy umowa opisuje usługi i rezultaty, a kontraktor sam organizuje swoją pracę.
+Sygnały ostrzegawcze to m.in. sztywne godziny pracy, podległość przełożonemu jak na etacie, brak możliwości pracy dla innych klientów, rozliczanie za czas obecności zamiast za efekty i te same obowiązki co przed przejściem. Bezpieczniej jest, gdy umowa opisuje usługi i rezultaty, a kontraktor sam organizuje swoją pracę. Te same uprawnienia PIP dotyczą zleceń – opisujemy je w poradniku [umowa zlecenie – jakie masz prawa](/poradniki/umowa-zlecenie-prawa/).
 
 Przed kredytem hipotecznym sprawdź, [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/) – zmiana formy pracy może ją czasowo obniżyć.

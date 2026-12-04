@@ -108,5 +108,5 @@ Zleceniodawca musi ewidencjonować godziny i wypłacać wynagrodzenie co najmnie
 - **Staż pracy** – od 2026 r. okresy zlecenia, za które płacone były składki emerytalna i rentowa, wliczają się do stażu pracy, np. do urlopu czy [dodatku stażowego](/praca/dodatek-stazowy/) (staż policzysz w [kalkulatorze stażu pracy](/praca/staz-pracy/)).
 - **Emerytura** – składki emerytalna i rentowa budują twoje konto w ZUS jak przy etacie.
 - **L4 i macierzyński** – tylko przy dobrowolnej składce chorobowej, po 90 dniach ubezpieczenia.
-- **Urlopu wypoczynkowego ani okresu wypowiedzenia z Kodeksu pracy zlecenie nie daje** – chyba że strony zapiszą je w umowie.
+- **Urlopu wypoczynkowego ani okresu wypowiedzenia z Kodeksu pracy zlecenie nie daje** – chyba że strony zapiszą je w umowie. Wszystkie prawa zleceniobiorcy zebraliśmy w poradniku [umowa zlecenie – jakie masz prawa](/poradniki/umowa-zlecenie-prawa/).
 - **Ochrona przed komornikiem** – stałe zlecenie, z którego się utrzymujesz, chroni się jak pensję: zostaje kwota wolna równa płacy minimalnej na rękę (art. 833 § 2¹ KPC). Policzysz to w [kalkulatorze potrąceń komorniczych](/praca/potracenia-z-wynagrodzenia/).

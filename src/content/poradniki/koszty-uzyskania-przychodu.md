@@ -87,7 +87,7 @@ Przykład: miesięczny bilet kolejowy kosztuje 380 zł – w roku 4560 zł. W PI
 **20% przychodu** (art. 22 ust. 9 pkt 4 i 6):
 
 - przy **zleceniu** – 20% od przychodu pomniejszonego o składki ZUS (emerytalną, rentową, chorobową),
-- przy **dziele** – 20% od całej kwoty (zwykle bez składek).
+- przy **dziele** – 20% od całej kwoty (zwykle bez składek). Kiedy w ogóle można zawrzeć taką umowę, wyjaśniamy w poradniku [kiedy można zawrzeć umowę o dzieło](/poradniki/umowa-o-dzielo-kiedy-mozna/).
 
 | Umowa na 3000 zł brutto | Składki ZUS | Koszty uzyskania |
 | --- | --- | --- |

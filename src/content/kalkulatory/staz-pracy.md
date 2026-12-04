@@ -76,7 +76,7 @@ Do końca 2025 r. stażem pracy były w praktyce tylko okresy zatrudnienia na um
 | Praca zarobkowa za granicą (nie na etacie) | udokumentowanie | umowy, zaświadczenia, tłumaczenia |
 | Członkostwo w rolniczej spółdzielni produkcyjnej lub kółek rolniczych | podleganie ubezpieczeniom | zaświadczenie ZUS |
 
-Nie wlicza się umowy o dzieło, działalności nierejestrowanej ani zwykłego zawieszenia działalności.
+Nie wlicza się umowy o dzieło, działalności nierejestrowanej ani zwykłego zawieszenia działalności. Co poza stażem daje zlecenie, opisujemy w poradniku [umowa zlecenie – jakie masz prawa](/poradniki/umowa-zlecenie-prawa/), a czym różni się od dzieła – w poradniku [kiedy można zawrzeć umowę o dzieło](/poradniki/umowa-o-dzielo-kiedy-mozna/).
 
 **Od kiedy?** Pracodawcy z sektora finansów publicznych (urzędy, szkoły, szpitale publiczne) stosują nowe zasady od **1 stycznia 2026 r.**, pozostali od **1 maja 2026 r.** Uprawnienia wynikające z dłuższego stażu przysługują od tych dat, a nie wstecz. Pracownik zatrudniony w tym dniu ma **24 miesiące**, żeby dostarczyć dokumenty – później pracodawca nie musi uwzględnić okresów, których nie udokumentowano.
 

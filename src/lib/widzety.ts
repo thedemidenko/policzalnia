@@ -5,6 +5,110 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // zlecenie: ile na rękę przy danej liczbie godzin i stawce (art. 8a ustawy o minimalnym wynagrodzeniu)
+  'zlecenie-godziny': async () => {
+    const { obliczZlecenie, stawkaGodzinowaMin } = await import('./zlecenie');
+    return (el) => {
+      const rok = +(el.dataset.rok ?? 2027), min = stawkaGodzinowaMin(rok);
+      el.innerHTML = `<h3>Ile dostaniesz na rękę ze zlecenia w ${rok} roku?</h3>
+        <label>Godziny w miesiącu <output data-o="g"></output><input type="range" min="10" max="220" step="5" value="160" data-i="g"></label>
+        <label>Stawka brutto za godzinę <output data-o="s"></output><input type="range" min="${min}" max="80" step="0.1" value="${min}" data-i="s"></label>
+        <label>Twoja sytuacja<select data-i="t"><option value="brak">zlecenie to jedyna praca</option><option value="etat">mam etat u innej firmy (min. płaca minimalna)</option><option value="student">uczeń lub student do 26 lat</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="c"> dobrowolne chorobowe (płatne L4)</label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const f = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const licz = () => {
+        const g = +q('g').value, s = +q('s').value, t = q('t').value as 'brak' | 'etat' | 'student';
+        const c = q('c'); c.disabled = t !== 'brak'; if (c.disabled) c.checked = false;
+        const x = obliczZlecenie({ rok, brutto: Math.round(g * s * 100) / 100, sytuacja: t, chorobowe: c.checked, godziny: g });
+        o('g').textContent = `${g} h`; o('s').textContent = `${f(s)} zł`;
+        const max = Math.max(x.kosztZleceniodawcy, 1);
+        o('w').innerHTML = ([['Koszt firmy', x.kosztZleceniodawcy, 3], ['Brutto', x.brutto, 0], ['Na rękę', x.netto, 2]] as [string, number, number][])
+          .map(([n, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Na rękę ${zl(x.netto)} – ${f(x.netto / g)} zł za godzinę`;
+        o('opis').textContent = `Składki ZUS ${zl(x.spoleczne)}, zdrowotna ${zl(x.zdrowotna)}, zaliczka na PIT ${zl(x.podatek)} (bez PIT-2). Stawka nie może być niższa niż ${f(min)} zł brutto za godzinę – niższa w umowie nie wiąże, a różnicę można odzyskać.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // dzieło czy zlecenie: test cech dzieła (kryteria z orzecznictwa SN zebrane przez ZUS) + ile kosztuje przekwalifikowanie
+  'dzielo-czy-zlecenie': async () => {
+    const { obliczZlecenie } = await import('./zlecenie');
+    const { obliczDzielo } = await import('./dzielo');
+    return (el) => {
+      const P = [
+        'Umowa opisuje konkretny rezultat, który można odebrać (projekt, tekst, mebel, naprawione urządzenie)',
+        'Da się sprawdzić, czy rezultat ma wady, i go reklamować',
+        'Rezultat jest indywidualny – nie taki sam jak dziesiątki innych',
+        'Płacą za rezultat, a nie za godziny ani stałą kwotę co miesiąc',
+        'To praca jednorazowa, a nie te same czynności co tydzień',
+      ];
+      el.innerHTML = `<h3>Dzieło czy zlecenie – co wyjdzie przy kontroli ZUS?</h3>
+        ${P.map((p, i) => `<label class="przelacznik"><input type="checkbox" data-p="${i}" checked> ${p}</label>`).join('')}
+        <label>Wynagrodzenie brutto z umowy <output data-o="k"></output><input type="range" min="500" max="20000" step="100" value="3000" data-i="k"></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const nie = [...el.querySelectorAll<HTMLInputElement>('[data-p]')].filter((c) => !c.checked).length;
+        const k = +el.querySelector<HTMLInputElement>('[data-i="k"]')!.value;
+        const d = obliczDzielo({ brutto: k }), z = obliczZlecenie({ rok: 2027, brutto: k, sytuacja: 'brak' });
+        const skladki = Math.round((z.spoleczne + z.zdrowotna + z.skladkiZleceniodawcy) * 100) / 100;
+        o('k').textContent = zl(k);
+        const max = Math.max(d.netto, 1);
+        o('w').innerHTML = ([['Na rękę z dzieła', d.netto, 2], ['Na rękę ze zlecenia', z.netto, 0], ['Składki do dopłaty', skladki, 3]] as [string, number, number][])
+          .map(([n, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = nie === 0 ? 'Wygląda na dzieło' : nie === 1 ? 'Ryzyko – jedna cecha nie pasuje do dzieła' : 'To raczej zlecenie, nie dzieło';
+        o('opis').textContent = `Jeśli ZUS uzna tę umowę za zlecenie, zamawiający dopłaci ok. ${zl(skladki)} składek (przy zleceniu jako jedynej pracy) plus odsetki, a ZUS może doliczyć opłatę do 100% nieopłaconych składek. Składki przedawniają się po 5 latach.${nie ? ' Brak rezultatu, powtarzalność i stała miesięczna kwota to sygnały, na które ZUS patrzy najpierw.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // leasing czy kredyt na samochód – koszt po VAT i podatku (leasing-czy-kredyt.ts)
+  'leasing-czy-kredyt': async () => {
+    const { leasingCzyKredyt } = await import('./leasing-czy-kredyt');
+    return (el) => {
+      el.innerHTML = `<h3>Leasing czy kredyt – co wyjdzie taniej?</h3>
+        <label>Kto kupuje<select data-i="kto"><option value="prywatnie">osoba prywatna</option><option value="firma">firma (czynny VAT, auto też prywatnie)</option></select></label>
+        <label data-f>Podatek w firmie<select data-i="p"><option value="skala12">skala 12%</option><option value="skala32">skala 32%</option><option value="liniowy" selected>liniowy 19%</option><option value="ryczalt">ryczałt</option></select></label>
+        <label>Cena auta brutto <output data-o="c"></output><input type="range" min="40000" max="300000" step="5000" value="150000" data-i="c"></label>
+        <label>Wpłata własna <output data-o="w"></output><input type="range" min="0" max="40" step="5" value="10" data-i="w"></label>
+        <label>Okres<select data-i="n"><option value="24">24 mies.</option><option value="36">36 mies.</option><option value="48" selected>48 mies.</option><option value="60">60 mies.</option></select></label>
+        <label>Oprocentowanie leasingu <output data-o="sl"></output><input type="range" min="3" max="15" step="0.1" value="6.9" data-i="sl"></label>
+        <label>Oprocentowanie kredytu <output data-o="sk"></output><input type="range" min="3" max="15" step="0.1" value="8.5" data-i="sk"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pr = (n: number) => `${n.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
+      const licz = () => {
+        const kto = q('kto').value as 'prywatnie' | 'firma', firma = kto === 'firma';
+        el.querySelector<HTMLElement>('[data-f]')!.style.display = firma ? '' : 'none';
+        const x = leasingCzyKredyt({ kto, cenaBrutto: +q('c').value, wplata: +q('w').value, okres: +q('n').value, wykup: 1, stopaLeasing: +q('sl').value, stopaKredyt: +q('sk').value, podatek: q('p').value as 'liniowy', vatowiec: true });
+        o('c').textContent = zl(+q('c').value); o('w').textContent = `${q('w').value}%`; o('sl').textContent = pr(+q('sl').value); o('sk').textContent = pr(+q('sk').value);
+        const max = Math.max(x.leasing.wydatek, x.kredyt.wydatek, 1);
+        const wiersz = (n: string, v: number, k: number) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`;
+        o('b').innerHTML = firma
+          ? wiersz('Leasing – wpłaty', x.leasing.wydatek, 0) + wiersz('Leasing po VAT i PIT', x.leasing.koszt, 2) + wiersz('Kredyt – wpłaty', x.kredyt.wydatek, 1) + wiersz('Kredyt po VAT i PIT', x.kredyt.koszt, 3)
+          : wiersz('Leasing konsumencki', x.leasing.wydatek, 0) + wiersz('Kredyt', x.kredyt.wydatek, 1);
+        const r = Math.abs(x.roznica);
+        o('werdykt').textContent = x.tanszy === 'remis' ? 'Wychodzi tyle samo' : `Taniej wychodzi ${x.tanszy} – o ${zl(r)}`;
+        o('opis').textContent = firma
+          ? `Rata leasingu ${zl(x.leasing.rata)} brutto, kredytu ${zl(x.kredyt.rata)}. W czasie spłaty leasing obniży podatek o ${zl(x.leasing.tarczaWOkresie)}, a kredyt o ${zl(x.kredyt.tarczaWOkresie)} – resztę kosztów kredytu rozliczysz w amortyzacji do 5 lat. Wykup 1%, auto spalinowe, limit 100 000 zł.`
+          : `Rata leasingu ${zl(x.leasing.rata)} (wykup 1% na końcu), kredytu ${zl(x.kredyt.rata)}. Osoba prywatna nie odlicza VAT ani kosztów, więc decyduje tylko oprocentowanie i opłaty – porównaj RRSO i sumę wszystkich wpłat z oferty.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // wymiar czasu pracy w okresie rozliczeniowym (art. 130 KP)
   'czas-pracy': async () => {
     const { wymiarOkresu } = await import('./czas-pracy');

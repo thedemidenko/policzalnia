@@ -94,4 +94,4 @@ Koszty autorskie 50% stosuje się do wynagrodzenia za **przeniesienie praw autor
 | Ulga dla młodych | nie | tak |
 | Płaca minimalna za godzinę | nie dotyczy | 31,40 zł w 2026 r., 32,30 zł w 2027 r. |
 
-O tym, jaka to umowa, decyduje jej treść i sposób wykonywania, a nie nazwa. ZUS może uznać „dzieło” za zlecenie, jeśli w praktyce chodziło o powtarzalne czynności bez konkretnego rezultatu – i naliczyć zaległe składki.
+O tym, jaka to umowa, decyduje jej treść i sposób wykonywania, a nie nazwa. ZUS może uznać „dzieło” za zlecenie, jeśli w praktyce chodziło o powtarzalne czynności bez konkretnego rezultatu – i naliczyć zaległe składki. Przykłady prac, które sądy uznają albo nie uznają za dzieło, zebraliśmy w poradniku [kiedy można zawrzeć umowę o dzieło](/poradniki/umowa-o-dzielo-kiedy-mozna/).
