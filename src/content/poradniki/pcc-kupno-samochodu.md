@@ -2,13 +2,13 @@
 slug: pcc-kupno-samochodu
 title: Podatek od kupna samochodu 2027 - PCC-3, 2% od wartości i kiedy nie trzeba płacić
 meta_title: "Podatek od kupna samochodu - kiedy PCC 2%? | Policzalnia"
-meta_description: "PCC przy kupnie auta - 2% wartości rynkowej, PCC-3 w 14 dni. Bez podatku przy zakupie od firmy, za granicą i do 1000 zł. Wartość rynkowa, wezwanie urzędu, kary."
-lead: Kto kupuje samochód od osoby prywatnej, płaci 2% podatku od czynności cywilnoprawnych od jego wartości rynkowej – i musi złożyć deklarację PCC-3 w ciągu 14 dni od podpisania umowy. Przy aucie za 30 000 zł to 600 zł. Podatku nie ma przy zakupie od firmy (z fakturą VAT, VAT marża albo od firmy zwolnionej z VAT), przy umowie zawartej za granicą i gdy auto jest warte do 1000 zł. Wyjaśniamy, jak ustalić wartość rynkową, co zrobić przy zaniżonej cenie, jak złożyć PCC-3 i co grozi za spóźnienie.
+meta_description: "PCC przy kupnie auta - 2% wartości rynkowej, PCC-3 w 14 dni. Bez podatku przy zakupie od firmy, za granicą i do 3000 zł. Wartość rynkowa, wezwanie urzędu, kary."
+lead: Kto kupuje samochód od osoby prywatnej, płaci 2% podatku od czynności cywilnoprawnych od jego wartości rynkowej – i musi złożyć deklarację PCC-3 w ciągu 14 dni od podpisania umowy. Przy aucie za 30 000 zł to 600 zł. Podatku nie ma przy zakupie od firmy (z fakturą VAT, VAT marża albo od firmy zwolnionej z VAT), przy umowie zawartej za granicą i gdy auto jest warte do 3000 zł. Wyjaśniamy, jak ustalić wartość rynkową, co zrobić przy zaniżonej cenie, jak złożyć PCC-3 i co grozi za spóźnienie.
 sekcja: firma
 w_skrocie:
   - "PCC przy kupnie auta od osoby prywatnej: <b>2% wartości rynkowej</b> – płaci <b>kupujący</b>. Przy aucie za 30 000 zł to 600 zł."
   - "Deklaracja <b>PCC-3</b> i zapłata – w <b>14 dni</b> od umowy (termin przesuwa się na dzień roboczy). Można je złożyć przez internet."
-  - "<b>Bez PCC</b>: zakup od firmy (faktura VAT, VAT marża, firma zwolniona z VAT), umowa zawarta za granicą na auto za granicą, auto warte do 1000 zł."
+  - "<b>Bez PCC</b>: zakup od firmy (faktura VAT, VAT marża, firma zwolniona z VAT), umowa zawarta za granicą na auto za granicą, auto warte do 3000 zł (od 3 listopada 2026 r., wcześniej 1000 zł)."
   - "Podstawą jest <b>wartość rynkowa</b>, nie zawsze cena z umowy. Przy zaniżonej kwocie urząd wzywa do jej podwyższenia, a gdy biegły wyceni auto o ponad 33% drożej – płacisz też za opinię."
   - "Auto od rodziców w darowiźnie to nie PCC, tylko podatek od darowizn – w najbliższej rodzinie zwolniony po zgłoszeniu SD-Z2."
 kalkulatory: [podatek-od-spadku-i-darowizny, leasing, kredyt-gotowkowy]
@@ -31,18 +31,20 @@ faq:
 zrodla:
   - nazwa: Ustawa o podatku od czynności cywilnoprawnych – art. 1, 2, 4, 6, 7, 9, 10 (tekst jednolity Dz.U. 2026 poz. 191)
     url: https://eli.gov.pl/eli/DU/2026/191/ogl
+  - nazwa: Ustawa z 18 września 2026 r. o zmianie ustawy o podatkach i opłatach lokalnych, ustawy o PIT oraz ustawy o PCC – art. 3, 10, 11 (Dz.U. 2026 poz. 1354)
+    url: https://eli.gov.pl/eli/DU/2026/1354/ogl
   - nazwa: Ordynacja podatkowa – art. 12 § 5 (termin w dzień wolny), art. 63 (zaokrąglenia), tekst jednolity Dz.U. 2026 poz. 622
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-04
 draft: false
 ---
 
 ```liczby
 2% | wartości rynkowej auta
 14 | dni na PCC-3 i zapłatę
-1000 zł | do tej wartości – bez podatku
+3000 zł | do tej wartości – bez podatku
 600 zł | PCC przy aucie za 30 000 zł
 ```
 
@@ -54,7 +56,7 @@ PCC płacisz, gdy:
 
 - kupujesz auto **od osoby prywatnej** na umowę kupna-sprzedaży,
 - umowa jest zawarta **w Polsce** (albo auto jest w Polsce),
-- wartość auta przekracza **1000 zł**.
+- wartość auta przekracza **3000 zł** (przy umowach do 2 listopada 2026 r. – 1000 zł).
 
 Przy **zamianie** aut płaci się 2% od wartości droższego z nich (płacą obie strony solidarnie), a przy kupnie **udziału** w samochodzie (np. połowy od współwłaściciela) – 2% od wartości udziału.
 
@@ -64,7 +66,7 @@ Przy **zamianie** aut płaci się 2% od wartości droższego z nich (płacą obi
 
 | Wartość auta | PCC |
 | --- | --- |
-| 1000 zł | 0 zł – zwolnienie |
+| 3000 zł | 0 zł – zwolnienie |
 | 8000 zł | 160 zł |
 | 15 000 zł | 300 zł |
 | 30 000 zł | 600 zł |
@@ -83,7 +85,7 @@ nazwa: pcc-auto
 
 - **Zakup od firmy** – gdy sprzedaż jest opodatkowana **VAT** (faktura VAT albo **VAT marża** z komisu lub salonu) albo sprzedawca jest **zwolniony z VAT** – PCC nie ma (art. 2 pkt 4).
 - **Auto kupione za granicą** – umowa zawarta za granicą na samochód, który był za granicą, nie podlega polskiemu PCC (art. 1 ust. 4) – zapłacisz za to akcyzę, którą policzy [kalkulator akcyzy](/kredyty/akcyza-samochodu/). PCC płaci się, gdy umowę podpisano w Polsce. Przy imporcie dochodzą jednak inne opłaty, np. akcyza.
-- **Wartość do 1000 zł** – sprzedaż rzeczy ruchomej o wartości nieprzekraczającej 1000 zł jest zwolniona (art. 9 pkt 6).
+- **Wartość do 3000 zł** – sprzedaż rzeczy ruchomej o wartości nieprzekraczającej 3000 zł jest zwolniona (art. 9 pkt 6). Próg podniesiono z 1000 zł ustawą z 18 września 2026 r. – nowa kwota dotyczy umów zawartych od 3 listopada 2026 r.
 - **Darowizna** – auto otrzymane od rodziców czy rodzeństwa nie jest sprzedażą. Płaci się podatek od darowizn, a najbliższa rodzina jest z niego zwolniona po zgłoszeniu darowizny na SD-Z2 w ciągu 6 miesięcy; więcej w poradniku [darowizna od rodziców](/poradniki/darowizna-od-rodzicow/) i w [kalkulatorze podatku od spadku i darowizny](/firma/podatek-od-spadku-i-darowizny/).
 
 Uwaga: zakup **od członka rodziny** za pieniądze to zwykła sprzedaż – PCC trzeba zapłacić. PCC od innych umów – pożyczki, zamiany czy zniesienia współwłasności – policzysz w [kalkulatorze PCC](/firma/pcc/).

@@ -2,7 +2,7 @@
 // art. 1 (co podlega, ust. 4 – rzeczy za granicą), art. 2 pkt 4 (sprzedaż z VAT – bez PCC), art. 3 (obowiązek podatkowy),
 // art. 4 (kto płaci), art. 6 (podstawa: wartość rynkowa; zamiana lokali – różnica; zniesienie współwłasności – nadwyżka ponad
 // udział; dożywocie – wartość nieruchomości; pożyczka – kwota; hipoteka – kwota wierzytelności), art. 7 (stawki),
-// art. 9 (zwolnienia: pkt 5 zamiana mieszkań w I grupie, pkt 6 ruchomości do 1000 zł, pkt 10 pożyczki, pkt 17 pierwsze
+// art. 9 (zwolnienia: pkt 5 zamiana mieszkań w I grupie, pkt 6 ruchomości do 3000 zł – od 3.11.2026, wcześniej 1000 zł, pkt 10 pożyczki, pkt 17 pierwsze
 // mieszkanie), art. 10 (PCC-3 w 14 dni; notariusz – płatnik). Zaokrąglenia do pełnych złotych – art. 63 § 1 Ordynacji.
 // Pożyczki w rodzinie: ustawa o podatku od spadków i darowizn art. 4a (najbliższa rodzina), art. 9 ust. 1 pkt 1 (36 120 zł).
 import { dodajDni, terminRoboczy } from './kalendarz';
@@ -66,7 +66,7 @@ export function obliczPcc(x: DanePcc): WynikPcc {
       stawka = stawkaPrzedmiotu;
       if (x.zVat) zwolnienie = 'Sprzedaż od firmy opodatkowana VAT (lub z niego zwolniona) nie podlega PCC (art. 2 pkt 4).';
       else if (x.zagranica && p !== 'nieruchomosc') zwolnienie = 'Rzecz za granicą i umowa zawarta za granicą – poza PCC (art. 1 ust. 4).';
-      else if (p === 'ruchomosc' && podstawa <= 1000) zwolnienie = 'Sprzedaż rzeczy ruchomej o wartości do 1000 zł jest zwolniona (art. 9 pkt 6).';
+      else if (p === 'ruchomosc' && podstawa <= (x.data && x.data < '2026-11-03' ? 1000 : 3000)) zwolnienie = x.data && x.data < '2026-11-03' ? 'Sprzedaż rzeczy ruchomej o wartości do 1000 zł jest zwolniona (art. 9 pkt 6, przepis sprzed 3 listopada 2026 r.).' : 'Sprzedaż rzeczy ruchomej o wartości do 3000 zł jest zwolniona (art. 9 pkt 6).';
       else if (p === 'nieruchomosc' && x.pierwsze) zwolnienie = 'Pierwsze mieszkanie lub dom – zwolnienie (art. 9 pkt 17), jeśli żaden kupujący nie miał wcześniej takiego prawa ani udziału.';
       break;
     case 'pozyczka': {

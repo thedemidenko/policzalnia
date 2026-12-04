@@ -40,7 +40,7 @@ zrodla:
   - nazwa: Ordynacja podatkowa – art. 12 § 5 (termin w dzień wolny), art. 63 § 1 (zaokrąglenia), tekst jednolity Dz.U. 2026 poz. 622
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
-updated: 2026-12-02
+updated: 2026-12-04
 draft: false
 ---
 
@@ -90,7 +90,7 @@ Najważniejsze zwolnienia i wyłączenia:
 
 - **zakup od firmy**, która sprzedaje z VAT albo jest z niego zwolniona – np. auto z salonu czy komisu na fakturę, mieszkanie od dewelopera (art. 2 pkt 4),
 - **rzecz za granicą**, gdy umowę zawarto za granicą – np. auto kupione w Niemczech na niemieckiej umowie (art. 1 ust. 4); przy rejestracji w Polsce zapłacisz za to [akcyzę](/kredyty/akcyza-samochodu/),
-- **rzecz ruchoma do 1000 zł** (art. 9 pkt 6),
+- **rzecz ruchoma do 3000 zł** (art. 9 pkt 6; do 2 listopada 2026 r. – do 1000 zł),
 - **pierwsze mieszkanie lub dom** na rynku wtórnym (art. 9 pkt 17) – szczegóły przy [kalkulatorze kosztów zakupu mieszkania](/kredyty/koszty-zakupu-mieszkania/),
 - **zamiana mieszkań lub domów w I grupie podatkowej** – np. między rodzicami a dziećmi (art. 9 pkt 5),
 - **pożyczki w rodzinie i do 1000 zł** – zob. niżej,

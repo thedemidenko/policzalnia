@@ -15,8 +15,10 @@ describe('sprzedaż', () => {
     expect(w.deklaracja).toBe(true);
     expect(w.termin).toBe('2027-03-15');
   });
-  it('rzecz do 1000 zł, od firmy z VAT, auto kupione za granicą – 0 zł', () => {
-    expect(obliczPcc({ czynnosc: 'sprzedaz', przedmiot: 'ruchomosc', wartosc: 1000 }).podatek).toBe(0);
+  it('rzecz do 3000 zł, od firmy z VAT, auto kupione za granicą – 0 zł', () => {
+    expect(obliczPcc({ czynnosc: 'sprzedaz', przedmiot: 'ruchomosc', wartosc: 3000 }).podatek).toBe(0);
+    expect(obliczPcc({ czynnosc: 'sprzedaz', przedmiot: 'ruchomosc', wartosc: 3001 }).podatek).toBe(60);
+    expect(obliczPcc({ czynnosc: 'sprzedaz', przedmiot: 'ruchomosc', wartosc: 2000, data: '2026-10-01' }).podatek).toBe(40);
     expect(obliczPcc({ czynnosc: 'sprzedaz', przedmiot: 'ruchomosc', wartosc: 50000, zVat: true }).podatek).toBe(0);
     expect(obliczPcc({ czynnosc: 'sprzedaz', przedmiot: 'ruchomosc', wartosc: 50000, zagranica: true }).podatek).toBe(0);
   });

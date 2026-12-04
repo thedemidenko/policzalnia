@@ -7,8 +7,11 @@ describe('PCC przy kupnie auta', () => {
     expect(pccAuto({ wartosc: 18725.6, sprzedawca: 'osoba' }).podatek).toBe(375);
   });
   it('zwolnienia i wyłączenia', () => {
-    expect(pccAuto({ wartosc: 1000, sprzedawca: 'osoba' }).powod).toBe('zwolnienie');
-    expect(pccAuto({ wartosc: 1001, sprzedawca: 'osoba' }).podatek).toBe(20);
+    expect(pccAuto({ wartosc: 3000, sprzedawca: 'osoba' }).powod).toBe('zwolnienie');
+    expect(pccAuto({ wartosc: 3001, sprzedawca: 'osoba' }).podatek).toBe(60);
+    // umowa sprzed 3.11.2026 – próg 1000 zł
+    expect(pccAuto({ wartosc: 1001, sprzedawca: 'osoba', data: '2026-10-30' }).podatek).toBe(20);
+    expect(pccAuto({ wartosc: 1001, sprzedawca: 'osoba', data: '2026-11-03' }).powod).toBe('zwolnienie');
     expect(pccAuto({ wartosc: 50000, sprzedawca: 'firma' }).podatek).toBe(0);
     expect(pccAuto({ wartosc: 50000, sprzedawca: 'osoba', zagranica: true }).powod).toBe('zagranica');
   });
