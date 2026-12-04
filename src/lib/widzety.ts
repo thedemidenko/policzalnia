@@ -5,6 +5,35 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // kiedy przejść na emeryturę: ile daje każdy dodatkowy miesiąc pracy (art. 25–26 ustawy o emeryturach z FUS)
+  'kiedy-emerytura': async () => {
+    const { kiedyEmerytura } = await import('./kiedy-emerytura');
+    const { MINIMALNA } = await import('./emerytura');
+    return (el) => {
+      el.innerHTML = `<h3>Ile zyskasz, przechodząc na emeryturę później?</h3>
+        <label>Kapitał w ZUS (konto + subkonto + kapitał początkowy) <output data-o="k"></output><input type="range" min="100000" max="1500000" step="10000" value="500000" data-i="k"></label>
+        <label>Wiek, w którym możesz przejść na emeryturę<select data-i="w"><option value="60">60 lat (kobieta)</option><option value="65" selected>65 lat (mężczyzna)</option></select></label>
+        <label>Pensja brutto, jeśli pracujesz dalej <output data-o="p"></output><input type="range" min="0" max="20000" step="250" value="7000" data-i="p"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const et = (m: number) => (m === 0 ? 'Od razu' : m < 12 ? `+${m} mies.` : m === 12 ? '+1 rok' : `+${m / 12} lata`);
+      const licz = () => {
+        const kapital = +q('k').value, wiek = +q('w').value, pensja = +q('p').value;
+        o('k').textContent = zl(kapital); o('p').textContent = pensja ? zl(pensja) : 'bez dalszej pracy';
+        const x = kiedyEmerytura({ kapital, wiek, pensja });
+        const max = Math.max(...x.map((v) => v.brutto), 1);
+        o('b').innerHTML = x.map((v, i) => `<div class="ws-wiersz"><span class="ws-et">${et(v.miesiace)}</span><span class="ws-pasek"><i style="--w:${((v.brutto / max) * 100).toFixed(1)}%;--k:var(--w${i})"></i></span><b>${zl(v.brutto)}</b></div>`).join('');
+        const rok = x.find((v) => v.miesiace === 12)!;
+        o('werdykt').textContent = `Rok dłużej: +${zl(rok.brutto - x[0].brutto)} brutto miesięcznie (+${rok.wzrost.toLocaleString('pl-PL')}%)`;
+        o('opis').textContent = `Od razu ${zl(x[0].brutto)} brutto, czyli ok. ${zl(x[0].netto)} na rękę. Dzielnik z tablicy GUS: ${x[0].dzielnik.toLocaleString('pl-PL')} mies. w wieku ${wiek} lat, ${rok.dzielnik.toLocaleString('pl-PL')} mies. rok później. Kwoty w dzisiejszych złotych, bez waloryzacji – w praktyce waloryzacja składek dokłada jeszcze więcej.${x[0].brutto < MINIMALNA ? ` Wyliczona kwota jest niższa niż najniższa emerytura (${zl(MINIMALNA)}) – przy stażu 20 lat (kobiety) lub 25 lat (mężczyźni) ZUS dopłaci do minimum.` : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zakup mieszkania: ile własnej gotówki i na którym etapie (gotowka-zakup.ts)
   'gotowka-zakup': async () => {
     const { gotowkaNaZakup } = await import('./gotowka-zakup');

@@ -82,7 +82,7 @@ Do limitu liczy się przychód z pracy podlegającej ubezpieczeniom społecznym 
 
 Tak – jeśli chcesz pobierać emeryturę. ZUS **zawiesza emeryturę bez względu na wiek i zarobki**, jeśli praca trwa dalej u pracodawcy, u którego była wykonywana bezpośrednio przed dniem nabycia prawa do emerytury, bez rozwiązania umowy (art. 103a ustawy o emeryturach z FUS).
 
-Wystarczy jednak rozwiązać umowę i podpisać nową – także z tym samym pracodawcą, nawet od następnego dnia. Nie dotyczy to umów zlecenia ani działalności – tylko stosunku pracy. Przy rozwiązaniu umowy w związku z przejściem na emeryturę pracodawca wypłaca odprawę – ile wynosi i kiedy przysługuje, wyjaśniamy w poradniku [odprawa emerytalna](/poradniki/odprawa-emerytalna/). Tak samo jest przy [emeryturze pomostowej](/praca/emerytura-pomostowa/), którą dodatkowo zawiesza praca w szczególnych warunkach – także na zleceniu.
+Wystarczy jednak rozwiązać umowę i podpisać nową – także z tym samym pracodawcą, nawet od następnego dnia. Nie dotyczy to umów zlecenia ani działalności – tylko stosunku pracy. Przy rozwiązaniu umowy w związku z przejściem na emeryturę pracodawca wypłaca odprawę – ile wynosi i kiedy przysługuje, wyjaśniamy w poradniku [odprawa emerytalna](/poradniki/odprawa-emerytalna/). Tak samo jest przy [emeryturze pomostowej](/praca/emerytura-pomostowa/), którą dodatkowo zawiesza praca w szczególnych warunkach – także na zleceniu. Datę rozwiązania umowy warto zgrać z miesiącem wniosku – jak go wybrać, piszemy w poradniku [kiedy przejść na emeryturę](/poradniki/kiedy-przejsc-na-emeryture/).
 
 ```widzet
 nazwa: praca-na-emeryturze

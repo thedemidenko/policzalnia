@@ -77,7 +77,7 @@ Przykładowe emerytury przy wskaźniku 103,48%:
 | 4000 zł | 4139,20 zł | 139,20 zł | 3569,67 zł |
 | 5000 zł | 5174,00 zł | 174,00 zł | 4387,34 zł |
 
-Tym samym wskaźnikiem waloryzuje się renty z tytułu niezdolności do pracy i [emerytury pomostowe](/praca/emerytura-pomostowa/).
+Tym samym wskaźnikiem waloryzuje się renty z tytułu niezdolności do pracy i [emerytury pomostowe](/praca/emerytura-pomostowa/). To co innego niż waloryzacja składek na koncie w ZUS przed przejściem na emeryturę – ta odbywa się 1 czerwca i co kwartał, a jej wpływ opisujemy w poradniku [kiedy przejść na emeryturę](/poradniki/kiedy-przejsc-na-emeryture/).
 
 ## Ile wyniesie 13. emerytura w 2027 roku?
 

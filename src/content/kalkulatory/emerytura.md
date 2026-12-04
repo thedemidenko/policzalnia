@@ -65,7 +65,7 @@ Według ustawy o emeryturach z FUS emerytura to **podstawa podzielona przez śre
 
 1. **Podstawa** – suma zwaloryzowanych składek na **koncie**, **kapitału początkowego** (za pracę przed 1999 r.) i środków na **subkoncie**.
 2. **Składka emerytalna** to 19,52% pensji brutto (połowę płaci pracodawca). Osoba spoza OFE ma 12,22% zapisywane na koncie i 7,3% na subkoncie – do limitu 30-krotności przeciętnego wynagrodzenia rocznie.
-3. **Waloryzacja** – co roku ZUS podnosi zgromadzone kwoty. Od 1 czerwca 2026 r. konto i kapitał początkowy wzrosły o **9,81%**, a subkonto o **10,61%**.
+3. **Waloryzacja** – co roku ZUS podnosi zgromadzone kwoty. Od 1 czerwca 2026 r. konto i kapitał początkowy wzrosły o **9,81%**, a subkonto o **10,61%**. Nowsze składki dostają dodatkowo waloryzację kwartalną, więc kwota zależy też od miesiąca przejścia na emeryturę – zobacz, [w którym miesiącu przejść na emeryturę](/poradniki/kiedy-przejsc-na-emeryture/).
 4. **Dzielnik** – średnie dalsze trwanie życia w miesiącach z tablicy GUS, wspólnej dla kobiet i mężczyzn, dla wieku przejścia na emeryturę.
 
 > **Przykład.** Kapitał 600 000 zł, przejście na emeryturę w wieku 65 lat: 600 000 / 222,7 = 2694 zł brutto. Ten sam kapitał w wieku 60 lat da tylko 2231 zł (600 000 / 268,9).
@@ -111,7 +111,7 @@ Każdy rok pracy po wieku emerytalnym zwiększa emeryturę podwójnie: dochodzą
 | 67 lat | 5385 zł |
 | 70 lat | 6740 zł |
 
-Pięć lat dłużej to emerytura wyższa o ok. 47%. Możesz pracować i pobierać emeryturę jednocześnie – po osiągnięciu wieku emerytalnego bez limitu zarobków.
+Pięć lat dłużej to emerytura wyższa o ok. 47%. Możesz pracować i pobierać emeryturę jednocześnie – po osiągnięciu wieku emerytalnego bez limitu zarobków. Ma znaczenie nawet miesiąc złożenia wniosku – dlaczego lipiec zwykle daje więcej niż maj, wyjaśniamy w poradniku [kiedy przejść na emeryturę](/poradniki/kiedy-przejsc-na-emeryture/).
 
 ## Ile wynosi średnie dalsze trwanie życia w 2026 roku?
 

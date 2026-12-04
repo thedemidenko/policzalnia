@@ -126,7 +126,7 @@ Kto przechodzi na emeryturę na początku roku, ma zwykle niski dochód z pracy 
 
 ## Kiedy pracodawca musi wypłacić odprawę emerytalną?
 
-Odprawa staje się wymagalna **w dniu rozwiązania umowy** w związku z przejściem na emeryturę – zwykle pracodawca wypłaca ją z ostatnią pensją. Nie trzeba składać wniosku, ale warto poinformować pracodawcę o zamiarze przejścia na emeryturę (np. w wypowiedzeniu albo porozumieniu) i przedstawić decyzję ZUS lub dokument potwierdzający złożenie wniosku o emeryturę.
+Odprawa staje się wymagalna **w dniu rozwiązania umowy** w związku z przejściem na emeryturę – zwykle pracodawca wypłaca ją z ostatnią pensją. Nie trzeba składać wniosku, ale warto poinformować pracodawcę o zamiarze przejścia na emeryturę (np. w wypowiedzeniu albo porozumieniu) i przedstawić decyzję ZUS lub dokument potwierdzający złożenie wniosku o emeryturę. Termin odejścia warto ustalić z wyprzedzeniem, bo od miesiąca wniosku zależy wysokość emerytury – zobacz, [w którym miesiącu przejść na emeryturę](/poradniki/kiedy-przejsc-na-emeryture/).
 
 Gdy pracodawca odmawia wypłaty, można dochodzić jej w sądzie pracy. Roszczenie **przedawnia się po 3 latach** od dnia, w którym odprawa stała się wymagalna (art. 291 Kodeksu pracy).
 
