@@ -122,7 +122,7 @@ Gdy gmina wyliczyłaby podatek niższy niż koszt doręczenia listu poleconego z
 
 ## Co zrobić po kupnie, sprzedaży albo budowie?
 
-- **Kupno lub otrzymanie mieszkania** – w ciągu **14 dni** złóż w urzędzie gminy informację o nieruchomościach **IN-1** (art. 6 ust. 6). Obowiązek podatkowy powstaje od pierwszego dnia następnego miesiąca, a podatek za pierwszy rok liczy się proporcjonalnie.
+- **Kupno lub otrzymanie mieszkania** – w ciągu **14 dni** złóż w urzędzie gminy informację o nieruchomościach **IN-1** (art. 6 ust. 6). Obowiązek podatkowy powstaje od pierwszego dnia następnego miesiąca, a podatek za pierwszy rok liczy się proporcjonalnie. Pozostałe formalności po zakupie zebraliśmy w poradniku [zakup mieszkania krok po kroku](/poradniki/zakup-mieszkania-krok-po-kroku/).
 - **Sprzedaż** – również zgłoś zmianę w 14 dni; obowiązek wygasa z końcem miesiąca, w którym nastąpiła sprzedaż.
 - **Budowa domu** – podatek od budynku płaci się od 1 stycznia roku po zakończeniu budowy albo po rozpoczęciu użytkowania przed wykończeniem (art. 6 ust. 2). Grunt jest opodatkowany od początku.
 - **Firma w domu** – część domu zajęta na działalność gospodarczą jest opodatkowana stawką firmową (do 36,49 zł za m²), a nie mieszkalną.

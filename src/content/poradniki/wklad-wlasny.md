@@ -244,3 +244,4 @@ Czekaj, jeśli po zakupie zostałoby mniej niż **3 miesiące wydatków** albo r
 3. Trzymaj pieniądze na bezpiecznych rachunkach, z dostępem na czas.
 4. Zbierz dokumenty: przelewy, umowy darowizny, umowę z PPK.
 5. Porównaj ratę przy 10 i 20% w [kalkulatorze kredytu hipotecznego](/kredyty/kredyt-hipoteczny/).
+6. Zaplanuj, kiedy zapłacisz zadatek, a kiedy resztę wkładu – kolejne etapy opisujemy w poradniku [zakup mieszkania krok po kroku](/poradniki/zakup-mieszkania-krok-po-kroku/).

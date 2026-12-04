@@ -244,3 +244,4 @@ Może to obniżyć próg wejścia, ale każda zamiana kosztuje. Przy mieszkaniu 
 3. Policz ratę w [kalkulatorze kredytu hipotecznego](/kredyty/kredyt-hipoteczny/) i dodaj 1% ceny rocznie.
 4. Wpisz dane do widżetu i sprawdź **ceny bez zmian**.
 5. Odpowiedz, ile lat zostaniesz i czy naprawdę odłożysz różnicę.
+6. Jeśli wybierasz zakup, przejdź przez kolejne etapy z poradnika [zakup mieszkania krok po kroku](/poradniki/zakup-mieszkania-krok-po-kroku/).

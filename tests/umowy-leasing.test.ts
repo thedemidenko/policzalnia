@@ -39,3 +39,23 @@ describe('leasing czy kredyt', () => {
     expect(x.kredyt.koszt).toBe(Math.round((x.kredyt.wydatek - x.kredyt.vat) * 100) / 100);
   });
 });
+
+import { gotowkaNaZakup } from '../src/lib/gotowka-zakup';
+describe('gotówka na zakup mieszkania', () => {
+  test('rynek wtórny, kredyt 80%, zadatek 10%', () => {
+    const x = gotowkaNaZakup({ cena: 600000, rynek: 'wtorny', kredytProc: 80 });
+    expect(x.kredyt).toBe(480000);
+    expect(x.etapy[0].kwota).toBe(60000);
+    expect(x.etapy[1].kwota).toBe(76332.25);
+    expect(x.razem).toBe(136332.25);
+  });
+  test('gotówka – koszty jak w kalkulatorze kosztów zakupu', () => {
+    expect(gotowkaNaZakup({ cena: 600000, rynek: 'wtorny', kredytProc: 0 }).koszty).toBe(14990.87);
+  });
+  test('deweloper – opłata rezerwacyjna 1%, bez PCC', () => {
+    const x = gotowkaNaZakup({ cena: 600000, rynek: 'pierwotny', kredytProc: 80 });
+    expect(x.etapy[0].kwota).toBe(6000);
+    expect(x.etapy[1].kwota).toBe(114000);
+    expect(x.razem).toBe(124432.25);
+  });
+});

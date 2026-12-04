@@ -5,6 +5,38 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // zakup mieszkania: ile własnej gotówki i na którym etapie (gotowka-zakup.ts)
+  'gotowka-zakup': async () => {
+    const { gotowkaNaZakup } = await import('./gotowka-zakup');
+    return (el) => {
+      el.innerHTML = `<h3>Ile gotówki potrzebujesz i kiedy?</h3>
+        <label>Cena mieszkania <output data-o="c"></output><input type="range" min="200000" max="1500000" step="10000" value="600000" data-i="c"></label>
+        <label>Rynek<select data-i="r"><option value="wtorny">wtórny (od osoby prywatnej)</option><option value="pierwotny">pierwotny (od dewelopera)</option></select></label>
+        <label>Finansowanie<select data-i="k"><option value="80">kredyt 80% ceny</option><option value="90">kredyt 90% ceny</option><option value="0">gotówka</option></select></label>
+        <label data-w>Zadatek przy umowie przedwstępnej <output data-o="z"></output><input type="range" min="0" max="20" step="1" value="10" data-i="z"></label>
+        <label class="przelacznik" data-w><input type="checkbox" data-i="p"> pierwsze mieszkanie (bez PCC)</label>
+        <label>Prowizja pośrednika <output data-o="pp"></output><input type="range" min="0" max="4" step="0.5" value="0" data-i="pp"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pr = (n: number) => `${n.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
+      const licz = () => {
+        const rynek = q('r').value as 'wtorny' | 'pierwotny', wt = rynek === 'wtorny';
+        el.querySelectorAll<HTMLElement>('[data-w]').forEach((e) => { e.style.display = wt ? '' : 'none'; });
+        const cena = +q('c').value, kp = +q('k').value;
+        const x = gotowkaNaZakup({ cena, rynek, pierwsze: wt && q('p').checked, kredytProc: kp, zadatekProc: +q('z').value, posrednik: +q('pp').value });
+        o('c').textContent = zl(cena); o('z').textContent = pr(+q('z').value); o('pp').textContent = +q('pp').value ? `${pr(+q('pp').value)} + VAT` : 'bez pośrednika';
+        const max = Math.max(...x.etapy.map((e) => e.kwota), 1);
+        o('b').innerHTML = x.etapy.map((e, i) => `<div class="ws-wiersz"><span class="ws-et">${e.nazwa}</span><span class="ws-pasek"><i style="--w:${((e.kwota / max) * 100).toFixed(1)}%;--k:var(--w${i})"></i></span><b>${zl(e.kwota)}</b></div>`).join('');
+        o('werdykt').textContent = `Własne pieniądze: ${zl(x.razem)}`;
+        o('opis').textContent = `${kp ? `Kredyt ${zl(x.kredyt)}, wkład własny ${zl(x.wlasne)}. ` : ''}Koszty transakcji ${zl(x.koszty)} (${pr((x.koszty / cena) * 100)} ceny)${wt && !q('p').checked ? ', z czego największy jest PCC 2%' : ''}.${wt ? ' Zadatek przepada, jeśli wycofasz się z zakupu bez winy sprzedającego.' : ' Koszty notarialne umowy deweloperskiej dzielisz z deweloperem po połowie – nie są tu wliczone.'}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zlecenie: ile na rękę przy danej liczbie godzin i stawce (art. 8a ustawy o minimalnym wynagrodzeniu)
   'zlecenie-godziny': async () => {
     const { obliczZlecenie, stawkaGodzinowaMin } = await import('./zlecenie');
