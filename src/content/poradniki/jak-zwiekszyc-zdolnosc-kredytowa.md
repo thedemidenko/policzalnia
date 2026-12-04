@@ -29,6 +29,10 @@ faq:
     odpowiedz: Nie zwiększa kwoty, jaką udźwigniesz w racie, ale zmniejsza potrzebny kredyt. Przy 20% wkładu bank może też dać niższą marżę.
   - pytanie: Czy rozdzielność majątkowa pomaga?
     odpowiedz: Pozwala starać się o kredyt jednej osobie bez długów małżonka, ale tracisz jego dochód. To decyzja majątkowa na lata, a nie tylko sposób na kredyt.
+  - pytanie: Ile trzeba zarabiać, żeby dostać 500 tys. zł kredytu?
+    odpowiedz: Według naszego kalkulatora przy 30 latach i stopie 5,28% osoba sama potrzebuje ok. 7190 zł netto, a para bez dzieci ok. 8990 zł. Inne raty i limity kart podnoszą tę kwotę.
+  - pytanie: Czy bank musi wyjaśnić, dlaczego odmówił kredytu?
+    odpowiedz: Tak. Na wniosek złożony w ciągu roku bank musi w 30 dni wyjaśnić na piśmie ocenę zdolności i czynniki, które na nią wpłynęły. Dla konsumenta jest to bezpłatne.
 zrodla:
   - nazwa: "KNF – Rekomendacja S (nowelizacja z czerwca 2023 r.)"
     url: https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf
@@ -40,9 +44,11 @@ zrodla:
     url: https://zero.pl/news/wazna-zmiana-w-bik-po-interwencji-uokik-koniec-z-karaniem-za-zapytania-kredytowe
   - nazwa: "Rankomat – jak poprawić zdolność kredytową, staż i terminy"
     url: https://rankomat.pl/finanse/poradniki/jak-poprawic-zdolnosc-kredytowa/
+  - nazwa: "Prawo bankowe (Dz.U. 2026 poz. 38) – art. 70a, 75, 75c, 105a"
+    url: https://eli.gov.pl/eli/DU/2026/38/ogl
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -197,6 +203,32 @@ Niższe oprocentowanie też ma znaczenie. Przy ofercie 5,05% zdolność wynosi 5
 | 3 miesiące przed | zamknięcie kart i debetów, potwierdzenia |
 | 1 miesiąc przed | ponowny raport BIK, dokumenty dochodu |
 | dzień wniosku | oferty z kilku banków na te same warunki |
+
+## Ile trzeba zarabiać na kredyt hipoteczny?
+
+Policzyliśmy dochód netto potrzebny na kredyt na 30 lat przy stopie zmiennej 5,28%, z buforem KNF, bez innych długów:
+
+| Kredyt | Osoba sama (zł netto) | Para bez dzieci (zł netto) |
+| --- | --- | --- |
+| 300 000 zł | 5390 | 5390 |
+| 400 000 zł | 6630 | 7190 |
+| 500 000 zł | 7190 | 8990 |
+| 600 000 zł | 8630 | 10 780 |
+| 700 000 zł | 10 060 | 12 580 |
+
+Para potrzebuje więcej niż osoba sama, bo bank odejmuje koszty życia dwóch osób i przy niższym dochodzie na osobę stosuje limit raty 40%, a nie 50%. Dziecko dodaje koszty – przy kredycie 300 000 zł para z dzieckiem potrzebuje 5660 zł. Swoje liczby sprawdzisz w [kalkulatorze zdolności kredytowej](/kredyty/zdolnosc-kredytowa/).
+
+## Co zrobić po odmowie kredytu?
+
+Masz prawo wiedzieć, dlaczego bank odmówił. Na wniosek bank musi na piśmie wyjaśnić **ocenę zdolności kredytowej** i wskazać czynniki, które na nią wpłynęły (art. 70a Prawa bankowego):
+
+- wniosek złożysz w ciągu **roku** od otrzymania oceny,
+- bank odpowiada w ciągu **30 dni**,
+- dla konsumenta wyjaśnienie jest bezpłatne.
+
+Gdy decyzję podjął system automatycznie, możesz żądać, by sprawę przejrzał człowiek, i przedstawić swoje stanowisko (art. 105a ust. 1a).
+
+Po odpowiedzi popraw przyczynę: zamknij kartę, spłać małą ratę, dodaj współkredytobiorcę albo poczekaj na dłuższy staż. Dopiero potem składaj kolejny wniosek – najlepiej w 2–3 bankach naraz, bo mają różne zasady liczenia dochodu.
 
 ## Czego lepiej nie robić?
 

@@ -29,6 +29,12 @@ faq:
     odpowiedz: Tak. Z ceny spłaca się bank. Jeśli zabraknie, przy kredycie hipotecznym bank umożliwia spłatę reszty w ratach dostosowanych do sytuacji, a Fundusz może udzielić pożyczki do 120 000 zł.
   - pytanie: Ile kosztuje wniosek o upadłość konsumencką?
     odpowiedz: Opłata sądowa od wniosku to 30 zł. Koszty postępowania są dodatkowe.
+  - pytanie: Po ilu dniach bank może wypowiedzieć kredyt?
+    odpowiedz: Najpierw bank musi wezwać do zapłaty i dać co najmniej 14 dni roboczych oraz poinformować o prawie do restrukturyzacji. Samo wypowiedzenie ma zwykle 30 dni, chyba że umowa daje dłuższy termin.
+  - pytanie: Jak długo zaległość widać w BIK po spłacie kredytu?
+    odpowiedz: Do 5 lat od spłaty, jeśli opóźnienie przekroczyło 60 dni, a bank uprzedził o tym co najmniej 30 dni wcześniej. Krótsze opóźnienia po spłacie są widoczne dla innych banków tylko za zgodą klienta.
+  - pytanie: Czy za niespłacony kredyt idzie się do więzienia?
+    odpowiedz: Nie. Niespłacony kredyt to sprawa cywilna. Odpowiedzialność karna grozi tylko za wyłudzenie, np. kredyt wzięty bez zamiaru spłaty albo na fałszywe dokumenty.
 zrodla:
   - nazwa: "Ustawa o wsparciu kredytobiorców – art. 3–22 (Dz.U. 2024 poz. 1385)"
     url: https://eli.gov.pl/eli/DU/2024/1385/ogl
@@ -40,9 +46,11 @@ zrodla:
     url: https://www.bgk.pl/programy-i-fundusze/fundusze/fundusz-wsparcia-kredytobiorcow/
   - nazwa: "Ustawa o kosztach sądowych – art. 14 i 76a (Dz.U. 2025 poz. 1228)"
     url: https://eli.gov.pl/eli/DU/2025/1228/ogl
+  - nazwa: "Kodeks cywilny (Dz.U. 2026 poz. 795) – przedawnienie i solidarność dłużników"
+    url: https://eli.gov.pl/eli/DU/2026/795/ogl
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -174,6 +182,43 @@ Karty i limity spłacaj w kolejności od najdroższych, ale najpierw wpłać min
 Wynagrodzenie jest częściowo chronione. Ile zostanie, policzy [kalkulator potrąceń](/praca/potracenia-z-wynagrodzenia/). Bank nie wysyła komornika od razu: potrzebuje tytułu wykonawczego, więc **odbieraj pisma z sądu** i pilnuj terminów sprzeciwu.
 
 Przy bardzo starych długach sprawdź [przedawnienie](/firma/przedawnienie/). Wpłata lub uznanie długu może zmienić sytuację, dlatego najpierw zasięgnij porady.
+
+## Kiedy bank może wypowiedzieć umowę?
+
+Bank może wypowiedzieć kredyt, gdy nie dotrzymujesz warunków umowy albo tracisz zdolność kredytową (art. 75 Prawa bankowego). Najpierw musi jednak wysłać **wezwanie do zapłaty** z terminem co najmniej 14 dni roboczych i informacją o prawie do wniosku o restrukturyzację (art. 75c).
+
+Wypowiedzenie zwykle ma termin **30 dni**, chyba że umowa daje więcej. Po nim cały dług staje się wymagalny, a odsetki rosną według stopy za opóźnienie. Ugoda jest możliwa także po wypowiedzeniu, ale bank ma wtedy mniej powodów, żeby ustępować.
+
+## Jak długo zaległość zostanie w BIK?
+
+Dane o spłacanym kredycie są w BIK przez cały czas trwania umowy. Po spłacie bank może je trzymać **bez twojej zgody do 5 lat**, jeśli opóźnienie przekroczyło 60 dni i od powiadomienia minęło co najmniej 30 dni (art. 105a ust. 3 i 5 Prawa bankowego). Bez takiego opóźnienia informacja po spłacie jest widoczna dla innych banków tylko za twoją zgodą.
+
+Wniosek: opóźnienie do 60 dni szkodzi mniej niż dłuższe. Jeśli nie możesz zapłacić całej raty, wpłać, ile się da, i od razu złóż wniosek o restrukturyzację.
+
+## Kiedy dług się przedawnia?
+
+Roszczenia banku i firmy pożyczkowej przedawniają się zwykle po **3 latach**, bo wiążą się z działalnością gospodarczą, a termin kończy się z końcem roku (art. 118 Kodeksu cywilnego). Liczy się go od wymagalności, np. od wypowiedzenia umowy.
+
+| Co się dzieje? | Skutek dla przedawnienia |
+| --- | --- |
+| pozew, nakaz zapłaty, egzekucja | bieg przerwany, liczy się od nowa |
+| uznanie długu (np. prośba o ugodę) | bieg przerwany |
+| wyrok sądu | nowy termin 6 lat |
+| hipoteka na mieszkaniu | bank nadal może sprzedać mieszkanie |
+
+Po upływie terminu wierzyciel nie może żądać zapłaty od konsumenta, a sąd uwzględnia to sam (art. 117 § 2¹ k.c.). Wyjątkowo może pominąć przedawnienie ze względów słuszności. Datę policzysz w [kalkulatorze przedawnienia](/firma/przedawnienie/).
+
+> **Uwaga.** Przy kredycie hipotecznym przedawnienie niewiele daje – bank może dochodzić kapitału ze sprzedaży mieszkania mimo upływu terminu.
+
+## Czy za niespłacony kredyt grozi więzienie?
+
+Nie. Brak pieniędzy na raty to sprawa cywilna: kończy się wypowiedzeniem, sądem i komornikiem, a nie karą. Odpowiedzialność karna grozi za **wyłudzenie** – gdy ktoś bierze kredyt z zamiarem, by go nie spłacić, albo przedstawia fałszywe zaświadczenia (art. 286 i 297 Kodeksu karnego).
+
+## Co, jeśli współkredytobiorca przestał płacić?
+
+Współkredytobiorcy odpowiadają **solidarnie**: bank może żądać całej raty od każdego z nich (art. 366 k.c.). Rozwód ani wyprowadzka tego nie zmieniają. Zwolnienie jednej osoby z kredytu wymaga aneksu i zgody banku, a bank sprawdzi, czy druga osoba sama ma zdolność.
+
+Jeśli spłacasz za dwoje, zbieraj potwierdzenia przelewów. Możesz potem żądać od drugiej osoby zwrotu jej części.
 
 ## Kiedy rozważyć upadłość konsumencką?
 

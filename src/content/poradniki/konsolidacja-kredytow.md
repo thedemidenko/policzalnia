@@ -29,6 +29,10 @@ faq:
     odpowiedz: Niekoniecznie. Spłata salda do zera nie kończy umowy. Kartę i limit trzeba wypowiedzieć osobno.
   - pytanie: Czy można odstąpić od konsolidacji?
     odpowiedz: Od umowy o kredyt konsumencki można odstąpić w 14 dni. Trzeba oddać wypłacony kapitał i odsetki do dnia zwrotu, a spłacone stare umowy nie odżyją same.
+  - pytanie: Czy można skonsolidować tylko część kredytów?
+    odpowiedz: Tak. Najwięcej daje połączenie długów z najwyższą stopą i najkrótszym okresem. W naszym przykładzie połączenie kredytu ratalnego i karty na 24 miesiące obniża ratę o 383 zł i oszczędza 539 zł odsetek.
+  - pytanie: Czy po konsolidacji karta kredytowa jest zamknięta?
+    odpowiedz: Nie zawsze. Bank spłaca dług na karcie, ale limit zostaje, dopóki nie wypowiesz umowy. Niewypowiedziany limit dalej obniża zdolność kredytową.
 zrodla:
   - nazwa: "Ustawa o kredycie konsumenckim – art. 48–54 (Dz.U. 2025 poz. 1362)"
     url: https://eli.gov.pl/eli/DU/2025/1362/ogl
@@ -40,7 +44,7 @@ zrodla:
     url: https://direct.money.pl/artykuly/porady/konsolidacja-kredytow-w-tym-samym-banku-kiedy-jest-mozliwa-i-na-co-uwazac
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -143,6 +147,32 @@ To przykłady reprezentatywne z jednego serwisu. Twoja oferta zależy od oceny b
 - czasem pożyczki pozabankowe.
 
 Nie każdy dług warto wrzucać do worka. **Raty 0%** i prawie spłacone kredyty zostaw w spokoju. Wydłużenie ich tylko doda odsetki.
+
+## Czy konsolidować tylko część długów?
+
+Nie zawsze trzeba łączyć wszystko. Sprawdziliśmy dwa warianty dla długów z przykładu, przy kredycie na 9% bez prowizji:
+
+| Co łączysz | Rata teraz | Rata nowa | Koszt odsetek |
+| --- | --- | --- | --- |
+| ratalny i karta, 24 mies. | 1433 zł | 1051 zł | taniej o 539 zł |
+| ratalny i karta, 36 mies. | 1433 zł | 731 zł | drożej o 573 zł |
+| sam gotówkowy, 36 mies. | 982 zł | 954 zł | taniej o 1014 zł |
+
+Połączenie dwóch najdroższych i najkrótszych długów obniża ratę o **383 zł** i nadal oszczędza. Przeniesienie samego kredytu gotówkowego prawie nie zmienia raty, ale tnie odsetki – to raczej refinansowanie niż ratunek dla budżetu.
+
+**Zasada:** najpierw łącz to, co ma najwyższą stopę i najkrótszy okres. Tam nawet krótka konsolidacja daje dużą ulgę, a przy niższej stopie nie musi kosztować więcej.
+
+## Jakie dokumenty są potrzebne i ile to trwa?
+
+Bank zwykle prosi o:
+
+- **zaświadczenia o saldzie** lub umowy z numerami rachunków do spłaty,
+- dokumenty dochodowe,
+- zgodę na sprawdzenie BIK.
+
+Decyzja przy kredycie gotówkowym zapada zwykle w kilka dni. Bank przelewa pieniądze **bezpośrednio do wierzycieli**, a ewentualną dodatkową gotówkę – na twoje konto.
+
+Po spłacie sprawdź, czy każdy stary kredyt jest zamknięty. Spłacona karta kredytowa **nadal ma limit** – jeśli jej nie wypowiesz, limit dalej obniża zdolność, a łatwy dostęp do pieniędzy kusi, żeby zadłużyć się drugi raz. Wypowiedzenie karty i zamknięcie debetu to osobne dyspozycje.
 
 ## Czy dołączyć długi do hipoteki?
 

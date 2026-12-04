@@ -27,6 +27,10 @@ faq:
     odpowiedz: Niższe oprocentowanie poprawia wynik zakupu. Przy 5% zamiast 6% przewaga po 10 latach rośnie w naszym przykładzie z 64 700 do 110 900 zł.
   - pytanie: Czy zakup mieszkania pod wynajem rządzi się tym samym rachunkiem?
     odpowiedz: Nie. Inwestor dostaje czynsz i płaci od niego podatek, ponosi pustostany i koszty obsługi. To osobna kalkulacja.
+  - pytanie: Ile lat czynszu powinno kosztować mieszkanie, żeby opłacało się kupić?
+    odpowiedz: Przy naszych założeniach zakup wygrywa po 5 latach, gdy cena to do ok. 18 rocznych czynszów, a po 10 latach – do ok. 21. Powyżej tej granicy taniej wychodzi najem.
+  - pytanie: Czy lepiej kupić mieszkanie za gotówkę, czy inwestować i wynajmować?
+    odpowiedz: Przy czynszu 5,8% ceny rocznie i wzroście cen o 2% zakup za gotówkę wygrywa po 10 latach o ok. 159 tys. zł. Najem i inwestowanie wygrywają dopiero przy zysku powyżej ok. 6,5% rocznie po podatku.
 zrodla:
   - nazwa: "Strefa Inwestorów – NBP, ceny transakcyjne mieszkań, III kwartał 2026"
     url: https://strefainwestorow.pl/nieruchomosci/ceny-transakcyjne-mieszkan-nbp-3q26
@@ -38,7 +42,7 @@ zrodla:
     url: https://static.nbp.pl/dane/stopy/stopy_procentowe.xml
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -120,6 +124,34 @@ Przy cenach **bez zmian** najem wygrywa po 10 latach o 36 600 zł, a przy spadku
 Remis przy 10 latach wypada przy czynszu ok. **2020 zł**, czyli 4,8% ceny rocznie. Przy 5 latach – ok. **2300 zł**, czyli 5,5%. Policz ten wskaźnik dla swojego mieszkania: roczny czynsz podziel przez cenę.
 
 ![Przekazanie kluczy do mieszkania](../../assets/poradniki/kupic-czy-wynajmowac-mieszkanie/klucze.jpg)
+
+## Ile lat czynszu kosztuje mieszkanie?
+
+To najprostszy test. Podziel cenę mieszkania przez **roczny czynsz** za podobny lokal (bez opłat do spółdzielni i mediów). Nasze progi z tabeli wyżej, przeliczone na lata:
+
+| Cena to … lat czynszu | Co wychodzi przy naszych założeniach? |
+| --- | --- |
+| do ok. 18 | zakup wygrywa już po 5 latach |
+| ok. 18–21 | zakup wygrywa po ok. 10 latach |
+| powyżej ok. 21 | najem wygrywa nawet w 10 lat |
+
+> **Przykład.** Mieszkanie w Poznaniu za 515 000 zł i czynsz 2400 zł: 515 000 / 28 800 = **ok. 18 lat**. To granica, przy której zakup broni się w perspektywie 5–10 lat.
+
+Test nie zastąpi pełnego rachunku, bo nie widzi stopy kredytu ani wzrostu cen. Dobrze jednak odsiewa oferty, w których kupno jest wyraźnie za drogie w stosunku do najmu.
+
+## Czy opłaca się kupić za gotówkę?
+
+Gotówka w mieszkaniu też ma koszt: to zysk, który dałaby gdzie indziej. Porównaliśmy osobę, która płaci 500 000 zł za mieszkanie, z osobą, która tę kwotę (i 15 000 zł kosztów zakupu) inwestuje, a mieszka w najmie za 2400 zł. Reszta założeń jak wyżej.
+
+| Po | Przewaga zakupu za gotówkę |
+| --- | --- |
+| 5 latach | 52 200 zł |
+| 10 latach | 159 200 zł |
+| 20 latach | 498 700 zł |
+
+Zakup wygrywa, bo czynsz to 5,8% ceny rocznie. Po odjęciu 1% na utrzymanie i dodaniu 2% wzrostu cen mieszkanie „zarabia” więcej niż oszczędności na 4%. Remis po 10 latach wypada dopiero przy zysku ok. **6,5% rocznie po podatku**. Przy cenach bez zmian zakup nadal wygrywa o 57 900 zł, a przy spadku cen o 2% rocznie przegrywa o 26 400 zł.
+
+> **Uwaga.** Za gotówkę tracisz płynność. Mieszkania nie sprzedasz w tydzień, a jego części nie da się wypłacić. Zostaw poduszkę finansową poza mieszkaniem.
 
 ## Jak działa oprocentowanie i zysk z oszczędności?
 

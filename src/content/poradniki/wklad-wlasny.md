@@ -29,6 +29,8 @@ faq:
     odpowiedz: Zwykle tak, bo to część ceny zapłacona z własnych pieniędzy. Zachowaj umowę i potwierdzenie przelewu.
   - pytanie: Czy działka może być wkładem własnym?
     odpowiedz: Tak, przy budowie domu bank może uznać wartość działki. O kwocie decyduje wycena i zasady banku.
+  - pytanie: Kiedy przestaje się płacić ubezpieczenie niskiego wkładu?
+    odpowiedz: Zwykle wtedy, gdy dług spada do 80% wartości mieszkania. Przy kredycie 450 000 zł na 30 lat i 6% na mieszkanie za 500 000 zł trwa to ok. 7,5 roku. Nadpłata skraca ten czas. Często trzeba złożyć wniosek w banku.
 zrodla:
   - nazwa: "Ustawa o rodzinnym kredycie mieszkaniowym – art. 3–8 (Dz.U. 2026 poz. 1396)"
     url: https://eli.gov.pl/eli/DU/2026/1396/ogl
@@ -44,7 +46,7 @@ zrodla:
     url: https://www.totalmoney.pl/artykuly/434649,kredyty-hipoteczne,co-moze-byc-wkladem-wlasnym,1,1
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -102,6 +104,26 @@ Pożyczasz więcej i zwykle drożej. Mieszkanie za 500 000 zł, 30 lat, 6%, mar�
 Sama wyższa marża kosztuje w tym przykładzie ok. **8200 zł** i trwa ponad 7 lat. Nadpłata skraca ten czas.
 
 Wyższy wkład nie zawsze jest lepszy. Jeśli oznacza zerowe oszczędności, bezpieczniej zostawić poduszkę. Ten sam efekt da późniejsza nadpłata.
+
+## Jak działa ubezpieczenie niskiego wkładu?
+
+Przy wkładzie poniżej 20% bank ryzykuje więcej, więc kupuje ochronę u ubezpieczyciela albo podnosi marżę. Warto znać trzy zasady:
+
+- **chroni bank, nie ciebie** – nie spłaci rat, gdy stracisz pracę lub zachorujesz,
+- płacisz za nie **do czasu, aż dług spadnie do 80% wartości** mieszkania,
+- nie każdy bank sam zdejmuje opłatę – często trzeba złożyć wniosek.
+
+Przy mieszkaniu za 500 000 zł, kredycie 450 000 zł na 30 lat i 6% saldo spadnie do 400 000 zł dopiero po **89 ratach**, czyli po ok. 7,5 roku. Szybciej pomogą nadpłata albo nowa wycena, jeśli mieszkanie zdrożało. Wycena jest płatna, więc zamawiaj ją dopiero wtedy, gdy wzrost ceny jest wyraźny.
+
+> **Przykład.** Masz 10% wkładu i po 3 latach nadpłacasz 25 000 zł. Saldo spada poniżej progu 80% kilka lat wcześniej, a od tego dnia możesz wnioskować o zdjęcie dodatkowego kosztu. Ile oszczędzasz na samych odsetkach, pokaże [kalkulator nadpłaty kredytu](/kredyty/nadplata-kredytu/).
+
+## Ile trzeba zarabiać przy wkładzie 10%?
+
+Mniejszy wkład to większy kredyt, więc potrzebny jest wyższy dochód. Policzyliśmy to w [kalkulatorze zdolności kredytowej](/kredyty/zdolnosc-kredytowa/) dla mieszkania za 500 000 zł (30 lat, stopa zmienna 5,28%, bufor KNF):
+
+Para bez dzieci potrzebuje **7190 zł netto** przy wkładzie 20% i **8090 zł** przy 10%. Z jednym dzieckiem wychodzi tyle samo, bo przy tych dochodach ogranicza limit raty, a nie koszty życia.
+
+Różnica to ok. **900 zł miesięcznie** dochodu netto. Dla osoby samej wynik zależy od tego, czy dochód przekracza przeciętne wynagrodzenie w regionie – wtedy bank może przyjąć wyższy limit raty. Szczegóły i inne sposoby opisujemy w poradniku [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/).
 
 ## Jak długo odkłada się na wkład?
 

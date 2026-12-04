@@ -29,6 +29,10 @@ faq:
     odpowiedz: Tak, zasady stosuje się odpowiednio do częściowej spłaty. Szczegółowego wzoru w ustawie nie ma, więc poproś bank o pisemne wyliczenie.
   - pytanie: Kiedy przedawnia się zwrot prowizji?
     odpowiedz: Co do zasady po 6 latach, z końcem roku kalendarzowego. Przy spłatach sprzed 9 lipca 2018 r. może działać dawny termin 10 lat. Sprawę z pogranicza terminów warto skonsultować.
+  - pytanie: Czy zwrot prowizji należy się przy konsolidacji kredytów?
+    odpowiedz: Tak. Spłata starego kredytu przez nowy bank to wcześniejsza spłata. Stary bank musi obniżyć koszty za skrócony okres, tak jak przy spłacie z oszczędności.
+  - pytanie: Czy przy wcześniejszej spłacie odzyskam część ubezpieczenia?
+    odpowiedz: Tak, jeśli ubezpieczenie było warunkiem kredytu lub jego kosztem. Należy się zwrot części za okres, w którym ochrona już nie działa.
 zrodla:
   - nazwa: "Ustawa o kredycie konsumenckim – art. 3, 48–52 (Dz.U. 2025 poz. 1362)"
     url: https://eli.gov.pl/eli/DU/2025/1362/ogl
@@ -42,7 +46,7 @@ zrodla:
     url: https://finwire.pl/artykuly/zwrot-prowizji-wczesniejsza-splata-kredytu-lexitor-praktyka
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -181,6 +185,28 @@ Tak – art. 49 ust. 2 stosuje się odpowiednio. Przy nadpłacie wybierz, czy sk
 - gdy kończy się promocja ubezpieczenia, która obniża marżę.
 
 Porównanie z inwestowaniem opisujemy w poradniku [nadpłacać kredyt czy inwestować](/poradniki/nadplacac-kredyt-czy-inwestowac/).
+
+## Czy zwrot należy się przy refinansowaniu i konsolidacji?
+
+Tak. Dla zwrotu nie ma znaczenia, skąd pochodzą pieniądze. Gdy nowy bank spłaca stary kredyt, to dla starego banku **wcześniejsza spłata**, a koszty za skrócony okres obniżają się tak samo jak przy spłacie z oszczędności.
+
+Po konsolidacji złóż reklamację w każdym banku, którego kredyt zamknięto. Jeśli spłacasz kilka kredytów, policz zwrot osobno dla każdego. Więcej o tym, jak rachunek zwrotu wpływa na opłacalność, piszemy w poradniku [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/).
+
+## Co z ubezpieczeniem kredytu?
+
+Jeśli ubezpieczenie było **warunkiem kredytu** albo jego kosztem, wchodzi do całkowitego kosztu kredytu. Przy wcześniejszej spłacie należy się zwrot jego części za okres, w którym ochrona już nie działa.
+
+Przy ubezpieczeniu opłaconym z góry chodzi często o kilkaset albo kilka tysięcy złotych. Sprawdź, czy bank odliczył je w rozliczeniu. Jeśli nie, dopisz tę kwotę do reklamacji. Gdy składkę pobierał ubezpieczyciel, a nie bank, pismo wyślij też do ubezpieczyciela.
+
+## Czy sprawę oddać kancelarii?
+
+Sama reklamacja i wniosek do Rzecznika Finansowego są bezpłatne. Kancelaria ma sens, gdy bank odmawia, a kwota jest duża albo trzeba iść do sądu. Przed podpisaniem umowy sprawdź:
+
+- jaki **procent zwrotu** zabiera kancelaria i czy jest opłata na start,
+- kto płaci koszty sądowe przy przegranej,
+- czy możesz sam przyjąć ofertę ugody od banku.
+
+Przy małej prowizji od kredytu gotówkowego wynagrodzenie kancelarii zjada dużą część zwrotu. Najpierw spróbuj sam – z [wzorem wniosku o zwrot prowizji](/wzory/wniosek-o-zwrot-prowizji/).
 
 ## Jakich błędów unikać?
 

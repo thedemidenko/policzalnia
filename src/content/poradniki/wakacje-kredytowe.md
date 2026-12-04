@@ -27,6 +27,10 @@ faq:
     odpowiedz: Jeśli przewiduje to bank. W mBanku część kapitałową kredytu gotówkowego można zawiesić na 1-3 miesiące.
   - pytanie: Czy zawieszenie rat wydłuża okres spłaty?
     odpowiedz: Zależy od zasad. Albo koniec przesuwa się w czasie, albo termin zostaje, a kolejne raty rosną. Sprawdź to przed wnioskiem.
+  - pytanie: Czy w czasie wakacji kredytowych trzeba płacić ubezpieczenie?
+    odpowiedz: Tak. Zawieszenie dotyczy tylko raty kredytu. Ubezpieczenie nieruchomości, ubezpieczenie na życie i opłaty związane z niższą marżą płacisz dalej.
+  - pytanie: Czym jest karencja w spłacie kredytu?
+    odpowiedz: To okres na początku kredytu, zwykle przy budowie domu, w którym płacisz same odsetki albo nic. Ustala się go w umowie przed podpisaniem. Wakacje kredytowe to przerwa w trakcie spłaty.
 zrodla:
   - nazwa: "Ustawa o finansowaniu społecznościowym i pomocy kredytobiorcom – art. 73 (Dz.U. 2025 poz. 1900)"
     url: https://eli.gov.pl/eli/DU/2025/1900/ogl
@@ -40,7 +44,7 @@ zrodla:
     url: https://kredytwroclaw.pl/poradniki/wakacje-kredytowe
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -168,6 +172,32 @@ Przy firmach pożyczkowych uważaj na „przedłużenie” płatne z góry. Opł
 Przy hipotece bank ma też ustawowe narzędzia **restrukturyzacji**: zawieszenie spłaty, zmianę rat i wydłużenie okresu. Potrzebny [wniosek](/wzory/wniosek-o-restrukturyzacje-kredytu/).
 
 Jeśli problemem jest wysokie oprocentowanie, sprawdź [refinansowanie](/poradniki/refinansowanie-kredytu-hipotecznego/).
+
+## Czym karencja różni się od wakacji kredytowych?
+
+**Karencja** to okres na początku kredytu, ustalany w umowie przed jej podpisaniem. Najczęściej dotyczy budowy domu: przez pierwsze miesiące płacisz same odsetki, a kapitał zaczyna się później. **Wakacje** to przerwa w trakcie spłaty, o którą prosisz, gdy kredyt już biegnie.
+
+Skutek jest podobny – mniejsze raty dziś, większy koszt później. Karencję warto jednak negocjować przed podpisaniem umowy, bo potem bank nie musi się na nią zgodzić.
+
+## Co płacisz w czasie przerwy?
+
+Zawieszenie dotyczy tylko raty kredytu. Dalej płacisz:
+
+- **ubezpieczenie nieruchomości** i ubezpieczenie na życie, jeśli bank go wymaga,
+- opłaty za konto i kartę, jeśli od nich zależy niższa marża,
+- raty innych kredytów i karty kredytowej.
+
+Pilnuj też warunków promocji. Jeśli w czasie przerwy przestaną wpływać pensja na konto albo transakcje kartą, bank może podnieść marżę. Ta podwyżka zostanie na lata, więc kosztuje więcej niż sama przerwa.
+
+## Co się dzieje po przerwie?
+
+Bank przelicza harmonogram. Odsetki z przerwy dolicza do salda albo rozkłada na kolejne raty, a dalej – w zależności od umowy – podnosi ratę albo wydłuża okres. Po zakończeniu przerwy:
+
+1. sprawdź **nowy harmonogram** i datę pierwszej raty,
+2. porównaj ratę z tym, co bank obiecał we wniosku,
+3. jeśli rata wyraźnie wzrosła, rozważ wniosek o wydłużenie okresu.
+
+Ile kosztuje każdy wariant, pokazuje kalkulator w tym poradniku i [kalkulator kredytu hipotecznego](/kredyty/kredyt-hipoteczny/).
 
 ## Kiedy zawieszenie ma sens?
 

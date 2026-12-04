@@ -27,6 +27,10 @@ faq:
     odpowiedz: W nowej umowie z 2027 r. nie. Wybierasz POLSTR albo stałą lub okresowo stałą stopę. Dotychczasowa umowa na WIBOR-ze może trwać dalej, jeśli jej nie przenosisz.
   - pytanie: Czy można refinansować kredyt w tym samym banku?
     odpowiedz: Część banków pozwala, częściej jednak negocjuje się marżę lub stałą stopę aneksem. Warto zapytać, bo nie trzeba wtedy przenosić hipoteki.
+  - pytanie: Ile trwa refinansowanie kredytu hipotecznego?
+    odpowiedz: Od wniosku do spłaty starego kredytu zwykle od kilku tygodni do dwóch miesięcy. Wpis nowej hipoteki w księdze wieczystej może potrwać kilka miesięcy – do tego czasu bank często stosuje wyższą marżę.
+  - pytanie: Ile razy można refinansować kredyt?
+    odpowiedz: Prawo nie ogranicza liczby zmian banku. Każda zmiana kosztuje (wycena, wpis, czasem prowizja i opłata za wcześniejszą spłatę), więc opłaca się, gdy oszczędność na odsetkach wyraźnie te koszty przewyższa.
 zrodla:
   - nazwa: "Ustawa o kredycie hipotecznym – art. 38–40 (Dz.U. 2025 poz. 720)"
     url: https://eli.gov.pl/eli/DU/2025/720/ogl
@@ -38,7 +42,7 @@ zrodla:
     url: https://www.bankier.pl/wiadomosc/Najlepsze-kredyty-hipoteczne-ze-zmiennym-oprocentowaniem-listopad-2026-9227952.html
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -180,6 +184,32 @@ Spłata kapitału i wzrost cen mieszkań działają na plus: dług poniżej 80% 
 ## Czy odzyskasz część kosztów starego kredytu?
 
 Możliwe. Przy spłacie hipoteki koszt spada o część **przypadającą na skrócony okres** (art. 39). Dotyczy to np. ubezpieczenia opłaconego z góry. Prowizja zależy od umowy – rozróżnienie wyjaśnia poradnik [zwrot prowizji](/poradniki/zwrot-prowizji/).
+
+## Jakie dokumenty przygotować?
+
+Nowy bank oceni zdolność od nowa i musi wiedzieć, co dokładnie spłaca. Przygotuj:
+
+- **umowę kredytu** z aneksami i aktualnym harmonogramem,
+- **zaświadczenie o saldzie** z numerem rachunku do spłaty – stary bank wystawia je na wniosek, często za opłatą,
+- potwierdzenie **terminowej spłaty** z ostatnich miesięcy,
+- **numer księgi wieczystej** mieszkania,
+- dokumenty dochodowe, jak przy pierwszym kredycie.
+
+Wycenę zwykle zamawia nowy bank, ale część banków przyjmie świeży operat. Zapytaj, zanim zapłacisz drugi raz.
+
+## Ile trwa refinansowanie?
+
+W praktyce od wniosku do spłaty starego kredytu mija zwykle od kilku tygodni do dwóch miesięcy. Najdłużej trwa jednak ostatni krok: **wpis nowej hipoteki** w księdze wieczystej. W niektórych sądach to kilka miesięcy.
+
+Do czasu wpisu bank często podnosi marżę albo pobiera ubezpieczenie pomostowe. Sprawdź w umowie, ile to kosztuje, i dolicz ten koszt do rachunku opłacalności. Wniosek o wpis składaj od razu po podpisaniu umowy – zwykle robi to notariusz albo bank.
+
+> **Uwaga.** Zaświadczenie o saldzie ma krótką ważność. Odsetki rosną każdego dnia, więc nowy bank przeleje kwotę na wskazany dzień. Dopiero potwierdzenie spłaty i zgoda na wykreślenie hipoteki zamykają stary kredyt.
+
+## Ile razy można refinansować kredyt?
+
+Prawo nie ogranicza liczby zmian banku. Ograniczeniem są koszty. Każde przeniesienie to nowa wycena, wpis, czasem prowizja, a w pierwszych 3 latach kredytu ze zmienną stopą – możliwa opłata za wcześniejszą spłatę (art. 40 ustawy o kredycie hipotecznym). Przy stałej stopie bank może żądać rekompensaty przez cały okres jej obowiązywania, ale nie wyższej niż jego koszty.
+
+Zanim zmienisz bank drugi raz, policz zysk w kalkulatorze wyżej albo w [kalkulatorze kredytu hipotecznego](/kredyty/kredyt-hipoteczny/). Prosta reguła: różnica oprocentowania poniżej **0,5 pp** przy mniej niż 5 latach spłaty rzadko pokrywa koszty.
 
 ## Jak refinansować kredyt krok po kroku?
 

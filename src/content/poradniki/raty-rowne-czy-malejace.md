@@ -29,6 +29,8 @@ faq:
     odpowiedz: Tak, każda nadpłata zmniejsza kapitał i przyszłe odsetki. Oszczędność bywa mniejsza niż przy ratach równych, bo kapitał i tak spada szybciej.
   - pytanie: Czy przy stałym oprocentowaniu też są raty malejące?
     odpowiedz: Mogą być, jeśli bank je oferuje. Rodzaj oprocentowania i rodzaj rat to dwie osobne decyzje.
+  - pytanie: Jak szybko zdecydować, czy wybrać raty równe, czy malejące?
+    odpowiedz: Wybierz malejące, gdy przy nich dostaniesz potrzebną kwotę, a pierwsza rata zostawia zapas w budżecie. W innym przypadku wybierz raty równe i nadpłacaj kredyt, gdy masz wolne pieniądze.
 zrodla:
   - nazwa: "KNF – Rekomendacja S (nowelizacja z czerwca 2023 r.), zasady oceny zdolności i bufor stopy"
     url: https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf
@@ -40,7 +42,7 @@ zrodla:
     url: https://hipoteczny.pl/blog/rata-rowna-czy-malejaca/
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -160,6 +162,23 @@ Przy wzroście stóp bank przelicza odsetki od pozostałego długu. W ratach mal
 - a pierwszą malejącą z 3333 do 3667 zł.
 
 Rodzaj oprocentowania to osobna decyzja – omawiamy ją w poradniku [stała czy zmienna stopa](/poradniki/stala-czy-zmienna-stopa/).
+
+## Jak wybrać rodzaj rat w minutę?
+
+Odpowiedz na trzy pytania:
+
+1. **Czy przy ratach malejących dostaniesz potrzebną kwotę?** Jeśli nie – wybór jest prosty: raty równe.
+2. **Czy pierwsza rata malejąca zostawia w budżecie co najmniej 20–30% dochodu?** Jeśli nie – raty równe i nadpłaty, gdy będzie z czego.
+3. **Czy planujesz duże wydatki w pierwszych latach** (dziecko, auto, remont)? Jeśli tak – raty równe dają więcej luzu.
+
+Trzy razy „tak, mogę” przy malejących oznacza, że oszczędność jest w twoim zasięgu. W innym przypadku wybierz raty równe i nadpłacaj, a przewagę policzysz w [kalkulatorze nadpłaty](/kredyty/nadplata-kredytu/).
+
+## Jakich błędów unikać przy wyborze rat?
+
+- **Patrzenie tylko na sumę odsetek.** Mniejszy koszt nic nie daje, jeśli przez wysoką pierwszą ratę zabraknie na poduszkę.
+- **Raty równe bez nadpłat.** Ich zaletą jest elastyczność. Bez nadpłat płacisz po prostu więcej.
+- **Porównywanie ofert przy różnych rodzajach rat.** Porównuj RRSO i koszt przy tym samym rodzaju, inaczej wynik jest mylący.
+- **Zakładanie, że zmiana później jest pewna.** Bank nie musi zgodzić się na aneks, a może za niego pobrać opłatę.
 
 ## Kiedy wybrać raty malejące?
 

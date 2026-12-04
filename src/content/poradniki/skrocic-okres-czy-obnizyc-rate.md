@@ -27,6 +27,10 @@ faq:
     odpowiedz: Przy kolejnej nadpłacie zwykle można wybrać inny sposób. Ponowne wydłużenie skróconego okresu to zmiana umowy i może wymagać oceny zdolności.
   - pytanie: Czy przy racie malejącej wynik jest taki sam?
     odpowiedz: Kierunek jest ten sam. Dla 400 000 zł na 25 lat i 6% nadpłata 50 000 zł oszczędza 70 187 zł przy krótszym okresie i 37 501 zł przy niższej racie.
+  - pytanie: Kiedy w miesiącu najlepiej nadpłacić kredyt?
+    odpowiedz: Najlepiej zaraz po zaksięgowaniu raty, jeśli bank rozlicza nadpłatę od razu. Przy 50 000 zł i 6% różnica między początkiem a końcem miesiąca to ok. 240 zł odsetek. Gdy bank księguje nadpłatę dopiero w dniu raty, termin nie ma znaczenia.
+  - pytanie: Czy nadpłata kredytu opłaca się bardziej niż lokata?
+    odpowiedz: Przy kredycie na 6% nadpłata daje pewne 6% rocznie bez podatku. Lokata musiałaby mieć ok. 7,4% brutto, żeby po podatku Belki dać tyle samo.
 zrodla:
   - nazwa: "Ustawa o kredycie hipotecznym – art. 38–40 (Dz.U. 2025 poz. 720)"
     url: https://eli.gov.pl/eli/DU/2025/720/ogl
@@ -34,7 +38,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/1362/ogl
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 draft: false
 ---
 
@@ -144,6 +148,18 @@ Tak, ale skala jest mniejsza. Zostało 40 000 zł na 5 lat i 10%, nadpłata 10 0
 | niższa rata | 2700 zł | rata 635 zamiast 850 zł |
 
 Przy kredycie konsumenckim nadpłata może też obniżyć koszty pobrane z góry, np. prowizję. Zasady i spór po wyroku TSUE opisuje poradnik [zwrot prowizji](/poradniki/zwrot-prowizji/).
+
+## Kiedy w miesiącu zlecić nadpłatę?
+
+Odsetki rosną każdego dnia od salda. Im wcześniej nadpłata zmniejszy saldo, tym mniej odsetek. Przy nadpłacie **50 000 zł** i stopie 6% każdy dzień czekania kosztuje ok. 8 zł, a nadpłata tuż po racie zamiast tuż przed następną oszczędza ok. **240 zł**.
+
+Banki rozliczają nadpłaty różnie: jedne od razu, inne w dniu najbliższej raty. Sprawdź regulamin albo zapytaj o datę księgowania. Jeśli bank czeka do dnia raty, zlecanie wcześniej nic nie daje.
+
+## Czy nadpłata to dobra lokata?
+
+Tak, i to pewna. Każda złotówka nadpłaty przy kredycie na 6% „zarabia” 6% rocznie, bez podatku i bez ryzyka. Lokata musiałaby dawać ok. **7,4% brutto**, żeby po 19% podatku Belki zostało tyle samo. Takich lokat dziś nie ma.
+
+Są dwa haczyki. Nadpłaty nie odzyskasz, gdy pilnie potrzebujesz pieniędzy, a przy stałej stopie bank może pobrać rekompensatę. Dlatego najpierw zbuduj poduszkę, potem nadpłacaj. Porównanie z obligacjami i ETF-ami znajdziesz w poradniku [nadpłacać kredyt czy inwestować](/poradniki/nadplacac-kredyt-czy-inwestowac/).
 
 ## Kiedy lepiej skrócić okres?
 
