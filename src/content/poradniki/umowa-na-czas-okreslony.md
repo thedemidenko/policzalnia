@@ -169,7 +169,7 @@ Są trzy drogi:
 
 ## Co przysługuje, gdy umowa na czas określony się kończy?
 
-To zależy od tego, **jak** się kończy. Gdy po prostu wygasa, nie ma okresu wypowiedzenia ani odprawy. Gdy wypowiada ją pracodawca z przyczyn niedotyczących pracownika w firmie zatrudniającej co najmniej 20 osób, należy się **odprawa**: 1 pensja (staż do 2 lat), 2 pensje (2–8 lat) albo 3 pensje (ponad 8 lat), najwyżej 15-krotność płacy minimalnej. Sprawdź swój przypadek:
+To zależy od tego, **jak** się kończy. Gdy po prostu wygasa, nie ma okresu wypowiedzenia ani odprawy. Gdy wypowiada ją pracodawca z przyczyn niedotyczących pracownika w firmie zatrudniającej co najmniej 20 osób, należy się **odprawa**: 1 pensja (staż do 2 lat), 2 pensje (2–8 lat) albo 3 pensje (ponad 8 lat), najwyżej 15-krotność płacy minimalnej. Sprawdź swój przypadek: Po końcu umowy warto od razu zarejestrować się w urzędzie pracy – kroki opisujemy w poradniku [utrata pracy – co dalej](/poradniki/utrata-pracy-urzad-pracy/).
 
 ```widzet
 nazwa: koniec-umowy

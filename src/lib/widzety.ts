@@ -5,6 +5,34 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // utrata pracy: od kiedy zasiłek, ile, do kiedy ubezpieczenie zdrowotne (ustawa o rynku pracy art. 218–220, 225)
+  'utrata-pracy': async () => {
+    const { planBezrobocia } = await import('./bezrobocie');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Utrata pracy – od kiedy i ile zasiłku?</h3>
+        <label>Ostatni dzień pracy<input type="date" value="${dzis}" data-i="k"></label>
+        <label>Jak skończyła się umowa<select data-i="s"><option value="pracodawca">wypowiedzenie od pracodawcy</option><option value="terminowa">koniec umowy na czas określony</option><option value="porozumienieZakład">porozumienie – redukcja, likwidacja, upadłość, przeprowadzka</option><option value="porozumienie">porozumienie stron z innego powodu</option><option value="wlasne">moje wypowiedzenie</option><option value="wlasnePrzeprowadzka">moje wypowiedzenie z powodu przeprowadzki</option><option value="art55">rozwiązanie przeze mnie bez wypowiedzenia (art. 55 KP)</option><option value="dyscyplinarka">zwolnienie dyscyplinarne</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="o" checked> w ostatnich 18 miesiącach mam co najmniej 365 dni pracy za co najmniej płacę minimalną</label>
+        <label class="przelacznik"><input type="checkbox" data-i="z"> mam co najmniej 20 lat pracy (zasiłek 120%)</label>
+        <label class="przelacznik"><input type="checkbox" data-i="l"> zasiłek przez rok: dziecko i bezrobotny małżonek, samotny rodzic, 50+ z 20 latami, niepełnosprawność, Karta Dużej Rodziny</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const p = planBezrobocia({ koniec: q('k').value || dzis, sposob: q('s').value as 'pracodawca', okres365: q('o').checked, staz20: q('z').checked, dluzszy: q('l').checked });
+        o('werdykt').textContent = p.prawo ? `Zasiłek od ${data(p.zasilekOd!)}: ${zl(p.netto90)} na rękę przez pierwsze 90 dni` : 'Zasiłek nie przysługuje – ale rejestracja nadal się opłaca';
+        const t: string[] = [];
+        t.push(p.prawo ? `Później ${zl(p.nettoPozniej)} miesięcznie, razem ok. ${zl(p.sumaNetto)} za ${p.dniPlatne} dni (${p.powod}).` : `Powód: ${p.powod}. Status bezrobotnego daje mimo to ubezpieczenie zdrowotne, a także dostęp do szkoleń, staży i dofinansowania na firmę.`);
+        t.push(`Zarejestruj się najlepiej następnego dnia po ostatnim dniu pracy – zasiłek liczy się od dnia rejestracji. Ubezpieczenie zdrowotne z pracy wygasa ${data(p.zdrowotneDo)}.`);
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // komornik: terminy skargi i spłaty z 3% opłatą, kwota wolna na koncie, przedawnienie (art. 767 § 4, 825 pkt 1¹ KPC)
   'komornik-co-teraz': async () => {
     const { komornik } = await import('./komornik');

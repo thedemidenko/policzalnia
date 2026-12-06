@@ -120,7 +120,7 @@ nazwa: wypowiedzenie-czy-porozumienie
 ## Kiedy lepiej nie zgadzać się na porozumienie stron?
 
 - **Masz ochronę przed zwolnieniem** – w ciąży, na [urlopie macierzyńskim](/praca/urlop-macierzynski/) lub rodzicielskim, na 4 lata przed wiekiem emerytalnym (art. 39), na zwolnieniu lekarskim lub urlopie (art. 41). Pracodawca nie może wtedy wypowiedzieć umowy, ale porozumienie jest dozwolone – podpisując je, rezygnujesz z ochrony.
-- **Planujesz zasiłek**, a powodem rozstania nie jest redukcja, likwidacja ani upadłość – porozumienie oznacza 90 dni bez zasiłku.
+- **Planujesz zasiłek**, a powodem rozstania nie jest redukcja, likwidacja ani upadłość – porozumienie oznacza 90 dni bez zasiłku. Co zrobić zaraz po rozstaniu, opisujemy w tekście o [utracie pracy i rejestracji w urzędzie](/poradniki/utrata-pracy-urzad-pracy/).
 - **Uważasz, że zwolnienie jest nieuzasadnione** – od wypowiedzenia można się odwołać do sądu pracy w ciągu 21 dni (art. 264) i żądać przywrócenia do pracy lub odszkodowania. Od porozumienia – tylko gdy podpisano je pod wpływem błędu lub groźby.
 - **Pracodawca zwalnia z obowiązku pracy** – przy wypowiedzeniu może zwolnić Cię ze świadczenia pracy z zachowaniem pensji (art. 36²), co daje czas na szukanie pracy.
 

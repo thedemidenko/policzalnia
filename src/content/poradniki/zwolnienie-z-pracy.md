@@ -129,7 +129,7 @@ W świadectwie są m.in. okres zatrudnienia, wymiar etatu, tryb i podstawa prawn
 
 **Zasiłek chorobowy po końcu pracy** przysługuje, jeśli niezdolność do pracy powstała **najpóźniej 14 dni** po zakończeniu umowy i trwa bez przerwy **co najmniej 30 dni** (art. 7 ustawy zasiłkowej). Nie przysługuje, gdy masz już nową pracę z ubezpieczeniem chorobowym, prawo do emerytury lub renty albo prawo do zasiłku dla bezrobotnych (art. 13). Ile wynosi zasiłek chorobowy – 80% czy 100% – wyjaśniamy w poradniku [L4 – 80 czy 100%](/poradniki/l4-80-czy-100/).
 
-**Zasiłek dla bezrobotnych** zależy od sposobu rozstania: po wypowiedzeniu od pracodawcy – od dnia rejestracji, po porozumieniu stron – zwykle po 90 dniach, a po własnym wypowiedzeniu lub zwolnieniu dyscyplinarnym – wcale. Kwotę sprawdzisz w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/).
+**Zasiłek dla bezrobotnych** zależy od sposobu rozstania: po wypowiedzeniu od pracodawcy – od dnia rejestracji, po porozumieniu stron – zwykle po 90 dniach, a po własnym wypowiedzeniu lub zwolnieniu dyscyplinarnym – wcale. Kwotę sprawdzisz w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/). Jak zarejestrować się w urzędzie pracy i jakich obowiązków pilnować, żeby nie stracić statusu, opisujemy w poradniku [utrata pracy – rejestracja w urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
 
 ## Co, jeśli masz zakaz konkurencji po odejściu?
 

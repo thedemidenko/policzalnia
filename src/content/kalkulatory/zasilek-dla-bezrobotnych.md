@@ -76,7 +76,7 @@ Zasiłek przysługuje osobie zarejestrowanej jako bezrobotna, która w ciągu **
 - wykonywała zlecenia lub inne umowy cywilnoprawne, od których opłacano składki ZUS i FP od kwoty co najmniej płacy minimalnej,
 - prowadziła działalność gospodarczą i opłacała składki (także w innych przypadkach wymienionych w art. 218 ustawy, np. praca nakładcza).
 
-Zasiłek przysługuje za każdy dzień od rejestracji w powiatowym urzędzie pracy, chyba że zachodzi jeden z wyjątków z art. 220 ustawy.
+Zasiłek przysługuje za każdy dzień od rejestracji w powiatowym urzędzie pracy, chyba że zachodzi jeden z wyjątków z art. 220 ustawy. Jak się zarejestrować i czego pilnować później – kontakt co 90 dni, dorabianie, wyjazdy – wyjaśniamy w poradniku o [rejestracji w urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
 
 ## Kiedy zasiłek nie przysługuje wcale?
 
