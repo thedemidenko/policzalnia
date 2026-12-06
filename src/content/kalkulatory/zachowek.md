@@ -80,7 +80,7 @@ Przykłady przy spadku 600 000 zł:
 | dziecko i 2 wnuków po zmarłym dziecku | 1/2, 1/4, 1/4 | 300&nbsp;000, 150&nbsp;000, 150&nbsp;000&nbsp;zł |
 | małżonek i oboje rodzice | 1/2, 1/4, 1/4 | 300&nbsp;000, 150&nbsp;000, 150&nbsp;000&nbsp;zł |
 
-Gdy nie ma małżonka, zstępnych, rodziców ani rodzeństwa, dziedziczą dziadkowie, ich potomkowie, pasierbowie, a na końcu gmina – tych przypadków kalkulator nie liczy. Małżonek w separacji nie dziedziczy. Podatek od spadku w najbliższej rodzinie po zgłoszeniu wynosi 0 zł – policzysz go w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/).
+Gdy nie ma małżonka, zstępnych, rodziców ani rodzeństwa, dziedziczą dziadkowie, ich potomkowie, pasierbowie, a na końcu gmina – tych przypadków kalkulator nie liczy. Małżonek w separacji nie dziedziczy. Podatek od spadku w najbliższej rodzinie po zgłoszeniu wynosi 0 zł – policzysz go w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/). Kto dziedziczy, potwierdza sąd albo notariusz – zobacz, jak przebiega [stwierdzenie nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/).
 
 ## Ile wynosi zachowek?
 
@@ -93,7 +93,7 @@ Zachowek to **połowa wartości udziału**, który przypadłby uprawnionemu przy
 | 600&nbsp;000&nbsp;zł | samo 3 dzieci | 1/3 | 100&nbsp;000&nbsp;zł | 133&nbsp;333,33&nbsp;zł |
 | 1&nbsp;000&nbsp;000&nbsp;zł | małżonek i 1 dziecko | 1/2 | 250&nbsp;000&nbsp;zł | 333&nbsp;333,33&nbsp;zł |
 
-Przy ustalaniu udziałów liczy się także spadkobierców, którzy spadek odrzucili lub zostali uznani za niegodnych, a pomija tych, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni (art. 992).
+Przy ustalaniu udziałów liczy się także spadkobierców, którzy spadek odrzucili lub zostali uznani za niegodnych, a pomija tych, którzy zrzekli się dziedziczenia albo zostali wydziedziczeni (art. 992). Kiedy i jak odrzucić spadek z długami, opisujemy w poradniku o [odrzuceniu spadku](/poradniki/odrzucenie-spadku/).
 
 ## Jak darowizny wpływają na zachowek?
 
@@ -109,4 +109,4 @@ Wartość darowizny liczy się według **stanu z chwili darowizny i cen z chwili
 
 Zachowku żąda się najpierw **od spadkobierców** (art. 991 § 2), a gdy nie można go od nich uzyskać – od osób, które dostały **zapis windykacyjny**, i od **obdarowanych**, ale tylko do wysokości ich wzbogacenia (art. 999¹–1000). Spadkobierca, który sam jest uprawniony do zachowku, odpowiada tylko ponad swój zachowek (art. 999).
 
-Roszczenie **przedawnia się po 5 latach** od ogłoszenia testamentu, a wobec obdarowanych – po 5 latach od otwarcia spadku (art. 1007). Zobowiązany może prosić sąd o rozłożenie na raty (do 5 lat), odroczenie, a wyjątkowo o obniżenie zachowku (art. 997¹). Opłatę od pozwu o zachowek policzysz w [kalkulatorze opłaty sądowej](/firma/oplata-sadowa/), a odsetki za zwłokę z zapłatą – w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/). O przekazaniu majątku za życia piszemy w poradniku [darowizna od rodziców](/poradniki/darowizna-od-rodzicow/).
+Roszczenie **przedawnia się po 5 latach** od ogłoszenia testamentu, a wobec obdarowanych – po 5 latach od otwarcia spadku (art. 1007). Zobowiązany może prosić sąd o rozłożenie na raty (do 5 lat), odroczenie, a wyjątkowo o obniżenie zachowku (art. 997¹). Opłatę od pozwu o zachowek policzysz w [kalkulatorze opłaty sądowej](/firma/oplata-sadowa/), a odsetki za zwłokę z zapłatą – w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/). O przekazaniu majątku za życia piszemy w poradniku [darowizna od rodziców](/poradniki/darowizna-od-rodzicow/). Kiedy spadkodawca może odebrać prawo do zachowku, wyjaśniamy w poradniku o [testamencie i wydziedziczeniu](/poradniki/testament-i-wydziedziczenie/).

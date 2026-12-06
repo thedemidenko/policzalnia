@@ -5,6 +5,81 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // odrzucenie spadku: ostatni dzień terminu (art. 1015, 112, 115 KC) i koszt oświadczeń
+  'odrzucenie-spadku': async () => {
+    const { terminSpadku, kosztOdrzucenia } = await import('./spadek');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Do kiedy odrzucić spadek i ile to kosztuje?</h3>
+        <label>Od kiedy wiesz, że dziedziczysz (zwykle dzień śmierci)<input type="date" value="${dzis}" data-i="d"></label>
+        <label>Ile osób odrzuca (ty, małżonek, dzieci…) <output data-o="n"></output><input type="range" min="1" max="10" step="1" value="1" data-i="n"></label>
+        <label>Gdzie<select data-i="g"><option value="notariusz">u notariusza</option><option value="sad">w sądzie</option></select></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const d = q('d').value || dzis, n = +q('n').value, g = q('g').value as 'notariusz' | 'sad';
+        o('n').textContent = String(n);
+        const t = terminSpadku(d), k = kosztOdrzucenia(n, g);
+        const zostalo = Math.round((Date.parse(t.koniec) - Date.parse(dzis)) / 864e5);
+        o('werdykt').textContent = zostalo < 0 ? `Termin minął ${data(t.koniec)}` : `Ostatni dzień: ${data(t.koniec)}${zostalo <= 30 ? ` – zostało ${zostalo} dni` : ''}`;
+        o('opis').textContent = `${t.przesuniety ? 'Termin przypadał na dzień wolny, więc przesuwa się na najbliższy dzień roboczy. ' : ''}${zostalo < 0 ? 'Po terminie spadek uważa się za przyjęty z dobrodziejstwem inwentarza – długi spłacasz tylko do wartości spadku. Odrzucić można jeszcze tylko przez sąd, gdy termin minął przez błąd lub groźbę. ' : 'Wystarczy, że przed terminem złożysz wniosek w sądzie. '}Koszt: ${g === 'sad' ? `${zl(k.naOsobe)} opłaty sądowej od wniosku, razem ok. ${zl(k.razem)}` : `ok. ${zl(k.naOsobe)} na osobę z VAT i wypisem, razem ok. ${zl(k.razem)}`}. Każda osoba ma własny termin, liczony od dnia, w którym dowiedziała się, że dziedziczy.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // stwierdzenie nabycia spadku: notariusz czy sąd – koszt (taksa § 10a, UKSC art. 49)
+  'stwierdzenie-nabycia': async () => {
+    const { kosztStwierdzenia } = await import('./spadek');
+    return (el) => {
+      el.innerHTML = `<h3>Ile kosztuje poświadczenie dziedziczenia u notariusza, a ile sąd?</h3>
+        <label>Liczba spadkobierców <output data-o="n"></output><input type="range" min="1" max="8" step="1" value="2" data-i="n"></label>
+        <label>Testament<select data-i="t"><option value="brak">brak – dziedziczenie z ustawy</option><option value="zwykly">jest testament</option><option value="windykacyjny">testament z zapisem windykacyjnym</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="r" checked> wszyscy spadkobiercy przyjdą razem</label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const n = +q('n').value;
+        o('n').textContent = String(n);
+        const x = kosztStwierdzenia({ spadkobiercy: n, testament: q('t').value as 'brak' | 'zwykly' | 'windykacyjny', razem: q('r').checked });
+        const max = Math.max(...x.pozycje.map((p) => p.kwota), 1);
+        o('b').innerHTML = x.pozycje.map((p, i) => `<div class="ws-wiersz"><span class="ws-et">${p.nazwa}</span><span class="ws-pasek"><i style="--w:${((p.kwota / max) * 100).toFixed(1)}%;--k:var(--w${i % 6})"></i></span><b>${zl(p.kwota)}</b></div>`).join('');
+        o('werdykt').textContent = `Notariusz: do ${zl(x.notariusz)} z VAT · sąd: ${zl(x.sad)}`;
+        o('opis').textContent = `Kwoty u notariusza to stawki maksymalne (VAT ${zl(x.vat)} wliczony) – kancelaria może wziąć mniej. Notariusz działa w jeden dzień, ale tylko gdy wszyscy spadkobiercy są zgodni i nie ma testamentu szczególnego. Sąd jest tańszy, za to czeka się na rozprawę zwykle kilka miesięcy. Do tego odpisy postanowienia.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // wydziedziczenie: czy ma szansę się utrzymać (art. 949, 958, 1008–1011 KC)
+  'wydziedziczenie': async () => {
+    const { testWydziedziczenia } = await import('./spadek');
+    return (el) => {
+      el.innerHTML = `<h3>Czy wydziedziczenie się utrzyma?</h3>
+        <label>Forma testamentu<select data-i="f"><option value="wlasnoreczny">napisany w całości ręcznie i podpisany</option><option value="notarialny">u notariusza</option><option value="komputer">wydrukowany i podpisany</option><option value="brak">bez testamentu (tylko „nie chcę, żeby dziedziczył”)</option></select></label>
+        <label>Powód<select data-i="p"><option value="obowiazki">uporczywie nie dopełnia obowiązków rodzinnych</option><option value="przestepstwo">przestępstwo wobec mnie lub bliskich, rażąca obraza</option><option value="zasady">uporczywie postępuje sprzecznie z zasadami współżycia</option><option value="inna">inny (np. brak kontaktu, kłótnia)</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="w" checked> powód opisany w testamencie</label>
+        <label class="przelacznik"><input type="checkbox" data-i="b"> pogodziliśmy się po napisaniu testamentu</label>
+        <label class="przelacznik"><input type="checkbox" data-i="d"> wydziedziczany ma dzieci</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const x = testWydziedziczenia({ forma: q('f').value as 'wlasnoreczny' | 'notarialny' | 'komputer' | 'brak', przyczyna: q('p').value as 'zasady' | 'przestepstwo' | 'obowiazki' | 'inna', przyczynaWpisana: q('w').checked, przebaczenie: q('b').checked, maDzieci: q('d').checked });
+        o('werdykt').textContent = x.skuteczne ? 'Wydziedziczenie ma szansę się utrzymać' : 'Wydziedziczenie nie zadziała – należy się zachowek';
+        o('opis').textContent = [...x.bledy, ...x.uwagi].join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kiedy przejść na emeryturę: ile daje każdy dodatkowy miesiąc pracy (art. 25–26 ustawy o emeryturach z FUS)
   'kiedy-emerytura': async () => {
     const { kiedyEmerytura } = await import('./kiedy-emerytura');

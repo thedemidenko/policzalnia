@@ -56,10 +56,10 @@ Najbliższa rodzina – tzw. **grupa zerowa** – jest zwolniona z podatku bez w
 
 Warunki zwolnienia:
 
-- **zgłoszenie na formularzu SD-Z2 w ciągu 6 miesięcy** – od otrzymania darowizny, a przy spadku od uprawomocnienia się postanowienia sądu (albo zarejestrowania aktu poświadczenia dziedziczenia). Zgłoszenie nie jest potrzebne, gdy darowiznę zawarto u notariusza albo suma od tej osoby z 5 lat nie przekracza 36 120 zł,
+- **zgłoszenie na formularzu SD-Z2 w ciągu 6 miesięcy** – od otrzymania darowizny, a przy spadku od uprawomocnienia się postanowienia sądu (albo zarejestrowania aktu poświadczenia dziedziczenia). Zgłoszenie nie jest potrzebne, gdy darowiznę zawarto u notariusza albo suma od tej osoby z 5 lat nie przekracza 36 120 zł, Jak uzyskać postanowienie albo akt poświadczenia dziedziczenia, piszemy w poradniku o [stwierdzeniu nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/).
 - **darowizna pieniędzy powyżej 36 120 zł** musi trafić przelewem na konto obdarowanego (albo przekazem pocztowym) – gotówka „do ręki” traci zwolnienie.
 
-Bez zgłoszenia w terminie najbliższa rodzina płaci podatek jak I grupa.
+Bez zgłoszenia w terminie najbliższa rodzina płaci podatek jak I grupa. Kto spadek odrzucił, niczego nie zgłasza – więcej w poradniku o [odrzuceniu spadku](/poradniki/odrzucenie-spadku/).
 
 ## Ile wynosi podatek od darowizny w poszczególnych grupach?
 
@@ -113,4 +113,4 @@ Po złożeniu zeznania SD-3 urząd skarbowy wydaje decyzję, a podatek płaci si
 
 Jeżeli darowizna wychodzi na jaw dopiero w czasie kontroli, czynności sprawdzających albo postępowania podatkowego – np. gdy podatnik powołuje się na nią, wyjaśniając źródło pieniędzy – a podatek nie był zapłacony, nabycie jest opodatkowane stawką **20% od całej wartości** (art. 15 ust. 4). Nie ma wtedy kwoty wolnej ani zwolnienia dla najbliższej rodziny. Dlatego warto zgłosić darowiznę w terminie, nawet jeśli podatek wyniesie zero.
 
-Jak dzieli się spadek bez testamentu i ile wynosi zachowek osób pominiętych w testamencie, sprawdzisz w [kalkulatorze zachowku i dziedziczenia](/firma/zachowek/).
+Jak dzieli się spadek bez testamentu i ile wynosi zachowek osób pominiętych w testamencie, sprawdzisz w [kalkulatorze zachowku i dziedziczenia](/firma/zachowek/). Jak napisać ważny testament, opisujemy w poradniku o [testamencie i wydziedziczeniu](/poradniki/testament-i-wydziedziczenie/).

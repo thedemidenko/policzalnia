@@ -99,7 +99,7 @@ Pozew w **elektronicznym postępowaniu upominawczym** (e-sąd) i pozew spełniaj
 | zażalenie (co do zasady) | 1/5 opłaty |
 | pozew o rozwód, separację, ochronę dóbr osobistych | 600&nbsp;zł stałej opłaty (art. 26) |
 
-Oprócz opłaty mogą dojść **wydatki** – np. wynagrodzenie biegłego – i koszty pełnomocnika. Przegrywający zwraca zwykle koszty wygrywającemu. Do kwoty roszczenia nie wlicza się odsetek – ich wysokość policzysz w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/).
+Oprócz opłaty mogą dojść **wydatki** – np. wynagrodzenie biegłego – i koszty pełnomocnika. Przegrywający zwraca zwykle koszty wygrywającemu. Do kwoty roszczenia nie wlicza się odsetek – ich wysokość policzysz w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/). W sprawach spadkowych opłaty są stałe – np. 100 zł od wniosku o [stwierdzenie nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/) i tyle samo od wniosku o odebranie oświadczenia o [odrzuceniu spadku](/poradniki/odrzucenie-spadku/).
 
 ## Kiedy sąd zwraca opłatę?
 

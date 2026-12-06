@@ -57,7 +57,7 @@ Sprzedaż mieszkania, domu czy działki jest opodatkowana, jeśli następuje **p
 
 Szczególne przypadki:
 
-- **spadek** – 5 lat liczy się od końca roku, w którym mieszkanie kupił **spadkodawca** (art. 10 ust. 5) – kto i w jakiej części dziedziczy z ustawy, pokaże [kalkulator dziedziczenia](/firma/zachowek/),
+- **spadek** – 5 lat liczy się od końca roku, w którym mieszkanie kupił **spadkodawca** (art. 10 ust. 5) – kto i w jakiej części dziedziczy z ustawy, pokaże [kalkulator dziedziczenia](/firma/zachowek/), a przed sprzedażą potrzebne jest [stwierdzenie nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/),
 - **darowizna** – od końca roku **darowizny** (obdarowany „zaczyna od zera”),
 - **po rozwodzie** – od końca roku, w którym mieszkanie kupiono **do majątku wspólnego** małżonków, a nie od podziału majątku (art. 10 ust. 6),
 - **dział spadku** – otrzymanie mieszkania w dziale spadku do wysokości swojego udziału nie jest nowym nabyciem (art. 10 ust. 7).
