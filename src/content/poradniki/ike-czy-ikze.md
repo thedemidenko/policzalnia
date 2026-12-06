@@ -187,7 +187,7 @@ W 2025 r. najwięcej nowych kont otwierały domy maklerskie – praktycznie co d
 
 ## Kiedy w roku wpłacać na IKE i IKZE?
 
-Limit dotyczy roku kalendarzowego – wpłaty muszą trafić na konto **do 31 grudnia**, a niewykorzystanej części nie przeniesiesz na następny rok. Na IKZE to szczególnie ważne: odliczysz w zeznaniu tylko wpłaty zaksięgowane w danym roku. Przelew zlecony 31 grudnia może dojść dopiero w styczniu.
+Limit dotyczy roku kalendarzowego – wpłaty muszą trafić na konto **do 31 grudnia**, a niewykorzystanej części nie przeniesiesz na następny rok. Na IKZE to szczególnie ważne: odliczysz w zeznaniu tylko wpłaty zaksięgowane w danym roku. Przelew zlecony 31 grudnia może dojść dopiero w styczniu. Co jeszcze warto zrobić przed Sylwestrem, żeby obniżyć podatek za ten rok, zebraliśmy w poradniku [jak zapłacić mniej podatku do 31 grudnia](/poradniki/podatek-przed-koncem-roku/).
 
 Im wcześniej w roku wpłacisz, tym dłużej pieniądze pracują – przy 6% rocznie wpłata w styczniu zamiast w grudniu to w skali 20 lat kilka procent więcej na koncie. Jeśli nie masz całej kwoty na początku roku, ustaw stałe przelewy co miesiąc: 2355 zł miesięcznie wypełnia limit IKE w 2026 r., a 942 zł – limit IKZE.
 

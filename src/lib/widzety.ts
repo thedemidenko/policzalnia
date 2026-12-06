@@ -5,6 +5,109 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // koniec roku: ile podatku za 2026 r. obniżą jeszcze IKZE, darowizna i internet
+  'koniec-roku': async () => {
+    const { koniecRoku } = await import('./koniec-roku');
+    return (el) => {
+      el.innerHTML = `<h3>Ile podatku odzyskasz, jeśli zdążysz przed 31 grudnia?</h3>
+        <label>Jak się rozliczasz<select data-i="f"><option value="skala12">skala – 12%</option><option value="skala32">skala – 32% (drugi próg)</option><option value="liniowy">podatek liniowy 19%</option><option value="r8.5">ryczałt 8,5%</option><option value="r12">ryczałt 12%</option><option value="r15">ryczałt 15%</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="j"> prowadzę działalność (wyższy limit IKZE)</label>
+        <label>Dochód w tym roku (przy ryczałcie – przychód) <output data-o="d"></output><input type="range" min="20000" max="400000" step="5000" value="90000" data-i="d"></label>
+        <label>Na IKZE wpłacono już w tym roku <output data-o="w"></output><input type="range" min="0" max="16956" step="100" value="0" data-i="w"></label>
+        <label>Dopłata na IKZE do 31 grudnia <output data-o="i"></output><input type="range" min="0" max="16956" step="100" value="5000" data-i="i"></label>
+        <label>Darowizna na OPP, cele religijne lub szkołę <output data-o="g"></output><input type="range" min="0" max="20000" step="100" value="500" data-i="g"></label>
+        <label>Opłacone faktury za internet w 2026 r. <output data-o="n"></output><input type="range" min="0" max="760" step="10" value="600" data-i="n"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const fv = q('f').value, ryczalt = fv.startsWith('r');
+        const x = koniecRoku({ forma: ryczalt ? 'ryczalt' : (fv as 'skala12' | 'skala32' | 'liniowy'), stawkaRyczaltu: ryczalt ? +fv.slice(1) : undefined, dzialalnosc: q('j').checked, dochod: +q('d').value, ikzeWplacone: +q('w').value, ikzeDoplata: +q('i').value, darowizna: +q('g').value, internet: +q('n').value });
+        o('d').textContent = zl(+q('d').value); o('w').textContent = zl(+q('w').value); o('i').textContent = zl(+q('i').value); o('g').textContent = zl(+q('g').value); o('n').textContent = zl(+q('n').value);
+        const max = Math.max(...x.pozycje.map((p) => p.oszczednosc), 1);
+        o('b').innerHTML = x.pozycje.map((p, i) => `<div class="ws-wiersz"><span class="ws-et">${p.nazwa}</span><span class="ws-pasek"><i style="--w:${((p.oszczednosc / max) * 100).toFixed(1)}%;--k:var(--w${i})"></i></span><b>${zl(p.oszczednosc)}</b></div>`).join('');
+        o('werdykt').textContent = `Mniej podatku za 2026 r.: ${zl(x.razem)}`;
+        const uw: string[] = [];
+        uw.push(`Limit IKZE na 2026 r.: ${zl(x.limitIkze)}, wolne jeszcze ${zl(x.ikzeWolne)}.`);
+        if (!x.darowiznaOk) uw.push('Na podatku liniowym odliczysz tylko darowiznę na kształcenie zawodowe w publicznych szkołach – darowizna na fundację nie obniży podatku.');
+        else uw.push(`Darowizny odliczysz do 6% dochodu, czyli do ${zl(x.limitDarowizn)}.`);
+        if (fv === 'liniowy') uw.push('Ulgi na internet na liniowym nie ma.');
+        uw.push('Pieniądze muszą dotrzeć do 31 grudnia. 24–27 grudnia banki nie księgują przelewów między bankami, więc bezpieczniej zlecić je przed świętami albo najpóźniej 28–29 grudnia.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // raty 0%: ile naprawdę kosztują, RRSO i czy działa ustawa o kredycie konsumenckim
+  'raty-zero': async () => {
+    return (el) => {
+      el.innerHTML = `<h3>Ile naprawdę kosztują „raty 0%”?</h3>
+        <label>Cena towaru <output data-o="c"></output><input type="range" min="500" max="20000" step="100" value="4000" data-i="c"></label>
+        <label>Liczba rat<select data-i="n"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select></label>
+        <label>Prowizja doliczona do rat <output data-o="p"></output><input type="range" min="0" max="15" step="0.5" value="0" data-i="p"></label>
+        <label>Ubezpieczenie miesięcznie <output data-o="u"></output><input type="range" min="0" max="40" step="1" value="9" data-i="u"></label>
+        <label>Rabat przy zapłacie gotówką <output data-o="r"></output><input type="range" min="0" max="15" step="1" value="0" data-i="r"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pr = (v: number) => `${v.toLocaleString('pl-PL', { maximumFractionDigits: 2 })}%`;
+      const licz = () => {
+        const cena = +q('c').value, n = +q('n').value, p = +q('p').value, u = +q('u').value, rab = +q('r').value;
+        o('c').textContent = zl(cena); o('p').textContent = pr(p); o('u').textContent = u ? zl(u) : 'brak'; o('r').textContent = rab ? pr(rab) : 'brak';
+        const gotowka = Math.round(cena * (1 - rab / 100));
+        const prow = Math.round(cena * p) / 100;
+        const rata = Math.round(((cena + prow) / n + u) * 100) / 100;
+        const suma = Math.round(rata * n * 100) / 100;
+        const koszt = Math.round((suma - gotowka) * 100) / 100;
+        // RRSO: wypłata = cena gotówkowa, spłata = raty
+        const npv = (i: number) => Array.from({ length: n }, (_, k) => rata / Math.pow(1 + i, k + 1)).reduce((a, b) => a + b, 0) - gotowka;
+        let lo = 0, hi = 0.2; for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (npv(mid) > 0) lo = mid; else hi = mid; }
+        const rrso = koszt > 0 ? Math.round((Math.pow(1 + (lo + hi) / 2, 12) - 1) * 10000) / 100 : 0;
+        const max = Math.max(suma, 1);
+        o('b').innerHTML = ([['Cena za gotówkę', gotowka, 0], ['Suma rat', suma, 2]] as [string, number, number][]).map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = koszt > 0 ? `Rata ${zl(rata)} · koszt kredytu ${zl(koszt)} · RRSO ${pr(rrso)}` : `Rata ${zl(rata)} – kredyt naprawdę darmowy`;
+        o('opis').textContent = koszt > 0 ? `Oprocentowanie 0% nie oznacza darmowego kredytu – liczy się RRSO, które obejmuje prowizję, ubezpieczenie i utracony rabat. Skoro kredyt kosztuje, działa ustawa o kredycie konsumenckim: masz 14 dni na odstąpienie i możesz spłacić go wcześniej z obniżeniem kosztów.` : 'Gdy nie płacisz ani odsetek, ani żadnych opłat, ustawa o kredycie konsumenckim w ogóle nie obowiązuje (art. 4 ust. 1 pkt 1) – nie ma więc 14 dni na odstąpienie od samej umowy kredytu. Pilnuj terminowych spłat: opóźnienie zwykle oznacza odsetki i wpis do BIK.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // zwrot i reklamacja prezentu: terminy z ustawy o prawach konsumenta
+  'zwrot-prezentu': async () => {
+    const { zwrot } = await import('./konsument');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Do kiedy oddasz albo zareklamujesz prezent?</h3>
+        <label>Gdzie kupiony<select data-i="k"><option value="internet">w internecie</option><option value="stacjonarny">w sklepie stacjonarnym</option></select></label>
+        <label>Dzień odbioru paczki albo zakupu w sklepie<input type="date" value="${dzis}" data-i="d"></label>
+        <label>Co to za rzecz<select data-i="t"><option value="zwykly">zwykły towar (ubrania, sprzęt, książki…)</option><option value="zamowienie">robiony na zamówienie, z grawerem lub personalizacją</option><option value="higiena">kosmetyk lub bielizna w zapieczętowanym opakowaniu – otwarte</option><option value="zywnosc">żywność, kwiaty</option><option value="cyfrowe">gra, film, program – otwarta płyta albo pobrany kod</option></select></label>
+        <label>Sklep daje dłuższy termin zwrotu (dni) <output data-o="r"></output><input type="range" min="0" max="100" step="1" value="0" data-i="r"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const kanal = q('k').value as 'internet' | 'stacjonarny', r = +q('r').value;
+        o('r').textContent = r ? `${r} dni` : 'nie';
+        const x = zwrot({ kanal, data: q('d').value || dzis, towar: q('t').value as 'zwykly', regulamin: r });
+        const zw: string[] = [];
+        if (x.ustawowy) zw.push(`Bez podania przyczyny: oświadczenie wyślij do ${data(x.ustawowy)}, a towar odeślij w 14 dni od jego wysłania. Pieniądze sklep zwraca w 14 dni.`);
+        else if (kanal === 'stacjonarny') zw.push('W sklepie stacjonarnym prawo nie daje zwrotu bez przyczyny – decyduje regulamin sklepu.');
+        else zw.push('Tego rodzaju rzeczy z internetu nie oddasz bez przyczyny (art. 38 ustawy o prawach konsumenta).');
+        if (x.sklepowy) zw.push(`Według regulaminu sklepu – do ${data(x.sklepowy)}.`);
+        o('werdykt').textContent = x.ustawowy ? `Zwrot do ${data(x.ustawowy)}` : x.sklepowy ? `Zwrot według regulaminu do ${data(x.sklepowy)}` : 'Zwrotu bez przyczyny nie ma';
+        o('opis').textContent = `${zw.join(' ')} Jeśli rzecz jest wadliwa, reklamujesz ją niezależnie od tego – sprzedawca odpowiada za wady ujawnione do ${data(x.reklamacjaDo)}, a na reklamację musi odpowiedzieć w 14 dni.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // odrzucenie spadku: ostatni dzień terminu (art. 1015, 112, 115 KC) i koszt oświadczeń
   'odrzucenie-spadku': async () => {
     const { terminSpadku, kosztOdrzucenia } = await import('./spadek');

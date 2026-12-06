@@ -121,7 +121,7 @@ Wnioski:
 
 ## Jak odliczyć IKZE w PIT?
 
-1. Wpłać pieniądze na IKZE tak, żeby **zostały zaksięgowane do 31 grudnia** – liczy się data wpływu, nie przelewu.
+1. Wpłać pieniądze na IKZE tak, żeby **zostały zaksięgowane do 31 grudnia** – liczy się data wpływu, nie przelewu. Inne ruchy, które trzeba zrobić przed końcem roku, zebraliśmy w poradniku [jak zapłacić mniej podatku do 31 grudnia](/poradniki/podatek-przed-koncem-roku/).
 2. Instytucja prowadząca IKZE wyśle zaświadczenie o wpłatach (zwykle w styczniu–lutym).
 3. W zeznaniu PIT-37 lub PIT-36 wpisz wpłaty w załączniku **PIT/O** (na liniowym – w PIT-36L, na ryczałcie – w PIT-28). Na etacie ulgę możesz też dodać w Twoim e-PIT.
 4. Zwrot przyjdzie po rozliczeniu – zwykle do 45 dni od złożenia zeznania przez internet.

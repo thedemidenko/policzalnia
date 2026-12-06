@@ -135,7 +135,7 @@ Podobnie jest przy etacie z dodatkowymi zleceniami albo działalnością na skal
 
 ### Czy wspólne rozliczenie z małżonkiem się opłaca?
 
-To najskuteczniejszy sposób. Przy wspólnym rozliczeniu podatek liczy się od połowy łącznego dochodu małżonków i mnoży przez dwa – każdy z małżonków ma do wykorzystania swoje 120 000 zł w pierwszym progu. Opłaca się, gdy jedno z małżonków przekracza próg, a drugie zarabia mniej:
+To najskuteczniejszy sposób. Przy wspólnym rozliczeniu podatek liczy się od połowy łącznego dochodu małżonków i mnoży przez dwa – każdy z małżonków ma do wykorzystania swoje 120 000 zł w pierwszym progu. Opłaca się, gdy jedno z małżonków przekracza próg, a drugie zarabia mniej: Do wspólnego rozliczenia za cały rok wystarczy ślub do 31 grudnia – to i inne ruchy przed końcem roku opisujemy w poradniku [jak obniżyć podatek przed końcem roku](/poradniki/podatek-przed-koncem-roku/).
 
 | Dochody małżonków | Podatek osobno | Podatek wspólnie | Korzyść |
 | --- | --- | --- | --- |

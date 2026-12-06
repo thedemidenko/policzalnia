@@ -66,7 +66,7 @@ draft: false
 | składki związkowe | do 840 zł | dochodu |
 | ulga abolicyjna | przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/) | podatku |
 
-**Od dochodu czy od podatku?** Ulga od dochodu zmniejsza podstawę opodatkowania, więc daje oszczędność równą stawce podatku – 12% (albo 32% w drugim progu). Ulga od podatku – na dzieci i abolicyjna – obniża podatek złotówka za złotówkę.
+**Od dochodu czy od podatku?** Ulga od dochodu zmniejsza podstawę opodatkowania, więc daje oszczędność równą stawce podatku – 12% (albo 32% w drugim progu). Ulga od podatku – na dzieci i abolicyjna – obniża podatek złotówka za złotówkę. Większość ulg od dochodu liczy się według dnia zapłaty – co trzeba wpłacić jeszcze do 31 grudnia, pokazujemy w poradniku [jak obniżyć podatek przed końcem roku](/poradniki/podatek-przed-koncem-roku/).
 
 Sprawdź, ile dadzą Ci ulgi:
 

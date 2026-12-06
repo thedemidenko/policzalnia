@@ -79,7 +79,7 @@ Przy kredycie 20 000 zł na 48 miesięcy najtańsze oferty miały oprocentowanie
 
 ## Dlaczego RRSO jest ważniejsze od oprocentowania?
 
-Bo uwzględnia **wszystkie koszty**: odsetki, prowizję i ubezpieczenia. Porównanie dla 30 000 zł na 4 lata:
+Bo uwzględnia **wszystkie koszty**: odsetki, prowizję i ubezpieczenia. Porównanie dla 30 000 zł na 4 lata: To samo dotyczy rat w sklepie – dlaczego „raty 0%” często mają RRSO powyżej zera, pokazujemy w poradniku o [ratach 0%](/poradniki/raty-zero-procent/).
 
 | Oferta | Rata | Całkowity koszt | RRSO |
 | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ Ogólne porównanie zawiera poradnik [raty równe czy malejące](/poradniki/raty
 
 ## Czy można odstąpić od umowy kredytu?
 
-Tak – w ciągu **14 dni od zawarcia umowy**, bez podania przyczyny. Wystarczy złożyć oświadczenie (bank musi dać jego wzór) i w ciągu 30 dni zwrócić pożyczoną kwotę z odsetkami za dni korzystania z pieniędzy. Bank oddaje wtedy prowizję i inne opłaty – z wyjątkiem niezwrotnych opłat urzędowych.
+Tak – w ciągu **14 dni od zawarcia umowy**, bez podania przyczyny. Wystarczy złożyć oświadczenie (bank musi dać jego wzór) i w ciągu 30 dni zwrócić pożyczoną kwotę z odsetkami za dni korzystania z pieniędzy. Bank oddaje wtedy prowizję i inne opłaty – z wyjątkiem niezwrotnych opłat urzędowych. Wyjątek to kredyt bez odsetek i żadnych innych kosztów – ustawa go nie obejmuje, o czym piszemy w tekście o [ratach 0%](/poradniki/raty-zero-procent/).
 
 ## Co zmieni nowa ustawa o kredycie konsumenckim?
 

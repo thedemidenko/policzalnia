@@ -58,7 +58,7 @@ Zanim napiszesz do dłużnika, sprawdź trzy rzeczy:
 
 1. **Czy dług jest wymagalny** – minął termin zwrotu albo dłużnik został wezwany.
 2. **Czy masz dowody** – umowę, przelew, wiadomości.
-3. **Czy nie minęło przedawnienie** – dla długu prywatnego 6 lat.
+3. **Czy nie minęło przedawnienie** – dla długu prywatnego 6 lat. Jeśli dłużnikiem jest sklep, który nie oddaje pieniędzy za zwrócony towar albo ignoruje reklamację, zacznij od kroków opisanych w poradniku o [zwrocie i reklamacji prezentu](/poradniki/zwrot-prezentu/).
 
 Od tych trzech odpowiedzi zależy cała reszta: czy wystarczy wezwanie, czy pozew w e-sądzie, czy zwykły sąd. Najlepiej działać szybko. Dłużnik, który dziś unika rozmowy, za rok może nie mieć już majątku, a dowody – np. stare wiadomości – łatwo stracić.
 

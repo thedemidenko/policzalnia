@@ -2,14 +2,14 @@
 slug: ryczalt-czy-liniowy
 title: Ryczałt czy podatek liniowy w 2027 roku? Liczymy, co się opłaca i do kiedy zdecydować
 meta_title: Ryczałt czy liniowy 2027 - co wybrać i do kiedy | Policzalnia
-meta_description: "Ryczałt czy liniowy w 2027 roku? Progi kosztów dla każdej stawki, porównanie ze skalą, limit ryczałtu po wecie i termin zmiany formy do 20 lutego."
-lead: Wybór formy opodatkowania na 2027 rok trzeba zgłosić najpóźniej do 20 lutego – Pokazujemy, przy jakich kosztach ryczałt przestaje się opłacać, kiedy wygrywa liniowy, a kiedy skala – i co dla tego wyboru oznacza weto prezydenta, które zatrzymało obniżenie limitu ryczałtu i nową skalę PIT.
+meta_description: "Ryczałt czy liniowy w 2027 roku? Progi kosztów dla każdej stawki, porównanie ze skalą, limit ryczałtu po wecie i termin zmiany formy do 22 lutego."
+lead: Wybór formy opodatkowania na 2027 rok trzeba zgłosić najpóźniej do 22 lutego 2027 r. (20 lutego wypada w sobotę). Pokazujemy, przy jakich kosztach ryczałt przestaje się opłacać, kiedy wygrywa liniowy, a kiedy skala – i co dla tego wyboru oznacza weto prezydenta, które zatrzymało obniżenie limitu ryczałtu i nową skalę PIT.
 sekcja: firma
 w_skrocie:
   - "O wyborze decydują <b>koszty</b>: przy ryczałcie 12% (IT) i przychodzie 20 000 zł miesięcznie liniowy wygrywa dopiero przy kosztach powyżej ok. <b>26% przychodu</b>."
   - "Przy niższych przychodach (ok. 10 000 zł miesięcznie) często najlepsza jest <b>skala</b> – dzięki kwocie wolnej i niższej składce zdrowotnej."
   - "Limit ryczałtu na 2027 r. zostaje: <b>2 mln euro</b> (ok. 8,75 mln zł). Prezydent zawetował 27 listopada 2026 r. ustawę, która obniżała go do 250 tys. euro."
-  - "Formę opodatkowania na 2027 r. zgłaszasz w CEIDG do <b>20 lutego 2027 r.</b> Jeśli nic nie zrobisz, zostajesz przy obecnej."
+  - "Formę opodatkowania na 2027 r. zgłaszasz w CEIDG do <b>22 lutego 2027 r.</b> (20 lutego to sobota). Jeśli nic nie zrobisz, zostajesz przy obecnej."
 kalkulatory: [ryczalt, maly-zus-plus, wspolne-rozliczenie]
 czytaj_tez: [samochod-w-firmie, z-etatu-na-b2b, ryczalt-od-najmu]
 okladka: ../../assets/poradniki/ryczalt-czy-liniowy/okladka.jpg
@@ -18,7 +18,7 @@ faq:
   - pytanie: Co się bardziej opłaca – ryczałt czy podatek liniowy?
     odpowiedz: Zależy od kosztów i stawki ryczałtu. Ryczałt płaci się od przychodu, liniowy (19%) od dochodu po kosztach. Przy przychodzie 20 000 zł miesięcznie ryczałt 12% wygrywa, dopóki koszty nie przekraczają ok. 26% przychodu, ryczałt 8,5% – ok. 39%, a ryczałt 15% – ok. 14%. Przy wyższych kosztach lepszy jest liniowy albo skala.
   - pytanie: Do kiedy można zmienić formę opodatkowania na 2027 rok?
-    odpowiedz: Do 20 lutego 2027 r. – jeśli pierwszy przychód w 2027 r. osiągniesz w styczniu. Jeśli później, masz czas do 20. dnia miesiąca następującego po miesiącu pierwszego przychodu, a gdy pierwszy przychód przypadnie w grudniu – do końca roku. Zmianę zgłasza się we wniosku o zmianę wpisu w CEIDG.
+    odpowiedz: Do 22 lutego 2027 r. – jeśli pierwszy przychód w 2027 r. osiągniesz w styczniu. Ustawowo to 20 lutego, ale ten dzień wypada w sobotę, więc termin przesuwa się na poniedziałek. Jeśli później, masz czas do 20. dnia miesiąca następującego po miesiącu pierwszego przychodu, a gdy pierwszy przychód przypadnie w grudniu – do końca roku. Zmianę zgłasza się we wniosku o zmianę wpisu w CEIDG.
   - pytanie: Jaki jest limit ryczałtu w 2027 roku?
     odpowiedz: "Ryczałt w 2027 r. może wybrać ten, kto w 2026 r. miał przychody do 2 mln euro, czyli ok. 8,75 mln zł po kursie z 1 października 2026 r. Ustawa obniżająca limit do 250 tys. euro (ok. 1,09 mln zł) została 27 listopada 2026 r. zawetowana przez prezydenta, więc limit się nie zmienia."
   - pytanie: Kiedy lepsza jest skala niż ryczałt i liniowy?
@@ -42,12 +42,12 @@ zrodla:
     url: https://pro.rp.pl/podatki/art45379451-dobre-dla-podatnikow-zmiany-w-skali-pit-zle-w-ryczalcie-sejm-uchwalil-nowelizacje
 autor: redakcja
 date: 2026-11-27
-updated: 2026-12-03
+updated: 2026-12-06
 draft: false
 ---
 
 ```liczby
-20 lutego 2027 | ostatni dzień na zmianę formy (przy przychodzie w styczniu)
+22 lutego 2027 | ostatni dzień na zmianę formy (przy przychodzie w styczniu)
 ok. 26% | koszty, przy których liniowy dogania ryczałt 12% (20 000 zł/mies.)
 2 mln euro | limit przychodów na ryczałcie – bez zmian po wecie
 ok. 8,75 mln zł | limit w złotych dla przychodów z 2026 r.
@@ -215,6 +215,6 @@ Ta sama zasada „byłego pracodawcy” dotyczy podatku liniowego – przy usłu
 3. Zestaw koszty z progiem z tabeli wyżej – jeśli jesteś blisko granicy, weź pod uwagę planowane inwestycje.
 4. Uwzględnij **rodzinę** – przy wspólnym rozliczeniu i ulgach skala bywa najlepsza.
 5. Sprawdź, czy nie przekraczasz **limitu ryczałtu** – na 2027 r. to 2 mln euro, czyli ok. 8,75 mln zł przychodu w 2026 r.
-6. Zgłoś zmianę w **CEIDG do 20 lutego 2027 r.** albo pozostań przy obecnej formie.
+6. Zgłoś zmianę w **CEIDG do 22 lutego 2027 r.** albo pozostań przy obecnej formie.
 
 Przy zyskach rzędu kilkuset tysięcy złotych rocznie i zatrudnianiu pracowników warto też policzyć spółkę na estońskim CIT – porównanie z JDG pokaże [kalkulator estońskiego CIT](/firma/estonski-cit/). Programiści na liniowym lub skali mogą dodatkowo skorzystać z ulgi [IP Box](/firma/ip-box/) – ale nie na ryczałcie.

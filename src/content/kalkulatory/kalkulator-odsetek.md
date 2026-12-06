@@ -158,7 +158,7 @@ W pozwie nie trzeba podawać wyliczonej kwoty odsetek (opłata od pozwu zależy 
 
 ## Na co uważać przy liczeniu odsetek?
 
-**Termin płatności w weekend lub święto.** Jeśli ostatni dzień terminu przypada w sobotę albo dzień ustawowo wolny od pracy, termin upływa następnego dnia roboczego (art. 115 KC). Kalkulator uwzględnia to automatycznie, łącznie ze świętami ruchomymi i Wigilią (wolną od 2025 r.).
+**Termin płatności w weekend lub święto.** Jeśli ostatni dzień terminu przypada w sobotę albo dzień ustawowo wolny od pracy, termin upływa następnego dnia roboczego (art. 115 KC). Kalkulator uwzględnia to automatycznie, łącznie ze świętami ruchomymi i Wigilią (wolną od 2025 r.). Odsetki należą się też wtedy, gdy sklep spóźnia się ze zwrotem pieniędzy po odstąpieniu od umowy – zasady opisujemy w poradniku o [zwrocie prezentu](/poradniki/zwrot-prezentu/).
 
 **Odsetki umowne.** Jeśli umowa przewiduje własną stawkę odsetek za opóźnienie, obowiązuje ona – ale nie może przekroczyć odsetek maksymalnych (obecnie 18,5% rocznie). Wybierz w kalkulatorze „umowne” i wpisz stawkę z umowy.
 

@@ -146,7 +146,7 @@ To przykłady reprezentatywne z jednego serwisu. Twoja oferta zależy od oceny b
 - karty kredytowe i limity w koncie,
 - czasem pożyczki pozabankowe.
 
-Nie każdy dług warto wrzucać do worka. **Raty 0%** i prawie spłacone kredyty zostaw w spokoju. Wydłużenie ich tylko doda odsetki.
+Nie każdy dług warto wrzucać do worka. **Raty 0%** i prawie spłacone kredyty zostaw w spokoju. Wydłużenie ich tylko doda odsetki. Kiedy raty 0% są naprawdę darmowe, a kiedy tylko tak wyglądają, sprawdzisz w poradniku o [ratach 0%](/poradniki/raty-zero-procent/).
 
 ## Czy konsolidować tylko część długów?
 

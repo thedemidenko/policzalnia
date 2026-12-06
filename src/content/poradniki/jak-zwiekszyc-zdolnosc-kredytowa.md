@@ -107,7 +107,7 @@ Samo zmniejszenie limitu z 10 000 do 5000 zł daje ok. 21 000 zł.
 
 ## Czy spłacić kredyt gotówkowy i raty?
 
-Liczy się **wysokość raty**, a nie to, ile zostało do spłaty. Spłata kredytu z ostatnimi 8000 zł i ratą 500 zł zwiększa zdolność o ok. 69 000 zł. Najlepiej zacząć od długów z wysoką ratą i małym saldem.
+Liczy się **wysokość raty**, a nie to, ile zostało do spłaty. Spłata kredytu z ostatnimi 8000 zł i ratą 500 zł zwiększa zdolność o ok. 69 000 zł. Najlepiej zacząć od długów z wysoką ratą i małym saldem. Dotyczy to także darmowych rat w sklepie – jak [raty 0%](/poradniki/raty-zero-procent/) obniżają zdolność, wyjaśniamy osobno.
 
 Uważaj na wkład własny. Jeśli spłata zabierze pieniądze na 20% wkładu, możesz dostać gorszą marżę. Przy wcześniejszej spłacie upomnij się o [zwrot prowizji](/poradniki/zwrot-prowizji/).
 
