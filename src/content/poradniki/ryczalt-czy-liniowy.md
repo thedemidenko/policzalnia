@@ -66,7 +66,7 @@ Wszystkie trzy formy są dostępne dla jednoosobowej działalności, ale liczą 
 | Wspólny PIT | nie | nie | tak |
 | Ulga na dzieci | nie | nie | tak |
 
-Na ryczałcie nie odliczasz kosztów, ale stawka jest niska – od 2% do 17% zależnie od rodzaju działalności. Na liniowym płacisz 19% od dochodu bez względu na jego wysokość, a na skali – 12% do progu 120 000 zł i 32% powyżej, z kwotą wolną 30 000 zł. Składka zdrowotna jest najniższa zwykle na liniowym (4,9%) i na ryczałcie przy wysokich przychodach – na ryczałcie to stała kwota zależna od progu rocznych przychodów.
+Na ryczałcie nie odliczasz kosztów, ale stawka jest niska – od 2% do 17% zależnie od rodzaju działalności. Na liniowym płacisz 19% od dochodu bez względu na jego wysokość, a na skali – 12% do progu 120 000 zł i 32% powyżej, z kwotą wolną 30 000 zł. Składka zdrowotna jest najniższa zwykle na liniowym (4,9%) i na ryczałcie przy wysokich przychodach – na ryczałcie to stała kwota zależna od progu rocznych przychodów. Programistom tworzącym własny kod liniowy daje też dostęp do 5% IP Box – a kto spełniał warunki w ubiegłych latach, może odzyskać podatek korektą (zobacz [IP Box wstecz](/poradniki/ip-box-korekta-wstecz/)).
 
 ![Przedsiębiorczyni liczy podatek przy laptopie – ryczałt czy liniowy](../../assets/poradniki/ryczalt-czy-liniowy/okladka.jpg)
 

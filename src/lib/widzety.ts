@@ -5,6 +5,37 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // IP Box – ile zwrotu z korekt PIT za lata wstecz i do kiedy
+  'ip-box-korekta': async () => {
+    const { korektaWstecz } = await import('./ip-box');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      const rok = +dzis.slice(0, 4);
+      const lata = Array.from({ length: 6 }, (_, i) => rok - 6 + i).filter((r) => r >= 2019);
+      el.innerHTML = `<h3>Ile odzyskasz, korygując PIT za lata wstecz?</h3>
+        <label>Dochód z praw do programu rocznie (średnio) <output data-o="d"></output><input type="range" min="20000" max="600000" step="10000" value="200000" data-i="d"></label>
+        <label>Jak był opodatkowany<select data-i="s"><option value="0.19">podatek liniowy 19%</option><option value="0.32">skala – w progu 32%</option><option value="0.12">skala – w progu 12%</option></select></label>
+        <label>Wskaźnik nexus <output data-o="n"></output><input type="range" min="0.3" max="1" step="0.05" value="1" data-i="n"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const d = +q('d').value, s = +q('s').value, n = +q('n').value;
+        o('d').textContent = zl(d); o('n').textContent = n.toLocaleString('pl-PL');
+        const r = korektaWstecz({ lata: lata.map((rk) => ({ rok: rk, dochodIp: d })), stawkaZwykla: s, nexus: n, dzis });
+        const max = Math.max(...r.wiersze.map((w) => w.zwrot + w.przepadlo), 1);
+        o('b').innerHTML = r.wiersze.map((w) => `<div class="ws-wiersz"><span class="ws-et">PIT za ${w.rok}${w.mozliwa ? '' : ' – za późno'}</span><span class="ws-pasek"><i style="--w:${(((w.zwrot || w.przepadlo) / max) * 100).toFixed(1)}%;--k:var(--w${w.mozliwa ? 1 : 0})"></i></span><b>${zl(w.zwrot || 0)}</b></div>`).join('');
+        const pierwszy = r.wiersze.find((w) => w.mozliwa);
+        o('werdykt').textContent = `Do odzyskania ok. ${zl(r.razem)}`;
+        o('opis').textContent = (pierwszy ? `Najstarszy rok, który da się jeszcze poprawić, to ${pierwszy.rok} – korektę razem z wnioskiem o stwierdzenie nadpłaty trzeba złożyć najpóźniej ${data(pierwszy.korektaDo)}. ` : '') + 'Zakładamy ten sam dochód w każdym roku i że wszystkie warunki IP Box były spełnione – prace B+R, autorskie prawa do programu i ewidencja dochodu z każdego prawa. Składka zdrowotna się nie zmienia.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // estoński CIT: pensja zarządu z powołania + dywidenda – ile zostaje wspólnikowi
   'wyplata-spolki': async () => {
     const { wyplataZeSpolki, najlepszaPensja } = await import('./wyplata-spolki');

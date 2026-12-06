@@ -26,6 +26,7 @@ powiazane:
   - kalkulator-vat
   - skladka-zdrowotna
 poradniki:
+  - ip-box-korekta-wstecz
   - z-etatu-na-b2b
   - ryczalt-czy-liniowy
   - koszty-uzyskania-przychodu
@@ -94,4 +95,4 @@ Jeśli wynik przekracza 1, przyjmuje się 1. Przykład: własne prace 60 000 zł
 - **Odrębna ewidencja** (art. 30cb) – przychodów i kosztów dla każdego prawa i kosztów prac B+R, prowadzona na bieżąco.
 - **Rozliczenie w zeznaniu rocznym** – PIT-36 albo PIT-36L za dany rok.
 
-Ponieważ urzędy często kwestionują IP Box, wiele osób przed skorzystaniem występuje o **interpretację indywidualną**. Jeśli zastanawiasz się, czy przejść z etatu na działalność, porównaj warianty w [kalkulatorze B2B](/firma/kalkulator-b2b/) i poradniku [z etatu na B2B](/poradniki/z-etatu-na-b2b/). Przy bardzo wysokich zyskach i zatrudnianiu ludzi alternatywą jest spółka – zobacz [kalkulator estońskiego CIT](/firma/estonski-cit/).
+Ponieważ urzędy często kwestionują IP Box, wiele osób przed skorzystaniem występuje o **interpretację indywidualną**. Jeśli zastanawiasz się, czy przejść z etatu na działalność, porównaj warianty w [kalkulatorze B2B](/firma/kalkulator-b2b/) i poradniku [z etatu na B2B](/poradniki/z-etatu-na-b2b/). Przy bardzo wysokich zyskach i zatrudnianiu ludzi alternatywą jest spółka – zobacz [kalkulator estońskiego CIT](/firma/estonski-cit/). Za lata ubiegłe IP Box można zastosować korektą zeznania – za 2020 r. tylko do 31 grudnia 2026 r.; opisujemy to w poradniku [IP Box wstecz](/poradniki/ip-box-korekta-wstecz/).

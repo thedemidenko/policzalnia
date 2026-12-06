@@ -81,7 +81,7 @@ nazwa: etat-na-b2b
 
 Dokładne porównanie z Twoimi kosztami, dniami urlopu, chorobową i składką emerytalną zrobisz w [kalkulatorze B2B](/firma/kalkulator-b2b/). Wybór między ryczałtem a liniowym wyjaśniamy w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
 
-Programiści, którzy tworzą oprogramowanie w ramach prac badawczo-rozwojowych, mogą na B2B (liniowy lub skala) obniżyć podatek do 5% dzięki IP Box – oszczędność policzysz w [kalkulatorze IP Box](/firma/ip-box/).
+Programiści, którzy tworzą oprogramowanie w ramach prac badawczo-rozwojowych, mogą na B2B (liniowy lub skala) obniżyć podatek do 5% dzięki IP Box – oszczędność policzysz w [kalkulatorze IP Box](/firma/ip-box/). Kto spełniał warunki w poprzednich latach, może odzyskać podatek korektą – zobacz poradnik [IP Box wstecz](/poradniki/ip-box-korekta-wstecz/).
 
 ## Co jeśli przechodzisz na B2B u tego samego pracodawcy?
 
