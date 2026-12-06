@@ -5,6 +5,37 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // auto prywatne z kilometrówką vs samochód służbowy – bilans pracownika
+  'auto-pracownika': async () => {
+    const { bilansKilometrowki, kosztAutaSluzbowego } = await import('./auto-pracownika');
+    return (el) => {
+      el.innerHTML = `<h3>Prywatne auto w pracy – zarabiasz czy dokładasz?</h3>
+        <label>Kilometry służbowe w miesiącu <output data-o="km"></output><input type="range" min="0" max="3000" step="50" value="400" data-i="km"></label>
+        <label>Jak rozlicza pracodawca<select data-i="s"><option value="przebieg">za przejechane km (ewidencja)</option><option value="r300">ryczałt – limit 300 km</option><option value="r500">ryczałt – limit 500 km</option><option value="r700">ryczałt – limit 700 km</option></select></label>
+        <label>Silnik<select data-i="p"><option value="pow900">powyżej 900 cm³ (1,15 zł/km)</option><option value="do900">do 900 cm³ (0,89 zł/km)</option></select></label>
+        <label>Spalanie <output data-o="sp"></output><input type="range" min="3" max="14" step="0.5" value="7" data-i="sp"></label>
+        <label>Cena paliwa <output data-o="c"></output><input type="range" min="4" max="9" step="0.05" value="6" data-i="c"></label>
+        <label>Serwis, opony i utrata wartości na 1 km <output data-o="z"></output><input type="range" min="0" max="1.2" step="0.05" value="0.4" data-i="z"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const km = +q('km').value, s = q('s').value, sp = +q('sp').value, c = +q('c').value, z = +q('z').value;
+        o('km').textContent = `${km.toLocaleString('pl-PL')} km`; o('sp').textContent = `${sp.toLocaleString('pl-PL')} l/100 km`;
+        o('c').textContent = `${c.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł/l`; o('z').textContent = `${z.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł`;
+        const r = bilansKilometrowki({ km, sposob: s === 'przebieg' ? 'przebieg' : 'ryczalt', limitKm: s === 'przebieg' ? undefined : +s.slice(1), pojazd: q('p').value as 'pow900', spalanie: sp, cenaPaliwa: c, zuzycie: z });
+        const max = Math.max(r.naRekeZwrot, r.koszt, 1);
+        o('b').innerHTML = ([['Zwrot od pracodawcy', r.naRekeZwrot, 1], ['Realny koszt jazd', r.koszt, 3]] as [string, number, number][]).map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = r.bilans >= 0 ? `Zostaje ci ${zl(r.bilans)} miesięcznie` : `Dokładasz ${zl(-r.bilans)} miesięcznie`;
+        const sl = kosztAutaSluzbowego({ male: false }), sm = kosztAutaSluzbowego({ male: true });
+        o('opis').textContent = `Realny koszt to ${zl(r.kosztKm)} za 1 km (paliwo + zużycie). ${s === 'przebieg' ? 'Przy rozliczeniu za kilometry zwrot rośnie razem z przebiegiem.' : 'Ryczałt nie zależy od przebiegu – przy dużej liczbie kilometrów szybko przestaje pokrywać koszty, a za dni nieobecności spada o 1/22.'} Dla porównania: auto służbowe z prawem do jazd prywatnych kosztuje pracownika w podatku i składkach ok. ${zl(sl.razem)} miesięcznie (ryczałt 400 zł) albo ${zl(sm.razem)} (250 zł – silnik do 60 kW lub elektryk), przy stawce PIT 12%.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // dział spadku: spłaty, PCC, notariusz albo sąd, PIT przy sprzedaży
   'dzial-spadku': async () => {
     const { dzialSpadku } = await import('./dzial-spadku');

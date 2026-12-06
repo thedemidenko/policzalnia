@@ -116,7 +116,7 @@ Dieta zagraniczna za każdą pełną dobę przysługuje w całości, a za niepe�
 | Bilety i inne wydatki | zwrot według rachunków: bagaż, autostrady, parkingi (§ 3–4) |
 | Leczenie za granicą | zwrot udokumentowanych, niezbędnych kosztów (§ 19) |
 
-Ryczałtów na dojazdy i komunikację miejską **nie ma**, gdy jedziesz samochodem (służbowym albo prywatnym), masz zapewnione bezpłatne dojazdy albo nie ponosisz tych kosztów. Przy samochodzie prywatnym dostajesz za to kilometrówkę według stawki ustalonej przez pracodawcę – nie wyższej niż limit z przepisów.
+Ryczałtów na dojazdy i komunikację miejską **nie ma**, gdy jedziesz samochodem (służbowym albo prywatnym), masz zapewnione bezpłatne dojazdy albo nie ponosisz tych kosztów. Przy samochodzie prywatnym dostajesz za to kilometrówkę według stawki ustalonej przez pracodawcę – nie wyższej niż limit z przepisów. Ile realnie kosztuje jazda prywatnym autem i kiedy kilometrówka to pokrywa, liczymy w poradniku o [prywatnym aucie w pracy](/poradniki/auto-prywatne-czy-sluzbowe/).
 
 Ile to w złotych? Diety i limity hoteli w najczęściej wybieranych kierunkach – po średnim kursie NBP z 26 listopada 2026 r.:
 

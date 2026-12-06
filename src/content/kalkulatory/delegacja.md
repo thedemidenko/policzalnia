@@ -32,6 +32,7 @@ powiazane:
   - kalkulator-wynagrodzen
 poradniki:
   - delegacja-zagraniczna
+  - auto-prywatne-czy-sluzbowe
   - samochod-w-firmie
 zrodla:
   - nazwa: Rozporządzenie MPiPS z 29 stycznia 2013 r. w sprawie należności z tytułu podróży służbowej (Dz.U. 2013 poz. 167)

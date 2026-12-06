@@ -92,7 +92,7 @@ W praktyce 100% VAT przy aucie osobowym jednoosobowej firmy jest trudne do obron
 | ciężarowy, van N1 z przegrodą | w całości | 100% | 100% |
 | prywatne auto przedsiębiorcy (nie w środkach trwałych) | – | 20% | 50% |
 
-Przedsiębiorca **nie rozlicza kilometrówki** za własny samochód – kilometrówka dotyczy aut pracowników. Swoje prywatne auto można albo wprowadzić do środków trwałych firmy, albo rozliczać 20% wydatków na jego używanie (art. 23 ust. 1 pkt 46).
+Przedsiębiorca **nie rozlicza kilometrówki** za własny samochód – kilometrówka dotyczy aut pracowników. Swoje prywatne auto można albo wprowadzić do środków trwałych firmy, albo rozliczać 20% wydatków na jego używanie (art. 23 ust. 1 pkt 46). Jak kilometrówka i auto służbowe wypadają z perspektywy pracownika, pokazujemy w poradniku [prywatne auto w pracy czy służbowe](/poradniki/auto-prywatne-czy-sluzbowe/).
 
 Samochód osobowy amortyzuje się **liniowo 20% rocznie** (5 lat). Przy aucie **używanym** (wcześniej użytkowanym co najmniej 6 miesięcy) można ustalić indywidualną stawkę – okres amortyzacji nie może być krótszy niż **30 miesięcy** (art. 22j ust. 1 pkt 2). Samochodów osobowych nie obejmuje jednorazowa amortyzacja de minimis.
 

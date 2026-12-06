@@ -78,7 +78,7 @@ nazwa: koszty-uzyskania
 
 ## Czy można odliczyć faktyczne koszty dojazdu do pracy?
 
-Tak – w **zeznaniu rocznym**, jeśli wydatki na dojazd do pracy **autobusem, pociągiem, promem lub komunikacją miejską** były wyższe niż roczne koszty pracownicze (3000 zł albo 3600 zł). Trzeba je udokumentować **wyłącznie imiennymi biletami okresowymi** (art. 22 ust. 11).
+Tak – w **zeznaniu rocznym**, jeśli wydatki na dojazd do pracy **autobusem, pociągiem, promem lub komunikacją miejską** były wyższe niż roczne koszty pracownicze (3000 zł albo 3600 zł). Trzeba je udokumentować **wyłącznie imiennymi biletami okresowymi** (art. 22 ust. 11). Dojazdów własnym samochodem tak rozliczyć się nie da – a jazdy służbowe prywatnym autem pokrywa kilometrówka, o której piszemy w poradniku [prywatne auto w pracy czy służbowe](/poradniki/auto-prywatne-czy-sluzbowe/).
 
 Przykład: miesięczny bilet kolejowy kosztuje 380 zł – w roku 4560 zł. W PIT-37 można wtedy wpisać koszty 4560 zł zamiast 3600 zł, co daje ok. 115 zł mniej podatku. Dojazdów **samochodem** czy biletami jednorazowymi w ten sposób odliczyć nie można.
 

@@ -30,6 +30,7 @@ powiazane:
   - kalkulator-wynagrodzen
 poradniki:
   - samochod-w-firmie
+  - auto-prywatne-czy-sluzbowe
   - delegacja-zagraniczna
 zrodla:
   - nazwa: Rozporządzenie Ministra Infrastruktury z 25 marca 2002 r. w sprawie warunków ustalania oraz sposobu dokonywania zwrotu kosztów używania do celów służbowych samochodów osobowych, motocykli i motorowerów niebędących własnością pracodawcy (Dz.U. 2002 nr 27 poz. 271)
@@ -96,4 +97,4 @@ Przy ryczałcie nie trzeba prowadzić ewidencji przebiegu. Gdy pracodawca zwraca
 
 ## Czy kilometrówka przysługuje przedsiębiorcy?
 
-Nie. Kilometrówka dotyczy pracowników używających prywatnego auta dla pracodawcy. Przedsiębiorca rozlicza koszty samochodu na innych zasadach: auto osobowe używane także prywatnie – **75% wydatków** w kosztach (art. 23 ust. 1 pkt 46a ustawy o PIT), auto wyłącznie firmowe – 100%, z ewidencją przebiegu. Jak rozliczyć auto w leasingu, sprawdzisz w [kalkulatorze leasingu](/kredyty/leasing/).
+Nie. Kilometrówka dotyczy pracowników używających prywatnego auta dla pracodawcy. Przedsiębiorca rozlicza koszty samochodu na innych zasadach: auto osobowe używane także prywatnie – **75% wydatków** w kosztach (art. 23 ust. 1 pkt 46a ustawy o PIT), auto wyłącznie firmowe – 100%, z ewidencją przebiegu. Jak rozliczyć auto w leasingu, sprawdzisz w [kalkulatorze leasingu](/kredyty/leasing/). Czy pracownikowi bardziej opłaca się własne auto z kilometrówką, czy samochód służbowy, porównujemy w poradniku [prywatne auto w pracy czy służbowe](/poradniki/auto-prywatne-czy-sluzbowe/).
