@@ -48,7 +48,7 @@ Opisz rodzinę zmarłego:
 - ile ma **żyjących dzieci** i ile **wnuków po każdym zmarłym dziecku** (wpisz po przecinku, np. „2, 1”),
 - gdy nie ma potomków – ilu żyje **rodziców** i ile jest **rodzeństwa**.
 
-Wpisz **wartość spadku** (majątek minus długi) i **darowizny**, które trzeba doliczyć. Kalkulator pokaże udziały z ustawy wszystkich spadkobierców i zachowek każdej uprawnionej osoby. W części „Twój zachowek” wybierz siebie, zaznacz, czy przysługują Ci 2/3, i wpisz, co już dostałeś – zobaczysz, ile możesz jeszcze żądać.
+Wpisz **wartość spadku** (majątek minus długi) i **darowizny**, które trzeba doliczyć. Kalkulator pokaże udziały z ustawy wszystkich spadkobierców i zachowek każdej uprawnionej osoby. W części „Twój zachowek” wybierz siebie, zaznacz, czy przysługują Ci 2/3, i wpisz, co już otrzymano – zobaczysz, ile możesz jeszcze żądać.
 
 ```liczby
 1/2 | udziału ustawowego – zachowek

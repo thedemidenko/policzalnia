@@ -6,7 +6,8 @@ import Kalkulator from '../../components/Kalkulator.astro';
 import Reklama from '../../components/Reklama.astro';
 import Faq from '../../components/Faq.astro';
 import Autor from '../../components/Autor.astro';
-import Fiszka from '../../components/Fiszka.astro';
+import CoDalej, { type Karta } from '../../components/CoDalej.astro';
+import '../../styles/strona.css';
 import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -35,7 +36,17 @@ const powiazane = [...reczne, ...zDzialu].slice(0, 6);
 const wszystkiePor = (await getCollection('poradniki', (p) => !p.data.draft)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
 const reczneP = d.poradniki.map((s) => wszystkiePor.find((p) => p.data.slug === s)).filter((p) => !!p);
 const autoP = wszystkiePor.filter((p) => !reczneP.includes(p) && p.data.kalkulatory.includes(d.slug)).sort((a, b) => +(b.data.kalkulatory[0] === d.slug) - +(a.data.kalkulatory[0] === d.slug));
-const poradniki = [...reczneP, ...autoP].slice(0, 3);
+const poradniki = [...reczneP, ...autoP].slice(0, 4);
+const wzory = (await getCollection('wzory', (w) => !w.data.draft && w.data.kalkulatory.includes(d.slug)));
+const kartaPor = (p: (typeof poradniki)[number]): Karta => ({ typ: 'Poradnik', tytul: p.data.title, href: `/poradniki/${p.data.slug}/`, sekcja: p.data.sekcja });
+const kartaKalk = (e: (typeof powiazane)[number]): Karta => ({ typ: 'Kalkulator', tytul: e.data.nazwa_krotka ?? e.data.title, opis: e.data.lead, href: `/${e.data.sekcja}/${e.data.slug}/`, sekcja: e.data.sekcja });
+// „Co dalej?” tuż pod wynikiem: 2 poradniki, wzór pisma, 1 kalkulator – razem do 4
+const coDalej: Karta[] = [
+  ...poradniki.slice(0, 2).map(kartaPor),
+  ...wzory.slice(0, 1).map((w): Karta => ({ typ: 'Wzór pisma', tytul: w.data.nazwa_krotka, opis: w.data.opis, href: `/wzory/${w.data.slug}/`, sekcja: w.data.sekcja })),
+  ...powiazane.slice(0, 1).map(kartaKalk),
+].slice(0, 4);
+const dataPl = d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const schema = graf(
   breadcrumbs(sciezka),
@@ -55,20 +66,24 @@ const schema = graf(
 ---
 <Base title={d.meta_title} description={d.meta_description} schema={schema} sidebar>
   <Okruszki sciezka={sciezka} />
-  <span class="etykieta" data-sekcja={d.sekcja}>{dzial?.data.title}</span>
-  <h1>{d.title}</h1>
-  <p class="lead">{d.lead}</p>
+  <header class="kalk-glowa" data-sekcja={d.sekcja}>
+    <a class="kg-dzial" href={`/${d.sekcja}/`}>{dzial?.data.title}</a>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.lead}</p>
+    <ul class="kg-chipy" aria-label="O kalkulatorze">
+      <li>Aktualizacja: <time datetime={d.updated.toISOString().slice(0, 10)}>{dataPl}</time></li>
+      {d.zrodla.length > 0 && <li><a href="#zrodla">Podstawa prawna: {d.zrodla.length} {d.zrodla.length === 1 ? 'źródło' : d.zrodla.length < 5 ? 'źródła' : 'źródeł'}</a></li>}
+      <li>Bez konta, liczy w przeglądarce</li>
+    </ul>
+  </header>
   <Kalkulator klucz={d.kalkulator} />
   <Reklama slot="pod-wynikiem" />
+  <CoDalej tytul="Co dalej?" karty={coDalej} />
   <article class="tresc"><Content /></article>
   <Reklama slot="przed-faq" />
   <Faq faq={d.faq} />
-  {(powiazane.length > 0 || poradniki.length > 0) && (
-    <section class="powiazane">
-      {powiazane.length > 0 && (<><h2>Podobne kalkulatory</h2><ul class="fiszki">{powiazane.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></>)}
-      {poradniki.length > 0 && (<><h2>Przeczytaj też</h2><ul class="fiszki">{poradniki.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} sekcja="poradniki" strzalka="Czytaj →" />)}</ul></>)}
-    </section>
-  )}
+  <CoDalej tytul="Podobne kalkulatory" karty={powiazane.slice(1).map(kartaKalk)} />
+  <CoDalej tytul="Przeczytaj też" karty={poradniki.slice(2).map(kartaPor)} />
   <Autor autor={d.autor} updated={d.updated} zrodla={d.zrodla} />
 
   <Fragment slot="sidebar">
@@ -87,3 +102,7 @@ const schema = graf(
     )}
   </Fragment>
 </Base>
+<script>
+  import { spisTresci } from '../../lib/strona-klient';
+  spisTresci();
+</script>

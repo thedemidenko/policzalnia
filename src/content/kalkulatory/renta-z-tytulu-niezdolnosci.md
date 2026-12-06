@@ -6,7 +6,7 @@ nazwa_krotka: Renta z tytułu niezdolności do pracy
 meta_title: "Renta z tytułu niezdolności do pracy - kalkulator | Policzalnia"
 meta_description: "Policz rentę z ZUS - całkowita i częściowa niezdolność, wzór z art. 62: 24% kwoty bazowej, 1,3% i 0,7% podstawy za lata pracy. Najniższa 1978,49 zł."
 kalkulator: renta-niezdolnosc
-lead: Wpisz lata składkowe i nieskładkowe, wiek i to, ile zarabiałeś w porównaniu ze średnią krajową, a kalkulator policzy rentę z tytułu całkowitej albo częściowej niezdolności do pracy według wzoru z ustawy o emeryturach i rentach z FUS – z kwotą bazową 7770,04 zł, latami dopisywanymi do 60. roku życia i gwarancją najniższej renty. Sprawdzi też, czy masz wymagany staż.
+lead: Wpisz lata składkowe i nieskładkowe, wiek i to, jakie były zarobki w porównaniu ze średnią krajową, a kalkulator policzy rentę z tytułu całkowitej albo częściowej niezdolności do pracy według wzoru z ustawy o emeryturach i rentach z FUS – z kwotą bazową 7770,04 zł, latami dopisywanymi do 60. roku życia i gwarancją najniższej renty. Sprawdzi też, czy masz wymagany staż.
 faq:
   - pytanie: Ile wynosi renta z tytułu niezdolności do pracy?
     odpowiedz: Zależy od stażu i zarobków. Przy 18 latach składkowych, 2 nieskładkowych, wieku 40 lat i zarobkach na poziomie średniej krajowej renta z tytułu całkowitej niezdolności wynosi ok. 4064 zł brutto, a częściowej – ok. 3048 zł. Najniższa renta od 1 marca 2026 r. to 1978,49 zł (całkowita) i 1483,87 zł (częściowa).
@@ -105,6 +105,6 @@ Przy niezdolności spowodowanej **wypadkiem w drodze do lub z pracy** nie trzeba
 
 ## Skąd wziąć wskaźnik wysokości podstawy?
 
-ZUS liczy go z **10 kolejnych lat kalendarzowych wybranych z ostatnich 20** przed wnioskiem albo – na wniosek – z dowolnych 20 lat całej kariery: dla każdego roku dzieli Twoje roczne zarobki ze składkami przez roczne [przeciętne wynagrodzenie](/wskazniki/przecietne-wynagrodzenie/) i bierze średnią (art. 15). W przybliżeniu: jeśli zarabiałeś mniej więcej średnią krajową, wpisz 100%, jeśli dwukrotność – 200%. Dokładny wskaźnik zobaczysz w decyzji ZUS.
+ZUS liczy go z **10 kolejnych lat kalendarzowych wybranych z ostatnich 20** przed wnioskiem albo – na wniosek – z dowolnych 20 lat całej kariery: dla każdego roku dzieli Twoje roczne zarobki ze składkami przez roczne [przeciętne wynagrodzenie](/wskazniki/przecietne-wynagrodzenie/) i bierze średnią (art. 15). W przybliżeniu: jeśli zarobki były mniej więcej na poziomie średniej krajowej, wpisz 100%, jeśli na poziomie dwukrotności – 200%. Dokładny wskaźnik zobaczysz w decyzji ZUS.
 
 Osoby niezdolne do pracy od dzieciństwa albo nauki zamiast renty z ZUS mogą dostać [rentę socjalną](/poradniki/renta-socjalna/), a przy decyzji o poziomie potrzeby wsparcia – także [świadczenie wspierające](/praca/swiadczenie-wspierajace/). O tym, ile wynosi zasiłek chorobowy przed orzeczeniem renty, piszemy przy [kalkulatorze L4](/praca/zwolnienie-lekarskie/).

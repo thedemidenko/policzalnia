@@ -1,0 +1,24 @@
+---
+// Karty przejścia do kolejnych kroków: kalkulatory, poradniki, wzory pism. Wspólne dla stron kalkulatorów i poradników.
+export interface Karta { typ: 'Kalkulator' | 'Poradnik' | 'Wzór pisma' | 'Terminarz'; tytul: string; opis?: string; href: string; sekcja: string }
+interface Props { tytul: string; karty: Karta[]; id?: string; podtytul?: string }
+const { tytul, karty, id, podtytul } = Astro.props;
+---
+{karty.length > 0 && (
+  <section class="co-dalej" id={id} aria-label={tytul}>
+    <h2>{tytul}</h2>
+    {podtytul && <p class="cd-pod">{podtytul}</p>}
+    <ul>
+      {karty.map((k) => (
+        <li data-sekcja={k.sekcja}>
+          <a href={k.href}>
+            <span class="cd-typ">{k.typ}</span>
+            <b>{k.tytul}</b>
+            {k.opis && <small>{k.opis}</small>}
+            <span class="cd-strzalka" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

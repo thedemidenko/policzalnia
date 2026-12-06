@@ -6,7 +6,8 @@ import Okruszki from '../../components/Okruszki.astro';
 import Faq from '../../components/Faq.astro';
 import Autor from '../../components/Autor.astro';
 import Reklama from '../../components/Reklama.astro';
-import Fiszka from '../../components/Fiszka.astro';
+import CoDalej, { type Karta } from '../../components/CoDalej.astro';
+import '../../styles/strona.css';
 import KartaPoradnika from '../../components/KartaPoradnika.astro';
 import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
 import { DZIALY, czasCzytania } from '../../lib/poradniki';
@@ -32,6 +33,11 @@ const spis = headings.filter((h) => h.depth === 2);
 // czytaj też: wskazane ręcznie, potem najnowsze z tego samego działu
 const inne = (await getCollection('poradniki', (p) => !p.data.draft && p.data.slug !== d.slug)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
 const czytaj = [...d.czytaj_tez.map((s) => inne.find((p) => p.data.slug === s)).filter((p) => !!p), ...inne.filter((p) => p.data.sekcja === d.sekcja && !d.czytaj_tez.includes(p.data.slug))].slice(0, 3);
+const wzory = await getCollection('wzory', (w) => !w.data.draft && (w.data.poradniki.includes(d.slug) || w.data.kalkulatory.some((k) => d.kalkulatory.includes(k))));
+const narzedzia: Karta[] = [
+  ...kalk.slice(0, 3).map((e): Karta => ({ typ: 'Kalkulator', tytul: e.data.nazwa_krotka ?? e.data.title, opis: e.data.lead, href: href(e), sekcja: e.data.sekcja })),
+  ...wzory.slice(0, 1).map((w): Karta => ({ typ: 'Wzór pisma', tytul: w.data.nazwa_krotka, opis: w.data.opis, href: `/wzory/${w.data.slug}/`, sekcja: w.data.sekcja })),
+];
 const og = d.okladka ? (await getImage({ src: d.okladka, width: 1200, format: 'jpg' })).src : undefined;
 const schema = graf(
   breadcrumbs(sciezka),
@@ -47,6 +53,7 @@ const schema = graf(
 );
 ---
 <Base title={d.meta_title} description={d.meta_description} schema={schema} obraz={og} artykul={{ opublikowano: d.date.toISOString().slice(0, 10), zmieniono: zmiana.toISOString().slice(0, 10) }} sidebar>
+  <div class="postep" aria-hidden="true" data-sekcja={d.sekcja}><span></span></div>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}>
     <a class="pm-dzial" href={`/${d.sekcja}/`}>{DZIALY[d.sekcja]}</a>
@@ -83,7 +90,7 @@ const schema = graf(
     </details>
   )}
 
-  <article class="tresc"><Content /></article>
+  <article class="tresc" id="tresc-poradnika"><Content /></article>
 
   {glowny && (
     <div class="kalk-cta-dol" data-sekcja={glowny.data.sekcja}>
@@ -93,9 +100,7 @@ const schema = graf(
   )}
   <Reklama slot="przed-faq" />
   <Faq faq={d.faq} />
-  {kalk.length > 0 && (
-    <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.slice(0, 3).map((e) => <Fiszka href={href(e)} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>
-  )}
+  <CoDalej tytul="Policz to sam" podtytul="Kalkulatory i wzory pism do tego tematu." karty={narzedzia} />
   {czytaj.length > 0 && (
     <section class="powiazane"><h2>Czytaj też</h2><ul class="karty-poradnikow male">{czytaj.map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={DZIALY[p.data.sekcja]} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}</ul></section>
   )}
@@ -119,6 +124,9 @@ const schema = graf(
 </Base>
 <script>
   import { WIDZETY } from '../../lib/widzety';
+  import { postepCzytania, spisTresci } from '../../lib/strona-klient';
+  spisTresci();
+  postepCzytania(document.getElementById('tresc-poradnika'));
   // animacje wykresów i kafelków po wejściu na ekran
   const ruch = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (ruch) document.documentElement.classList.add('anim');

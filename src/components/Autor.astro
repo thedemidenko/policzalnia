@@ -8,13 +8,16 @@ interface Props {
 const { autor, updated, zrodla } = Astro.props;
 const a = await getEntry(autor);
 ---
-<aside class="autor">
-  {a && <p><strong>Sprawdził(a):</strong> {a.data.url ? <a href={a.data.url}>{a.data.imie}</a> : a.data.imie}, {a.data.rola}</p>}
-  {updated && <p><strong>Aktualizacja:</strong> <time datetime={updated.toISOString().slice(0, 10)}>{updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>}
+<aside class="autor" id="zrodla">
+  <div class="autor-gora">
+    {a && <p><small>Sprawdził(a)</small><span>{a.data.url ? <a href={a.data.url}>{a.data.imie}</a> : a.data.imie}, {a.data.rola}</span></p>}
+    {updated && <p><small>Aktualizacja</small><time datetime={updated.toISOString().slice(0, 10)}>{updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>}
+    <p><small>Zasady</small><a href="/metodologia/">Jak liczymy i skąd bierzemy stawki</a></p>
+  </div>
   {zrodla.length > 0 && (
     <>
-      <p><strong>Źródła:</strong></p>
-      <ul>{zrodla.map((z) => <li><a href={z.url} rel="nofollow noopener" target="_blank">{z.nazwa}</a></li>)}</ul>
+      <p class="autor-zrodla">Źródła i podstawa prawna</p>
+      <ol>{zrodla.map((z) => <li><a href={z.url} rel="nofollow noopener" target="_blank">{z.nazwa}</a></li>)}</ol>
     </>
   )}
 </aside>

@@ -88,7 +88,7 @@ Przykłady akcyzy od ceny w złotych:
 
 ## Od jakiej kwoty liczy się akcyzę?
 
-Przy aucie kupionym w innym kraju UE podstawą jest **kwota, którą zapłaciłeś za samochód** (art. 104 ust. 1 pkt 2) – z umowy albo faktury. Cenę w walucie przelicza się po **kursie średnim NBP z dnia powstania obowiązku podatkowego**, czyli zwykle z dnia przywozu auta do Polski (art. 101 ust. 2, art. 104 ust. 12–13). Przy imporcie spoza UE (np. z USA) podstawą jest wartość celna powiększona o cło.
+Przy aucie kupionym w innym kraju UE podstawą jest **kwota faktycznie zapłacona za samochód** (art. 104 ust. 1 pkt 2) – z umowy albo faktury. Cenę w walucie przelicza się po **kursie średnim NBP z dnia powstania obowiązku podatkowego**, czyli zwykle z dnia przywozu auta do Polski (art. 101 ust. 2, art. 104 ust. 12–13). Przy imporcie spoza UE (np. z USA) podstawą jest wartość celna powiększona o cło.
 
 Jeśli zadeklarowana kwota **bez uzasadnionej przyczyny znacznie odbiega od średniej wartości rynkowej** takiego auta w Polsce, urząd wezwie do jej zmiany albo wyjaśnienia – np. uszkodzeniami czy dużym przebiegiem. Gdy wartość ustalona z pomocą biegłego różni się od deklarowanej o **co najmniej 33%**, kosztami opinii obciążony zostaje podatnik (art. 104 ust. 8–10). Warto więc zachować zdjęcia, opis stanu i dokumenty napraw.
 
