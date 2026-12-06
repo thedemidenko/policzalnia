@@ -178,3 +178,30 @@ export const NAZWY_KATALOG: Record<string, string> = {
   'umowy-na-czas-okreslony': 'Umowy na czas określony', 'wspolne-rozliczenie': 'Wspólne rozliczenie z małżonkiem', odprawa: 'Odprawy',
   'skladka-zdrowotna': 'Rozliczenie składki zdrowotnej', obligacje: 'Obligacje skarbowe',
 };
+
+/** Grupy tematyczne na stronach działów. Kalkulator spoza grup trafia do „Pozostałe” (test pilnuje, by takich nie było). */
+export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
+  praca: [
+    { nazwa: 'Wynagrodzenie i umowy', slugi: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'umowa-o-dzielo', 'stawka-godzinowa', 'nadgodziny', 'dodatek-nocny', 'dodatek-stazowy', 'potracenia-z-wynagrodzenia', 'kalkulator-zwrotu-podatku'] },
+    { nazwa: 'Urlop i czas pracy', slugi: ['kalkulator-urlopu', 'ekwiwalent-za-urlop', 'dni-robocze', 'staz-pracy', 'urlop-macierzynski'] },
+    { nazwa: 'Zasiłki i świadczenia', slugi: ['zwolnienie-lekarskie', 'zasilek-opiekunczy', 'swiadczenie-wspierajace', 'renta-z-tytulu-niezdolnosci'] },
+    { nazwa: 'Zmiana i utrata pracy', slugi: ['okres-wypowiedzenia', 'umowy-na-czas-okreslony', 'odprawa', 'zasilek-dla-bezrobotnych'] },
+    { nazwa: 'Podróże służbowe', slugi: ['delegacja', 'dieta-zagraniczna', 'kilometrowka'] },
+    { nazwa: 'Emerytura i renta', slugi: ['emerytura', 'emerytura-pomostowa', 'waloryzacja-emerytur', 'renta-wdowia'] },
+  ],
+  firma: [
+    { nazwa: 'Własna firma i ZUS', slugi: ['kalkulator-b2b', 'skladki-zus', 'maly-zus-plus', 'skladka-zdrowotna', 'ryczalt'] },
+    { nazwa: 'Podatki w firmie', slugi: ['kalkulator-vat', 'amortyzacja', 'estonski-cit', 'ip-box', 'odsetki-podatkowe', 'odsetki-zus'] },
+    { nazwa: 'Podatki w życiu prywatnym', slugi: ['wspolne-rozliczenie', 'pcc', 'podatek-od-sprzedazy-mieszkania', 'podatek-od-spadku-i-darowizny', 'zachowek'] },
+    { nazwa: 'Długi i sąd', slugi: ['przedawnienie', 'koszty-komornicze', 'oplata-sadowa'] },
+  ],
+  kredyty: [
+    { nazwa: 'Kredyty', slugi: ['kredyt-hipoteczny', 'zdolnosc-kredytowa', 'nadplata-kredytu', 'kredyt-gotowkowy'] },
+    { nazwa: 'Mieszkanie i samochód', slugi: ['koszty-zakupu-mieszkania', 'podatek-od-nieruchomosci', 'leasing', 'akcyza-samochodu'] },
+  ],
+  oszczedzanie: [
+    { nazwa: 'Oszczędności i inwestycje', slugi: ['lokaty', 'obligacje', 'inwestycje', 'procent-skladany', 'inflacja', 'kalkulator-odsetek'] },
+    { nazwa: 'Emerytura na własną rękę', slugi: ['ike', 'ikze', 'ppk'] },
+    { nazwa: 'Podatki od zysków', slugi: ['podatek-belki', 'podatek-od-wygranej'] },
+  ],
+};

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
-import { POPULARNE, SEZON, SKROTY, SYTUACJE, TOP_DZIALU } from '../src/data/glowna';
+import { GRUPY, POPULARNE, SEZON, SKROTY, SYTUACJE, TOP_DZIALU } from '../src/data/glowna';
 
 const fm = (dir: string) => readdirSync(`src/content/${dir}`).filter((f) => f.endsWith('.md')).map((f) => {
   const t = readFileSync(`src/content/${dir}/${f}`, 'utf8');
@@ -19,4 +19,16 @@ describe('linki strony głównej', () => {
   ];
   it.each(wszystkie)('%s istnieje', (h) => expect(adresy.has(h)).toBe(true));
   it('każdy miesiąc ma zestaw', () => expect(Object.keys(SEZON).length).toBe(12));
+});
+
+describe('grupy na stronach działów', () => {
+  it('każdy kalkulator jest w dokładnie jednej grupie swojego działu', () => {
+    const kalk = fm('kalkulatory').filter((k) => !k.draft);
+    for (const k of kalk) {
+      const ile = (GRUPY[k.sekcja!] ?? []).filter((g) => g.slugi.includes(k.slug)).length;
+      expect(ile, `${k.sekcja}/${k.slug}`).toBe(1);
+    }
+    const wszystkie = Object.entries(GRUPY).flatMap(([s, g]) => g.flatMap((x) => x.slugi.map((sl) => `/${s}/${sl}/`)));
+    wszystkie.forEach((h) => expect(adresy.has(h), h).toBe(true));
+  });
 });

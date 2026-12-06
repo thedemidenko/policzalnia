@@ -1,0 +1,82 @@
+/* ===== Strona działu (hub) – „Zeszyt 2.0” ===== */
+.hub-gora { display: grid; gap: 20px 40px; align-items: end; padding-bottom: 26px; border-bottom: 1.5px solid var(--tusz); }
+@media (min-width: 900px) { .hub-gora { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+.hub-gora h1 { display: flex; align-items: center; gap: 14px; font-size: clamp(2.3rem, 6vw, 3.8rem); letter-spacing: -.045em; line-height: 1; margin: 16px 0 0; }
+.hub-gora h1::before { content: ""; flex: none; width: .42em; height: .42em; border-radius: .1em; rotate: 45deg; background: var(--kolor-dzialu); }
+.hub-gora .lead { margin: 16px 0 0; }
+.hub-liczby { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--olowek); font-size: .92rem; }
+.hub-liczby b { font: 700 1.05rem var(--mono); color: var(--kolor-dzialu); margin-right: 3px; }
+.hub-filtr { position: relative; display: block; }
+.hub-filtr svg { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: var(--olowek); pointer-events: none; }
+.hub-filtr input { width: 100%; height: 54px; padding: 0 16px 0 46px; font: 550 1.05rem var(--font); color: var(--tusz); border: 1.5px solid var(--tusz); border-radius: 14px; background: var(--kartka); box-shadow: 4px 4px 0 var(--kolor-dzialu); transition: translate .15s, box-shadow .15s; }
+.hub-filtr input:focus { outline: none; translate: -2px -2px; box-shadow: 6px 6px 0 var(--kolor-dzialu); }
+
+.hub-h2 { margin: 0 0 16px; font-size: clamp(1.35rem, 2.8vw, 1.8rem); letter-spacing: -.03em; }
+
+/* Najczęściej liczone */
+.hub-top { margin-top: 36px; }
+.hub-top-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.hub-top-lista a {
+  position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 20px 18px; border-radius: var(--r); text-decoration: none;
+  color: #fff; background: var(--kolor-dzialu); border: 1.5px solid var(--tusz); box-shadow: 4px 4px 0 var(--tusz); transition: translate .15s, box-shadow .15s;
+}
+.hub-top-lista a:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--tusz); color: #fff; }
+.hub-top-lista b { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.2; padding-right: 28px; }
+.hub-top-lista small { font-size: .85rem; line-height: 1.45; opacity: .88; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hub-top-lista span { position: absolute; top: 16px; right: 16px; font-weight: 800; font-size: 1.1rem; transition: translate .15s; }
+.hub-top-lista a:hover span { translate: 3px 0; }
+@media (prefers-color-scheme: dark) { .hub-top-lista a, .hub-top-lista a:hover { color: #0f1440; } }
+
+/* Spis grup */
+.hub-spis { position: sticky; top: 64px; z-index: 5; margin: 36px -16px 0; padding: 10px 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; background: color-mix(in srgb, var(--papier) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hub-spis::-webkit-scrollbar { display: none; }
+.hub-spis a { flex: none; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--tusz); background: var(--kartka); color: var(--tusz); text-decoration: none; font-weight: 600; font-size: .88rem; }
+.hub-spis a:hover { background: color-mix(in srgb, var(--kolor-dzialu) 15%, var(--kartka)); color: var(--tusz); }
+.hub-spis small { font: 600 .72rem var(--mono); color: var(--kolor-dzialu); margin-left: 3px; }
+
+/* Grupy kalkulatorów */
+.hub-grupa { margin-top: 34px; scroll-margin-top: 130px; }
+.hub-karty { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.hub-karty a {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border-radius: var(--r); text-decoration: none; color: var(--tusz);
+  background: var(--kartka); border: 1.5px solid var(--tusz); border-left: 5px solid var(--kolor-dzialu); transition: translate .15s, box-shadow .15s;
+}
+.hub-karty a:hover { translate: -2px -2px; box-shadow: 4px 4px 0 var(--kolor-dzialu); color: var(--tusz); }
+.hub-karty b { font-size: 1.05rem; letter-spacing: -.01em; line-height: 1.25; }
+.hub-karty small { color: var(--olowek); font-size: .85rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hk-policz { margin-top: auto; padding-top: 4px; font: 600 .8rem var(--mono); color: var(--kolor-dzialu); }
+.hub-brak { margin: 30px 0 0; padding: 18px; border: 1.5px dashed var(--tusz); border-radius: var(--r); }
+.hub-brak button { border: 0; background: none; padding: 0; font: inherit; color: var(--dlugopis); text-decoration: underline; cursor: pointer; }
+
+/* Poradniki, wzory */
+.hub-sekcja { margin-top: 60px; }
+.hub-naglowek { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-bottom: 16px; }
+.hub-naglowek .hub-h2 { margin: 0; }
+.hub-naglowek a { font: 600 .85rem var(--mono); text-decoration: none; }
+.hub-por-lista { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.hub-por-lista a { display: block; padding: 8px 0; border-bottom: 1px solid var(--linia); color: var(--tusz); text-decoration: none; font-weight: 550; font-size: .94rem; line-height: 1.4; }
+.hub-por-lista a:hover { color: var(--kolor-dzialu); }
+.hub-wzory { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.hub-wzory a { display: grid; gap: 3px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--tusz); background: var(--kartka); color: var(--tusz); text-decoration: none; }
+.hub-wzory a:hover { box-shadow: 3px 3px 0 var(--kolor-dzialu); }
+.hub-wzory small { color: var(--olowek); font-size: .84rem; }
+
+.hub-tresc { margin-top: 60px; max-width: 740px; }
+
+/* Inne działy */
+.hub-inne { margin-top: 64px; padding-top: 22px; border-top: 1.5px solid var(--tusz); }
+.hub-inne > p { margin: 0 0 12px; font: 600 .74rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--olowek); }
+.hub-inne ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.hub-inne a { display: grid; gap: 4px; height: 100%; padding: 16px 18px; border-radius: var(--r); border: 1.5px solid var(--tusz); border-top: 5px solid var(--kolor-dzialu); background: var(--kartka); color: var(--tusz); text-decoration: none; }
+.hub-inne a:hover { box-shadow: 4px 4px 0 var(--kolor-dzialu); }
+.hub-inne small { color: var(--olowek); font-size: .85rem; line-height: 1.4; }
+
+@media (max-width: 700px) {
+  .hub-top-lista { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hub-top-lista a { padding: 14px; }
+  .hub-top-lista b { font-size: 1rem; padding-right: 16px; }
+  .hub-top-lista small { display: none; }
+  .hub-top-lista span { top: 12px; right: 12px; }
+  .hub-sekcja .karty-poradnikow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 10px; padding: 4px 16px 10px 0; margin-right: -16px; }
+  .hub-sekcja .karty-poradnikow > li { flex: 0 0 80%; scroll-snap-align: start; }
+}

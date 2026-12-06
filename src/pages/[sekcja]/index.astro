@@ -3,7 +3,10 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
-import Fiszka from '../../components/Fiszka.astro';
+import KartaPoradnika from '../../components/KartaPoradnika.astro';
+import { DZIALY, czasCzytania } from '../../lib/poradniki';
+import { GRUPY, NAZWY_KATALOG, TOP_DZIALU } from '../../data/glowna';
+import '../../styles/dzial.css';
 import { breadcrumbs, graf } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -24,16 +27,114 @@ const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: d.title, url: `/${
 const kalkulatory = typ === 'dzial'
   ? (await getCollection('kalkulatory', (e) => !e.data.draft && e.data.sekcja === d.slug)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pl'))
   : [];
+const jestDzial = typ === 'dzial' && kalkulatory.length > 0;
+const wgSlug = new Map(kalkulatory.map((e) => [e.data.slug, e]));
+const grupy = jestDzial ? [
+  ...(GRUPY[d.slug] ?? []).map((g) => ({ nazwa: g.nazwa, lista: g.slugi.map((s) => wgSlug.get(s)).filter((e): e is NonNullable<typeof e> => !!e) })),
+  { nazwa: 'Pozostałe', lista: kalkulatory.filter((e) => !(GRUPY[d.slug] ?? []).some((g) => g.slugi.includes(e.data.slug))) },
+].filter((g) => g.lista.length) : [];
+const top = jestDzial ? (TOP_DZIALU[d.slug] ?? []).slice(0, 4).map((s) => wgSlug.get(s)).filter((e): e is NonNullable<typeof e> => !!e) : [];
+const poradniki = jestDzial ? (await getCollection('poradniki', (p) => !p.data.draft && p.data.sekcja === d.slug)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date)) : [];
+const wzory = jestDzial ? await getCollection('wzory', (w) => !w.data.draft && w.data.sekcja === d.slug) : [];
+const inneDzialy = jestDzial ? (await getCollection('dzialy')).filter((x) => x.data.slug !== d.slug).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc) : [];
+const nazwa = (e: (typeof kalkulatory)[number]) => NAZWY_KATALOG[e.data.slug] ?? e.data.nazwa_krotka ?? e.data.title;
+const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)} ${e.data.lead}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
 ---
 <Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka))}>
   <Okruszki sciezka={sciezka} />
-  <h1>{d.title}</h1>
-  {typ === 'dzial' && 'lead' in d && <p class="lead">{d.lead}</p>}
-  {typ === 'dzial' && kalkulatory.length === 0 && <p class="wkrotce">Pierwsze kalkulatory w tym dziale już wkrótce.</p>}
-  {kalkulatory.length > 0 && (
-    <ul class="fiszki">
-      {kalkulatory.map((e, i) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} opis={e.data.lead} sekcja={e.data.sekcja} nr={String(i + 1).padStart(2, '0')} />)}
-    </ul>
+  {jestDzial ? (
+    <div class="hub" data-sekcja={d.slug}>
+      <header class="hub-gora">
+        <div>
+          <h1>{d.title}</h1>
+          {'lead' in d && <p class="lead">{d.lead}</p>}
+          <ul class="hub-liczby">
+            <li><b>{kalkulatory.length}</b> kalkulatorów</li>
+            {poradniki.length > 0 && <li><b>{poradniki.length}</b> poradników</li>}
+            {wzory.length > 0 && <li><b>{wzory.length}</b> {wzory.length === 1 ? 'wzór pisma' : 'wzory pism'}</li>}
+          </ul>
+        </div>
+        <label class="hub-filtr">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Filtruj kalkulatory w dziale</span>
+          <input type="search" id="hub-filtr" placeholder={`Szukaj w dziale ${d.title.toLowerCase()}…`} autocomplete="off" />
+        </label>
+      </header>
+
+      <section class="hub-top" aria-labelledby="h-top" data-blok>
+        <h2 id="h-top" class="hub-h2">Najczęściej liczone</h2>
+        <ul class="hub-top-lista">
+          {top.map((e) => (
+            <li data-szukaj={szukaj(e)}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><b>{nazwa(e)}</b><small>{e.data.lead}</small><span aria-hidden="true">→</span></a></li>
+          ))}
+        </ul>
+      </section>
+
+      <nav class="hub-spis" aria-label="Grupy kalkulatorów">
+        {grupy.map((g, i) => <a href={`#g-${i}`}>{g.nazwa} <small>{g.lista.length}</small></a>)}
+      </nav>
+
+      {grupy.map((g, i) => (
+        <section class="hub-grupa" id={`g-${i}`} aria-labelledby={`h-g-${i}`} data-blok>
+          <h2 class="hub-h2" id={`h-g-${i}`}>{g.nazwa}</h2>
+          <ul class="hub-karty">
+            {g.lista.map((e) => (
+              <li data-szukaj={szukaj(e)}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><b>{nazwa(e)}</b><small>{e.data.lead}</small><span class="hk-policz">Policz →</span></a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="hub-brak" id="hub-brak" hidden>W tym dziale nie ma takiego kalkulatora. Spróbuj <button type="button" data-otworz-szukajke>wyszukiwarki całego serwisu</button>.</p>
+
+      {poradniki.length > 0 && (
+        <section class="hub-sekcja" aria-labelledby="h-por" data-dodatkowe>
+          <div class="hub-naglowek"><h2 class="hub-h2" id="h-por">Poradniki z działu</h2><a href="/poradniki/">Wszystkie poradniki →</a></div>
+          <ul class="karty-poradnikow male">{poradniki.slice(0, 4).map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={DZIALY[p.data.sekcja]} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}</ul>
+          {poradniki.length > 4 && (
+            <ul class="hub-por-lista">{poradniki.slice(4, 16).map((p) => <li><a href={`/poradniki/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul>
+          )}
+        </section>
+      )}
+
+      {wzory.length > 0 && (
+        <section class="hub-sekcja" aria-labelledby="h-wz" data-dodatkowe>
+          <div class="hub-naglowek"><h2 class="hub-h2" id="h-wz">Wzory pism</h2><a href="/wzory/">Wszystkie wzory →</a></div>
+          <ul class="hub-wzory">{wzory.map((w) => <li><a href={`/wzory/${w.data.slug}/`}><b>{w.data.nazwa_krotka}</b><small>{w.data.opis}</small></a></li>)}</ul>
+        </section>
+      )}
+
+      <article class="tresc hub-tresc"><Content /></article>
+
+      <nav class="hub-inne" aria-label="Inne działy">
+        <p>Inne działy</p>
+        <ul>{inneDzialy.map((x) => <li data-sekcja={x.data.slug}><a href={`/${x.data.slug}/`}><b>{x.data.title}</b><small>{x.data.lead}</small></a></li>)}</ul>
+      </nav>
+    </div>
+  ) : (
+    <>
+      <h1>{d.title}</h1>
+      {typ === 'dzial' && 'lead' in d && <p class="lead">{d.lead}</p>}
+      {typ === 'dzial' && <p class="wkrotce">Pierwsze kalkulatory w tym dziale już wkrótce.</p>}
+      <article class="tresc"><Content /></article>
+    </>
   )}
-  <article class="tresc"><Content /></article>
 </Base>
+{jestDzial && (
+  <script>
+    const pole = document.getElementById('hub-filtr') as HTMLInputElement | null;
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').trim();
+    pole?.addEventListener('input', () => {
+      const t = norm(pole.value).split(/\s+/).filter(Boolean);
+      let ile = 0;
+      document.querySelectorAll<HTMLElement>('.hub [data-blok]').forEach((b) => {
+        let w = 0;
+        b.querySelectorAll<HTMLElement>('[data-szukaj]').forEach((li) => { const ok = t.every((x) => li.dataset.szukaj!.includes(x)); li.hidden = !ok; if (ok) w++; });
+        b.hidden = !!t.length && w === 0;
+        if (!b.classList.contains('hub-top')) ile += w;
+      });
+      const filtr = !!t.length;
+      document.querySelectorAll<HTMLElement>('.hub-spis, .hub [data-dodatkowe], .hub-tresc, .hub-top').forEach((el) => { el.hidden = filtr; });
+      document.getElementById('hub-brak')!.hidden = !filtr || ile > 0;
+    });
+  </script>
+)}
