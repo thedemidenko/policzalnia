@@ -83,26 +83,7 @@ mark, .zakresl {
 }
 @media (max-width: 1099px) { .sidebar { display: none; } }
 
-/* ===== Nagłówek ===== */
-header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--papier) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1.5px solid var(--tusz); }
-.top-in { display: flex; align-items: center; gap: 12px 28px; min-height: 62px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; letter-spacing: -.04em; color: var(--tusz); text-decoration: none; }
-.logo svg { flex: none; }
-.logo:hover { color: var(--tusz); }
-.menu { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.menu a { white-space: nowrap; color: var(--tusz); text-decoration: none; font-weight: 550; font-size: .95rem; padding: 8px 12px; border-radius: 999px; border: 1.5px solid transparent; }
-@media (min-width: 761px) and (max-width: 1400px) { .menu { gap: 0; } .menu a { font-size: .84rem; padding: 8px 8px; } }
-.menu a:hover { border-color: var(--tusz); }
-.menu a[aria-current] { background: var(--tusz); color: var(--papier); }
-@media (max-width: 760px) {
-  .top-in { flex-wrap: wrap; padding-top: 10px; }
-  .menu { order: 3; width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px 10px; scroll-snap-type: x proximity; scroll-padding: 0 16px;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 44px), transparent);
-            mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 44px), transparent); }
-  .menu.na-poczatku { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
-  .menu.na-koncu { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px); mask-image: linear-gradient(to right, transparent 0, #000 16px); }
-  .menu a { scroll-snap-align: start; padding: 10px 14px; }
-}
+/* Nagłówek, menu, szukajka i stopka – src/styles/nawigacja.css */
 
 /* ===== Okruszki, lead ===== */
 .okruszki ol { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 6px; font: 500 .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--olowek); }
@@ -309,13 +290,6 @@ header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srg
 .reklama-sidebar { min-height: 600px; }
 .cta { display: inline-flex; }
 
-footer { margin-top: 80px; border-top: 1.5px solid var(--tusz); background: var(--tusz); color: var(--papier); }
-footer .wrap { padding-top: 32px; padding-bottom: 40px; display: grid; gap: 18px; }
-footer .logo { color: var(--papier); }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-footer a { color: var(--papier); opacity: .8; text-decoration: none; }
-footer a:hover { opacity: 1; color: var(--zakreslacz); }
-footer p { margin: 0; font-size: .85rem; opacity: .65; max-width: 70ch; }
 
 /* ===== Kalkulator odsetek: opcje, wpłaty, uwagi ===== */
 .opcje { display: grid; gap: 12px; }

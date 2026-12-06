@@ -4,7 +4,9 @@ import site from '../site.json';
 import Reklama from '../components/Reklama.astro';
 import Logo from '../components/Logo.astro';
 import Zgoda from '../components/Zgoda.astro';
+import { KROTKIE, NAZWY_MENU, TOP_DZIALU } from '../data/glowna';
 import '../styles/global.css';
+import '../styles/nawigacja.css';
 
 interface Props { title: string; description: string; schema?: object; sidebar?: boolean; obraz?: string; artykul?: { opublikowano: string; zmieniono: string }; noindex?: boolean }
 const { title, description, schema, sidebar = false, obraz, artykul, noindex = false } = Astro.props;
@@ -13,6 +15,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const dzialy = (await getCollection('dzialy')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const strony = (await getCollection('strony')).filter((s) => s.data.stopka);
 const sekcja = Astro.url.pathname.split('/')[1];
+const kalk = await getCollection('kalkulatory', (e) => !e.data.draft);
+const kalkMapa = new Map(kalk.map((e) => [`${e.data.sekcja}/${e.data.slug}`, NAZWY_MENU[e.data.slug] ?? e.data.nazwa_krotka ?? e.data.title]));
+const ileWDziale = (s: string) => kalk.filter((e) => e.data.sekcja === s).length;
+const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)).length;
 ---
 <!doctype html>
 <html lang="pl">
@@ -42,45 +48,114 @@ const sekcja = Astro.url.pathname.split('/')[1];
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
+    <a class="pomin" href="#tresc">Przejdź do treści</a>
     <header class="top">
       <div class="wrap top-in">
         <Logo />
-        <nav class="menu" aria-label="Działy">
-          {dzialy.map((d) => <a href={`/${d.data.slug}/`} aria-current={sekcja === d.data.slug ? 'true' : undefined}>{d.data.title}</a>)}
+        <nav class="menu" aria-label="Główne">
+          {dzialy.map((d) => (
+            <div class="menu-dzial">
+              <a href={`/${d.data.slug}/`} data-sekcja={d.data.slug} aria-current={sekcja === d.data.slug ? 'true' : undefined}>{KROTKIE[d.data.slug] ?? d.data.title}</a>
+              <div class="menu-panel" data-sekcja={d.data.slug}>
+                <p>{d.data.title}</p>
+                <ul>{(TOP_DZIALU[d.data.slug] ?? []).map((k) => kalkMapa.get(`${d.data.slug}/${k}`) && <li><a href={`/${d.data.slug}/${k}/`}>{kalkMapa.get(`${d.data.slug}/${k}`)}</a></li>)}</ul>
+                <a class="menu-wszystkie" href={`/${d.data.slug}/`}>Wszystkie ({ileWDziale(d.data.slug)}) →</a>
+              </div>
+            </div>
+          ))}
           <a href="/poradniki/" aria-current={sekcja === 'poradniki' ? 'true' : undefined}>Poradniki</a>
-          <a href="/wskazniki/" aria-current={sekcja === 'wskazniki' ? 'true' : undefined}>Wskaźniki</a>
-          <a href="/terminarz/" aria-current={sekcja === 'terminarz' ? 'true' : undefined}>Terminarz</a>
-          <a href="/wzory/" aria-current={sekcja === 'wzory' ? 'true' : undefined}>Wzory</a>
+          <div class="menu-dzial">
+            <a href="/wskazniki/" aria-current={['wskazniki', 'terminarz', 'wzory'].includes(sekcja) ? 'true' : undefined}>Narzędzia</a>
+            <div class="menu-panel waski">
+              <ul>
+                <li><a href="/wskazniki/">Wskaźniki i stawki</a></li>
+                <li><a href="/terminarz/">Terminarz 2027</a></li>
+                <li><a href="/wzory/">Wzory pism</a></li>
+              </ul>
+            </div>
+          </div>
         </nav>
+        <button class="szukaj-przycisk" type="button" data-otworz-szukajke aria-label="Szukaj (skrót Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Szukaj</span><kbd>⌘K</kbd>
+        </button>
+        <button class="menu-przycisk" type="button" aria-label="Menu" aria-controls="szuflada" data-otworz-szuflade>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
       </div>
     </header>
+    <dialog class="szuflada" id="szuflada" aria-label="Menu">
+      <div class="szuflada-gora"><Logo /><button type="button" class="zamknij" aria-label="Zamknij menu" data-zamknij autofocus>✕</button></div>
+      {dzialy.map((d) => (
+        <section data-sekcja={d.data.slug}>
+          <a class="szuflada-dzial" href={`/${d.data.slug}/`}>{d.data.title} <small>{ileWDziale(d.data.slug)}</small></a>
+          <ul>{(TOP_DZIALU[d.data.slug] ?? []).slice(0, 4).map((k) => kalkMapa.get(`${d.data.slug}/${k}`) && <li><a href={`/${d.data.slug}/${k}/`}>{kalkMapa.get(`${d.data.slug}/${k}`)}</a></li>)}</ul>
+        </section>
+      ))}
+      <nav class="szuflada-reszta" aria-label="Narzędzia">
+        <a href="/poradniki/">Poradniki</a><a href="/wskazniki/">Wskaźniki</a><a href="/terminarz/">Terminarz 2027</a><a href="/wzory/">Wzory pism</a>
+      </nav>
+    </dialog>
+    <dialog class="szukajka" id="szukajka" aria-label="Szukaj w Policzalni">
+      <div class="szukajka-pole">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="szukajka-input" type="search" placeholder="Kalkulator, poradnik, wzór pisma…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="szukajka-lista" aria-autocomplete="list" />
+        <button type="button" class="zamknij" aria-label="Zamknij" data-zamknij>Esc</button>
+      </div>
+      <div class="sz-lista" id="szukajka-lista" role="listbox" aria-label="Wyniki"></div>
+      <p class="sz-stopka"><kbd>↑</kbd><kbd>↓</kbd> wybór · <kbd>Enter</kbd> otwórz · <kbd>Esc</kbd> zamknij</p>
+    </dialog>
     <div class:list={['wrap', 'uklad', { 'z-sidebarem': sidebar }]}>
-      <main class:list={[{ kolumna: sidebar }]}><slot /></main>
+      <main id="tresc" class:list={[{ kolumna: sidebar }]}><slot /></main>
       {sidebar && <aside class="sidebar"><div class="sticky"><Reklama slot="sidebar" /><slot name="sidebar" /></div></aside>}
     </div>
     <footer>
       <div class="wrap">
-        <Logo />
-        <nav aria-label="Działy">{dzialy.map((d) => <a href={`/${d.data.slug}/`}>{d.data.title}</a>)}<a href="/poradniki/">Poradniki</a><a href="/wskazniki/">Wskaźniki</a><a href="/terminarz/">Terminarz 2027</a><a href="/wzory/">Wzory pism</a></nav>
-        <nav aria-label="Informacje">{strony.map((s) => <a href={`/${s.data.slug}/`}>{s.data.title}</a>)}<a href="#" data-zgoda>Ustawienia cookies</a></nav>
-        <p>© {new Date().getFullYear()} {site.name}. Wyniki kalkulatorów mają charakter informacyjny i nie stanowią porady podatkowej.</p>
+        <div class="stopka-gora">
+          <div class="stopka-marka">
+            <Logo />
+            <p>{kalk.length} kalkulatorów i {liczbaPoradnikow} poradników o pieniądzach w pracy, firmie i domu. Stawki z ustaw i komunikatów, wynik w trakcie pisania.</p>
+          </div>
+          {dzialy.map((d) => (
+            <nav aria-label={d.data.title}>
+              <a class="stopka-dzial" href={`/${d.data.slug}/`}>{d.data.title}</a>
+              <ul>{(TOP_DZIALU[d.data.slug] ?? []).map((k) => kalkMapa.get(`${d.data.slug}/${k}`) && <li><a href={`/${d.data.slug}/${k}/`}>{kalkMapa.get(`${d.data.slug}/${k}`)}</a></li>)}</ul>
+            </nav>
+          ))}
+          <nav aria-label="Narzędzia">
+            <span class="stopka-dzial">Więcej</span>
+            <ul><li><a href="/poradniki/">Poradniki</a></li><li><a href="/wskazniki/">Wskaźniki</a></li><li><a href="/terminarz/">Terminarz 2027</a></li><li><a href="/wzory/">Wzory pism</a></li></ul>
+          </nav>
+        </div>
+        <div class="stopka-dol">
+          <nav aria-label="Informacje">{strony.map((s) => <a href={`/${s.data.slug}/`}>{s.data.title}</a>)}<a href="#" data-zgoda>Ustawienia cookies</a></nav>
+          <p>© {new Date().getFullYear()} {site.name}. Wyniki kalkulatorów mają charakter informacyjny i nie stanowią porady podatkowej.</p>
+        </div>
       </div>
     </footer>
     <Zgoda />
     <script>
-      // menu działów na telefonie: zanikanie przy krawędziach, aktywny dział widoczny bez przewijania
-      const menu = document.querySelector<HTMLElement>('.menu');
-      if (menu) {
-        const akt = menu.querySelector<HTMLElement>('[aria-current]');
-        if (akt && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = akt.offsetLeft - (menu.clientWidth - akt.offsetWidth) / 2;
-        const stan = () => {
-          menu.classList.toggle('na-poczatku', menu.scrollLeft <= 4);
-          menu.classList.toggle('na-koncu', menu.scrollLeft + menu.clientWidth >= menu.scrollWidth - 4);
-        };
-        menu.addEventListener('scroll', stan, { passive: true });
-        addEventListener('resize', stan);
-        stan();
-      }
+      import { podlacz } from '../lib/szukaj-klient';
+      const dlg = document.getElementById('szukajka') as HTMLDialogElement;
+      const inp = document.getElementById('szukajka-input') as HTMLInputElement;
+      const szuflada = document.getElementById('szuflada') as HTMLDialogElement;
+      const pusta = `<p class="sz-naglowek">Najczęściej szukane</p>` + [
+        ['Kalkulator wynagrodzeń', '/praca/kalkulator-wynagrodzen/'], ['B2B czy umowa o pracę', '/firma/kalkulator-b2b/'],
+        ['Kalkulator L4', '/praca/zwolnienie-lekarskie/'], ['Kalkulator urlopu', '/praca/kalkulator-urlopu/'],
+        ['Rata kredytu hipotecznego', '/kredyty/kredyt-hipoteczny/'], ['Terminarz 2027', '/terminarz/'],
+      ].map(([t, h], i) => `<a role="option" id="szukajka-lista-p${i}" href="${h}"><b>${t}</b></a>`).join('');
+      podlacz(inp, document.getElementById('szukajka-lista')!, { pusta });
+      const otworz = () => { szuflada.open && szuflada.close(); if (!dlg.open) { dlg.showModal(); inp.select(); } };
+      document.querySelectorAll('[data-otworz-szukajke]').forEach((b) => b.addEventListener('click', otworz));
+      document.querySelector('[data-otworz-szuflade]')?.addEventListener('click', () => szuflada.showModal());
+      document.querySelectorAll<HTMLElement>('[data-zamknij]').forEach((b) => b.addEventListener('click', () => (b.closest('dialog') as HTMLDialogElement).close()));
+      [dlg, szuflada].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+      addEventListener('keydown', (e) => {
+        const pole = (document.activeElement as HTMLElement)?.matches?.('input, textarea, select, [contenteditable]');
+        if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); otworz(); }
+        else if (e.key === '/' && !pole) { e.preventDefault(); const hero = document.getElementById('gl-szukaj'); hero ? hero.focus() : otworz(); }
+      });
+      if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('.szukaj-przycisk kbd').forEach((k) => (k.textContent = 'Ctrl K'));
     </script>
   </body>
 </html>

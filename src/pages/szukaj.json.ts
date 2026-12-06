@@ -1,0 +1,37 @@
+// Indeks wyszukiwarki (⌘K w nagłówku i pole na głównej). Mały JSON ładowany dopiero przy pierwszym użyciu.
+import { getCollection } from 'astro:content';
+import { POPULARNE } from '../data/glowna';
+
+/** Dodatkowe słowa, którymi ludzie szukają kalkulatorów. */
+const ALIASY: Record<string, string> = {
+  'kalkulator-wynagrodzen': 'na reke pensja pensji wyplata placa netto brutto',
+  'zwolnienie-lekarskie': 'l4 chorobowe zwolnienie choroba',
+  'kalkulator-b2b': 'jdg faktura etat umowa o prace samozatrudnienie',
+  'kalkulator-urlopu': 'urlop wypoczynkowy dni urlopu',
+  'kredyt-hipoteczny': 'rata raty kredytu mieszkanie hipoteka',
+  'kalkulator-vat': 'netto brutto podatek vat 23',
+  'skladki-zus': 'zus jdg spoleczne',
+  'kalkulator-zwrotu-podatku': 'pit zwrot nadplata rozliczenie roczne',
+  'podatek-belki': 'zyski kapitalowe 19 lokata',
+  'umowa-zlecenie': 'zlecenie zleceniobiorca',
+  'potracenia-z-wynagrodzenia': 'komornik zajecie pensji',
+};
+const KAT = { kalkulator: 'Kalkulator', poradnik: 'Poradnik', wzor: 'Wzór pisma', wskaznik: 'Wskaźnik', terminarz: 'Terminarz' } as const;
+
+export async function GET() {
+  const kalk = await getCollection('kalkulatory', (e) => !e.data.draft);
+  const por = await getCollection('poradniki', (p) => !p.data.draft);
+  const wsk = await getCollection('wskazniki', (w) => !w.data.draft);
+  const ter = await getCollection('terminarz', (t) => !t.data.draft);
+  const wz = await getCollection('wzory', (t) => !t.data.draft);
+  const czysc = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const krotko = (s = '', n = 110) => { const c = czysc(s); return c.length > n ? c.slice(0, c.lastIndexOf(' ', n)) + '…' : c; };
+  const lista = [
+    ...kalk.map((e) => ({ t: e.data.nazwa_krotka ?? e.data.title, d: krotko(e.data.lead), h: `/${e.data.sekcja}/${e.data.slug}/`, k: KAT.kalkulator, s: e.data.sekcja, a: `${e.data.title} ${ALIASY[e.data.slug] ?? ''}`, p: POPULARNE.includes(`${e.data.sekcja}/${e.data.slug}`) ? 1 : undefined })),
+    ...por.map((p) => ({ t: p.data.title, d: krotko(p.data.lead), h: `/poradniki/${p.data.slug}/`, k: KAT.poradnik, s: p.data.sekcja, a: '' })),
+    ...wz.map((w) => ({ t: w.data.nazwa_krotka, d: krotko(w.data.opis ?? w.data.title), h: `/wzory/${w.data.slug}/`, k: KAT.wzor, s: w.data.sekcja, a: `wzor pisma ${w.data.title}` })),
+    ...wsk.map((w) => ({ t: w.data.nazwa_krotka, d: krotko(w.data.title), h: `/wskazniki/${w.data.slug}/`, k: KAT.wskaznik, s: w.data.sekcja, a: w.data.title })),
+    ...ter.map((t) => ({ t: t.data.nazwa_krotka, d: krotko(t.data.title), h: `/terminarz/${t.data.slug}/`, k: KAT.terminarz, s: 'firma', a: 'termin kiedy zaplacic' })),
+  ];
+  return new Response(JSON.stringify(lista), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+}

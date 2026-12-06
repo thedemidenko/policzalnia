@@ -1,16 +1,53 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Fiszka from '../components/Fiszka.astro';
 import KartaPoradnika from '../components/KartaPoradnika.astro';
-import { DZIALY, czasCzytania } from '../lib/poradniki';
 import KartaWskaznika from '../components/KartaWskaznika.astro';
+import { DZIALY, czasCzytania } from '../lib/poradniki';
 import { podstaw } from '../lib/wskazniki';
+import { obliczRok, placaMinimalna } from '../lib/wynagrodzenie';
+import { ROK, dzien, terminy } from '../lib/terminy';
+import { NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE } from '../data/glowna';
 import site from '../site.json';
+import '../styles/glowna.css';
+
 const dzialy = (await getCollection('dzialy')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const kalk = (await getCollection('kalkulatory', (e) => !e.data.draft)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pl'));
-const poradniki = (await getCollection('poradniki', (p) => !p.data.draft)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date)).slice(0, 4);
+const wszystkiePor = (await getCollection('poradniki', (p) => !p.data.draft)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
+const poradniki = wszystkiePor.slice(0, 4);
 const wsk = (await getCollection('wskazniki', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const wzory = (await getCollection('wzory', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const nazwa = (e: (typeof kalk)[number]) => e.data.nazwa_krotka ?? e.data.title;
+
+const popularne = POPULARNE.map((p) => kalk.find((e) => `${e.data.sekcja}/${e.data.slug}` === p)!).filter(Boolean);
+const pm = placaMinimalna(ROK);
+const pmNetto = obliczRok({ rok: ROK, brutto: pm }).miesiace[0].netto;
+const p8 = obliczRok({ rok: ROK, brutto: 8000, pit2: 300 }).miesiace[0];
+const zl = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ /g, ' ');
+
+const dzis = new Date().toISOString().slice(0, 10);
+const miesiac = +dzis.slice(5, 7);
+const najblizsze = [...terminy(ROK - 1), ...terminy(ROK)]
+  .filter((t) => t.data >= dzis && t.kat.some((k) => ['osoba', 'jdg', 'vat', 'rodzina', 'emeryt'].includes(k)))
+  .sort((a, b) => a.data.localeCompare(b.data))
+  .filter((t, i, l) => l.findIndex((x) => x.tytul === t.tytul) === i)
+  .slice(0, 24);
+const aktualizacja = [...kalk.map((e) => e.data.updated), ...wszystkiePor.map((p) => p.data.updated ?? p.data.date)]
+  .filter((d): d is Date => !!d).sort((a, b) => +b - +a)[0];
+const dataPl = (d: Date) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const IKONY: Record<string, string> = {
+  teczka: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  laptop: '<rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20M10 9.5l-2 1.5 2 1.5M14 9.5l2 1.5-2 1.5"/>',
+  dom: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
+  wozek: '<path d="M4 4h2l1 9h11a4 4 0 0 0-4-6H8"/><circle cx="9" cy="19" r="2"/><circle cx="17" cy="19" r="2"/>',
+  drzwi: '<path d="M5 21V4a1 1 0 0 1 1-1h9v18M3 21h18M15 3l4 2v16"/><circle cx="12" cy="12" r=".8"/>',
+  kotwica: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 11h8"/>',
+  klucz: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
+  lezak: '<path d="M4 20 9 9h6l-3 6h7l1 5M9 9 7 4"/><path d="M3 20h18"/>',
+};
+const ikona = (n: string) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKONY[n] ?? ''}</svg>`;
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -20,90 +57,200 @@ const schema = {
 };
 ---
 <Base title={`${site.name} - kalkulatory dla pracujących i JDG`} description="Kalkulatory wynagrodzeń, umów, urlopów, podatków, kredytów i oszczędności. Aktualne stawki, wynik od razu." schema={schema}>
-  <section class="hero">
-    <div>
+  <section class="gl-hero">
+    <div class="gl-hero-tekst">
+      <p class="gl-plakietka"><span></span>Stawki na {ROK} r. już w kalkulatorach</p>
       <h1>Policz to <mark>zanim</mark> podpiszesz.</h1>
-      <p class="lead">Wynagrodzenie, umowy, urlop, ZUS i podatki w JDG, kredyty i oszczędności. Aktualne stawki, wynik w trakcie pisania, bez zakładania konta.</p>
-      <div class="szukaj" role="search">
+      <p class="lead">Pensja, umowy, urlop, ZUS i podatki w firmie, kredyty i oszczędności. Wynik w trakcie pisania, bez zakładania konta – i z przepisem, z którego wynika.</p>
+      <div class="gl-szukaj" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="szukaj" type="search" placeholder="Co policzyć? urlop, VAT, L4…" aria-label="Szukaj kalkulatora" autocomplete="off" />
+        <input id="gl-szukaj" type="search" placeholder="Co policzyć? urlop, VAT, L4…" aria-label="Szukaj kalkulatora, poradnika lub wzoru" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gl-wyniki" aria-autocomplete="list" />
+        <kbd aria-hidden="true">/</kbd>
+        <div class="sz-lista gl-wyniki" id="gl-wyniki" role="listbox" aria-label="Wyniki wyszukiwania" hidden></div>
       </div>
-      <p class="szukaj-info" id="szukaj-info" aria-live="polite"></p>
+      <ul class="gl-skroty" aria-label="Popularne">
+        {SKROTY.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+      </ul>
     </div>
-    <div class="hero-paragon" aria-hidden="true">
-      <div class="paragon-cien"><div class="paragon">
+
+    <div class="gl-paragon" data-rok={ROK}>
+      <div class="paragon-cien"><form class="paragon" onsubmit="return false" aria-label="Szybkie liczenie: pensja na rękę">
+        <label class="gp-pole"><span>Pensja brutto</span><span class="gp-kwota"><input id="gp-brutto" inputmode="decimal" value="8000" aria-describedby="gp-opis" /><i>zł</i></span></label>
+        <div class="gp-rok" role="group" aria-label="Rok">
+          <button type="button" data-rok={ROK - 1}>{ROK - 1}</button><button type="button" data-rok={ROK} aria-pressed="true">{ROK}</button>
+        </div>
         <dl>
-          <dt>Rejestracja</dt><dd>0,00 zł</dd>
-          <dt>Reklamy nad wynikiem</dt><dd>0</dd>
-          <dt>Stawki</dt><dd>aktualne ✓</dd>
-          <dt>Czas liczenia</dt><dd>&lt; 1 s</dd>
+          <dt>Składki ZUS</dt><dd data-g="zus">{`−${zl(p8.spoleczne)} zł`}</dd>
+          <dt>Zdrowotna</dt><dd data-g="zdr">{`−${zl(p8.zdrowotna)} zł`}</dd>
+          <dt>Zaliczka PIT</dt><dd data-g="pit">{`−${zl(p8.zaliczka)} zł`}</dd>
         </dl>
-        <div class="suma"><span>Suma</span><strong>spokój</strong></div>
-        <div class="stopka-paragonu">policzalnia.pl · dziękujemy!</div>
-      </div></div>
+        <div class="suma"><span>Na rękę</span><strong data-g="netto">{`${zl(p8.netto)} zł`}</strong></div>
+        <p class="gp-opis" id="gp-opis">Umowa o pracę, koszty 250 zł, PIT-2. <a data-g="link" href="/praca/kalkulator-wynagrodzen/">Pełne wyliczenie miesiąc po miesiącu →</a></p>
+      </form></div>
     </div>
   </section>
 
-  <div id="katalog">
-    {dzialy.map((d) => {
-      const lista = kalk.filter((e) => e.data.sekcja === d.data.slug);
-      return (
-        <section class="dzial-blok" data-sekcja={d.data.slug} data-blok>
-          <div class="dzial-naglowek">
-            <h2>{d.data.title}</h2>
-            <a href={`/${d.data.slug}/`}>Cały dział →</a>
-          </div>
-          {lista.length > 0
-            ? <ul class="fiszki">{lista.map((e, i) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} opis={e.data.lead} sekcja={e.data.sekcja} nr={String(i + 1).padStart(2, '0')} />)}</ul>
-            : <p class="wkrotce">{d.data.lead} Pierwsze kalkulatory już wkrótce.</p>}
-        </section>
-      );
-    })}
-    <p class="brak-wynikow" id="brak">Nie mamy jeszcze takiego kalkulatora. <a href="/kontakt/">Napisz, czego szukasz</a>, a dodamy go do listy.</p>
-  </div>
+  <ul class="gl-liczby" aria-label="Policzalnia w liczbach">
+    <li><b>{kalk.length}</b> kalkulatorów</li>
+    <li><b>{wszystkiePor.length}</b> poradników</li>
+    <li><b>{wzory.length}</b> wzorów pism</li>
+    <li><b>0 zł</b> i bez konta</li>
+    {aktualizacja && <li>ostatnia aktualizacja <b>{dataPl(aktualizacja)}</b></li>}
+  </ul>
 
-  <section class="dzial-blok" data-sekcja="poradniki" id="wskazniki-glowna">
-    <div class="dzial-naglowek">
-      <h2>Aktualne wskaźniki</h2>
-      <a href="/wskazniki/">Wszystkie wskaźniki →</a>
+  <section class="gl-sekcja" aria-labelledby="h-popularne">
+    <div class="gl-naglowek"><h2 id="h-popularne">Najczęściej liczone</h2></div>
+    <ul class="gl-bento">
+      {popularne.map((e, i) => (
+        <li class:list={[{ duzy: i === 0 }]} data-sekcja={e.data.sekcja}>
+          <a href={`/${e.data.sekcja}/${e.data.slug}/`}>
+            <span class="gb-dzial">{DZIALY[e.data.sekcja]}</span>
+            <b>{NAZWY_MENU[e.data.slug] ?? nazwa(e)}</b>
+            {i === 0
+              ? <><span class="gb-lead">{e.data.lead}</span><span class="gb-fakt"><small>Płaca minimalna {ROK}</small><strong>{zl(pm)} zł</strong><small>brutto = <mark>{zl(pmNetto)} zł</mark> na rękę</small></span></>
+              : <span class="gb-lead">{e.data.lead}</span>}
+            <span class="gb-strzalka" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="gl-sekcja gl-sezon-blok" aria-labelledby="h-sezon">
+    {Object.entries(SEZON).map(([m, s]) => (
+      <div class="gl-sezon" data-m={m} hidden={+m !== miesiac}>
+        <div class="gl-naglowek"><h2 id={+m === miesiac ? 'h-sezon' : undefined}><span class="gl-teraz">Na czasie</span> {s.tytul}</h2></div>
+        <ul class="gl-sezon-lista">
+          {s.linki.map((l) => <li><a href={l.h}><span class="gs-typ">{l.typ === 'poradnik' ? 'Poradnik' : l.typ === 'wzor' ? 'Wzór' : l.typ === 'terminarz' ? 'Terminarz' : 'Kalkulator'}</span>{l.t}</a></li>)}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="gl-sekcja" aria-labelledby="h-sytuacje">
+    <div class="gl-naglowek"><h2 id="h-sytuacje">Co się u Ciebie dzieje?</h2><p>Wybierz sytuację – podsuniemy kalkulatory i poradniki po kolei.</p></div>
+    <ul class="gl-sytuacje">
+      {SYTUACJE.map((s) => (
+        <li data-sekcja={s.sekcja}>
+          <span class="gs-ikona" set:html={ikona(s.ikona)} />
+          <h3>{s.tytul}</h3>
+          <p>{s.opis}</p>
+          <ul>{s.linki.map((l) => <li><a href={l.h}>{l.t}</a>{l.typ && l.typ !== 'kalkulator' && <small>{l.typ === 'poradnik' ? 'poradnik' : 'wzór'}</small>}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="gl-sekcja" aria-labelledby="h-wszystkie" id="katalog">
+    <div class="gl-naglowek"><h2 id="h-wszystkie">Wszystkie kalkulatory</h2><p>{kalk.length} narzędzi w czterech działach.</p></div>
+    <div class="gl-katalog">
+      {dzialy.map((d) => {
+        const lista = kalk.filter((e) => e.data.sekcja === d.data.slug);
+        return (
+          <section class="gk-dzial" data-sekcja={d.data.slug}>
+            <h3><a href={`/${d.data.slug}/`}>{d.data.title}</a> <small>{lista.length}</small></h3>
+            <p>{d.data.lead}</p>
+            <ul data-zwin={lista.length > 10 ? '' : undefined}>{lista.map((e) => <li><a href={`/${e.data.sekcja}/${e.data.slug}/`}>{NAZWY_KATALOG[e.data.slug] ?? nazwa(e)}</a></li>)}</ul>
+            {lista.length > 10 && <button type="button" class="gk-wiecej" aria-expanded="false">Pokaż wszystkie ({lista.length})</button>}
+          </section>
+        );
+      })}
     </div>
+  </section>
+
+  <section class="gl-sekcja" aria-labelledby="h-wsk">
+    <div class="gl-naglowek"><h2 id="h-wsk">Aktualne wskaźniki</h2><a href="/wskazniki/">Wszystkie wskaźniki →</a></div>
     <ul class="wsk-karty">{wsk.map((w) => <KartaWskaznika href={`/wskazniki/${w.data.slug}/`} nazwa={w.data.nazwa_krotka} wartosc={podstaw(w.data.wartosc)} opis={podstaw(w.data.opis)} sekcja={w.data.sekcja} />)}</ul>
   </section>
 
   {poradniki.length > 0 && (
-    <section class="dzial-blok" data-sekcja="poradniki" id="poradniki-glowna">
-      <div class="dzial-naglowek">
-        <h2>Najnowsze poradniki</h2>
-        <a href="/poradniki/">Wszystkie poradniki →</a>
-      </div>
+    <section class="gl-sekcja" aria-labelledby="h-poradniki" data-sekcja="poradniki">
+      <div class="gl-naglowek"><h2 id="h-poradniki">Najnowsze poradniki</h2><a href="/poradniki/">Wszystkie poradniki ({wszystkiePor.length}) →</a></div>
       <ul class="karty-poradnikow male">{poradniki.map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={DZIALY[p.data.sekcja]} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}</ul>
     </section>
   )}
+
+  <div class="gl-dwa">
+    <section class="gl-terminy" aria-labelledby="h-terminy">
+      <div class="gl-naglowek"><h2 id="h-terminy">Najbliższe terminy</h2><a href="/terminarz/">Terminarz {ROK} →</a></div>
+      <ol>
+        {najblizsze.map((t, i) => (
+          <li data-data={t.data} hidden={i >= 5}>
+            <time datetime={t.data}><b>{+t.data.slice(8)}</b><span>{dzien(t.data).split(' ')[1].slice(0, 3)}</span></time>
+            <span>{t.href ? <a href={t.href}>{t.tytul}</a> : t.tytul}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="gl-wzory" aria-labelledby="h-wzory">
+      <div class="gl-naglowek"><h2 id="h-wzory">Wzory pism</h2><a href="/wzory/">Wszystkie →</a></div>
+      <ul>
+        {wzory.map((w) => <li data-sekcja={w.data.sekcja}><a href={`/wzory/${w.data.slug}/`}><b>{w.data.nazwa_krotka}</b><small>{w.data.opis}</small></a><span>Word · PDF</span></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <section class="gl-zaufanie" aria-labelledby="h-zaufanie">
+    <h2 id="h-zaufanie">Dlaczego tu liczyć?</h2>
+    <ul>
+      <li><b>Prosto z ustawy</b><p>Każdy kalkulator ma podany przepis i źródło stawek – Dziennik Ustaw, komunikaty GUS, ZUS i NBP.</p></li>
+      <li><b>Bez konta i bez czekania</b><p>Wynik zmienia się w trakcie pisania. Niczego nie zapisujemy, wszystko liczy się w przeglądarce.</p></li>
+      <li><b>Aktualne na {ROK}</b><p>Nowe stawki wprowadzamy, gdy tylko ukażą się w Dzienniku Ustaw. Daty zmian są przy każdym narzędziu.</p></li>
+    </ul>
+    <a class="przycisk" href="/metodologia/">Jak liczymy →</a>
+  </section>
 </Base>
+
 <script>
-  const input = document.getElementById('szukaj') as HTMLInputElement;
-  const info = document.getElementById('szukaj-info')!;
-  const brak = document.getElementById('brak')!;
-  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').trim();
-  input.addEventListener('input', () => {
-    const q = norm(input.value);
-    let ile = 0;
-    document.querySelectorAll<HTMLElement>('[data-blok]').forEach((blok) => {
-      let wBloku = 0;
-      blok.querySelectorAll<HTMLElement>('[data-szukaj]').forEach((li) => {
-        const ok = !q || q.split(/\s+/).every((t) => li.dataset.szukaj!.includes(t));
-        li.hidden = !ok; if (ok) wBloku++;
-      });
-      blok.hidden = !!q && wBloku === 0; ile += wBloku;
-    });
-    brak.style.display = q && ile === 0 ? 'block' : 'none';
-    ['poradniki-glowna', 'wskazniki-glowna'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = !!q; });
-    info.textContent = q ? (ile ? `Znaleziono: ${ile}` : '') : '';
-  });
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') document.querySelector<HTMLAnchorElement>('[data-szukaj]:not([hidden]) a')?.click();
-  });
-  addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') { e.preventDefault(); input.focus(); }
-  });
+  import { podlacz } from '../lib/szukaj-klient';
+  import { obliczRok } from '../lib/wynagrodzenie';
+  import { KWOTY_STRON, adresKwoty } from '../lib/wynagrodzenie';
+
+  // wyszukiwarka w hero
+  const inp = document.getElementById('gl-szukaj') as HTMLInputElement;
+  const wyniki = document.getElementById('gl-wyniki')!;
+  podlacz(inp, wyniki, { poZmianie: (q) => { const pokaz = !!q.trim(); wyniki.hidden = !pokaz; inp.setAttribute('aria-expanded', String(pokaz)); } });
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Escape') { inp.value = ''; inp.dispatchEvent(new Event('input')); } });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.gl-szukaj')) wyniki.hidden = true; });
+  inp.addEventListener('focus', () => { if (inp.value.trim()) wyniki.hidden = false; });
+
+  // paragon: pensja na rękę
+  const pole = document.getElementById('gp-brutto') as HTMLInputElement;
+  const box = document.querySelector<HTMLElement>('.gl-paragon')!;
+  let rok = +box.dataset.rok!;
+  const fmt = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+  const g = (k: string) => box.querySelector<HTMLElement>(`[data-g="${k}"]`)!;
+  const licz = () => {
+    const b = Math.min(1e6, Math.max(0, parseFloat(pole.value.replace(/\s/g, '').replace(',', '.')) || 0));
+    const m = obliczRok({ rok, brutto: b, pit2: 300 }).miesiace[0];
+    g('zus').textContent = '−' + fmt(m.spoleczne);
+    g('zdr').textContent = '−' + fmt(m.zdrowotna);
+    g('pit').textContent = '−' + fmt(m.zaliczka);
+    g('netto').textContent = fmt(m.netto);
+    (g('link') as HTMLAnchorElement).href = KWOTY_STRON.includes(b) ? adresKwoty(b) : '/praca/kalkulator-wynagrodzen/';
+  };
+  pole.addEventListener('input', licz);
+  box.querySelectorAll<HTMLButtonElement>('[data-rok]').forEach((btn) => btn.addEventListener('click', () => {
+    rok = +btn.dataset.rok!;
+    box.querySelectorAll('[data-rok]').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+    licz();
+  }));
+  licz();
+
+  // „na czasie” i terminy – aktualne także wtedy, gdy strona nie była przebudowana od kilku tygodni
+  const teraz = new Date();
+  const m = teraz.getMonth() + 1;
+  const sezony = document.querySelectorAll<HTMLElement>('.gl-sezon');
+  if ([...sezony].some((s) => +s.dataset.m! === m)) sezony.forEach((s) => (s.hidden = +s.dataset.m! !== m));
+  const dzis = teraz.toISOString().slice(0, 10);
+  let pokazane = 0;
+  document.querySelectorAll<HTMLElement>('.gl-terminy li').forEach((li) => { const ok = li.dataset.data! >= dzis && pokazane < 5; li.hidden = !ok; if (ok) pokazane++; });
+
+  // katalog: zwijanie długich list na telefonie
+  document.querySelectorAll<HTMLButtonElement>('.gk-wiecej').forEach((b) => b.addEventListener('click', () => {
+    const ul = b.previousElementSibling as HTMLElement;
+    const otwarte = ul.toggleAttribute('data-otwarte');
+    b.setAttribute('aria-expanded', String(otwarte));
+    b.textContent = otwarte ? 'Zwiń' : `Pokaż wszystkie (${ul.children.length})`;
+  }));
 </script>

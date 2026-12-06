@@ -1,0 +1,180 @@
+// Konfiguracja strony głównej, menu i stopki. Adresy sprawdza test tests/glowna.test.ts (każdy link musi istnieć).
+
+/** Krótkie nazwy działów do menu. */
+export const KROTKIE: Record<string, string> = { praca: 'Praca', firma: 'Firma', kredyty: 'Kredyty', oszczedzanie: 'Oszczędzanie' };
+
+/** Najczęściej liczone – kafle na głównej (pierwszy jest duży). */
+export const POPULARNE = [
+  'praca/kalkulator-wynagrodzen', 'firma/kalkulator-b2b', 'praca/zwolnienie-lekarskie', 'kredyty/kredyt-hipoteczny',
+  'praca/kalkulator-urlopu', 'praca/umowa-zlecenie', 'firma/kalkulator-vat', 'oszczedzanie/lokaty', 'firma/skladki-zus',
+];
+
+/** Skróty pod wyszukiwarką. */
+export const SKROTY: [string, string][] = [
+  ['Brutto-netto', '/praca/kalkulator-wynagrodzen/'], ['B2B czy etat', '/firma/kalkulator-b2b/'], ['L4', '/praca/zwolnienie-lekarskie/'],
+  ['Urlop', '/praca/kalkulator-urlopu/'], ['Rata kredytu', '/kredyty/kredyt-hipoteczny/'], ['VAT', '/firma/kalkulator-vat/'],
+];
+
+/** Najważniejsze kalkulatory działu – menu i stopka. */
+export const TOP_DZIALU: Record<string, string[]> = {
+  praca: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'zwolnienie-lekarskie', 'kalkulator-urlopu', 'emerytura', 'nadgodziny'],
+  firma: ['kalkulator-b2b', 'skladki-zus', 'ryczalt', 'kalkulator-vat', 'skladka-zdrowotna', 'maly-zus-plus'],
+  kredyty: ['kredyt-hipoteczny', 'zdolnosc-kredytowa', 'nadplata-kredytu', 'kredyt-gotowkowy', 'leasing', 'koszty-zakupu-mieszkania'],
+  oszczedzanie: ['lokaty', 'obligacje', 'ikze', 'ike', 'podatek-belki', 'inflacja'],
+};
+
+export interface Link { t: string; h: string; typ?: 'kalkulator' | 'poradnik' | 'wzor' | 'terminarz' }
+
+/** Sytuacje życiowe – ścieżki łączące kalkulatory, poradniki i wzory. */
+export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: string; linki: Link[] }[] = [
+  { tytul: 'Zmieniam pracę', opis: 'Nowa pensja, wypowiedzenie, urlop do wykorzystania.', ikona: 'teczka', sekcja: 'praca', linki: [
+    { t: 'Ile dostanę na rękę', h: '/praca/kalkulator-wynagrodzen/' },
+    { t: 'Okres wypowiedzenia', h: '/praca/okres-wypowiedzenia/' },
+    { t: 'Urlop czy ekwiwalent', h: '/poradniki/urlop-czy-ekwiwalent/', typ: 'poradnik' },
+    { t: 'Wzór wypowiedzenia', h: '/wzory/wypowiedzenie-umowy-o-prace/', typ: 'wzor' },
+  ] },
+  { tytul: 'Przechodzę na B2B', opis: 'Faktura, ZUS, podatek – i czy to się opłaca.', ikona: 'laptop', sekcja: 'firma', linki: [
+    { t: 'B2B czy umowa o pracę', h: '/firma/kalkulator-b2b/' },
+    { t: 'Ryczałt czy liniowy', h: '/poradniki/ryczalt-czy-liniowy/', typ: 'poradnik' },
+    { t: 'Składki ZUS w firmie', h: '/firma/skladki-zus/' },
+    { t: 'Z etatu na B2B', h: '/poradniki/z-etatu-na-b2b/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Kupuję mieszkanie', opis: 'Zdolność, rata, wkład własny i koszty u notariusza.', ikona: 'dom', sekcja: 'kredyty', linki: [
+    { t: 'Zdolność kredytowa', h: '/kredyty/zdolnosc-kredytowa/' },
+    { t: 'Rata kredytu hipotecznego', h: '/kredyty/kredyt-hipoteczny/' },
+    { t: 'Koszty zakupu mieszkania', h: '/kredyty/koszty-zakupu-mieszkania/' },
+    { t: 'Zakup krok po kroku', h: '/poradniki/zakup-mieszkania-krok-po-kroku/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Będzie dziecko', opis: 'Macierzyński, 800 plus, ulgi i zasiłki.', ikona: 'wozek', sekcja: 'praca', linki: [
+    { t: 'Urlop macierzyński i rodzicielski', h: '/praca/urlop-macierzynski/' },
+    { t: '800 plus', h: '/poradniki/800-plus/', typ: 'poradnik' },
+    { t: 'Becikowe', h: '/poradniki/becikowe/', typ: 'poradnik' },
+    { t: 'Ulga na dzieci', h: '/poradniki/ulga-na-dzieci/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Tracę pracę', opis: 'Odprawa, zasiłek, urząd pracy – po kolei.', ikona: 'drzwi', sekcja: 'praca', linki: [
+    { t: 'Zasiłek dla bezrobotnych', h: '/praca/zasilek-dla-bezrobotnych/' },
+    { t: 'Odprawa', h: '/praca/odprawa/' },
+    { t: 'Co zrobić w urzędzie pracy', h: '/poradniki/utrata-pracy-urzad-pracy/', typ: 'poradnik' },
+    { t: 'Zwolnienie z pracy – prawa', h: '/poradniki/zwolnienie-z-pracy/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Mam problem ze spłatą', opis: 'Komornik, raty, wakacje kredytowe, przedawnienie.', ikona: 'kotwica', sekcja: 'kredyty', linki: [
+    { t: 'Nie mam z czego spłacać', h: '/poradniki/nie-mam-z-czego-splacac-kredytu/', typ: 'poradnik' },
+    { t: 'Komornik zajął konto', h: '/poradniki/komornik-zajal-konto/', typ: 'poradnik' },
+    { t: 'Przedawnienie długu', h: '/firma/przedawnienie/' },
+    { t: 'Wniosek o restrukturyzację', h: '/wzory/wniosek-o-restrukturyzacje-kredytu/', typ: 'wzor' },
+  ] },
+  { tytul: 'Spadek w rodzinie', opis: 'Podatek, zachowek, dział mieszkania, odrzucenie.', ikona: 'klucz', sekcja: 'firma', linki: [
+    { t: 'Podatek od spadku', h: '/firma/podatek-od-spadku-i-darowizny/' },
+    { t: 'Zachowek', h: '/firma/zachowek/' },
+    { t: 'Dział spadku – mieszkanie', h: '/poradniki/dzial-spadku-mieszkanie/', typ: 'poradnik' },
+    { t: 'Odrzucenie spadku', h: '/poradniki/odrzucenie-spadku/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Myślę o emeryturze', opis: 'Kiedy przejść, ile wyniesie i jak dorobić.', ikona: 'lezak', sekcja: 'oszczedzanie', linki: [
+    { t: 'Kalkulator emerytury', h: '/praca/emerytura/' },
+    { t: 'Kiedy przejść na emeryturę', h: '/poradniki/kiedy-przejsc-na-emeryture/', typ: 'poradnik' },
+    { t: 'IKE czy IKZE', h: '/poradniki/ike-czy-ikze/', typ: 'poradnik' },
+    { t: 'Praca na emeryturze', h: '/poradniki/praca-na-emeryturze/', typ: 'poradnik' },
+  ] },
+];
+
+/** „Na czasie” – zestaw na każdy miesiąc (1–12). Strona przebudowuje się przy każdym wdrożeniu, a skrypt na stronie
+ *  podmienia zestaw, jeśli od budowy zmienił się miesiąc. */
+export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
+  1: { tytul: 'Styczeń – nowe stawki i PIT-y w drodze', linki: [
+    { t: 'Zmiany od 1 stycznia 2027', h: '/poradniki/zmiany-od-1-stycznia-2027/', typ: 'poradnik' },
+    { t: 'Płaca minimalna 2027', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
+    { t: 'Ryczałt czy liniowy – wybór do 20 lutego', h: '/poradniki/ryczalt-czy-liniowy/', typ: 'poradnik' },
+    { t: 'Terminarz 2027', h: '/terminarz/', typ: 'terminarz' },
+  ] },
+  2: { tytul: 'Luty – PIT-11 w skrzynce, czas na zwrot', linki: [
+    { t: 'Kalkulator zwrotu podatku', h: '/praca/kalkulator-zwrotu-podatku/' },
+    { t: 'PIT-11 – co z nim zrobić', h: '/poradniki/pit-11/', typ: 'poradnik' },
+    { t: 'Jak rozliczyć PIT', h: '/poradniki/jak-rozliczyc-pit/', typ: 'poradnik' },
+    { t: 'Rozliczenie zdrowotnej', h: '/firma/skladka-zdrowotna/' },
+  ] },
+  3: { tytul: 'Marzec – waloryzacja i PIT-y', linki: [
+    { t: 'Waloryzacja emerytur', h: '/praca/waloryzacja-emerytur/' },
+    { t: 'Wspólne rozliczenie z małżonkiem', h: '/firma/wspolne-rozliczenie/' },
+    { t: 'Ulgi podatkowe', h: '/poradniki/ulgi-podatkowe/', typ: 'poradnik' },
+    { t: '1,5% podatku', h: '/poradniki/1-5-procent-podatku/', typ: 'poradnik' },
+  ] },
+  4: { tytul: 'Kwiecień – ostatnia prosta z PIT', linki: [
+    { t: 'Kalkulator zwrotu podatku', h: '/praca/kalkulator-zwrotu-podatku/' },
+    { t: 'Dopłata podatku', h: '/poradniki/doplata-podatku/', typ: 'poradnik' },
+    { t: 'PIT-38 z giełdy i krypto', h: '/poradniki/pit-38/', typ: 'poradnik' },
+    { t: '13. emerytura', h: '/poradniki/13-emerytura/', typ: 'poradnik' },
+  ] },
+  5: { tytul: 'Maj – korekty i rozliczenie zdrowotnej', linki: [
+    { t: 'Korekta PIT', h: '/poradniki/korekta-pit/', typ: 'poradnik' },
+    { t: 'Rozliczenie zdrowotnej', h: '/firma/skladka-zdrowotna/' },
+    { t: 'Dni wolne 2027', h: '/poradniki/dni-wolne-2027/', typ: 'poradnik' },
+    { t: 'Kalkulator urlopu', h: '/praca/kalkulator-urlopu/' },
+  ] },
+  6: { tytul: 'Czerwiec – urlop i wakacje', linki: [
+    { t: 'Kalkulator urlopu', h: '/praca/kalkulator-urlopu/' },
+    { t: 'Świadczenie urlopowe', h: '/poradniki/swiadczenie-urlopowe/', typ: 'poradnik' },
+    { t: 'Dieta zagraniczna', h: '/praca/dieta-zagraniczna/' },
+    { t: 'Wakacje składkowe', h: '/poradniki/wakacje-skladkowe/', typ: 'poradnik' },
+  ] },
+  7: { tytul: 'Lipiec – oszczędności na lato', linki: [
+    { t: 'Kalkulator lokat', h: '/oszczedzanie/lokaty/' },
+    { t: 'Obligacje czy lokata', h: '/poradniki/obligacje-czy-lokata/', typ: 'poradnik' },
+    { t: 'Kalkulator inflacji', h: '/oszczedzanie/inflacja/' },
+    { t: 'Podatek Belki', h: '/oszczedzanie/podatek-belki/' },
+  ] },
+  8: { tytul: 'Sierpień – przed nowym rokiem szkolnym', linki: [
+    { t: 'Zasiłek rodzinny', h: '/poradniki/zasilek-rodzinny/', typ: 'poradnik' },
+    { t: '800 plus', h: '/poradniki/800-plus/', typ: 'poradnik' },
+    { t: 'Kredyt gotówkowy', h: '/kredyty/kredyt-gotowkowy/' },
+    { t: 'Raty 0%', h: '/poradniki/raty-zero-procent/', typ: 'poradnik' },
+  ] },
+  9: { tytul: 'Wrzesień – płaca minimalna na przyszły rok', linki: [
+    { t: 'Płaca minimalna', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
+    { t: 'Kalkulator wynagrodzeń', h: '/praca/kalkulator-wynagrodzen/' },
+    { t: 'B2B czy etat', h: '/firma/kalkulator-b2b/' },
+    { t: 'Drugi próg podatkowy', h: '/poradniki/drugi-prog-podatkowy/', typ: 'poradnik' },
+  ] },
+  10: { tytul: 'Październik – kredyty i stopy', linki: [
+    { t: 'Nadpłata kredytu', h: '/kredyty/nadplata-kredytu/' },
+    { t: 'Stała czy zmienna stopa', h: '/poradniki/stala-czy-zmienna-stopa/', typ: 'poradnik' },
+    { t: 'Refinansowanie kredytu', h: '/poradniki/refinansowanie-kredytu-hipotecznego/', typ: 'poradnik' },
+    { t: 'Zdolność kredytowa', h: '/kredyty/zdolnosc-kredytowa/' },
+  ] },
+  11: { tytul: 'Listopad – planowanie przed końcem roku', linki: [
+    { t: 'IKZE – wpłata do 31 grudnia', h: '/oszczedzanie/ikze/' },
+    { t: 'Zmiany od 1 stycznia 2027', h: '/poradniki/zmiany-od-1-stycznia-2027/', typ: 'poradnik' },
+    { t: 'Premia świąteczna', h: '/poradniki/premia-swiateczna/', typ: 'poradnik' },
+    { t: 'Waloryzacja emerytur 2027', h: '/praca/waloryzacja-emerytur/' },
+  ] },
+  12: { tytul: 'Grudzień – ostatnia chwila na 2026', linki: [
+    { t: 'Podatek przed końcem roku', h: '/poradniki/podatek-przed-koncem-roku/', typ: 'poradnik' },
+    { t: 'IKZE – wpłata do 31 grudnia', h: '/oszczedzanie/ikze/' },
+    { t: 'IP Box za 2020 – tylko do 31.12', h: '/poradniki/ip-box-korekta-wstecz/', typ: 'poradnik' },
+    { t: 'Płaca minimalna 2027', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
+    { t: 'Praca w święta', h: '/poradniki/praca-w-swieta/', typ: 'poradnik' },
+    { t: 'Zwrot prezentu', h: '/poradniki/zwrot-prezentu/', typ: 'poradnik' },
+  ] },
+};
+
+/** Nazwy w menu i stopce (krótsze niż nazwy kalkulatorów). */
+export const NAZWY_MENU: Record<string, string> = {
+  'kalkulator-wynagrodzen': 'Brutto-netto', 'umowa-zlecenie': 'Umowa zlecenie', 'zwolnienie-lekarskie': 'L4 – chorobowe',
+  'kalkulator-urlopu': 'Urlop wypoczynkowy', emerytura: 'Emerytura', nadgodziny: 'Nadgodziny',
+  'kalkulator-b2b': 'B2B czy etat', 'skladki-zus': 'Składki ZUS', ryczalt: 'Ryczałt', 'kalkulator-vat': 'VAT',
+  'skladka-zdrowotna': 'Składka zdrowotna', 'maly-zus-plus': 'Mały ZUS Plus',
+  'kredyt-hipoteczny': 'Kredyt hipoteczny', 'zdolnosc-kredytowa': 'Zdolność kredytowa', 'nadplata-kredytu': 'Nadpłata kredytu',
+  'kredyt-gotowkowy': 'Kredyt gotówkowy', leasing: 'Leasing', 'koszty-zakupu-mieszkania': 'Koszty zakupu mieszkania',
+  lokaty: 'Lokaty', obligacje: 'Obligacje skarbowe', ikze: 'IKZE', ike: 'IKE', 'podatek-belki': 'Podatek Belki', inflacja: 'Inflacja',
+};
+
+/** Nazwy w katalogu na głównej – mianownik zamiast „Kalkulator …”. */
+export const NAZWY_KATALOG: Record<string, string> = {
+  ...NAZWY_MENU,
+  'dieta-zagraniczna': 'Dieta zagraniczna', delegacja: 'Delegacja krajowa', 'dni-robocze': 'Dni robocze', 'ekwiwalent-za-urlop': 'Ekwiwalent za urlop',
+  'kalkulator-wynagrodzen': 'Wynagrodzenie brutto-netto', 'kalkulator-zwrotu-podatku': 'Zwrot podatku', 'kalkulator-urlopu': 'Urlop wypoczynkowy',
+  'zwolnienie-lekarskie': 'L4 – zwolnienie lekarskie', 'kalkulator-b2b': 'B2B czy umowa o pracę', 'kalkulator-odsetek': 'Odsetki ustawowe',
+  inwestycje: 'Inwestycje', 'odsetki-podatkowe': 'Odsetki podatkowe', 'odsetki-zus': 'Odsetki ZUS', pcc: 'PCC', ppk: 'PPK',
+  'procent-skladany': 'Procent składany', 'staz-pracy': 'Staż pracy', 'umowa-o-dzielo': 'Umowa o dzieło', 'umowa-zlecenie': 'Umowa zlecenie',
+  'umowy-na-czas-okreslony': 'Umowy na czas określony', 'wspolne-rozliczenie': 'Wspólne rozliczenie z małżonkiem', odprawa: 'Odprawy',
+  'skladka-zdrowotna': 'Rozliczenie składki zdrowotnej', obligacje: 'Obligacje skarbowe',
+};
