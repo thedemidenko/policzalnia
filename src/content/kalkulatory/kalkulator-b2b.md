@@ -45,7 +45,7 @@ zrodla:
   - nazwa: Ustawa z 11 marca 2026 r. o zmianie ustawy o Państwowej Inspekcji Pracy (Dz.U. 2026 poz. 473)
     url: https://eli.gov.pl/eli/DU/2026/473/ogl
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-06
 draft: false
 ---
 
@@ -111,7 +111,7 @@ Najbardziej odczuwalna różnica to **emerytura**: na B2B składki liczy się od
 
 ## Jak pierwsze lata firmy zmieniają opłacalność B2B?
 
-Nowa firma przez 6 miesięcy płaci tylko zdrowotną (ulga na start), a potem przez 24 miesiące preferencyjny ZUS. Przy fakturze 12 048 zł i ryczałcie 12%:
+Nowa firma przez 6 miesięcy płaci tylko zdrowotną ([ulga na start](/poradniki/ulga-na-start/)), a potem przez 24 miesiące preferencyjny ZUS. Przy fakturze 12 048 zł i ryczałcie 12%:
 
 | Etap ZUS | Na rękę miesięcznie |
 | --- | --- |

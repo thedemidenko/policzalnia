@@ -31,6 +31,7 @@ powiazane:
   - kalkulator-b2b
   - odsetki-zus
 poradniki:
+  - ulga-na-start
   - zaleglosci-w-zus
   - wakacje-skladkowe
   - dzialalnosc-nierejestrowana

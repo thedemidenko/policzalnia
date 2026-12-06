@@ -42,7 +42,7 @@ zrodla:
     url: https://nbp.pl/polityka-pieniezna/
 autor: redakcja
 date: 2026-11-27
-updated: 2026-12-03
+updated: 2026-12-06
 draft: false
 ---
 
@@ -192,7 +192,7 @@ Tak. Zaległe składki przedsiębiorcy po jego śmierci przechodzą na spadkobie
 
 ## Jak uniknąć zaległości w przyszłości?
 
-- **Sprawdź ulgi w składkach** – ulga na start, preferencyjny ZUS albo [Mały ZUS Plus](/firma/maly-zus-plus/) mogą obniżyć składki społeczne nawet o kilkaset złotych miesięcznie.
+- **Sprawdź ulgi w składkach** – [ulga na start](/poradniki/ulga-na-start/), preferencyjny ZUS albo [Mały ZUS Plus](/firma/maly-zus-plus/) mogą obniżyć składki społeczne nawet o kilkaset złotych miesięcznie.
 - **Ustaw stałe zlecenie** na indywidualny rachunek składkowy na dzień przed terminem – 20. dnia miesiąca dla przedsiębiorców.
 - **Pilnuj rocznego rozliczenia składki zdrowotnej** – dopłata za poprzedni rok jest płatna do 20 maja.
 - **Złóż wniosek o raty, zanim przyjdzie upomnienie** – bez kosztów egzekucji i z zatrzymaniem odsetek od następnego dnia.

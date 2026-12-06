@@ -42,7 +42,7 @@ zrodla:
     url: https://eur-lex.europa.eu/eli/reg/2023/2831/oj
 autor: redakcja
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-06
 draft: false
 ---
 
@@ -148,7 +148,7 @@ Warunkiem jest podleganie ubezpieczeniom społecznym z firmy w miesiącu przed z
 
 > **Przykład.** Firma założona 1 lutego 2027 r. Ulga na start trwa do 31 lipca – w tym czasie nie podlegasz ubezpieczeniom społecznym, więc wakacji nie ma. Od 1 sierpnia płacisz preferencyjny ZUS. Pierwszy wniosek możesz złożyć we wrześniu (sierpień jest już miesiącem z ubezpieczeniami) – na październik 2027 r. Oszczędzisz 469,85 zł.
 
-Jeśli zrezygnujesz z ulgi na start i od razu zgłosisz się do ubezpieczeń, wakacje będą dostępne wcześniej – ale zwykle bardziej opłaca się pół roku bez składek społecznych niż jeden miesiąc wakacji. Największą korzyść dają wakacje po przejściu na **pełny ZUS** – wtedy w jednym miesiącu zostaje w firmie ponad 2000 zł.
+Jeśli zrezygnujesz z [ulgi na start](/poradniki/ulga-na-start/) i od razu zgłosisz się do ubezpieczeń, wakacje będą dostępne wcześniej – ale zwykle bardziej opłaca się pół roku bez składek społecznych niż jeden miesiąc wakacji. Największą korzyść dają wakacje po przejściu na **pełny ZUS** – wtedy w jednym miesiącu zostaje w firmie ponad 2000 zł.
 
 ## Jak i kiedy złożyć wniosek o wakacje składkowe?
 

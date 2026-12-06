@@ -32,6 +32,7 @@ powiazane:
   - odsetki-zus
   - ikze
 poradniki:
+  - ulga-na-start
   - wakacje-skladkowe
   - zaleglosci-w-zus
   - dzialalnosc-nierejestrowana
@@ -47,7 +48,7 @@ zrodla:
   - nazwa: ZUS – zwolnienie z opłacenia składek (wakacje składkowe)
     url: https://www.zus.pl/-/zwolnienie-z-op%C5%82acania-sk%C5%82adek-zus-wakacje-sk%C5%82adkowe
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-06
 draft: false
 ---
 
@@ -105,7 +106,7 @@ Na skali i liniowym zdrowotną liczy się od **dochodu z poprzedniego miesiąca*
 | Mały ZUS Plus | do 36 miesięcy w każdych 60 | od ok. 889 do 2359 zł – zależnie od dochodu |
 | Pełny ZUS | bez ograniczeń | 2359,30 zł |
 
-**Ulga na start** przysługuje, gdy zakładasz firmę po raz pierwszy albo po co najmniej 60 miesiącach przerwy i nie pracujesz dla byłego pracodawcy. Przez 6 miesięcy nie płacisz składek społecznych, ale też nie masz prawa do zasiłków i nie zbierasz składek na emeryturę.
+[Ulga na start](/poradniki/ulga-na-start/) przysługuje, gdy zakładasz firmę po raz pierwszy albo po co najmniej 60 miesiącach przerwy i nie pracujesz dla byłego pracodawcy. Przez 6 miesięcy nie płacisz składek społecznych, ale też nie masz prawa do zasiłków i nie zbierasz składek na emeryturę.
 
 **Preferencyjny ZUS** obowiązuje przez 24 miesiące po uldze na start. Potem możesz przejść na **Mały ZUS Plus**, jeśli przychód z poprzedniego roku nie przekroczył 120 000 zł – podstawa zależy wtedy od dochodu. Policzysz ją w [kalkulatorze Małego ZUS Plus](/firma/maly-zus-plus/), a potem wpiszesz tutaj.
 

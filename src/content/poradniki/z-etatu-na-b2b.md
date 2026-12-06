@@ -43,7 +43,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/473/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-06
 draft: false
 ---
 
@@ -89,7 +89,7 @@ To najczęstszy scenariusz – i najbardziej ograniczony. Jeśli na B2B wykonuje
 
 | Preferencja | Kiedy nie przysługuje? | Podstawa |
 | --- | --- | --- |
-| ulga na start (6 miesięcy bez ZUS społecznego) | etat u tego pracodawcy w bieżącym lub poprzednim roku | art. 18 Prawa przedsiębiorców |
+| [ulga na start](/poradniki/ulga-na-start/) (6 miesięcy bez ZUS społecznego) | etat u tego pracodawcy w bieżącym lub poprzednim roku | art. 18 Prawa przedsiębiorców |
 | preferencyjny ZUS (24 miesiące) | etat u tego pracodawcy w bieżącym lub poprzednim roku | art. 18a ustawy o systemie ubezpieczeń |
 | ryczałt | te same czynności na etacie w bieżącym lub poprzednim roku | art. 8 ust. 2 ustawy o ryczałcie |
 | podatek liniowy | te same czynności na etacie w bieżącym roku | art. 9a ust. 3 ustawy o PIT |

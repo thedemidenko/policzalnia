@@ -3188,6 +3188,40 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // ulga na start: harmonogram ulga → preferencyjny ZUS → Mały ZUS Plus i oszczędność składek społecznych
+  'ulga-na-start': async () => {
+    const { oszczednoscUlgi } = await import('./ulga-na-start');
+    return (el) => {
+      const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const data = (d: string) => { const [r, m, dz] = d.split('-').map(Number); return `${dz} ${MIES[m - 1]} ${r} r.`; };
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Do kiedy potrwa Twoja ulga na start?</h3>
+        <label>Data rozpoczęcia działalności (z CEIDG)<input type="date" min="2026-01-01" max="2028-12-31" value="${el.dataset.start ?? '2027-01-15'}" data-i="d"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="c" checked> Porównaj z preferencyjnym ZUS z dobrowolną chorobową</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><small>W pełnych miesiącach ulgi nie zapłacisz składek społecznych</small><b data-o="w"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const d = inp('d').value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+        const w = oszczednoscUlgi(d, inp('c').checked);
+        const wiersze: [string, string][] = [
+          ['Zgłoszenie ZUS ZZA (kod 05 40) do', data(w.zgloszenieDo)],
+          ['Ulga na start do', data(w.ulgaDo)],
+          ['Preferencyjny ZUS (ZUS ZUA, kod 05 70)', `${data(w.prefOd)} – ${data(w.prefDo)}`],
+          ['Mały ZUS Plus lub pełny ZUS od', data(w.mzpOd)],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${v}</b></div>`).join('');
+        o('w').textContent = zg(w.razem);
+        const [r1, m1] = w.miesiaceUlgi[0], [r6, m6] = w.miesiaceUlgi[5];
+        o('opis').textContent = `${w.pierwszyWliczony ? 'Start 1. dnia – miesiąc rozpoczęcia wlicza się do ulgi.' : 'Start w trakcie miesiąca – ten miesiąc nie wlicza się do 6 miesięcy, a za jego dni też nie płacisz społecznych.'} Pełne miesiące ulgi: od ${MIES[m1 - 1]} ${r1} r. do ${MIES[m6 - 1]} ${r6} r. Przez cały czas płacisz składkę zdrowotną – w 2027 r. co najmniej 445,50 zł miesięcznie (od lutego). Kwoty preferencyjnego ZUS na 2028 r. przyjęte jak na 2027 r.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

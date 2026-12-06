@@ -47,7 +47,7 @@ zrodla:
     url: https://ksef.podatki.gov.pl/ponizej-10-000-zl/
 autor: redakcja
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-06
 draft: false
 ---
 
@@ -101,7 +101,7 @@ Skutki podatkowe (art. 20 ust. 1bb–1bc ustawy o PIT):
 - od dnia złożenia wniosku – jak z działalności gospodarczej (można wtedy wybrać ryczałt albo podatek liniowy),
 - jeśli wniosek nie zostanie złożony w 7 dni, przychody od dnia po upływie tego terminu i tak są przychodami z działalności gospodarczej.
 
-Pojawia się też obowiązek składek ZUS – ale osoba, która nie prowadziła firmy w ostatnich 60 miesiącach, może skorzystać z **ulgi na start**: przez 6 miesięcy płaci tylko składkę zdrowotną (art. 18 Prawa przedsiębiorców). Wcześniejsza działalność nierejestrowana nie odbiera prawa do ulgi.
+Pojawia się też obowiązek składek ZUS – ale osoba, która nie prowadziła firmy w ostatnich 60 miesiącach, może skorzystać z [ulgi na start](/poradniki/ulga-na-start/): przez 6 miesięcy płaci tylko składkę zdrowotną (art. 18 Prawa przedsiębiorców). Wcześniejsza działalność nierejestrowana nie odbiera prawa do ulgi.
 
 Firmę można też zarejestrować wcześniej, z własnej woli – działalność staje się wtedy gospodarczą od dnia wskazanego we wniosku.
 
