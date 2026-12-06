@@ -96,7 +96,7 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'Waloryzacja emerytur', h: '/praca/waloryzacja-emerytur/' },
     { t: 'Wspólne rozliczenie z małżonkiem', h: '/firma/wspolne-rozliczenie/' },
     { t: 'Ulgi podatkowe', h: '/poradniki/ulgi-podatkowe/', typ: 'poradnik' },
-    { t: '1,5% podatku', h: '/poradniki/1-5-procent-podatku/', typ: 'poradnik' },
+    { t: 'PIT-37 pole po polu', h: '/poradniki/pit-37/', typ: 'poradnik' },
   ] },
   4: { tytul: 'Kwiecień – ostatnia prosta z PIT', linki: [
     { t: 'Kalkulator zwrotu podatku', h: '/praca/kalkulator-zwrotu-podatku/' },

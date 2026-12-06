@@ -3145,6 +3145,49 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // PIT-37 (31) pole po polu: dane z PIT-11 → numery pozycji zeznania, wynik w poz. 142/143 i 149
+  'pit-37-pola': async () => {
+    const { pit37 } = await import('./pit37');
+    return (el) => {
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Co wpisać w PIT-37 za 2026 rok?</h3>
+        <label>Sposób rozliczenia (poz. 9)<select data-i="s"><option value="indywidualnie">indywidualnie</option><option value="malzonek">z małżonkiem bez dochodów</option><option value="samotny">jako osoba samotnie wychowująca dzieci</option></select></label>
+        <label>Przychód z etatu z PIT-11<input type="number" min="0" step="0.01" value="72000" data-i="p"></label>
+        <label>Koszty uzyskania z PIT-11<input type="number" min="0" step="0.01" value="3000" data-i="k"></label>
+        <label>Zaliczka pobrana przez pracodawcę<input type="number" min="0" step="1" value="3492" data-i="z"></label>
+        <label>Składki społeczne (emerytalna, rentowa, chorobowa)<input type="number" min="0" step="0.01" value="9871.20" data-i="sp"></label>
+        <label>Składka zdrowotna<input type="number" min="0" step="0.01" value="5591.64" data-i="zd"></label>
+        <label>Ulga na dzieci za 2026 r. (0, jeśli brak)<input type="number" min="0" step="0.01" value="2224.08" data-i="d"></label>
+        <label>Inne odliczenia od dochodu z PIT/O (IKZE, internet, darowizny)<input type="number" min="0" step="0.01" value="0" data-i="o"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const sposob = el.querySelector<HTMLSelectElement>('[data-i="s"]')!.value as 'indywidualnie' | 'malzonek' | 'samotny';
+        const w = pit37({ sposob, etatPrzychod: i('p'), etatKoszty: i('k'), etatZaliczka: i('z'), spoleczne: i('sp'), zdrowotna: i('zd'), ulgaNaDzieci: i('d'), odliczeniaDochodu: i('o') });
+        const wiersze: [string, string][] = [
+          ['52 – przychód z etatu', zg(w.p52)], ['53 – koszty', zg(w.p53)], ['54 – dochód', zg(w.p54)], ['56 – zaliczka', zg(w.p56)],
+          ['126 – składki społeczne', zg(w.p126)],
+          ...(w.p128 ? [['128 – odliczenia z PIT/O', zg(w.p128)] as [string, string]] : []),
+          ['131 – dochód po odliczeniach', zg(w.p131)],
+          [`133 – podstawa${sposob === 'indywidualnie' ? '' : ' (połowa dochodu)'}`, `${w.p133.toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions)} zł`],
+          ['134 – podatek ze skali', zg(w.p134)],
+          ...(w.p137 ? [['137 – ulga na dzieci', zg(w.p137)] as [string, string]] : []),
+          ['141 – podatek należny', `${w.p141} zł`],
+          [w.p142 ? '142 – podatek do zapłaty' : '143 – nadpłata', `${w.p142 || w.p143} zł`],
+          ...(w.p148 ? [['144 – składki społeczne i zdrowotna', zg(w.p144)], ['148 – dodatkowy zwrot ulgi na dzieci', zg(w.p148)]] as [string, string][] : []),
+          ...(w.p149 ? [['149 – łączny zwrot', zg(w.p149)] as [string, string]] : []),
+        ];
+        o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">poz. ${n}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = w.wynik > 0 ? `Zwrot: ${zg(w.wynik)}` : w.wynik < 0 ? `Dopłata: ${zl(-w.wynik)}` : 'Rozliczenie na zero';
+        o('opis').textContent = `Jeden PIT-11 z etatu, wzór PIT-37 (31), skala za 2026 r. Ulgi na dzieci i odliczenia z PIT/O wpisuje się najpierw w załączniku – tu są tylko ich sumy. Organizacji pożytku publicznego możesz przekazać do ${zg(w.opp)} (poz. 152).`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-06
 draft: false
 ---
 
@@ -150,7 +150,7 @@ Przedsiębiorca na liniowym lub ryczałcie skorzysta z ulgi, jeśli ma też przy
 ## Jak rozliczyć ulgę na dzieci w PIT za 2026?
 
 1. **Zbierz PESEL-e dzieci** – w zeznaniu podajesz liczbę dzieci i ich numery PESEL.
-2. **Wypełnij załącznik PIT/O** do PIT-37 albo PIT-36 – z kwotą ulgi i ewentualnym zwrotem ponad podatek.
+2. **Wypełnij załącznik PIT/O** do [PIT-37](/poradniki/pit-37/) albo PIT-36 – z kwotą ulgi i ewentualnym zwrotem ponad podatek.
 3. **Złóż zeznanie od 15 lutego do 30 kwietnia 2027 r.** – najwygodniej w usłudze Twój e-PIT. Sprawdź, czy ulga jest w nim uwzględniona i czy podział między rodziców jest właściwy.
 4. **Czekaj na zwrot** – urząd ma na niego 45 dni przy zeznaniu złożonym przez internet i 3 miesiące przy papierowym.
 

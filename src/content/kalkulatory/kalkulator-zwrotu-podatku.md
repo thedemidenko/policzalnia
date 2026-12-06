@@ -31,6 +31,7 @@ poradniki:
   - zwrot-podatku
   - ulgi-podatkowe
   - jak-rozliczyc-pit
+  - pit-37
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 26 ust. 1, 27, 27f, 39, 45 ust. 1 (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
@@ -41,14 +42,14 @@ zrodla:
   - nazwa: Ustawa z 22 października 2026 r. o zmianie ustawy o PIT – likwidacja ulgi na internet od 2027 r. (Dz.U. 2026 poz. 1541)
     url: https://eli.gov.pl/eli/DU/2026/1541/ogl
 autor: redakcja
-updated: 2026-12-01
+updated: 2026-12-06
 draft: false
 ---
 
 ## Jak działa kalkulator zwrotu podatku?
 
 1. Przepisz kwoty z **PIT-11** od pracodawcy (albo z PIT-40A / PIT-11A, jeśli masz emeryturę lub rentę): przychód, koszty uzyskania przychodu, składki społeczne, składkę zdrowotną i pobrane zaliczki.
-2. Masz kilka PIT-11 (dwa etaty, etat i zlecenie)? Kliknij **„dodaj kolejny PIT-11”** – kalkulator zsumuje je tak jak zeznanie PIT-37.
+2. Masz kilka PIT-11 (dwa etaty, etat i zlecenie)? Kliknij **„dodaj kolejny PIT-11”** – kalkulator zsumuje je tak jak zeznanie PIT-37. Do których pozycji zeznania trafiają te kwoty, pokazujemy w poradniku [PIT-37 pole po polu](/poradniki/pit-37/).
 3. Dodaj **ulgi**: internet, wpłaty na IKZE, darowizny, ulgę rehabilitacyjną lub termomodernizacyjną oraz liczbę dzieci.
 4. Wybierz datę i formę złożenia zeznania – kalkulator pokaże, najpóźniej kiedy przyjdzie zwrot.
 

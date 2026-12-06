@@ -41,7 +41,7 @@ zrodla:
     url: https://www.podatki.gov.pl/twoj-e-pit/
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-06
 draft: false
 ---
 
@@ -73,7 +73,7 @@ W tym samym terminie trzeba **zapłacić dopłatę** podatku. Pracodawcy i zlece
 
 Zasada: dochody **na skali** (12% i 32%) rozlicza się razem w jednym zeznaniu – PIT-37 albo PIT-36. Pozostałe formy opodatkowania mają osobne zeznania, więc jedna osoba może składać kilka PIT.
 
-- **PIT-37** – gdy wszystkie dochody na skali pochodzą od **płatników**: pracodawcy, zleceniodawcy, ZUS.
+- **PIT-37** – gdy wszystkie dochody na skali pochodzą od **płatników**: pracodawcy, zleceniodawcy, ZUS. Jak go wypełnić, opisujemy w poradniku [PIT-37 pole po polu](/poradniki/pit-37/).
 - **PIT-36** – gdy obok tego masz **firmę na skali**, dochody **z zagranicy**, [działalność nierejestrowaną](/poradniki/dzialalnosc-nierejestrowana/) albo inne przychody bez płatnika – wtedy etat też wpisujesz do PIT-36 (zamiast PIT-37).
 - **[PIT-36L](/poradniki/pit-36/), [PIT-28](/poradniki/pit-28/), PIT-38, PIT-39** – składa się **dodatkowo**, osobno od PIT-37 lub PIT-36.
 - **Załącznik PIT/O** – gdy odliczasz ulgi (na dzieci, internet, IKZE, darowizny…), PIT/ZG – przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/).

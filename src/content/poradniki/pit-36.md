@@ -41,7 +41,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/1299/ogl
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-06
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Formularz wynika z formy opodatkowania, która obowiązywała w 2026 r. Nie wybi
 | działalność na ryczałcie | [PIT-28](/poradniki/pit-28/) |
 | działalność nierejestrowana | PIT-36 |
 | [dochody z zagranicy](/poradniki/dochody-z-zagranicy/) na skali | PIT-36 z PIT/ZG |
-| sam etat lub zlecenie | PIT-37 |
+| sam etat lub zlecenie | [PIT-37](/poradniki/pit-37/) |
 
 Jeśli nie pamiętasz, co zgłoszono, sprawdź wpis w CEIDG. Brak oświadczenia o liniowym lub ryczałcie oznacza **skalę** (art. 9a ustawy o PIT). Formę na 2027 r. wybierzesz do 20. dnia miesiąca po miesiącu pierwszego przychodu – porównanie znajdziesz w poradniku [ryczałt czy podatek liniowy](/poradniki/ryczalt-czy-liniowy/).
 

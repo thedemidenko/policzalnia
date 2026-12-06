@@ -43,7 +43,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-06
 draft: false
 ---
 
@@ -58,7 +58,7 @@ draft: false
 
 PIT-11 to **informacja o przychodach, dochodach i pobranych zaliczkach na podatek**. Przygotowuje ją płatnik – pracodawca albo zleceniodawca – osobno dla każdej osoby, i przekazuje w dwa miejsca: do urzędu skarbowego i do podatnika (art. 39 ust. 1 i art. 42 ust. 2 ustawy o PIT). To dowód, ile wypłacono w ciągu roku i ile podatku już wpłacono.
 
-PIT-11 **nie jest zeznaniem** i samodzielnie niczego nie rozlicza. Kwoty z niego trafiają do rocznego PIT-37, a gdy obok etatu jest np. działalność na skali – do PIT-36. Który formularz wybrać i jak go wysłać, opisujemy w poradniku [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/).
+PIT-11 **nie jest zeznaniem** i samodzielnie niczego nie rozlicza. Kwoty z niego trafiają do rocznego PIT-37 – do których pozycji, pokazujemy w poradniku [PIT-37 pole po polu](/poradniki/pit-37/). Gdy obok etatu jest np. działalność na skali – do PIT-36. Który formularz wybrać i jak go wysłać, opisujemy w poradniku [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/).
 
 Podobnie nazwane dokumenty oznaczają co innego:
 
