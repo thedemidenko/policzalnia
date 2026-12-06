@@ -29,6 +29,7 @@ powiazane:
   - podatek-belki
 poradniki:
   - ryczalt-czy-liniowy
+  - wyplata-ze-spolki-estonski-cit
   - z-etatu-na-b2b
   - samochod-w-firmie
   - drugi-prog-podatkowy
@@ -100,7 +101,7 @@ Ulgi w warunku zatrudnienia: **nowa firma** jest z niego zwolniona w roku rozpoc
 
 ## Co jeszcze jest opodatkowane przy estońskim CIT?
 
-Oprócz wypłacanego zysku ryczałtem objęte są (art. 28m):
+Oprócz wypłacanego zysku ryczałtem objęte są (art. 28m): Jak bezpiecznie wypłacać pieniądze ze spółki i dlaczego opłaca się połączyć pensję zarządu z dywidendą, opisujemy w poradniku [wypłata ze spółki na estońskim CIT](/poradniki/wyplata-ze-spolki-estonski-cit/).
 
 - **ukryte zyski** – świadczenia na rzecz wspólnika lub podmiotów z nim powiązanych inne niż dywidenda, m.in. pożyczka dla wspólnika, transakcje z nim po cenach niższych od rynkowych, a także darowizny i wydatki na reprezentację (art. 28m ust. 3). Od 2027 r. ustawa mówi wprost, że źródło pieniędzy nie ma znaczenia – ukrytym zyskiem może być też świadczenie pokryte z zysków sprzed ryczałtu. Nie są nimi pensje z umowy o pracę i umowy zlecenia (ust. 4),
 - **wydatki niezwiązane z działalnością gospodarczą** – od 2027 r. z definicją w ustawie (art. 28m ust. 3a): wydatki w innym celu niż osiągnięcie przychodów albo zachowanie lub zabezpieczenie ich źródła oraz opłaty i należności publicznoprawne o charakterze sankcyjnym,

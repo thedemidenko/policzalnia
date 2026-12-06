@@ -5,6 +5,37 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // estoński CIT: pensja zarządu z powołania + dywidenda – ile zostaje wspólnikowi
+  'wyplata-spolki': async () => {
+    const { wyplataZeSpolki, najlepszaPensja } = await import('./wyplata-spolki');
+    return (el) => {
+      el.innerHTML = `<h3>Pensja czy dywidenda – jak wypłacać zysk ze spółki?</h3>
+        <label>Ile spółka może wypłacić w roku (przed podatkami) <output data-o="p"></output><input type="range" min="50000" max="1000000" step="10000" value="200000" data-i="p"></label>
+        <label>Pensja zarządu z powołania rocznie <output data-o="w"></output><input type="range" min="0" max="200000" step="1000" value="0" data-i="w"></label>
+        <label>Stawka ryczałtu<select data-i="m"><option value="1">10% – mały podatnik lub nowa spółka</option><option value="0">20% – pozostałe</option></select></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const pula = +q('p').value, maly = q('m').value === '1';
+        const w = Math.min(+q('w').value, pula);
+        o('p').textContent = zl(pula); o('w').textContent = w ? zl(w) : 'brak';
+        const r = wyplataZeSpolki({ pula, pensjaRocznie: w, maly });
+        const best = najlepszaPensja(pula, maly);
+        const wiersze: [string, number, number][] = [['Pensja na rękę', r.pensja.netto, 1], ['Dywidenda na rękę', r.dywidenda.naReke, 3], ['Ryczałt spółki', r.dywidenda.podatekSpolki, 2], ['PIT i zdrowotna', r2(r.dywidenda.pitDywidendy + r.pensja.pit + r.pensja.zdrowotna), 4]];
+        const max = Math.max(...wiersze.map((x) => x[1]), 1);
+        o('b').innerHTML = wiersze.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Na rękę ${zl(r.naReke)} · podatki ${r.obciazenie.toLocaleString('pl-PL')}%`;
+        const roznica = r2(best.naReke - r.naReke);
+        o('opis').textContent = (roznica > 1 ? `Najwięcej zostaje przy pensji ok. ${zl(best.pensja)} rocznie – o ${zl(roznica)} więcej niż teraz. ` : 'To najkorzystniejszy podział przy tej kwocie. ') + 'Pensja do ok. 33 000 zł rocznie mieści się w kwocie wolnej i kosztach – płacisz od niej tylko 9% zdrowotnej, a w spółce obniża ona zysk objęty ryczałtem. Wyżej każda złotówka pensji kosztuje 21% (12% PIT + 9%) albo 41% po przekroczeniu 120 000 zł. Zakładamy brak innych dochodów na skali; pensja ponad 5-krotność średniej w spółce to ukryty zysk.';
+      };
+      const r2 = (n: number) => Math.round(n * 100) / 100;
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // auto prywatne z kilometrówką vs samochód służbowy – bilans pracownika
   'auto-pracownika': async () => {
     const { bilansKilometrowki, kosztAutaSluzbowego } = await import('./auto-pracownika');

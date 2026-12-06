@@ -1,7 +1,7 @@
 ---
 slug: dzial-spadku-mieszkanie
 title: Dział spadku - jak podzielić mieszkanie po rodzicach?
-meta_title: "Dział spadku - jak podzielić mieszkanie po rodzicach? | Policzalnia"
+meta_title: "Dział spadku - jak podzielić mieszkanie rodziców? | Policzalnia"
 meta_description: "Dział spadku krok po kroku: notariusz czy sąd, ile spłaty dla rodzeństwa, PCC 2%, koszty, raty do 10 lat i kiedy sprzedaż mieszkania będzie bez PIT."
 lead: Po stwierdzeniu nabycia spadku mieszkanie po rodzicach należy do wszystkich spadkobierców naraz – każdy ma ułamkową część, ale nikt nie ma „swojego” pokoju. Żeby jedna osoba mogła w nim zamieszkać, sprzedać je albo wziąć na nie kredyt, potrzebny jest dział spadku. Pokazujemy, jak go przeprowadzić u notariusza i w sądzie, jak policzyć spłaty, ile to kosztuje, kto płaci 2% PCC i jak dział wpływa na podatek przy późniejszej sprzedaży.
 sekcja: oszczedzanie
