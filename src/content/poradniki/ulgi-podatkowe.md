@@ -29,7 +29,7 @@ faq:
   - pytanie: Czy można odliczyć ulgę po złożeniu zeznania?
     odpowiedz: Tak – składając korektę zeznania. Za 2026 r. można to zrobić do końca 2032 r. Wtedy urząd zwróci nadpłatę.
 zrodla:
-  - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 21 ust. 1 pkt 148 i 152–154, art. 26 ust. 1 i 5, art. 26h, 26hb, 27f, 27g (Dz.U. 2026 poz. 592)
+  - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 21 ust. 1 pkt 148 i 152–154, art. 26 ust. 1 i 5, art. 26h, 26hb, 26he, 27f, 27g (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
   - nazwa: Ustawa z 22 października 2026 r. o zmianie ustawy o PIT – likwidacja ulgi na internet, podwójna ulga dla krwiodawców od 2027 r. (Dz.U. 2026 poz. 1541)
     url: https://eli.gov.pl/eli/DU/2026/1541/ogl
@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/843/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-06
 draft: false
 ---
 
@@ -67,6 +67,8 @@ draft: false
 | ulga abolicyjna | przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/) | podatku |
 
 **Od dochodu czy od podatku?** Ulga od dochodu zmniejsza podstawę opodatkowania, więc daje oszczędność równą stawce podatku – 12% (albo 32% w drugim progu). Ulga od podatku – na dzieci i abolicyjna – obniża podatek złotówka za złotówkę. Większość ulg od dochodu liczy się według dnia zapłaty – co trzeba wpłacić jeszcze do 31 grudnia, pokazujemy w poradniku [jak obniżyć podatek przed końcem roku](/poradniki/podatek-przed-koncem-roku/).
+
+**Ulgi dla firm.** Przedsiębiorcy na skali i podatku liniowym mają jeszcze ulgi odliczane od dochodu z działalności – m.in. na badania i rozwój, robotyzację, prototyp i ekspansję. Od rozliczenia za 2025 r. działa też **ulga za zatrudnienie żołnierza WOT albo aktywnej rezerwy** na etacie (art. 26he): 12 000 zł przy co najmniej roku nieprzerwanej służby, potem po 3000 zł więcej za każdy rok – do 24 000 zł przy 5 latach. Mikro i mała firma może te kwoty pomnożyć przez 1,5, większa (co najmniej 5 etatów) – przez 1,2. Odliczenie nie może przekroczyć dochodu z działalności, wykazuje się je w PIT-36 albo PIT-36L. Ryczałtowcy z tej ulgi nie skorzystają.
 
 Sprawdź, ile dadzą Ci ulgi:
 
