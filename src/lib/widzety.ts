@@ -5,6 +5,43 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // dział spadku: spłaty, PCC, notariusz albo sąd, PIT przy sprzedaży
+  'dzial-spadku': async () => {
+    const { dzialSpadku } = await import('./dzial-spadku');
+    return (el) => {
+      const rok = new Date().getFullYear();
+      el.innerHTML = `<h3>Dział spadku – ile spłaty i ile kosztów?</h3>
+        <label>Wartość rynkowa mieszkania <output data-o="w"></output><input type="range" min="100000" max="2000000" step="10000" value="600000" data-i="w"></label>
+        <label>Udział osoby, która przejmuje mieszkanie <output data-o="u"></output><input type="range" min="5" max="95" step="0.5" value="50" data-i="u"></label>
+        <label>Ilu pozostałych spadkobierców do spłaty<select data-i="n"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label>Gdzie dział<select data-i="t"><option value="notariusz">u notariusza (umowa)</option><option value="sadZgodny">w sądzie – zgodny wniosek</option><option value="sadSporny">w sądzie – spór</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="z"> część mieszkania ma ktoś z innego tytułu (np. żyjący rodzic)</label>
+        <label class="przelacznik"><input type="checkbox" data-i="b"> bez spłat – pozostali oddają udziały za darmo</label>
+        <label class="przelacznik"><input type="checkbox" data-i="g" checked> pozostali to najbliższa rodzina (I grupa podatkowa)</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = +q('w').value, u = +q('u').value, n = +q('n').value, tryb = q('t').value as 'notariusz';
+        o('w').textContent = zl(w); o('u').textContent = `${u.toLocaleString('pl-PL')}%`;
+        const r = dzialSpadku({ wartosc: w, udzial: u, pozostali: n, tryb, bezSplat: q('b').checked, grupaI: q('g').checked, zeZniesieniem: q('z').checked, rok });
+        const wiersze: [string, number, number][] = [['Spłaty razem', r.splaty, 0], ['PCC 2%', r.pcc, 2], [tryb === 'notariusz' ? 'Notariusz z VAT' : 'Opłata sądowa', r.notariusz || r.sad, 3], ['Wpis do księgi', r.ksiega, 4]];
+        const max = Math.max(...wiersze.map((x) => x[1]), 1);
+        o('s').innerHTML = wiersze.map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = r.splaty ? `Spłata ${zl(r.splataNaOsobe)}${n > 1 ? ' dla każdej osoby' : ''} · koszty ${zl(r.razem)}` : `Bez spłat · koszty ${zl(r.razem)}`;
+        const opis: string[] = [];
+        if (r.pcc) opis.push(`PCC płaci osoba przejmująca mieszkanie – od wartości ponad swój udział (${zl(r.nadwyzka)}).`);
+        if (r.sdUwaga) opis.push(r.sdUwaga);
+        if (tryb !== 'notariusz') opis.push('W sporze dochodzi zaliczka na biegłego, który wyceni mieszkanie – jej wysokość ustala sąd.');
+        opis.push(`Spłata do wysokości udziału nie jest dla otrzymującego przychodem w PIT. Przejmujący, który sprzeda mieszkanie przed 1 stycznia ${r.pitWolneOd}, zapłaci PIT od części dokupionej w dziale – za odziedziczony udział 5 lat liczy się od zakupu przez spadkodawcę.`);
+        o('opis').textContent = opis.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // utrata pracy: od kiedy zasiłek, ile, do kiedy ubezpieczenie zdrowotne (ustawa o rynku pracy art. 218–220, 225)
   'utrata-pracy': async () => {
     const { planBezrobocia } = await import('./bezrobocie');

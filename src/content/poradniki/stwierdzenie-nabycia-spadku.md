@@ -178,7 +178,7 @@ Samo stwierdzenie nabycia spadku nie ma terminu. Można je przeprowadzić nawet 
 
 **3. Załatw sprawy w bankach i urzędach** – rachunki, samochód, lokaty, polisy. Wszędzie wystarczy wypis aktu albo odpis postanowienia z klauzulą prawomocności.
 
-**4. Podziel majątek.** Do czasu działu spadku wszystko należy do spadkobierców wspólnie, w udziałach. Dział spadku można zrobić umową u notariusza albo w sądzie. W sądzie opłata wynosi 500 zł, a przy zgodnym projekcie podziału – 300 zł (art. 51). Ile kosztują pozostałe pisma w sądzie, sprawdzisz w kalkulatorze [opłaty sądowej](/firma/oplata-sadowa/).
+**4. Podziel majątek.** Do czasu działu spadku wszystko należy do spadkobierców wspólnie, w udziałach. Dział spadku można zrobić umową u notariusza albo w sądzie. W sądzie opłata wynosi 500 zł, a przy zgodnym projekcie podziału – 300 zł (art. 51). Ile kosztują pozostałe pisma w sądzie, sprawdzisz w kalkulatorze [opłaty sądowej](/firma/oplata-sadowa/). Jak policzyć spłaty, kto płaci 2% PCC i ile kosztuje notariusz, opisujemy w poradniku o [dziale spadku mieszkania](/poradniki/dzial-spadku-mieszkanie/).
 
 **5. Rozlicz zachowek**, jeśli ktoś z najbliższych został pominięty w testamencie. Roszczenie przedawnia się po 5 latach od ogłoszenia testamentu. Wysokość zachowku pokazuje [kalkulator zachowku](/firma/zachowek/), a o tym, kiedy wydziedziczenie odbiera do niego prawo, piszemy w poradniku o [testamencie i wydziedziczeniu](/poradniki/testament-i-wydziedziczenie/).
 

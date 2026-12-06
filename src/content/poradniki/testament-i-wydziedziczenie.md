@@ -171,7 +171,7 @@ Testament to nie jedyne narzędzie. Warto znać też:
 
 - **Zrzeczenie się dziedziczenia.** Przyszły spadkobierca ustawowy może w umowie ze spadkodawcą zrzec się dziedziczenia albo tylko zachowku (art. 1048). Umowa wymaga aktu notarialnego. Obejmuje też zstępnych zrzekającego się, chyba że strony umówią się inaczej (art. 1049). Przydaje się np. gdy jedno z dzieci dostało już mieszkanie za życia rodziców.
 - **Darowizna za życia.** Przenosi majątek od razu, ale nie chroni przed zachowkiem – darowizny dla najbliższych dolicza się do spadku co do zasady bez limitu czasu. Jak darować bez podatku, piszemy w poradniku o [darowiźnie od rodziców](/poradniki/darowizna-od-rodzicow/).
-- **Zapis windykacyjny** w testamencie notarialnym – gdy chcesz, żeby konkretna rzecz trafiła do konkretnej osoby bez czekania na dział spadku.
+- **Zapis windykacyjny** w testamencie notarialnym – gdy chcesz, żeby konkretna rzecz trafiła do konkretnej osoby bez czekania na dział spadku. Bez niego rodzinę czeka [dział spadku](/poradniki/dzial-spadku-mieszkanie/) ze spłatami.
 - **Wskazanie uposażonego** w polisie na życie i dyspozycja wkładem na wypadek śmierci w banku – te pieniądze nie wchodzą do spadku.
 
 Testament można w każdej chwili odwołać albo zmienić (art. 943). Najbezpieczniej napisać nowy, w którym wprost odwołuje się wszystkie poprzednie.

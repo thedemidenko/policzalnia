@@ -63,7 +63,7 @@ Podatku nie ma, gdy od **końca roku nabycia** minęło 5 lat (art. 10 ust. 1 pk
 | 2022 | 1 stycznia 2028 r. |
 | 2023 | 1 stycznia 2029 r. |
 
-Przy **spadku** 5 lat liczy się od końca roku, w którym nieruchomość nabył spadkodawca (art. 10 ust. 5). Przy **darowiźnie** – od końca roku otrzymania darowizny. Mieszkanie kupione przez małżonków w czasie wspólności majątkowej liczy się od roku zakupu także po rozwodzie.
+Przy **spadku** 5 lat liczy się od końca roku, w którym nieruchomość nabył spadkodawca (art. 10 ust. 5). Przy **darowiźnie** – od końca roku otrzymania darowizny. Mieszkanie kupione przez małżonków w czasie wspólności majątkowej liczy się od roku zakupu także po rozwodzie. Po dziale spadku ze spłatą część dokupioną liczy się osobno – od końca roku działu; wyjaśniamy to w poradniku o [dziale spadku](/poradniki/dzial-spadku-mieszkanie/).
 
 ## Jak obliczyć podatek od sprzedaży mieszkania?
 
