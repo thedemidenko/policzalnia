@@ -203,7 +203,7 @@ Przedawnienie przerywa **pozew**, **wniosek do komornika** i **uznanie długu** 
 
 ## Jak działa komornik?
 
-Z prawomocnym nakazem lub wyrokiem z klauzulą wykonalności składasz **wniosek o wszczęcie egzekucji** do wybranego komornika. Możesz wskazać znany ci majątek dłużnika: pracodawcę, konto, samochód. Komornik może zająć m.in.:
+Z prawomocnym nakazem lub wyrokiem z klauzulą wykonalności składasz **wniosek o wszczęcie egzekucji** do wybranego komornika. Możesz wskazać znany ci majątek dłużnika: pracodawcę, konto, samochód. Komornik może zająć m.in.: Jak egzekucja wygląda z drugiej strony i jak może się bronić dłużnik, opisujemy w tekście [komornik zajął konto lub pensję](/poradniki/komornik-zajal-konto/).
 
 - **wynagrodzenie** – w granicach limitów, bo część pensji jest wolna od zajęcia; ile, policzysz w [kalkulatorze potrąceń](/praca/potracenia-z-wynagrodzenia/),
 - **rachunek bankowy**,

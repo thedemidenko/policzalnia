@@ -179,7 +179,7 @@ Karty i limity spłacaj w kolejności od najdroższych, ale najpierw wpłać min
 
 ## Ile może zabrać komornik?
 
-Wynagrodzenie jest częściowo chronione. Ile zostanie, policzy [kalkulator potrąceń](/praca/potracenia-z-wynagrodzenia/). Bank nie wysyła komornika od razu: potrzebuje tytułu wykonawczego, więc **odbieraj pisma z sądu** i pilnuj terminów sprzeciwu.
+Wynagrodzenie jest częściowo chronione. Ile zostanie, policzy [kalkulator potrąceń](/praca/potracenia-z-wynagrodzenia/). Bank nie wysyła komornika od razu: potrzebuje tytułu wykonawczego, więc **odbieraj pisma z sądu** i pilnuj terminów sprzeciwu. Gdy zajęcie już nastąpiło, przeczytaj poradnik [komornik zajął konto lub pensję](/poradniki/komornik-zajal-konto/).
 
 Przy bardzo starych długach sprawdź [przedawnienie](/firma/przedawnienie/). Wpłata lub uznanie długu może zmienić sytuację, dlatego najpierw zasięgnij porady.
 

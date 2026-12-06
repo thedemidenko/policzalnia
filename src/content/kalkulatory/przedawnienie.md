@@ -103,7 +103,7 @@ Bieg przedawnienia **zawiesza się** (nie biegnie, a potem biegnie dalej) m.in. 
 
 Po przedawnieniu dłużnik może **odmówić zapłaty** (art. 117 § 2 KC), ale dług nie znika – dobrowolna spłata jest ważna i nie da się jej odzyskać. Wierzyciel może nadal wzywać do zapłaty, a przedawnione długi bywają sprzedawane firmom windykacyjnym.
 
-Od **konsumenta** po upływie terminu nie można domagać się zapłaty – sąd uwzględnia przedawnienie z urzędu (art. 117 § 2¹ KC). W wyjątkowych przypadkach może jednak, ze względów słuszności, nie uwzględnić upływu terminu (art. 117¹ KC). **Firma** musi sama podnieść zarzut przedawnienia w sądzie. Długi wobec ZUS mają własne zasady – opisujemy je w poradniku [zaległości w ZUS](/poradniki/zaleglosci-w-zus/), a odsetki od nich policzysz w [kalkulatorze odsetek od zaległości w ZUS](/firma/odsetki-zus/).
+Od **konsumenta** po upływie terminu nie można domagać się zapłaty – sąd uwzględnia przedawnienie z urzędu (art. 117 § 2¹ KC). W wyjątkowych przypadkach może jednak, ze względów słuszności, nie uwzględnić upływu terminu (art. 117¹ KC). **Firma** musi sama podnieść zarzut przedawnienia w sądzie. Długi wobec ZUS mają własne zasady – opisujemy je w poradniku [zaległości w ZUS](/poradniki/zaleglosci-w-zus/), a odsetki od nich policzysz w [kalkulatorze odsetek od zaległości w ZUS](/firma/odsetki-zus/). Gdy komornik ściąga dług, który przedawnił się przed wnioskiem o egzekucję, można żądać umorzenia postępowania – kroki opisujemy w poradniku [komornik zajął konto lub pensję](/poradniki/komornik-zajal-konto/).
 
 Dług jeszcze się nie przedawnił? Wyślij [wezwanie do zapłaty](/wzory/wezwanie-do-zaplaty/). Całą drogę od wezwania do komornika opisujemy w poradniku [jak odzyskać dług](/poradniki/jak-odzyskac-dlug/).
 

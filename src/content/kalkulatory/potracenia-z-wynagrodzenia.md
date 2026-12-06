@@ -197,4 +197,4 @@ Komornik nie zajmuje też podstawowych przedmiotów urządzenia domowego, ubrań
 
 Zanim komornik zacznie potrącenia, wierzyciel musi uzyskać wyrok albo nakaz zapłaty – ile kosztuje pozew (także w e-sądzie), pokaże [kalkulator opłaty sądowej](/firma/oplata-sadowa/).
 
-Dług wobec banku? Wcześniejsze możliwości opisuje poradnik [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/).
+Dług wobec banku? Wcześniejsze możliwości opisuje poradnik [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/). Co zrobić w pierwszych dniach po zajęciu – terminy, skarga, przedawnienie i konto wspólne – opisujemy w poradniku [komornik zajął konto lub pensję](/poradniki/komornik-zajal-konto/).

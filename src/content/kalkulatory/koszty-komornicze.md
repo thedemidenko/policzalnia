@@ -69,7 +69,7 @@ Minimum 200 zł dotyczy egzekucji wyłącznie z wierzytelności, rachunku bankow
 
 ## Jak zapłacić mniej komornikowi?
 
-Najtańsza jest **spłata komornikowi w ciągu miesiąca** od doręczenia zawiadomienia o wszczęciu egzekucji – do jego rąk lub na rachunek kancelarii. Wtedy opłata wynosi **3%** wpłaconej kwoty, minimum 150 zł (art. 27 ust. 2). Liczy się tylko to, co trafi do komornika – pieniądze przelane bezpośrednio wierzycielowi nie są wyegzekwowane.
+Najtańsza jest **spłata komornikowi w ciągu miesiąca** od doręczenia zawiadomienia o wszczęciu egzekucji – do jego rąk lub na rachunek kancelarii. Wtedy opłata wynosi **3%** wpłaconej kwoty, minimum 150 zł (art. 27 ust. 2). Liczy się tylko to, co trafi do komornika – pieniądze przelane bezpośrednio wierzycielowi nie są wyegzekwowane. Jak sprawdzić, czy dług w ogóle trzeba płacić, i jak bronić się przed egzekucją, wyjaśniamy w poradniku [komornik zajął konto lub pensję](/poradniki/komornik-zajal-konto/).
 
 Druga droga to **spłata lub porozumienie z wierzycielem** w tym samym miesiącu, po którym wierzyciel wnosi o umorzenie egzekucji. Dłużnik płaci wtedy 5% kwoty pozostałej do ściągnięcia, minimum 200 zł (art. 29 ust. 1). Po upływie miesiąca stawka rośnie do 10%. Dług warto spłacić szybko także dlatego, że rosną od niego odsetki – policzysz je w [kalkulatorze odsetek ustawowych](/oszczedzanie/kalkulator-odsetek/).
 

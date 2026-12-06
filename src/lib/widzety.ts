@@ -5,6 +5,40 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // komornik: terminy skargi i spłaty z 3% opłatą, kwota wolna na koncie, przedawnienie (art. 767 § 4, 825 pkt 1¹ KPC)
+  'komornik-co-teraz': async () => {
+    const { komornik } = await import('./komornik');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Komornik się odezwał – co i do kiedy?</h3>
+        <label>Dzień doręczenia pisma od komornika<input type="date" value="${dzis}" data-i="d"></label>
+        <label>Dług z pisma (z odsetkami i kosztami) <output data-o="k"></output><input type="range" min="500" max="100000" step="500" value="8000" data-i="k"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="s"> dług jest stary – sprawdź przedawnienie</label>
+        <label data-o="sl" style="display:none">Kiedy uprawomocnił się wyrok lub nakaz (albo ostatnia wcześniejsza egzekucja)<input type="date" value="2019-06-01" data-i="o"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const stary = q('s').checked;
+        o('sl').style.display = stary ? '' : 'none';
+        const x = komornik({ doreczenie: q('d').value || dzis, kwota: +q('k').value, ostatnio: stary ? q('o').value || undefined : undefined });
+        o('k').textContent = zl(+q('k').value);
+        const max = Math.max(x.oplataPozniej, 1);
+        o('b').innerHTML = ([['Opłata, gdy zapłacisz komornikowi w miesiąc', x.oplataWMiesiac, 2], ['Opłata, gdy komornik ściągnie z pensji lub konta', x.oplataPozniej, 0]] as [string, number, number][]).map(([t, v, k]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${k})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Skarga na czynność do ${data(x.skargaDo)} · spłata z opłatą 3% do ${data(x.splata3Do)}`;
+        const t: string[] = [];
+        t.push(`Wpłata do komornika w ciągu miesiąca od doręczenia zawiadomienia o wszczęciu egzekucji obniża opłatę o ${zl(x.oszczednosc)}.`);
+        t.push(`Na koncie co miesiąc zostaje wolne ${zl(x.wolneKonto)} (75% płacy minimalnej) – nie przy alimentach.`);
+        if (stary && x.przedawnienie) t.push(x.przedawnionePrzedWnioskiem ? `Dług mógł się przedawnić ${data(x.przedawnienie)}, zanim wierzyciel złożył wniosek do komornika – możesz żądać umorzenia egzekucji (art. 825 pkt 1¹ KPC), chyba że wierzyciel wykaże przerwanie biegu.` : `Przedawnienie upłynęłoby dopiero ${data(x.przedawnienie)} – egzekucja w terminie.`);
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // koniec roku: ile podatku za 2026 r. obniżą jeszcze IKZE, darowizna i internet
   'koniec-roku': async () => {
     const { koniecRoku } = await import('./koniec-roku');
