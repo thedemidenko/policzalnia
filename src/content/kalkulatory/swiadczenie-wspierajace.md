@@ -28,6 +28,7 @@ powiazane:
   - kalkulator-zwrotu-podatku
   - potracenia-z-wynagrodzenia
 poradniki:
+  - swiadczenie-wspierajace-wniosek
   - renta-socjalna
   - swiadczenie-pielegnacyjne
   - dodatek-pielegnacyjny
@@ -97,7 +98,7 @@ Opiekunowie dorosłych osób z niepełnosprawnością, którym świadczenie piel
 | 90–94 | 3562&nbsp;zł | 3488&nbsp;zł | wspierające |
 | 95–100 | 4353&nbsp;zł | 3488&nbsp;zł | wspierające |
 
-Porównując, weź pod uwagę, że świadczenie pielęgnacyjne dostaje opiekun (i ma od niego opłacane składki emerytalne), a wspierające – sama osoba z niepełnosprawnością. Za niepracującego opiekuna osoby ze świadczeniem wspierającym składki emerytalną, rentowe i zdrowotną też opłaca ZUS (art. 6). Więcej o świadczeniu pielęgnacyjnym w [osobnym poradniku](/poradniki/swiadczenie-pielegnacyjne/).
+Porównując, weź pod uwagę, że świadczenie pielęgnacyjne dostaje opiekun (i ma od niego opłacane składki emerytalne), a wspierające – sama osoba z niepełnosprawnością. Za niepracującego opiekuna osoby ze świadczeniem wspierającym składki emerytalną, rentowe i zdrowotną też opłaca ZUS (art. 6). Więcej o świadczeniu pielęgnacyjnym w [osobnym poradniku](/poradniki/swiadczenie-pielegnacyjne/). Jak złożyć wnioski i dlaczego 3 miesiące od decyzji WZON decydują o wyrównaniu, opisuje [poradnik krok po kroku](/poradniki/swiadczenie-wspierajace-wniosek/).
 
 ## Jakie inne wsparcie przysługuje?
 

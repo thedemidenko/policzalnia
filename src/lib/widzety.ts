@@ -5,6 +5,39 @@ export type Widzet = (el: HTMLElement) => void;
 const zl = (n: number) => n.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 export const WIDZETY: Record<string, () => Promise<Widzet>> = {
+  // świadczenie wspierające – od kiedy i ile wyrównania (art. 26 ustawy)
+  'wspierajace-od-kiedy': async () => {
+    const { odKiedyWspierajace } = await import('./swiadczenie-wspierajace');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      const wstecz = (n: number) => { const t = new Date(); t.setUTCDate(1); t.setUTCMonth(t.getUTCMonth() - n); return t.toISOString().slice(0, 8); };
+      el.innerHTML = `<h3>Od kiedy dostaniesz świadczenie wspierające?</h3>
+        <label>Wniosek do WZON złożony<input type="date" value="${wstecz(4)}10" data-i="w"></label>
+        <label>Data wydania decyzji WZON<input type="date" value="${wstecz(1)}15" data-i="d"></label>
+        <label>Wniosek do ZUS złożony (lub planowany)<input type="date" value="${dzis}" data-i="z"></label>
+        <label>Punkty w decyzji <output data-o="p"></output><input type="range" min="70" max="100" step="1" value="85" data-i="p"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const mies = (ym: string) => `${MIES[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)} r.`;
+      const licz = () => {
+        const p = +q('p').value; o('p').textContent = `${p} pkt`;
+        const w = q('w').value || dzis, d = q('d').value || dzis, z = q('z').value || dzis;
+        if (d < w || z < d) { o('werdykt').textContent = 'Sprawdź daty'; o('opis').textContent = 'Decyzja nie może być wcześniejsza niż wniosek do WZON, a wniosek do ZUS – wcześniejszy niż decyzja.'; return; }
+        const r = odKiedyWspierajace({ wniosekWzon: w, decyzja: d, wniosekZus: z, punkty: p });
+        o('werdykt').textContent = `Od ${mies(r.start)} · ${zl(r.kwota)} miesięcznie`;
+        o('opis').textContent = r.wTerminie
+          ? `Wniosek do ZUS mieści się w 3 miesiącach od decyzji (termin: ${data(r.termin)}), więc świadczenie przysługuje od miesiąca wniosku do WZON. Za ${r.zaleglych} ${r.zaleglych === 1 ? 'miesiąc' : r.zaleglych < 5 ? 'miesiące' : 'miesięcy'} do miesiąca wniosku do ZUS włącznie to ok. ${zl(r.wyrownanie)} wyrównania.`
+          : `Wniosek do ZUS po ${data(r.termin)} – świadczenie przysługuje dopiero od miesiąca wniosku do ZUS. Przepada ${r.utracone} ${r.utracone === 1 ? 'miesiąc' : r.utracone < 5 ? 'miesiące' : 'miesięcy'}, czyli ok. ${zl(r.strata)}.`;
+        o('opis').textContent += ' Liczymy według obecnej renty socjalnej – od 1 marca kwoty rosną.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // IP Box – ile zwrotu z korekt PIT za lata wstecz i do kiedy
   'ip-box-korekta': async () => {
     const { korektaWstecz } = await import('./ip-box');

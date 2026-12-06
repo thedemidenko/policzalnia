@@ -6,6 +6,7 @@
 // całkowitej niezdolności do pracy (ustawa o rencie socjalnej art. 6) – kwota z emerytura.json (waloryzacja 1 marca).
 // Świadczenie jest wolne od PIT (art. 21 ust. 1 pkt 8e ustawy o PIT).
 import dane from '../data/emerytura.json';
+import { dodajMiesiace } from './konsument';
 
 export const RENTA_SOCJALNA = dane.minimalna.kwota;
 export const RENTA_SOCJALNA_OD = dane.minimalna.od;
@@ -31,3 +32,21 @@ export function nastepnyProg(punkty: number, renta = RENTA_SOCJALNA) {
 
 /** Świadczenie pielęgnacyjne (ustawa o świadczeniach rodzinnych art. 17 ust. 3 – waloryzowane z płacą minimalną). */
 export const SWIADCZENIE_PIELEGNACYJNE: Record<number, number> = { 2026: 3386, 2027: 3488 };
+
+// Od kiedy świadczenie wspierające (ustawa o świadczeniu wspierającym, t.j. Dz.U. 2026 poz. 873, art. 26):
+// ust. 1 – od miesiąca wniosku do ZUS; ust. 2 – jeśli wniosek do ZUS wpłynie w 3 miesiące od wydania decyzji WZON,
+// od miesiąca złożenia wniosku do WZON. Wniosek do ZUS najwcześniej w miesiącu, w którym decyzja stała się ostateczna
+// (art. 9 ust. 2). WZON rozpatruje wniosek do 3 miesięcy (ustawa o rehabilitacji art. 6b4 ust. 5).
+
+const miesiac = (iso: string) => iso.slice(0, 7);
+const roznicaMies = (a: string, b: string) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7));
+
+export function odKiedyWspierajace(x: { wniosekWzon: string; decyzja: string; wniosekZus: string; punkty: number; renta?: number }) {
+  const termin = dodajMiesiace(x.decyzja, 3);
+  const wTerminie = x.wniosekZus <= termin;
+  const start = wTerminie ? miesiac(x.wniosekWzon) : miesiac(x.wniosekZus);
+  const kwota = kwotaWspierajace(x.punkty, x.renta);
+  const zaleglych = Math.max(0, roznicaMies(start, miesiac(x.wniosekZus))) + 1;
+  const utracone = wTerminie ? 0 : Math.max(0, roznicaMies(miesiac(x.wniosekWzon), miesiac(x.wniosekZus)));
+  return { termin, wTerminie, start, kwota, zaleglych, wyrownanie: zaleglych * kwota, utracone, strata: utracone * kwota };
+}

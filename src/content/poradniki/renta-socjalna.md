@@ -103,7 +103,7 @@ Progi liczy się od przeciętnego wynagrodzenia z poprzedniego kwartału – ZUS
 
 ## Czy rentę socjalną można łączyć ze świadczeniem wspierającym?
 
-Tak. Osoba z decyzją o poziomie potrzeby wsparcia (co najmniej 70 punktów) może pobierać z ZUS także świadczenie wspierające – od 40% do 220% renty socjalnej, bez kryterium dochodowego. Ile wyniesie przy Twojej punktacji, sprawdzisz w [kalkulatorze świadczenia wspierającego](/praca/swiadczenie-wspierajace/).
+Tak. Osoba z decyzją o poziomie potrzeby wsparcia (co najmniej 70 punktów) może pobierać z ZUS także świadczenie wspierające – od 40% do 220% renty socjalnej, bez kryterium dochodowego. Ile wyniesie przy Twojej punktacji, sprawdzisz w [kalkulatorze świadczenia wspierającego](/praca/swiadczenie-wspierajace/). Jak przejść przez ocenę w wojewódzkim zespole i nie stracić wyrównania przez spóźniony wniosek, opisuje [poradnik o wniosku do WZON i ZUS](/poradniki/swiadczenie-wspierajace-wniosek/).
 
 ## Czy rentę socjalną można łączyć z rentą rodzinną?
 
