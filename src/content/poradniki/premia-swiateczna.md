@@ -37,7 +37,7 @@ zrodla:
     url: https://direct.money.pl/artykuly/porady/ministerstwo-finansow-nie-podniesie-limitu-zfss-w-2026-r-od-nadwyzki-ponad-1000-zl-bedzie-podatek
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-07
 draft: false
 ---
 
@@ -68,7 +68,7 @@ Do premii pracodawca dopłaca swoje składki (ok. 20,5%) – firmę 1000 zł pre
 
 Świadczenia z **zakładowego funduszu świadczeń socjalnych** – rzeczowe (np. paczki) i pieniężne (np. zapomoga świąteczna, dopłata do wypoczynku) – są zwolnione z PIT **do 1000 zł rocznie łącznie** (art. 21 ust. 1 pkt 67 ustawy o PIT). Od nadwyżki ponad 1000 zł pobiera się podatek.
 
-Limit 1000 zł obowiązuje także w 2026 r. – mimo postulatów (m.in. Rzecznika Praw Obywatelskich) nie został podniesiony. Liczą się **wszystkie** świadczenia z funduszu w roku: jeśli latem pracownik dostał 800 zł „wczasów pod gruszą”, do świąt zostaje mu tylko 200 zł zwolnienia.
+Limit 1000 zł obowiązuje także w 2026 r. – mimo postulatów (m.in. Rzecznika Praw Obywatelskich) nie został podniesiony. Liczą się **wszystkie** świadczenia z funduszu w roku: jeśli latem pracownik dostał 800 zł [„wczasów pod gruszą”](/poradniki/wczasy-pod-grusza/), do świąt zostaje mu tylko 200 zł zwolnienia.
 
 Osobno, **bez limitu**, zwolnione są dopłaty z ZFŚS do pobytu dziecka w żłobku, klubie dziecięcym i przedszkolu (art. 21 ust. 1 pkt 67a).
 

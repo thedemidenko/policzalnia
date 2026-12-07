@@ -34,13 +34,14 @@ poradniki:
   - urlop-czy-ekwiwalent
   - dni-wolne-2027
   - zwolnienie-z-pracy
+  - wczasy-pod-grusza
 zrodla:
   - nazwa: Kodeks pracy, art. 152–155³, 158, 167², 168, 171 (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
   - nazwa: Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych, art. 19 (ISAP)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19971230776
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-07
 draft: false
 ---
 
@@ -63,7 +64,7 @@ Wynik dostajesz w dniach i w godzinach – 1 dzień urlopu to 8 godzin pracy.
 | poniżej 10 lat | **20 dni** (160 h) | 15 dni (120 h) | 10 dni (80 h) | 5 dni (40 h) |
 | 10 lat i więcej | **26 dni** (208 h) | 20 dni (160 h) | 13 dni (104 h) | 7 dni (56 h) |
 
-Przy niepełnym etacie wymiar liczy się proporcjonalnie, a niepełny dzień zaokrągla w górę: 26 × 3/4 = 19,5, czyli 20 dni. Kto weźmie co najmniej 14 kolejnych dni kalendarzowych urlopu, w firmie do 50 etatów bez funduszu socjalnego może dostać [świadczenie urlopowe](/poradniki/swiadczenie-urlopowe/) – w 2026 r. do 2943,23 zł.
+Przy niepełnym etacie wymiar liczy się proporcjonalnie, a niepełny dzień zaokrągla w górę: 26 × 3/4 = 19,5, czyli 20 dni. Kto weźmie co najmniej 14 kolejnych dni kalendarzowych urlopu, w firmie do 50 etatów bez funduszu socjalnego może dostać [świadczenie urlopowe](/poradniki/swiadczenie-urlopowe/) – w 2026 r. do 2943,23 zł. W firmach z funduszem socjalnym jego odpowiednikiem są [wczasy pod gruszą](/poradniki/wczasy-pod-grusza/).
 
 Staż urlopowy to wszystkie okresy pracy (bez względu na przerwy) plus lata szkoły – za studia 8 lat, za liceum 4, za technikum do 5. Dlatego absolwent studiów ma 26 dni urlopu już po 2 latach pracy. Od 2026 r. do stażu wlicza się też zlecenia i działalność gospodarczą – policzysz go w [kalkulatorze stażu pracy](/praca/staz-pracy/).
 

@@ -3266,6 +3266,47 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'wczasy-pod-grusza': async () => {
+    const { podatekZfss } = await import('./wczasy-pod-grusza');
+    return (el) => {
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile zostanie z dopłaty z funduszu socjalnego?</h3>
+        <label>Kwota dopłaty (zł)<input type="number" min="0" step="1" value="1500" data-i="k"></label>
+        <label>Kto dostaje<select data-i="o"><option value="pracownik">pracownik</option><option value="emeryt">emeryt lub rencista – były pracownik</option></select></label>
+        <label>Forma<select data-i="f"><option value="pieniadze">pieniądze lub rzecz</option><option value="bon">bon lub karta</option><option value="kolonia">kolonia lub obóz dziecka (do 18 lat)</option></select></label>
+        <label data-p="w">Świadczenia z funduszu wcześniej w tym roku, bez bonów (zł)<input type="number" min="0" step="1" value="0" data-i="w"></label>
+        <label class="przelacznik" data-p="s"><input type="checkbox" data-i="s"> Zarobki powyżej 120 000 zł w roku (zaliczka 32%)</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const osoba = inp('o').value as 'pracownik' | 'emeryt';
+        const forma = inp('f').value as 'pieniadze' | 'bon' | 'kolonia';
+        const em = osoba === 'emeryt';
+        el.querySelector<HTMLElement>('[data-p="s"]')!.hidden = em || forma === 'kolonia';
+        el.querySelector<HTMLElement>('[data-p="w"]')!.firstChild!.textContent = em ? 'Świadczenia od byłego pracodawcy wcześniej w tym roku (zł)' : 'Świadczenia z funduszu wcześniej w tym roku, bez bonów (zł)';
+        const w = podatekZfss({ kwota: Math.max(0, +inp('k').value || 0), wczesniej: Math.max(0, +inp('w').value || 0), osoba, forma, stawka: inp('s').checked ? 0.32 : 0.12 });
+        const wiersze: [string, string][] = [
+          ['Bez podatku', zg(w.zwolnione)],
+          ['Opodatkowane', zg(w.opodatkowane)],
+          [em ? 'Podatek (10%)' : `Zaliczka na PIT (${inp('s').checked ? 32 : 12}%)`, zg(w.podatek)],
+          ['Składki ZUS', zg(0)],
+        ];
+        if (forma !== 'kolonia') wiersze.push(['Limit zwolnienia na resztę roku', zg(w.zostaje)]);
+        o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = `Na rękę: ${zg(w.naReke)}`;
+        o('opis').textContent = forma === 'kolonia'
+          ? 'Dopłata z funduszu do wypoczynku zorganizowanego dziecka do 18 lat (kolonia, obóz, zimowisko) jest zwolniona z PIT bez limitu i nie zużywa limitu 1000 zł.'
+          : em ? `Emeryt i rencista ma od byłego pracodawcy ${zg(w.limit)} zwolnienia rocznie – łącznie ze wszystkich świadczeń. Od nadwyżki płatnik pobiera 10% ryczałtu.`
+          : forma === 'bon' ? 'Bony i karty z funduszu nie korzystają ze zwolnienia – podatek od całej kwoty. Limit 1000 zł zostaje na inne świadczenia.'
+          : 'Limit 1000 zł jest wspólny dla wszystkich świadczeń z funduszu w roku (paczki, zapomogi, wczasy). Nadwyżka doliczana jest do pensji – przyjęliśmy, że kwotę zmniejszającą podatek wykorzystuje pensja.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

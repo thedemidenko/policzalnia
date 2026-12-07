@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-07
 draft: false
 ---
 
@@ -62,6 +62,8 @@ draft: false
 | mniej niż 50 etatów bez funduszu | **świadczenie urlopowe** – chyba że pracodawca z niego zrezygnuje |
 
 **Rezygnacja.** Mniejszy pracodawca, który nie ma układu zbiorowego ani obowiązku wydania regulaminu wynagradzania, może nie tworzyć funduszu i **nie wypłacać świadczenia**, jeśli poinformuje o tym pracowników **w pierwszym miesiącu roku** – w sposób przyjęty w firmie, np. mailem albo na tablicy ogłoszeń (art. 3 ust. 3a). Gdy w firmie jest układ zbiorowy lub regulamin wynagradzania, taki zapis musi się znaleźć w nim (art. 3 ust. 3b). Brak informacji oznacza, że świadczenie się należy.
+
+W firmach z funduszem socjalnym zamiast świadczenia urlopowego wypłaca się zwykle dopłatę do wypoczynku z funduszu – tzw. [wczasy pod gruszą](/poradniki/wczasy-pod-grusza/). Jej wysokość zależy od sytuacji socjalnej, a do 1000 zł w roku jest zwolniona z podatku.
 
 ![Mały zespół firmy przy wspólnym stole z laptopem](../../assets/poradniki/swiadczenie-urlopowe/zespol.jpg)
 
