@@ -22,6 +22,7 @@ faq:
     odpowiedz: 0% tylko wtedy, gdy suma rat równa się cenie i nie ma żadnych opłat. Jeśli sklep lub bank pobiera prowizję albo wymaga płatnego ubezpieczenia, RRSO jest wyższe od zera – zakup za 3000 zł w 30 ratach po 100 zł z prowizją 150 zł ma RRSO 4,08%.
 powiazane:
   - kredyt-gotowkowy
+  - kredyt-samochodowy
   - nadplata-kredytu
   - zdolnosc-kredytowa
   - kredyt-hipoteczny

@@ -29,6 +29,7 @@ faq:
   - pytanie: Czy osoba prywatna może wziąć samochód w leasing?
     odpowiedz: Tak, to leasing konsumencki. Raty są z VAT i nie ma żadnych ulg podatkowych. Przy tym samym oprocentowaniu kosztuje tyle co kredyt o takim samym rozkładzie spłat – różnice robią marża, prowizje, wymóg ubezpieczenia i to, kto jest właścicielem auta.
 powiazane:
+  - kredyt-samochodowy
   - amortyzacja
   - kilometrowka
   - kredyt-gotowkowy

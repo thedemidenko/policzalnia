@@ -1,0 +1,147 @@
+<form id="k-auto" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Rodzaj kredytu</legend>
+    <label><input type="radio" name="rodzaj" value="raty" checked /><span>raty równe</span></label>
+    <label><input type="radio" name="rodzaj" value="balon" /><span>z ratą balonową</span></label>
+    <label><input type="radio" name="rodzaj" value="pol" /><span>50/50</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="au-cena">Cena auta</label>
+      <div class="kwota" data-jedn="zł"><input id="au-cena" name="cena" type="text" inputmode="decimal" value="80000" /></div>
+    </div>
+    <div class="pole">
+      <label for="au-wklad" id="au-wklad-et">Wkład własny</label>
+      <div class="kwota" data-jedn="zł"><input id="au-wklad" name="wklad" type="text" inputmode="decimal" value="16000" /></div>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="au-okres" id="au-okres-et">Okres kredytu</label>
+      <div class="kwota" data-jedn="mies."><input id="au-okres" name="okres" type="text" inputmode="numeric" value="60" /></div>
+    </div>
+    <div class="pole">
+      <label for="au-proc">Oprocentowanie nominalne</label>
+      <div class="kwota" data-jedn="%"><input id="au-proc" name="proc" type="text" inputmode="decimal" value="9,59" /></div>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="au-prow">Prowizja</label>
+      <div class="kwota" data-jedn="%"><input id="au-prow" name="prow" type="text" inputmode="decimal" value="7,5" /></div>
+    </div>
+    <div class="pole" id="au-balon-pole">
+      <label for="au-balon">Rata balonowa (% ceny auta)</label>
+      <div class="kwota" data-jedn="%"><input id="au-balon" name="balon" type="text" inputmode="decimal" value="30" /></div>
+    </div>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="kredytowana" checked /><span>prowizja doliczona do kredytu (nie płacę jej z góry)</span></label>
+  <details class="wplaty">
+    <summary>AC, zakup od osoby prywatnej, utrata wartości</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="au-ac">Składka AC rocznie</label>
+        <div class="kwota" data-jedn="zł"><input id="au-ac" name="ac" type="text" inputmode="decimal" value="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="au-spadek">Spadek wartości auta rocznie (szacunek)</label>
+        <div class="kwota" data-jedn="%"><input id="au-spadek" name="spadek" type="text" inputmode="decimal" value="15" /></div>
+      </div>
+    </div>
+    <label class="przelacznik"><input type="checkbox" name="prywatny" /><span>kupuję od osoby prywatnej (PCC 2%)</span></label>
+  </details>
+  <details class="wplaty">
+    <summary>Porównaj z kredytem gotówkowym</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="au-gproc">Oprocentowanie kredytu gotówkowego</label>
+        <div class="kwota" data-jedn="%"><input id="au-gproc" name="gproc" type="text" inputmode="decimal" value="7,73" /></div>
+      </div>
+      <div class="pole">
+        <label for="au-gprow">Prowizja kredytu gotówkowego</label>
+        <div class="kwota" data-jedn="%"><input id="au-gprow" name="gprow" type="text" inputmode="decimal" value="0" /></div>
+      </div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="au-dl"></dl>
+  <ul class="uwagi" id="au-uwagi" hidden></ul>
+  <div class="suma"><span id="au-suma-et">Rata miesięczna</span><strong id="au-wynik" data-glowny="Rata miesięczna"></strong></div>
+  <div class="stopka-paragonu" id="au-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="au-tab-box">
+  <summary>Saldo kredytu a wartość auta – rok po roku</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Rok</th><th>Zapłacone raty</th><th>Do spłaty na koniec roku</th><th>Szacowana wartość auta</th></tr></thead>
+    <tbody id="au-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { gotowkowy, LIMIT_KONSUMENCKI, oblicz as obliczAuto } from '../../lib/samochodowy';
+  import { odsetkiMaksymalne, procent2 } from '../../lib/rrso';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-auto') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const zazn = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (id: string, tak: boolean) => ($(id).style.display = tak ? '' : 'none');
+  const pr = (x: number) => (Number.isFinite(x) ? `${procent2(x).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` : '–');
+  const pp = (x: number) => `${x.toLocaleString('pl-PL', { maximumFractionDigits: 2 })}%`;
+  const stopaMax = odsetkiMaksymalne(new Date().toISOString().slice(0, 10));
+
+  const liczAuto = () => {
+    const rodzaj = val('rodzaj');
+    pokaz('au-balon-pole', rodzaj === 'balon');
+    $('au-okres-et').textContent = rodzaj === 'pol' ? 'Reszta ceny płatna po' : 'Okres kredytu';
+    $('au-wklad-et').textContent = rodzaj === 'pol' ? 'Pierwsza wpłata (np. połowa ceny)' : 'Wkład własny';
+    const cena = liczba(val('cena')), wklad = Math.min(liczba(val('wklad')), cena), okres = Math.max(1, Math.round(liczba(val('okres'))));
+    const proc = liczba(val('proc')), prow = liczba(val('prow')), kredytowana = zazn('kredytowana');
+    const K = Math.max(0, cena - wklad);
+    const S = K + (kredytowana ? (K * prow) / 100 : 0);
+    const balon = rodzaj === 'balon' ? Math.min((cena * liczba(val('balon'))) / 100, S) : rodzaj === 'pol' ? S : 0;
+    const w = obliczAuto({ cena, wklad, okres, oprocentowanie: proc, prowizja: prow, kredytowana, balon, ac: liczba(val('ac')), odOsobyPrywatnej: zazn('prywatny'), spadek: liczba(val('spadek')) }, stopaMax);
+    const g = gotowkowy(w.K, okres, liczba(val('gproc')), liczba(val('gprow')), kredytowana);
+
+    const wiersze: [string, string][] = [['Kwota kredytu (cena − wkład)', zl(w.K)]];
+    if (cena > 0) wiersze.push(['Wkład własny', `${zl(wklad)} (${pp(Math.round((wklad / cena) * 1000) / 10)})`]);
+    if (w.prowizja) wiersze.push([kredytowana ? 'Prowizja doliczona do kredytu' : 'Prowizja płacona z góry', zl(w.prowizja)]);
+    if (rodzaj === 'pol') wiersze.push([`Odsetki co miesiąc (${okres} mies.)`, zl(w.rata)], [`Spłata reszty po ${okres} mies.`, zl(w.ostatnia)]);
+    else {
+      wiersze.push([`Rata (${okres} mies.)`, zl(w.rata)]);
+      if (rodzaj === 'balon') wiersze.push(['Ostatnia płatność z balonem', zl(w.ostatnia)]);
+    }
+    wiersze.push(['Odsetki razem', zl(w.odsetki)], ['Całkowity koszt kredytu', zl(w.koszt)], ['RRSO', pr(w.rrso)]);
+    if (w.kosztAc) wiersze.push([`AC przez ${Math.ceil(okres / 12)} l.`, zl(w.kosztAc)], ['RRSO z kosztem AC', pr(w.rrsoZAc)]);
+    if (w.pcc) wiersze.push(['PCC 2% od zakupu', zl(w.pcc)]);
+    wiersze.push(['Auto kosztuje Cię razem', zl(w.kosztAuta)]);
+    wiersze.push(['Kredyt gotówkowy – rata / koszt', `${zl(g.rata)} / ${zl(g.koszt)}`], ['Kredyt gotówkowy – RRSO', pr(g.rrso)]);
+    $('au-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+
+    const uwagi: string[] = [];
+    const roznica = Math.round((g.koszt - w.koszt) * 100) / 100;
+    if (rodzaj === 'raty' && Math.abs(roznica) >= 1) uwagi.push(roznica > 0 ? `Kredyt samochodowy wychodzi o ${zl(roznica)} taniej niż gotówkowy na wpisanych warunkach.` : `Kredyt gotówkowy na wpisanych warunkach wychodzi o ${zl(-roznica)} taniej – i nie wymaga AC ani przewłaszczenia auta na bank.`);
+    if (rodzaj !== 'raty') uwagi.push(`Porównanie z gotówkowym liczymy przy równych ratach przez ${okres} mies. – kredyt gotówkowy nie ma raty balonowej.`);
+    if (w.ponadOdsetki) uwagi.push(`Oprocentowanie ${pp(proc)} przekracza odsetki maksymalne (${pp(stopaMax)}). Ponad ten poziom odsetki się nie należą.`);
+    if (w.ponadMpkk > 0) uwagi.push(`Prowizja przekracza ustawowy limit kosztów pozaodsetkowych (${zl(w.mpkk)}) o ${zl(w.ponadMpkk)} – nadwyżka się nie należy.`);
+    if (!w.konsumencki) uwagi.push(`Kredyt powyżej ${LIMIT_KONSUMENCKI.toLocaleString('pl-PL')} zł nie jest kredytem konsumenckim – nie obejmują go limity kosztów ani prawo do odstąpienia w 14 dni.`);
+    if (rodzaj !== 'raty' && w.saldoPrzedBalonem > w.wartoscNaKoniec) uwagi.push(`Pod koniec umowy do spłaty zostanie ${zl(w.saldoPrzedBalonem)}, a auto będzie warte ok. ${zl(w.wartoscNaKoniec)} – sprzedaż auta nie wystarczy na spłatę balonu.`);
+    if (rodzaj === 'balon') uwagi.push('Ratę balonową spłacasz na końcu jednorazowo – z oszczędności, sprzedaży auta albo nowym kredytem. Odsetki płacisz od całego balonu przez cały okres, dlatego taki kredyt kosztuje więcej niż kredyt z równymi ratami.');
+    if (rodzaj === 'pol') uwagi.push('W kredycie 50/50 płacisz część ceny od razu, a resztę jednorazowo po kilku–kilkunastu miesiącach. Przy 0% oprocentowania kosztem jest tylko prowizja – ale RRSO pokazuje, ile to naprawdę kosztuje w skali roku.');
+    if (w.kosztAc) uwagi.push('Banki zwykle wymagają AC przez cały okres kredytu i cesji praw z polisy na bank. Jeśli AC jest warunkiem kredytu, jego koszt powinien być wliczony w RRSO – wiersz „RRSO z kosztem AC” pokazuje, ile wtedy wynosi.');
+    if (w.pcc) uwagi.push('Kupując auto od osoby prywatnej, płacisz 2% PCC od wartości rynkowej – deklarację PCC-3 składasz i podatek płacisz w ciągu 14 dni od podpisania umowy.');
+    if (cena > 0 && wklad / cena < 0.1 && rodzaj === 'raty') uwagi.push('Przy wkładzie poniżej 10% przez pierwsze lata możesz być winny bankowi więcej, niż warte jest auto (patrz tabela).');
+    const ul = $('au-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+
+    const glowny = rodzaj === 'pol' ? 'Spłata reszty' : 'Rata miesięczna';
+    $('au-suma-et').textContent = glowny;
+    const el = $('au-wynik'); el.dataset.glowny = glowny;
+    ustawKwote(el, rodzaj === 'pol' ? w.ostatnia : w.rata);
+    $('au-stopka').textContent = `policzalnia.pl · RRSO ${pr(w.rrso)} · koszt ${zl(w.koszt)}`;
+
+    $('au-tab').innerHTML = w.roczne.map((r) => `<tr${r.saldo > r.wartosc ? ' class="aktywny"' : ''}><td>${r.rok}</td><td>${zl(r.zaplacono)}</td><td>${zl(r.saldo)}</td><td>${zl(r.wartosc)}</td></tr>`).join('');
+  };
+  podlaczKalkulator(form, liczAuto);
+</script>

@@ -79,7 +79,7 @@ Porównanie dla 10% wpłaty, 48 miesięcy, wykupu 1%, leasingu oprocentowanego n
 
 Kwoty to suma wszystkich wpłat: wpłata własna, raty i wykup. Przy równym oprocentowaniu różnica to 100–300 zł na korzyść kredytu. Gdy kredyt jest droższy o 1,6 punktu procentowego, leasing wygrywa o 2,5–7,8 tys. zł.
 
-Wniosek: prywatnie **nie wybieraj formy, tylko ofertę**. Porównaj RRSO i sumę wszystkich wpłat, a dopiero potem zastanów się, czy wolisz własność od pierwszego dnia (kredyt), czy niższą ratę i łatwą wymianę auta po kilku latach (leasing).
+Wniosek: prywatnie **nie wybieraj formy, tylko ofertę**. Porównaj RRSO i sumę wszystkich wpłat, a dopiero potem zastanów się, czy wolisz własność od pierwszego dnia (kredyt), czy niższą ratę i łatwą wymianę auta po kilku latach (leasing). Ratę, RRSO i sumę wpłat kredytu na auto – także z ratą balonową – policzysz w [kalkulatorze kredytu samochodowego](/kredyty/kredyt-samochodowy/).
 
 ## Co jest tańsze dla firmy?
 

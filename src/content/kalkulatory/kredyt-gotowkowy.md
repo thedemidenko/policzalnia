@@ -24,6 +24,7 @@ faq:
     odpowiedz: Unijna dyrektywa CCD2 miała być stosowana od 20 listopada 2026 r., ale Polska jeszcze jej nie wdrożyła – projekt nowej ustawy przygotowuje Ministerstwo Sprawiedliwości, z planem przyjęcia przez rząd w 2027 r. Do tego czasu obowiązują obecne zasady, w tym limit kosztów i prawo do zwrotu prowizji.
 powiazane:
   - rrso
+  - kredyt-samochodowy
   - zdolnosc-kredytowa
   - kalkulator-odsetek
   - nadplata-kredytu

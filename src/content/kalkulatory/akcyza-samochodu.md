@@ -22,6 +22,7 @@ faq:
     odpowiedz: Właściciel samochodu elektrycznego lub wodorowego, hybrydy plug-in do 2000 cm³ (do końca 2029 r.) oraz osoba przeprowadzająca się do Polski na stałe z autem używanym za granicą co najmniej 6 miesięcy – jeśli nie sprzeda go przez 12 miesięcy. Akcyzy nie ma też przy aucie już zarejestrowanym w Polsce.
 powiazane:
   - pcc
+  - kredyt-samochodowy
   - leasing
   - kredyt-gotowkowy
   - kalkulator-vat

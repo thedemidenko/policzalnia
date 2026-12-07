@@ -197,7 +197,7 @@ export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
   ],
   kredyty: [
     { nazwa: 'Kredyty', slugi: ['kredyt-hipoteczny', 'zdolnosc-kredytowa', 'nadplata-kredytu', 'kredyt-gotowkowy', 'rrso'] },
-    { nazwa: 'Mieszkanie i samochód', slugi: ['koszty-zakupu-mieszkania', 'podatek-od-nieruchomosci', 'leasing', 'akcyza-samochodu'] },
+    { nazwa: 'Mieszkanie i samochód', slugi: ['koszty-zakupu-mieszkania', 'podatek-od-nieruchomosci', 'leasing', 'kredyt-samochodowy', 'akcyza-samochodu'] },
   ],
   oszczedzanie: [
     { nazwa: 'Oszczędności i inwestycje', slugi: ['lokaty', 'obligacje', 'inwestycje', 'procent-skladany', 'inflacja', 'kalkulator-odsetek'] },
