@@ -21,6 +21,7 @@ faq:
 powiazane:
   - kalkulator-b2b
   - estonski-cit
+  - dywidenda
   - ryczalt
   - skladki-zus
   - kalkulator-vat

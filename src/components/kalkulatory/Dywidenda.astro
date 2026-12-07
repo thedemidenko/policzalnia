@@ -1,0 +1,243 @@
+<form id="k-dyw" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Skąd dywidenda</legend>
+    <label><input type="radio" name="tryb" value="spolka" checked /><span>spółka z o.o.</span></label>
+    <label><input type="radio" name="tryb" value="komandytowa" /><span>spółka komandytowa</span></label>
+    <label><input type="radio" name="tryb" value="akcje" /><span>akcje z giełdy</span></label>
+  </fieldset>
+
+  <div id="dy-firma">
+    <div class="pole-para">
+      <div class="pole" id="dy-od-pole">
+        <label for="dy-od">Liczę od</label>
+        <select id="dy-od" name="od">
+          <option value="zysk" selected>zysku przed CIT</option>
+          <option value="dywidenda">kwoty dywidendy brutto</option>
+        </select>
+      </div>
+      <div class="pole" id="dy-cit-pole">
+        <label for="dy-cit">CIT spółki</label>
+        <select id="dy-cit" name="cit">
+          <option value="9" selected>9% (mały podatnik)</option>
+          <option value="19">19%</option>
+        </select>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="dy-kwota" id="dy-kwota-et">Zysk przed CIT (za rok)</label>
+        <div class="kwota" data-jedn="zł"><input id="dy-kwota" name="kwota" type="text" inputmode="decimal" value="100000" /></div>
+      </div>
+      <div class="pole" id="dy-wyplata-pole">
+        <label for="dy-wyplata">Ile zysku netto wypłacić</label>
+        <div class="kwota" data-jedn="%"><input id="dy-wyplata" name="wyplata" type="text" inputmode="decimal" value="100" /></div>
+      </div>
+    </div>
+
+    <div id="dy-zoo">
+      <div class="pole">
+        <label for="dy-ile">Liczba wspólników</label>
+        <select id="dy-ile" name="ile">
+          <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+      </div>
+      <div class="pole-para">
+        <div class="pole" data-wsp="1"><label for="dy-u1">Udział wspólnika 1</label><div class="kwota" data-jedn="%"><input id="dy-u1" name="u1" type="text" inputmode="decimal" value="100" /></div></div>
+        <div class="pole" data-wsp="2"><label for="dy-u2">Udział wspólnika 2</label><div class="kwota" data-jedn="%"><input id="dy-u2" name="u2" type="text" inputmode="decimal" value="50" /></div></div>
+      </div>
+      <div class="pole-para">
+        <div class="pole" data-wsp="3"><label for="dy-u3">Udział wspólnika 3</label><div class="kwota" data-jedn="%"><input id="dy-u3" name="u3" type="text" inputmode="decimal" value="25" /></div></div>
+        <div class="pole" data-wsp="4"><label for="dy-u4">Udział wspólnika 4</label><div class="kwota" data-jedn="%"><input id="dy-u4" name="u4" type="text" inputmode="decimal" value="25" /></div></div>
+      </div>
+    </div>
+
+    <div id="dy-sk">
+      <div class="pole">
+        <label for="dy-ilek">Liczba wspólników</label>
+        <select id="dy-ilek" name="ilek"><option value="2" selected>2</option><option value="3">3</option></select>
+      </div>
+      <div class="pole-para" data-wspk="1">
+        <div class="pole"><label for="dy-r1">Wspólnik 1</label><select id="dy-r1" name="r1"><option value="komplementariusz" selected>komplementariusz</option><option value="komandytariusz">komandytariusz</option></select></div>
+        <div class="pole"><label for="dy-k1">Udział w zysku</label><div class="kwota" data-jedn="%"><input id="dy-k1" name="k1" type="text" inputmode="decimal" value="20" /></div></div>
+      </div>
+      <div class="pole-para" data-wspk="2">
+        <div class="pole"><label for="dy-r2">Wspólnik 2</label><select id="dy-r2" name="r2"><option value="komplementariusz">komplementariusz</option><option value="komandytariusz" selected>komandytariusz</option></select></div>
+        <div class="pole"><label for="dy-k2">Udział w zysku</label><div class="kwota" data-jedn="%"><input id="dy-k2" name="k2" type="text" inputmode="decimal" value="80" /></div></div>
+      </div>
+      <div class="pole-para" data-wspk="3">
+        <div class="pole"><label for="dy-r3">Wspólnik 3</label><select id="dy-r3" name="r3"><option value="komplementariusz">komplementariusz</option><option value="komandytariusz" selected>komandytariusz</option></select></div>
+        <div class="pole"><label for="dy-k3">Udział w zysku</label><div class="kwota" data-jedn="%"><input id="dy-k3" name="k3" type="text" inputmode="decimal" value="0" /></div></div>
+      </div>
+      <label class="przelacznik" data-bez><input type="checkbox" name="bez1" id="dy-b1" /><span>wspólnik 1 nie ma zwolnienia (np. ma 5% udziałów w komplementariuszu albo zasiada w jego zarządzie)</span></label>
+      <label class="przelacznik" data-bez><input type="checkbox" name="bez2" id="dy-b2" /><span>wspólnik 2 nie ma zwolnienia (np. ma 5% udziałów w komplementariuszu albo zasiada w jego zarządzie)</span></label>
+      <label class="przelacznik" data-bez><input type="checkbox" name="bez3" id="dy-b3" /><span>wspólnik 3 nie ma zwolnienia (np. ma 5% udziałów w komplementariuszu albo zasiada w jego zarządzie)</span></label>
+    </div>
+  </div>
+
+  <div id="dy-akcje">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="dy-liczba">Liczba akcji</label>
+        <div class="kwota" data-jedn="szt."><input id="dy-liczba" name="liczba" type="text" inputmode="decimal" value="1000" /></div>
+      </div>
+      <div class="pole">
+        <label for="dy-naakcje">Dywidenda na akcję</label>
+        <div class="kwota" data-jedn="zł"><input id="dy-naakcje" name="naakcje" type="text" inputmode="decimal" value="2" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="dy-cena">Cena akcji (opcjonalnie)</label>
+        <div class="kwota" data-jedn="zł"><input id="dy-cena" name="cena" type="text" inputmode="decimal" value="50" /></div>
+      </div>
+      <div class="pole">
+        <label for="dy-kraj">Spółka</label>
+        <select id="dy-kraj" name="kraj"><option value="pl" selected>polska</option><option value="zagr">zagraniczna</option></select>
+      </div>
+    </div>
+    <div class="pole-para" id="dy-zagr">
+      <div class="pole">
+        <label for="dy-pobrano">Podatek pobrany za granicą</label>
+        <div class="kwota" data-jedn="%"><input id="dy-pobrano" name="pobrano" type="text" inputmode="decimal" value="15" /></div>
+      </div>
+      <div class="pole">
+        <label for="dy-upo">Stawka z umowy (UPO)</label>
+        <div class="kwota" data-jedn="%"><input id="dy-upo" name="upo" type="text" inputmode="decimal" value="15" /></div>
+      </div>
+    </div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="dy-dl"></dl>
+  <ul class="uwagi" id="dy-uwagi" hidden></ul>
+  <div class="suma"><span id="dy-suma-et">Na rękę wspólników</span><strong id="dy-wynik" data-glowny="Na rękę wspólników"></strong></div>
+  <div class="stopka-paragonu" id="dy-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="dy-tab-box">
+  <summary>Porównanie: ile zostaje z tego samego zysku</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Forma i CIT</th><th>CIT + PIT</th><th>Na rękę</th><th>Obciążenie</th></tr></thead>
+    <tbody id="dy-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { komandytowa, LIMIT_KOMANDYTARIUSZA, spolkaZoo, zAkcji, type Rola, type WspolnikSK } from '../../lib/dywidenda';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-dyw') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const zazn = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (el: HTMLElement, tak: boolean) => (el.style.display = tak ? '' : 'none');
+  const proc = (u: number) => (Number.isFinite(u) ? `${(u * 100).toLocaleString('pl-PL', { maximumFractionDigits: 2 })}%` : '–');
+
+  const liczDywidende = () => {
+    const tryb = val('tryb');
+    const uwagi: string[] = [];
+    const wiersze: [string, string][] = [];
+    const wynik = $('dy-wynik');
+    let glowny = 'Na rękę wspólników', naReke = 0, stopka = 'policzalnia.pl';
+
+    pokaz($('dy-firma'), tryb !== 'akcje');
+    pokaz($('dy-akcje'), tryb === 'akcje');
+    pokaz($('dy-zoo'), tryb === 'spolka');
+    pokaz($('dy-sk'), tryb === 'komandytowa');
+    pokaz($('dy-od-pole'), tryb === 'spolka');
+    const odZysku = tryb === 'komandytowa' || val('od') === 'zysk';
+    pokaz($('dy-cit-pole'), odZysku);
+    pokaz($('dy-wyplata-pole'), tryb === 'spolka' && odZysku);
+    $('dy-kwota-et').textContent = odZysku ? 'Zysk przed CIT (za rok)' : 'Dywidenda brutto do podziału';
+
+    const stawkaCit = liczba(val('cit')) / 100;
+    const kwota = liczba(val('kwota'));
+
+    if (tryb === 'spolka') {
+      const ile = +val('ile');
+      document.querySelectorAll<HTMLElement>('#dy-zoo [data-wsp]').forEach((el) => pokaz(el, +el.dataset.wsp! <= ile));
+      const udzialy = Array.from({ length: ile }, (_, i) => liczba(val(`u${i + 1}`)));
+      const suma = udzialy.reduce((s, u) => s + u, 0);
+      const w = spolkaZoo(odZysku ? { zysk: kwota, stawkaCit, udzialy, wyplata: liczba(val('wyplata')) / 100 } : { dywidenda: kwota, stawkaCit, udzialy });
+      if (odZysku) {
+        wiersze.push(['Zysk przed opodatkowaniem', zl(w.zysk)], [`CIT ${proc(stawkaCit)}`, zl(w.cit)], ['Zysk netto', zl(w.zyskNetto)]);
+        if (w.zatrzymane > 0) wiersze.push(['Zostaje w spółce', zl(w.zatrzymane)]);
+      }
+      wiersze.push(['Dywidenda brutto', zl(w.doPodzialu)]);
+      if (ile > 1) w.wspolnicy.forEach((x, i) => wiersze.push([`Wspólnik ${i + 1} (${proc(x.udzial / (suma || 100))}) – brutto / PIT`, `${zl(x.brutto)} / ${zl(x.podatek)}`], [`Wspólnik ${i + 1} na rękę`, zl(x.netto)]));
+      wiersze.push(['PIT 19% od dywidendy', zl(w.podatekWspolnikow)]);
+      if (odZysku) wiersze.push(['Łączne obciążenie (CIT + PIT)', proc(w.obciazenie)]);
+      naReke = w.naReke;
+      if (ile > 1 && Math.abs(suma - 100) > 0.001) uwagi.push(`Udziały sumują się do ${suma.toLocaleString('pl-PL')}% – dzielimy dywidendę proporcjonalnie do wpisanych liczb.`);
+      uwagi.push('Spółka pobiera 19% podatku w dniu wypłaty i wpłaca go do 20. dnia następnego miesiąca, a po roku wysyła do urzędu i wspólnikom PIT-8AR. Wspólnik nie wykazuje dywidendy w swoim zeznaniu. Podatek od każdej wypłaty liczy się od kwoty zaokrąglonej do pełnych złotych.');
+      if (odZysku && stawkaCit < 0.19) uwagi.push('9% CIT przysługuje małemu podatnikowi (sprzedaż z VAT w poprzednim roku do 2 mln euro – w 2026 r. 8 517 000 zł, w 2027 r. 8 754 000 zł), o ile przychody w danym roku nie przekroczą 2 mln euro (w 2026 r. 8 431 000 zł). Nie dotyczy zysków kapitałowych ani spółek w pierwszych 2 latach po niektórych przekształceniach.');
+      if (!odZysku) uwagi.push('Liczysz od dywidendy – CIT spółka zapłaciła już wcześniej od zysku, dlatego wynik pokazuje tylko podatek wspólników.');
+      if (odZysku && w.zatrzymane > 0) uwagi.push(`Niewypłacony zysk (${zl(w.zatrzymane)}) zostaje w spółce – PIT od niego zapłacisz dopiero przy wypłacie w kolejnych latach.`);
+      stopka = `policzalnia.pl · dywidenda brutto ${zl(w.doPodzialu)}`;
+    } else if (tryb === 'komandytowa') {
+      const ile = +val('ilek');
+      document.querySelectorAll<HTMLElement>('#dy-sk [data-wspk]').forEach((el) => pokaz(el, +el.dataset.wspk! <= ile));
+      const wsp: WspolnikSK[] = Array.from({ length: ile }, (_, i) => ({ rola: val(`r${i + 1}`) as Rola, udzial: liczba(val(`k${i + 1}`)), bezZwolnienia: zazn(`bez${i + 1}`) }));
+      document.querySelectorAll<HTMLElement>('#dy-sk [data-bez]').forEach((el, i) => pokaz(el, i < ile && wsp[i].rola === 'komandytariusz'));
+      const suma = wsp.reduce((s, x) => s + Math.max(0, x.udzial), 0);
+      const w = komandytowa({ zysk: kwota, stawkaCit, wspolnicy: wsp });
+      wiersze.push(['Zysk przed opodatkowaniem', zl(w.zysk)], [`CIT spółki ${proc(stawkaCit)}`, zl(w.cit)], ['Zysk netto do podziału', zl(w.zyskNetto)]);
+      w.wspolnicy.forEach((x, i) => {
+        const nazwa = `${i + 1}. ${x.rola} (${proc(Math.max(0, x.udzial) / (suma || 100))})`;
+        if (x.rola === 'komplementariusz') wiersze.push([`${nazwa} – udział brutto`, zl(x.brutto)], ['PIT 19% przed pomniejszeniem', zl(x.podatek19)], ['minus udział w CIT spółki', zl(x.pomniejszenie)]);
+        else wiersze.push([`${nazwa} – udział brutto`, zl(x.brutto)], ['zwolnione z podatku', zl(x.zwolnione)]);
+        wiersze.push(['PIT do zapłaty', zl(x.podatek)], ['Na rękę', zl(x.netto)]);
+      });
+      wiersze.push(['PIT wszystkich wspólników', zl(w.podatekWspolnikow)], ['Łączne obciążenie (CIT + PIT)', proc(w.obciazenie)]);
+      naReke = w.naReke;
+      if (Math.abs(suma - 100) > 0.001) uwagi.push(`Udziały sumują się do ${suma.toLocaleString('pl-PL')}% – dzielimy zysk proporcjonalnie do wpisanych liczb.`);
+      if (!wsp.some((x) => x.rola === 'komplementariusz') || !wsp.some((x) => x.rola === 'komandytariusz')) uwagi.push('Spółka komandytowa musi mieć co najmniej jednego komplementariusza i jednego komandytariusza.');
+      uwagi.push('Komplementariusz pomniejsza 19% podatku o swój procentowy udział w CIT zapłaconym przez spółkę za ten rok – najwyżej do zera. Gdy komplementariuszem jest spółka z o.o., mechanizm jest ten sam, tylko w CIT.');
+      if (wsp.some((x) => x.rola === 'komandytariusz')) uwagi.push(`Komandytariusz nie płaci podatku od połowy wypłaty, ale zwolnienie wynosi najwyżej ${LIMIT_KOMANDYTARIUSZA.toLocaleString('pl-PL')} zł w roku z jednej spółki – przy kilku wypłatach w roku limit jest wspólny. Zwolnienie nie przysługuje m.in. osobie, która ma co najmniej 5% udziałów w spółce będącej komplementariuszem, zasiada w jej zarządzie albo jest powiązana z członkiem zarządu lub takim wspólnikiem. Nie obejmuje też zysków z okresu estońskiego CIT.`);
+      uwagi.push('Kalkulator zakłada, że wspólnicy to osoby fizyczne i cały zysk netto jest wypłacany. Podatek pobiera spółka przy wypłacie i wpłaca go do 20. dnia następnego miesiąca.');
+    } else {
+      const zagr = val('kraj') === 'zagr';
+      pokaz($('dy-zagr'), zagr);
+      const n = liczba(val('liczba')), naAkcje = liczba(val('naakcje')), cena = liczba(val('cena'));
+      const pobrano = liczba(val('pobrano')) / 100, upo = liczba(val('upo')) / 100;
+      const w = zAkcji({ liczba: n, naAkcje, cena: cena || undefined, zagraniczna: zagr, pobrano, upo });
+      wiersze.push(['Dywidenda brutto', zl(w.brutto)]);
+      if (zagr) wiersze.push([`Podatek pobrany za granicą (${proc(pobrano)})`, zl(w.zaGranica)], ['Dopłata w Polsce (PIT-38)', zl(w.wPolsce)]);
+      else wiersze.push(['PIT 19% pobrany przez dom maklerski', zl(w.wPolsce)]);
+      wiersze.push(['Podatek razem', zl(w.zaGranica + w.wPolsce)]);
+      if (Number.isFinite(w.stopaBrutto)) wiersze.push(['Stopa dywidendy brutto', proc(w.stopaBrutto)], ['Stopa dywidendy netto', proc(w.stopaNetto)], ['Wartość akcji', zl(n * cena)]);
+      naReke = w.netto;
+      glowny = 'Dywidenda na rękę';
+      if (zagr) {
+        uwagi.push('Od dywidendy z zagranicy odliczasz podatek zapłacony za granicą, ale najwyżej do 19% i najwyżej w wysokości z umowy o unikaniu podwójnego opodatkowania. Brakującą różnicę wykazujesz w PIT-38 i dopłacasz do 30 kwietnia następnego roku. Kwoty w walucie przeliczasz po kursie średnim NBP z ostatniego dnia roboczego przed wypłatą dywidendy.');
+        if (w.nadplataZaGranica > 0) uwagi.push(`Za granicą pobrano o ${zl(w.nadplataZaGranica)} więcej, niż pozwala umowa – tej kwoty nie odliczysz w Polsce. Odzyskasz ją tylko od zagranicznego urzędu (albo zapobiegniesz jej, składając u brokera formularz rezydencji podatkowej, np. W-8BEN dla spółek z USA).`);
+      } else uwagi.push('Od dywidendy z polskiej spółki 19% pobiera dom maklerski w dniu wypłaty – nie wykazujesz jej w PIT-38. Podatek liczy się od kwoty zaokrąglonej do pełnych złotych. Na IKE i IKZE dywidenda nie jest opodatkowana w dniu wypłaty.');
+      stopka = `policzalnia.pl · ${n.toLocaleString('pl-PL')} akcji × ${zl(naAkcje)}`;
+    }
+
+    $('dy-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    $('dy-suma-et').textContent = glowny;
+    wynik.dataset.glowny = glowny;
+    ustawKwote(wynik, naReke);
+    $('dy-stopka').textContent = stopka;
+    const ul = $('dy-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+
+    // porównanie form przy tym samym zysku
+    const tab = tryb !== 'akcje' && odZysku && kwota > 0;
+    pokaz($('dy-tab-box'), tab);
+    if (tab) {
+      const wiersz = (nazwa: string, podatki: number, reka: number) => `<tr><td>${nazwa}</td><td>${zl(podatki)}</td><td>${zl(reka)}</td><td>${proc(podatki / kwota)}</td></tr>`;
+      $('dy-tab').innerHTML = [0.09, 0.19].flatMap((s) => {
+        const z = spolkaZoo({ zysk: kwota, stawkaCit: s, udzialy: [100] });
+        const kpl = komandytowa({ zysk: kwota, stawkaCit: s, wspolnicy: [{ rola: 'komplementariusz', udzial: 100 }] });
+        const kmd = komandytowa({ zysk: kwota, stawkaCit: s, wspolnicy: [{ rola: 'komandytariusz', udzial: 100 }] });
+        const p = proc(s);
+        return [
+          wiersz(`sp. z o.o., CIT ${p}`, z.cit + z.podatekWspolnikow, z.naReke),
+          wiersz(`sp.k. – komandytariusz, CIT ${p}`, kmd.cit + kmd.podatekWspolnikow, kmd.naReke),
+          wiersz(`sp.k. – komplementariusz, CIT ${p}`, kpl.cit + kpl.podatekWspolnikow, kpl.naReke),
+        ];
+      }).join('');
+    }
+  };
+  podlaczKalkulator(form, liczDywidende);
+</script>

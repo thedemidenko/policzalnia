@@ -21,6 +21,7 @@ faq:
   - pytanie: Kiedy płaci się podatek przy estońskim CIT?
     odpowiedz: Od podzielonego zysku – w roku podjęcia uchwały o wypłacie dywidendy. Od ukrytych zysków i wydatków niezwiązanych z działalnością – w miesiącu wydatku. Zysk zatrzymany w spółce i reinwestowany nie jest opodatkowany, dopóki spółka go nie wypłaci lub nie zakończy opodatkowania ryczałtem.
 powiazane:
+  - dywidenda
   - kalkulator-b2b
   - ryczalt
   - skladki-zus

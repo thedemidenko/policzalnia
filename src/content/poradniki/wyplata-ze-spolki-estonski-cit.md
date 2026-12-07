@@ -67,7 +67,7 @@ Spółka płaci ryczałt od zysku przeznaczonego na wypłatę: **10%** jako mał
 
 **Przy ryczałcie 20%:** z 120 000 zł ryczałt 20 000 zł, dywidenda 100 000 zł, PIT 19 000 − 14 000 = 5000 zł. Na rękę 95 000 zł – ok. **79%**, podatek ok. 21%.
 
-Ryczałt od dywidendy spółka wpłaca do **końca trzeciego miesiąca roku** następującego po roku uchwały o podziale zysku (art. 28t ust. 1 pkt 1). PIT od dywidendy pobiera spółka jako płatnik w chwili wypłaty.
+Ryczałt od dywidendy spółka wpłaca do **końca trzeciego miesiąca roku** następującego po roku uchwały o podziale zysku (art. 28t ust. 1 pkt 1). PIT od dywidendy pobiera spółka jako płatnik w chwili wypłaty. Dla porównania – ile zostaje z dywidendy przy klasycznym CIT 9% lub 19% i w spółce komandytowej, pokaże [kalkulator podatku od dywidendy](/firma/dywidenda/).
 
 **Zaliczka na dywidendę** pozwala wypłacać zysk w trakcie roku, ale tylko gdy umowa spółki to przewiduje, a zatwierdzone sprawozdanie za poprzedni rok wykazuje zysk. Zaliczka może wynieść najwyżej połowę zysku od końca poprzedniego roku obrotowego (art. 195 § 1 KSH). Jeśli rok skończy się stratą albo mniejszym zyskiem, wspólnik musi zaliczkę zwrócić (§ 1¹).
 

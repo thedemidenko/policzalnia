@@ -116,7 +116,7 @@ Od dywidend i odsetek z zagranicy podatek w Polsce wynosi 19%, ale **odlicza si�
 | kraj bez podatku u źródła (np. Wielka Brytania) | 0% | 19% |
 | kraj ze stawką 19% i wyższą | 19% i więcej | 0% |
 
-Przykład: dywidendy z amerykańskich akcji 1000 zł brutto, pobrane 15% (150 zł) – w PIT-38 dopłata **40 zł**. Dywidendy przelicza się na złote po kursie NBP z dnia roboczego przed dniem wypłaty.
+Przykład: dywidendy z amerykańskich akcji 1000 zł brutto, pobrane 15% (150 zł) – w PIT-38 dopłata **40 zł**. Dywidendy przelicza się na złote po kursie NBP z dnia roboczego przed dniem wypłaty. Dopłatę przy dowolnej stawce u źródła policzysz w [kalkulatorze podatku od dywidendy](/firma/dywidenda/).
 
 **Dywidendy od polskich spółek** nie trafiają do PIT-38 – 19% pobiera dom maklerski przy wypłacie.
 
