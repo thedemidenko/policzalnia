@@ -22,6 +22,7 @@ faq:
     odpowiedz: Tyle, ile kWh pobierzesz, razy cena prądu z opłatami dystrybucyjnymi – w taryfie G11 w 2026 r. zwykle ok. 1,0–1,3 zł/kWh. Przy zużyciu 17 kWh/100 km i 1,10 zł/kWh przejechanie 100 km kosztuje 18,70 zł. W tańszej strefie nocnej taryfy G12 – o ok. 40% mniej.
 powiazane:
   - kilometrowka
+  - rachunek-za-prad
   - kredyt-samochodowy
   - leasing
   - delegacja
@@ -97,7 +98,7 @@ Instalacja za 4000 zł zwraca się w tym przykładzie po **ok. 53 500 km**, czyl
 
 ## Ile kosztuje jazda autem elektrycznym?
 
-Koszt to zużycie energii (kWh/100 km) razy cena kWh. W domu płacisz za energię i opłaty dystrybucyjne – w taryfie G11 w 2026 r. to łącznie zwykle ok. 1,0–1,3 zł/kWh brutto, zależnie od sprzedawcy i operatora sieci. W taryfie dwustrefowej G12 prąd w nocy jest wyraźnie tańszy, a z własnej fotowoltaiki – najtańszy.
+Koszt to zużycie energii (kWh/100 km) razy cena kWh. W domu płacisz za energię i opłaty dystrybucyjne – w taryfie G11 w 2026 r. to łącznie zwykle ok. 1,0–1,3 zł/kWh brutto, zależnie od sprzedawcy i operatora sieci. W taryfie dwustrefowej G12 prąd w nocy jest wyraźnie tańszy, a z własnej fotowoltaiki – najtańszy. Cenę kWh u swojego operatora, także w G12, sprawdzisz w [kalkulatorze rachunku za prąd](/oszczedzanie/rachunek-za-prad/).
 
 Na publicznych ładowarkach, zwłaszcza szybkich przy trasach, kWh kosztuje wyraźnie więcej niż w domu – wtedy kilometr elektrykiem może kosztować zbliżoną kwotę co benzyną. Cenę sprawdź w aplikacji operatora ładowarki.
 

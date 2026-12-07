@@ -87,6 +87,8 @@ Odliczyć można tylko wydatki z **wykazu w rozporządzeniu** (tekst jednolity D
 
 Nie odliczysz też: zwykłego remontu niezwiązanego z energooszczędnością (malowanie, podłogi), mebli, sprzętu AGD ani wydatków bez faktury.
 
+Ile prądu zużyje pompa ciepła i o ile wzrośnie rachunek, policzysz w [kalkulatorze rachunku za prąd](/oszczedzanie/rachunek-za-prad/).
+
 ![Panele fotowoltaiczne na dachu domu – ulga termomodernizacyjna](../../assets/poradniki/ulga-termomodernizacyjna/fotowoltaika.jpg)
 
 ## Ile realnie odzyskasz z ulgi termomodernizacyjnej?

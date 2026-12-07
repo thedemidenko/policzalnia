@@ -110,7 +110,7 @@ Art. 67²⁴ § 1 nakłada na pracodawcę obowiązki: zapewnić **sprzęt i mate
 
 Zamiast zwracać każdy rachunek osobno, pracodawca może płacić **ryczałt**, który „odpowiada przewidywanym kosztom” (art. 67²⁴ § 4). Przy jego ustalaniu bierze pod uwagę normy zużycia energii, ceny prądu i koszt internetu (§ 5). Jeśli pracownik używa **własnego** laptopa czy telefonu, należy mu się dodatkowo **ekwiwalent** w uzgodnionej wysokości.
 
-Kalkulator szacuje ryczałt z tych samych składników. Cena prądu to średnio ok. 1–1,15 zł za kWh brutto razem z dystrybucją – najlepiej wpisać kwotę z własnego rachunku.
+Kalkulator szacuje ryczałt z tych samych składników. Cena prądu to średnio ok. 1–1,15 zł za kWh brutto razem z dystrybucją – najlepiej wpisać kwotę z własnego rachunku. Stawki swojego operatora i zużycie laptopa czy monitora sprawdzisz w [kalkulatorze rachunku za prąd](/oszczedzanie/rachunek-za-prad/).
 
 ```widzet
 nazwa: praca-zdalna

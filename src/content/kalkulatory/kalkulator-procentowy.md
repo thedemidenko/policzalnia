@@ -24,6 +24,7 @@ powiazane:
   - procent-skladany
   - marza-i-narzut
   - koszt-paliwa
+  - rachunek-za-prad
   - kalkulator-vat
   - inflacja
   - kalkulator-odsetek

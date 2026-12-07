@@ -1,0 +1,320 @@
+---
+import { OSD, stawkiDomyslne } from '../../lib/prad';
+const pl = (n: number, c = 4) => n.toLocaleString('pl-PL', { maximumFractionDigits: c });
+const s = stawkiDomyslne('pge', 'G11');
+---
+<form id="k-prad" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co chcesz policzyć</legend>
+    <label><input type="radio" name="tryb" value="rachunek" checked /><span>rachunek</span></label>
+    <label><input type="radio" name="tryb" value="taryfy" /><span>G11 czy G12</span></label>
+    <label><input type="radio" name="tryb" value="urzadzenia" /><span>zużycie urządzeń</span></label>
+    <label><input type="radio" name="tryb" value="pompa" /><span>pompa ciepła</span></label>
+  </fieldset>
+
+  <div class="pole-para">
+    <div class="pole">
+      <label for="pr-osd">Operator sieci (dystrybutor)</label>
+      <select id="pr-osd" name="osd">
+        {Object.entries(OSD).map(([k, o]) => <option value={k} selected={k === 'pge'}>{o.nazwa}</option>)}
+      </select>
+    </div>
+    <div class="pole" id="pr-taryfa-blok">
+      <label for="pr-taryfa">Taryfa</label>
+      <select id="pr-taryfa" name="taryfa">
+        <option value="G11" selected>G11 – całodobowa</option>
+        <option value="G12">G12 – dzień i noc</option>
+        <option value="G12w">G12w – noc i weekend</option>
+      </select>
+    </div>
+  </div>
+  <div class="pole" id="pr-noc-blok">
+    <label for="pr-noc">Udział zużycia w tańszej strefie (noc, w G12w także weekend)</label>
+    <div class="kwota" data-jedn="%"><input id="pr-noc" name="noc" type="text" inputmode="decimal" value="40" /></div>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="trzy" /><span>instalacja trójfazowa</span></label>
+  <label class="przelacznik"><input type="checkbox" name="pros" /><span>mam fotowoltaikę (prosument)</span></label>
+
+  <div id="pr-rach">
+    <fieldset class="segmenty">
+      <legend>Zużycie</legend>
+      <label><input type="radio" name="zuz" value="rok" checked /><span>znam roczne zużycie</span></label>
+      <label><input type="radio" name="zuz" value="licznik" /><span>z odczytów licznika</span></label>
+    </fieldset>
+    <div class="pole-para" id="pr-rok">
+      <div class="pole">
+        <label for="pr-kwh">Roczne zużycie</label>
+        <div class="kwota" data-jedn="kWh"><input id="pr-kwh" name="kwh" type="text" inputmode="decimal" value="1800" /></div>
+      </div>
+      <div class="pole">
+        <label for="pr-okres">Okres rozliczeniowy</label>
+        <select id="pr-okres" name="okres">
+          <option value="1">1 miesiąc</option><option value="2" selected>2 miesiące</option><option value="6">6 miesięcy</option><option value="12">12 miesięcy</option>
+        </select>
+      </div>
+    </div>
+    <div id="pr-licz">
+      <div class="pole-para">
+        <div class="pole">
+          <label for="pr-od">Poprzedni odczyt</label>
+          <div class="kwota" data-jedn="kWh"><input id="pr-od" name="od" type="text" inputmode="decimal" value="12000" /></div>
+        </div>
+        <div class="pole">
+          <label for="pr-do">Obecny odczyt</label>
+          <div class="kwota" data-jedn="kWh"><input id="pr-do" name="do" type="text" inputmode="decimal" value="12300" /></div>
+        </div>
+      </div>
+      <div class="pole">
+        <label for="pr-dni">Dni między odczytami</label>
+        <div class="kwota" data-jedn="dni"><input id="pr-dni" name="dni" type="text" inputmode="numeric" value="61" /></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pr-tar">
+    <div class="pole">
+      <label for="pr-kwh2">Roczne zużycie</label>
+      <div class="kwota" data-jedn="kWh"><input id="pr-kwh2" name="kwh2" type="text" inputmode="decimal" value="2500" /></div>
+    </div>
+  </div>
+
+  <div id="pr-urz">
+    <div class="pole">
+      <label for="pr-lista">Urządzenia – każde w osobnej linii: nazwa; moc w W; godziny pracy dziennie; dni w tygodniu (opcjonalnie)</label>
+      <textarea id="pr-lista" name="lista" rows="9">lodówka; 30; 24
+czajnik; 2000; 0,25
+płyta indukcyjna; 1800; 1
+pralka; 500; 1; 3
+zmywarka; 800; 1; 4
+telewizor; 90; 4
+komputer; 120; 4
+oświetlenie LED; 60; 5
+router; 10; 24</textarea>
+    </div>
+  </div>
+
+  <div id="pr-pc">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pr-m2">Powierzchnia ogrzewana</label>
+        <div class="kwota" data-jedn="m²"><input id="pr-m2" name="m2" type="text" inputmode="decimal" value="140" /></div>
+      </div>
+      <div class="pole">
+        <label for="pr-dom">Budynek</label>
+        <select id="pr-dom" name="dom">
+          <option value="40">nowy, energooszczędny (ok. 40 kWh/m²)</option>
+          <option value="70" selected>nowy, standardowy (ok. 70 kWh/m²)</option>
+          <option value="110">starszy, ocieplony (ok. 110 kWh/m²)</option>
+          <option value="180">starszy, nieocieplony (ok. 180 kWh/m²)</option>
+        </select>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pr-cwu">Ciepła woda z pompy (rocznie, 0 = nie)</label>
+        <div class="kwota" data-jedn="kWh"><input id="pr-cwu" name="cwu" type="text" inputmode="decimal" value="3000" /></div>
+      </div>
+      <div class="pole">
+        <label for="pr-scop">SCOP pompy (sezonowa sprawność)</label>
+        <div class="kwota" data-jedn="×"><input id="pr-scop" name="scop" type="text" inputmode="decimal" value="3,5" /></div>
+      </div>
+    </div>
+    <div class="pole">
+      <label for="pr-baza">Zużycie prądu w domu bez pompy (rocznie)</label>
+      <div class="kwota" data-jedn="kWh"><input id="pr-baza" name="baza" type="text" inputmode="decimal" value="2500" /></div>
+    </div>
+  </div>
+
+  <details class="wplaty" id="pr-stawki">
+    <summary>Stawki z umowy i faktury (netto, zł)</summary>
+    <p class="podpowiedz" id="pr-stawki-info">Podstawiamy stawki z taryf na 2026 r. dla wybranego operatora i sprzedawcy z urzędu. Masz inną umowę – wpisz ceny z faktury.</p>
+    <div class="pole-para">
+      <div class="pole"><label for="pr-ed" id="pr-ed-et">Energia – zł/kWh</label><div class="kwota" data-jedn="zł"><input id="pr-ed" name="ed" type="text" inputmode="decimal" value={pl(s.energia[0])} /></div></div>
+      <div class="pole" id="pr-en-blok"><label for="pr-en">Energia – noc, zł/kWh</label><div class="kwota" data-jedn="zł"><input id="pr-en" name="en" type="text" inputmode="decimal" value={pl(s.energia[1])} /></div></div>
+    </div>
+    <div class="pole-para">
+      <div class="pole"><label for="pr-dd" id="pr-dd-et">Dystrybucja zmienna – zł/kWh</label><div class="kwota" data-jedn="zł"><input id="pr-dd" name="dd" type="text" inputmode="decimal" value={pl(s.zmienna[0])} /></div></div>
+      <div class="pole" id="pr-dn-blok"><label for="pr-dn">Dystrybucja zmienna – noc, zł/kWh</label><div class="kwota" data-jedn="zł"><input id="pr-dn" name="dn" type="text" inputmode="decimal" value={pl(s.zmienna[1])} /></div></div>
+    </div>
+    <div class="pole-para">
+      <div class="pole"><label for="pr-st">Dystrybucja stała – zł/mies.</label><div class="kwota" data-jedn="zł"><input id="pr-st" name="st" type="text" inputmode="decimal" value={pl(s.stala, 2)} /></div></div>
+      <div class="pole"><label for="pr-ab">Opłata abonamentowa sprzedawcy – zł/mies.</label><div class="kwota" data-jedn="zł"><input id="pr-ab" name="ab" type="text" inputmode="decimal" value={pl(s.abonament, 2)} /></div></div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="pr-dl"></dl>
+  <ul class="uwagi" id="pr-uwagi" hidden></ul>
+  <div class="suma"><span id="pr-suma-et">Do zapłaty</span><strong id="pr-wynik" data-glowny="Do zapłaty"></strong></div>
+  <div class="stopka-paragonu" id="pr-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="pr-tab-box">
+  <summary id="pr-tab-sum">Szczegóły</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr id="pr-tab-head"></tr></thead>
+    <tbody id="pr-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { OSD, oplataMocowa, parsujUrzadzenia, pompaCiepla, porownajTaryfy, progOplacalnosci, rachunek, stawkiDomyslne, zOdczytow, zuzycieUrzadzenia, type Osd, type Stawki, type Taryfa } from '../../lib/prad';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-prad') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const zazn = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+  const inp = (id: string) => $(id) as HTMLInputElement;
+  const pokaz = (id: string, tak: boolean) => ($(id).style.display = tak ? '' : 'none');
+  const l2 = (n: number, c = 2) => (Number.isFinite(n) ? n.toLocaleString('pl-PL', { maximumFractionDigits: c }) : '–');
+  const proc = (n: number) => `${l2(n * 100, 0)}%`;
+  const NAZWY: Record<Taryfa, string> = { G11: 'G11', G12: 'G12', G12w: 'G12w' };
+
+  // zmiana operatora, taryfy, liczby faz lub statusu prosumenta podstawia stawki z taryf – można je nadpisać
+  const podstaw = () => {
+    const s = stawkiDomyslne(val('osd') as Osd, val('taryfa') as Taryfa, zazn('trzy'), zazn('pros'));
+    inp('pr-ed').value = l2(s.energia[0], 4); inp('pr-en').value = l2(s.energia[1], 4);
+    inp('pr-dd').value = l2(s.zmienna[0], 4); inp('pr-dn').value = l2(s.zmienna[1], 4);
+    inp('pr-st').value = l2(s.stala); inp('pr-ab').value = l2(s.abonament);
+  };
+  ['pr-osd', 'pr-taryfa'].forEach((id) => $(id).addEventListener('change', podstaw));
+  form.querySelectorAll<HTMLInputElement>('input[name="trzy"], input[name="pros"]').forEach((el) => el.addEventListener('change', podstaw));
+
+  const stawkiZFormularza = (): Stawki => {
+    const dwie = val('taryfa') !== 'G11';
+    const ed = liczba(val('ed')), dd = liczba(val('dd'));
+    return { energia: [ed, dwie ? liczba(val('en')) : ed], zmienna: [dd, dwie ? liczba(val('dn')) : dd], stala: liczba(val('st')), abonament: liczba(val('ab')) };
+  };
+
+  const liczPrad = () => {
+    const tryb = val('tryb'), osd = val('osd') as Osd, taryfa = val('taryfa') as Taryfa, o = OSD[osd];
+    const dwie = taryfa !== 'G11';
+    pokaz('pr-rach', tryb === 'rachunek'); pokaz('pr-tar', tryb === 'taryfy'); pokaz('pr-urz', tryb === 'urzadzenia'); pokaz('pr-pc', tryb === 'pompa');
+    pokaz('pr-rok', val('zuz') === 'rok'); pokaz('pr-licz', val('zuz') === 'licznik');
+    pokaz('pr-taryfa-blok', tryb !== 'taryfy'); pokaz('pr-stawki', tryb !== 'taryfy');
+    pokaz('pr-noc-blok', tryb === 'taryfy' || dwie);
+    pokaz('pr-en-blok', dwie); pokaz('pr-dn-blok', dwie);
+    $('pr-ed-et').textContent = dwie ? 'Energia – dzień, zł/kWh' : 'Energia – zł/kWh';
+    $('pr-dd-et').textContent = dwie ? 'Dystrybucja zmienna – dzień, zł/kWh' : 'Dystrybucja zmienna – zł/kWh';
+    $('pr-stawki-info').textContent = o.taryfaUre
+      ? `Podstawiamy stawki z taryf na 2026 r.: ${o.nazwa} i sprzedawca z urzędu ${o.sprzedawca}. Masz inną umowę – wpisz ceny z faktury.`
+      : `${o.sprzedawca} nie ma taryfy dla gospodarstw zatwierdzanej przez URE – cena energii to średnia czterech sprzedawców z urzędu, a opłatę abonamentową lub handlową wpisz z umowy. Stawki dystrybucji: ${o.nazwa}, taryfa na 2026 r.`;
+    const noc = Math.min(100, Math.max(0, liczba(val('noc')))) / 100;
+    const nocT = dwie ? noc : 0;
+
+    const wiersze: [string, string][] = [], uwagi: string[] = [];
+    let glowna = 0, glowny = 'Do zapłaty', stopka = 'policzalnia.pl', tab = false;
+    const head = $('pr-tab-head'), body = $('pr-tab');
+    const st = stawkiZFormularza();
+
+    if (tryb === 'rachunek') {
+      let kwh: number, mies: number, kwhRok: number;
+      if (val('zuz') === 'licznik') {
+        const z = zOdczytow(liczba(val('od')), liczba(val('do')), liczba(val('dni')));
+        kwh = z.kwh; mies = z.miesiace; kwhRok = z.naRok;
+        wiersze.push(['Zużycie z licznika', `${l2(kwh, 0)} kWh (${l2(z.naDzien, 1)} kWh dziennie)`], ['W przeliczeniu na rok', `${l2(z.naRok, 0)} kWh`]);
+        if (liczba(val('do')) < liczba(val('od'))) uwagi.push('Obecny odczyt jest niższy niż poprzedni – sprawdź, czy liczby nie są zamienione albo czy licznik nie został wymieniony.');
+      } else {
+        kwhRok = liczba(val('kwh')); mies = Number(val('okres')); kwh = (kwhRok * mies) / 12;
+        wiersze.push([`Zużycie za ${mies} mies.`, `${l2(kwh, 0)} kWh`]);
+      }
+      const r = rachunek({ kwh, miesiace: mies, noc: nocT, stawki: st, kwhRok });
+      wiersze.push(
+        ['Energia elektryczna z akcyzą', zl(r.energia + r.akcyza)],
+        ['Opłata abonamentowa sprzedawcy', zl(r.abonament)],
+        ['Dystrybucja zmienna', zl(r.zmienna)],
+        ['Opłaty jakościowa, OZE i kogeneracyjna', zl(r.zaKwh)],
+        ['Dystrybucja stała', zl(r.stala)],
+        [`Opłata mocowa (${l2(r.mocowaMies)} zł/mies.)`, zl(r.mocowa)],
+        ['Razem netto', zl(r.netto)], ['VAT 23%', zl(r.vat)],
+        ['Średnio miesięcznie', zl(r.naMiesiac)], ['Rocznie', zl(r.naRok)],
+        ['Średnia cena 1 kWh z opłatami', zl(r.zaKwhBrutto)], ['Każda dodatkowa kWh', zl(r.krancowy)],
+      );
+      glowna = r.brutto; glowny = `Rachunek za ${l2(mies, 1)} mies.`;
+      if (dwie) {
+        const p = progOplacalnosci(osd, taryfa as 'G12' | 'G12w', kwhRok, zazn('trzy'));
+        if (p === null) uwagi.push(`U tego operatora ${taryfa} nie wychodzi taniej od G11 nawet przy całym zużyciu w tańszej strefie.`);
+        else if (p > 0) uwagi.push(`${taryfa} opłaca się względem G11, gdy w tańszej strefie zużywasz ponad ${proc(p)} prądu (u Ciebie ${proc(noc)}). Godziny stref sprawdź w taryfie operatora – różnią się między firmami i porami roku.`);
+      }
+      const prog = [500, 1200, 2800].find((g) => kwhRok > g * 0.9 && kwhRok <= g);
+      if (prog) uwagi.push(`Twoje roczne zużycie jest tuż pod progiem ${prog} kWh – powyżej niego opłata mocowa rośnie do ${l2(oplataMocowa(prog + 1))} zł netto miesięcznie.`);
+      if (zazn('pros')) uwagi.push('Rachunek prosumenta w net-billingu pomniejsza depozyt za energię oddaną do sieci – kalkulator liczy prąd pobrany z sieci. Prosumenci płacą wyższą opłatę abonamentową niż pozostali odbiorcy.');
+      uwagi.push('Stawki obowiązują w 2026 r. Taryfy na 2027 r. URE zatwierdza w drugiej połowie grudnia – opłata mocowa się nie zmienia, opłata OZE spada do 6,40 zł/MWh, a kogeneracyjna rośnie do 3,41 zł/MWh.');
+      tab = true;
+      $('pr-tab-sum').textContent = 'Z czego składa się rachunek';
+      const poz: [string, number][] = [
+        ['Energia', r.energia], ['Akcyza', r.akcyza], ['Abonament sprzedawcy', r.abonament], ['Dystrybucja zmienna', r.zmienna],
+        ['Jakościowa, OZE, kogeneracyjna', r.zaKwh], ['Dystrybucja stała', r.stala], ['Opłata mocowa', r.mocowa],
+      ];
+      head.innerHTML = '<th>Składnik</th><th>Netto</th><th>Brutto</th><th>Udział</th>';
+      body.innerHTML = poz.map(([n, v]) => `<tr><td>${n}</td><td>${zl(v)}</td><td>${zl(v * 1.23)}</td><td>${r.netto > 0 ? l2((v / r.netto) * 100, 1) : 0}%</td></tr>`).join('')
+        + `<tr class="aktywny"><td>Razem</td><td>${zl(r.netto)}</td><td>${zl(r.brutto)}</td><td>100%</td></tr>`;
+      stopka = `policzalnia.pl · ${o.nazwa} · ${NAZWY[taryfa]}`;
+    } else if (tryb === 'taryfy') {
+      const kwhRok = liczba(val('kwh2'));
+      const p = porownajTaryfy(osd, kwhRok, noc, zazn('trzy'), zazn('pros'));
+      p.forEach((x) => wiersze.push([`${x.taryfa} – rocznie`, zl(x.r.brutto)]));
+      const naj = p.reduce((a, b) => (b.r.brutto < a.r.brutto ? b : a));
+      const g11 = p[0].r.brutto;
+      if (naj.taryfa !== 'G11') wiersze.push([`Oszczędność ${naj.taryfa} względem G11`, `${zl(g11 - naj.r.brutto)} rocznie`]);
+      (['G12', 'G12w'] as const).forEach((t) => {
+        const pr = progOplacalnosci(osd, t, kwhRok, zazn('trzy'));
+        wiersze.push([`${t} opłaca się od`, pr === null ? 'nigdy' : pr === 0 ? 'zawsze' : `${proc(pr)} zużycia w tańszej strefie`]);
+      });
+      glowna = naj.r.brutto; glowny = `Najtaniej – ${naj.taryfa}`;
+      uwagi.push('W G12w tańsza strefa obejmuje też całe weekendy, więc udział tańszego prądu jest zwykle wyższy niż w G12 – jeśli w tygodniu dużo zużywasz wieczorem w domu, policz obie taryfy przy różnych udziałach.');
+      uwagi.push('Taryfę u operatora możesz zmienić raz na 12 miesięcy. Najwięcej zyskują domy, które grzeją wodę lub dom w nocy, ładują auto elektryczne albo mają pompę ciepła.');
+      tab = true;
+      $('pr-tab-sum').textContent = 'Roczny rachunek przy różnym udziale tańszej strefy';
+      head.innerHTML = '<th>Tańsza strefa</th><th>G11</th><th>G12</th><th>G12w</th>';
+      body.innerHTML = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7].map((u) => {
+        const q = porownajTaryfy(osd, kwhRok, u, zazn('trzy'), zazn('pros'));
+        return `<tr${Math.abs(u - noc) < 0.05 ? ' class="aktywny"' : ''}><td>${proc(u)}</td>${q.map((x) => `<td>${zl(x.r.brutto)}</td>`).join('')}</tr>`;
+      }).join('');
+      stopka = `policzalnia.pl · ${o.nazwa} · ${l2(kwhRok, 0)} kWh rocznie`;
+    } else if (tryb === 'urzadzenia') {
+      const { lista, bledy } = parsujUrzadzenia(($('pr-lista') as HTMLTextAreaElement).value);
+      const krancowy = rachunek({ kwh: 1, miesiace: 0, noc: nocT, stawki: st }).krancowy;
+      const poz = lista.map((u) => ({ u, z: zuzycieUrzadzenia(u) }));
+      const rok = poz.reduce((s, p) => s + p.z.rok, 0);
+      wiersze.push(['Zużycie dziennie', `${l2(rok / 365, 2)} kWh`], ['Zużycie miesięcznie', `${l2(rok / 12, 0)} kWh`], ['Zużycie rocznie', `${l2(rok, 0)} kWh`],
+        ['Cena 1 kWh (energia, dystrybucja zmienna, VAT)', zl(krancowy)], ['Koszt miesięcznie', zl((rok / 12) * krancowy)]);
+      glowna = rok * krancowy; glowny = 'Koszt prądu rocznie';
+      if (bledy.length) uwagi.push(`Pominięto linie: ${bledy.join(', ')}. Każda linia to nazwa, moc w watach i godziny pracy dziennie, np. „czajnik; 2000; 0,25”.`);
+      uwagi.push('Moc znajdziesz na tabliczce znamionowej urządzenia. Lodówka, pralka i zmywarka nie pracują cały czas z pełną mocą – wpisz średni pobór albo zużycie z etykiety energetycznej (kWh na rok podzielone przez 8,76 to średnia moc w watach).');
+      uwagi.push('Koszt nie obejmuje opłat stałych (abonamentu, dystrybucji stałej, opłaty mocowej) – płacisz je niezależnie od zużycia.');
+      tab = poz.length > 0;
+      if (tab) {
+        $('pr-tab-sum').textContent = 'Zużycie i koszt każdego urządzenia';
+        head.innerHTML = '<th>Urządzenie</th><th>kWh/mies.</th><th>Miesięcznie</th><th>Rocznie</th>';
+        body.innerHTML = poz.sort((a, b) => b.z.rok - a.z.rok).map((p) => `<tr><td>${p.u.nazwa.replace(/[<>&"]/g, '')}</td><td>${l2(p.z.miesiac, 1)}</td><td>${zl(p.z.miesiac * krancowy)}</td><td>${zl(p.z.rok * krancowy)}</td></tr>`).join('');
+      }
+      stopka = `policzalnia.pl · ${lista.length} urządzeń · ${zl(krancowy)}/kWh`;
+    } else {
+      const m2 = liczba(val('m2')), wsk = liczba(val('dom')), cwu = liczba(val('cwu')), scop = liczba(val('scop'));
+      const cieplo = m2 * wsk + cwu;
+      const w = pompaCiepla({ cieplo, scop, bazaKwh: liczba(val('baza')), noc: nocT, stawki: st });
+      wiersze.push(['Ciepło na ogrzewanie i wodę', `${l2(cieplo, 0)} kWh rocznie`], ['Prąd zużyty przez pompę', `${l2(w.prad, 0)} kWh rocznie`],
+        ['Rachunek bez pompy', `${zl(w.bez.brutto)} rocznie`], ['Rachunek z pompą', `${zl(w.z.brutto)} rocznie`],
+        ['Średnio miesięcznie za pompę', zl(w.koszt / 12)], ['Koszt 1 kWh ciepła', zl(w.zaKwhCiepla)]);
+      glowna = w.koszt; glowny = 'Pompa ciepła – koszt rocznie';
+      if (w.z.mocowaMies > w.bez.mocowaMies) uwagi.push(`Z pompą roczne zużycie przekroczy próg opłaty mocowej – zamiast ${l2(w.bez.mocowaMies)} zł zapłacisz ${l2(w.z.mocowaMies)} zł netto miesięcznie. Kalkulator to uwzględnia.`);
+      uwagi.push('Zapotrzebowanie na ciepło to wartość orientacyjna – dokładniejszą znajdziesz w projekcie albo w świadectwie charakterystyki energetycznej (wskaźnik EU). SCOP podaje producent pompy dla Twojej strefy klimatycznej i temperatury zasilania – przy grzejnikach jest niższy niż przy podłogówce.');
+      uwagi.push('Pompa zużywa większość prądu od listopada do marca, więc zimowe rachunki będą kilka razy wyższe niż letnie. Jeśli pompa grzeje głównie w nocy, policz koszt w taryfie G12.');
+      stopka = `policzalnia.pl · ${l2(m2, 0)} m² · SCOP ${l2(scop, 1)}`;
+    }
+
+    $('pr-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    $('pr-suma-et').textContent = glowny;
+    const el = $('pr-wynik'); el.dataset.glowny = glowny;
+    ustawKwote(el, glowna);
+    $('pr-stopka').textContent = stopka;
+    const ul = $('pr-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    pokaz('pr-tab-box', tab);
+  };
+  podlaczKalkulator(form, liczPrad);
+  // link z wybranym operatorem lub taryfą, ale bez stawek – podstaw stawki z taryf
+  const q = new URLSearchParams(location.search);
+  if (['osd', 'taryfa', 'trzy', 'pros'].some((k) => q.has(k)) && !q.has('ed')) { podstaw(); liczPrad(); }
+  $('pr-lista').addEventListener('input', liczPrad);
+</script>
