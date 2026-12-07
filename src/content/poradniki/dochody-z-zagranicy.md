@@ -157,7 +157,7 @@ Kolejność jest taka sama dla każdego państwa i metody:
 
 1. **Przychód brutto w walucie.** Nie kwota na rękę.
 2. **Odejmij 30% diety** za każdy dzień pobytu, w którym trwało zatrudnienie – także za soboty, niedziele, święta i urlop (art. 21 ust. 1 pkt 20).
-3. **Przelicz na złote** po średnim kursie NBP z ostatniego dnia roboczego przed dniem uzyskania przychodu – osobno dla każdej wypłaty (art. 11a).
+3. **Przelicz na złote** po średnim kursie NBP z ostatniego dnia roboczego przed dniem uzyskania przychodu – osobno dla każdej wypłaty (art. 11a). Kursy z właściwych dni pobierze [kalkulator kursów walut NBP](/firma/kursy-walut-nbp/).
 4. **Odejmij koszty** – 250 zł miesięcznie, a przy dojazdach z innej miejscowości 300 zł.
 5. **Odejmij składki społeczne** – także zagraniczne obowiązkowe z państw UE, EOG i Szwajcarii (art. 26 ust. 1 pkt 2a). Składek zdrowotnych nie odejmuje się.
 

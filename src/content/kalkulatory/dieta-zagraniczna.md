@@ -25,6 +25,7 @@ faq:
   - pytanie: Czy przedsiębiorca może rozliczyć dietę zagraniczną w kosztach?
     odpowiedz: Tak. Przedsiębiorca na własnej działalności może zaliczyć do kosztów diety za własne podróże służbowe do wysokości stawek z rozporządzenia – nadwyżka nie jest kosztem (art. 23 ust. 1 pkt 52 ustawy o PIT). Podróż musi mieć związek z prowadzoną działalnością.
 powiazane:
+  - kursy-walut-nbp
   - delegacja
   - kilometrowka
   - dni-robocze

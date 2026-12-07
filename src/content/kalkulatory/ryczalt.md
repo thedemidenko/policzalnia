@@ -25,6 +25,7 @@ faq:
   - pytanie: Do kiedy można przejść na ryczałt?
     odpowiedz: Zmianę formy opodatkowania zgłaszasz do 20. dnia miesiąca po miesiącu, w którym osiągniesz pierwszy przychód w roku (albo do końca roku, jeśli pierwszy przychód jest w grudniu) – w CEIDG lub w urzędzie skarbowym. Ryczałt możesz wybrać, jeśli przychód w poprzednim roku nie przekroczył 2 000 000 euro.
 powiazane:
+  - kursy-walut-nbp
   - skladka-zdrowotna
   - kalkulator-b2b
   - skladki-zus

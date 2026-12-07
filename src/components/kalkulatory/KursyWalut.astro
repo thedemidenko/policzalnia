@@ -1,0 +1,337 @@
+---
+const dzis = new Date().toISOString().slice(0, 10);
+const A = [['EUR', 'euro'], ['USD', 'dolar amerykański'], ['GBP', 'funt szterling'], ['CHF', 'frank szwajcarski'], ['CZK', 'korona czeska'], ['NOK', 'korona norweska'], ['SEK', 'korona szwedzka'], ['DKK', 'korona duńska'], ['UAH', 'hrywna'], ['HUF', 'forint'], ['JPY', 'jen'], ['CAD', 'dolar kanadyjski'], ['AUD', 'dolar australijski'], ['TRY', 'lira turecka'], ['CNY', 'yuan renminbi']];
+---
+<form id="k-wal" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co policzyć</legend>
+    <label><input type="radio" name="tryb" value="przelicz" checked /><span>przelicz kwotę</span></label>
+    <label><input type="radio" name="tryb" value="roznice" /><span>różnice kursowe</span></label>
+    <label><input type="radio" name="tryb" value="lista" /><span>lista transakcji</span></label>
+    <label><input type="radio" name="tryb" value="tabela" /><span>tabela kursów</span></label>
+  </fieldset>
+
+  <div class="pole-para" data-t="przelicz roznice lista">
+    <div class="pole">
+      <label for="kw-waluta" id="kw-waluta-et">Waluta</label>
+      <select id="kw-waluta" name="waluta">{A.map(([k, n]) => <option value={k} selected={k === 'EUR'}>{k} – {n}</option>)}</select>
+    </div>
+    <div class="pole" data-t="przelicz lista">
+      <label for="kw-cel">Kurs</label>
+      <select id="kw-cel" name="cel">
+        <option value="poprzedni" selected>do podatków – z dnia roboczego przed datą</option>
+        <option value="z-dnia">ogłoszony w wybranym dniu</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="pole-para" data-t="przelicz">
+    <div class="pole">
+      <label for="kw-kwota" id="kw-kwota-et">Kwota w walucie</label>
+      <div class="kwota" data-jedn="" id="kw-kwota-box"><input id="kw-kwota" name="kwota" type="text" inputmode="decimal" value="1000" /></div>
+    </div>
+    <div class="pole">
+      <label for="kw-kier">Kierunek</label>
+      <select id="kw-kier" name="kier"><option value="na-pln" selected>waluta → złote</option><option value="z-pln">złote → waluta</option></select>
+    </div>
+  </div>
+  <div class="pole" data-t="przelicz tabela">
+    <label for="kw-data" id="kw-data-et">Data faktury, przychodu lub kosztu</label>
+    <input id="kw-data" name="data" type="date" value={dzis} max={dzis} min="2002-01-02" />
+  </div>
+
+  <div data-t="roznice">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="kw-typ">Faktura</label>
+        <select id="kw-typ" name="typ"><option value="przychod" selected>sprzedażowa (przychód)</option><option value="koszt">zakupowa (koszt)</option></select>
+      </div>
+      <div class="pole">
+        <label for="kw-fk">Kwota faktury w walucie</label>
+        <div class="kwota" data-jedn=""><input id="kw-fk" name="fk" type="text" inputmode="decimal" value="1000" /></div>
+      </div>
+    </div>
+    <div class="pole">
+      <label for="kw-fd" id="kw-fd-et">Data przychodu</label>
+      <input id="kw-fd" name="fd" type="date" max={dzis} min="2002-01-02" />
+      <small id="kw-fd-pod"></small>
+    </div>
+    {[1, 2, 3].map((i) => (
+      <fieldset class="wplata-wiersz" data-wplata={i} style={i > 1 ? 'display:none' : ''}>
+        <legend>{i === 1 ? 'Zapłata' : `Zapłata ${i}`}</legend>
+        <div class="pole-para">
+          <div class="pole">
+            <label for={`kw-p${i}k`}>Kwota w walucie</label>
+            <div class="kwota" data-jedn=""><input id={`kw-p${i}k`} name={`p${i}k`} type="text" inputmode="decimal" value={i === 1 ? '1000' : ''} placeholder={i === 1 ? '' : 'reszta'} /></div>
+          </div>
+          <div class="pole">
+            <label for={`kw-p${i}d`}>Data zapłaty</label>
+            <input id={`kw-p${i}d`} name={`p${i}d`} type="date" max={dzis} min="2002-01-02" />
+          </div>
+        </div>
+        <div class="pole">
+          <label for={`kw-p${i}r`}>Kurs banku przy wymianie (puste = wpłata na rachunek walutowy, kurs NBP)</label>
+          <div class="kwota" data-jedn="zł"><input id={`kw-p${i}r`} name={`p${i}r`} type="text" inputmode="decimal" placeholder="kurs NBP z dnia przed zapłatą" /></div>
+        </div>
+      </fieldset>
+    ))}
+    <button type="button" class="przycisk maly" id="kw-dodaj">+ kolejna zapłata (płatność częściowa)</button>
+  </div>
+
+  <div data-t="lista">
+    <div class="pole">
+      <label for="kw-lista">Transakcje – każda w osobnej linii: data, kwota, opcjonalnie waluta i opis</label>
+      <textarea id="kw-lista" name="lista" rows="7" spellcheck="false">2026-03-16;1250,50;USD;zakup akcji
+2026-06-10;84,20;USD;dywidenda
+2026-09-22;1480,00;USD;sprzedaż akcji
+05.11.2026;420;EUR;faktura 11/2026</textarea>
+      <small>Wklej kolumny z arkusza, wyciągu albo raportu brokera. Daty RRRR-MM-DD lub DD.MM.RRRR. Bez kodu waluty liczymy w walucie wybranej wyżej.</small>
+    </div>
+  </div>
+</form>
+
+<div class="paragon-cien" id="kw-paragon"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="kw-dl"></dl>
+  <ul class="uwagi" id="kw-uwagi" hidden></ul>
+  <div class="suma"><span id="kw-suma-et">Kwota w złotych</span><strong id="kw-wynik" data-glowny="Kwota w złotych"></strong></div>
+  <div class="stopka-paragonu" id="kw-stopka">policzalnia.pl · kursy NBP</div>
+</div></div>
+
+<details class="rozbicie" id="kw-tab-box" open style="display:none">
+  <summary id="kw-tab-tyt">Wynik</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead id="kw-thead"></thead>
+    <tbody id="kw-tab"></tbody>
+    <tfoot id="kw-tfoot"></tfoot>
+  </table></div>
+  <button type="button" class="przycisk maly" id="kw-csv" style="display:none">Kopiuj jako CSV</button>
+</details>
+
+<script>
+  import { dodajDni, kawalkiZakresu, odchylenieKursu, parsujListe, ponad5proc, przelicz as naZlote, roznicaKursowa, wybierzNotowanie, zakresDla, type Notowanie } from '../../lib/kursy-walut';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-wal') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as RadioNodeList | HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const API = 'https://api.nbp.pl/api/exchangerates';
+  const dzis = new Date().toISOString().slice(0, 10);
+  const pl = (iso: string) => iso.split('-').reverse().join('.');
+  const fk = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 4, maximumFractionDigits: n < 0.1 ? 6 : 4 });
+  const fw = (n: number, w: string) => `${n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${w}`;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  // ——— waluty: tabela A (codziennie) i B (raz w tygodniu) ———
+  const tabelaWaluty = new Map<string, 'a' | 'b'>();
+  const nazwy = new Map<string, string>();
+  ['EUR', 'USD', 'GBP', 'CHF', 'CZK', 'NOK', 'SEK', 'DKK', 'UAH', 'HUF', 'JPY', 'CAD', 'AUD', 'TRY', 'CNY'].forEach((k) => tabelaWaluty.set(k, 'a'));
+  const getJson = (url: string) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const listaWalut = Promise.all([getJson(`${API}/tables/a/?format=json`), getJson(`${API}/tables/b/?format=json`)]).then(([a, b]) => {
+    const sel = el('waluta') as unknown as HTMLSelectElement;
+    const wybrana = sel.value || new URLSearchParams(location.search).get('waluta') || 'EUR';
+    const grupa = (etykieta: string, rates: { code: string; currency: string }[], t: 'a' | 'b') => {
+      const g = document.createElement('optgroup'); g.label = etykieta;
+      rates.filter((r) => r.code !== 'XDR' || t === 'a').forEach((r) => {
+        tabelaWaluty.set(r.code, t); nazwy.set(r.code, r.currency);
+        const o = document.createElement('option'); o.value = r.code; o.textContent = `${r.code} – ${r.currency}`; g.append(o);
+      });
+      return g;
+    };
+    if (a?.[0]?.rates) {
+      const glowne = ['EUR', 'USD', 'GBP', 'CHF', 'CZK', 'NOK', 'SEK', 'DKK', 'UAH'];
+      const ra = a[0].rates as { code: string; currency: string }[];
+      const pop = glowne.map((k) => ra.find((r) => r.code === k)!).filter(Boolean);
+      const reszta = ra.filter((r) => !glowne.includes(r.code)).sort((x, y) => x.code.localeCompare(y.code));
+      sel.innerHTML = '';
+      sel.append(grupa('Najczęstsze', pop, 'a'), grupa('Tabela A – pozostałe', reszta, 'a'));
+      if (b?.[0]?.rates) sel.append(grupa('Tabela B – kurs raz w tygodniu', [...b[0].rates].sort((x: { code: string }, y: { code: string }) => x.code.localeCompare(y.code)), 'b'));
+      sel.value = tabelaWaluty.has(wybrana) ? wybrana : 'EUR';
+      przelicz();
+    }
+  });
+
+  // ——— pobieranie notowań (z pamięcią podręczną) ———
+  const pamiec = new Map<string, Promise<Notowanie[]>>();
+  const notowania = (tabela: 'a' | 'b' | 'c', kod: string, od: string, doD: string): Promise<Notowanie[]> => {
+    const klucz = `${tabela}|${kod}|${od}|${doD}`;
+    if (!pamiec.has(klucz)) pamiec.set(klucz, Promise.all(kawalkiZakresu(od, doD).map((z) => getJson(`${API}/rates/${tabela}/${kod.toLowerCase()}/${z.od}/${z.do}/?format=json`)))
+      .then((cz) => cz.flatMap((j) => (j?.rates ?? []).map((r: { effectiveDate: string; mid?: number; bid?: number; ask?: number; no: string }) => ({ data: r.effectiveDate, kurs: r.mid ?? 0, nr: r.no, bid: r.bid, ask: r.ask })))));
+    return pamiec.get(klucz)!;
+  };
+  const kursNa = async (kod: string, data: string, tryb: 'poprzedni' | 'z-dnia') => {
+    const t = tabelaWaluty.get(kod) ?? 'a';
+    const z = zakresDla(data > dzis ? dzis : data, t, tryb === 'poprzedni' && data > dzis ? 'z-dnia' : tryb);
+    return wybierzNotowanie(await notowania(t, kod, z.od, z.do), data, tryb);
+  };
+
+  // ——— widoczność ———
+  const pokaz = (x: HTMLElement | string, tak: boolean) => ((typeof x === 'string' ? $(x) : x).style.display = tak ? '' : 'none');
+  let ileWplat = 1;
+  $('kw-dodaj').addEventListener('click', () => { ileWplat = Math.min(3, ileWplat + 1); przelicz(); });
+
+  let licznik = 0;
+  const ustawUwagi = (u: string[]) => { const ul = $('kw-uwagi'); ul.hidden = !u.length; ul.innerHTML = u.map((x) => `<li>${x}</li>`).join(''); };
+  const ustawDl = (w: [string, string][]) => ($('kw-dl').innerHTML = w.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''));
+  const ustawGlowny = (et: string, tekst: string) => {
+    $('kw-suma-et').textContent = et; const g = $('kw-wynik'); g.dataset.glowny = et;
+    g.textContent = tekst; g.dataset.wartosc = tekst;
+  };
+
+  const przelicz = async () => {
+    const nr = ++licznik;
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-t]').forEach((x) => pokaz(x, x.dataset.t!.split(' ').includes(tryb)));
+    form.querySelectorAll<HTMLElement>('[data-wplata]').forEach((x) => { const i = Number(x.dataset.wplata); if (i > 1 && (val(`p${i}k`) || '').trim()) ileWplat = Math.max(ileWplat, i); pokaz(x, i <= ileWplat); });
+    pokaz('kw-dodaj', ileWplat < 3);
+    pokaz('kw-paragon', tryb === 'przelicz' || tryb === 'roznice' || tryb === 'lista');
+    pokaz('kw-tab-box', tryb === 'lista' || tryb === 'tabela');
+    pokaz('kw-csv', tryb === 'lista');
+    $('kw-data-et').textContent = tryb === 'tabela' ? 'Tabela kursów z dnia' : 'Data faktury, przychodu lub kosztu';
+
+    const kod = val('waluta'), cel = val('cel') as 'poprzedni' | 'z-dnia';
+    const nazwa = nazwy.get(kod) ?? kod;
+    const typ = val('typ');
+    $('kw-fd-et').textContent = typ === 'przychod' ? 'Data przychodu (wykonania usługi, wydania towaru, najpóźniej faktury)' : 'Data poniesienia kosztu (KPiR – data wystawienia faktury)';
+    const kier = val('kier');
+    $('kw-kwota-et').textContent = kier === 'na-pln' ? `Kwota w ${kod}` : 'Kwota w złotych';
+    $('kw-kwota-box').dataset.jedn = kier === 'na-pln' ? kod : 'zł';
+    form.querySelectorAll<HTMLElement>('[data-t="roznice"] .kwota[data-jedn=""]').forEach((x) => (x.dataset.jedn = kod));
+
+    if (tryb === 'przelicz') {
+      const data = val('data') || dzis, kwota = liczba(val('kwota'));
+      ustawDl([['Pobieram kurs z NBP…', '']]);
+      const n = await kursNa(kod, data, cel);
+      const c = tabelaWaluty.get(kod) === 'a' ? wybierzNotowanie(await notowania('c', kod, zakresDla(data, 'c', cel).od, zakresDla(data, 'c', cel).do), data, cel) as (Notowanie & { bid?: number; ask?: number }) | null : null;
+      if (nr !== licznik) return;
+      if (!n) { ustawDl([]); ustawGlowny('Kwota w złotych', '–'); ustawUwagi(['Nie udało się pobrać kursu z NBP (brak połączenia albo data sprzed 2002 r.). Spróbuj ponownie za chwilę.']); return; }
+      const wynik = kier === 'na-pln' ? naZlote(kwota, n.kurs) : Math.round((kwota / n.kurs) * 100) / 100;
+      const w: [string, string][] = [
+        ['Kurs średni NBP', `${fk(n.kurs)} zł`],
+        ['Tabela', `${n.nr ?? ''} z ${pl(n.data)}`],
+      ];
+      if (c?.bid && c.ask) w.push(['Kupno / sprzedaż (tabela C)', `${fk(c.bid)} / ${fk(c.ask)} zł`]);
+      w.push(['Jak policzyć', kier === 'na-pln' ? `${fw(kwota, kod)} × ${fk(n.kurs)}` : `${zl(kwota)} ÷ ${fk(n.kurs)}`]);
+      ustawDl(w);
+      ustawGlowny(kier === 'na-pln' ? 'Kwota w złotych' : `Kwota w ${kod}`, kier === 'na-pln' ? zl(wynik) : fw(wynik, kod));
+      $('kw-stopka').textContent = `policzalnia.pl · ${nazwa} · NBP`;
+      const u: string[] = [];
+      if (cel === 'poprzedni') {
+        u.push(`Kurs z ${pl(n.data)} – ostatni ogłoszony przed ${pl(data)}${dodajDni(data, -1) !== n.data && data <= dzis && tabelaWaluty.get(kod) !== 'b' ? ' (dni wcześniej to weekend, święto albo NBP nie ogłosił tabeli)' : ''}. Tak przelicza się przychody i koszty w PIT i CIT oraz podstawę VAT.`);
+        u.push('Jaką datę wpisać? VAT – dzień powstania obowiązku podatkowego, a gdy faktura została wystawiona wcześniej – dzień jej wystawienia. PIT/CIT – dzień uzyskania przychodu (wykonania usługi, wydania towaru, najpóźniej wystawienia faktury lub zapłaty) albo dzień poniesienia kosztu (przy KPiR – data wystawienia faktury). Akcje i dywidendy z zagranicy – dzień transakcji lub wypłaty.');
+      } else u.push(`Kurs ogłoszony ${pl(n.data)}${n.data !== data ? ` – w dniu ${pl(data)} NBP nie ogłosił tabeli, to ostatnia wcześniejsza` : ''}. Do podatków zwykle potrzebny jest kurs z dnia roboczego PRZED datą zdarzenia – przełącz pole „Kurs”.`);
+      if (tabelaWaluty.get(kod) === 'b') u.push('Ta waluta jest w tabeli B – NBP ogłasza ją raz w tygodniu (w środy). Do podatków przyjmuje się ostatnią tabelę B ogłoszoną przed dniem zdarzenia.');
+      if (data > dzis) u.push('Data z przyszłości – NBP nie ogłosił jeszcze kursu, pokazujemy ostatni dostępny.');
+      ustawUwagi(u);
+      return;
+    }
+
+    if (tryb === 'roznice') {
+      const kwotaF = liczba(val('fk')), fd = val('fd');
+      const wplaty = [1, 2, 3].slice(0, ileWplat).map((i) => ({ kwota: liczba(val(`p${i}k`)), data: val(`p${i}d`), kursBanku: liczba(val(`p${i}r`)) }));
+      if (wplaty.length > 1) { const suma = wplaty.slice(0, -1).reduce((s, p) => s + p.kwota, 0); if (!(el(`p${wplaty.length}k`) as HTMLInputElement).value.trim()) wplaty[wplaty.length - 1].kwota = Math.max(0, kwotaF - suma); }
+      if (!fd || !wplaty[0].data) { ustawDl([]); ustawGlowny('Różnica kursowa', '–'); ustawUwagi(['Wpisz datę przychodu (kosztu) i datę zapłaty.']); return; }
+      ustawDl([['Pobieram kursy z NBP…', '']]);
+      const nF = await kursNa(kod, fd, 'poprzedni');
+      const nW = await Promise.all(wplaty.map((p) => (p.data ? kursNa(kod, p.data, 'poprzedni') : Promise.resolve(null))));
+      if (nr !== licznik) return;
+      if (!nF) { ustawDl([]); ustawGlowny('Różnica kursowa', '–'); ustawUwagi(['Nie udało się pobrać kursu z NBP. Spróbuj ponownie.']); return; }
+      $('kw-fd-pod').textContent = `Kurs NBP z ${pl(nF.data)}: ${fk(nF.kurs)} zł (${nF.nr ?? ''})`;
+      const platnosci = wplaty.map((p, i) => ({ kwota: p.kwota, kurs: p.kursBanku > 0 ? p.kursBanku : nW[i]?.kurs ?? 0 }));
+      const r = roznicaKursowa(typ as 'przychod' | 'koszt', kwotaF, nF.kurs, platnosci);
+      const w: [string, string][] = [[`Faktura ${fw(kwotaF, kod)} × ${fk(nF.kurs)}`, zl(r.wartoscNbp)]];
+      const u: string[] = [];
+      wplaty.forEach((p, i) => {
+        const poz = r.pozycje.find((_, j) => j === i);
+        if (!poz) return;
+        const zrodlo = p.kursBanku > 0 ? 'kurs banku' : `NBP z ${pl(nW[i]?.data ?? '')}`;
+        w.push([`${wplaty.length > 1 ? `Zapłata ${i + 1}: ` : 'Zapłata: '}${fw(p.kwota, kod)} × ${fk(platnosci[i].kurs)} (${zrodlo})`, zl(poz.wartoscZaplaty)]);
+        if (wplaty.length > 1) w.push([`Różnica ${i + 1}`, `${poz.roznica > 0 ? '+' : ''}${zl(poz.roznica)}`]);
+        if (p.kursBanku > 0 && nW[i] && ponad5proc(p.kursBanku, nW[i]!.kurs)) u.push(`Kurs banku przy zapłacie ${i + 1} różni się o ${(odchylenieKursu(p.kursBanku, nW[i]!.kurs) * 100).toLocaleString('pl-PL', { maximumFractionDigits: 1 })}% od kursu średniego NBP (${fk(nW[i]!.kurs)} zł). Przy odchyleniu ponad 5% urząd skarbowy może zażądać wyjaśnienia (art. 24c ust. 5 ustawy o PIT).`);
+        if (p.data && p.data < fd) u.push(`Zapłata ${i + 1} jest wcześniejsza niż data ${typ === 'przychod' ? 'przychodu' : 'kosztu'} – przy zaliczce przychód (koszt) powstaje zwykle w dniu zapłaty i różnica kursowa nie powstaje.`);
+      });
+      if (r.nieoplacone > 0) w.push(['Jeszcze nieopłacone', fw(r.nieoplacone, kod)]);
+      ustawDl(w);
+      const etyk = r.roznica > 0 ? 'Dodatnia różnica kursowa' : r.roznica < 0 ? 'Ujemna różnica kursowa' : 'Różnica kursowa';
+      ustawGlowny(etyk, `${r.roznica > 0 ? '+' : ''}${zl(r.roznica)}`);
+      $('kw-stopka').textContent = 'policzalnia.pl · art. 24c ustawy o PIT';
+      if (r.roznica > 0) u.unshift(`Dodatnią różnicę kursową wpisuje się do przychodów${typ === 'koszt' ? ' (w KPiR – w kolumnie „pozostałe przychody”)' : ''} w dniu zapłaty.`);
+      if (r.roznica < 0) u.unshift('Ujemną różnicę kursową zalicza się do kosztów w dniu zapłaty. Na ryczałcie ujemna różnica zmniejsza przychód (art. 6 ust. 1c ustawy o ryczałcie).');
+      u.push('Gdy zapłata wpływa na rachunek walutowy albo z niego wychodzi, nie ma kursu faktycznego – stosuje się kurs średni NBP z dnia roboczego przed zapłatą (art. 24c ust. 4). Przy wymianie w banku lub kantorze wpisz kurs z potwierdzenia. Różnice kursowe nie wpływają na VAT.');
+      ustawUwagi(u);
+      return;
+    }
+
+    if (tryb === 'lista') {
+      const kody = new Set(tabelaWaluty.keys());
+      const { wiersze, bledy } = parsujListe(val('lista'), kody);
+      $('kw-thead').innerHTML = '<tr><th>Data i opis</th><th>Kwota</th><th>Kurs NBP (z dnia)</th><th>W złotych</th></tr>';
+      $('kw-tab-tyt').textContent = `Przeliczone transakcje (${wiersze.length})`;
+      if (!wiersze.length) { $('kw-tab').innerHTML = ''; $('kw-tfoot').innerHTML = ''; ustawDl([]); ustawGlowny('Razem w złotych', '–'); ustawUwagi(['Wklej transakcje – każdą w osobnej linii, z datą i kwotą.']); return; }
+      ustawDl([['Pobieram kursy z NBP…', '']]);
+      const grupy = new Map<string, string[]>();
+      wiersze.forEach((w) => { const k = w.waluta ?? kod; grupy.set(k, [...(grupy.get(k) ?? []), w.data]); });
+      const dane = new Map<string, Notowanie[]>();
+      await Promise.all([...grupy].map(async ([k, daty]) => {
+        const t = tabelaWaluty.get(k) ?? 'a';
+        const min = daty.reduce((a, b) => (a < b ? a : b)), max = daty.reduce((a, b) => (a > b ? a : b));
+        dane.set(k, await notowania(t, k, zakresDla(min, t, cel).od, cel === 'poprzedni' ? dodajDni(max, -1) : max));
+      }));
+      if (nr !== licznik) return;
+      const sumy = new Map<string, { waluta: number; pln: number; plus: number; minus: number }>();
+      let brak = 0;
+      const csv = ['data;kwota;waluta;kurs;data kursu;tabela;pln;opis'];
+      $('kw-tab').innerHTML = wiersze.map((w) => {
+        const k = w.waluta ?? kod;
+        const n = wybierzNotowanie(dane.get(k) ?? [], w.data, cel);
+        if (!n) { brak++; return `<tr><td>${pl(w.data)}${w.opis ? `<br><small>${esc(w.opis)}</small>` : ''}</td><td>${fw(w.kwota, k)}</td><td colspan="2">brak kursu</td></tr>`; }
+        const pln = naZlote(w.kwota, n.kurs);
+        const s = sumy.get(k) ?? { waluta: 0, pln: 0, plus: 0, minus: 0 };
+        s.waluta += w.kwota; s.pln += pln; if (pln >= 0) s.plus += pln; else s.minus += pln; sumy.set(k, s);
+        csv.push([w.data, String(w.kwota).replace('.', ','), k, String(n.kurs).replace('.', ','), n.data, n.nr ?? '', String(pln).replace('.', ','), `"${w.opis.replace(/"/g, '""')}"`].join(';'));
+        return `<tr><td>${pl(w.data)}${w.opis ? `<br><small>${esc(w.opis)}</small>` : ''}</td><td>${fw(w.kwota, k)}</td><td>${fk(n.kurs)}<br><small>${pl(n.data)}</small></td><td>${zl(pln)}</td></tr>`;
+      }).join('');
+      const razem = [...sumy.values()].reduce((a, s) => a + s.pln, 0);
+      $('kw-tfoot').innerHTML = `<tr><th colspan="3">Razem</th><th>${zl(Math.round(razem * 100) / 100)}</th></tr>`;
+      ($('kw-csv') as HTMLButtonElement).onclick = async () => { await navigator.clipboard?.writeText(csv.join('\n')); $('kw-csv').textContent = '✓ Skopiowano'; setTimeout(() => ($('kw-csv').textContent = 'Kopiuj jako CSV'), 2000); };
+      const w: [string, string][] = [];
+      sumy.forEach((s, k) => {
+        w.push([`Suma ${k} (${fw(s.waluta, k)})`, zl(Math.round(s.pln * 100) / 100)]);
+        if (s.minus < 0 && s.plus > 0) w.push([`  w tym dodatnie / ujemne`, `${zl(Math.round(s.plus * 100) / 100)} / ${zl(Math.round(s.minus * 100) / 100)}`]);
+      });
+      ustawDl(w);
+      ustawGlowny('Razem w złotych', zl(Math.round(razem * 100) / 100));
+      $('kw-stopka').textContent = `policzalnia.pl · ${wiersze.length} transakcji · NBP`;
+      const u: string[] = [];
+      if (bledy.length) u.push(`Pominięte linie (brak daty lub kwoty): ${bledy.join(', ')}.`);
+      if (brak) u.push(`Dla ${brak} transakcji nie udało się pobrać kursu – sprawdź datę i kod waluty.`);
+      if (cel === 'poprzedni') u.push('Każda transakcja przeliczona po kursie średnim NBP z ostatniego dnia roboczego przed jej datą (art. 11a ustawy o PIT). Do PIT-38 przychody ze sprzedaży i koszty zakupu przelicza się osobno – każdą transakcję po kursie z dnia roboczego przed jej datą, a prowizje brokera tak jak koszty.');
+      ustawUwagi(u);
+      return;
+    }
+
+    // tabela kursów z dnia
+    const data = val('data') || dzis;
+    $('kw-thead').innerHTML = '<tr><th>Waluta</th><th>Kod</th><th>Kurs średni</th><th>Zmiana</th></tr>';
+    $('kw-tab-tyt').textContent = 'Pobieram tabelę z NBP…';
+    const j = await getJson(`${API}/tables/a/${dodajDni(data, -14)}/${data}/?format=json`);
+    if (nr !== licznik) return;
+    const tabele = (j ?? []) as { no: string; effectiveDate: string; rates: { currency: string; code: string; mid: number }[] }[];
+    const ost = tabele.at(-1), poprz = tabele.at(-2);
+    if (!ost) { $('kw-tab-tyt').textContent = 'Nie udało się pobrać tabeli NBP'; $('kw-tab').innerHTML = ''; $('kw-tfoot').innerHTML = ''; return; }
+    $('kw-tab-tyt').textContent = `Tabela ${ost.no} z ${pl(ost.effectiveDate)}${ost.effectiveDate !== data ? ` (w dniu ${pl(data)} NBP nie ogłosił tabeli)` : ''}`;
+    $('kw-tab').innerHTML = ost.rates.map((r) => {
+      const p = poprz?.rates.find((x) => x.code === r.code);
+      const zm = p ? (r.mid / p.mid - 1) * 100 : NaN;
+      return `<tr><td>${esc(r.currency)}</td><td>${r.code}</td><td>${fk(r.mid)}</td><td>${Number.isFinite(zm) ? `${zm > 0 ? '+' : ''}${zm.toLocaleString('pl-PL', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}%` : '–'}</td></tr>`;
+    }).join('');
+    $('kw-tfoot').innerHTML = poprz ? `<tr><td colspan="4"><small>Zmiana względem tabeli ${poprz.no} z ${pl(poprz.effectiveDate)}.</small></td></tr>` : '';
+  };
+
+  // domyślne daty w trybie różnic: przychód miesiąc temu, zapłata dziś
+  if (!(el('fd') as HTMLInputElement).value) (el('fd') as HTMLInputElement).value = dodajDni(dzis, -30);
+  if (!(el('p1d') as HTMLInputElement).value) (el('p1d') as HTMLInputElement).value = dzis;
+  podlaczKalkulator(form, () => { void przelicz(); });
+  void listaWalut;
+</script>

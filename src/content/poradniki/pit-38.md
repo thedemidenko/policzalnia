@@ -10,8 +10,8 @@ w_skrocie:
   - "<b>Strata</b> z akcji z ostatnich 5 lat obniża zysk – maksymalnie o 50% straty w jednym roku."
   - "<b>Kryptowaluty</b> rozlicza się osobno: wymiana krypto na krypto nie jest opodatkowana, a nadwyżka kosztów przechodzi na następny rok. Stratą na krypto nie obniżysz zysku z akcji."
   - "<b>Dywidendy z zagranicy</b> – dopłata do 19%, np. 4% przy dywidendach z USA opodatkowanych 15% (formularz W-8BEN)."
-  - "Polski broker przysyła <b>PIT-8C</b> do końca lutego. Przy zagranicznym brokerze przychody i koszty przelicza się po kursie NBP z dnia roboczego przed transakcją."
-kalkulatory: [inwestycje, ike, lokaty]
+  - "Polski broker przysyła <b>PIT-8C</b> do końca lutego. Przy zagranicznym brokerze przychody i koszty przelicza się po kursie NBP z dnia roboczego przed transakcją – całą listę przeliczysz w <a href=\"/firma/kursy-walut-nbp/\">kalkulatorze kursów NBP</a>."
+kalkulatory: [kursy-walut-nbp, inwestycje, ike]
 czytaj_tez: [ike-czy-ikze, obligacje-czy-lokata, jak-rozliczyc-pit]
 okladka: ../../assets/poradniki/pit-38/okladka.jpg
 zdjecia: Freepik

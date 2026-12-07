@@ -114,6 +114,9 @@ mark, .zakresl {
 }
 .kalkulator select { font: 600 1.05rem var(--font); }
 .kalkulator input[type=date], .kalkulator input[type=month], .kalkulator input[type=time] { font-size: 1.05rem; min-height: 52px; padding: 12px 10px; }
+.kalkulator textarea { width: 100%; font: 500 .95rem/1.5 var(--mono); color: var(--tusz); padding: 12px 14px; border: 1.5px solid var(--tusz); border-radius: 10px; background: var(--papier); resize: vertical; }
+.kalkulator .wplata-wiersz { border: 1.5px dashed var(--linia, #c9c2b3); border-radius: 12px; padding: 10px 14px 14px; margin: 0; display: grid; gap: 12px; min-width: 0; }
+.kalkulator .wplata-wiersz legend { font-weight: 650; padding: 0 6px; }
 .pole-para { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 380px) { .pole-para { grid-template-columns: 1fr; } }
 .przelacznik { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; cursor: pointer; }

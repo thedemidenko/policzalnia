@@ -21,6 +21,7 @@ faq:
   - pytanie: Jak legalnie nie płacić podatku Belki?
     odpowiedz: Inwestując przez IKE (bez podatku przy wypłacie po 60. roku życia), IKZE (ryczałt 10% przy wypłacie po 65. roku życia, a wpłaty odlicza się od dochodu) albo – od 2027 r. – przez OKI, gdzie zamiast podatku Belki płaci się podatek od wartości aktywów ponad kwotę zwolnioną (25 000 zł oszczędności, łącznie do 100 000 zł). Podatku Belki nie ma też od obligacji kupionych na IKE.
 powiazane:
+  - kursy-walut-nbp
   - lokaty
   - obligacje
   - ike
