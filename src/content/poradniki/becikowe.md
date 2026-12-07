@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-07
 draft: false
 ---
 
@@ -101,7 +101,7 @@ Wniosek składa się w **urzędzie gminy (miasta)** właściwym dla miejsca zami
 - dokumenty o **dochodach** rodziny (gmina wiele danych pobiera sama, np. z urzędu skarbowego i ZUS),
 - przy samotnym rodzicu – orzeczenie o alimentach albo dokument potwierdzający wyjątek.
 
-**Termin: 12 miesięcy od narodzin** – wniosek złożony później gmina pozostawia bez rozpoznania. Część gmin wypłaca też **własne becikowe** z budżetu miasta – warto zapytać w urzędzie.
+**Termin: 12 miesięcy od narodzin** – wniosek złożony później gmina pozostawia bez rozpoznania. Część gmin wypłaca też **własne becikowe** z budżetu miasta – warto zapytać w urzędzie. Kolejny termin przypada na pierwsze urodziny dziecka – wtedy warto złożyć wniosek o [babciowe z programu Aktywny rodzic](/poradniki/aktywny-rodzic/), bo ZUS nie wyrównuje miesięcy sprzed wniosku.
 
 Becikowe jest **wolne od podatku** (art. 21 ust. 1 pkt 8 ustawy o PIT).
 

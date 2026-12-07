@@ -35,7 +35,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-07
 draft: false
 ---
 
@@ -116,4 +116,4 @@ Warunek aktywności zawodowej nie dotyczy rodzin, w których dziecko jest **obyw
 - **Nienależnie pobrane świadczenie** – np. po wyjeździe dziecka za granicę, przekazaniu go pod opiekę drugiego rodzica czy umieszczeniu w pieczy zastępczej – trzeba zwrócić z odsetkami. Zmiany sytuacji rodziny trzeba zgłaszać w ZUS.
 - **Wywiad i wezwanie** – ZUS może wezwać do wyjaśnień, np. czy rodzina rzeczywiście mieszka w Polsce; bez odpowiedzi w terminie wniosek zostaje bez rozpatrzenia (art. 23).
 
-Na dzieci przysługuje też **ulga w PIT** – do 1112,04 zł rocznie na dziecko, a przy trzecim i kolejnym więcej; ile odliczysz i kiedy urząd zwróci nadwyżkę, wyjaśniamy w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/), a wynik zeznania policzysz w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/). O urlopach po narodzinach dziecka piszemy w poradnikach [urlop ojcowski i rodzicielski](/poradniki/urlop-ojcowski/) oraz [urlop wychowawczy](/poradniki/urlop-wychowawczy/).
+Na dzieci przysługuje też **ulga w PIT** – do 1112,04 zł rocznie na dziecko, a przy trzecim i kolejnym więcej; ile odliczysz i kiedy urząd zwróci nadwyżkę, wyjaśniamy w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/), a wynik zeznania policzysz w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/). O urlopach po narodzinach dziecka piszemy w poradnikach [urlop ojcowski i rodzicielski](/poradniki/urlop-ojcowski/) oraz [urlop wychowawczy](/poradniki/urlop-wychowawczy/). Na dziecko w wieku od 12 do 35 miesięcy można dodatkowo dostać 1500 zł, dopłatę do żłobka albo 500 zł z programu [Aktywny rodzic (babciowe)](/poradniki/aktywny-rodzic/) – 800 plus się z nimi łączy.

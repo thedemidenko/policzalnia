@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-07
 draft: false
 ---
 
@@ -108,7 +108,7 @@ Dodatki dostaje się tylko razem z zasiłkiem rodzinnym (art. 8–15):
 
 Najważniejsze warunki:
 
-- **Urodzenie dziecka** – opieka lekarza lub położnej najpóźniej od 10. tygodnia ciąży; wniosek do pierwszych urodzin dziecka (art. 9, art. 26 ust. 5). To osobne świadczenie od [becikowego](/poradniki/becikowe/) – rodzina w kryterium zasiłku dostanie oba, łącznie 2000 zł.
+- **Urodzenie dziecka** – opieka lekarza lub położnej najpóźniej od 10. tygodnia ciąży; wniosek do pierwszych urodzin dziecka (art. 9, art. 26 ust. 5). To osobne świadczenie od [becikowego](/poradniki/becikowe/) – rodzina w kryterium zasiłku dostanie oba, łącznie 2000 zł. Bez kryterium dochodowego przysługują za to 800 plus i świadczenia z programu [Aktywny rodzic](/poradniki/aktywny-rodzic/) na dziecko w wieku 12–35 miesięcy.
 - **Urlop wychowawczy** – przez 24 miesiące (36 przy wieloraczkach, 72 przy dziecku z orzeczeniem), jeśli przed urlopem przepracowało się co najmniej 6 miesięcy; jeden dodatek bez względu na liczbę dzieci (art. 10). Zasady samego urlopu opisujemy w poradniku [urlop wychowawczy](/poradniki/urlop-wychowawczy/).
 - **Samotne wychowywanie** – tylko gdy alimentów nie zasądzono, bo drugi rodzic nie żyje, ojciec jest nieznany albo sąd oddalił powództwo o alimenty; przy dziecku z orzeczeniem dodatek rośnie o 80 zł (art. 11a). Gdy alimenty są zasądzone, ale nie płacone, pomaga [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/).
 - **Nauka poza miejscem zamieszkania** – przez 10 miesięcy w roku, od września do czerwca (art. 15).

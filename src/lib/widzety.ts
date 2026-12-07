@@ -3353,6 +3353,59 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'aktywny-rodzic': async () => {
+    const { aktywnyRodzic, najlepsze, warunekPracy } = await import('./aktywny-rodzic');
+    return (el) => {
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const typy = `<option value="skladki">etat, zlecenie, firma – pełny ZUS</option><option value="preferencyjne">firma – preferencyjny ZUS lub Mały ZUS Plus</option><option value="ulga-na-start">firma – ulga na start</option><option value="krus">rolnik w KRUS</option><option value="brak">nie pracuje, urlop wychowawczy</option>`;
+      el.innerHTML = `<h3>Które świadczenie „Aktywny rodzic” dostaniesz?</h3>
+        <label>Wiek dziecka (ukończone miesiące)<input type="number" min="0" max="48" step="1" value="13" data-i="w"></label>
+        <label>Rok<select data-i="r"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="z"> Dziecko chodzi do żłobka lub klubu dziecięcego</label>
+        <label data-p="z">Opłata za żłobek bez wyżywienia (zł/mies.)<input type="number" min="0" step="10" value="1300" data-i="o"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="s"> Samodzielnie wychowuję dziecko</label>
+        <label>Pierwszy rodzic<select data-i="ta">${typy}</select></label>
+        <label data-p="pa">Podstawa składek emerytalnych – zwykle pensja brutto (zł)<input type="number" min="0" step="100" value="6000" data-i="pa"></label>
+        <div data-p="b"><label>Drugi rodzic<select data-i="tb">${typy}</select></label>
+        <label data-p="pb">Podstawa składek drugiego rodzica (zł)<input type="number" min="0" step="100" value="4000" data-i="pb"></label></div>
+        <label class="przelacznik"><input type="checkbox" data-i="n"> Orzeczenie o niepełnosprawności ze wskazaniami</label>
+        <label class="przelacznik"><input type="checkbox" data-i="np"> Opieka naprzemienna z wyroku sądu</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      if (new Date().getFullYear() >= 2027) inp('r').value = '2027';
+      const pok = (k: string, v: boolean) => { el.querySelector<HTMLElement>(`[data-p="${k}"]`)!.style.display = v ? '' : 'none'; };
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const zlobek = inp('z').checked, sam = inp('s').checked;
+        const ta = inp('ta').value as 'skladki', tb = inp('tb').value as 'skladki';
+        pok('z', zlobek); pok('b', !sam);
+        pok('pa', ta === 'skladki' || ta === 'preferencyjne'); pok('pb', tb === 'skladki' || tb === 'preferencyjne');
+        const dane = {
+          wiekMies: Math.max(0, Math.floor(+inp('w').value || 0)), zlobek, oplata: +inp('o').value || 0,
+          samodzielnie: sam, niepelnosprawne: inp('n').checked, naprzemienna: inp('np').checked, rok: +inp('r').value,
+          a: { tytul: ta, podstawa: +inp('pa').value || 0 }, b: sam ? undefined : { tytul: tb, podstawa: +inp('pb').value || 0 },
+        };
+        const w = aktywnyRodzic(dane);
+        o('lista').innerHTML = w.map((x) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${x.nazwa}</span><b>${x.przysluguje ? zg(x.kwota) : 'nie'}</b></div>`).join('');
+        const best = najlepsze(w);
+        o('werdykt').textContent = best ? `${best.nazwa}: ${zg(best.kwota)} miesięcznie` : 'Na razie żadne świadczenie nie przysługuje';
+        const praca = w.find((x) => x.kod === 'praca'), zl = w.find((x) => x.kod === 'zlobek');
+        const wp = warunekPracy(dane);
+        const uwagi: string[] = [];
+        if (zl && !zl.przysluguje && zl.powod) uwagi.push(zl.powod);
+        if (praca && !praca.przysluguje && praca.powod) uwagi.push(praca.powod);
+        if (praca?.przysluguje) uwagi.push(`Łączna liczona podstawa ${zg(Math.round(wp.razem))} przy minimalnej ${zg(wp.minimalna)}.`);
+        if (best?.kod === 'zlobek') uwagi.push('Pieniądze trafiają prosto do żłobka, który zmniejsza Twoją opłatę.');
+        if (!best && dane.wiekMies < 12) uwagi.push('Wniosek o 1500 zł lub 500 zł złóż w miesiącu, w którym dziecko kończy 12 miesięcy – ZUS nie wypłaca za miesiące przed wnioskiem.');
+        uwagi.push('Można pobierać tylko jedno z trzech świadczeń na dziecko w danym miesiącu. Nie ma kryterium dochodowego, świadczenie jest wolne od PIT.');
+        o('opis').textContent = uwagi.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/MP/2026/1098/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-07
 draft: false
 ---
 
@@ -108,6 +108,8 @@ Uwaga na składki: jeśli praca w czasie urlopu daje **inny tytuł do ubezpiecze
 - **Ochrona**: od dnia złożenia wniosku o urlop wychowawczy do jego zakończenia pracodawca **nie może wypowiedzieć ani rozwiązać umowy** (art. 186⁸). Przy obniżonym etacie ochrona trwa do powrotu do pełnego wymiaru, najdłużej 12 miesięcy. Wyjątki: upadłość lub likwidacja pracodawcy i rozwiązanie umowy z winy pracownika.
 - **Rezygnacja**: z urlopu można zrezygnować w każdej chwili za zgodą pracodawcy albo po uprzedzeniu go najpóźniej 30 dni przed powrotem.
 - **Powrót**: pracodawca dopuszcza pracownika do pracy na **dotychczasowym stanowisku**, a jeśli to niemożliwe – na równorzędnym, z wynagrodzeniem nie niższym niż przed urlopem (art. 186⁴).
+
+Urlop wychowawczy wpływa też na świadczenia z programu „Aktywny rodzic”. Składki opłacane przez budżet nie liczą się jako aktywność zawodowa, więc rodzina z rodzicem na wychowawczym zwykle traci 1500 zł i dostaje 500 zł – szczegóły w poradniku o [babciowym](/poradniki/aktywny-rodzic/).
 - **Staż pracy**: okres urlopu wychowawczego **wlicza się** do stażu, od którego zależą uprawnienia pracownicze (art. 186⁵).
 - **Urlop wypoczynkowy**: urlop wychowawczy trwający co najmniej miesiąc zmniejsza urlop wypoczynkowy w roku powrotu – wyjaśniamy to w poradniku [urlop czy ekwiwalent](/poradniki/urlop-czy-ekwiwalent/), a liczbę dni policzysz w [kalkulatorze urlopu](/praca/kalkulator-urlopu/).
 

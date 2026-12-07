@@ -43,7 +43,7 @@ zrodla:
     url: https://www.zus.pl/documents/10182/167567/ZUS_ZZA.pdf
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 draft: false
 ---
 
@@ -67,6 +67,8 @@ Po uldze zaczyna się 24 miesiące **preferencyjnego ZUS**, a potem pełny ZUS a
 | pełny ZUS | bez limitu | 1904,66 zł (z FP) | 2497,65 zł |
 
 Kwoty społeczne na preferencyjnym i pełnym ZUS uwzględniają dobrowolną chorobową. Bez niej preferencyjny ZUS to 433,47 zł społecznych. W styczniu 2027 r. minimalna zdrowotna wynosi jeszcze 432,54 zł, a na ryczałcie zdrowotna jest stałą kwotą zależną od przychodu. Wszystkie warianty policzysz w [kalkulatorze składek ZUS](/firma/skladki-zus/).
+
+Ulga na start nie odbiera prawa do 1500 zł z programu „Aktywny rodzic” – ustawa liczy ją tak, jakby przedsiębiorca płacił składki od 30% płacy minimalnej. Drugi rodzic musi wtedy mieć podstawę co najmniej 70% płacy minimalnej – wyjaśniamy to w poradniku o [babciowym](/poradniki/aktywny-rodzic/).
 
 ```wykres
 typ: slupki
