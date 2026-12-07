@@ -45,7 +45,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-30
-updated: 2026-12-03
+updated: 2026-12-07
 draft: false
 ---
 
@@ -136,5 +136,7 @@ Od przychodu z najmu można odliczyć tylko wybrane ulgi (art. 11 ustawy o rycza
 ## Kiedy najem prywatny staje się działalnością gospodarczą?
 
 Według uchwały siedmiu sędziów NSA z 24 maja 2021 r. (II FPS 1/21) to właściciel decyduje, czy wynajmuje w ramach firmy – mieszkania, które nie są związane z działalnością gospodarczą, można wynajmować jako najem prywatny, także kilka. Stawki ryczałtu są w obu przypadkach takie same (8,5% i 12,5%), ale w firmie dochodzą składki ZUS i składka zdrowotna, a próg 100 000 zł liczy się osobno dla firmy i dla najmu prywatnego (art. 12 ust. 14).
+
+Wynajem na doby (pobyty krótsze niż 30 dni) rozlicza się tym samym ryczałtem, ale według ustawy uchwalonej w listopadzie 2026 r. to usługa hotelarska – z wpisem do ewidencji gminy, numerem ID w ofertach i VAT 8% powyżej 240 000 zł. Szczegóły i porównanie opłacalności w poradniku o [najmie krótkoterminowym](/poradniki/najem-krotkoterminowy/).
 
 Najem w firmie może się opłacać, gdy przychody są wysokie, a podatnik chce rozliczać koszty na skali lub podatku liniowym – tyle że wtedy płaci pełne składki ZUS. Porównanie ryczałtu z innymi formami opodatkowania w firmie pokazuje [kalkulator ryczałtu](/firma/ryczalt/). Przy sprzedaży wynajmowanego mieszkania sprawdź, czy minęło 5 lat od jego zakupu – podatek policzysz w [kalkulatorze podatku od sprzedaży mieszkania](/firma/podatek-od-sprzedazy-mieszkania/).

@@ -3520,6 +3520,44 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'najem-krotkoterminowy': async () => {
+    const { najemKrotkoterminowy } = await import('./najem-krotkoterminowy');
+    return (el) => {
+      const zg = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Najem na doby czy na miesiące – co da więcej?</h3>
+        <label>Cena za noc (zł)<input type="number" min="0" step="10" value="250" data-i="c"></label>
+        <label>Obłożenie w roku (%)<input type="number" min="0" max="100" step="5" value="60" data-i="o"></label>
+        <label>Średni pobyt (noce)<input type="number" min="1" step="0.5" value="3" data-i="p"></label>
+        <label>Prowizja platformy (%)<input type="number" min="0" max="40" step="1" value="15" data-i="k"></label>
+        <label>Sprzątanie i pranie za pobyt (zł)<input type="number" min="0" step="10" value="120" data-i="s"></label>
+        <label>Media i internet przy najmie na doby (zł/mies.)<input type="number" min="0" step="50" value="400" data-i="m"></label>
+        <label>Czynsz do wspólnoty (zł/mies.)<input type="number" min="0" step="50" value="700" data-i="a"></label>
+        <label>Czynsz przy najmie długim (zł/mies.)<input type="number" min="0" step="100" value="3000" data-i="d"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="mz"> Mieszkanie małżonków (próg 100 000 zł u każdego)</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +inp(k).value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = najemKrotkoterminowy({ cenaNoc: v('c'), oblozenie: Math.min(100, v('o')) / 100, pobyt: Math.max(1, v('p')), prowizja: v('k') / 100, sprzatanie: v('s'), media: v('m'), czynszAdm: v('a'), czynszDlugi: v('d'), malzonkowie: inp('mz').checked });
+        const wiersze: [string, string][] = [
+          [`Na doby – przychód (${w.noce} nocy)`, zg(w.krotki.przychod)],
+          ['Prowizja, sprzątanie, media, czynsz', '−' + zg(w.krotki.koszty)],
+          ['Ryczałt od najmu', '−' + zg(w.krotki.podatek)],
+          ['Na doby – na czysto rocznie', zg(w.krotki.naCzysto)],
+          ['Na miesiące – na czysto rocznie', zg(w.dlugi.naCzysto)],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.roznica >= 0 ? `Najem na doby daje więcej o ${zg(w.roznica)} rocznie` : `Najem długoterminowy daje więcej o ${zg(-w.roznica)} rocznie`;
+        const prog = Number.isNaN(w.progOplacalnosci) ? '' : ` Przy tym obłożeniu najem na doby wychodzi na plus od ok. ${zg(w.progOplacalnosci)} za noc.`;
+        o('opis').textContent = [...w.uwagi, prog.trim(), 'Bez amortyzacji wyposażenia, przestojów, opłaty miejscowej (pobierana od gości) i własnego czasu na obsługę. Ryczałt liczony od całej ceny płaconej przez gości – prowizji nie odliczysz.'].filter(Boolean).join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

@@ -42,7 +42,7 @@ zrodla:
     url: https://static.nbp.pl/dane/stopy/stopy_procentowe.xml
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-07
 draft: false
 ---
 
@@ -214,6 +214,8 @@ Wstępne dane NBP o cenach transakcyjnych w III kwartale 2026 r.:
 - podatek, gdy sprzedasz [przed upływem 5 lat](/poradniki/sprzedaz-mieszkania-przed-5-latami/) i nie skorzystasz z ulgi.
 
 U najemcy zapomina się o kaucji, prowizji agencji, przeprowadzkach i przerwach między umowami.
+
+Kto kupuje mieszkanie z myślą o wynajmie na doby, musi doliczyć prowizje platform, sprzątanie, media i obowiązkowy wpis do ewidencji gminy. Porównanie z najmem długim pokazuje kalkulator w poradniku o [najmie krótkoterminowym](/poradniki/najem-krotkoterminowy/).
 
 ## Kiedy lepiej wynajmować?
 

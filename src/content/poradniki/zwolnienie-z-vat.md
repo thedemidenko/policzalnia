@@ -35,7 +35,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/896/ogl
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-07
 draft: false
 ---
 
@@ -114,6 +114,7 @@ Kto chce płacić VAT mimo prawa do zwolnienia, **rezygnuje ze zwolnienia** – 
 - **Faktury i KSeF** – zwolniony podatnik nie musi wystawiać faktur, ale na żądanie klienta musi (art. 106b ust. 2–3). Od 1 stycznia 2027 r. faktury dla firm wystawia się w KSeF – więcej w poradniku [KSeF 2027](/poradniki/ksef-2027/).
 - **Kasa fiskalna** – to osobny obowiązek z osobnym limitem: 20 000 zł sprzedaży dla osób prywatnych. Szczegóły w poradniku [kasa fiskalna](/poradniki/kasa-fiskalna/).
 - **Zakup usług z zagranicy** – np. reklam w zagranicznych serwisach – to import usług. Zwolniony podatnik musi wtedy zarejestrować się jako **podatnik VAT-UE** (art. 97 ust. 3) i rozliczyć VAT od tego zakupu.
+- **Najem na doby** – to usługa zakwaterowania ze stawką 8%. Nie korzysta ze zwolnienia dla najmu mieszkaniowego, więc po przekroczeniu limitu trzeba doliczać VAT do noclegów – więcej w poradniku o [najmie krótkoterminowym](/poradniki/najem-krotkoterminowy/).
 - **Podatek dochodowy** – zwolnienie z VAT nie ma związku z PIT. Przy niskich kosztach często opłaca się [ryczałt](/firma/ryczalt/); porównanie form opodatkowania znajdziesz w poradniku [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
 
 Po utracie zwolnienia przydadzą się [terminy JPK i VAT na 2027 rok](/terminarz/vat/).

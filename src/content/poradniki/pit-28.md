@@ -60,7 +60,7 @@ Osoba, która w 2026 r. miała przychody opodatkowane **ryczałtem od przychodó
 - ze spółki cywilnej lub jawnej osób fizycznych,
 - z najmu prywatnego – ten wariant opisuje osobny poradnik [ryczałt od najmu](/poradniki/ryczalt-od-najmu/).
 
-Firma i najem prywatny trafiają do **jednego PIT-28**, choć w różnych częściach. Działalność na skali rozlicza się w PIT-36, a na liniowym w PIT-36L – zasady zebraliśmy w tekście [PIT-36 i PIT-36L](/poradniki/pit-36/).
+Firma i najem prywatny trafiają do **jednego PIT-28**, choć w różnych częściach. Działalność na skali rozlicza się w PIT-36, a na liniowym w PIT-36L – zasady zebraliśmy w tekście [PIT-36 i PIT-36L](/poradniki/pit-36/). Tak samo rozlicza się wynajem mieszkania na doby – nowe obowiązki (wpis do ewidencji gminy, numer w ofercie) opisujemy w poradniku o [najmie krótkoterminowym](/poradniki/najem-krotkoterminowy/).
 
 PIT-28 składa się też za firmę zawieszoną lub bez przychodów, jeśli ryczałt pozostał formą opodatkowania.
 
