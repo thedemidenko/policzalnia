@@ -39,7 +39,7 @@ zrodla:
     url: https://www.gov.pl/web/finanse/15--podatku-dla-opp--jak-przekazac-srodki
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-07
 draft: false
 ---
 
@@ -114,4 +114,4 @@ Przy kilku zeznaniach (np. PIT-37 i PIT-38) w każdym można wskazać organizacj
 
 Urząd **nie przekaże** pieniędzy, gdy organizacja wypadła z wykazu OPP, nie podała numeru rachunku albo numer KRS w zeznaniu jest błędny (ust. 6). Dlatego warto przepisać KRS z wykazu i sprawdzić go dwa razy.
 
-Zamiast 1,5% albo obok niego organizację można wesprzeć darowizną i odliczyć ją od dochodu – do 6% dochodu. Wszystkie odliczenia w PIT zebraliśmy w poradniku [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).
+Zamiast 1,5% albo obok niego organizację można wesprzeć [darowizną i odliczyć ją od dochodu](/poradniki/darowizny-w-pit/) – do 6% dochodu. Wszystkie odliczenia w PIT zebraliśmy w poradniku [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).

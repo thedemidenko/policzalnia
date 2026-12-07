@@ -101,7 +101,7 @@ Odliczyć można darowizny na (art. 26 ust. 1 pkt 9 ustawy o PIT):
 - krwiodawstwo – honorowi dawcy krwi odliczają wartość oddanej krwi wyliczoną według stawki ustalonej przez ministra zdrowia,
 - kształcenie zawodowe – przekazane publicznym szkołom zawodowym, placówkom i centrom kształcenia zawodowego.
 
-Łącznie darowizny nie mogą przekroczyć **6% dochodu**. Przy dochodzie 80 000 zł to 4800 zł. Darowiznę pieniężną trzeba przelać na rachunek obdarowanego – liczy się dowód przelewu. Gotówka wrzucona do puszki nie daje ulgi.
+Łącznie darowizny nie mogą przekroczyć **6% dochodu**. Przy dochodzie 80 000 zł to 4800 zł. Darowiznę pieniężną trzeba przelać na rachunek obdarowanego – liczy się dowód przelewu. Gotówka wrzucona do puszki nie daje ulgi. Limit, wartość litra krwi w 2026 i 2027 r. i wpis w PIT/O wyjaśniamy w poradniku o [odliczeniu darowizn](/poradniki/darowizny-w-pit/).
 
 Trzy pułapki:
 

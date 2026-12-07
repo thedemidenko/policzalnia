@@ -3473,6 +3473,53 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'darowizny': async () => {
+    const { darowizny } = await import('./darowizny');
+    return (el) => {
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile odliczysz za darowizny w PIT?</h3>
+        <label>Rok darowizn<select data-i="rok"><option value="2026">2026 (PIT składany w 2027 r.)</option><option value="2027">2027 (krew liczona podwójnie)</option></select></label>
+        <label>Forma opodatkowania<select data-i="f"><option value="skala">skala podatkowa (PIT-37, PIT-36)</option><option value="ryczalt">ryczałt (PIT-28)</option><option value="liniowy">podatek liniowy (PIT-36L)</option></select></label>
+        <label><span data-o="etd">Dochód po odjęciu składek ZUS (zł)</span><input type="number" min="0" step="1000" value="70000" data-i="d"></label>
+        <label data-p="r">Stawka ryczałtu (%)<input type="number" min="2" max="17" step="0.5" value="8.5" data-i="r"></label>
+        <label data-p="n">Organizacje pożytku publicznego (zł)<input type="number" min="0" step="10" value="600" data-i="opp"></label>
+        <label data-p="n">Cele kultu religijnego (zł)<input type="number" min="0" step="10" value="0" data-i="kult"></label>
+        <label data-p="n">Oddana krew lub osocze (litry)<input type="number" min="0" step="0.05" value="1.8" data-i="krew"></label>
+        <label data-p="n">Kościelna działalność charytatywna (zł)<input type="number" min="0" step="10" value="0" data-i="kosc"></label>
+        <label data-p="s">Publiczne szkoły zawodowe (zł)<input type="number" min="0" step="100" value="0" data-i="szk"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pokaz = (p: string, v: boolean) => el.querySelectorAll<HTMLElement>(`[data-p="${p}"]`).forEach((e) => (e.style.display = v ? '' : 'none'));
+      const licz = () => {
+        const forma = inp('f').value as 'skala' | 'ryczalt' | 'liniowy';
+        pokaz('r', forma === 'ryczalt');
+        pokaz('n', forma !== 'liniowy');
+        pokaz('s', forma === 'liniowy');
+        o('etd').textContent = forma === 'ryczalt' ? 'Przychód w roku (zł)' : 'Dochód po odjęciu składek ZUS (zł)';
+        const v = (k: string) => Math.max(0, +inp(k).value || 0);
+        const lin = forma === 'liniowy';
+        const w = darowizny({
+          rok: inp('rok').value === '2027' ? 2027 : 2026, forma, dochod: v('d'), stawkaRyczaltu: v('r') / 100,
+          opp: lin ? 0 : v('opp'), kult: lin ? 0 : v('kult'), krewLitry: lin ? 0 : v('krew'), koscielne: lin ? 0 : v('kosc'), szkoly: lin ? v('szk') : 0,
+        });
+        const wiersze: [string, string][] = [
+          ['Limit 6%', zg(w.limit)],
+          ...(w.krew ? [['Krew – wartość darowizny', zg(w.krew)] as [string, string]] : []),
+          ['Odliczysz w limicie', zg(w.odliczoneLimitowane)],
+          ...(w.koscielne ? [['Kościelne bez limitu', zg(w.koscielne)] as [string, string]] : []),
+          ...(w.przepada ? [['Przepada ponad limit', zg(w.przepada)] as [string, string]] : []),
+        ];
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.odliczenie > 0 ? `Odliczenie ${zg(w.odliczenie)} – mniej podatku o ${zg(w.oszczednosc)}` : 'Nie ma czego odliczyć';
+        o('opis').textContent = [...w.uwagi, 'Potrzebny dowód przelewu na konto obdarowanego (przy krwi – zaświadczenie z centrum krwiodawstwa). Darowizny wpisujesz w załączniku PIT/O.'].join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

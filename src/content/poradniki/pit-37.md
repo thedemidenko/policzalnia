@@ -201,7 +201,7 @@ Od 15 lutego zeznanie czeka wypełnione na [podatki.gov.pl](https://www.podatki.
 1. **Czy są wszystkie PIT-11** – porównaj przychody w poz. 52 i 62 z otrzymanymi dokumentami.
 2. **Czy koszty nie przekraczają limitu** przy kilku etatach (poz. 53).
 3. **Sposób rozliczenia w poz. 9** – domyślnie jest „indywidualnie”.
-4. **Ulgi w PIT/O** – ulga na dzieci, internet, IKZE, darowizny. Ich listę z limitami zawiera poradnik [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).
+4. **Ulgi w PIT/O** – ulga na dzieci, internet, IKZE, [darowizny](/poradniki/darowizny-w-pit/). Ich listę z limitami zawiera poradnik [ulgi podatkowe za 2026](/poradniki/ulgi-podatkowe/).
 5. **Wynik w poz. 142, 143 i 149** – porównaj go z wyliczeniem z kalkulatora.
 
 ![Para porównuje dokumenty z zeznaniem na laptopie w kuchni](../../assets/poradniki/pit-37/sprawdzanie.jpg)

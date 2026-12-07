@@ -60,7 +60,7 @@ Ulga internetowa to odliczenie wydatków za **korzystanie z internetu** – do *
 
 Ustawa z 22 października 2026 r. (Dz.U. 2026 poz. 1541) **uchyla** ulgę od dochodów uzyskanych od 1 stycznia 2027 r. Jest jeden wyjątek (art. 5 tej ustawy): kto po raz pierwszy odliczy ulgę w zeznaniu **za 2026 r.**, zachowuje prawo do odliczenia w zeznaniu **za 2027 r.** Dla wszystkich innych zeznanie za 2026 r., składane wiosną 2027 r., to ostatnia okazja.
 
-Ta sama ustawa podwaja ulgę dla honorowych krwiodawców (od 2027 r.) – zamiana jest opisana w poradniku o [ulgach podatkowych](/poradniki/ulgi-podatkowe/).
+Ta sama ustawa podwaja ulgę dla honorowych krwiodawców (od 2027 r. 260 zł za litr krwi) – szczegóły w poradniku o [odliczeniu darowizn](/poradniki/darowizny-w-pit/).
 
 ## Kto może odliczyć ulgę internetową za 2026 rok?
 
