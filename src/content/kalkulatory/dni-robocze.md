@@ -26,6 +26,7 @@ faq:
     odpowiedz: 20 dni roboczych i 160 godzin pracy. W lutym nie ma świąt.
 powiazane:
   - kalkulator-urlopu
+  - kalkulator-dat
   - nadgodziny
   - staz-pracy
   - okres-wypowiedzenia

@@ -28,6 +28,7 @@ faq:
     odpowiedz: Nie. Do emerytury ZUS liczy okresy składkowe i nieskładkowe według ustawy o emeryturach i rentach. Staż pracy z Kodeksu pracy decyduje o uprawnieniach pracowniczych, np. urlopie, okresie wypowiedzenia czy dodatku stażowym.
 powiazane:
   - kalkulator-urlopu
+  - kalkulator-dat
   - okres-wypowiedzenia
   - odprawa
   - ekwiwalent-za-urlop

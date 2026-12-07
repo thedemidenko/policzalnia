@@ -1,0 +1,187 @@
+<form id="k-daty" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co chcesz policzyć?</legend>
+    <label><input type="radio" name="tryb" value="miedzy" checked /><span>ile dni między datami</span></label>
+    <label><input type="radio" name="tryb" value="dodaj" /><span>datę za X dni, miesięcy</span></label>
+    <label><input type="radio" name="tryb" value="wiek" /><span>wiek</span></label>
+    <label><input type="radio" name="tryb" value="info" /><span>dzień tygodnia, tydzień</span></label>
+  </fieldset>
+
+  <div class="pole-para" data-tryb="miedzy">
+    <div class="pole"><label for="kd-od">Data początkowa</label><input id="kd-od" name="od" type="date" /></div>
+    <div class="pole"><label for="kd-do">Data końcowa</label><input id="kd-do" name="do" type="date" /></div>
+  </div>
+  <label class="przelacznik" data-tryb="miedzy"><input type="checkbox" name="wlacznie" value="1" /> Licz oba dni – początkowy i końcowy</label>
+
+  <div class="pole" data-tryb="dodaj"><label for="kd-start">Data początkowa (dzień zdarzenia)</label><input id="kd-start" name="start" type="date" /></div>
+  <div class="pole-para" data-tryb="dodaj">
+    <div class="pole">
+      <label for="kd-n">Ile</label>
+      <input id="kd-n" name="n" type="text" inputmode="numeric" value="30" />
+      <small>Liczba ujemna – wstecz.</small>
+    </div>
+    <div class="pole">
+      <label for="kd-j">Jednostka</label>
+      <select id="kd-j" name="j">
+        <option value="dni" selected>dni</option>
+        <option value="tygodnie">tygodnie</option>
+        <option value="miesiace">miesiące</option>
+        <option value="lata">lata</option>
+      </select>
+    </div>
+  </div>
+  <label class="przelacznik" data-tryb="dodaj"><input type="checkbox" name="kc" value="1" checked /> Termin prawny – przesuń z soboty i dnia wolnego (art. 115 KC)</label>
+  <label class="przelacznik" data-tryb="dodaj" id="kd-114"><input type="checkbox" name="r114" value="1" /> Termin nie musi biec bez przerwy – miesiąc to 30 dni, rok to 365 dni (art. 114 KC)</label>
+
+  <div class="pole-para" data-tryb="wiek">
+    <div class="pole"><label for="kd-ur">Data urodzenia</label><input id="kd-ur" name="ur" type="date" /></div>
+    <div class="pole"><label for="kd-na">Wiek na dzień</label><input id="kd-na" name="na" type="date" /></div>
+  </div>
+  <div class="pole" data-tryb="wiek">
+    <label for="kd-lat">Kiedy skończy … lat?</label>
+    <div class="kwota" data-jedn="lat"><input id="kd-lat" name="lat" type="text" inputmode="numeric" value="18" /></div>
+  </div>
+
+  <div class="pole" data-tryb="info"><label for="kd-data">Data</label><input id="kd-data" name="data" type="date" /></div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="kd-dl"></dl>
+  <ul class="uwagi" id="kd-uwagi" hidden></ul>
+  <p class="blad" id="kd-blad" hidden></p>
+  <div class="suma suma-tekst"><span id="kd-suma-et">Dni między datami</span><strong id="kd-wynik" data-glowny="Dni między datami"></strong></div>
+  <div class="stopka-paragonu" id="kd-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import { dodaj, dniMiedzy, oDacie, poprawna, roznica, terminKc, tydzienIso, ukonczenie, wiek, type Jednostka } from '../../lib/daty';
+  import { NAZWY_DNI, dzienTygodnia } from '../../lib/kalendarz';
+  import { liczba } from '../../lib/format';
+  import { odmiana } from '../../lib/vat';
+  import { podlaczKalkulator } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-daty') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pl = (iso: string) => iso.split('-').reverse().join('.');
+  const lokalnie = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const dzis = lokalnie(new Date());
+  const ile = (n: number, f: [string, string, string]) => `${n.toLocaleString('pl-PL')} ${odmiana(Math.abs(n), f)}`;
+  const DNI: [string, string, string] = ['dzień', 'dni', 'dni'];
+  const TYG: [string, string, string] = ['tydzień', 'tygodnie', 'tygodni'];
+  const MIES: [string, string, string] = ['miesiąc', 'miesiące', 'miesięcy'];
+  const LAT: [string, string, string] = ['rok', 'lata', 'lat'];
+  const lmd = (l: number, m: number, d: number) => [l && ile(l, LAT), m && ile(m, MIES), (d || (!l && !m)) && ile(d, DNI)].filter(Boolean).join(', ');
+  const W_DNIU = ['niedzielę', 'poniedziałek', 'wtorek', 'środę', 'czwartek', 'piątek', 'sobotę'];
+  const zDniem = (iso: string) => `${pl(iso)} (${NAZWY_DNI[dzienTygodnia(iso)]})`;
+
+  const ustaw = (n: string, v: string) => { if (!el(n).value) el(n).value = v; };
+  ustaw('od', dzis); ustaw('do', `${dzis.slice(0, 4)}-12-31`); ustaw('start', dzis);
+  ustaw('ur', '1990-05-10'); ustaw('na', dzis); ustaw('data', dzis);
+
+  const liczDaty = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tryb]').forEach((x) => (x.hidden = x.dataset.tryb !== tryb));
+    const wiersze: [string, string][] = [], uwagi: string[] = [];
+    let etykieta = '', glowna = '–', blad = '', stopka = 'policzalnia.pl';
+
+    if (tryb === 'miedzy') {
+      const a = val('od'), b = val('do');
+      etykieta = 'Dni między datami';
+      if (!poprawna(a) || !poprawna(b)) blad = 'Podaj obie daty.';
+      else {
+        const r = roznica(a, b), wl = el('wlacznie').checked;
+        const n = wl ? r.dniWlacznie : r.dni;
+        glowna = ile(n, DNI);
+        if (wl) etykieta = 'Dni z oboma dniami';
+        wiersze.push(['Tygodnie', n < 7 ? '–' : `${ile(Math.floor(n / 7), TYG)}${n % 7 ? ` i ${ile(n % 7, DNI)}` : ''}`]);
+        if (r.pelneMiesiace > 0) wiersze.push(['Lata, miesiące, dni', lmd(r.lata, r.miesiace, r.dniKal)]);
+        if (r.pelneMiesiace >= 12) wiersze.push(['Pełne miesiące', String(r.pelneMiesiace)]);
+        if (!r.bezRoboczych) {
+          wiersze.push(['Dni robocze', String(r.robocze)]);
+          wiersze.push(['Soboty i niedziele', `${r.soboty} + ${r.niedziele}`]);
+          wiersze.push(['Święta', String(r.swieta)]);
+        }
+        wiersze.push(['Godziny', (n * 24).toLocaleString('pl-PL')]);
+        if (b < a) uwagi.push('Data końcowa jest wcześniejsza – pokazujemy odstęp między datami.');
+        uwagi.push(wl
+          ? 'Liczymy dzień początkowy i końcowy – tak liczy się np. długość urlopu czy zwolnienia (od 1 do 5 dnia to 5 dni).'
+          : 'Bez dnia początkowego – jak różnica dat w Excelu i jak terminy w dniach (art. 111 § 2 KC). Zaznacz „licz oba dni”, żeby dodać 1 dzień.');
+        if (!r.bezRoboczych) uwagi.push('Dni robocze, soboty, niedziele i święta – w całym zakresie, z oboma dniami. Święta wg ustawy o dniach wolnych od pracy, z Wigilią od 2025 r.');
+      }
+    } else if (tryb === 'dodaj') {
+      const start = val('start'), n = Math.trunc(liczba(val('n'))), j = val('j') as Jednostka;
+      const kc = el('kc').checked && n > 0, r114 = el('r114').checked && (j === 'miesiace' || j === 'lata');
+      $('kd-114').hidden = !(j === 'miesiace' || j === 'lata');
+      etykieta = n < 0 ? 'Data wcześniej' : 'Data';
+      if (!poprawna(start)) blad = 'Podaj datę początkową.';
+      else {
+        const t = terminKc(start, n, j, !r114);
+        const wynik = kc ? t.koniecRoboczy : t.koniec;
+        glowna = pl(wynik);
+        wiersze.push(['Dzień tygodnia', NAZWY_DNI[dzienTygodnia(wynik)]]);
+        if (kc && t.przesuniety) wiersze.push(['Bez przesunięcia', zDniem(t.koniec)]);
+        wiersze.push(['Dni kalendarzowe', String(Math.abs(dniMiedzy(start, wynik)))]);
+        const ti = tydzienIso(wynik);
+        wiersze.push(['Tydzień roku', `${ti.tydzien} (${ti.rok})`]);
+        if (j === 'dni' && n > 0) uwagi.push('Dzień początkowy nie wlicza się – 1. dzień terminu to dzień następny (art. 111 KC).');
+        if ((j === 'tygodnie' || j === 'miesiace' || j === 'lata') && !r114) uwagi.push(`Termin kończy się w dniu, który nazwą lub datą odpowiada dniowi początkowemu${t.koniecMiesiaca ? '. Takiego dnia w miesiącu nie ma, więc termin kończy się w ostatnim dniu miesiąca' : ''} (art. 112 KC).`);
+        if (r114) uwagi.push(`Art. 114 KC: ${ile(Math.abs(n), j === 'miesiace' ? MIES : LAT)} = ${ile(Math.abs(n) * (j === 'miesiace' ? 30 : 365), DNI)} – stosuje się go, gdy termin nie musi biec w sposób ciągły.`);
+        if (kc && t.przesuniety) uwagi.push(`Koniec wypada w ${W_DNIU[dzienTygodnia(t.koniec)]}${oDacie(t.koniec).swieto ? ` (${oDacie(t.koniec).swieto})` : ''}, więc termin upływa w najbliższy dzień, który nie jest sobotą ani dniem ustawowo wolnym (art. 115 KC).`);
+        if (kc && !t.przesuniety) uwagi.push('Koniec terminu wypada w dzień roboczy – nie trzeba go przesuwać.');
+        if (n < 0) uwagi.push('Przy liczeniu wstecz nie przesuwamy daty z weekendu – art. 115 KC dotyczy końca terminu.');
+        if (!el('kc').checked && n > 0) uwagi.push('Bez przesunięcia z weekendu – zwykłe dodawanie dat. Terminy z ustaw i umów przesuwa art. 115 KC.');
+        stopka = `policzalnia.pl · ${pl(start)} + ${ile(n, j === 'dni' ? DNI : j === 'tygodnie' ? TYG : j === 'miesiace' ? MIES : LAT)}`;
+      }
+    } else if (tryb === 'wiek') {
+      const ur = val('ur'), na = val('na'), lat = Math.trunc(liczba(val('lat')));
+      etykieta = 'Wiek';
+      if (!poprawna(ur) || !poprawna(na)) blad = 'Podaj datę urodzenia i dzień, na który liczymy wiek.';
+      else if (na < ur) blad = 'Dzień, na który liczymy wiek, jest przed datą urodzenia.';
+      else {
+        const w = wiek(ur, na);
+        glowna = ile(w.lata, LAT);
+        wiersze.push(['Dokładnie', lmd(w.lata, w.miesiace, w.dni)]);
+        if (w.lata < 3) wiersze.push(['W miesiącach', `${ile(w.miesiaceZycia, MIES)}${w.dni ? ` i ${ile(w.dni, DNI)}` : ''}`]);
+        wiersze.push(['W tygodniach', `${ile(w.tygodnie, TYG)}${w.dniZycia % 7 ? ` i ${ile(w.dniZycia % 7, DNI)}` : ''}`]);
+        wiersze.push(['W dniach', w.dniZycia.toLocaleString('pl-PL')]);
+        wiersze.push(['Następne urodziny', w.dzisUrodziny ? 'dziś' : `${pl(w.nastepne)}, za ${ile(w.zaIleDni, DNI)}`]);
+        wiersze.push(['Urodzenie – dzień', NAZWY_DNI[dzienTygodnia(ur)]]);
+        if (lat > 0 && lat <= 150) {
+          const u = ukonczenie(ur, lat);
+          wiersze.push([`Ukończenie ${lat} lat`, zDniem(u)]);
+          uwagi.push(u <= na
+            ? `${lat} lat skończone ${pl(u)}${dniMiedzy(u, na) ? ` – ${ile(dniMiedzy(u, na), DNI)} temu` : ' – dziś'}.`
+            : `Do ukończenia ${lat} lat zostało ${ile(dniMiedzy(na, u), DNI)}.`);
+        }
+        uwagi.push('Wiek kończy się z początkiem dnia urodzin (art. 112 KC) – w dniu urodzin ma się już kolejny rok życia, od pierwszej minuty.');
+        if (ur.slice(5) === '02-29') uwagi.push('Przy urodzinach 29 lutego w roku nieprzestępnym kolejny rok życia kończy się 28 lutego – w ostatnim dniu miesiąca (art. 112 KC).');
+      }
+    } else {
+      const d = val('data');
+      etykieta = 'Dzień tygodnia';
+      if (!poprawna(d)) blad = 'Podaj datę.';
+      else {
+        const o = oDacie(d);
+        glowna = NAZWY_DNI[o.dzienTygodnia];
+        wiersze.push(['Tydzień roku (ISO)', o.tydzien.rok === +d.slice(0, 4) ? String(o.tydzien.tydzien) : `${o.tydzien.tydzien} (${o.tydzien.rok} r.)`]);
+        wiersze.push(['Dzień roku', `${o.dzienRoku} z ${o.przestepny ? 366 : 365}`]);
+        wiersze.push(['Do końca roku', ile(o.dniDoKonca, DNI)]);
+        wiersze.push(['Kwartał', ['I', 'II', 'III', 'IV'][o.kwartal - 1]]);
+        wiersze.push(['Święto', o.swieto ?? 'nie']);
+        const od = dniMiedzy(dzis, d);
+        wiersze.push(['Od dziś', od === 0 ? 'dziś' : od > 0 ? `za ${ile(od, DNI)}` : `${ile(-od, DNI)} temu`]);
+        uwagi.push(`Rok ${d.slice(0, 4)} ${o.przestepny ? 'jest' : 'nie jest'} przestępny. Tydzień liczymy wg ISO 8601: od poniedziałku, a 1. tydzień roku to ten, w którym jest pierwszy czwartek stycznia.`);
+        stopka = `policzalnia.pl · ${pl(d)}`;
+      }
+    }
+
+    $('kd-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const ul = $('kd-uwagi'); ul.hidden = !uwagi.length || !!blad; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    const b = $('kd-blad'); b.hidden = !blad; b.textContent = blad;
+    $('kd-suma-et').textContent = etykieta;
+    const g = $('kd-wynik'); g.dataset.glowny = etykieta; delete g.dataset.n;
+    g.textContent = blad ? '–' : glowna; g.dataset.wartosc = g.textContent;
+    $('kd-stopka').textContent = stopka;
+  };
+  podlaczKalkulator(form, liczDaty);
+</script>

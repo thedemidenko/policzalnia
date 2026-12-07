@@ -20,6 +20,7 @@ faq:
     odpowiedz: Roszczenia ze stosunku pracy, w tym zaległa pensja – po 3 latach od wymagalności, bez przesuwania na koniec roku. Zaległy podatek – z końcem roku, w którym minęło 5 lat od końca roku, w którym upłynął termin płatności.
 powiazane:
   - kalkulator-odsetek
+  - kalkulator-dat
   - oplata-sadowa
   - koszty-komornicze
   - odsetki-podatkowe

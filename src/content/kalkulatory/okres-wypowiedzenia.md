@@ -24,6 +24,7 @@ faq:
     odpowiedz: Przy wypowiedzeniu przez pracodawcę 2 dni robocze przy 2-tygodniowym i miesięcznym okresie wypowiedzenia i 3 dni robocze przy 3-miesięcznym – z zachowaniem wynagrodzenia (art. 37 KP). Pracownik, który sam wypowiada umowę, ich nie dostaje.
 powiazane:
   - odprawa
+  - kalkulator-dat
   - zasilek-dla-bezrobotnych
   - umowy-na-czas-okreslony
   - ekwiwalent-za-urlop

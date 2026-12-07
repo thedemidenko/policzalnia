@@ -101,6 +101,7 @@ content:
             - { value: paliwo, label: Koszt paliwa i spalanie }
             - { value: prad, label: Rachunek za prąd }
             - { value: urlopowe, label: Wynagrodzenie urlopowe }
+            - { value: daty, label: Kalkulator dat }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }
