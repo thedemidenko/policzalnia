@@ -25,6 +25,7 @@ faq:
   - pytanie: Jak zaokrąglać VAT?
     odpowiedz: Na fakturze do pełnych groszy – końcówki poniżej pół grosza pomija się, od pół grosza zaokrągla w górę. W deklaracji (JPK_V7) kwoty podatku zaokrągla się już do pełnych złotych.
 powiazane:
+  - marza-i-narzut
   - ryczalt
   - kalkulator-b2b
   - odsetki-podatkowe

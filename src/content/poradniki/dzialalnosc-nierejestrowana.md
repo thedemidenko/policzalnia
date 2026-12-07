@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Podatek</b> – skala 12% i 32% w zeznaniu PIT-36 do 30 kwietnia, bez zaliczek w ciągu roku. Bez innych dochodów do 30 000 zł dochodu podatek wynosi 0 zł."
   - "Po przekroczeniu limitu działalność staje się firmą od dnia przekroczenia – wniosek do <b>CEIDG w ciągu 7 dni</b>."
   - "Od 2027 r. faktury dla firm – tylko w <b>KSeF</b>. Kasa fiskalna – po przekroczeniu 20 000 zł sprzedaży dla osób prywatnych, a w niektórych usługach (np. fryzjerskie, kosmetyczne) od pierwszej sprzedaży."
-kalkulatory: [skladki-zus, kalkulator-b2b, ryczalt]
+kalkulatory: [marza-i-narzut, skladki-zus, ryczalt]
 czytaj_tez: [ksef-2027, z-etatu-na-b2b, ryczalt-czy-liniowy]
 okladka: ../../assets/poradniki/dzialalnosc-nierejestrowana/okladka.jpg
 zdjecia: Freepik

@@ -1,0 +1,160 @@
+<form id="k-mrz" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co znasz</legend>
+    <label><input type="radio" name="tryb" value="cena" checked /><span>koszt i cenę</span></label>
+    <label><input type="radio" name="tryb" value="marza" /><span>koszt i marżę</span></label>
+    <label><input type="radio" name="tryb" value="narzut" /><span>koszt i narzut</span></label>
+    <label><input type="radio" name="tryb" value="koszt" /><span>cenę i marżę</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="mr-vat">Rozliczenie VAT</label>
+      <select id="mr-vat" name="vat">
+        <option value="czynny" selected>czynny podatnik VAT</option>
+        <option value="zwolniony">zwolniony z VAT</option>
+        <option value="marza">VAT marża (używane)</option>
+      </select>
+    </div>
+    <div class="pole" id="mr-stawka-pole">
+      <label for="mr-stawka">Stawka VAT</label>
+      <select id="mr-stawka" name="stawka"><option value="23" selected>23%</option><option value="8">8%</option><option value="5">5%</option><option value="0">0%</option></select>
+    </div>
+  </div>
+  <div class="pole" id="mr-zakup-pole">
+    <label for="mr-zakup" id="mr-zakup-et">Koszt zakupu netto (za sztukę)</label>
+    <div class="kwota" data-jedn="zł"><input id="mr-zakup" name="zakup" type="text" inputmode="decimal" value="100" /></div>
+  </div>
+  <div class="pole-para" id="mr-cena-pole">
+    <div class="pole">
+      <label for="mr-cena" id="mr-cena-et">Cena sprzedaży</label>
+      <div class="kwota" data-jedn="zł"><input id="mr-cena" name="cena" type="text" inputmode="decimal" value="150" /></div>
+    </div>
+    <div class="pole" id="mr-typ-pole">
+      <label for="mr-typ">Cena jest</label>
+      <select id="mr-typ" name="typ"><option value="netto" selected>netto</option><option value="brutto">brutto (z VAT)</option></select>
+    </div>
+  </div>
+  <div class="pole" id="mr-cel-pole">
+    <label for="mr-cel" id="mr-cel-et">Marża</label>
+    <div class="kwota" data-jedn="%"><input id="mr-cel" name="cel" type="text" inputmode="decimal" value="30" /></div>
+  </div>
+  <details class="wplaty">
+    <summary>Koszty sprzedaży i próg rentowności</summary>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="mr-prow">Prowizja platformy (% ceny brutto)</label>
+        <div class="kwota" data-jedn="%"><input id="mr-prow" name="prowizja" type="text" inputmode="decimal" value="0" /></div>
+      </div>
+      <div class="pole">
+        <label for="mr-inne" id="mr-inne-et">Inne koszty na sztukę (netto)</label>
+        <div class="kwota" data-jedn="zł"><input id="mr-inne" name="inne" type="text" inputmode="decimal" value="0" /></div>
+      </div>
+    </div>
+    <div class="pole">
+      <label for="mr-stale">Koszty stałe w miesiącu (czynsz, ZUS, reklama)</label>
+      <div class="kwota" data-jedn="zł"><input id="mr-stale" name="stale" type="text" inputmode="decimal" value="0" /></div>
+    </div>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="mr-dl"></dl>
+  <ul class="uwagi" id="mr-uwagi" hidden></ul>
+  <div class="suma"><span id="mr-suma-et">Marża</span><strong id="mr-wynik" data-glowny="Marża"></strong></div>
+  <div class="stopka-paragonu" id="mr-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="mr-tab-box">
+  <summary>Cena przy różnych marżach</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Marża</th><th>Narzut</th><th id="mr-tab-cena">Cena brutto</th><th>Zysk na sztuce</th></tr></thead>
+    <tbody id="mr-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { cenaDlaMarzy, cenaDlaNarzutu, maksZakup, marzaNaNarzut, progRentownosci, zCeny, type DaneM, type RozliczenieVat, type WynikM } from '../../lib/marza';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-mrz') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (id: string, tak: boolean) => ($(id).style.display = tak ? '' : 'none');
+  const proc = (u: number) => (Number.isFinite(u) ? `${(u * 100).toLocaleString('pl-PL', { maximumFractionDigits: 2 })}%` : '–');
+
+  const przelicz = () => {
+    const tryb = val('tryb'), vat = val('vat') as RozliczenieVat;
+    const stawka = liczba(val('stawka')) / 100, cel = liczba(val('cel')) / 100, stale = liczba(val('stale'));
+    const d: DaneM = { vat, stawka, zakup: liczba(val('zakup')), inne: liczba(val('inne')), prowizja: liczba(val('prowizja')) / 100 };
+    const czynny = vat === 'czynny';
+
+    pokaz('mr-stawka-pole', vat !== 'zwolniony');
+    pokaz('mr-zakup-pole', tryb !== 'koszt');
+    pokaz('mr-cena-pole', tryb === 'cena' || tryb === 'koszt');
+    pokaz('mr-typ-pole', czynny);
+    pokaz('mr-cel-pole', tryb !== 'cena');
+    $('mr-cel-et').textContent = tryb === 'narzut' ? 'Narzut' : 'Marża';
+    $('mr-zakup-et').textContent = vat === 'czynny' ? 'Koszt zakupu netto (za sztukę)' : vat === 'zwolniony' ? 'Koszt zakupu z VAT (za sztukę)' : 'Cena zakupu (np. od osoby prywatnej)';
+    $('mr-cena-et').textContent = czynny ? 'Cena sprzedaży' : 'Cena sprzedaży (płaci klient)';
+    $('mr-inne-et').textContent = czynny || vat === 'marza' ? 'Inne koszty na sztukę (netto)' : 'Inne koszty na sztukę';
+
+    const cenaWpisana = liczba(val('cena'));
+    const cenaBrutto = czynny && val('typ') === 'netto' ? Math.round(cenaWpisana * (1 + stawka) * 100) / 100 : cenaWpisana;
+
+    let w: WynikM | null = null, glowny = '', blad = '', zakupMaks = NaN;
+    const uwagi: string[] = [];
+    if (tryb === 'cena') w = zCeny(d, cenaBrutto);
+    else if (tryb === 'marza') { w = cenaDlaMarzy(d, cel); if (!w) blad = 'Takiej marży nie da się osiągnąć – prowizja i marża razem przekraczają 100% ceny.'; }
+    else if (tryb === 'narzut') { w = cenaDlaNarzutu(d, cel); if (!w) blad = 'Takiego narzutu nie da się osiągnąć przy tej prowizji.'; }
+    else {
+      const maks = maksZakup(d, cenaBrutto, cel);
+      if (Number.isNaN(maks)) blad = 'Przy tej cenie i kosztach sprzedaży nie da się osiągnąć takiej marży nawet przy zerowym koszcie zakupu.';
+      else { zakupMaks = maks; w = zCeny({ ...d, zakup: maks }, cenaBrutto); }
+    }
+
+    const wiersze: [string, string][] = [];
+    const wynik = $('mr-wynik');
+    if (!w) {
+      $('mr-dl').innerHTML = '';
+      wynik.textContent = '–'; wynik.dataset.wartosc = '–'; delete wynik.dataset.n;
+      uwagi.push(blad);
+    } else {
+      if (czynny) wiersze.push(['Cena netto', zl(w.cenaNetto)], [`VAT ${proc(stawka)}`, zl(w.vat)], ['Cena brutto', zl(w.cenaBrutto)]);
+      else if (vat === 'marza') wiersze.push(['Cena sprzedaży', zl(w.cenaBrutto)], ['Marża do VAT (sprzedaż − zakup)', zl(w.marzaVat)], [`VAT ${proc(stawka)} od marży`, zl(w.vat)], ['Przychód bez VAT', zl(w.cenaNetto)]);
+      else wiersze.push(['Cena sprzedaży (bez VAT)', zl(w.cenaBrutto)]);
+      const zakup = tryb === 'koszt' ? zakupMaks : d.zakup;
+      wiersze.push([tryb === 'koszt' ? 'Maksymalny koszt zakupu' : 'Koszt zakupu', zl(zakup)]);
+      if (w.prowizja) wiersze.push(['Prowizja (bez VAT)', zl(w.prowizja)]);
+      if (d.inne) wiersze.push(['Inne koszty', zl(d.inne)]);
+      wiersze.push(['Zysk na sztuce', zl(w.zysk)], ['Marża', proc(w.marza)], ['Narzut', proc(w.narzut)]);
+      const prog = progRentownosci(stale, w.zysk);
+      if (stale > 0) wiersze.push(['Próg rentowności', Number.isFinite(prog) ? `${prog.toLocaleString('pl-PL')} szt. w miesiącu` : 'brak – zysk na sztuce ≤ 0']);
+      if (stale > 0 && Number.isFinite(prog)) wiersze.push(['Sprzedaż w progu (brutto)', zl(prog * w.cenaBrutto)]);
+      $('mr-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+
+      if (tryb === 'cena') { glowny = 'Marża'; wynik.dataset.glowny = glowny; wynik.textContent = proc(w.marza); wynik.dataset.wartosc = proc(w.marza); delete wynik.dataset.n; }
+      else if (tryb === 'koszt') { glowny = 'Maksymalny koszt zakupu'; wynik.dataset.glowny = glowny; ustawKwote(wynik, zakup); }
+      else { glowny = czynny ? 'Cena brutto' : 'Cena sprzedaży'; wynik.dataset.glowny = glowny; ustawKwote(wynik, w.cenaBrutto); }
+      $('mr-suma-et').textContent = glowny;
+      $('mr-stopka').textContent = czynny ? `policzalnia.pl · netto ${zl(w.cenaNetto)}` : 'policzalnia.pl';
+
+      if (w.zysk < 0) uwagi.push('Sprzedajesz poniżej kosztu – każda sztuka przynosi stratę.');
+      if (tryb === 'cena' && Number.isFinite(w.marza)) uwagi.push(`Marża liczy się od ceny sprzedaży, narzut – od kosztu. Ten sam zysk ${zl(w.zysk)} to ${proc(w.marza)} marży i ${proc(w.narzut)} narzutu.`);
+      if (vat === 'marza') uwagi.push('W procedurze marży VAT płaci się tylko od różnicy między ceną sprzedaży a ceną zakupu (VAT „w środku” marży, np. 23/123). Dotyczy towarów używanych kupionych m.in. od osób prywatnych i podatników zwolnionych. Faktura nie pokazuje VAT – ma dopisek „procedura marży – towary używane”. Gdy sprzedaż jest niższa niż zakup, VAT wynosi 0 zł, a stratę na jednej rzeczy nie pomniejsza się marży z innych.');
+      if (vat === 'zwolniony') uwagi.push('Podatnik zwolniony z VAT nie odlicza VAT z faktur zakupowych, dlatego kosztem jest cena zakupu z VAT. Klient płaci cenę bez doliczonego VAT – zwolnienie przysługuje do 240 000 zł sprzedaży w roku.');
+      if (d.prowizja && vat !== 'zwolniony') uwagi.push('Prowizję liczymy od ceny płaconej przez klienta. Przyjmujemy, że zawiera 23% VAT, który czynny podatnik odlicza – kosztem jest kwota bez VAT.');
+    }
+    const ul = $('mr-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+
+    // tabela cen przy różnych marżach
+    const pokazTab = tryb !== 'koszt';
+    pokaz('mr-tab-box', pokazTab);
+    if (pokazTab) {
+      $('mr-tab-cena').textContent = czynny ? 'Cena brutto (netto)' : 'Cena sprzedaży';
+      $('mr-tab').innerHTML = [0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6].map((m) => {
+        const x = cenaDlaMarzy(d, m);
+        if (!x) return `<tr><td>${proc(m)}</td><td>${proc(marzaNaNarzut(m))}</td><td colspan="2">nieosiągalna</td></tr>`;
+        return `<tr><td>${proc(m)}</td><td>${proc(x.narzut)}</td><td>${zl(x.cenaBrutto)}${czynny ? ` (${zl(x.cenaNetto)})` : ''}</td><td>${zl(x.zysk)}</td></tr>`;
+      }).join('');
+    }
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

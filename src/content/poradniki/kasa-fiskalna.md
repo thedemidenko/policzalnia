@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Zawsze z kasą</b>: m.in. fryzjer, kosmetyczka, gastronomia stacjonarna, naprawy i przeglądy aut, lekarze, dentyści, prawnicy, doradcy podatkowi, elektronika, paliwa, alkohol, tytoń."
   - "<b>Bez kasy</b>: usługi, za które cała zapłata wpływa na konto bankowe, a z dokumentów wynika, za co – niezależnie od obrotów."
   - "<b>Ulga</b>: 90% ceny netto kasy, najwyżej <b>700 zł</b> – przy zakupie najpóźniej 6 miesięcy od rozpoczęcia ewidencji. Zwolnienia obowiązują do <b>31 grudnia 2027 r.</b>"
-kalkulatory: [kalkulator-vat, ryczalt, kalkulator-b2b]
+kalkulatory: [kalkulator-vat, marza-i-narzut, ryczalt]
 czytaj_tez: [dzialalnosc-nierejestrowana, ksef-2027, z-etatu-na-b2b]
 okladka: ../../assets/poradniki/kasa-fiskalna/okladka.jpg
 zdjecia: Freepik

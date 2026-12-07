@@ -30,6 +30,7 @@ powiazane:
   - skladki-zus
   - maly-zus-plus
   - kalkulator-vat
+  - marza-i-narzut
   - amortyzacja
 poradniki:
   - ryczalt-czy-liniowy

@@ -11,7 +11,7 @@ w_skrocie:
   - "Po przekroczeniu limitu zwolnienie traci moc <b>od transakcji, którą go przekroczono</b> – VAT nalicza się od całej tej transakcji. Wrócić można najwcześniej po roku od końca roku utraty."
   - "<b>Bez prawa do zwolnienia</b> – bez względu na obroty – są m.in. usługi prawnicze, doradcze, jubilerskie, windykacja, sprzedaż części do aut, wyrobów akcyzowych i sprzedaż online elektroniki czy kosmetyków."
   - "Zwolnienie z VAT nie zwalnia z <b>KSeF</b> od 2027 r. ani z kasy fiskalnej – ta ma osobny limit 20 000 zł."
-kalkulatory: [kalkulator-vat, kalkulator-b2b, ryczalt]
+kalkulatory: [kalkulator-vat, marza-i-narzut, kalkulator-b2b, ryczalt]
 czytaj_tez: [ksef-2027, kasa-fiskalna, z-etatu-na-b2b]
 okladka: ../../assets/poradniki/zwolnienie-z-vat/okladka.jpg
 zdjecia: Freepik
@@ -105,7 +105,7 @@ Zwolnienie **traci moc od transakcji, którą przekroczono limit** (art. 113 ust
 To zależy od tego, **komu sprzedajesz**:
 
 - **Klienci prywatni** – VAT nie mogą odliczyć, więc zwolnienie pozwala zatrzymać całą cenę. Przy sprzedaży za 180 000 zł rocznie (w tych samych cenach dla klienta) VAT 23% zabrałby **33 659 zł**; przy kosztach 20 000 zł brutto odliczenie oddałoby 3740 zł – na czysto o **29 919 zł mniej**.
-- **Firmy** – odliczają VAT, więc doliczenie go do ceny ich nie obciąża. Zwolniony sprzedawca traci za to prawo do odliczenia VAT z własnych zakupów – przy laptopie za 6150 zł brutto to 1150 zł. Część klientów firmowych woli też kontrahenta z VAT.
+- **Firmy** – odliczają VAT, więc doliczenie go do ceny ich nie obciąża. Zwolniony sprzedawca traci za to prawo do odliczenia VAT z własnych zakupów – przy laptopie za 6150 zł brutto to 1150 zł. Kosztem jest więc cena z VAT, co obniża [marżę na towarach](/firma/marza-i-narzut/). Część klientów firmowych woli też kontrahenta z VAT.
 
 Kto chce płacić VAT mimo prawa do zwolnienia, **rezygnuje ze zwolnienia** – zawiadamiając urząd skarbowy (zgłoszenie VAT-R) przed początkiem miesiąca, od którego chce płacić VAT; przy starcie działalności – przed pierwszą sprzedażą (art. 113 ust. 4). Do zwolnienia można wrócić również najwcześniej po roku od końca roku rezygnacji. Ceny netto i brutto przeliczysz w [kalkulatorze VAT](/firma/kalkulator-vat/), a ile zostanie na rękę na B2B – w [kalkulatorze B2B](/firma/kalkulator-b2b/).
 

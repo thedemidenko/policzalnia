@@ -92,6 +92,7 @@ content:
             - { value: potracenia, label: Potrącenia i kwota wolna od komornika }
             - { value: zasilek-opiekunczy, label: Zasiłek opiekuńczy }
             - { value: stawka-godzinowa, label: Stawka godzinowa ↔ pensja }
+            - { value: marza, label: Marża i narzut }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }
