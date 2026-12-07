@@ -45,7 +45,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/620/ogl
 autor: redakcja
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-07
 draft: false
 ---
 
@@ -127,7 +127,7 @@ W świadectwie są m.in. okres zatrudnienia, wymiar etatu, tryb i podstawa prawn
 
 **NFZ** – prawo do leczenia trwa jeszcze **30 dni** od końca ubezpieczenia (art. 67 ust. 4 ustawy o świadczeniach opieki zdrowotnej). Potem potrzebny jest nowy tytuł: nowa praca, zgłoszenie jako członek rodziny ubezpieczonego (np. przez małżonka) albo **rejestracja w urzędzie pracy** – osoba bezrobotna jest ubezpieczona także wtedy, gdy nie dostaje zasiłku.
 
-**Zasiłek chorobowy po końcu pracy** przysługuje, jeśli niezdolność do pracy powstała **najpóźniej 14 dni** po zakończeniu umowy i trwa bez przerwy **co najmniej 30 dni** (art. 7 ustawy zasiłkowej). Nie przysługuje, gdy masz już nową pracę z ubezpieczeniem chorobowym, prawo do emerytury lub renty albo prawo do zasiłku dla bezrobotnych (art. 13). Ile wynosi zasiłek chorobowy – 80% czy 100% – wyjaśniamy w poradniku [L4 – 80 czy 100%](/poradniki/l4-80-czy-100/).
+**Zasiłek chorobowy po końcu pracy** przysługuje, jeśli niezdolność do pracy powstała **najpóźniej 14 dni** po zakończeniu umowy i trwa bez przerwy **co najmniej 30 dni** (art. 7 ustawy zasiłkowej). Nie przysługuje, gdy masz już nową pracę lub firmę, prawo do emerytury lub renty albo prawo do zasiłku dla bezrobotnych (art. 13). Za okres po końcu umowy ZUS płaci najwyżej 91 dni – więcej w poradniku [zasiłek chorobowy po ustaniu zatrudnienia](/poradniki/zasilek-chorobowy-po-ustaniu-zatrudnienia/). Ile wynosi zasiłek chorobowy – 80% czy 100% – wyjaśniamy w poradniku [L4 – 80 czy 100%](/poradniki/l4-80-czy-100/).
 
 **Zasiłek dla bezrobotnych** zależy od sposobu rozstania: po wypowiedzeniu od pracodawcy – od dnia rejestracji, po porozumieniu stron – zwykle po 90 dniach, a po własnym wypowiedzeniu lub zwolnieniu dyscyplinarnym – wcale. Kwotę sprawdzisz w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/). Jak zarejestrować się w urzędzie pracy i jakich obowiązków pilnować, żeby nie stracić statusu, opisujemy w poradniku [utrata pracy – rejestracja w urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
 

@@ -31,6 +31,7 @@ powiazane:
   - ekwiwalent-za-urlop
   - umowa-zlecenie
 poradniki:
+  - zasilek-chorobowy-po-ustaniu-zatrudnienia
   - l4-80-czy-100
   - zwolnienie-z-pracy
 zrodla:
@@ -41,7 +42,7 @@ zrodla:
   - nazwa: ZUS – nowe przepisy w zasiłkach i orzekaniu
     url: https://www.zus.pl/-/nowe-przepisy-w-zasi%C5%82kach-i-orzekaniu-co-si%C4%99-zmienia-i-od-kiedy-
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-07
 draft: false
 ---
 
@@ -77,7 +78,7 @@ Stawka 70% za pobyt w szpitalu **nie obowiązuje od 1 stycznia 2022 r.** Stawkę
 | Pracownik po 50. roku życia | pierwsze **14 dni** w roku | od 15. dnia |
 | Zleceniobiorca, przedsiębiorca | – | od 1. dnia (przy dobrowolnym chorobowym) |
 
-Limit 14 dni dotyczy pracownika od roku następującego po roku, w którym skończył 50 lat. Kwoty są takie same – zmienia się tylko płatnik. U pracodawców zatrudniających ponad 20 osób zasiłek też wypłaca pracodawca, w imieniu ZUS.
+Limit 14 dni dotyczy pracownika od roku następującego po roku, w którym skończył 50 lat. Kwoty są takie same – zmienia się tylko płatnik. U pracodawców zatrudniających ponad 20 osób zasiłek też wypłaca pracodawca, w imieniu ZUS. Po końcu umowy zasiłek wypłaca zawsze ZUS, najwyżej przez 91 dni – zasady opisujemy w poradniku [zasiłek chorobowy po ustaniu zatrudnienia](/poradniki/zasilek-chorobowy-po-ustaniu-zatrudnienia/).
 
 ## Ile dostanę na L4 – przykłady
 

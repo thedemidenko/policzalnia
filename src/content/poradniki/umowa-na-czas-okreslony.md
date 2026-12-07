@@ -42,7 +42,7 @@ zrodla:
     url: https://www.rp.pl/praca-emerytury-i-renty/art44405961-od-1-czerwca-2026-roku-wzrosnie-zasilek-dla-bezrobotnych-maksymalnie-wyniesie-2140-zl
 autor: redakcja
 date: 2026-11-27
-updated: 2026-12-03
+updated: 2026-12-07
 draft: false
 ---
 
@@ -154,7 +154,7 @@ W czasie ciąży pracodawca nie może wypowiedzieć umowy ani rozwiązać jej be
 ## Jakie prawa masz w trakcie umowy na czas określony?
 
 - **Urlop wypoczynkowy** – 20 albo 26 dni rocznie, przy krótszej umowie proporcjonalnie do czasu pracy u danego pracodawcy w roku (art. 155¹). Niewykorzystany urlop pracodawca musi wypłacić jako **ekwiwalent** w ostatnim dniu umowy – policzysz go w [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/).
-- **Zwolnienie lekarskie** – wynagrodzenie chorobowe od pracodawcy, a potem zasiłek z ZUS. Jeśli niezdolność do pracy zaczęła się w trakcie umowy i trwa nieprzerwanie, zasiłek chorobowy może być wypłacany także po jej końcu.
+- **Zwolnienie lekarskie** – wynagrodzenie chorobowe od pracodawcy, a potem zasiłek z ZUS. Jeśli niezdolność do pracy zaczęła się w trakcie umowy i trwa nieprzerwanie, zasiłek chorobowy może być wypłacany także po jej końcu – najwyżej przez 91 dni (zobacz [zasiłek chorobowy po ustaniu zatrudnienia](/poradniki/zasilek-chorobowy-po-ustaniu-zatrudnienia/)).
 - **Staż pracy** – każda umowa terminowa wlicza się do stażu, od którego zależą urlop, okres wypowiedzenia i dodatki.
 - **Nadgodziny, praca w nocy, delegacje** – na tych samych zasadach co przy umowie na stałe.
 - **Urlopy rodzicielskie** – macierzyński, ojcowski i rodzicielski przysługują niezależnie od rodzaju umowy, ale nie przedłużają umowy terminowej.

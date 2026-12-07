@@ -3222,6 +3222,50 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zasiłek chorobowy po ustaniu zatrudnienia: art. 7, 8 ust. 2, 13, 46 ustawy zasiłkowej
+  'zasilek-po-ustaniu': async () => {
+    const { zasilekPoUstaniu } = await import('./zasilek-po-ustaniu');
+    return (el) => {
+      const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const data = (d: string) => { const [r, m, dz] = d.split('-').map(Number); return `${dz} ${MIES[m - 1]} ${r} r.`; };
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy dostaniesz zasiłek po końcu umowy?</h3>
+        <label>Ostatni dzień umowy<input type="date" value="2026-12-31" data-i="u"></label>
+        <label>Początek zwolnienia lekarskiego<input type="date" value="2026-12-15" data-i="p"></label>
+        <label>Koniec zwolnienia (łącznie z kolejnymi, bez przerwy)<input type="date" value="2027-03-31" data-i="k"></label>
+        <label>Pensja brutto (średnia z 12 miesięcy)<input type="number" min="0" step="1" value="6000" data-i="b"></label>
+        <label>Przyczyna<select data-i="c"><option value="choroba">choroba</option><option value="ciaza">ciąża</option><option value="gruzlica">gruźlica</option><option value="wypadek">wypadek w drodze do pracy lub z pracy</option></select></label>
+        <label>Dni L4 w tym okresie zasiłkowym przed tym zwolnieniem<input type="number" min="0" max="270" step="1" value="0" data-i="w"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="z"> Choroba zakaźna lub objawy ujawniające się po ponad 14 dniach</label>
+        <label class="przelacznik"><input type="checkbox" data-i="x"> Mam emeryturę lub rentę, nową pracę albo firmę, albo zasiłek dla bezrobotnych</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const ok = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+      const licz = () => {
+        const u = inp('u').value, p = inp('p').value, k = inp('k').value;
+        if (!ok(u) || !ok(p) || !ok(k) || k < p) { o('werdykt').textContent = 'Sprawdź daty'; o('opis').textContent = ''; o('lista').innerHTML = ''; return; }
+        const w = zasilekPoUstaniu({ koniecUmowy: u, poczatekL4: p, koniecL4: k, brutto: Math.max(0, +inp('b').value || 0), przyczyna: inp('c').value as 'choroba', wczesniej: Math.max(0, +inp('w').value || 0), zakazna: inp('z').checked, wykluczenie: inp('x').checked, placaMinimalna: u >= '2027-01-01' ? 4950 : 4806 });
+        if (!w.przysluguje) { o('lista').innerHTML = ''; o('werdykt').textContent = 'Zasiłek po ustaniu umowy nie przysługuje'; o('opis').textContent = w.powod ?? ''; return; }
+        const wiersze: [string, string][] = [
+          ['Dni zwolnienia po końcu umowy', `${w.dniPo}`],
+          ['Dni, za które zapłaci ZUS', `${w.dniPlatne}${w.dniBez ? ` (bez zasiłku: ${w.dniBez})` : ''}`],
+          ['Zasiłek do', data(w.koniecWyplaty!)],
+          [`Podstawa${w.podstawa < w.podstawaPrzedLimitem ? ' (limit)' : ''}`, zg(w.podstawa)],
+          [`Za dzień (${w.procent}%)`, zg(w.stawkaDzienna)],
+          ['Razem brutto', zg(w.brutto)],
+          ['Zaliczka na PIT (12%)', zg(w.zaliczka)],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = `Na konto: ok. ${zg(w.netto)}`;
+        o('opis').textContent = `${w.dniBez ? `Po ustaniu umowy zasiłek przysługuje najwyżej przez ${w.limit} dni – za pozostałe dni zwolnienia ZUS nie zapłaci. ` : ''}Zasiłek wypłaca ZUS po złożeniu Z-10 – w ciągu 30 dni od wyjaśnienia ostatniej okoliczności. Szacunek: podstawa = pensja − 13,71%, bez premii i zmian pensji; dni zwolnienia opłacone przez pracodawcę przed końcem umowy liczą się do okresu zasiłkowego.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');
