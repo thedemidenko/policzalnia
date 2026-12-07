@@ -41,7 +41,7 @@ zrodla:
     url: https://zielonalinia.gov.pl/urlop-na-zadanie-watpliwosci/
 autor: redakcja
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-07
 draft: false
 ---
 
@@ -158,7 +158,7 @@ Gdy nagle musisz zostać w domu, masz kilka możliwości. Każda ma inny limit i
 | siła wyższa w sprawach rodzinnych | 2 dni albo 16 h | 50% | nagła choroba lub wypadek bliskiej osoby |
 | zwolnienie lekarskie (L4) | bez limitu dni | zwykle 80% | twoja choroba |
 
-Wolne na dziecko (art. 188 KP) i z powodu siły wyższej (art. 148¹) nie zabierają dni urlopu. Jeśli masz dziecko do 14 lat, a sprawa go dotyczy, zacznij od nich, a urlop na żądanie zostaw na później. O tym, kiedy L4 jest płatne w 100%, piszemy w poradniku [L4 80% czy 100%](/poradniki/l4-80-czy-100/).
+Wolne na dziecko (art. 188 KP) i z powodu siły wyższej (art. 148¹) nie zabierają dni urlopu. Jeśli masz dziecko do 14 lat, a sprawa go dotyczy, zacznij od nich, a urlop na żądanie zostaw na później. O tym, kiedy L4 jest płatne w 100%, piszemy w poradniku [L4 80% czy 100%](/poradniki/l4-80-czy-100/). Gdy nie jesteś chory, a tylko musisz być w domu (kurier, fachowiec), sprawdź też [okazjonalną pracę zdalną](/poradniki/praca-zdalna/) – do 24 dni w roku bez brania urlopu.
 
 ![Chora kobieta dzwoni do pracy z domu](../../assets/poradniki/urlop-na-zadanie/choroba.jpg)
 

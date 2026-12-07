@@ -41,7 +41,7 @@ zrodla:
     url: https://www.gov.pl/web/rodzina/idzie-nowe-ruszamy-z-pilotazem-skroconego-czasu-pracy
 autor: redakcja
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-07
 draft: false
 ---
 
@@ -230,7 +230,7 @@ Za każdą godzinę w porze nocnej należy się dodatek – 20% stawki godzinowe
 
 Tak – dla każdego pracownika, a ty masz prawo ją zobaczyć **na żądanie** (art. 149 KP). Godzin pracy nie ewidencjonuje się tylko w systemie zadaniowym, u kadry zarządzającej i przy ryczałcie za nadgodziny lub pracę w nocy.
 
-Ewidencja to twój najlepszy dowód w sporze o nadgodziny. Jeśli podejrzewasz, że nie zgadza się z rzeczywistością, rób własne notatki: godzina wejścia i wyjścia, polecenia szefa w mailach, wiadomości. Roszczenia o zapłatę za nadgodziny przedawniają się po 3 latach.
+Ewidencja to twój najlepszy dowód w sporze o nadgodziny. Jeśli podejrzewasz, że nie zgadza się z rzeczywistością, rób własne notatki: godzina wejścia i wyjścia, polecenia szefa w mailach, wiadomości. Roszczenia o zapłatę za nadgodziny przedawniają się po 3 latach. Te same zasady obowiązują przy pracy z domu – jak potwierdza się obecność i ile wynosi ryczałt za prąd i internet, wyjaśniamy w poradniku o [pracy zdalnej](/poradniki/praca-zdalna/).
 
 ## Czego pracodawcy najczęściej nie przestrzegają?
 

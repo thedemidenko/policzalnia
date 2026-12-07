@@ -109,7 +109,7 @@ Składki to nie wszystko. Pracodawca płaci też za czas, w którym pracownik ni
 
 - **urlop** – 20 albo 26 dni roboczych w roku (26 przy co najmniej 10 latach stażu, do którego wlicza się też szkoła),
 - **chorobowe** – pierwsze 33 dni choroby w roku (14 dni u osób po 50. roku życia) pracodawca płaci z własnej kieszeni, zwykle 80% pensji,
-- **badania lekarskie, szkolenie BHP, sprzęt i stanowisko pracy**,
+- **badania lekarskie, szkolenie BHP, sprzęt i stanowisko pracy** – także przy [pracy zdalnej](/poradniki/praca-zdalna/), gdzie dochodzi ryczałt za prąd i internet (bez PIT i składek),
 - w większych firmach – **wpłaty na PFRON** (od 25 pracowników, jeśli osoby z niepełnosprawnością to mniej niż 6% załogi) i **Zakładowy Fundusz Świadczeń Socjalnych** (obowiązkowo od 50 pracowników) – z niego wypłaca się m.in. [wczasy pod gruszą](/poradniki/wczasy-pod-grusza/). Ile kosztuje premia świąteczna, a ile paczka czy bon z ZFŚS, porównujemy w poradniku [premia i bony świąteczne](/poradniki/premia-swiateczna/).
 
 Przykład: etat za 8000 zł brutto kosztuje 115 661 zł rocznie. W 2027 r. jest 251 dni roboczych – to 460,80 zł za dzień. Po odjęciu 26 dni urlopu zostaje 225 dni pracy, więc **realny koszt dnia pracy to 514,05 zł**, o 11,6% więcej. Każdy dzień zwolnienia lekarskiego jeszcze go podnosi.

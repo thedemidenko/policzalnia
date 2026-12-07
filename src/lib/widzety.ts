@@ -3406,6 +3406,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'praca-zdalna': async () => {
+    const { ryczalt } = await import('./praca-zdalna');
+    return (el) => {
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile powinien wynosić ryczałt za pracę zdalną?</h3>
+        <label>Dni pracy zdalnej w miesiącu<input type="number" min="0" max="23" step="1" value="20" data-i="d"></label>
+        <label>Godziny pracy dziennie<input type="number" min="1" max="12" step="1" value="8" data-i="g"></label>
+        <label>Sprzęt<select data-i="m"><option value="60">laptop (ok. 60 W)</option><option value="90" selected>laptop i monitor (ok. 90 W)</option><option value="150">komputer stacjonarny i monitor (ok. 150 W)</option><option value="230">komputer i 2 monitory (ok. 230 W)</option></select></label>
+        <label>Cena prądu z rachunku (zł/kWh, z dystrybucją)<input type="number" min="0" step="0.01" value="1.10" data-i="c"></label>
+        <label>Abonament za internet (zł/mies.)<input type="number" min="0" step="1" value="60" data-i="i"></label>
+        <label>Część internetu na pracę (%)<input type="number" min="0" max="100" step="5" value="50" data-i="u"></label>
+        <label>Inne uzgodnione koszty, np. ogrzewanie (zł/mies.)<input type="number" min="0" step="5" value="0" data-i="o"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = ryczalt({ dni: +inp('d').value || 0, godziny: +inp('g').value || 0, mocW: +inp('m').value, cenaKwh: +inp('c').value || 0, internet: +inp('i').value || 0, udzialInternetu: (+inp('u').value || 0) / 100, inne: +inp('o').value || 0 });
+        const wiersze: [string, string][] = [
+          [`Prąd (${w.kwh.toLocaleString('pl-PL')} kWh)`, zg(w.prad)],
+          ['Internet', zg(w.internet)],
+          ['Inne koszty', zg(w.inne)],
+          ['Za jeden dzień', zg(w.dzienny)],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = `Ryczałt: ok. ${zg(w.razem)} miesięcznie`;
+        o('opis').textContent = `Ryczałt nie jest przychodem – bez PIT i składek ZUS, cały trafia na konto. Żeby tyle samo dostać na rękę z podwyżki, pensja musiałaby wzrosnąć o ok. ${zg(w.bruttoRownowazne)} brutto (koszt pracodawcy ${zg(w.kosztPodwyzki)}). To szacunek kosztów – kwotę ustala regulamin lub porozumienie w firmie.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

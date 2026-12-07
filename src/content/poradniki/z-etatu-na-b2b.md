@@ -43,7 +43,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/473/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-12-06
+updated: 2026-12-07
 draft: false
 ---
 
@@ -124,6 +124,7 @@ Jeśli po przejściu na B2B pracujesz dla innego klienta albo zakres usług jest
 | okres wypowiedzenia, ochrona przed zwolnieniem, odprawy | tyle, ile zapisano w umowie |
 | składki od pełnej pensji | składki od zadeklarowanej podstawy – niższa emerytura przy minimalnym ZUS |
 | łatwiejsza zdolność kredytowa | banki zwykle wymagają kilku–kilkunastu miesięcy działalności |
+| [praca zdalna](/poradniki/praca-zdalna/) z ryczałtem za prąd i internet, sprzęt od pracodawcy | własny sprzęt i rachunki – koszty firmy |
 
 Ile realnie wynoszą składki przy różnych formach i czy warto opłacać chorobową, sprawdzisz w [kalkulatorze składek ZUS](/firma/skladki-zus/). Przy niskich przychodach warto też sprawdzić [Mały ZUS Plus](/firma/maly-zus-plus/) i [wakacje składkowe](/poradniki/wakacje-skladkowe/).
 
