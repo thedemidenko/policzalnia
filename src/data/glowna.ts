@@ -183,7 +183,7 @@ export const NAZWY_KATALOG: Record<string, string> = {
 export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
   praca: [
     { nazwa: 'Wynagrodzenie i umowy', slugi: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'umowa-o-dzielo', 'stawka-godzinowa', 'nadgodziny', 'dodatek-nocny', 'dodatek-stazowy', 'potracenia-z-wynagrodzenia', 'kalkulator-zwrotu-podatku'] },
-    { nazwa: 'Urlop i czas pracy', slugi: ['kalkulator-urlopu', 'ekwiwalent-za-urlop', 'dni-robocze', 'staz-pracy', 'urlop-macierzynski'] },
+    { nazwa: 'Urlop i czas pracy', slugi: ['kalkulator-urlopu', 'wynagrodzenie-urlopowe', 'ekwiwalent-za-urlop', 'dni-robocze', 'staz-pracy', 'urlop-macierzynski'] },
     { nazwa: 'Zasiłki i świadczenia', slugi: ['zwolnienie-lekarskie', 'zasilek-opiekunczy', 'swiadczenie-wspierajace', 'renta-z-tytulu-niezdolnosci'] },
     { nazwa: 'Zmiana i utrata pracy', slugi: ['okres-wypowiedzenia', 'umowy-na-czas-okreslony', 'odprawa', 'zasilek-dla-bezrobotnych'] },
     { nazwa: 'Podróże służbowe', slugi: ['delegacja', 'dieta-zagraniczna', 'kilometrowka'] },

@@ -152,7 +152,7 @@ Przy przeniesieniu urlopu nie licz go od nowa – w roku kalendarzowym przysług
 
 ## Czy premie i dodatki podwyższają ekwiwalent?
 
-Tak. Do podstawy ekwiwalentu wlicza się nie tylko pensję zasadniczą, ale też **składniki zmienne** – premie miesięczne, prowizje, wynagrodzenie za nadgodziny czy dodatek za pracę w nocy – w przeciętnej wysokości z 3 miesięcy przed odejściem. Premie kwartalne i roczne dolicza się w przeciętnej wysokości z 12 miesięcy. Nie wlicza się m.in. nagród jubileuszowych, odpraw, wynagrodzenia chorobowego ani wcześniejszego wynagrodzenia za urlop.
+Tak. Do podstawy ekwiwalentu wlicza się nie tylko pensję zasadniczą, ale też **składniki zmienne** – premie miesięczne, prowizje, wynagrodzenie za nadgodziny czy dodatek za pracę w nocy – w przeciętnej wysokości z 3 miesięcy przed odejściem. Premie kwartalne i roczne dolicza się w przeciętnej wysokości z 12 miesięcy. Nie wlicza się m.in. nagród jubileuszowych, odpraw, wynagrodzenia chorobowego ani wcześniejszego wynagrodzenia za urlop. Za urlop wykorzystany w trakcie pracy składniki zmienne liczy się tak samo z 3 miesięcy – policzysz je w [kalkulatorze wynagrodzenia urlopowego](/praca/wynagrodzenie-urlopowe/).
 
 Przy pensji 6000 zł i średnio 800 zł premii miesięcznie stawka za 1 dzień urlopu rośnie z 286,80 zł do ok. 325 zł. Dokładne wyliczenie ze składnikami zmiennymi i premiami rocznymi zrobisz w [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/).
 

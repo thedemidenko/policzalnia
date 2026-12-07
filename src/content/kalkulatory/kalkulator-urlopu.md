@@ -25,6 +25,7 @@ faq:
   - pytanie: Co się dzieje z niewykorzystanym urlopem po zwolnieniu?
     odpowiedz: Pracodawca wypłaca ekwiwalent pieniężny za niewykorzystane dni (art. 171 Kodeksu pracy). Nie musi tego robić, jeśli od razu podpisujesz z nim kolejną umowę i strony uzgodnią, że wykorzystasz urlop w jej trakcie.
 powiazane:
+  - wynagrodzenie-urlopowe
   - staz-pracy
   - ekwiwalent-za-urlop
   - dni-robocze

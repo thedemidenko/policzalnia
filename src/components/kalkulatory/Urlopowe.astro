@@ -1,0 +1,139 @@
+---
+import { NAZWY_MIESIECY } from '../../lib/dni-robocze';
+---
+<form id="k-urlopowe" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Forma wynagrodzenia</legend>
+    <label><input type="radio" name="tryb" value="pensja" checked /><span>stała pensja miesięczna</span></label>
+    <label><input type="radio" name="tryb" value="godzinowa" /><span>stawka godzinowa</span></label>
+  </fieldset>
+
+  <div class="pole" id="wu-stale-blok">
+    <label for="wu-stale">Składniki stałe miesięcznie (pensja zasadnicza, stałe dodatki) – brutto</label>
+    <div class="kwota" data-jedn="zł"><input id="wu-stale" name="stale" type="text" inputmode="decimal" value="6000" /></div>
+  </div>
+  <div class="pole" id="wu-stawka-blok">
+    <label for="wu-stawka">Aktualna stawka godzinowa – brutto</label>
+    <div class="kwota" data-jedn="zł/h"><input id="wu-stawka" name="stawka" type="text" inputmode="decimal" value="35" /></div>
+  </div>
+
+  <div class="pole-para">
+    <div class="pole">
+      <label for="wu-mies">Miesiąc urlopu</label>
+      <select id="wu-mies" name="mies">
+        {NAZWY_MIESIECY.map((n, i) => <option value={String(i + 1)} selected={i === 0}>{n}</option>)}
+      </select>
+    </div>
+    <div class="pole">
+      <label for="wu-rok">Rok</label>
+      <select id="wu-rok" name="rok"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="wu-dni">Dni urlopu w tym miesiącu</label>
+      <div class="kwota" data-jedn="dni"><input id="wu-dni" name="dni" type="text" inputmode="decimal" value="5" /></div>
+    </div>
+    <div class="pole">
+      <label for="wu-hd">Godziny pracy dziennie wg grafiku</label>
+      <div class="kwota" data-jedn="h"><input id="wu-hd" name="hd" type="text" inputmode="decimal" value="8" /></div>
+    </div>
+  </div>
+  <div class="pole">
+    <label for="wu-etat">Wymiar etatu (np. 1 albo 0,5)</label>
+    <div class="kwota" data-jedn="etatu"><input id="wu-etat" name="etat" type="text" inputmode="decimal" value="1" /></div>
+  </div>
+
+  <div class="pole">
+    <label for="wu-lista" id="wu-lista-et">Składniki zmienne z 3 miesięcy przed urlopem – w każdej linii: miesiąc, kwota wypłaconych składników zmiennych, godziny faktycznie przepracowane (z nadgodzinami)</label>
+    <textarea id="wu-lista" name="lista" rows="4">październik 1200 180
+listopad 900 170
+grudzień 1500 176</textarea>
+  </div>
+  <div class="pole">
+    <label for="wu-praca">Składniki zmienne za dni przepracowane w miesiącu urlopu (opcjonalnie)</label>
+    <div class="kwota" data-jedn="zł"><input id="wu-praca" name="praca" type="text" inputmode="decimal" value="0" /></div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="wu-dl"></dl>
+  <ul class="uwagi" id="wu-uwagi" hidden></ul>
+  <div class="suma"><span id="wu-suma-et">Wynagrodzenie za urlop</span><strong id="wu-wynik" data-glowny="Wynagrodzenie za urlop"></strong></div>
+  <div class="stopka-paragonu" id="wu-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="wu-tab-box">
+  <summary>Stawka ze składników zmiennych w każdym miesiącu</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Miesiąc</th><th>Zmienne</th><th>Godziny</th><th>Za 1 godzinę</th></tr></thead>
+    <tbody id="wu-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { NAZWY_MIESIECY, rokPracy } from '../../lib/dni-robocze';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+  import { ostatnie3, parsujMiesiace, wynagrodzenieUrlopowe } from '../../lib/urlopowe';
+  import { placaMinimalna } from '../../lib/wynagrodzenie';
+
+  const form = document.getElementById('k-urlopowe') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (id: string, tak: boolean) => ($(id).style.display = tak ? '' : 'none');
+  const l2 = (n: number, c = 2) => (Number.isFinite(n) ? n.toLocaleString('pl-PL', { maximumFractionDigits: c }) : '–');
+  const esc = (s: string) => s.replace(/[<>&"]/g, '');
+
+  const liczUrlopowe = () => {
+    const godz = val('tryb') === 'godzinowa';
+    pokaz('wu-stale-blok', !godz); pokaz('wu-stawka-blok', godz);
+    $('wu-lista-et').textContent = godz
+      ? 'Składniki zmienne z 3 miesięcy przed urlopem bez wynagrodzenia zasadniczego (nadgodziny, dodatki, premie miesięczne) – w każdej linii: miesiąc, kwota, godziny faktycznie przepracowane (z nadgodzinami)'
+      : 'Składniki zmienne z 3 miesięcy przed urlopem – w każdej linii: miesiąc, kwota wypłaconych składników zmiennych, godziny faktycznie przepracowane (z nadgodzinami)';
+
+    const rok = Number(val('rok')), mies = Number(val('mies'));
+    const etat = Math.min(1, Math.max(0, liczba(val('etat')))) || 1;
+    const wymiar = rokPracy(rok).miesiace[mies - 1].godziny * etat;
+    const godzinyUrlopu = Math.max(0, liczba(val('dni'))) * Math.max(0, liczba(val('hd')));
+    const { miesiace, bledy } = parsujMiesiace(($('wu-lista') as HTMLTextAreaElement).value);
+    const stale = godz ? 0 : liczba(val('stale'));
+    const dane = { stale, wymiar, godzinyUrlopu, miesiace, stawkaGodzinowa: godz ? liczba(val('stawka')) : 0, zmienneZaPrace: liczba(val('praca')) };
+    const w = wynagrodzenieUrlopowe(dane);
+
+    const wiersze: [string, string][] = [
+      ['Zmienne w podstawie', `${zl(w.suma)} (${miesiace.length} mies.)`],
+      ['Godziny przepracowane', l2(w.godziny, 1)],
+      ['Stawka ze zmiennych', `${zl(w.naGodzine)}/h`],
+      ['Godziny urlopu', `${l2(godzinyUrlopu, 1)} h z ${l2(wymiar, 1)} h (${NAZWY_MIESIECY[mies - 1]} ${rok})`],
+    ];
+    if (godz) wiersze.push(['Za urlop wg stawki', zl(w.zasadniczeZaUrlop)]);
+    wiersze.push(['Za urlop ze zmiennych', zl(w.zmienneZaUrlop)]);
+    if (!godz) wiersze.push(['Część pensji za urlop', zl(w.staleZaUrlop)]);
+    wiersze.push(['Pensja za cały miesiąc', zl(w.miesiac)]);
+
+    const uwagi: string[] = [];
+    if (bledy.length) uwagi.push(`Pominięto linie: ${bledy.join(', ')}. Każda linia to kwota i godziny, np. „październik 1200 180”.`);
+    if (!miesiace.length) uwagi.push('Bez składników zmiennych wynagrodzenie urlopowe to po prostu niezmieniona pensja – pracodawca nie potrąca nic za dni urlopu.');
+    if (!godz) uwagi.push(`Pensji stałej (${zl(stale)}) pracodawca za urlop nie zmniejsza ani nie powiększa – w miesiącu urlopu dostajesz ją w całości. Do niej dochodzi wynagrodzenie urlopowe ze składników zmiennych.`);
+    if (miesiace.length > 3) {
+      const k = wynagrodzenieUrlopowe({ ...dane, miesiace: ostatnie3(miesiace) });
+      uwagi.push(`Z 3 ostatnich miesięcy wyszłoby ${zl(k.zmienneZaUrlop)} ze składników zmiennych zamiast ${zl(w.zmienneZaUrlop)}. Dłuższy okres, do 12 miesięcy, pracodawca może przyjąć przy znacznych wahaniach wynagrodzenia – zwykle przewiduje to regulamin wynagradzania.`);
+    } else if (w.wahanie > 0.5) {
+      uwagi.push('Stawka ze składników zmiennych mocno się waha między miesiącami. Przy znacznych wahaniach pracodawca może przyjąć dłuższy okres – do 12 miesięcy przed urlopem. Dopisz kolejne miesiące, żeby porównać.');
+    }
+    const min = placaMinimalna(rok) * etat;
+    if (!godz && stale > 0 && stale < min) uwagi.push(`Pensja stała jest niższa od płacy minimalnej w ${rok} r. (${zl(min)} przy tym etacie). Pracodawca musi dopłacić wyrównanie, ale wyrównanie do płacy minimalnej nie wchodzi do podstawy wynagrodzenia urlopowego.`);
+    uwagi.push('Do podstawy nie wliczasz m.in. nagród jednorazowych i uznaniowych, trzynastki, nagrody jubileuszowej, wynagrodzenia chorobowego i za poprzedni urlop ani wyrównania do płacy minimalnej. Premie kwartalne i roczne dostajesz w zwykłym terminie – urlop ich nie zmniejsza.');
+
+    $('wu-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const glowna = w.zaUrlop, glowny = 'Wynagrodzenie za urlop';
+    $('wu-suma-et').textContent = glowny;
+    const el = $('wu-wynik'); el.dataset.glowny = glowny;
+    ustawKwote(el, glowna);
+    $('wu-stopka').textContent = godz ? `policzalnia.pl · ${zl(w.naGodzineUrlopu)} za godzinę urlopu` : `policzalnia.pl · ${zl(w.naGodzine)}/h ze składników zmiennych`;
+    const ul = $('wu-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    $('wu-tab').innerHTML = miesiace.map((m, i) => `<tr><td>${esc(m.nazwa ?? String(i + 1))}</td><td>${zl(m.kwota)}</td><td>${l2(m.godziny, 1)}</td><td>${zl(w.stawki[i])}</td></tr>`).join('')
+      + `<tr class="aktywny"><td>Razem</td><td>${zl(w.suma)}</td><td>${l2(w.godziny, 1)}</td><td>${zl(w.naGodzine)}</td></tr>`;
+    pokaz('wu-tab-box', miesiace.length > 0);
+  };
+  podlaczKalkulator(form, liczUrlopowe);
+  $('wu-lista').addEventListener('input', liczUrlopowe);
+</script>

@@ -26,6 +26,7 @@ faq:
     odpowiedz: Osoby zarządzające zakładem pracy i kierownicy wyodrębnionych komórek nie dostają wynagrodzenia ani dodatku za pracę poza godzinami. Wyjątek – kierownik komórki dostaje je za nadgodziny w niedzielę i święto, jeśli nie otrzymał za nie innego dnia wolnego.
 powiazane:
   - kalkulator-wynagrodzen
+  - wynagrodzenie-urlopowe
   - dni-robocze
   - kalkulator-urlopu
   - delegacja
