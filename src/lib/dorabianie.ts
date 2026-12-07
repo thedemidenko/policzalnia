@@ -4,9 +4,10 @@
 // nie więcej niż kwota maksymalnego zmniejszenia; ust. 10 pkt 1 – kwoty przychodu zaokrągla się w górę do pełnych 10 groszy;
 // art. 105 – renta rodzinna dla kilku osób: zmniejsza się część osoby z przychodem, maksimum proporcjonalnie do jej części.
 // Kwoty maksymalnych zmniejszeń: komunikaty Prezesa ZUS, M.P. 2025 poz. 152 (od 1.03.2025) i M.P. 2026 poz. 220 (od 1.03.2026).
+// Renta socjalna – art. 10 ust. 1 ustawy o rencie socjalnej (t.j. Dz.U. 2026 poz. 377) odsyła do art. 104 FUS (maksimum jak przy całkowitej niezdolności).
 // Kwoty przychodu 2026 i roczne kwoty graniczne: M.P. 2026 poz. 209, 1157, 1158.
 
-export type Swiadczenie = 'emerytura' | 'calkowita' | 'czesciowa' | 'rodzinna';
+export type Swiadczenie = 'emerytura' | 'calkowita' | 'czesciowa' | 'rodzinna' | 'socjalna';
 
 export interface Maks { calkowita: number; czesciowa: number; rodzinna: number }
 const MAKS_2025: Maks = { calkowita: 939.61, czesciowa: 704.75, rodzinna: 798.72 };

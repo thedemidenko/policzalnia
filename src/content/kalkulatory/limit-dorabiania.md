@@ -35,6 +35,8 @@ poradniki:
 zrodla:
   - nazwa: Ustawa o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych – art. 103, 103a, 104, 105 (tekst jednolity Dz.U. 2026 poz. 1533)
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl
+  - nazwa: Ustawa o rencie socjalnej – art. 10 (tekst jednolity Dz.U. 2026 poz. 377)
+    url: https://eli.gov.pl/eli/DU/2026/377/ogl
   - nazwa: Komunikat Prezesa ZUS o kwotach przychodu od 1 grudnia 2026 r. (M.P. 2026 poz. 1157)
     url: https://eli.gov.pl/eli/MP/2026/1157/ogl
   - nazwa: Komunikat Prezesa ZUS o granicznych kwotach przychodu dla 2026 r. (M.P. 2026 poz. 1158)
@@ -74,8 +76,9 @@ Przy rencie rodzinnej pobieranej przez kilka osób wpisz swoją część renty i
 | wcześniejsza emerytura (przed 60/65 rokiem życia) | progi 70% i 130% |
 | renta z tytułu niezdolności do pracy | progi 70% i 130% |
 | renta rodzinna | progi 70% i 130%, przy kilku osobach osobno dla każdej |
+| renta socjalna | progi 70% i 130% |
 
-Emeryt po osiągnięciu wieku emerytalnego nie zgłasza zarobków do ZUS. Jedyny wyjątek to praca u tego samego pracodawcy bez rozwiązania umowy o pracę – wtedy ZUS zawiesza emeryturę bez względu na zarobki (art. 103a). Emerytury mundurowe, świadczenia przedemerytalne i [renta socjalna](/poradniki/renta-socjalna/) mają odrębne przepisy – kalkulator ich nie obejmuje. Więcej o pracy na emeryturze – składkach, podatku i doliczaniu nowych składek – piszemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/).
+Emeryt po osiągnięciu wieku emerytalnego nie zgłasza zarobków do ZUS. Jedyny wyjątek to praca u tego samego pracodawcy bez rozwiązania umowy o pracę – wtedy ZUS zawiesza emeryturę bez względu na zarobki (art. 103a). Te same progi dotyczą [renty socjalnej](/poradniki/renta-socjalna/) – zmniejsza się wtedy także dodatek dopełniający. Emerytury mundurowe i świadczenia przedemerytalne mają odrębne przepisy – kalkulator ich nie obejmuje. Więcej o pracy na emeryturze – składkach, podatku i doliczaniu nowych składek – piszemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/).
 
 ## Ile można dorobić do emerytury i renty w poszczególnych okresach?
 

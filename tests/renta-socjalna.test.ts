@@ -7,7 +7,7 @@ describe('renta socjalna', () => {
   });
   it('dorabianie – progi 70% i 130%', () => {
     expect(dorabianie(5000).status).toBe('pelna');
-    expect(dorabianie(7000).renta).toBe(Math.round((1978.49 - (7000 - 6521.91)) * 100) / 100);
+    expect(dorabianie(7000).renta).toBe(Math.round((1978.49 - (7000 - 6522)) * 100) / 100);
     expect(dorabianie(10000).renta).toBe(Math.round((1978.49 - 989.41) * 100) / 100);
     expect(dorabianie(12500).status).toBe('zawieszona');
   });

@@ -18,6 +18,7 @@ const dzis = okresDla(new Date().toISOString().slice(0, 10)).od;
       <option value="calkowita">renta – całkowita niezdolność</option>
       <option value="czesciowa">renta – częściowa niezdolność</option>
       <option value="rodzinna">renta rodzinna</option>
+      <option value="socjalna">renta socjalna</option>
       <option value="wiek">emerytura po 60/65 latach</option>
     </select>
   </div>
@@ -129,6 +130,7 @@ const dzis = okresDla(new Date().toISOString().slice(0, 10)).od;
         uwagi.push(`Uwaga na próg ${zl(o.p130)}: przychód wyższy choćby o grosz oznacza zawieszenie ${rodz && osoby > 1 ? 'Twojej części renty' : 'całego świadczenia'} za ten miesiąc (${zl(kwota)}).`);
       }
       if (w.status === 'zawieszone') uwagi.push(`Przychód przekracza 130% przeciętnego wynagrodzenia (${zl(o.p130)}) – ZUS zawiesza ${rodz && osoby > 1 ? 'Twoją część renty rodzinnej (części pozostałych osób się nie zmieniają)' : 'świadczenie'} za ten miesiąc. Obniżając przychód o ${zl(Math.round((p - o.p130) * 100) / 100)}, dostaniesz świadczenie zmniejszone najwyżej o ${zl(w.maks)}.`);
+      if (sw === 'socjalna' && w.status !== 'pelne') uwagi.push('Przy rencie socjalnej tak samo zmniejsza się albo zawiesza dodatek dopełniający – szczegóły w poradniku o rencie socjalnej.');
       uwagi.push(`Progi od ${pl(o.od)} do ${pl(o.do)} – z przeciętnego wynagrodzenia za ${o.kwartal} (${zl(o.przecietne)}). ZUS zmienia je co kwartał: 1 marca, 1 czerwca, 1 września i 1 grudnia. Na rękę – szacunek przy PIT-2 złożonym w ZUS.`);
       ustawKwote(g, w.wyplata);
       $('dor-stopka').textContent = `policzalnia.pl · progi ${pl(o.od)}–${pl(o.do)}`;

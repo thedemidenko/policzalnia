@@ -2,16 +2,16 @@
 slug: renta-socjalna
 title: Renta socjalna 2027 - ile wynosi po waloryzacji, kto ją dostanie i ile można dorobić?
 meta_title: "Renta socjalna 2027 - ile wynosi i ile dorobić? | Policzalnia"
-meta_description: "Renta socjalna 2027 - 1978,49 zł do lutego, od marca ok. 2047-2057 zł brutto. Dodatek dopełniający 2704,71 zł, limity dorabiania 6521,91 zł i 12 112,11 zł."
+meta_description: "Renta socjalna 2027 - 1978,49 zł do lutego, od marca ok. 2047-2057 zł brutto. Dodatek dopełniający 2704,71 zł, limity dorabiania 6522,00 zł i 12 112,20 zł."
 lead: Renta socjalna to 100% najniższej renty z tytułu całkowitej niezdolności do pracy – do lutego 2027 r. 1978,49 zł brutto, a od 1 marca ok. 2047–2057 zł, zależnie od wskaźnika waloryzacji. Przysługuje dorosłym, którzy są całkowicie niezdolni do pracy z powodu niepełnosprawności powstałej przed 18. urodzinami albo w czasie nauki. Osoby niezdolne do samodzielnej egzystencji dostają do niej dodatek dopełniający – 2704,71 zł. Wyjaśniamy, kto może dostać rentę socjalną, ile zostanie na rękę i ile można dorobić bez jej utraty.
 sekcja: praca
 w_skrocie:
   - "Renta socjalna = <b>100% najniższej renty</b>: 1978,49 zł brutto do lutego 2027 r., od marca ok. <b>2047–2057 zł</b> (ok. 1863–1872 zł na rękę)."
   - "Dla osoby pełnoletniej <b>całkowicie niezdolnej do pracy</b> z powodu niepełnosprawności powstałej przed 18. urodzinami, w trakcie nauki (do 25 lat) albo w szkole doktorskiej."
   - "<b>Dodatek dopełniający</b> dla niezdolnych do samodzielnej egzystencji: <b>2704,71 zł</b> (od marca 2026 r.), od marca 2027 r. wzrośnie o inflację."
-  - "Dorabianie: do <b>6521,91 zł</b> brutto miesięcznie renta bez zmian, powyżej – zmniejszenie (najwyżej o 989,41 zł), ponad <b>12 112,11 zł</b> – zawieszenie (progi od 1 grudnia 2026 r.)."
+  - "Dorabianie: do <b>6522,00 zł</b> brutto miesięcznie renta bez zmian, powyżej – zmniejszenie (najwyżej o 989,41 zł), ponad <b>12 112,20 zł</b> – zawieszenie (progi od 1 grudnia 2026 r.)."
   - "Renty socjalnej nie łączy się z emeryturą ani rentą z tytułu niezdolności do pracy; z rentą rodzinną – do łącznie 300% najniższej renty."
-kalkulatory: [waloryzacja-emerytur, renta-wdowia, emerytura]
+kalkulatory: [limit-dorabiania, waloryzacja-emerytur, renta-wdowia, emerytura]
 czytaj_tez: [swiadczenie-pielegnacyjne, renta-rodzinna, dodatek-pielegnacyjny]
 okladka: ../../assets/poradniki/renta-socjalna/okladka.jpg
 zdjecia: Freepik
@@ -21,7 +21,7 @@ faq:
   - pytanie: Komu przysługuje renta socjalna?
     odpowiedz: Osobie pełnoletniej, całkowicie niezdolnej do pracy z powodu naruszenia sprawności organizmu, które powstało przed 18. urodzinami, w trakcie nauki w szkole lub na studiach przed 25. urodzinami albo w szkole doktorskiej (art. 4 ustawy o rencie socjalnej). Niezdolność orzeka lekarz orzecznik ZUS.
   - pytanie: Ile można dorobić do renty socjalnej?
-    odpowiedz: Od 1 grudnia 2026 r. do końca lutego 2027 r. – do 6521,91 zł brutto miesięcznie bez zmniejszenia renty. Przy przychodzie od 6521,91 do 12 112,11 zł renta maleje o nadwyżkę, najwyżej o 989,41 zł, a powyżej 12 112,11 zł zostaje zawieszona. ZUS zmienia te progi co kwartał.
+    odpowiedz: Od 1 grudnia 2026 r. do końca lutego 2027 r. – do 6522,00 zł brutto miesięcznie bez zmniejszenia renty. Przy przychodzie od 6522,01 do 12 112,20 zł renta maleje o nadwyżkę, najwyżej o 989,41 zł, a powyżej 12 112,20 zł zostaje zawieszona. ZUS zmienia te progi co kwartał.
   - pytanie: Ile wynosi dodatek dopełniający do renty socjalnej?
     odpowiedz: Od 1 marca 2026 r. 2704,71 zł miesięcznie (komunikat Prezesa ZUS z 27 stycznia 2026 r.). Przysługuje osobie z rentą socjalną, która jest całkowicie niezdolna do pracy i do samodzielnej egzystencji. Od 1 marca 2027 r. wzrośnie o średnioroczną inflację za 2026 r.
   - pytanie: Czy rentę socjalną można łączyć z rentą rodzinną?
@@ -47,7 +47,7 @@ draft: false
 1978,49 zł | renty socjalnej do lutego 2027 r.
 2047,34 zł | od marca przy wskaźniku 103,48%
 2704,71 zł | dodatku dopełniającego
-6521,91 zł | można dorobić bez zmniejszenia renty
+6522,00 zł | można dorobić bez zmniejszenia renty
 ```
 
 ## Komu przysługuje renta socjalna?
@@ -93,11 +93,11 @@ Przy przychodzie z pracy podlegającej ubezpieczeniom renta socjalna i dodatek d
 
 | Przychód brutto miesięcznie (od 1.12.2026 r.) | Renta socjalna |
 | --- | --- |
-| do 6521,91 zł (70% przeciętnego wynagrodzenia) | bez zmian |
-| od 6521,91 zł do 12 112,11 zł | zmniejszona o nadwyżkę, najwyżej o 989,41 zł |
-| ponad 12 112,11 zł (130%) | zawieszona |
+| do 6522,00 zł (70% przeciętnego wynagrodzenia) | bez zmian |
+| od 6522,01 zł do 12 112,20 zł | zmniejszona o nadwyżkę, najwyżej o 989,41 zł |
+| ponad 12 112,20 zł (130%) | zawieszona |
 
-Progi liczy się od przeciętnego wynagrodzenia z poprzedniego kwartału – ZUS zmienia je **co kwartał** (od 1 grudnia 2026 r. według 9317,01 zł z III kwartału). Przychód trzeba zgłosić w ZUS. Zasady dorabiania przy emeryturze, w tym przy rencie rodzinnej, opisujemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/).
+Progi liczy się od przeciętnego wynagrodzenia z poprzedniego kwartału – ZUS zmienia je **co kwartał** (od 1 grudnia 2026 r. według 9317,01 zł z III kwartału). Przychód trzeba zgłosić w ZUS. Ile zostanie z renty przy Twoim przychodzie – także w poprzednich okresach – sprawdzisz w [kalkulatorze limitu dorabiania](/praca/limit-dorabiania/). Zasady dorabiania przy emeryturze, w tym przy rencie rodzinnej, opisujemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/).
 
 ![Mężczyzna na wózku pracuje przy laptopie – dorabianie do renty socjalnej](../../assets/poradniki/renta-socjalna/praca.jpg)
 

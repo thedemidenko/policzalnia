@@ -54,3 +54,9 @@ describe('limity dorabiania', () => {
     expect(rozliczenieRoku(2026, Array(12).fill(13000), 'emerytura', 3500).status).toBe('powyzej');
   });
 });
+
+describe('renta socjalna', () => {
+  it('te same progi i maksimum jak przy całkowitej niezdolności', () => {
+    expect(miesiac(9000, 'socjalna', 1978.49, okresDla('2026-12-01')).zmniejszenie).toBe(989.41);
+  });
+});
