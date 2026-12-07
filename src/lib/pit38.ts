@@ -48,7 +48,7 @@ export function obliczPit38(d: DanePit38) {
   const kk = (d.kryptoKoszty ?? 0) + (d.kryptoNadwyzka ?? 0);
   const kryptoDochod = Math.round((d.kryptoPrzychod ?? 0) - kk);
   const kryptoPodatek = Math.round(Math.max(0, kryptoDochod) * STAWKA);
-  const kryptoNaKolejnyRok = kryptoDochod < 0 ? -kryptoDochod : 0;
+  const kryptoNaKolejnyRok = kryptoDochod < 0 ? Math.round((kk - (d.kryptoPrzychod ?? 0)) * 100) / 100 : 0;
 
   const dyw = d.dywidendy ?? 0;
   const limit = Math.min(d.pobrano ?? 0, d.stawkaUpo ?? STAWKA, STAWKA);

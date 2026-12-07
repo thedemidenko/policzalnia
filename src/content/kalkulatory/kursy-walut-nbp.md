@@ -23,6 +23,7 @@ faq:
 powiazane:
   - kalkulator-vat
   - podatek-belki
+  - kalkulator-pit-38
   - ryczalt
   - kalkulator-b2b
   - marza-i-narzut

@@ -103,6 +103,7 @@ content:
             - { value: urlopowe, label: Wynagrodzenie urlopowe }
             - { value: daty, label: Kalkulator dat }
             - { value: najem, label: Podatek od najmu }
+            - { value: transakcje, label: PIT-38 z transakcji (FIFO) }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }

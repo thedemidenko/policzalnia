@@ -21,6 +21,7 @@ faq:
   - pytanie: Jak legalnie nie płacić podatku Belki?
     odpowiedz: Inwestując przez IKE (bez podatku przy wypłacie po 60. roku życia), IKZE (ryczałt 10% przy wypłacie po 65. roku życia, a wpłaty odlicza się od dochodu) albo – od 2027 r. – przez OKI, gdzie zamiast podatku Belki płaci się podatek od wartości aktywów ponad kwotę zwolnioną (25 000 zł oszczędności, łącznie do 100 000 zł). Podatku Belki nie ma też od obligacji kupionych na IKE.
 powiazane:
+  - kalkulator-pit-38
   - kursy-walut-nbp
   - dywidenda
   - lokaty
@@ -50,7 +51,7 @@ draft: false
 
 Wybierz, co rozliczasz:
 
-- **giełda, krypto, dywidendy (PIT-38)** – wpisz przychody i koszty ze sprzedaży akcji, ETF, obligacji i instrumentów pochodnych (z PIT-8C od polskiego biura maklerskiego i z raportów zagranicznego brokera). W rozwijanych sekcjach dodasz **straty z 5 poprzednich lat**, **kryptowaluty** i **dywidendy z zagranicy**,
+- **giełda, krypto, dywidendy (PIT-38)** – wpisz przychody i koszty ze sprzedaży akcji, ETF, obligacji i instrumentów pochodnych (z PIT-8C od polskiego biura maklerskiego i z raportów zagranicznego brokera – samą listę transakcji przeliczysz w [kalkulatorze PIT-38](/oszczedzanie/kalkulator-pit-38/)). W rozwijanych sekcjach dodasz **straty z 5 poprzednich lat**, **kryptowaluty** i **dywidendy z zagranicy**,
 - **odsetki** – policzysz 19% od odsetek z lokaty, konta oszczędnościowego czy obligacji.
 
 Kalkulator osobno liczy każdy „koszyk” – akcje, kryptowaluty i dywidendy – bo przepisy nie pozwalają kompensować między nimi strat. Podstawę i podatek zaokrągla do pełnych złotych, a podatek od odsetek – w górę do grosza. Krok po kroku wypełnianie zeznania opisujemy w poradniku [PIT-38](/poradniki/pit-38/).

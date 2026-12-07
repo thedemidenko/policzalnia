@@ -1,0 +1,166 @@
+<form id="k-tx" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co rozliczasz?</legend>
+    <label><input type="radio" name="rodzaj" value="papiery" checked /><span>akcje, ETF, obligacje</span></label>
+    <label><input type="radio" name="rodzaj" value="krypto" /><span>kryptowaluty</span></label>
+  </fieldset>
+
+  <div class="pole">
+    <label for="tx-lista">Transakcje – wklej plik CSV od brokera albo wpisz w każdej linii: data, K lub S, symbol, ilość, cena, waluta, prowizja</label>
+    <textarea id="tx-lista" name="lista" rows="7" spellcheck="false">2026-01-05 K AAPL 10 200 USD 1
+2026-03-10 K AAPL 10 180 USD 1
+2026-06-15 S AAPL 15 220 USD 1
+2026-09-01 K CDR 20 250 PLN 5
+2026-11-20 S CDR 20 230 PLN 5</textarea>
+    <small><label class="tx-plik">Wczytaj plik CSV <input type="file" id="tx-plik" accept=".csv,.txt,text/csv" /></label> · K – kupno, S – sprzedaż. Plik zostaje w Twojej przeglądarce, nigdzie go nie wysyłamy.</small>
+  </div>
+
+  <div class="pole-para">
+    <div class="pole">
+      <label for="tx-rok">Rok podatkowy</label>
+      <select id="tx-rok" name="rok"><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select>
+    </div>
+    <div class="pole" data-rodzaj="papiery">
+      <label for="tx-strata">Strata z lat ubiegłych odliczana w tym roku</label>
+      <div class="kwota" data-jedn="zł"><input id="tx-strata" name="strata" type="text" inputmode="decimal" value="0" /></div>
+    </div>
+    <div class="pole" data-rodzaj="krypto">
+      <label for="tx-nadw">Nadwyżka kosztów z poprzedniego roku</label>
+      <div class="kwota" data-jedn="zł"><input id="tx-nadw" name="nadw" type="text" inputmode="decimal" value="0" /></div>
+    </div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="tx-dl"></dl>
+  <ul class="uwagi" id="tx-uwagi" hidden></ul>
+  <div class="suma"><span id="tx-suma-et">Podatek 19%</span><strong id="tx-wynik" data-glowny="Podatek 19%"></strong></div>
+  <div class="stopka-paragonu" id="tx-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="tx-tab-box" open hidden>
+  <summary id="tx-tab-et">Sprzedaże w roku – FIFO</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead id="tx-thead"><tr><th>Sprzedaż</th><th>Przychód</th><th>Koszt</th><th>Wynik</th></tr></thead>
+    <tbody id="tx-tab"></tbody>
+  </table></div>
+</details>
+<style>
+  .tx-plik { display: inline; font-weight: 650; color: var(--dlugopis, #2b3bd6); text-decoration: underline; cursor: pointer; }
+  .tx-plik input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  #tx-tab-box :global(td), #tx-tab-box :global(th) { font-size: .82rem; padding-inline: 5px; }
+  #tx-tab-box :global(td:first-child), #tx-tab-box :global(th:first-child) { padding-left: 8px; }
+  #tx-lista { font-family: var(--mono); font-size: .85rem; white-space: pre; overflow-x: auto; }
+</style>
+<script>
+  import { fifo, krypto, parsujTransakcje, potrzebneKursy, rokFifo, type Kurs } from '../../lib/pit38-fifo';
+  import { obliczPit38 } from '../../lib/pit38';
+  import { dodajDni, kawalkiZakresu, wybierzNotowanie, type Notowanie } from '../../lib/kursy-walut';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-tx') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const lista = $('tx-lista') as HTMLTextAreaElement;
+  const kw = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pl = (iso: string) => iso.split('-').reverse().join('.');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const il = (n: number) => n.toLocaleString('pl-PL', { maximumFractionDigits: 8 });
+  const API = 'https://api.nbp.pl/api/exchangerates';
+  const dzis = new Date().toISOString().slice(0, 10);
+
+  // notowania NBP (tabela A) – pamięć na waluty i zakresy
+  const pamiec = new Map<string, Notowanie[]>();
+  const pobrane = new Set<string>();
+  const nieudane = new Set<string>();
+  const pobierzRok = async (waluta: string, rok: number) => {
+    const klucz = `${waluta}|${rok}`;
+    if (pobrane.has(klucz)) return;
+    pobrane.add(klucz);
+    const od = `${rok}-01-01`, doD = `${rok}-12-31` < dzis ? `${rok}-12-31` : dzis;
+    if (od > doD) return;
+    const czesci = await Promise.all(kawalkiZakresu(od, doD).map((z) =>
+      fetch(`${API}/rates/a/${waluta.toLowerCase()}/${z.od}/${z.do}/?format=json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+    if (czesci.every((c) => !c)) { nieudane.add(waluta); pobrane.delete(klucz); }
+    const n = czesci.flatMap((c) => (c?.rates ?? []).map((r: { effectiveDate: string; mid: number; no: string }) => ({ data: r.effectiveDate, kurs: r.mid, nr: r.no })));
+    pamiec.set(waluta, [...(pamiec.get(waluta) ?? []), ...n]);
+  };
+  const pobierz = async (waluta: string, od: string, doD: string) => {
+    const lata: number[] = [];
+    for (let r = +od.slice(0, 4); r <= +doD.slice(0, 4); r++) lata.push(r);
+    await Promise.all(lata.map((r) => pobierzRok(waluta, r)));
+  };
+  const kurs: Kurs = (w, d) => wybierzNotowanie(pamiec.get(w) ?? [], d, 'poprzedni')?.kurs ?? null;
+
+  let licznik = 0;
+  const liczTx = async () => {
+    const nr = ++licznik;
+    const kr = val('rodzaj') === 'krypto';
+    form.querySelectorAll<HTMLElement>('[data-rodzaj]').forEach((x) => (x.hidden = x.dataset.rodzaj !== (kr ? 'krypto' : 'papiery')));
+    const rok = Number(val('rok'));
+    const p = parsujTransakcje(lista.value);
+    const potrzebne = potrzebneKursy(p.transakcje);
+    if (potrzebne.size) {
+      $('tx-stopka').textContent = 'policzalnia.pl · pobieram kursy NBP…';
+      await Promise.all([...potrzebne].map(([w, z]) => pobierz(w, dodajDni(z.od, -14), (dodajDni(z.do, -1) < dzis ? dodajDni(z.do, -1) : dzis))));
+      if (nr !== licznik) return;
+    }
+    const wiersze: [string, string][] = [], uwagi: string[] = [];
+    let podatek = 0, etykieta = 'Podatek 19%';
+    if (!kr) {
+      const w = fifo(p.transakcje, kurs);
+      const r = rokFifo(w, rok);
+      const strata = Math.max(0, liczba(val('strata')));
+      const pit = obliczPit38({ przychod: r.przychod, koszty: r.koszty, straty: strata > 0 ? [{ kwota: 2 * strata }] : undefined });
+      podatek = pit.podatek;
+      wiersze.push(['Sprzedaże', String(r.sprzedaze.length)]);
+      wiersze.push(['Przychód', zl(r.przychod)]);
+      wiersze.push(['Koszty', zl(r.koszty)]);
+      wiersze.push([pit.dochod >= 0 ? 'Dochód' : 'Strata', zl(Math.abs(pit.dochod))]);
+      if (pit.odliczenieStraty) wiersze.push(['Odliczona strata', zl(pit.odliczenieStraty)]);
+      wiersze.push(['Podstawa', zl(pit.podstawa)]);
+      if (w.bledy.length) uwagi.push(...w.bledy.map((b) => `Linia ${b.linia}: ${esc(b.tekst)}.`));
+      if (pit.strata) uwagi.push(`Strata ${zl(pit.strata)} – wykaż ją w PIT-38. Odliczysz ją od zysków z akcji i ETF w ciągu 5 kolejnych lat, najwyżej 50% w roku albo raz do 5 mln zł.`);
+      if (w.otwarte.length) uwagi.push(`Nie sprzedane na koniec listy: ${w.otwarte.map((o) => `${esc(o.symbol)} ${il(o.ilosc)} szt.`).join(', ')} – ich koszt (${zl(w.otwarte.reduce((s, o) => s + o.koszt, 0))}) rozliczysz przy sprzedaży.`);
+      uwagi.push('FIFO: każda sprzedaż zdejmuje najpierw akcje kupione najwcześniej – osobno na każdym rachunku (kolumna „rachunek” w CSV). Do kosztu wchodzą cena zakupu i prowizje.');
+      $('tx-tab-et').textContent = `Sprzedaże w ${rok} r. – FIFO, kwoty w zł`;
+      $('tx-tab').innerHTML = r.sprzedaze.map((s) => `<tr${s.wynik < 0 ? '' : ' class="aktywny"'}><td>${pl(s.t.data)} ${esc(s.t.symbol)}<br><small>${il(s.t.ilosc)} szt.${s.t.waluta !== 'PLN' ? ` · kurs ${s.kursSprzedazy.toLocaleString('pl-PL', { minimumFractionDigits: 4 })}` : ''}</small></td><td>${kw(s.przychod)}</td><td>${kw(s.koszt)}</td><td>${kw(s.wynik)}</td></tr>`).join('')
+        + (r.sprzedaze.length ? `<tr class="razem"><td>Razem</td><td>${kw(r.przychod)}</td><td>${kw(r.koszty)}</td><td>${kw(r.wynik)}</td></tr>` : '');
+      $('tx-tab-box').hidden = !r.sprzedaze.length;
+      if (!r.sprzedaze.length && p.transakcje.length) uwagi.unshift(`W ${rok} r. nie ma sprzedaży – zmień rok podatkowy. Same zakupy nie dają przychodu.`);
+      for (const b of w.brakKursu.slice(0, 3)) uwagi.push(`Brak kursu NBP dla ${esc(b.waluta)} przed ${pl(b.data)}${nieudane.has(b.waluta) ? ' – waluty nie ma w tabeli A NBP albo nie udało się połączyć z api.nbp.pl' : ''}.`);
+    } else {
+      const k = krypto(p.transakcje, kurs, rok);
+      const nadw = Math.max(0, liczba(val('nadw')));
+      const pit = obliczPit38({ przychod: 0, koszty: 0, kryptoPrzychod: k.przychod, kryptoKoszty: k.koszty, kryptoNadwyzka: nadw });
+      podatek = pit.kryptoPodatek;
+      wiersze.push(['Przychód', zl(k.przychod)]);
+      wiersze.push(['Koszty roku', zl(k.koszty)]);
+      if (nadw) wiersze.push(['Koszty z ubiegłego roku', zl(nadw)]);
+      wiersze.push(pit.kryptoDochod >= 0 ? ['Dochód', zl(pit.kryptoDochod)] : ['Na kolejny rok', zl(pit.kryptoNaKolejnyRok)]);
+      if (pit.kryptoNaKolejnyRok) uwagi.push(`Koszty przewyższają przychody o ${zl(pit.kryptoNaKolejnyRok)} – wykaż je w PIT-38 i odlicz od przychodów w kolejnym roku. Złóż PIT-38 także wtedy, gdy w roku były tylko zakupy.`);
+      uwagi.push('Przy kryptowalutach nie ma FIFO: kosztem są wszystkie zakupy za pieniądze i prowizje w roku. Wymiany jednej kryptowaluty na drugą nie wpisuj – nie dają przychodu ani kosztu.');
+      for (const b of k.brakKursu.slice(0, 3)) uwagi.push(`Brak kursu NBP dla ${esc(b.waluta)} przed ${pl(b.data)}.`);
+      $('tx-tab-box').hidden = true;
+    }
+    if (p.bledy.length) uwagi.unshift(`Nie rozpoznano ${p.bledy.length === 1 ? 'linii' : 'linii'} ${p.bledy.slice(0, 5).map((b) => b.linia).join(', ')}${p.bledy.length > 5 ? '…' : ''}. Każda transakcja to data, K lub S, symbol, ilość i cena.`);
+    if (p.pominiete) uwagi.push(`Pominięto ${p.pominiete} ${p.pominiete === 1 ? 'wiersz' : 'wierszy'} innych niż kupno i sprzedaż (np. dywidendy, wpłaty) – dywidendy rozliczysz w kalkulatorze podatku Belki.`);
+    uwagi.push('Kurs: średni NBP z ostatniego dnia roboczego przed datą z listy. Część urzędów i poradników przyjmuje dzień zawarcia transakcji, część dzień jej rozliczenia – wpisz te daty, które stosujesz, i trzymaj się jednej zasady.');
+
+    $('tx-suma-et').textContent = etykieta;
+    const g = $('tx-wynik'); g.dataset.glowny = etykieta; ustawKwote(g, podatek);
+    $('tx-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const ul = $('tx-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    $('tx-stopka').textContent = `policzalnia.pl · ${p.transakcje.length} transakcji, PIT-38 za ${rok}`;
+  };
+
+  let czas = 0;
+  const odlozone = () => { clearTimeout(czas); czas = window.setTimeout(liczTx, 350); };
+  ($('tx-plik') as HTMLInputElement).addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    lista.value = (await f.text()).slice(0, 2_000_000);
+    liczTx();
+  });
+  podlaczKalkulator(form, () => { liczTx(); });
+  lista.addEventListener('input', odlozone);
+</script>

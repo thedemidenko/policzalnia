@@ -241,7 +241,7 @@ export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
   oszczedzanie: [
     { nazwa: 'Oszczędności i inwestycje', slugi: ['lokaty', 'obligacje', 'inwestycje', 'procent-skladany', 'inflacja', 'kalkulator-odsetek'] },
     { nazwa: 'Emerytura na własną rękę', slugi: ['ike', 'ikze', 'ppk'] },
-    { nazwa: 'Podatki od zysków', slugi: ['podatek-belki', 'podatek-od-wygranej'] },
+    { nazwa: 'Podatki od zysków', slugi: ['podatek-belki', 'kalkulator-pit-38', 'podatek-od-wygranej'] },
     { nazwa: 'Przydatne narzędzia', slugi: ['kalkulator-procentowy', 'koszt-paliwa', 'rachunek-za-prad'] },
   ],
 };

@@ -10,8 +10,8 @@ w_skrocie:
   - "<b>Strata</b> z akcji z ostatnich 5 lat obniża zysk – maksymalnie o 50% straty w jednym roku."
   - "<b>Kryptowaluty</b> rozlicza się osobno: wymiana krypto na krypto nie jest opodatkowana, a nadwyżka kosztów przechodzi na następny rok. Stratą na krypto nie obniżysz zysku z akcji."
   - "<b>Dywidendy z zagranicy</b> – dopłata do 19%, np. 4% przy dywidendach z USA opodatkowanych 15% (formularz W-8BEN)."
-  - "Polski broker przysyła <b>PIT-8C</b> do końca lutego. Przy zagranicznym brokerze przychody i koszty przelicza się po kursie NBP z dnia roboczego przed transakcją – całą listę przeliczysz w <a href=\"/firma/kursy-walut-nbp/\">kalkulatorze kursów NBP</a>."
-kalkulatory: [kursy-walut-nbp, inwestycje, ike]
+  - "Polski broker przysyła <b>PIT-8C</b> do końca lutego. Przy zagranicznym brokerze przychody i koszty przelicza się po kursie NBP z dnia roboczego przed transakcją – całą listę transakcji – z FIFO i kursami NBP – przeliczysz w <a href=\"/oszczedzanie/kalkulator-pit-38/\">kalkulatorze PIT-38</a>."
+kalkulatory: [kalkulator-pit-38, kursy-walut-nbp, inwestycje, ike]
 czytaj_tez: [ike-czy-ikze, obligacje-czy-lokata, jak-rozliczyc-pit]
 okladka: ../../assets/poradniki/pit-38/okladka.jpg
 zdjecia: Freepik
@@ -73,7 +73,7 @@ Pełne rozliczenie – z kilkoma stratami z poprzednich lat, kryptowalutami i dy
 
 ETF (fundusze notowane na giełdzie) rozlicza się tak samo jak akcje. ETF akumulujące nie wypłacają dywidend, więc podatek pojawia się dopiero przy sprzedaży. Podstawę i podatek zaokrągla się do pełnych złotych.
 
-**Polski dom maklerski** przysyła **PIT-8C** do końca lutego – są w nim przychody i koszty do przepisania do PIT-38. **Zagraniczny broker** PIT-8C nie wystawia – trzeba samodzielnie przeliczyć każdą transakcję na złote po kursie średnim NBP z ostatniego dnia roboczego przed dniem sprzedaży (przychód) i zakupu (koszt) – art. 11a. Część urzędów przyjmuje dzień zawarcia transakcji, a część dzień jej rozliczenia – ważne, żeby stosować jedną zasadę konsekwentnie.
+**Polski dom maklerski** przysyła **PIT-8C** do końca lutego – są w nim przychody i koszty do przepisania do PIT-38. **Zagraniczny broker** PIT-8C nie wystawia – trzeba samodzielnie przeliczyć każdą transakcję na złote po kursie średnim NBP z ostatniego dnia roboczego przed dniem sprzedaży (przychód) i zakupu (koszt) – art. 11a. Część urzędów przyjmuje dzień zawarcia transakcji, a część dzień jej rozliczenia – ważne, żeby stosować jedną zasadę konsekwentnie. Listę transakcji od zagranicznego brokera wklej do [kalkulatora PIT-38](/oszczedzanie/kalkulator-pit-38/) – sam dopasuje kupna metodą FIFO i pobierze kursy NBP.
 
 Sprawdź, ile zapłacisz:
 
