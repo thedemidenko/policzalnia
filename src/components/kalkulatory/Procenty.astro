@@ -1,0 +1,149 @@
+<form id="k-prc" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="pr-szybko">Wpisz działanie (opcjonalnie)</label>
+    <div class="kwota" data-jedn=""><input id="pr-szybko" name="szybko" type="text" placeholder="np. 15% z 200, 80 → 100, 200 + 23%" /></div>
+    <small id="pr-szybko-info"></small>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Co policzyć</legend>
+    <label><input type="radio" name="tryb" value="z" checked /><span>% z liczby</span></label>
+    <label><input type="radio" name="tryb" value="jaki" /><span>jaki to %</span></label>
+    <label><input type="radio" name="tryb" value="calosc" /><span>z jakiej liczby</span></label>
+    <label><input type="radio" name="tryb" value="zmiana" /><span>zmiana %</span></label>
+    <label><input type="radio" name="tryb" value="plusminus" /><span>dodaj / odejmij %</span></label>
+    <label><input type="radio" name="tryb" value="seria" /><span>kilka zmian</span></label>
+    <label><input type="radio" name="tryb" value="pp" /><span>punkty procentowe</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="pr-a" id="pr-a-et">Procent</label>
+      <div class="kwota" data-jedn="%" id="pr-a-box"><input id="pr-a" name="a" type="text" inputmode="decimal" value="15" /></div>
+    </div>
+    <div class="pole" id="pr-b-pole">
+      <label for="pr-b" id="pr-b-et">Liczba</label>
+      <div class="kwota" data-jedn="" id="pr-b-box"><input id="pr-b" name="b" type="text" inputmode="decimal" value="200" /></div>
+    </div>
+  </div>
+  <div class="pole" id="pr-kier-pole">
+    <label for="pr-kier">Zmiana</label>
+    <select id="pr-kier" name="kier">
+      <option value="plus" selected>dodaj procent (podwyżka)</option>
+      <option value="minus">odejmij procent (rabat, obniżka)</option>
+      <option value="cofnij-plus">cofnij podwyżkę – znam liczbę po podwyżce</option>
+      <option value="cofnij-minus">cofnij rabat – znam cenę po rabacie</option>
+    </select>
+  </div>
+  <div class="pole" id="pr-lista-pole">
+    <label for="pr-lista">Zmiany po kolei, w %</label>
+    <div class="kwota" data-jedn="%"><input id="pr-lista" name="lista" type="text" value="-20, -10" placeholder="np. -20, -10, +5" /></div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="pr-dl"></dl>
+  <ul class="uwagi" id="pr-uwagi" hidden></ul>
+  <div class="suma"><span id="pr-suma-et">Wynik</span><strong id="pr-wynik" data-glowny="Wynik"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl</div>
+</div></div>
+<script>
+  import { calosc, jakiProcent, listaZmian, odrobienie, poZmianie, procentZ, przedZmiana, punktyProcentowe, rozpoznaj, seria, zmiana, type TrybP } from '../../lib/procenty';
+  import { liczba } from '../../lib/format';
+  import { podlaczKalkulator } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-prc') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as RadioNodeList | HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (id: string, tak: boolean) => ($(id).style.display = tak ? '' : 'none');
+  const f = (n: number, max = 4) => (Number.isFinite(n) ? n.toLocaleString('pl-PL', { maximumFractionDigits: max }) : '–');
+  const fp = (n: number) => (Number.isFinite(n) ? `${f(n, 2)}%` : '–');
+  const zn = (n: number) => (n > 0 ? '+' : '') + fp(n);
+
+  const ETYKIETY: Record<TrybP, [string, string, string, string]> = {
+    z: ['Procent', '%', 'Z liczby', ''],
+    jaki: ['Liczba (część)', '', 'Z liczby (całość)', ''],
+    calosc: ['Liczba (część)', '', 'Stanowi procent', '%'],
+    zmiana: ['Wartość początkowa', '', 'Wartość końcowa', ''],
+    plusminus: ['Liczba', '', 'Procent', '%'],
+    seria: ['Wartość początkowa', '', '', ''],
+    pp: ['Wcześniej', '%', 'Teraz', '%'],
+  };
+
+  // szybkie pole – przestawia tryb i pola
+  $('pr-szybko').addEventListener('input', () => {
+    const r = rozpoznaj(val('szybko'));
+    const info = $('pr-szybko-info');
+    if (!val('szybko').trim()) { info.textContent = ''; return; }
+    if (!r) { info.textContent = 'Nie rozpoznano działania – wybierz rodzaj obliczenia poniżej.'; return; }
+    info.textContent = '';
+    form.querySelectorAll<HTMLInputElement>('input[name="tryb"]').forEach((x) => (x.checked = x.value === r.tryb));
+    let a = r.a, b = r.b;
+    if (r.tryb === 'plusminus') { (el('kier') as HTMLInputElement).value = b < 0 ? 'minus' : 'plus'; b = Math.abs(b); }
+    (el('a') as HTMLInputElement).value = String(a).replace('.', ',');
+    (el('b') as HTMLInputElement).value = String(b).replace('.', ',');
+  });
+
+  const przelicz = () => {
+    const tryb = val('tryb') as TrybP;
+    const a = liczba(val('a')), b = liczba(val('b')), kier = val('kier');
+    const [ea, ja, eb, jb] = ETYKIETY[tryb];
+    $('pr-a-et').textContent = tryb === 'plusminus' && kier.startsWith('cofnij') ? (kier === 'cofnij-minus' ? 'Cena po rabacie' : 'Liczba po podwyżce') : ea;
+    $('pr-a-box').dataset.jedn = ja; $('pr-b-et').textContent = eb; $('pr-b-box').dataset.jedn = jb;
+    pokaz('pr-b-pole', tryb !== 'seria');
+    pokaz('pr-kier-pole', tryb === 'plusminus');
+    pokaz('pr-lista-pole', tryb === 'seria');
+
+    const w: [string, string][] = [];
+    const uwagi: string[] = [];
+    let glowny = '', et = 'Wynik';
+    if (tryb === 'z') {
+      const x = procentZ(a, b); et = `${fp(a)} z ${f(b)}`; glowny = f(x);
+      w.push(['Jak policzyć', `${f(b)} × ${f(a)} ÷ 100 = ${f(x)}`], ['Po dodaniu', f(b + x)], ['Po odjęciu', f(b - x)]);
+    } else if (tryb === 'jaki') {
+      const x = jakiProcent(a, b); et = `${f(a)} z ${f(b)} to`; glowny = fp(x);
+      w.push(['Jak policzyć', `${f(a)} ÷ ${f(b)} × 100 = ${fp(x)}`], ['Ułamek', `${f(a)}/${f(b)}`]);
+      if (Number.isFinite(x)) w.push(['Pozostała część', `${f(b - a)} (${fp(100 - x)})`]);
+    } else if (tryb === 'calosc') {
+      const x = calosc(a, b); et = `${f(a)} to ${fp(b)} liczby`; glowny = f(x);
+      w.push(['Jak policzyć', `${f(a)} × 100 ÷ ${f(b)} = ${f(x)}`], ['Sprawdzenie', `${fp(b)} z ${f(x)} = ${f(procentZ(b, x))}`]);
+    } else if (tryb === 'zmiana') {
+      const x = zmiana(a, b); et = x >= 0 ? 'Wzrost o' : 'Spadek o'; glowny = fp(Math.abs(x));
+      w.push(['Jak policzyć', `(${f(b)} − ${f(a)}) ÷ ${f(Math.abs(a))} × 100 = ${zn(x)}`], ['Różnica', f(b - a)], ['Krotność', `${f(b / a, 4)} ×`]);
+      if (Number.isFinite(x) && x !== 0) {
+        w.push(['Żeby wrócić do wartości początkowej', zn(odrobienie(x))]);
+        w.push([`${f(a)} w stosunku do ${f(b)}`, zn(zmiana(b, a))]);
+        uwagi.push(x < 0
+          ? `Spadek o ${fp(-x)} odrabia dopiero wzrost o ${fp(odrobienie(x))} – bo procent liczy się od mniejszej już liczby.`
+          : `Liczba ${f(b)} jest o ${fp(x)} większa od ${f(a)}, ale ${f(a)} jest o ${fp(-zmiana(b, a))} mniejsza od ${f(b)} – podstawa procentu jest inna.`);
+      }
+      if (a < 0) uwagi.push('Przy wartości początkowej ujemnej zmianę liczymy od jej wartości bezwzględnej, żeby wzrost (np. z −50 do −40) był dodatni.');
+    } else if (tryb === 'plusminus') {
+      const p = kier === 'plus' || kier === 'cofnij-plus' ? b : -b;
+      if (kier.startsWith('cofnij')) {
+        const x = przedZmiana(a, p); et = kier === 'cofnij-minus' ? 'Cena przed rabatem' : 'Liczba przed podwyżką'; glowny = f(x, 2);
+        w.push(['Jak policzyć', `${f(a)} ÷ ${f(1 + p / 100)} = ${f(x, 2)}`], [kier === 'cofnij-minus' ? 'Kwota rabatu' : 'Kwota podwyżki', f(Math.abs(x - a), 2)]);
+        uwagi.push(`Częsty błąd: ${p < 0 ? 'dodanie' : 'odjęcie'} ${fp(b)} do wyniku. ${f(a)} ${p < 0 ? '+' : '−'} ${fp(b)} daje ${f(poZmianie(a, -p), 2)}, a nie ${f(x, 2)}.`);
+      } else {
+        const x = poZmianie(a, p); et = p >= 0 ? `Po podwyżce o ${fp(b)}` : `Po obniżce o ${fp(b)}`; glowny = f(x, 2);
+        w.push(['Jak policzyć', `${f(a)} × ${f(1 + p / 100)} = ${f(x, 2)}`], [p >= 0 ? 'Kwota podwyżki' : 'Kwota obniżki', f(Math.abs(x - a), 2)]);
+        w.push(['Żeby wrócić do wartości początkowej', zn(odrobienie(p))]);
+      }
+    } else if (tryb === 'seria') {
+      const z = listaZmian(val('lista'));
+      const s = seria(a, z); et = 'Wynik po zmianach'; glowny = f(s.wynik, 2);
+      let biez = a;
+      z.forEach((p, i) => { biez = poZmianie(biez, p); w.push([`${i + 1}. ${zn(p)}`, f(biez, 2)]); });
+      w.push(['Łączna zmiana', zn(s.laczna)], ['Suma procentów (błędnie)', zn(s.suma)]);
+      if (z.length > 1 && Math.abs(s.laczna - s.suma) > 1e-9) uwagi.push(`Procentów nie można po prostu dodawać: ${z.map(zn).join(' i ')} to łącznie ${zn(s.laczna)}, a nie ${zn(s.suma)}. Każda kolejna zmiana liczy się od wyniku poprzedniej.`);
+      if (!z.length) uwagi.push('Wpisz zmiany po przecinku, np. -20, -10, +5.');
+    } else {
+      const p = punktyProcentowe(a, b); et = 'Zmiana w punktach'; glowny = `${p.pp > 0 ? '+' : ''}${f(p.pp, 2)} pp`;
+      w.push(['Punkty procentowe', `${fp(b)} − ${fp(a)} = ${f(p.pp, 2)} pp`], ['Zmiana procentowa', zn(p.proc)]);
+      uwagi.push(`Wzrost z ${fp(a)} do ${fp(b)} to zmiana o ${f(Math.abs(p.pp), 2)} pp (punktów procentowych), ale ${fp(Math.abs(p.proc))} w ujęciu procentowym. Przy stopach procentowych, inflacji czy bezrobociu media podają zwykle punkty procentowe.`);
+    }
+    $('pr-dl').innerHTML = w.map(([x, y]) => `<dt>${x}</dt><dd>${y}</dd>`).join('');
+    $('pr-suma-et').textContent = et;
+    const g = $('pr-wynik'); g.textContent = glowny; g.dataset.wartosc = glowny; g.dataset.glowny = et;
+    const ul = $('pr-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

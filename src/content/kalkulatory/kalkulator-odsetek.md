@@ -27,6 +27,7 @@ faq:
   - pytanie: Dlaczego kalkulator przyjmuje rok jako 365 dni?
     odpowiedz: Przepisy nie określają liczby dni w roku dla odsetek ustawowych, a w praktyce sądów i większości kalkulatorów przyjmuje się 365 dni także w latach przestępnych. Przy 366 dniach wynik za rok przestępny byłby nieznacznie niższy.
 powiazane:
+  - kalkulator-procentowy
   - odsetki-podatkowe
   - odsetki-zus
   - kredyt-gotowkowy

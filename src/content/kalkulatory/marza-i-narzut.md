@@ -21,6 +21,7 @@ faq:
   - pytanie: Co to jest próg rentowności?
     odpowiedz: To liczba sztuk, przy której zysk ze sprzedaży pokrywa koszty stałe – czynsz, ZUS, reklamę. Przy 5000 zł kosztów stałych w miesiącu i 50 zł zysku na sztuce trzeba sprzedać 100 sztuk, żeby wyjść na zero.
 powiazane:
+  - kalkulator-procentowy
   - kalkulator-vat
   - ryczalt
   - kalkulator-b2b

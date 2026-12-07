@@ -27,6 +27,7 @@ faq:
   - pytanie: Lokata czy konto oszczędnościowe?
     odpowiedz: Lokata daje stałe oprocentowanie na określony czas, ale pieniądze są zamrożone. Konto oszczędnościowe ma zmienne oprocentowanie i kapitalizację zwykle co miesiąc, za to wypłacisz pieniądze w każdej chwili. Oba policzysz w kalkulatorze – konto jako lokatę z kapitalizacją miesięczną.
 powiazane:
+  - kalkulator-procentowy
   - obligacje
   - inflacja
   - procent-skladany

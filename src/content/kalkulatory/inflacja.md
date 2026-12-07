@@ -25,6 +25,7 @@ faq:
   - pytanie: Skąd pochodzą dane o inflacji?
     odpowiedz: Z Głównego Urzędu Statystycznego – wskaźniki cen towarów i usług konsumpcyjnych (CPI), roczne od 1950 r. i miesięczne od 1982 r. GUS publikuje szybki szacunek na koniec miesiąca, a pełne dane ok. 15. dnia następnego miesiąca. Kalkulator aktualizujemy po każdej publikacji.
 powiazane:
+  - kalkulator-procentowy
   - obligacje
   - lokaty
   - inwestycje

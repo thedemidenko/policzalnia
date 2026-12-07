@@ -203,5 +203,6 @@ export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
     { nazwa: 'Oszczędności i inwestycje', slugi: ['lokaty', 'obligacje', 'inwestycje', 'procent-skladany', 'inflacja', 'kalkulator-odsetek'] },
     { nazwa: 'Emerytura na własną rękę', slugi: ['ike', 'ikze', 'ppk'] },
     { nazwa: 'Podatki od zysków', slugi: ['podatek-belki', 'podatek-od-wygranej'] },
+    { nazwa: 'Przydatne narzędzia', slugi: ['kalkulator-procentowy'] },
   ],
 };
