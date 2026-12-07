@@ -1,0 +1,239 @@
+---
+import { CENY_DOMYSLNE as C } from '../../lib/paliwo';
+const pl = (n: number) => n.toLocaleString('pl-PL');
+---
+<form id="k-paliwo" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co chcesz policzyć</legend>
+    <label><input type="radio" name="tryb" value="trasa" checked /><span>koszt trasy</span></label>
+    <label><input type="radio" name="tryb" value="spalanie" /><span>spalanie z tankowań</span></label>
+    <label><input type="radio" name="tryb" value="porownaj" /><span>benzyna, LPG, diesel, prąd</span></label>
+    <label><input type="radio" name="tryb" value="zasieg" /><span>ile przejadę</span></label>
+  </fieldset>
+
+  <div id="pa-trasa">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pa-km">Długość trasy</label>
+        <div class="kwota" data-jedn="km"><input id="pa-km" name="km" type="text" inputmode="decimal" value="300" /></div>
+      </div>
+      <div class="pole">
+        <label for="pa-naped">Napęd</label>
+        <select id="pa-naped" name="naped">
+          <option value="benzyna" selected>benzyna</option><option value="diesel">diesel</option><option value="lpg">LPG</option><option value="prad">prąd (auto elektryczne)</option>
+        </select>
+      </div>
+    </div>
+    <label class="przelacznik"><input type="checkbox" name="obie" checked /><span>w obie strony</span></label>
+  </div>
+
+  <div class="pole-para" id="pa-zuz-blok">
+    <div class="pole">
+      <label for="pa-zuz" id="pa-zuz-et">Spalanie</label>
+      <div class="kwota" data-jedn="l/100 km" id="pa-zuz-j"><input id="pa-zuz" name="zuz" type="text" inputmode="decimal" value="7" /></div>
+    </div>
+    <div class="pole">
+      <label for="pa-cena" id="pa-cena-et">Cena za litr</label>
+      <div class="kwota" data-jedn="zł"><input id="pa-cena" name="cena" type="text" inputmode="decimal" value={pl(C.pb95)} /></div>
+    </div>
+  </div>
+
+  <div id="pa-trasa2">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pa-osoby">Liczba osób do podziału kosztów</label>
+        <div class="kwota" data-jedn="os."><input id="pa-osoby" name="osoby" type="text" inputmode="numeric" value="1" /></div>
+      </div>
+      <div class="pole">
+        <label for="pa-oplaty">Autostrady, parkingi (razem)</label>
+        <div class="kwota" data-jedn="zł"><input id="pa-oplaty" name="oplaty" type="text" inputmode="decimal" value="0" /></div>
+      </div>
+    </div>
+    <div class="pole">
+      <label for="pa-razy">Ile razy w miesiącu (np. dojazdy do pracy; 0 = jednorazowo)</label>
+      <div class="kwota" data-jedn="×"><input id="pa-razy" name="razy" type="text" inputmode="numeric" value="0" /></div>
+    </div>
+  </div>
+
+  <div id="pa-spal">
+    <div class="pole">
+      <label for="pa-tank">Tankowania do pełna – każde w osobnej linii: km od poprzedniego tankowania, litry, cena (opcjonalnie)</label>
+      <textarea id="pa-tank" name="tank" rows="5">612 41,3 5,89
+548 38,9 5,84
+701 45,2 5,79</textarea>
+    </div>
+  </div>
+
+  <div id="pa-por">
+    <div class="pole">
+      <label for="pa-przebieg">Roczny przebieg</label>
+      <div class="kwota" data-jedn="km"><input id="pa-przebieg" name="przebieg" type="text" inputmode="numeric" value="15000" /></div>
+    </div>
+    <div class="pole-para">
+      <div class="pole"><label for="pa-bz">Benzyna – l/100 km</label><div class="kwota" data-jedn="l"><input id="pa-bz" name="bz" type="text" inputmode="decimal" value="7" /></div></div>
+      <div class="pole"><label for="pa-bc">Benzyna – zł/l</label><div class="kwota" data-jedn="zł"><input id="pa-bc" name="bc" type="text" inputmode="decimal" value={pl(C.pb95)} /></div></div>
+    </div>
+    <div class="pole-para">
+      <div class="pole"><label for="pa-lz">LPG – l/100 km</label><div class="kwota" data-jedn="l"><input id="pa-lz" name="lz" type="text" inputmode="decimal" value="8,5" /></div></div>
+      <div class="pole"><label for="pa-lc">LPG – zł/l</label><div class="kwota" data-jedn="zł"><input id="pa-lc" name="lc" type="text" inputmode="decimal" value={pl(C.lpg)} /></div></div>
+    </div>
+    <div class="pole-para">
+      <div class="pole"><label for="pa-dz">Diesel – l/100 km</label><div class="kwota" data-jedn="l"><input id="pa-dz" name="dz" type="text" inputmode="decimal" value="5,5" /></div></div>
+      <div class="pole"><label for="pa-dc">Diesel – zł/l</label><div class="kwota" data-jedn="zł"><input id="pa-dc" name="dc" type="text" inputmode="decimal" value={pl(C.on)} /></div></div>
+    </div>
+    <div class="pole-para">
+      <div class="pole"><label for="pa-ez">Prąd – kWh/100 km</label><div class="kwota" data-jedn="kWh"><input id="pa-ez" name="ez" type="text" inputmode="decimal" value="17" /></div></div>
+      <div class="pole"><label for="pa-ec">Prąd – zł/kWh</label><div class="kwota" data-jedn="zł"><input id="pa-ec" name="ec" type="text" inputmode="decimal" value={pl(C.prad)} /></div></div>
+    </div>
+    <div class="pole">
+      <label for="pa-inst">Koszt montażu instalacji LPG</label>
+      <div class="kwota" data-jedn="zł"><input id="pa-inst" name="inst" type="text" inputmode="decimal" value="4000" /></div>
+    </div>
+  </div>
+
+  <div id="pa-zas">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="pa-zm">Znam</label>
+        <select id="pa-zm" name="zm"><option value="budzet" selected>kwotę do wydania</option><option value="litry">ilość paliwa w baku</option></select>
+      </div>
+      <div class="pole">
+        <label for="pa-zw" id="pa-zw-et">Kwota</label>
+        <div class="kwota" data-jedn="zł" id="pa-zw-j"><input id="pa-zw" name="zw" type="text" inputmode="decimal" value="200" /></div>
+      </div>
+    </div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="pa-dl"></dl>
+  <ul class="uwagi" id="pa-uwagi" hidden></ul>
+  <div class="suma"><span id="pa-suma-et">Koszt paliwa</span><strong id="pa-wynik" data-glowny="Koszt paliwa"></strong></div>
+  <div class="stopka-paragonu" id="pa-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="pa-tab-box">
+  <summary id="pa-tab-sum">Szczegóły</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr id="pa-tab-head"></tr></thead>
+    <tbody id="pa-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { CENY_DOMYSLNE, kosztRoczny, kosztTrasy, parsujTankowania, spalanie as sredniePalenie, zasieg, zwrotLpg, type Naped } from '../../lib/paliwo';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-paliwo') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const zazn = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (id: string, tak: boolean) => ($(id).style.display = tak ? '' : 'none');
+  const l2 = (n: number, c = 2) => (Number.isFinite(n) ? n.toLocaleString('pl-PL', { maximumFractionDigits: c }) : '–');
+  const KWH = (n: Naped) => n === 'prad';
+  const DOMYSLNE: Record<Naped, [number, number]> = { benzyna: [7, CENY_DOMYSLNE.pb95], diesel: [5.5, CENY_DOMYSLNE.on], lpg: [8.5, CENY_DOMYSLNE.lpg], prad: [17, CENY_DOMYSLNE.prad] };
+
+  // zmiana napędu podstawia typowe spalanie i średnią cenę – można je nadpisać
+  ($('pa-naped') as HTMLSelectElement).addEventListener('change', () => {
+    const [z, c] = DOMYSLNE[val('naped') as Naped];
+    ($('pa-zuz') as HTMLInputElement).value = l2(z); ($('pa-cena') as HTMLInputElement).value = l2(c);
+  });
+
+  const liczPaliwo = () => {
+    const tryb = val('tryb'), naped = val('naped') as Naped;
+    pokaz('pa-trasa', tryb === 'trasa'); pokaz('pa-trasa2', tryb === 'trasa');
+    pokaz('pa-zuz-blok', tryb === 'trasa' || tryb === 'zasieg');
+    pokaz('pa-spal', tryb === 'spalanie'); pokaz('pa-por', tryb === 'porownaj'); pokaz('pa-zas', tryb === 'zasieg');
+    const prad = tryb === 'trasa' && KWH(naped);
+    $('pa-zuz-et').textContent = prad ? 'Zużycie energii' : 'Spalanie';
+    $('pa-zuz-j').dataset.jedn = prad ? 'kWh/100 km' : 'l/100 km';
+    $('pa-cena-et').textContent = prad ? 'Cena za kWh' : 'Cena za litr';
+    const jl = prad ? 'kWh' : 'l';
+
+    const wiersze: [string, string][] = [], uwagi: string[] = [];
+    let glowna = 0, glowny = 'Koszt paliwa', stopka = 'policzalnia.pl', tab = false;
+    const head = $('pa-tab-head'), body = $('pa-tab');
+    const zuz = liczba(val('zuz')), cena = liczba(val('cena'));
+
+    if (tryb === 'trasa') {
+      const razy = Math.max(0, Math.round(liczba(val('razy'))));
+      const w = kosztTrasy({ km: liczba(val('km')), obieStrony: zazn('obie'), spalanie: zuz, cena, osoby: liczba(val('osoby')), inne: liczba(val('oplaty')) });
+      wiersze.push(['Dystans', `${l2(w.km, 1)} km`], [prad ? 'Zużyta energia' : 'Zużyte paliwo', `${l2(w.litry)} ${jl}`], [prad ? 'Koszt energii' : 'Koszt paliwa', zl(w.paliwo)]);
+      if (liczba(val('oplaty'))) wiersze.push(['Opłaty drogowe i parkingi', zl(liczba(val('oplaty')))], ['Razem', zl(w.razem)]);
+      wiersze.push(['Koszt 100 km', zl(w.na100)], ['Koszt 1 km', zl(w.naKm)]);
+      const osoby = Math.max(1, Math.round(liczba(val('osoby'))));
+      if (osoby > 1) wiersze.push([`Na osobę (${osoby} os.)`, zl(w.naOsobe)]);
+      glowna = w.razem; glowny = 'Koszt przejazdu';
+      if (razy > 0) {
+        wiersze.push([`Miesięcznie (${razy}×)`, zl(w.razem * razy)], ['Rocznie (12 mies.)', zl(w.razem * razy * 12)]);
+        if (osoby > 1) wiersze.push(['Miesięcznie na osobę', zl(w.naOsobe * razy)]);
+        glowna = w.razem * razy; glowny = 'Koszt miesięcznie';
+      }
+      if (naped === 'lpg') uwagi.push('Auto na LPG spala więcej litrów niż na benzynie (zwykle o 15–25%), bo litr gazu ma mniej energii – wpisz spalanie gazu, nie benzyny. Silnik zużywa też trochę benzyny przy rozruchu.');
+      if (prad) uwagi.push('Cena prądu w domu to suma energii i opłat dystrybucyjnych z rachunku. Na szybkich ładowarkach przy trasie kWh jest wyraźnie droższa – wpisz cenę z aplikacji operatora. Jeśli podajesz zużycie z komputera auta, dolicz straty przy ładowaniu – z gniazdka pobierzesz kilka–kilkanaście procent więcej energii.');
+      stopka = `policzalnia.pl · ${l2(zuz, 1)} ${jl}/100 km × ${zl(cena)}`;
+    } else if (tryb === 'spalanie') {
+      const { tankowania, bledy } = parsujTankowania(($('pa-tank') as HTMLTextAreaElement).value);
+      const s = sredniePalenie(tankowania);
+      glowna = s.na100; glowny = 'Średnie spalanie';
+      wiersze.push(['Przejechane km', l2(s.km, 1)], ['Zatankowane litry', l2(s.litry)], ['Liczba tankowań', String(tankowania.length)]);
+      if (Number.isFinite(s.kosztNaKm)) wiersze.push(['Wydane na paliwo', zl(s.koszt)], ['Koszt 1 km', zl(s.kosztNaKm)], ['Koszt 100 km', zl(s.kosztNaKm * 100)]);
+      if (bledy.length) uwagi.push(`Pominięto linie: ${bledy.join(', ')}. Każda linia to przebieg i litry, np. „612 41,3” albo „612 41,3 5,89”.`);
+      uwagi.push('Tankuj zawsze do pełna (do pierwszego odbicia pistoletu) i zapisuj przebieg z licznika dziennego. Litry z danego tankowania to paliwo zużyte na kilometry od poprzedniego tankowania. Średnia z kilku tankowań jest dokładniejsza niż z jednego.');
+      if (tankowania.length > 1 && s.pozycje.length) {
+        const min = Math.min(...s.pozycje.map((p) => p.na100)), max = Math.max(...s.pozycje.map((p) => p.na100));
+        if (max - min > 2) uwagi.push(`Spalanie wahało się od ${l2(min, 1)} do ${l2(max, 1)} l/100 km – zwykle to różnica między jazdą w mieście a w trasie albo zimą a latem.`);
+      }
+      tab = s.pozycje.length > 0;
+      if (tab) {
+        $('pa-tab-sum').textContent = 'Spalanie w każdym tankowaniu';
+        head.innerHTML = '<th>Nr</th><th>Km</th><th>Litry</th><th>l/100 km</th>';
+        body.innerHTML = s.pozycje.map((p, i) => `<tr><td>${i + 1}</td><td>${l2(p.km, 1)}</td><td>${l2(p.litry)}</td><td>${l2(p.na100)}</td></tr>`).join('');
+      }
+      stopka = `policzalnia.pl · ${tankowania.length} tankowań`;
+    } else if (tryb === 'porownaj') {
+      const przebieg = liczba(val('przebieg'));
+      const warianty = [
+        { nazwa: 'benzyna', naped: 'benzyna' as Naped, zuzycie: liczba(val('bz')), cena: liczba(val('bc')), j: 'l' },
+        { nazwa: 'LPG', naped: 'lpg' as Naped, zuzycie: liczba(val('lz')), cena: liczba(val('lc')), j: 'l' },
+        { nazwa: 'diesel', naped: 'diesel' as Naped, zuzycie: liczba(val('dz')), cena: liczba(val('dc')), j: 'l' },
+        { nazwa: 'prąd', naped: 'prad' as Naped, zuzycie: liczba(val('ez')), cena: liczba(val('ec')), j: 'kWh' },
+      ].map((w) => ({ ...w, k: kosztRoczny(w, przebieg) }));
+      const benz = warianty[0], lpg = warianty[1];
+      warianty.forEach((w) => wiersze.push([`${w.nazwa} – 100 km / rocznie`, `${zl(w.k.na100)} / ${zl(w.k.rocznie)}`]));
+      const naj = warianty.reduce((a, b) => (b.k.rocznie < a.k.rocznie ? b : a));
+      glowna = naj.k.rocznie; glowny = `Najtaniej rocznie – ${naj.nazwa}`;
+      const z = zwrotLpg(liczba(val('inst')), benz, lpg, przebieg);
+      if (Number.isFinite(z.km)) {
+        wiersze.push(['LPG – oszczędność rocznie', zl(z.rocznie)], ['Instalacja LPG zwróci się po', `${z.km.toLocaleString('pl-PL')} km (ok. ${z.miesiace} mies.)`]);
+        if (z.miesiace > 60) uwagi.push('Przy tym przebiegu instalacja LPG zwraca się dopiero po ponad 5 latach – opłaca się przy dużych przebiegach i aucie, którym zamierzasz jeździć długo.');
+      } else uwagi.push('Przy tych cenach i spalaniu jazda na LPG nie jest tańsza od benzyny – instalacja się nie zwróci.');
+      uwagi.push('Porównanie obejmuje tylko paliwo i prąd. Diesel i auto elektryczne są zwykle droższe w zakupie, a LPG wymaga przeglądów instalacji – uwzględnij to, wybierając auto.');
+      tab = true;
+      $('pa-tab-sum').textContent = 'Koszt paliwa w kolejnych latach';
+      head.innerHTML = '<th>Lata</th>' + warianty.filter((w) => w.nazwa !== 'LPG').map((w) => `<th>${w.nazwa}</th>`).join('');
+      body.innerHTML = [1, 3, 5, 10].map((n) => `<tr><td>${n}</td>${warianty.filter((w) => w.nazwa !== 'LPG').map((w) => `<td>${zl(w.k.rocznie * n)}</td>`).join('')}</tr>`).join('');
+      stopka = `policzalnia.pl · ${przebieg.toLocaleString('pl-PL')} km rocznie`;
+    } else {
+      const zm = val('zm'), w = liczba(val('zw'));
+      $('pa-zw-et').textContent = zm === 'budzet' ? 'Kwota' : 'Paliwo w baku';
+      $('pa-zw-j').dataset.jedn = zm === 'budzet' ? 'zł' : 'l';
+      const litry = zm === 'budzet' ? (cena > 0 ? w / cena : 0) : w;
+      const km = zasieg(litry, zuz);
+      glowna = km; glowny = 'Przejedziesz';
+      wiersze.push(['Paliwo', `${l2(litry)} l`], ['Wartość paliwa', zl(litry * cena)], ['Zasięg', `${l2(km, 0)} km`]);
+      uwagi.push('Zasięg liczymy ze średniego spalania – w mieście, zimą i przy dużej prędkości będzie mniejszy. Nie jedź na rezerwie do końca.');
+    }
+
+    $('pa-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    $('pa-suma-et').textContent = glowny;
+    const el = $('pa-wynik'); el.dataset.glowny = glowny;
+    if (tryb === 'spalanie') { const t = `${l2(glowna)} l/100 km`; el.textContent = t; el.dataset.wartosc = t; delete el.dataset.n; }
+    else if (tryb === 'zasieg') { const t = `${l2(glowna, 0)} km`; el.textContent = t; el.dataset.wartosc = t; delete el.dataset.n; }
+    else ustawKwote(el, glowna);
+    $('pa-stopka').textContent = stopka;
+    const ul = $('pa-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    pokaz('pa-tab-box', tab);
+  };
+  podlaczKalkulator(form, liczPaliwo);
+  $('pa-tank').addEventListener('input', liczPaliwo);
+  ($('pa-naped') as HTMLSelectElement).addEventListener('change', liczPaliwo);
+</script>

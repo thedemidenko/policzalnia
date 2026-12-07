@@ -23,6 +23,7 @@ faq:
 powiazane:
   - procent-skladany
   - marza-i-narzut
+  - koszt-paliwa
   - kalkulator-vat
   - inflacja
   - kalkulator-odsetek

@@ -27,6 +27,7 @@ faq:
 powiazane:
   - dieta-zagraniczna
   - kilometrowka
+  - koszt-paliwa
   - nadgodziny
   - dni-robocze
   - kalkulator-wynagrodzen

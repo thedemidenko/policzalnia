@@ -98,6 +98,7 @@ content:
             - { value: dywidenda, label: Podatek od dywidendy }
             - { value: rrso, label: RRSO – rzeczywista roczna stopa oprocentowania }
             - { value: samochodowy, label: Kredyt samochodowy }
+            - { value: paliwo, label: Koszt paliwa i spalanie }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }

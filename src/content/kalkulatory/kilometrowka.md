@@ -24,6 +24,7 @@ faq:
     odpowiedz: Nie. Kilometrówka dotyczy pracowników. Przedsiębiorca, który używa samochodu osobowego także prywatnie, zalicza do kosztów 75% wydatków na jego używanie (art. 23 ust. 1 pkt 46a ustawy o PIT), a przy aucie wyłącznie firmowym – 100%, z ewidencją przebiegu.
 powiazane:
   - delegacja
+  - koszt-paliwa
   - dieta-zagraniczna
   - leasing
   - amortyzacja

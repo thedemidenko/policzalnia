@@ -25,6 +25,7 @@ powiazane:
   - kredyt-gotowkowy
   - leasing
   - akcyza-samochodu
+  - koszt-paliwa
   - pcc
   - nadplata-kredytu
 poradniki:
