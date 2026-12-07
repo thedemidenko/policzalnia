@@ -96,6 +96,7 @@ content:
             - { value: procenty, label: Kalkulator procentowy }
             - { value: kursy-walut, label: Kursy walut NBP i różnice kursowe }
             - { value: dywidenda, label: Podatek od dywidendy }
+            - { value: rrso, label: RRSO – rzeczywista roczna stopa oprocentowania }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }

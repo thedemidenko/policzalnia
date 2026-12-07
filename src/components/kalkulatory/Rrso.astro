@@ -1,0 +1,244 @@
+<form id="k-rrso" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co znasz</legend>
+    <label><input type="radio" name="tryb" value="raty" checked /><span>kwotę i ratę</span></label>
+    <label><input type="radio" name="tryb" value="jednorazowa" /><span>pożyczkę na dni</span></label>
+    <label><input type="radio" name="tryb" value="harmonogram" /><span>harmonogram z datami</span></label>
+    <label><input type="radio" name="tryb" value="porownaj" /><span>porównaj oferty</span></label>
+  </fieldset>
+
+  <div id="rr-raty">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="rr-kwota">Kwota wypłacona do ręki</label>
+        <div class="kwota" data-jedn="zł"><input id="rr-kwota" name="kwota" type="text" inputmode="decimal" value="10000" /></div>
+      </div>
+      <div class="pole">
+        <label for="rr-liczba">Liczba rat miesięcznych</label>
+        <div class="kwota" data-jedn="rat"><input id="rr-liczba" name="liczba" type="text" inputmode="numeric" value="24" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="rr-rata">Rata</label>
+        <div class="kwota" data-jedn="zł"><input id="rr-rata" name="rata" type="text" inputmode="decimal" value="470" /></div>
+      </div>
+      <div class="pole">
+        <label for="rr-zgory">Opłaty płacone przy wypłacie</label>
+        <div class="kwota" data-jedn="zł"><input id="rr-zgory" name="zgory" type="text" inputmode="decimal" value="600" /></div>
+      </div>
+    </div>
+    <details class="wplaty">
+      <summary>Opłaty miesięczne, rata balonowa, oprocentowanie z umowy</summary>
+      <div class="pole-para">
+        <div class="pole">
+          <label for="rr-mies">Opłata co miesiąc obok raty (np. ubezpieczenie)</label>
+          <div class="kwota" data-jedn="zł"><input id="rr-mies" name="mies" type="text" inputmode="decimal" value="0" /></div>
+        </div>
+        <div class="pole">
+          <label for="rr-ostatnia">Ostatnia rata, jeśli inna (0 = taka sama)</label>
+          <div class="kwota" data-jedn="zł"><input id="rr-ostatnia" name="ostatnia" type="text" inputmode="decimal" value="0" /></div>
+        </div>
+      </div>
+      <div class="pole">
+        <label for="rr-nom">Oprocentowanie nominalne z umowy (opcjonalnie – pozwala sprawdzić limity kosztów)</label>
+        <div class="kwota" data-jedn="%"><input id="rr-nom" name="nom" type="text" inputmode="decimal" value="" placeholder="np. 9,5" /></div>
+      </div>
+    </details>
+  </div>
+
+  <div id="rr-jedn">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="rr-jk">Kwota pożyczki (do ręki)</label>
+        <div class="kwota" data-jedn="zł"><input id="rr-jk" name="jk" type="text" inputmode="decimal" value="1000" /></div>
+      </div>
+      <div class="pole">
+        <label for="rr-jz">Kwota do zwrotu (razem z opłatami)</label>
+        <div class="kwota" data-jedn="zł"><input id="rr-jz" name="jz" type="text" inputmode="decimal" value="1100" /></div>
+      </div>
+    </div>
+    <div class="pole">
+      <label for="rr-jd">Po ilu dniach zwrot</label>
+      <div class="kwota" data-jedn="dni"><input id="rr-jd" name="jd" type="text" inputmode="numeric" value="30" /></div>
+    </div>
+  </div>
+
+  <div id="rr-harm">
+    <div class="pole-para">
+      <div class="pole">
+        <label for="rr-hd">Data wypłaty</label>
+        <div class="kwota" data-jedn=""><input id="rr-hd" name="hd" type="date" value="2027-01-15" /></div>
+      </div>
+      <div class="pole">
+        <label for="rr-hk">Kwota wypłacona</label>
+        <div class="kwota" data-jedn="zł"><input id="rr-hk" name="hk" type="text" inputmode="decimal" value="5000" /></div>
+      </div>
+    </div>
+    <div class="pole">
+      <label for="rr-hl">Spłaty i opłaty – każda w osobnej linii: data i kwota (np. 2027-02-15 1000)</label>
+      <textarea id="rr-hl" name="hl" rows="7">2027-01-15 250
+2027-02-15 1300
+2027-03-15 1300
+2027-04-15 1300
+2027-05-15 1300</textarea>
+    </div>
+  </div>
+
+  <div id="rr-por">
+    <div class="pole-para">
+      <div class="pole"><label for="rr-o1k">Oferta A – kwota do ręki</label><div class="kwota" data-jedn="zł"><input id="rr-o1k" name="o1k" type="text" inputmode="decimal" value="10000" /></div></div>
+      <div class="pole"><label for="rr-o1r">rata × liczba rat</label><div class="pole-para"><div class="kwota" data-jedn="zł"><input id="rr-o1r" name="o1r" type="text" inputmode="decimal" value="500" aria-label="Oferta A – rata" /></div><div class="kwota" data-jedn="rat"><input id="rr-o1n" name="o1n" type="text" inputmode="numeric" value="24" aria-label="Oferta A – liczba rat" /></div></div></div>
+    </div>
+    <div class="pole"><label for="rr-o1f">Oferta A – opłaty przy wypłacie</label><div class="kwota" data-jedn="zł"><input id="rr-o1f" name="o1f" type="text" inputmode="decimal" value="0" /></div></div>
+    <div class="pole-para">
+      <div class="pole"><label for="rr-o2k">Oferta B – kwota do ręki</label><div class="kwota" data-jedn="zł"><input id="rr-o2k" name="o2k" type="text" inputmode="decimal" value="10000" /></div></div>
+      <div class="pole"><label for="rr-o2r">rata × liczba rat</label><div class="pole-para"><div class="kwota" data-jedn="zł"><input id="rr-o2r" name="o2r" type="text" inputmode="decimal" value="470" aria-label="Oferta B – rata" /></div><div class="kwota" data-jedn="rat"><input id="rr-o2n" name="o2n" type="text" inputmode="numeric" value="24" aria-label="Oferta B – liczba rat" /></div></div></div>
+    </div>
+    <div class="pole"><label for="rr-o2f">Oferta B – opłaty przy wypłacie</label><div class="kwota" data-jedn="zł"><input id="rr-o2f" name="o2f" type="text" inputmode="decimal" value="600" /></div></div>
+    <div class="pole-para">
+      <div class="pole"><label for="rr-o3k">Oferta C – kwota do ręki</label><div class="kwota" data-jedn="zł"><input id="rr-o3k" name="o3k" type="text" inputmode="decimal" value="10000" /></div></div>
+      <div class="pole"><label for="rr-o3r">rata × liczba rat</label><div class="pole-para"><div class="kwota" data-jedn="zł"><input id="rr-o3r" name="o3r" type="text" inputmode="decimal" value="445" aria-label="Oferta C – rata" /></div><div class="kwota" data-jedn="rat"><input id="rr-o3n" name="o3n" type="text" inputmode="numeric" value="24" aria-label="Oferta C – liczba rat" /></div></div></div>
+    </div>
+    <div class="pole"><label for="rr-o3f">Oferta C – opłaty przy wypłacie</label><div class="kwota" data-jedn="zł"><input id="rr-o3f" name="o3f" type="text" inputmode="decimal" value="1200" /></div></div>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="rr-dl"></dl>
+  <ul class="uwagi" id="rr-uwagi" hidden></ul>
+  <div class="suma"><span id="rr-suma-et">RRSO</span><strong id="rr-wynik" data-glowny="RRSO"></strong></div>
+  <div class="stopka-paragonu" id="rr-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="rr-tab-box">
+  <summary id="rr-tab-sum">Jak RRSO zależy od okresu</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr id="rr-tab-head"></tr></thead>
+    <tbody id="rr-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { jednorazowa, limityJednorazowej, limityRat, odsetkiMaksymalne, procent2, zHarmonogramu, zRat } from '../../lib/rrso';
+  import { parsujListe } from '../../lib/kursy-walut';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-rrso') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (id: string, tak: boolean) => ($(id).style.display = tak ? '' : 'none');
+  const pr = (x: number) => (Number.isFinite(x) ? `${procent2(x).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` : '–');
+  const pp = (x: number) => `${x.toLocaleString('pl-PL', { maximumFractionDigits: 2 })}%`;
+  const dzis = new Date().toISOString().slice(0, 10);
+
+  const liczRrso = () => {
+    const tryb = val('tryb');
+    pokaz('rr-raty', tryb === 'raty');
+    pokaz('rr-jedn', tryb === 'jednorazowa');
+    pokaz('rr-harm', tryb === 'harmonogram');
+    pokaz('rr-por', tryb === 'porownaj');
+    const stopaMax = odsetkiMaksymalne(dzis);
+    const wiersze: [string, string][] = [], uwagi: string[] = [];
+    let glowna = NaN, stopka = 'policzalnia.pl', tab = false;
+    const glowka = $('rr-tab-head'), tbody = $('rr-tab');
+
+    if (tryb === 'raty') {
+      const K = liczba(val('kwota')), n = Math.max(1, Math.round(liczba(val('liczba'))));
+      const nomTxt = val('nom').trim();
+      const w = zRat({ kwota: K, rata: liczba(val('rata')), liczba: n, oplataZGory: liczba(val('zgory')), oplataMies: liczba(val('mies')), ostatnia: liczba(val('ostatnia')) || undefined, nominalne: nomTxt ? liczba(nomTxt) : undefined });
+      glowna = w.rrso;
+      wiersze.push(['Kwota do ręki (całkowita kwota kredytu)', zl(K)], ['Całkowita kwota do zapłaty', zl(w.doZaplaty)], ['Całkowity koszt kredytu', zl(w.koszt)], ['Koszt na każde 100 zł', zl(K > 0 ? (w.koszt / K) * 100 : 0)]);
+      if (Number.isFinite(w.stopaRat)) wiersze.push(['Oprocentowanie ukryte w samej racie', pr(w.stopaRat)]);
+      if (w.odsetki !== null) wiersze.push(['Kapitał kredytu (z kredytowanymi kosztami)', zl(w.kapital!)], ['w tym odsetki', zl(w.odsetki)], ['w tym koszty pozaodsetkowe', zl(w.pozaodsetkowe!)]);
+      const l = limityRat(K, n, stopaMax);
+      wiersze.push([`Limit kosztów pozaodsetkowych (MPKK)`, zl(l.mpkk)]);
+      if (w.odsetki !== null) {
+        const nom = liczba(nomTxt);
+        if (nom > stopaMax + 1e-9) uwagi.push(`Oprocentowanie ${pp(nom)} przekracza odsetki maksymalne (${pp(stopaMax)} rocznie). Ponad ten poziom odsetki się nie należą.`);
+        if (w.pozaodsetkowe! > l.mpkk + 0.5) uwagi.push(`Koszty pozaodsetkowe (${zl(w.pozaodsetkowe!)}) przekraczają ustawowy limit ${zl(l.mpkk)}. Nadwyżka się nie należy, a przy kredycie konsumenckim możesz złożyć oświadczenie o sankcji kredytu darmowego (art. 45) – zwracasz wtedy tylko kapitał.`);
+        else uwagi.push(`Koszty pozaodsetkowe mieszczą się w limicie ${zl(l.mpkk)} (zostaje ${zl(l.mpkk - w.pozaodsetkowe!)} zapasu).`);
+      } else {
+        wiersze.push(['Najwyższy legalny koszt (MPKK + odsetki maks.)', zl(l.kosztMax)]);
+        if (w.koszt > l.kosztMax + 0.5) uwagi.push(`Koszt ${zl(w.koszt)} jest wyższy niż suma limitu kosztów pozaodsetkowych i odsetek maksymalnych (${zl(l.kosztMax)}). Jeśli to kredyt konsumencki, warunki najpewniej łamią ustawę – sprawdź umowę.`);
+        uwagi.push('Wpisz oprocentowanie nominalne z umowy (pole w „Opłaty miesięczne…”), a kalkulator rozdzieli odsetki i koszty pozaodsetkowe i sprawdzi każdy limit osobno.');
+      }
+      if (Number.isFinite(l.rrsoMax)) uwagi.push(`Przy ${zl(K)} na ${n} mies. najwyższe RRSO dopuszczalne przez ustawę to ok. ${pr(l.rrsoMax)} (odsetki ${pp(stopaMax)} i pełny limit opłat pobrany przy wypłacie).`);
+      if (procent2(w.rrso) === 0 && w.koszt <= 0.005) uwagi.push('Raty naprawdę 0% – suma rat równa się kwocie zakupu i nie ma żadnych opłat.');
+      if (w.koszt > 0 && Number.isFinite(w.stopaRat) && w.stopaRat < 0.0001) uwagi.push('Raty wyglądają na „0%”, ale opłaty sprawiają, że kredyt kosztuje – dlatego RRSO jest większe od zera.');
+      stopka = `policzalnia.pl · ${n} rat × ${zl(liczba(val('rata')))}`;
+      // tabela: RRSO tej samej opłaty przy innych okresach (przy tym samym „oprocentowaniu z raty”)
+      if (Number.isFinite(w.stopaRat) && K > 0) {
+        tab = true;
+        $('rr-tab-sum').textContent = 'Jak te same opłaty zmieniają RRSO przy innym okresie';
+        glowka.innerHTML = '<th>Okres</th><th>Rata</th><th>Koszt</th><th>RRSO</th>';
+        const r = w.stopaRat / 12;
+        tbody.innerHTML = [6, 12, 24, 36, 48, 60, 84].map((m) => {
+          const rata = Math.abs(r) < 1e-12 ? K / m : (K * r) / (1 - Math.pow(1 + r, -m));
+          const x = zRat({ kwota: K, rata: Math.round(rata * 100) / 100, liczba: m, oplataZGory: liczba(val('zgory')), oplataMies: liczba(val('mies')) });
+          return `<tr${m === n ? ' class="aktywny"' : ''}><td>${m} mies.</td><td>${zl(Math.round(rata * 100) / 100)}</td><td>${zl(x.koszt)}</td><td>${pr(x.rrso)}</td></tr>`;
+        }).join('');
+      }
+    } else if (tryb === 'jednorazowa') {
+      const K = liczba(val('jk')), Z = liczba(val('jz')), d = Math.max(1, Math.round(liczba(val('jd'))));
+      const w = jednorazowa(K, Z, d), l = limityJednorazowej(K, d, stopaMax);
+      glowna = w.rrso;
+      wiersze.push(['Kwota pożyczki', zl(K)], ['Do zwrotu', zl(Z)], ['Koszt pożyczki', zl(w.koszt)], ['Koszt na każde 100 zł', zl(K > 0 ? (w.koszt / K) * 100 : 0)], [`Limit opłat (MPKK) przy ${d} dniach`, zl(l.mpkk)], [`Odsetki maksymalne (${pp(stopaMax)} rocznie)`, zl(l.odsetkiMax)], ['Najwyższy legalny koszt', zl(l.kosztMax)]);
+      if (w.koszt > l.kosztMax + 0.005) uwagi.push(`Koszt ${zl(w.koszt)} przekracza najwyższy koszt dopuszczalny przez ustawę (${zl(l.kosztMax)}) o ${zl(w.koszt - l.kosztMax)}. Nadwyżka się nie należy – możesz też powołać się na sankcję kredytu darmowego (art. 45 ustawy o kredycie konsumenckim).`);
+      else if (w.koszt > 0) uwagi.push(`Koszt mieści się w limitach – do maksimum brakuje ${zl(l.kosztMax - w.koszt)}.`);
+      if (d < 30) uwagi.push('Przy pożyczce na mniej niż 30 dni opłaty poza odsetkami mogą wynieść najwyżej 5% kwoty.');
+      uwagi.push('RRSO pożyczek na kilka tygodni zawsze wychodzi bardzo wysokie, bo wzór zakłada powtarzanie takiej pożyczki przez cały rok. Do porównania krótkich pożyczek patrz przede wszystkim na koszt w złotych.');
+      if (K > 0 && Z === K) uwagi.push('Pożyczka za 0 zł – RRSO 0%. Pilnuj terminu: opłaty za opóźnienie nie wchodzą do RRSO.');
+      stopka = `policzalnia.pl · ${d} dni`;
+      tab = K > 0;
+      if (tab) {
+        $('rr-tab-sum').textContent = 'Ten sam koszt przy innym okresie pożyczki';
+        glowka.innerHTML = '<th>Okres</th><th>Koszt</th><th>RRSO</th><th>Limit kosztu</th>';
+        tbody.innerHTML = [7, 14, 30, 61, 90, 180, 365].map((x) => `<tr${x === d ? ' class="aktywny"' : ''}><td>${x} dni</td><td>${zl(w.koszt)}</td><td>${pr(jednorazowa(K, Z, x).rrso)}</td><td>${zl(limityJednorazowej(K, x, stopaMax).kosztMax)}</td></tr>`).join('');
+      }
+    } else if (tryb === 'harmonogram') {
+      const data = val('hd'), K = liczba(val('hk'));
+      const { wiersze: linie, bledy } = parsujListe(($('rr-hl') as HTMLTextAreaElement).value, new Set());
+      const pozycje = [{ data, kwota: K }, ...linie.map((x) => ({ data: x.data, kwota: -Math.abs(x.kwota) }))];
+      const w = zHarmonogramu(pozycje);
+      glowna = w.rrso;
+      wiersze.push(['Wypłacono', zl(w.wyplacono)], ['Spłaty i opłaty razem', zl(w.splacono)], ['Koszt kredytu', zl(w.koszt)], ['Liczba płatności', String(linie.length)], ['Czas od wypłaty do ostatniej płatności', `${w.dni} dni`]);
+      if (bledy.length) uwagi.push(`Nie rozpoznano linii: ${bledy.join(', ')}. Każda linia to data (RRRR-MM-DD albo DD.MM.RRRR) i kwota.`);
+      if (linie.some((x) => x.data < data)) uwagi.push('Część płatności ma datę wcześniejszą niż wypłata – sprawdź daty.');
+      uwagi.push('Opłatę pobraną w dniu wypłaty (prowizję) wpisz jako płatność z datą wypłaty. Czas liczymy w latach: pełne lata od rocznicy wypłaty plus dni podzielone przez 365 (w roku przestępnym 366) – tak jak w załączniku nr 4 do ustawy.');
+      stopka = 'policzalnia.pl · harmonogram';
+      const l = w.dni >= 1 ? limityJednorazowej(K, w.dni, stopaMax) : null;
+      if (l) wiersze.push([`Limit opłat (MPKK) przy ${w.dni} dniach`, zl(l.mpkk)]);
+    } else {
+      const oferty = ['A', 'B', 'C'].map((n, i) => {
+        const K = liczba(val(`o${i + 1}k`)), r = liczba(val(`o${i + 1}r`)), m = Math.max(1, Math.round(liczba(val(`o${i + 1}n`)))), f = liczba(val(`o${i + 1}f`));
+        return { n, K, r, m, f, w: zRat({ kwota: K, rata: r, liczba: m, oplataZGory: f }) };
+      }).filter((o) => o.K > 0 && o.r > 0);
+      const ok = oferty.filter((o) => Number.isFinite(o.w.rrso));
+      const naj = ok.reduce<(typeof ok)[number] | null>((b, o) => (!b || o.w.rrso < b.w.rrso ? o : b), null);
+      const najTansza = ok.reduce<(typeof ok)[number] | null>((b, o) => (!b || o.w.koszt < b.w.koszt ? o : b), null);
+      oferty.forEach((o) => wiersze.push([`Oferta ${o.n} – RRSO / koszt`, `${pr(o.w.rrso)} / ${zl(o.w.koszt)}`]));
+      if (naj) { glowna = naj.w.rrso; $('rr-suma-et').textContent = `Najniższe RRSO – oferta ${naj.n}`; }
+      if (naj && najTansza && naj !== najTansza && procent2(naj.w.rrso) !== procent2(najTansza.w.rrso)) uwagi.push(`Oferta ${najTansza.n} kosztuje najmniej w złotych, ale oferta ${naj.n} ma niższe RRSO – wymaga zapłaty później albo na dłużej rozkłada koszty. Przy różnych kwotach i okresach porównuj RRSO, przy tych samych – także całkowity koszt.`);
+      const rowne = ok.filter((o) => o !== naj && naj && procent2(o.w.rrso) === procent2(naj.w.rrso));
+      if (rowne.length) uwagi.push(`Oferty ${[naj!.n, ...rowne.map((o) => o.n)].join(' i ')} mają to samo RRSO – wybierz tę z niższym całkowitym kosztem.`);
+      uwagi.push('Prowizja pobrana z góry podnosi RRSO bardziej niż ten sam koszt rozłożony na raty, bo płacisz ją od razu.');
+      tab = oferty.length > 0;
+      if (tab) {
+        $('rr-tab-sum').textContent = 'Porównanie ofert';
+        glowka.innerHTML = '<th>Oferta</th><th>Rata × liczba</th><th>Do zapłaty</th><th>RRSO</th>';
+        tbody.innerHTML = oferty.map((o) => `<tr${o === naj ? ' class="aktywny"' : ''}><td>${o.n}</td><td>${zl(o.r)} × ${o.m}</td><td>${zl(o.w.doZaplaty)}</td><td>${pr(o.w.rrso)}</td></tr>`).join('');
+      }
+      stopka = 'policzalnia.pl · porównanie ofert';
+    }
+    if (tryb !== 'porownaj') $('rr-suma-et').textContent = 'RRSO';
+    if (!Number.isFinite(glowna)) uwagi.unshift('Nie da się policzyć RRSO – sprawdź, czy suma spłat jest co najmniej równa wypłaconej kwocie i czy pola są wypełnione.');
+    $('rr-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const wynik = $('rr-wynik');
+    wynik.textContent = pr(glowna); wynik.dataset.wartosc = pr(glowna); delete wynik.dataset.n;
+    wynik.dataset.glowny = $('rr-suma-et').textContent ?? 'RRSO';
+    $('rr-stopka').textContent = stopka;
+    const ul = $('rr-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    pokaz('rr-tab-box', tab);
+  };
+  podlaczKalkulator(form, liczRrso);
+  $('rr-hl').addEventListener('input', liczRrso);
+</script>

@@ -26,6 +26,7 @@ powiazane:
   - kredyt-hipoteczny
   - kredyt-gotowkowy
   - nadplata-kredytu
+  - rrso
   - kalkulator-wynagrodzen
   - inflacja
 poradniki:

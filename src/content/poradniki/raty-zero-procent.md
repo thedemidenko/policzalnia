@@ -64,7 +64,7 @@ nazwa: raty-zero
 
 ## Ile naprawdę kosztują raty 0%?
 
-Przeliczyliśmy kilka typowych ofert. RRSO liczymy od ceny gotówkowej, czyli tak, jak wygląda to z perspektywy kupującego.
+Przeliczyliśmy kilka typowych ofert. RRSO liczymy od ceny gotówkowej, czyli tak, jak wygląda to z perspektywy kupującego. Własną ofertę sprawdzisz w [kalkulatorze RRSO](/kredyty/rrso/) – jako kwotę do ręki wpisz cenę gotówkową, a potem ratę i liczbę rat.
 
 | Oferta | Rata | Suma rat | RRSO |
 | --- | --- | --- | --- |

@@ -119,7 +119,7 @@ Prowizja 5% doliczona do kwoty zwiększa dług do 55 650 zł:
 | 36 mies. | taniej o 441 zł | drożej o 2593 zł |
 | 60 mies. | drożej o 4896 zł | drożej o 8197 zł |
 
-Dlatego porównuj **RRSO i kwotę do oddania**, a nie samą ratę. Doliczone ubezpieczenie działa podobnie: w zestawieniu z lipca 2026 r. oferty z ubezpieczeniem miały RRSO ok. 13–20%.
+Dlatego porównuj **RRSO i kwotę do oddania**, a nie samą ratę. RRSO oferty, w której znasz tylko ratę i prowizję, policzysz w [kalkulatorze RRSO](/kredyty/rrso/). Doliczone ubezpieczenie działa podobnie: w zestawieniu z lipca 2026 r. oferty z ubezpieczeniem miały RRSO ok. 13–20%.
 
 ![Podpisywanie umowy kredytu konsolidacyjnego](../../assets/poradniki/konsolidacja-kredytow/foto1.jpg)
 

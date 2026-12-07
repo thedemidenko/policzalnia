@@ -27,6 +27,7 @@ faq:
 powiazane:
   - kredyt-hipoteczny
   - zdolnosc-kredytowa
+  - rrso
   - inwestycje
   - lokaty
   - inflacja
