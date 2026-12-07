@@ -26,6 +26,7 @@ powiazane:
   - odprawa
   - swiadczenie-wspierajace
 poradniki:
+  - wczesniejsza-emerytura
   - praca-na-emeryturze
   - odprawa-emerytalna
   - pit-dla-emeryta
@@ -36,7 +37,7 @@ zrodla:
   - nazwa: Ustawa o emeryturach i rentach z Funduszu Ubezpieczeń Społecznych – art. 25, 26, 85, 103–106 (tekst jednolity Dz.U. 2026 poz. 1533)
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl
 autor: redakcja
-updated: 2026-12-02
+updated: 2026-12-07
 draft: false
 ---
 
@@ -69,7 +70,7 @@ Wszystkie warunki z art. 4 ustawy o emeryturach pomostowych trzeba spełnić ł�
 - **praca w szczególnych warunkach po 31 grudnia 2008 r.**,
 - **rozwiązanie stosunku pracy** – bez tego prawo do świadczenia jest zawieszone.
 
-Dawny warunek pracy w szczególnych warunkach przed 1999 r. został uchylony. Prace w szczególnych warunkach to m.in. praca przy wielkich piecach, odlewnictwo, kucie ręczne, produkcja koksu, ręczne formowanie szkła i ceramiki, praca nurka (załącznik nr 1). Prace o szczególnym charakterze to m.in. praca pilota, kontrolera ruchu lotniczego, maszynisty, kierowcy autobusu i tramwaju w transporcie publicznym, kierowcy pojazdu uprzywilejowanego i przewożącego towary niebezpieczne (załącznik nr 2). Liczy się praca wykonywana stale i w pełnym wymiarze czasu pracy.
+Dawny warunek pracy w szczególnych warunkach przed 1999 r. został uchylony. Inne drogi do emerytury przed 60/65 rokiem życia – dla nauczycieli, górników i służb – porównujemy w poradniku [wcześniejsza emerytura](/poradniki/wczesniejsza-emerytura/). Prace w szczególnych warunkach to m.in. praca przy wielkich piecach, odlewnictwo, kucie ręczne, produkcja koksu, ręczne formowanie szkła i ceramiki, praca nurka (załącznik nr 1). Prace o szczególnym charakterze to m.in. praca pilota, kontrolera ruchu lotniczego, maszynisty, kierowcy autobusu i tramwaju w transporcie publicznym, kierowcy pojazdu uprzywilejowanego i przewożącego towary niebezpieczne (załącznik nr 2). Liczy się praca wykonywana stale i w pełnym wymiarze czasu pracy.
 
 ## Jak oblicza się emeryturę pomostową?
 

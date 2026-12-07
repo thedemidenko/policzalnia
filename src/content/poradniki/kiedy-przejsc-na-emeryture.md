@@ -41,7 +41,7 @@ zrodla:
     url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/wskazniki/waloryzacja-skladki-i-kapitalu-poczatkowego/wskazniki-waloryzacji-kwartalnej
 autor: redakcja
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-07
 draft: false
 ---
 
@@ -110,7 +110,7 @@ Jeśli 60. albo 65. urodziny przypadają w danym roku, a termin można przesuną
 | lipiec–wrzesień | nowa | za I kwartał | najlepiej |
 | październik–grudzień | nowa | za II kwartał | dobrze |
 
-Wynika z tego prosta zasada. Jeśli wiek emerytalny przypada wiosną, często opłaca się poczekać do lipca – to tylko kilka tygodni. Kto kończy 60 albo 65 lat zimą, też zyska na lipcu, ale musi poczekać kilka miesięcy, co ma sens głównie przy dalszej pracy. Jesienią kapitał jest już po świeżej waloryzacji rocznej, więc różnice między miesiącami są małe – wtedy decydują raczej składki z dalszej pracy i sprawy w firmie, np. termin wypłaty premii rocznej czy wykorzystanie urlopu. Niewykorzystany urlop pracodawca musi wtedy wypłacić jako ekwiwalent.
+Wynika z tego prosta zasada. Jeśli wiek emerytalny przypada wiosną, często opłaca się poczekać do lipca – to tylko kilka tygodni. Kto kończy 60 albo 65 lat zimą, też zyska na lipcu, ale musi poczekać kilka miesięcy, co ma sens głównie przy dalszej pracy. Kto ma prawo do emerytury pomostowej lub nauczycielskiej, może przejść jeszcze wcześniej – zasady w poradniku [wcześniejsza emerytura](/poradniki/wczesniejsza-emerytura/). Jesienią kapitał jest już po świeżej waloryzacji rocznej, więc różnice między miesiącami są małe – wtedy decydują raczej składki z dalszej pracy i sprawy w firmie, np. termin wypłaty premii rocznej czy wykorzystanie urlopu. Niewykorzystany urlop pracodawca musi wtedy wypłacić jako ekwiwalent.
 
 ![Para seniorów liczy domowy budżet przy laptopie i kalkulatorze](../../assets/poradniki/kiedy-przejsc-na-emeryture/liczenie.jpg)
 

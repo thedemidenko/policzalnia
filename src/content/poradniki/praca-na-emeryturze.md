@@ -41,7 +41,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-07
 draft: false
 ---
 
@@ -59,7 +59,7 @@ To zależy od wieku i rodzaju świadczenia:
 | Kto? | Limit zarobków |
 | --- | --- |
 | emeryt po osiągnięciu wieku emerytalnego (kobieta 60, mężczyzna 65 lat) | **brak limitu** |
-| osoba na wcześniejszej emeryturze (przed 60/65 rokiem życia) | progi 70% i 130% przeciętnego wynagrodzenia |
+| osoba na [wcześniejszej emeryturze](/poradniki/wczesniejsza-emerytura/) (przed 60/65 rokiem życia) | progi 70% i 130% przeciętnego wynagrodzenia |
 | rencista (renta z tytułu niezdolności do pracy, renta rodzinna) | progi 70% i 130% przeciętnego wynagrodzenia |
 
 Po osiągnięciu wieku emerytalnego ZUS nie sprawdza, ile zarabiasz – emerytura jest wypłacana w pełnej wysokości. Jest jeden wyjątek, opisany niżej: praca u tego samego pracodawcy bez rozwiązania umowy. Limity przy rencie rodzinnej – także gdy pobiera ją kilka osób – opisujemy w poradniku [renta rodzinna 2027](/poradniki/renta-rodzinna/).

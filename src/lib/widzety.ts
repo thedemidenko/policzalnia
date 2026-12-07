@@ -3307,6 +3307,52 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'wczesniejsza-emerytura': async () => {
+    const { wczesniejszaEmerytura, najwczesniej } = await import('./wczesniejsza-emerytura');
+    return (el) => {
+      const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+      const data = (d: string) => { const [r, m, dz] = d.split('-').map(Number); return `${dz} ${MIES[m - 1]} ${r} r.`; };
+      el.innerHTML = `<h3>Czy możesz przejść na emeryturę wcześniej?</h3>
+        <label>Płeć<select data-i="p"><option value="k">kobieta</option><option value="m">mężczyzna</option></select></label>
+        <label>Data urodzenia<input type="date" value="1970-05-15" data-i="u"></label>
+        <label>Staż w chwili przejścia – okresy składkowe i nieskładkowe (lata)<input type="number" min="0" max="60" step="1" value="32" data-i="s"></label>
+        <label>Rodzaj pracy<select data-i="z"><option value="inny">inna praca</option><option value="szczegolne">praca w szczególnych warunkach lub o szczególnym charakterze</option><option value="nauczyciel">nauczyciel</option><option value="gornik">górnik</option></select></label>
+        <div data-p="szczegolne"><label>Lata pracy w szczególnych warunkach<input type="number" min="0" max="50" step="1" value="15" data-i="sz"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="po" checked> Praca w szczególnych warunkach także po 2008 r.</label></div>
+        <div data-p="nauczyciel"><label>Lata pracy nauczyciela (co najmniej pół etatu)<input type="number" min="0" max="50" step="1" value="25" data-i="n"></label>
+        <label>W tym stażu okresy nieskładkowe – studia, L4, wychowawczy (lata)<input type="number" min="0" max="20" step="1" value="0" data-i="ns"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="n99" checked> Praca nauczyciela rozpoczęta przed 1999 r.</label></div>
+        <div data-p="gornik"><label>Praca górnicza i równorzędna (lata)<input type="number" min="0" max="50" step="1" value="25" data-i="g"></label>
+        <label>W tym pod ziemią (lata)<input type="number" min="0" max="50" step="1" value="15" data-i="gz"></label></div>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const num = (k: string) => Math.max(0, +inp(k).value || 0);
+      const licz = () => {
+        const z = inp('z').value;
+        for (const p of ['szczegolne', 'nauczyciel', 'gornik']) el.querySelector<HTMLElement>(`[data-p="${p}"]`)!.hidden = z !== p;
+        const u = inp('u').value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(u)) { o('werdykt').textContent = 'Podaj datę urodzenia'; o('opis').textContent = ''; o('lista').innerHTML = ''; return; }
+        const drogi = wczesniejszaEmerytura({
+          plec: inp('p').value as 'k' | 'm', urodzenie: u, staz: num('s'),
+          szczegolne: z === 'szczegolne' ? num('sz') : 0, szczegolnePo2008: inp('po').checked,
+          nauczyciel: z === 'nauczyciel' ? num('n') : 0, nieskladkowe: z === 'nauczyciel' ? num('ns') : 0, nauczycielPrzed1999: inp('n99').checked,
+          gornicza: z === 'gornik' ? num('g') : 0, podZiemia: z === 'gornik' ? num('gz') : 0,
+        });
+        o('lista').innerHTML = drogi.map((d) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${d.nazwa}</span><b>${d.przysluguje ? (d.juz ? 'już teraz' : `od ${data(d.od!)}`) : 'nie'}</b></div>`).join('');
+        const best = najwczesniej(drogi);
+        o('werdykt').textContent = best.kod === 'powszechna'
+          ? (best.juz ? 'Masz już wiek emerytalny' : `Emerytura najwcześniej ${data(best.od!)}`)
+          : `Najwcześniej: ${best.juz ? 'już teraz' : data(best.od!)}`;
+        const uwagi = drogi.filter((d) => d.kod !== 'powszechna').map((d) => (d.przysluguje ? `${d.nazwa}: ${d.uwaga ?? ''}` : `${d.nazwa}: ${d.powod}`));
+        o('opis').textContent = (uwagi.length ? uwagi.join(' ') + ' ' : 'Przy innej pracy wcześniejszej emerytury z ZUS nie ma – zostaje świadczenie przedemerytalne po utracie pracy. ') + 'Sprawdzenie orientacyjne – prawo ustala ZUS na podstawie dokumentów.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

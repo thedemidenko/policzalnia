@@ -162,7 +162,7 @@ Gdy pojawia się praca, lepiej się wyrejestrować albo zgłosić zatrudnienie �
 ## Jak utrata pracy wpływa na podatek, emeryturę i świadczenia?
 
 - **Podatek.** Zasiłek jest opodatkowany – urząd pracy pobiera zaliczkę i składkę zdrowotną, a na początku roku wysyła PIT-11. Jeśli w tym samym roku pracowało się u kilku pracodawców, warto sprawdzić, czy nie przysługuje zwrot podatku. Złożenie PIT-2 w urzędzie pracy zwiększa zasiłek na rękę o 300 zł miesięcznie, o ile kwota zmniejszająca podatek nie jest już uwzględniana gdzie indziej.
-- **Emerytura.** Okres pobierania zasiłku jest okresem składkowym – urząd odprowadza składki emerytalne i rentowe. Okres bez zasiłku nie zwiększa emerytury.
+- **Emerytura.** Okres pobierania zasiłku jest okresem składkowym – urząd odprowadza składki emerytalne i rentowe. Okres bez zasiłku nie zwiększa emerytury. Osoby tuż przed wiekiem emerytalnym po 180 dniach zasiłku mogą dostać świadczenie przedemerytalne – warunki w poradniku [wcześniejsza emerytura](/poradniki/wczesniejsza-emerytura/).
 - **Świadczenia rodzinne.** Utrata dochodu może dać prawo do zasiłku rodzinnego czy dodatku mieszkaniowego, które liczy się według dochodu – z uwzględnieniem utraty dochodu. Opisujemy je w poradnikach o [zasiłku rodzinnym](/poradniki/zasilek-rodzinny/) i [dodatku mieszkaniowym](/poradniki/dodatek-mieszkaniowy/).
 - **Kredyt.** Przy kłopotach ze spłatą kredytu hipotecznego utrata pracy jest jednym z warunków pomocy z Funduszu Wsparcia Kredytobiorców – szczegóły w poradniku [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/).
 

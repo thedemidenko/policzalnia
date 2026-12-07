@@ -31,6 +31,7 @@ powiazane:
   - ppk
 poradniki:
   - 13-emerytura
+  - wczesniejsza-emerytura
   - praca-na-emeryturze
   - pit-dla-emeryta
 zrodla:
@@ -45,7 +46,7 @@ zrodla:
   - nazwa: Infor.pl – waloryzacja emerytur w marcu 2026 r. i najniższa emerytura
     url: https://kadry.infor.pl/kadry/ubezpieczenia/emerytury_i_renty/7501198,waloryzacja-emerytur-juz-w-marcu-2026-tabela-ile-wynosi-wskaznik-waloryzacji.html
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-07
 draft: false
 ---
 
@@ -53,7 +54,7 @@ draft: false
 
 Kalkulator prognozuje emeryturę z ZUS dla osób urodzonych po 1948 r. (nowy system). Wpisz:
 
-- **wiek** dziś i **wiek przejścia na emeryturę** (domyślnie 60 lat dla kobiet i 65 dla mężczyzn),
+- **wiek** dziś i **wiek przejścia na emeryturę** (domyślnie 60 lat dla kobiet i 65 dla mężczyzn; kto i kiedy może przejść wcześniej, wyjaśniamy w poradniku [wcześniejsza emerytura](/poradniki/wczesniejsza-emerytura/)),
 - **pensję brutto** albo podstawę składek w działalności,
 - **staż pracy** do dziś – albo dokładną kwotę z eZUS, jeśli ją znasz.
 
