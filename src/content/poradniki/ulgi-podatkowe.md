@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/843/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-06
+updated: 2026-12-07
 draft: false
 ---
 
@@ -84,7 +84,7 @@ Wszystkie warunki – dzieci uczące się do 25 lat, podział ulgi między rodzi
 
 ## Jakie ulgi odliczysz od dochodu?
 
-- **Internet** – wydatki na dostęp do internetu, do **760 zł**, potwierdzone fakturą. Za 2026 r. można ją odliczyć **ostatni raz**: od 2027 r. ulga znika, ale kto odliczy ją pierwszy raz za 2026 r., zachowa ją jeszcze za 2027 r.
+- **Internet** – wydatki na dostęp do internetu, do **760 zł**, potwierdzone fakturą. Za 2026 r. można ją odliczyć **ostatni raz**: od 2027 r. ulga znika, ale kto odliczy ją pierwszy raz za 2026 r., zachowa ją jeszcze za 2027 r. Szczegóły i kalkulator – w poradniku [ulga internetowa za 2026](/poradniki/ulga-internetowa/).
 - **IKZE** – wpłaty z 2026 r. do **11 304 zł** (przedsiębiorcy – 16 956 zł). Ile zyskasz w dłuższym okresie, sprawdzisz w [kalkulatorze IKZE](/oszczedzanie/ikze/) i poradniku [IKE czy IKZE](/poradniki/ike-czy-ikze/).
 - **Darowizny** – na organizacje pożytku publicznego, kult religijny, krwiodawstwo, publiczne szkoły zawodowe – łącznie do **6% dochodu** (art. 26 ust. 1 pkt 9 i ust. 5). Nie odliczysz darowizn dla osób prywatnych. Potrzebne jest potwierdzenie przelewu. Organizację możesz też wesprzeć bez wydatku – przekazując jej [1,5% podatku](/poradniki/1-5-procent-podatku/).
 - **Krwiodawstwo** – honorowi dawcy krwi odliczają kwotę rekompensaty za każdy litr oddanej krwi lub jej składników (w limicie 6% dochodu). Od 2027 r. odliczenie się podwaja – ale dotyczy krwi oddanej w 2027 r.

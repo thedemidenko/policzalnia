@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/843/ogl
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 draft: false
 ---
 
@@ -111,7 +111,7 @@ Trzy pułapki:
 
 ## Co jeszcze trzeba zapłacić do 31 grudnia, żeby to odliczyć?
 
-**Internet – ostatni raz za 2026 r.** Ulga to do 760 zł rocznie za usługę dostępu do internetu (art. 26 ust. 1 pkt 6a), na skali i na ryczałcie. Przysługuje w dwóch kolejnych latach podatkowych. Kto jeszcze z niej nie korzystał, może ją zacząć za 2026 r. – i odliczyć jeszcze za 2027 r. Kto odliczył ją za 2024 i 2025 r., za 2026 r. już nic nie odliczy. Faktury muszą być wystawione na ciebie i zapłacone w 2026 r. – jeśli faktura za grudzień przychodzi z terminem płatności w styczniu, zapłać ją przed Sylwestrem. Przy rachunku 60 zł miesięcznie wychodzi 720 zł, czyli 86 zł mniej podatku na skali.
+**Internet – ostatni raz za 2026 r.** Ulga to do 760 zł rocznie za usługę dostępu do internetu (art. 26 ust. 1 pkt 6a), na skali i na ryczałcie. Przysługuje w dwóch kolejnych latach podatkowych. Kto jeszcze z niej nie korzystał, może ją zacząć za 2026 r. – i odliczyć jeszcze za 2027 r. Kto odliczył ją za 2024 i 2025 r., za 2026 r. już nic nie odliczy. Faktury muszą być zapłacone w 2026 r. (przy wspólności majątkowej może je opłacić także małżonek). – jeśli faktura za grudzień przychodzi z terminem płatności w styczniu, zapłać ją przed Sylwestrem. Przy rachunku 60 zł miesięcznie wychodzi 720 zł, czyli 86 zł mniej podatku na skali. Kto się łapie, jakie wydatki się liczą i jak odliczają małżonkowie – w poradniku o [uldze internetowej](/poradniki/ulga-internetowa/).
 
 **Ulga rehabilitacyjna** obejmuje wydatki poniesione w roku – np. na leki, turnus rehabilitacyjny, sprzęt czy dostosowanie mieszkania dla osoby z niepełnosprawnością. Zakup planowany na styczeń, zrobiony w grudniu, przesunie odliczenie o cały rok wcześniej. Szczegóły i limity są w poradniku o [uldze rehabilitacyjnej](/poradniki/ulga-rehabilitacyjna/).
 

@@ -3439,6 +3439,40 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  'ulga-internetowa': async () => {
+    const { ulgaInternetowa } = await import('./ulga-internetowa');
+    return (el) => {
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile odliczysz za internet za 2026 rok?</h3>
+        <label>Pierwsze odliczenie ulgi<select data-i="p"><option value="nigdy">nigdy – za 2026 r. pierwszy raz</option><option value="2025">w zeznaniu za 2025 r.</option><option value="wczesniej">za 2024 r. lub wcześniej</option></select></label>
+        <label>Abonament za internet (zł/mies.)<input type="number" min="0" step="1" value="70" data-i="a"></label>
+        <label>Miesiące zapłacone w 2026 r.<input type="number" min="0" max="13" step="1" value="12" data-i="m"></label>
+        <label>Forma opodatkowania<select data-i="f"><option value="skala">skala – 12%</option><option value="skala32">skala – drugi próg 32%</option><option value="ryczalt">ryczałt</option><option value="liniowy">podatek liniowy 19%</option></select></label>
+        <label data-p="r">Stawka ryczałtu (%)<input type="number" min="2" max="17" step="0.5" value="8.5" data-i="r"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const inp = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const forma = inp('f').value as 'skala';
+        el.querySelector<HTMLElement>('[data-p="r"]')!.style.display = forma === 'ryczalt' ? '' : 'none';
+        const pv = inp('p').value;
+        const wydatki = Math.max(0, +inp('a').value || 0) * Math.max(0, +inp('m').value || 0);
+        const w = ulgaInternetowa({ pierwszy: pv === 'nigdy' ? null : pv === '2025' ? 2025 : 'wczesniej', wydatki, forma, stawkaRyczaltu: (+inp('r').value || 0) / 100 });
+        const wiersze: [string, string][] = [
+          ['Wydatki w 2026 r.', zg(wydatki)],
+          ['Do odliczenia (limit 760 zł)', w.za2026 ? zg(w.kwota) : '0,00 zł'],
+          ['Ulga za 2027 r.', w.za2027 ? 'tak, ostatni raz' : 'nie'],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = w.za2026 ? `Mniej podatku o ${zg(w.oszczednosc)}` : 'Ulga za 2026 r. nie przysługuje';
+        o('opis').textContent = (w.powod ?? '') + (w.za2026 ? ' Liczą się faktury zapłacone do 31 grudnia 2026 r. Jeśli Twój podatek i tak wynosi 0 (np. ulga dla młodych, dochód w kwocie wolnej), ulga nic nie zmieni.' : '');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // rozliczenie roczne PIT za 2026 r. – korekta, raty, zagranica, firma, ryczałt
   'odsetki-korekta': async () => {
     const { kosztOpoznienia } = await import('./pit-roczny');

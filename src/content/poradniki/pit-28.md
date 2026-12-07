@@ -41,7 +41,7 @@ zrodla:
     url: https://podatki.gov.pl/aktualnosci/kas-przypomina-twoj-e-pit-takze-dla-przedsiebiorcow
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 draft: false
 ---
 
@@ -172,7 +172,7 @@ Od przychodu można odliczyć m.in.:
 - **IKZE** – przedsiębiorca ma wyższy limit, który policzy [kalkulator IKZE](/oszczedzanie/ikze/),
 - **ulgę rehabilitacyjną i termomodernizacyjną**,
 - **darowizny** – na cele pożytku publicznego, kościelne i krwiodawstwo,
-- **ulgę na internet** – za 2026 r. jeszcze tak, potem znika (kto zacznie za 2026 r., odliczy ją ostatni raz za 2027 r.),
+- **[ulgę na internet](/poradniki/ulga-internetowa/)** – za 2026 r. jeszcze tak, potem znika (kto zacznie za 2026 r., odliczy ją ostatni raz za 2027 r.),
 - **ulgę abolicyjną** – przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/) (art. 13a),
 - **zwolnienie** z ulgi na powrót, 4+ lub dla pracujących seniorów.
 

@@ -41,7 +41,7 @@ zrodla:
     url: https://www.podatki.gov.pl/twoj-e-pit/
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 draft: false
 ---
 
@@ -135,7 +135,7 @@ Przy **kilku PIT-11** z tego samego źródła sumujesz kwoty w jednym wierszu. U
 
 ## Jak z dochodu powstaje podatek w częściach F–I?
 
-**Część F – odliczenia od dochodu.** W poz. 126 wpisujesz **składki społeczne** (emerytalną, rentową, chorobową) z PIT-11 – nie więcej niż dochód z poz. 87. W poz. 128 trafia suma odliczeń z części B załącznika **PIT/O**: IKZE, internet, darowizny, ulga rehabilitacyjna, termomodernizacyjna. Poz. 130 i 132 to dawne ulgi mieszkaniowe z załącznika PIT/D – dotyczą nielicznych. Poz. 131 to dochód po odliczeniach.
+**Część F – odliczenia od dochodu.** W poz. 126 wpisujesz **składki społeczne** (emerytalną, rentową, chorobową) z PIT-11 – nie więcej niż dochód z poz. 87. W poz. 128 trafia suma odliczeń z części B załącznika **PIT/O**: IKZE, [internet](/poradniki/ulga-internetowa/), darowizny, ulga rehabilitacyjna, termomodernizacyjna. Poz. 130 i 132 to dawne ulgi mieszkaniowe z załącznika PIT/D – dotyczą nielicznych. Poz. 131 to dochód po odliczeniach.
 
 **Część G – obliczenie podatku.**
 
