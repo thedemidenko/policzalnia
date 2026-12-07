@@ -15,6 +15,18 @@ export const SKROTY: [string, string][] = [
   ['Urlop', '/praca/kalkulator-urlopu/'], ['Rata kredytu', '/kredyty/kredyt-hipoteczny/'], ['VAT', '/firma/kalkulator-vat/'],
 ];
 
+/** „Liczenie na co dzień” na głównej – proste liczenie na co dzień, spoza czterech głównych tematów. */
+export const NARZEDZIA: { t: string; h: string; o: string }[] = [
+  { t: 'Procenty', h: '/oszczedzanie/kalkulator-procentowy/', o: 'procent z liczby, zmiana o %, VAT' },
+  { t: 'Ile dni między datami', h: '/praca/kalkulator-dat/', o: 'terminy, wiek, numer tygodnia' },
+  { t: 'Dni robocze', h: '/praca/dni-robocze/', o: 'między datami i wymiar godzin' },
+  { t: 'Kursy walut NBP', h: '/firma/kursy-walut-nbp/', o: 'przeliczenie z dnia poprzedniego' },
+  { t: 'Marża i narzut', h: '/firma/marza-i-narzut/', o: 'cena, zysk, próg rentowności' },
+  { t: 'Koszt paliwa', h: '/oszczedzanie/koszt-paliwa/', o: 'trasa, spalanie, podział kosztów' },
+  { t: 'Rachunek za prąd', h: '/oszczedzanie/rachunek-za-prad/', o: 'taryfy G11 i G12, urządzenia' },
+  { t: 'Inflacja', h: '/oszczedzanie/inflacja/', o: 'ile warte są pieniądze dziś' },
+];
+
 /** Najważniejsze kalkulatory działu – menu i stopka. */
 export const TOP_DZIALU: Record<string, string[]> = {
   praca: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'zwolnienie-lekarskie', 'kalkulator-urlopu', 'emerytura', 'nadgodziny'],
@@ -75,6 +87,30 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
     { t: 'IKE czy IKZE', h: '/poradniki/ike-czy-ikze/', typ: 'poradnik' },
     { t: 'Praca na emeryturze', h: '/poradniki/praca-na-emeryturze/', typ: 'poradnik' },
   ] },
+  { tytul: 'Kupuję samochód', opis: 'Kredyt czy leasing, akcyza, PCC i koszt jazdy.', ikona: 'auto', sekcja: 'kredyty', linki: [
+    { t: 'Kredyt samochodowy', h: '/kredyty/kredyt-samochodowy/' },
+    { t: 'Leasing czy kredyt', h: '/poradniki/leasing-czy-kredyt/', typ: 'poradnik' },
+    { t: 'Akcyza na samochód', h: '/kredyty/akcyza-samochodu/' },
+    { t: 'PCC przy kupnie auta', h: '/poradniki/pcc-kupno-samochodu/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Jadę w delegację', opis: 'Diety, noclegi, kilometrówka – kraj i zagranica.', ikona: 'walizka', sekcja: 'praca', linki: [
+    { t: 'Delegacja krajowa', h: '/praca/delegacja/' },
+    { t: 'Dieta zagraniczna', h: '/praca/dieta-zagraniczna/' },
+    { t: 'Kilometrówka', h: '/praca/kilometrowka/' },
+    { t: 'Delegacja zagraniczna', h: '/poradniki/delegacja-zagraniczna/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Liczę domowe rachunki', opis: 'Prąd, paliwo, ocieplenie domu i inflacja.', ikona: 'zarowka', sekcja: 'oszczedzanie', linki: [
+    { t: 'Rachunek za prąd', h: '/oszczedzanie/rachunek-za-prad/' },
+    { t: 'Koszt paliwa', h: '/oszczedzanie/koszt-paliwa/' },
+    { t: 'Ulga na ocieplenie domu', h: '/poradniki/ulga-termomodernizacyjna/', typ: 'poradnik' },
+    { t: 'Kalkulator inflacji', h: '/oszczedzanie/inflacja/' },
+  ] },
+  { tytul: 'Sprzedaję w firmie', opis: 'Cena z marżą, VAT, kursy walut i zaległe faktury.', ikona: 'metka', sekcja: 'firma', linki: [
+    { t: 'Marża i narzut', h: '/firma/marza-i-narzut/' },
+    { t: 'Kalkulator VAT', h: '/firma/kalkulator-vat/' },
+    { t: 'Kursy walut NBP', h: '/firma/kursy-walut-nbp/' },
+    { t: 'Wezwanie do zapłaty', h: '/wzory/wezwanie-do-zaplaty/', typ: 'wzor' },
+  ] },
 ];
 
 /** „Na czasie” – zestaw na każdy miesiąc (1–12). Strona przebudowuje się przy każdym wdrożeniu, a skrypt na stronie
@@ -85,6 +121,8 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'Płaca minimalna 2027', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
     { t: 'Ryczałt czy liniowy – wybór do 20 lutego', h: '/poradniki/ryczalt-czy-liniowy/', typ: 'poradnik' },
     { t: 'Terminarz 2027', h: '/terminarz/', typ: 'terminarz' },
+    { t: 'Rachunek za prąd w 2027', h: '/oszczedzanie/rachunek-za-prad/' },
+    { t: 'Wymiar czasu pracy 2027', h: '/praca/dni-robocze/' },
   ] },
   2: { tytul: 'Luty – PIT-11 w skrzynce, czas na zwrot', linki: [
     { t: 'Kalkulator zwrotu podatku', h: '/praca/kalkulator-zwrotu-podatku/' },
@@ -177,6 +215,7 @@ export const NAZWY_KATALOG: Record<string, string> = {
   'procent-skladany': 'Procent składany', 'staz-pracy': 'Staż pracy', 'umowa-o-dzielo': 'Umowa o dzieło', 'umowa-zlecenie': 'Umowa zlecenie',
   'umowy-na-czas-okreslony': 'Umowy na czas określony', 'wspolne-rozliczenie': 'Wspólne rozliczenie z małżonkiem', odprawa: 'Odprawy',
   'skladka-zdrowotna': 'Rozliczenie składki zdrowotnej', obligacje: 'Obligacje skarbowe',
+  'kalkulator-dat': 'Daty – ile dni, terminy, wiek', 'kalkulator-procentowy': 'Procenty', rrso: 'RRSO',
 };
 
 /** Grupy tematyczne na stronach działów. Kalkulator spoza grup trafia do „Pozostałe” (test pilnuje, by takich nie było). */

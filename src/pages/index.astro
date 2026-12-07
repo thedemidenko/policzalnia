@@ -7,7 +7,7 @@ import { DZIALY, czasCzytania } from '../lib/poradniki';
 import { podstaw } from '../lib/wskazniki';
 import { obliczRok, placaMinimalna } from '../lib/wynagrodzenie';
 import { ROK, dzien, terminy } from '../lib/terminy';
-import { NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE } from '../data/glowna';
+import { NARZEDZIA, NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE } from '../data/glowna';
 import site from '../site.json';
 import '../styles/glowna.css';
 
@@ -45,6 +45,10 @@ const IKONY: Record<string, string> = {
   kotwica: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 11h8"/>',
   klucz: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
   lezak: '<path d="M4 20 9 9h6l-3 6h7l1 5M9 9 7 4"/><path d="M3 20h18"/>',
+  auto: '<path d="M3 16.5V13l2.2-4.5h10.3L19 12.5h1.5a.5.5 0 0 1 .5.5v3.5H3zM8 8.5v4M3 12.5h16"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  walizka: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V4h6v3M9 11v4M15 11v4M7 21h.01M17 21h.01"/>',
+  zarowka: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  metka: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
 };
 const ikona = (n: string) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKONY[n] ?? ''}</svg>`;
 
@@ -116,6 +120,13 @@ const schema = {
     </ul>
   </section>
 
+  <section class="gl-sekcja" aria-labelledby="h-narzedzia">
+    <div class="gl-naglowek"><h2 id="h-narzedzia">Liczenie na co dzień</h2><p>Proste liczenie na co dzień – bez wpisywania pensji i umów.</p></div>
+    <ul class="gl-narzedzia">
+      {NARZEDZIA.map((n) => <li><a href={n.h}><b>{n.t}</b><span>{n.o}</span></a></li>)}
+    </ul>
+  </section>
+
   <section class="gl-sekcja gl-sezon-blok" aria-labelledby="h-sezon">
     {Object.entries(SEZON).map(([m, s]) => (
       <div class="gl-sezon" data-m={m} hidden={+m !== miesiac}>
@@ -145,12 +156,12 @@ const schema = {
     <div class="gl-naglowek"><h2 id="h-wszystkie">Wszystkie kalkulatory</h2><p>{kalk.length} narzędzi w czterech działach.</p></div>
     <div class="gl-katalog">
       {dzialy.map((d) => {
-        const lista = kalk.filter((e) => e.data.sekcja === d.data.slug);
+        const lista = kalk.filter((e) => e.data.sekcja === d.data.slug).map((e) => ({ e, n: NAZWY_KATALOG[e.data.slug] ?? nazwa(e) })).sort((a, b) => a.n.localeCompare(b.n, 'pl'));
         return (
           <section class="gk-dzial" data-sekcja={d.data.slug}>
             <h3><a href={`/${d.data.slug}/`}>{d.data.title}</a> <small>{lista.length}</small></h3>
             <p>{d.data.lead}</p>
-            <ul data-zwin={lista.length > 10 ? '' : undefined}>{lista.map((e) => <li><a href={`/${e.data.sekcja}/${e.data.slug}/`}>{NAZWY_KATALOG[e.data.slug] ?? nazwa(e)}</a></li>)}</ul>
+            <ul data-zwin={lista.length > 10 ? '' : undefined}>{lista.map(({ e, n }) => <li><a href={`/${e.data.sekcja}/${e.data.slug}/`}>{n}</a></li>)}</ul>
             {lista.length > 10 && <button type="button" class="gk-wiecej" aria-expanded="false">Pokaż wszystkie ({lista.length})</button>}
           </section>
         );

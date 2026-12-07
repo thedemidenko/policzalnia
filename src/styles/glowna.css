@@ -155,6 +155,13 @@
 }
 @keyframes wyplyn { from { opacity: 0; translate: 0 24px; } }
 
+/* Szybkie narzędzia – fiszki w kratkę */
+.gl-narzedzia { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.gl-narzedzia a { height: 100%; display: flex; flex-direction: column; gap: 3px; padding: 13px 16px 13px 18px; border: 1.5px dashed var(--tusz); border-radius: 12px; background: var(--kartka); color: var(--tusz); text-decoration: none; position: relative; transition: border-style .1s, translate .15s, box-shadow .15s; }
+.gl-narzedzia a::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 3px; border-radius: 2px; background: var(--zakreslacz); }
+.gl-narzedzia b { font-size: 1rem; font-weight: 720; letter-spacing: -.01em; }
+.gl-narzedzia span { font-size: .8rem; color: var(--olowek); line-height: 1.35; }
+.gl-narzedzia a:hover { border-style: solid; translate: -2px -2px; box-shadow: 3px 3px 0 var(--tusz); }
 @media (prefers-color-scheme: dark) {
   .gp-kwota input { background: rgba(255,255,255,.5); }
   .gl-sezon-blok { box-shadow: 6px 6px 0 #000; }
@@ -172,6 +179,10 @@
   .gl-bento li:not(.duzy) .gb-strzalka { width: 28px; height: 28px; font-size: .85rem; }
   .gl-bento li:not(.duzy) .gb-dzial { font-size: .62rem; }
   .gl-bento .duzy a { padding: 20px; }
+  .gl-narzedzia { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gl-narzedzia a { padding: 11px 12px 11px 16px; }
+  .gl-narzedzia b { font-size: .93rem; }
+  .gl-narzedzia span { font-size: .74rem; }
 
   .gl-sezon-blok { padding: 20px 0 20px 20px; border-radius: 18px; }
   .gl-sezon-blok .gl-naglowek { padding-right: 20px; }

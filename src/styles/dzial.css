@@ -79,4 +79,11 @@
   .hub-top-lista span { top: 12px; right: 12px; }
   .hub-sekcja .karty-poradnikow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 10px; padding: 4px 16px 10px 0; margin-right: -16px; }
   .hub-sekcja .karty-poradnikow > li { flex: 0 0 80%; scroll-snap-align: start; }
+  /* karty kalkulatorów: tytuł + jedna linia opisu + strzałka – lista o ~40% krótsza */
+  .hub-karty { gap: 8px; }
+  .hub-karty a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 14px; }
+  .hub-karty b { font-size: 1rem; }
+  .hub-karty small { -webkit-line-clamp: 1; line-clamp: 1; font-size: .8rem; }
+  .hub-karty .hk-policz { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; font-size: 0; }
+  .hub-karty .hk-policz::after { content: "→"; font-size: 1.15rem; }
 }
