@@ -10,7 +10,7 @@ w_skrocie:
   - "Przy przeprowadzce po <b>1–4 latach</b> lepszy jest najem, głównie przez koszty transakcji."
   - "Gdy ceny mieszkań stoją w miejscu, najem wygrywa jeszcze po 10 latach o <b>36 600 zł</b>."
   - "Próg dla mieszkania za 500 000 zł: czynsz ok. <b>2020 zł</b> przy 10 latach i 2300 zł przy 5."
-kalkulatory: [kredyt-hipoteczny, koszty-zakupu-mieszkania, inwestycje]
+kalkulatory: [kredyt-hipoteczny, koszty-zakupu-mieszkania, podatek-od-najmu, inwestycje]
 czytaj_tez: [wklad-wlasny, raty-rowne-czy-malejace, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/kupic-czy-wynajmowac-mieszkanie/okladka.jpg
 zdjecia: Freepik

@@ -11,7 +11,7 @@ w_skrocie:
   - "Od <b>1 stycznia 2028 r.</b> wspólnota lub spółdzielnia może uchwałą zakazać najmu na doby w budynku, a gmina – wyznaczyć strefy bez takiego najmu."
   - "Ustawa nie zmienia podatków. Bez firmy płacisz <b>ryczałt 8,5%</b> od przychodu do 100 000 zł i 12,5% od nadwyżki – bez odliczania prowizji i sprzątania."
   - "Powyżej <b>240 000 zł</b> przychodu rocznie dochodzi <b>VAT 8%</b>. Najem na doby nie korzysta ze zwolnienia dla najmu mieszkaniowego."
-kalkulatory: [ryczalt, kalkulator-vat, skladki-zus]
+kalkulatory: [podatek-od-najmu, ryczalt, kalkulator-vat, skladki-zus]
 czytaj_tez: [ryczalt-od-najmu, kupic-czy-wynajmowac-mieszkanie, zwolnienie-z-vat]
 okladka: ../../assets/poradniki/najem-krotkoterminowy/okladka.jpg
 zdjecia: Freepik
@@ -144,6 +144,8 @@ Najem prywatny rozlicza się wyłącznie **ryczałtem od przychodów ewidencjono
 - **8,5%** przychodu do 100 000 zł w roku i **12,5%** od nadwyżki,
 - małżonkowie ze wspólnością majątkową mają **każde własny próg** 100 000 zł,
 - ryczałt wpłaca się co miesiąc do 20. dnia następnego miesiąca, a zeznanie [PIT-28](/poradniki/pit-28/) składa do 30 kwietnia.
+
+Ile wyniesie ryczałt przy Twoich przychodach z wynajmu na doby i kiedy go wpłacić, sprawdzisz w [kalkulatorze podatku od najmu](/firma/podatek-od-najmu/).
 
 Przychodem jest **cała kwota należna od gości**. Ryczałt nie pozwala odliczyć kosztów – prowizja platformy, sprzątanie, pranie, media i wyposażenie nie zmniejszają podatku. Przy najmie na doby koszty są dużo wyższe niż przy zwykłym najmie, więc ryczałt zjada większą część zysku.
 

@@ -1,0 +1,157 @@
+---
+const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+---
+<form id="k-najem" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co chcesz policzyć?</legend>
+    <label><input type="radio" name="tryb" value="podatek" checked /><span>podatek i terminy wpłat</span></label>
+    <label><input type="radio" name="tryb" value="rentownosc" /><span>rentowność mieszkania</span></label>
+  </fieldset>
+
+  <div class="pole" data-tryb="rentownosc">
+    <label for="nj-cena">Cena mieszkania</label>
+    <div class="kwota" data-jedn="zł"><input id="nj-cena" name="cena" type="text" inputmode="decimal" value="600000" /></div>
+  </div>
+  <div class="pole-para" data-tryb="rentownosc">
+    <div class="pole">
+      <label for="nj-kz">Koszty zakupu (PCC, notariusz, prowizja)</label>
+      <div class="kwota" data-jedn="% ceny"><input id="nj-kz" name="kz" type="text" inputmode="decimal" value="4" /></div>
+    </div>
+    <div class="pole">
+      <label for="nj-remont">Remont i wyposażenie</label>
+      <div class="kwota" data-jedn="zł"><input id="nj-remont" name="remont" type="text" inputmode="decimal" value="30000" /></div>
+    </div>
+  </div>
+
+  <div class="pole">
+    <label for="nj-czynsz">Czynsz najmu miesięcznie (bez mediów, które najemca płaci według zużycia)</label>
+    <div class="kwota" data-jedn="zł"><input id="nj-czynsz" name="czynsz" type="text" inputmode="decimal" value="3000" /></div>
+    <small>Kilka mieszkań? Wpisz sumę czynszów.</small>
+  </div>
+
+  <div class="pole-para" data-tryb="podatek">
+    <div class="pole">
+      <label for="nj-od">Najem od</label>
+      <select id="nj-od" name="od">{MIES.map((n, i) => <option value={String(i + 1)} selected={i === 0}>{n}</option>)}</select>
+    </div>
+    <div class="pole">
+      <label for="nj-do">do</label>
+      <select id="nj-do" name="do">{MIES.map((n, i) => <option value={String(i + 1)} selected={i === 11}>{n}</option>)}</select>
+    </div>
+  </div>
+  <div class="pole-para" data-tryb="rentownosc">
+    <div class="pole">
+      <label for="nj-pusto">Miesiące bez najemcy w roku</label>
+      <div class="kwota" data-jedn="mies."><input id="nj-pusto" name="pusto" type="text" inputmode="decimal" value="1" /></div>
+    </div>
+    <div class="pole">
+      <label for="nj-koszty">Twoje koszty rocznie (wspólnota, ubezpieczenie, podatek od nieruchomości, naprawy)</label>
+      <div class="kwota" data-jedn="zł"><input id="nj-koszty" name="koszty" type="text" inputmode="decimal" value="4000" /></div>
+    </div>
+  </div>
+
+  <div class="pole">
+    <label for="nj-rok">Rok</label>
+    <select id="nj-rok" name="rok"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+  </div>
+
+  <fieldset class="segmenty">
+    <legend>Kto wynajmuje?</legend>
+    <label><input type="radio" name="kto" value="sam" checked /><span>jedna osoba</span></label>
+    <label><input type="radio" name="kto" value="polowa" /><span>małżonkowie po połowie</span></label>
+    <label><input type="radio" name="kto" value="jedno" /><span>małżonkowie – rozlicza jedno</span></label>
+  </fieldset>
+  <label class="przelacznik" data-tryb="podatek"><input type="checkbox" name="kw" value="1" /> Płacę ryczałt kwartalnie</label>
+  <label class="przelacznik" data-tryb="podatek"><input type="checkbox" name="pow" value="1" /> Najemca to podmiot powiązany – np. moja spółka, małżonek, dziecko, rodzic</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="nj-dl"></dl>
+  <ul class="uwagi" id="nj-uwagi" hidden></ul>
+  <div class="suma"><span id="nj-suma-et">Ryczałt za rok</span><strong id="nj-wynik" data-glowny="Ryczałt za rok"></strong></div>
+  <div class="stopka-paragonu" id="nj-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="nj-tab-box" open>
+  <summary id="nj-tab-et">Harmonogram wpłat</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku">
+    <thead><tr><th>Okres</th><th>Przychód</th><th>Ryczałt</th><th>Termin wpłaty</th></tr></thead>
+    <tbody id="nj-tab"></tbody>
+  </table></div>
+</details>
+<script>
+  import { czynszMiesiace, podatekOdNajmu, rentownosc, PROG } from '../../lib/najem-podatek';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-najem') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pl = (iso: string) => iso.split('-').reverse().join('.');
+  const proc = (x: number, c = 1) => `${(x * 100).toLocaleString('pl-PL', { minimumFractionDigits: c, maximumFractionDigits: c })}%`;
+  const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+
+  const liczNajem = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tryb]').forEach((x) => (x.hidden = x.dataset.tryb !== tryb));
+    const rok = Number(val('rok')), kto = val('kto') as 'sam' | 'polowa' | 'jedno';
+    const czynsz = Math.max(0, liczba(val('czynsz')));
+    const wiersze: [string, string][] = [], uwagi: string[] = [];
+    const g = $('nj-wynik');
+    let etykieta: string;
+
+    if (tryb === 'podatek') {
+      let od = Number(val('od')), doM = Number(val('do'));
+      if (doM < od) [od, doM] = [doM, od];
+      const kw = el('kw').checked, pow = el('pow').checked;
+      const w = podatekOdNajmu({ rok, miesiace: czynszMiesiace(czynsz, od, doM), rozliczenie: kto, powiazany: pow, kwartalnie: kw });
+      const o = w.osoby[0], prog = o.prog;
+      etykieta = 'Ryczałt za rok';
+      wiersze.push(['Przychód', zl(w.przychod)]);
+      if (kto === 'polowa') wiersze.push(['Na osobę', zl(o.ryczalt)]);
+      const nad = w.osoby.reduce((s, x) => s + x.nadwyzka, 0);
+      wiersze.push(['8,5%', zl(w.ryczalt - Math.round(nad * w.stawkaWysoka))]);
+      if (nad > 0) wiersze.push([proc(w.stawkaWysoka, 1).replace(',0', ''), zl(Math.round(nad * w.stawkaWysoka))]);
+      wiersze.push(['Netto', zl(w.netto)]);
+      wiersze.push(['Stawka', proc(w.efektywna, 2)]);
+      wiersze.push(['Wpłata', o.wplaty.length ? (new Set(o.wplaty.map((x) => x.ryczalt)).size === 1 ? zl(o.wplaty[0].ryczalt * w.osoby.length) : `${zl(Math.min(...o.wplaty.map((x) => x.ryczalt)) * w.osoby.length)} – ${zl(Math.max(...o.wplaty.map((x) => x.ryczalt)) * w.osoby.length)}`) : '–']);
+      wiersze.push(['PIT-28', `do ${pl(w.pit28.do)}`]);
+
+      const przek = o.wplaty.find((x) => x.nadwyzka > 0);
+      if (przek) uwagi.push(`Próg ${zl(prog)} przychodu ${kto === 'polowa' ? 'u każdego z małżonków ' : ''}mija w okresie „${przek.okres}” – od nadwyżki (${zl(nad)}) ryczałt wynosi ${proc(w.stawkaWysoka, 1).replace(',0', '')}.`);
+      if (kto === 'polowa') uwagi.push(`Małżonkowie ze wspólnością majątkową rozliczają najem po połowie – każde składa własny PIT-28 i wpłaca swoją część (${zl(o.wplaty[0]?.ryczalt ?? 0)} z pierwszej wpłaty). Kwoty w tabeli dotyczą jednego z małżonków.`);
+      if (kto === 'jedno') uwagi.push(`Oświadczenie o rozliczaniu całości przez jedno z małżonków składa się w urzędzie skarbowym do 20. dnia miesiąca po pierwszym czynszu w roku – próg rośnie wtedy do ${zl(2 * PROG)}, więc podatek jest taki sam jak przy rozliczeniu po połowie.`);
+      if (pow && rok >= 2027) uwagi.push('Od 2027 r. przychód od podmiotu powiązanego ponad 100 000 zł jest opodatkowany 15% zamiast 12,5%. Podmiot powiązany to m.in. spółka, w której masz co najmniej 25% udziałów, a także małżonek oraz krewni i powinowaci do drugiego stopnia (art. 23m ustawy o PIT).');
+      if (pow && rok < 2027) uwagi.push('W 2026 r. stawka 15% dla podmiotów powiązanych jeszcze nie obowiązuje – nadwyżka jest opodatkowana 12,5%.');
+      if (kw) uwagi.push('Kwartalnie mogą płacić osoby, których przychody w poprzednim roku nie przekroczyły równowartości 200 000 euro. Wybór zaznacza się w zeznaniu PIT-28.');
+      if (o.doplata !== 0) uwagi.push(`Przez zaokrąglanie każdej wpłaty do pełnych złotych ryczałt roczny w PIT-28 różni się od sumy wpłat o ${zl(Math.abs(o.doplata * w.osoby.length))} – ${o.doplata > 0 ? 'dopłacasz' : 'nadpłata'} przy zeznaniu.`);
+      uwagi.push('Terminy przypadające w sobotę, niedzielę lub święto przesuwamy na następny dzień roboczy. Od przychodu z najmu prywatnego nie odlicza się kosztów i nie płaci składek ZUS ani zdrowotnej.');
+
+      ustawKwote(g, w.ryczalt);
+      $('nj-stopka').textContent = `policzalnia.pl · najem ${MIES[od - 1]}–${MIES[doM - 1]} ${rok}`;
+      $('nj-tab-et').textContent = kto === 'polowa' ? 'Harmonogram wpłat – jedno z małżonków' : 'Harmonogram wpłat';
+      $('nj-tab').innerHTML = o.wplaty.map((x) => `<tr${x.nadwyzka > 0 ? ' class="aktywny"' : ''}><td>${x.okres.replace(' kwartał', ' kw.')}</td><td>${zl(x.przychod)}</td><td>${zl(x.ryczalt)}</td><td>${pl(x.termin)}</td></tr>`).join('')
+        + `<tr class="razem"><td>PIT-28</td><td>${zl(o.przychod)}</td><td>${zl(o.ryczalt)}</td><td>do ${pl(w.pit28.do)}</td></tr>`;
+      $('nj-tab-box').hidden = !o.wplaty.length;
+    } else {
+      const r = rentownosc({ cena: liczba(val('cena')), kosztyZakupuProc: liczba(val('kz')), remont: liczba(val('remont')), czynsz, pustostan: liczba(val('pusto')), kosztyRoczne: liczba(val('koszty')), rok, rozliczenie: kto });
+      etykieta = 'Rentowność netto';
+      wiersze.push(['Inwestycja', zl(r.inwestycja)]);
+      wiersze.push(['Czynsz', zl(r.przychod)]);
+      wiersze.push(['Ryczałt', `−${zl(r.ryczalt)}`]);
+      wiersze.push(['Koszty', `−${zl(liczba(val('koszty')))}`]);
+      wiersze.push(['Zysk', zl(r.zysk)]);
+      wiersze.push(['Na miesiąc', zl(r.miesiecznie)]);
+      wiersze.push(['Brutto', proc(r.brutto, 2)]);
+      wiersze.push(['Zwrot', Number.isFinite(r.zwrotLat) ? `${r.zwrotLat.toLocaleString('pl-PL', { maximumFractionDigits: 1 })} lat` : 'nie zwraca się']);
+      uwagi.push('Rentowność brutto to roczny czynsz bez przerw podzielony przez całą inwestycję. Netto – po pustostanie, Twoich kosztach i ryczałcie.');
+      uwagi.push('Nie liczymy wzrostu wartości mieszkania ani kredytu. Przy zakupie na kredyt odsetki zmniejszają zysk, ale nie podatek – w najmie prywatnym kosztów się nie odlicza.');
+      g.textContent = proc(r.netto, 2); g.dataset.wartosc = g.textContent; delete g.dataset.n;
+      $('nj-stopka').textContent = `policzalnia.pl · ${zl(r.zysk)} zysku rocznie`;
+      $('nj-tab-box').hidden = true;
+    }
+    $('nj-suma-et').textContent = etykieta; g.dataset.glowny = etykieta;
+    $('nj-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const ul = $('nj-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, liczNajem);
+</script>

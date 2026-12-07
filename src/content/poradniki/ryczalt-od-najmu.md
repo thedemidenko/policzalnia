@@ -11,7 +11,7 @@ w_skrocie:
   - "Przy czynszu 3000 zł miesięcznie to 255 zł podatku co miesiąc i 3060 zł rocznie. Przy 10 000 zł – 11 000 zł rocznie."
   - "<b>Małżonkowie</b> we wspólności majątkowej rozliczają najem po połowie – każde ma własny próg 100 000 zł. Rozliczenie przez jedno z nich (oświadczenie) daje próg 200 000 zł i ten sam podatek."
   - "Kaucja nie jest przychodem, dopóki nie zostanie zatrzymana. Media rozliczane według zużycia bez marży – według NSA też nie, choć urzędy skarbowe bywają innego zdania."
-kalkulatory: [ryczalt, kredyt-hipoteczny, podatek-od-sprzedazy-mieszkania]
+kalkulatory: [podatek-od-najmu, ryczalt, kredyt-hipoteczny, podatek-od-sprzedazy-mieszkania]
 czytaj_tez: [sprzedaz-mieszkania-przed-5-latami, ryczalt-czy-liniowy, darowizna-od-rodzicow]
 okladka: ../../assets/poradniki/ryczalt-od-najmu/okladka.jpg
 zdjecia: Freepik
@@ -89,6 +89,8 @@ Próg 100 000 zł liczy się **narastająco od początku roku**. Przy czynszu 10
 ```widzet
 nazwa: najem-ryczalt
 ```
+
+Harmonogram wpłat z terminami, wpłaty kwartalne, stawkę 15% i rentowność mieszkania policzysz w [kalkulatorze podatku od najmu](/firma/podatek-od-najmu/).
 
 ![Podpisanie umowy najmu mieszkania i przekazanie kluczy](../../assets/poradniki/ryczalt-od-najmu/umowa.jpg)
 

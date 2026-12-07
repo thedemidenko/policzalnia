@@ -22,6 +22,7 @@ faq:
     odpowiedz: Zwykle kupujący – tak przyjęło się w praktyce, ale strony mogą umówić się inaczej. Przepisy wskazują wprost tylko podatnika PCC – jest nim kupujący.
 powiazane:
   - kredyt-hipoteczny
+  - podatek-od-najmu
   - zdolnosc-kredytowa
   - nadplata-kredytu
   - podatek-od-sprzedazy-mieszkania

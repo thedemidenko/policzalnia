@@ -20,6 +20,7 @@ faq:
     odpowiedz: Pomieszczenia o wysokości od 1,40 m do 2,20 m wlicza się do powierzchni w 50%, a niższe – wcale. Pomieszczenia od 2,20 m liczy się w całości.
 powiazane:
   - koszty-zakupu-mieszkania
+  - podatek-od-najmu
   - kredyt-hipoteczny
   - zdolnosc-kredytowa
   - podatek-od-sprzedazy-mieszkania
