@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Nauczyciele</b> – świadczenie kompensacyjne (w 2027 r. od 57/62 lat) albo nowa emerytura z art. 88a Karty Nauczyciela, od 1 września 2026 r. dostępna dla wszystkich roczników – bez względu na wiek, ale niska."
   - "<b>Górnicy</b> – od 50 lub 55 lat albo po 25 latach pracy pod ziemią bez względu na wiek. <b>Służby mundurowe</b> – po 15 albo 25 latach służby, w osobnym systemie."
   - "Dawna wcześniejsza emerytura z <b>art. 184</b> wymagała stażu zebranego do 1999 r. – w praktyce już nikogo nie wyprzedza. Po utracie pracy zostaje <b>świadczenie przedemerytalne</b> – 1993,76 zł brutto."
-kalkulatory: [emerytura, emerytura-pomostowa, renta-z-tytulu-niezdolnosci]
+kalkulatory: [emerytura, emerytura-pomostowa, limit-dorabiania, renta-z-tytulu-niezdolnosci]
 czytaj_tez: [kiedy-przejsc-na-emeryture, praca-na-emeryturze, odprawa-emerytalna]
 okladka: ../../assets/poradniki/wczesniejsza-emerytura/okladka.jpg
 zdjecia: Freepik

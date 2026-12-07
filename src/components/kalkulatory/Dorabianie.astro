@@ -1,0 +1,169 @@
+---
+import { OKRESY, okresDla } from '../../lib/dorabianie';
+const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+const pl = (iso: string) => iso.split('-').reverse().join('.');
+const dzis = okresDla(new Date().toISOString().slice(0, 10)).od;
+---
+<form id="k-dor" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co chcesz sprawdzić?</legend>
+    <label><input type="radio" name="tryb" value="miesiac" checked /><span>limit w miesiącu</span></label>
+    <label><input type="radio" name="tryb" value="rok" /><span>rozliczenie roczne 2026</span></label>
+  </fieldset>
+
+  <div class="pole">
+    <label for="dor-sw">Jakie świadczenie pobierasz?</label>
+    <select id="dor-sw" name="sw">
+      <option value="emerytura" selected>wcześniejsza emerytura</option>
+      <option value="calkowita">renta – całkowita niezdolność</option>
+      <option value="czesciowa">renta – częściowa niezdolność</option>
+      <option value="rodzinna">renta rodzinna</option>
+      <option value="wiek">emerytura po 60/65 latach</option>
+    </select>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="dor-kw">Świadczenie brutto miesięcznie</label>
+      <div class="kwota" data-jedn="zł"><input id="dor-kw" name="kw" type="text" inputmode="decimal" value="3500" /></div>
+    </div>
+    <div class="pole" id="dor-osoby-box" hidden>
+      <label for="dor-osoby">Osób uprawnionych do renty rodzinnej</label>
+      <select id="dor-osoby" name="osoby"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+    </div>
+  </div>
+  <small id="dor-osoby-info" hidden>Przy kilku osobach wpisz swoją część renty.</small>
+
+  <div class="pole-para" data-tryb="miesiac">
+    <div class="pole">
+      <label for="dor-p">Przychód brutto w miesiącu</label>
+      <div class="kwota" data-jedn="zł"><input id="dor-p" name="p" type="text" inputmode="decimal" value="7000" /></div>
+    </div>
+    <div class="pole">
+      <label for="dor-okres">Okres</label>
+      <select id="dor-okres" name="okres">{[...OKRESY].reverse().map((o) => <option value={o.od} selected={o.od === dzis}>{pl(o.od)} – {pl(o.do)}</option>)}</select>
+    </div>
+  </div>
+
+  <div class="pole" data-tryb="rok">
+    <span class="etykieta-pola">Przychód brutto w kolejnych miesiącach 2026 r.</span>
+    <div class="dor-mies">
+      {MIES.map((n, i) => <label>{n.slice(0, 3)}<input name={`m${i + 1}`} type="text" inputmode="decimal" value="7000" aria-label={`Przychód – ${n}`} /></label>)}
+    </div>
+    <small>Wpisz przychód z umów, od których płacisz składki (etat, zlecenie, działalność), z wynagrodzeniem chorobowym i zasiłkami. Bez umowy o dzieło z obcą firmą.</small>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="dor-dl"></dl>
+  <ul class="uwagi" id="dor-uwagi" hidden></ul>
+  <div class="suma"><span id="dor-suma-et">Wypłata świadczenia</span><strong id="dor-wynik" data-glowny="Wypłata świadczenia"></strong></div>
+  <div class="stopka-paragonu" id="dor-stopka">policzalnia.pl</div>
+</div></div>
+<details class="rozbicie" id="dor-tab-box" open hidden>
+  <summary>Rozliczenie miesięczne 2026</summary>
+  <div class="tabela-przewijana"><table class="tabela-roku" id="dor-tabela">
+    <thead><tr><th>Miesiąc</th><th>Przychód</th><th>Próg 70%</th><th>Mniej o</th></tr></thead>
+    <tbody id="dor-tab"></tbody>
+  </table></div>
+  <p class="dor-gw" id="dor-gw">* świadczenie zawieszone – przychód powyżej progu 130%</p>
+</details>
+<style>
+  .dor-gw { font-size: .8rem; margin: 6px 0 0; }
+  #dor-tabela :global(td), #dor-tabela :global(th) { font-size: .82rem; padding-inline: 5px; }
+  .etykieta-pola { display: block; font-weight: 650; margin-bottom: 6px; }
+  .dor-mies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .dor-mies label { display: flex; flex-direction: column; gap: 2px; font-size: .8rem; font-weight: 650; }
+  .dor-mies input { width: 100%; min-width: 0; padding: 8px; font: inherit; font-size: .95rem; border: 1.5px solid var(--tusz); border-radius: 8px; background: var(--papier); }
+  @media (min-width: 640px) { .dor-mies { grid-template-columns: repeat(4, 1fr); } }
+</style>
+<script>
+  import { miesiac, okresDla, rozliczenieRoku, type Swiadczenie } from '../../lib/dorabianie';
+  import { nettoEmerytury } from '../../lib/emerytura';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-dor') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pl = (iso: string) => iso.split('-').reverse().join('.');
+  const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+  const kw = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const licz = () => {
+    const tryb = val('tryb'), swV = val('sw');
+    form.querySelectorAll<HTMLElement>('[data-tryb]').forEach((x) => (x.hidden = x.dataset.tryb !== tryb || swV === 'wiek'));
+    const rodz = swV === 'rodzinna';
+    $('dor-osoby-box').hidden = !rodz;
+    const osoby = rodz ? Number(val('osoby')) : 1;
+    $('dor-osoby-info').hidden = !(rodz && osoby > 1);
+    const kwota = Math.max(0, liczba(val('kw')));
+    const wiersze: [string, string][] = [], uwagi: string[] = [];
+    const g = $('dor-wynik');
+    let et = 'Wypłata świadczenia';
+    $('dor-tab-box').hidden = true;
+
+    if (swV === 'wiek') {
+      wiersze.push(['Limit', 'brak']);
+      wiersze.push(['Świadczenie', zl(kwota)]);
+      uwagi.push('Po osiągnięciu wieku emerytalnego (60 lat kobieta, 65 lat mężczyzna) możesz zarabiać bez limitu i nie zgłaszasz przychodów do ZUS (art. 103 ust. 2 ustawy o emeryturach i rentach z FUS).');
+      uwagi.push('Wyjątek: ZUS zawiesza emeryturę, jeśli praca u tego samego pracodawcy trwa dalej bez rozwiązania umowy o pracę zawartej przed nabyciem prawa do emerytury (art. 103a). Wystarczy rozwiązać umowę i zawrzeć nową, nawet od następnego dnia.');
+      uwagi.push('Limitów nie ma też przy rencie rodzinnej, jeśli masz również emeryturę z powszechnego wieku emerytalnego.');
+      ustawKwote(g, kwota);
+      $('dor-stopka').textContent = 'policzalnia.pl · emerytura bez limitu zarobków';
+    } else if (tryb === 'miesiac') {
+      const sw = swV as Swiadczenie;
+      const o = okresDla(val('okres'));
+      const p = Math.max(0, liczba(val('p')));
+      const w = miesiac(p, sw, kwota, o, osoby);
+      wiersze.push(['Próg 70%', zl(o.p70)]);
+      wiersze.push(['Próg 130%', zl(o.p130)]);
+      wiersze.push(['Przychód', zl(p)]);
+      if (w.status === 'zawieszone') wiersze.push(['Status', 'zawieszone']);
+      else wiersze.push(['Mniej o', w.zmniejszenie ? `−${zl(w.zmniejszenie)}` : '0,00 zł']);
+      wiersze.push(['Na rękę', `ok. ${zl(w.wyplata ? nettoEmerytury(w.wyplata) : 0)}`]);
+
+      if (w.status === 'pelne') uwagi.push(`Do progu 70% możesz dorobić jeszcze ${zl(Math.max(0, o.p70 - p))} brutto miesięcznie – świadczenie zostaje w pełnej wysokości.`);
+      if (w.status === 'zmniejszone') {
+        uwagi.push(`Przekraczasz próg 70% o ${zl(w.przekroczenie)} – ZUS zmniejsza świadczenie o kwotę przekroczenia, najwyżej o ${zl(w.maks)}${rodz && osoby > 1 ? ` (${zl(o.maks.rodzinna)} podzielone proporcjonalnie do Twojej części renty)` : ''}.`);
+        const strefa = Math.round((o.p70 + w.maks) * 100) / 100;
+        if (p < strefa) uwagi.push(`Między ${zl(o.p70)} a ${zl(strefa)} przychodu każda dodatkowa złotówka brutto zmniejsza świadczenie o złotówkę. Powyżej ${zl(strefa)} zmniejszenie się już nie zwiększa – aż do progu 130%.`);
+        uwagi.push(`Uwaga na próg ${zl(o.p130)}: przychód wyższy choćby o grosz oznacza zawieszenie ${rodz && osoby > 1 ? 'Twojej części renty' : 'całego świadczenia'} za ten miesiąc (${zl(kwota)}).`);
+      }
+      if (w.status === 'zawieszone') uwagi.push(`Przychód przekracza 130% przeciętnego wynagrodzenia (${zl(o.p130)}) – ZUS zawiesza ${rodz && osoby > 1 ? 'Twoją część renty rodzinnej (części pozostałych osób się nie zmieniają)' : 'świadczenie'} za ten miesiąc. Obniżając przychód o ${zl(Math.round((p - o.p130) * 100) / 100)}, dostaniesz świadczenie zmniejszone najwyżej o ${zl(w.maks)}.`);
+      uwagi.push(`Progi od ${pl(o.od)} do ${pl(o.do)} – z przeciętnego wynagrodzenia za ${o.kwartal} (${zl(o.przecietne)}). ZUS zmienia je co kwartał: 1 marca, 1 czerwca, 1 września i 1 grudnia. Na rękę – szacunek przy PIT-2 złożonym w ZUS.`);
+      ustawKwote(g, w.wyplata);
+      $('dor-stopka').textContent = `policzalnia.pl · progi ${pl(o.od)}–${pl(o.do)}`;
+    } else {
+      const sw = swV as Swiadczenie;
+      const p = Array.from({ length: 12 }, (_, i) => Math.max(0, liczba(val(`m${i + 1}`))));
+      const r = rozliczenieRoku(2026, p, sw, kwota, osoby);
+      et = 'Zmniejszenie za rok';
+      wiersze.push(['Przychód', zl(r.suma)]);
+      wiersze.push(['Próg 70%', zl(r.roczny70)]);
+      wiersze.push(['Próg 130%', zl(r.roczny130)]);
+      let wynik = 0;
+      if (r.status === 'ponizej') {
+        uwagi.push(`Roczny przychód nie przekracza rocznej kwoty 70% (${zl(r.roczny70)}). ZUS rozlicza świadczenie w wariancie korzystniejszym dla Ciebie, więc za 2026 r. nie zmniejszy go${r.miesiecznie ? ` – nawet jeśli w niektórych miesiącach przychód przekroczył miesięczny próg (według progów miesięcznych byłoby to ${zl(r.miesiecznie)})` : ''}.`);
+      } else if (r.status === 'miedzy') {
+        wynik = Math.min(r.miesiecznie, r.przekroczenieRoczne);
+        wiersze.push(['Miesięcznie', zl(r.miesiecznie)]);
+        wiersze.push(['Nadwyżka', zl(r.przekroczenieRoczne)]);
+        uwagi.push(`Przychód przekracza roczną kwotę 70% o ${zl(r.przekroczenieRoczne)}. ZUS porówna rozliczenie miesięczne (${zl(r.miesiecznie)} zmniejszenia) z rocznym, w którym zmniejszenie nie przekroczy nadwyżki ponad roczny próg, i wybierze korzystniejsze. Wynik to górna granica – roczną kwotę maksymalnego zmniejszenia ustala ZUS.`);
+      } else {
+        wynik = r.miesiecznie;
+        uwagi.push(`Przychód przekracza roczną kwotę graniczną 130% (${zl(r.roczny130)}). Korzystniejsze jest wtedy zwykle rozliczenie miesięczne – według niego ZUS zmniejszy albo zawiesi świadczenie za miesiące z przekroczeniem: razem ${zl(r.miesiecznie)}.`);
+      }
+      uwagi.push('Zaświadczenie o przychodzie za 2026 r. od pracodawcy lub zleceniodawcy (albo oświadczenie przy działalności) złóż w ZUS do końca lutego 2027 r. Jeśli ZUS wypłacił za dużo, zażąda zwrotu, a jeśli zmniejszał świadczenie niepotrzebnie – wyrówna je.');
+      uwagi.push('Liczymy tak, jakby świadczenie było wypłacane przez cały rok w tej samej kwocie. Gdy prawo do niego trwało tylko część roku, roczne progi są sumą progów z miesięcy, w których przysługiwało.');
+      ustawKwote(g, wynik);
+      $('dor-tab').innerHTML = r.miesiace.map((m, i) => `<tr${m.status === 'pelne' ? '' : ' class="aktywny"'}><td>${MIES[i].slice(0, 3)}</td><td>${kw(p[i])}</td><td>${kw(m.p70)}</td><td>${m.status === 'zawieszone' ? `${kw(m.zmniejszenie)}*` : kw(m.zmniejszenie)}</td></tr>`).join('')
+        + `<tr class="razem"><td>Razem</td><td>${kw(r.suma)}</td><td>${kw(r.roczny70)}</td><td>${kw(r.miesiecznie)}</td></tr>`;
+      $('dor-tab-box').hidden = false;
+      $('dor-gw').hidden = !r.miesiace.some((m) => m.status === 'zawieszone');
+      $('dor-stopka').textContent = 'policzalnia.pl · rozliczenie roczne 2026';
+    }
+    $('dor-suma-et').textContent = et; g.dataset.glowny = et;
+    $('dor-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const ul = $('dor-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, licz);
+</script>

@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Wdowa i wdowiec</b> – gdy w dniu śmierci małżonka mieli 50 lat, byli niezdolni do pracy albo wychowują uprawnione dziecko. W pozostałych przypadkach – renta okresowa na rok."
   - "<b>Renta wdowia</b> od 2027 r.: 100% jednego świadczenia i 25% drugiego (w 2026 r. – 15%), do 5935,47 zł brutto."
   - "Wniosek złożony najpóźniej w miesiącu po miesiącu śmierci – renta od dnia śmierci. Później – dopiero od miesiąca złożenia wniosku."
-kalkulatory: [renta-wdowia, waloryzacja-emerytur, emerytura]
+kalkulatory: [renta-wdowia, limit-dorabiania, waloryzacja-emerytur, emerytura]
 czytaj_tez: [13-emerytura, praca-na-emeryturze, zmiany-od-1-stycznia-2027]
 okladka: ../../assets/poradniki/renta-rodzinna/okladka.jpg
 zdjecia: Freepik

@@ -25,6 +25,7 @@ faq:
 powiazane:
   - kalkulator-zwrotu-podatku
   - waloryzacja-emerytur
+  - limit-dorabiania
   - renta-wdowia
   - ikze
   - ike

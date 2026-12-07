@@ -11,7 +11,7 @@ w_skrocie:
   - "Emeryturę zawiesza się w każdym wieku, jeśli pracujesz dalej u tego samego pracodawcy <b>bez rozwiązania umowy</b>."
   - "Pracujący emeryt płaci pełne składki ZUS i podatek. Emerytura i pensja razem powyżej 120 000 zł dochodu to <b>dopłata w zeznaniu</b>."
   - "Składki opłacone po przyznaniu emerytury podnoszą ją – na wniosek, raz w roku. Przy pensji 6000 zł to ok. <b>41–66 zł</b> brutto więcej za każdy rok pracy."
-kalkulatory: [emerytura, kalkulator-wynagrodzen, umowa-zlecenie]
+kalkulatory: [limit-dorabiania, emerytura, kalkulator-wynagrodzen, umowa-zlecenie]
 czytaj_tez: [pit-dla-emeryta, renta-rodzinna, zwrot-podatku]
 okladka: ../../assets/poradniki/praca-na-emeryturze/okladka.jpg
 zdjecia: Freepik
@@ -74,7 +74,7 @@ Progi zmieniają się co kwartał – liczy się je od przeciętnego wynagrodzen
 | od 6522,01 do 12 112,20 zł | zmniejszane o kwotę przekroczenia, najwyżej o 989,41 zł (emerytura, renta z całkowitej niezdolności) |
 | powyżej 12 112,20 zł (130%) | zawieszone |
 
-Maksymalne zmniejszenie wynosi 989,41 zł dla emerytury i renty z tytułu całkowitej niezdolności do pracy, 742,10 zł dla renty z tytułu częściowej niezdolności i 841,05 zł dla renty rodzinnej dla jednej osoby. Przykład: osoba na wcześniejszej emeryturze, która zarabia 7000 zł brutto, dostanie emeryturę mniejszą o 478 zł.
+Maksymalne zmniejszenie wynosi 989,41 zł dla emerytury i renty z tytułu całkowitej niezdolności do pracy, 742,10 zł dla renty z tytułu częściowej niezdolności i 841,05 zł dla renty rodzinnej dla jednej osoby. Przykład: osoba na wcześniejszej emeryturze, która zarabia 7000 zł brutto, dostanie emeryturę mniejszą o 478 zł. Swoją kwotę – także dla poprzednich okresów i w rozliczeniu rocznym za 2026 r. – sprawdzisz w [kalkulatorze limitu dorabiania](/praca/limit-dorabiania/).
 
 Do limitu liczy się przychód z pracy podlegającej ubezpieczeniom społecznym – z etatu, zlecenia czy działalności, a także wynagrodzenie chorobowe i zasiłki. Nie wlicza się m.in. umowa o dzieło z obcą firmą i honoraria z działalności twórczej. Zarobki trzeba zgłosić do ZUS, który po zakończeniu roku rozlicza je i ewentualnie żąda zwrotu nadpłaconego świadczenia.
 

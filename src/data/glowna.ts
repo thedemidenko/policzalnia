@@ -226,7 +226,7 @@ export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
     { nazwa: 'Zasiłki i świadczenia', slugi: ['zwolnienie-lekarskie', 'zasilek-opiekunczy', 'swiadczenie-wspierajace', 'renta-z-tytulu-niezdolnosci'] },
     { nazwa: 'Zmiana i utrata pracy', slugi: ['okres-wypowiedzenia', 'umowy-na-czas-okreslony', 'odprawa', 'zasilek-dla-bezrobotnych'] },
     { nazwa: 'Podróże służbowe', slugi: ['delegacja', 'dieta-zagraniczna', 'kilometrowka'] },
-    { nazwa: 'Emerytura i renta', slugi: ['emerytura', 'emerytura-pomostowa', 'waloryzacja-emerytur', 'renta-wdowia'] },
+    { nazwa: 'Emerytura i renta', slugi: ['emerytura', 'emerytura-pomostowa', 'waloryzacja-emerytur', 'renta-wdowia', 'limit-dorabiania'] },
   ],
   firma: [
     { nazwa: 'Własna firma i ZUS', slugi: ['kalkulator-b2b', 'skladki-zus', 'maly-zus-plus', 'skladka-zdrowotna', 'ryczalt', 'marza-i-narzut'] },

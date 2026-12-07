@@ -20,6 +20,7 @@ faq:
     odpowiedz: Tak – jeśli wyliczona renta jest niższa od najniższej, ZUS ją podwyższa – od 1 marca 2026 r. do 1978,49 zł przy całkowitej i 1483,87 zł przy częściowej niezdolności do pracy. Najniższe kwoty rosną co roku 1 marca z waloryzacją.
 powiazane:
   - emerytura
+  - limit-dorabiania
   - waloryzacja-emerytur
   - zwolnienie-lekarskie
   - swiadczenie-wspierajace

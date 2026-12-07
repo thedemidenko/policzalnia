@@ -106,7 +106,7 @@ Kalkulator liczy od dat, które podasz. Jeśli plik ma obie kolumny, zostaw tę,
 W trybie **kryptowaluty** kalkulator nie dopasowuje partii, bo przepisy o kryptowalutach liczą inaczej:
 
 - przychód to sprzedaż kryptowaluty za walutę tradycyjną (złote, dolary) albo zapłata nią za towary i usługi,
-- koszt to wszystkie kupna w danym roku z prowizjami, niezależnie od tego, czy kupione monety sprzedałeś,
+- koszt to wszystkie kupna w danym roku z prowizjami, niezależnie od tego, czy kupione monety zostały sprzedane,
 - nadwyżka kosztów z poprzedniego roku (z PIT-38 za ten rok) powiększa koszty – wpisz ją w polu „Nadwyżka kosztów z poprzedniego roku”,
 - wymiany jednej kryptowaluty na inną nie wpisuj – nie są przychodem ani kosztem.
 
