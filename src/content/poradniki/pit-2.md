@@ -98,7 +98,8 @@ Ten sam formularz służy do kilku innych oświadczeń i wniosków (art. 32 ust.
 - **wspólne rozliczenie z małżonkiem lub dzieckiem** – jeśli przewidujesz dochód do 120 000 zł, a małżonek nie ma dochodów, pracodawca pobiera zaliczki według 12% przez cały rok, nawet po przekroczeniu progu; przy dochodzie powyżej 120 000 zł i niższym dochodzie małżonka – też 12% bez przechodzenia na 32%,
 - **podwyższone koszty** (300 zł zamiast 250 zł miesięcznie) – gdy dojeżdżasz do pracy z innej miejscowości; zasady opisujemy w poradniku [koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/),
 - **rezygnacja z ulgi dla młodych** albo z kosztów uzyskania – np. gdy pracujesz u kilku płatników i limit 85 528 zł zostałby przekroczony,
-- **rezygnacja z kosztów** przy zleceniu (20% lub 50%).
+- **rezygnacja z kosztów** przy zleceniu (20% lub 50%),
+- **ulgi zerowego PIT w części G** – na powrót, dla rodzin 4+ i [dla pracujących seniorów](/poradniki/ulga-dla-seniora/); bez tego oświadczenia płatnik ich nie stosuje.
 
 Dzięki oświadczeniu o wspólnym rozliczeniu nie spadnie Ci pensja na rękę po przekroczeniu 120 000 zł – więcej w poradniku o [drugim progu podatkowym](/poradniki/drugi-prog-podatkowy/).
 

@@ -173,7 +173,7 @@ To dwie różne drogi i każda ma sens w innej sytuacji.
 
 Kilka sytuacji, w których warto się zastanowić:
 
-- **Pracujesz i zarabiasz dobrze** – emerytura wypłacana równolegle podnosi podatek, bo dochody się sumują. Zaliczki od emerytury i pensji płaci się osobno, a rozliczenie roczne może skończyć się dopłatą. Więcej w poradniku o [PIT dla emeryta](/poradniki/pit-dla-emeryta/).
+- **Pracujesz i zarabiasz dobrze** – emerytura wypłacana równolegle podnosi podatek, bo dochody się sumują. Zaliczki od emerytury i pensji płaci się osobno, a rozliczenie roczne może skończyć się dopłatą. Więcej w poradniku o [PIT dla emeryta](/poradniki/pit-dla-emeryta/). Kto emerytury nie bierze i pracuje dalej, nie płaci podatku od 85 528 zł przychodu – to [ulga dla pracujących seniorów](/poradniki/ulga-dla-seniora/).
 - **Masz staż poniżej 20/25 lat** – dalsza praca może dać prawo do najniższej emerytury, co przy małym kapitale bywa najważniejsze.
 - **Kończysz pracę i tak** – nie ma powodu czekać miesiącami bez dochodu. Wystarczy wybrać korzystny miesiąc w ramach kilku tygodni, np. lipiec zamiast maja.
 

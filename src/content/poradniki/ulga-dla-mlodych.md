@@ -136,7 +136,7 @@ Ulga dla seniorów zachęca do odłożenia emerytury. Przysługuje, gdy:
 - mimo prawa do emerytury jej **nie pobiera** (nie złożył wniosku albo emerytura jest zawieszona) – dotyczy to także emerytur rolniczych i mundurowych,
 - z pracy, zlecenia albo działalności **podlega ubezpieczeniom społecznym**.
 
-Senior, który pracuje dalej i nie pobiera emerytury, zyskuje podwójnie: nie płaci podatku od 85 528 zł, a każdy rok pracy podnosi przyszłą emeryturę – składki trafiają na konto, a dzielnik z tablic trwania życia maleje. Ile wzrośnie Twoja emerytura po odłożeniu jej o rok czy dwa, sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/).
+Senior, który pracuje dalej i nie pobiera emerytury, zyskuje podwójnie: nie płaci podatku od 85 528 zł, a każdy rok pracy podnosi przyszłą emeryturę – składki trafiają na konto, a dzielnik z tablic trwania życia maleje. Ile wzrośnie Twoja emerytura po odłożeniu jej o rok czy dwa, sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/). Warunki, przejście na emeryturę w trakcie roku i rozliczenie opisujemy w osobnym poradniku [ulga dla seniora](/poradniki/ulga-dla-seniora/).
 
 ![Senior pracuje w warsztacie stolarskim – ulga dla seniorów](../../assets/poradniki/zerowy-pit/senior.jpg)
 

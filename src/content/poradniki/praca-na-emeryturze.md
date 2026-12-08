@@ -119,7 +119,7 @@ Emerytura i pensja to dwa źródła dochodu rozliczane razem w jednym zeznaniu P
 | 4000 zł | 8000 zł | 127 838 zł | dopłata 1572 zł |
 | 5000 zł | 9000 zł | 150 193 zł | dopłata 6038 zł |
 
-Emeryt, który pobiera emeryturę, **nie skorzysta z ulgi dla seniorów** – przysługuje ona tylko osobom, które mimo prawa do emerytury jej nie pobierają. Kto w wieku emerytalnym rozważa odłożenie emerytury, może więc zyskać podwójnie – ulgę w podatku i wyższą emeryturę w przyszłości. Opisujemy to w poradniku o [uldze dla młodych i innych ulgach zerowego PIT](/poradniki/ulga-dla-mlodych/).
+Emeryt, który pobiera emeryturę, **nie skorzysta z ulgi dla seniorów** – przysługuje ona tylko osobom, które mimo prawa do emerytury jej nie pobierają. Kto w wieku emerytalnym rozważa odłożenie emerytury, może więc zyskać podwójnie – ulgę w podatku i wyższą emeryturę w przyszłości. Warunki i wyliczenia opisujemy w poradniku [ulga dla pracujących seniorów](/poradniki/ulga-dla-seniora/).
 
 ## O ile wzrośnie emerytura za lata pracy na emeryturze?
 
