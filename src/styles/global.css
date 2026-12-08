@@ -624,7 +624,7 @@ mark, .zakresl {
 .ter-lista em { font-style: normal; font-weight: 650; color: var(--tusz); background: color-mix(in srgb, var(--zakreslacz) 45%, transparent); padding: 1px 8px; border-radius: 999px; }
 .ter-lista li.minal { opacity: .55; }
 @media (max-width: 560px) { .tresc .ter-lista li { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 12px; } .ter-lista time span { font-size: .72rem; } }
-@media print { .ter-filtry, .ter-akcje, .ter-najblizszy { display: none !important; } .tresc:has(.ter-lista) { display: block !important; } .tresc:has(.ter-lista) > :not(.ter-lista, #kalendarz) { display: none !important; } .ter-lista li { break-inside: avoid; padding: 4px 10px !important; } .ter-lista p, #zgoda { display: none !important; } .tresc .ter-lista ul { overflow: visible; } }
+@media print { .ter-filtry, .ter-akcje, .ter-najblizszy { display: none !important; } .tresc:has(.ter-lista) { display: block !important; } .tresc:has(.ter-lista) > :not(.ter-lista, #kalendarz) { display: none !important; } .ter-lista li { break-inside: avoid; padding: 4px 10px !important; } .ter-lista p { display: none !important; } .tresc .ter-lista ul { overflow: visible; } }
 
 /* ===== Wzory pism (/wzory/) ===== */
 .pi-uklad { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; margin: 22px 0 30px; }
@@ -656,7 +656,7 @@ mark, .zakresl {
 .pi-prywatnosc { font-size: .84rem; color: var(--olowek); margin: 12px 0 0; }
 @media (max-width: 860px) { .pi-uklad { grid-template-columns: minmax(0, 1fr); } .pi-prawa { position: static; } .pi-kartka { padding: 22px 18px; max-height: none; } }
 @media print {
-  body:has(.pi-kartka) main > :not(.pi-uklad), .pi-form, .pi-prawa > :not(.pi-kartka), body:has(.pi-kartka) #zgoda { display: none !important; }
+  body:has(.pi-kartka) main > :not(.pi-uklad), .pi-form, .pi-prawa > :not(.pi-kartka) { display: none !important; }
   .pi-uklad { display: block; margin: 0; } .pi-prawa { position: static; }
   .pi-kartka { border: 0; box-shadow: none; padding: 0; max-height: none; overflow: visible; font-size: 11.5pt; }
   .pi-kartka .pi-maly { font-size: 7.5pt; line-height: 1.2; margin: 0; }

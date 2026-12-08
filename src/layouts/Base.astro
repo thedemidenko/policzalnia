@@ -46,6 +46,8 @@ const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <Zgoda />
+    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8292825273095726" crossorigin="anonymous"></script>
   </head>
   <body>
     <a class="pomin" href="#tresc">Przejdź do treści</a>
@@ -128,12 +130,11 @@ const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)
           </nav>
         </div>
         <div class="stopka-dol">
-          <nav aria-label="Informacje">{strony.map((s) => <a href={`/${s.data.slug}/`}>{s.data.title}</a>)}<a href="#" data-zgoda>Ustawienia cookies</a></nav>
+          <nav aria-label="Informacje">{strony.map((s) => <a href={`/${s.data.slug}/`}>{s.data.title}</a>)}<a href="#" data-ck-open>Ustawienia cookies</a></nav>
           <p>© {new Date().getFullYear()} {site.name}. Wyniki kalkulatorów mają charakter informacyjny i nie stanowią porady podatkowej.</p>
         </div>
       </div>
     </footer>
-    <Zgoda />
     <script>
       import { podlacz } from '../lib/szukaj-klient';
       const dlg = document.getElementById('szukajka') as HTMLDialogElement;
@@ -157,5 +158,6 @@ const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)
       });
       if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('.szukaj-przycisk kbd').forEach((k) => (k.textContent = 'Ctrl K'));
     </script>
+    <script is:inline>document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-ck-open]')){e.preventDefault();var g=window.googlefc=window.googlefc||{};g.callbackQueue=g.callbackQueue||[];g.callbackQueue.push(function(){googlefc.showRevocationMessage()});}});</script>
   </body>
 </html>
