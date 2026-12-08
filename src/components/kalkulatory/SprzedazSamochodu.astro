@@ -1,0 +1,84 @@
+<form id="k-ssam" class="pola" autocomplete="off">
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ss-cz">Cena zakupu</label>
+      <div class="kwota" data-jedn="zł"><input id="ss-cz" name="cz" type="text" inputmode="decimal" value="40000" /></div>
+    </div>
+    <div class="pole">
+      <label for="ss-dz">Data zakupu</label>
+      <input id="ss-dz" name="dz" type="date" value="2026-07-15" />
+    </div>
+  </div>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="ss-cs">Cena sprzedaży</label>
+      <div class="kwota" data-jedn="zł"><input id="ss-cs" name="cs" type="text" inputmode="decimal" value="45000" /></div>
+    </div>
+    <div class="pole">
+      <label for="ss-ds">Data sprzedaży</label>
+      <input id="ss-ds" name="ds" type="date" value="2026-12-10" />
+    </div>
+  </div>
+  <div class="pole">
+    <label for="ss-n">Nakłady na auto</label>
+    <div class="kwota" data-jedn="zł"><input id="ss-n" name="n" type="text" inputmode="decimal" value="1500" /></div>
+    <small>naprawy, części, instalacja gazowa – z fakturami na Ciebie</small>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Twoje pozostałe dochody w roku</legend>
+    <label><input type="radio" name="prog" value="12" checked /><span>do 120 000 zł</span></label>
+    <label><input type="radio" name="prog" value="32" /><span>ponad 120 000 zł</span></label>
+    <label><input type="radio" name="prog" value="brak" /><span>brak</span></label>
+  </fieldset>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="ss-dl"></dl>
+  <ul class="uwagi" id="ss-uwagi" hidden></ul>
+  <div class="suma"><span>Podatek PIT</span><strong id="ss-wynik" data-glowny="Podatek PIT"></strong></div>
+  <div class="stopka-paragonu" id="ss-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import { sprzedazSamochodu, type Prog } from '../../lib/sprzedaz-samochodu';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-ssam') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const MIES_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  const dataPl = (iso: string) => `${+iso.slice(8, 10)} ${MIES_D[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)} r.`;
+  const ok = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+  const licz = () => {
+    const dz = val('dz'), ds = val('ds');
+    if (!ok(dz) || !ok(ds)) return;
+    const prog = val('prog') as Prog;
+    const w = sprzedazSamochodu({ dataZakupu: dz, dataSprzedazy: ds, cenaZakupu: Math.max(0, liczba(val('cz'))), cenaSprzedazy: Math.max(0, liczba(val('cs'))), naklady: Math.max(0, liczba(val('n'))), prog });
+    const wiersze: [string, string][] = [
+      ['Wolne od PIT', dataPl(w.wolny)],
+      ['Sprzedaż', w.opodatkowana ? 'przed terminem' : 'po terminie'],
+      ['Koszty', zl(w.koszty)],
+      [w.strata ? 'Strata' : 'Zysk', zl(Math.abs(w.roznica))],
+    ];
+    if (w.opodatkowana) wiersze.push(['Dochód', zl(w.dochod)]);
+    wiersze.push(['PCC', w.pcc.podatek ? zl(w.pcc.podatek) : 'brak']);
+    const uwagi: string[] = [];
+    if (!w.opodatkowana) uwagi.push(`Sprzedaż po upływie pół roku od końca miesiąca zakupu nie jest przychodem w PIT – nie płacisz podatku i nie wykazujesz jej w zeznaniu, niezależnie od zysku.`);
+    else {
+      if (ds < dz) uwagi.push('Data sprzedaży jest wcześniejsza niż data zakupu – sprawdź daty.');
+      uwagi.push(w.dochod > 0
+        ? `Dochód ${zl(w.dochod)} doliczasz do pozostałych dochodów w PIT-36 (pozycja „odpłatne zbycie rzeczy”) i płacisz podatek według skali${prog === 'brak' ? ' – bez innych dochodów działa kwota wolna 30 000 zł' : prog === '12' ? ' – 12%' : ' – 32%'}. Zeznanie złóż i podatek zapłać do ${dataPl(w.termin)} Składki zdrowotnej od tej sprzedaży nie ma.`
+        : `Sprzedaż przed terminem bez zysku nie daje podatku, ale i tak trzeba ją wykazać w PIT-36 za ${w.rok} r. (pozycja „odpłatne zbycie rzeczy”) – do ${dataPl(w.termin)}`);
+      if (w.dniDoWolnej > 0 && w.dniDoWolnej <= 90 && w.podatek > 0) uwagi.push(`Gdyby sprzedać auto ${dataPl(w.wolny)} lub później, podatku by nie było – to ${w.dniDoWolnej} dni później i ${zl(w.podatek)} oszczędności.`);
+      uwagi.push('Zachowaj umowę zakupu i sprzedaży oraz faktury za naprawy i części – bez dokumentów urząd nie uzna kosztów.');
+    }
+    uwagi.push(w.pcc.podatek
+      ? `Kupujący płaci 2% PCC od wartości rynkowej auta (${zl(w.pcc.podatek)} przy cenie ${zl(w.pcc.podstawa)}) i składa PCC-3 w 14 dni. Sprzedający PCC nie płaci.`
+      : `Przy cenie do 3000 zł (umowy od 3 listopada 2026 r.) kupujący nie płaci PCC.`);
+    $('ss-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const ul = $('ss-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    ustawKwote($('ss-wynik'), w.podatek);
+    $('ss-stopka').textContent = `policzalnia.pl · ${w.opodatkowana ? 'sprzedaż przed upływem pół roku' : 'sprzedaż bez PIT'}`;
+  };
+  podlaczKalkulator(form, licz);
+</script>

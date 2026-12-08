@@ -175,7 +175,7 @@ Fundusz ich nie obejmuje. Zostają:
 - [zawieszenie rat](/poradniki/wakacje-kredytowe/) według zasad banku,
 - ugoda z firmą pożyczkową.
 
-Karty i limity spłacaj w kolejności od najdroższych, ale najpierw wpłać minimum wszędzie, gdzie grozi wypowiedzenie.
+Karty i limity spłacaj w kolejności od najdroższych, ale najpierw wpłać minimum wszędzie, gdzie grozi wypowiedzenie. Ile dłużej potrwa spłata karty samym minimum i ile to kosztuje, policzysz w [kalkulatorze karty kredytowej](/kredyty/karta-kredytowa/).
 
 ## Ile może zabrać komornik?
 

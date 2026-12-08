@@ -141,7 +141,7 @@ Przez 5 lat elektryk obniża podatek i składkę zdrowotną o ok. 23 000 zł wi�
 
 - **Sprzedaż auta z firmy** to przychód z działalności – opodatkowany jak pozostałe przychody.
 - **Auto wycofane z firmy na cele prywatne** – sprzedaż przed upływem **6 lat** (licząc od pierwszego dnia miesiąca po wycofaniu) też jest przychodem z działalności (art. 10 ust. 2 pkt 3).
-- **Auto wykupione z leasingu prywatnie** – ta sama zasada 6 lat (art. 10 ust. 2 pkt 4 i art. 14 ust. 2 pkt 19). Po 6 latach sprzedaż jest wolna od podatku.
+- **Auto wykupione z leasingu prywatnie** – ta sama zasada 6 lat (art. 10 ust. 2 pkt 4 i art. 14 ust. 2 pkt 19). Po 6 latach sprzedaż jest wolna od podatku. Auto kupione prywatnie podlega innej zasadzie – podatek jest tylko przy sprzedaży przed upływem pół roku; policzysz go w kalkulatorze [podatku od sprzedaży samochodu](/firma/podatek-od-sprzedazy-samochodu/).
 - **VAT** – samochód, od którego firma odliczyła VAT (także tylko 50%), sprzedaje się z 23% VAT.
 
 Kupujący auto od firmy na fakturę nie płaci PCC; przy zakupie od osoby prywatnej – 2% wartości rynkowej w 14 dni (więcej w poradniku [podatek od kupna samochodu](/poradniki/pcc-kupno-samochodu/), a kwotę policzy [kalkulator PCC](/firma/pcc/)). Przy aucie sprowadzonym z zagranicy zamiast PCC płaci się akcyzę – sprawdzisz ją w [kalkulatorze akcyzy](/kredyty/akcyza-samochodu/).

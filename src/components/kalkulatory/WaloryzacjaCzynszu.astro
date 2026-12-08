@@ -1,0 +1,102 @@
+---
+import { OST_ROK, OST_MIES } from '../../lib/waloryzacja-czynszu';
+const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+const lata = (od: number, do_: number) => Array.from({ length: do_ - od + 1 }, (_, i) => do_ - i);
+---
+<form id="k-wcz" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="wcz-k">Obecny czynsz</label>
+    <div class="kwota" data-jedn="zł"><input id="wcz-k" name="k" type="text" inputmode="decimal" value="3000" /></div>
+    <small>miesięcznie, bez opłat za media</small>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Co mówi umowa?</legend>
+    <label><input type="radio" name="tryb" value="rok" checked /><span>inflacja roczna GUS</span></label>
+    <label><input type="radio" name="tryb" value="mies" /><span>inflacja za miesiąc</span></label>
+    <label><input type="radio" name="tryb" value="nar" /><span>od dnia umowy</span></label>
+  </fieldset>
+  <div class="pole-para" data-tryb="rok">
+    <div class="pole">
+      <label for="wcz-od">Czynsz ustalony w</label>
+      <select id="wcz-od" name="od">{lata(2000, OST_ROK).map((r) => <option value={r} selected={r === OST_ROK}>{r} r.</option>)}</select>
+    </div>
+    <div class="pole">
+      <label for="wcz-do">Podwyżka w</label>
+      <select id="wcz-do" name="do">{lata(2001, OST_ROK + 1).map((r) => <option value={r} selected={r === OST_ROK + 1}>{r} r.</option>)}</select>
+    </div>
+  </div>
+  <div class="pole-para" data-tryb="mies nar">
+    <div class="pole">
+      <label for="wcz-m" id="wcz-m-et">Miesiąc</label>
+      <select id="wcz-m" name="m">{MIES.map((m, i) => <option value={i + 1} selected={i + 1 === OST_MIES}>{m}</option>)}</select>
+    </div>
+    <div class="pole">
+      <label for="wcz-r">Rok</label>
+      <select id="wcz-r" name="r">{lata(2000, OST_ROK).map((r) => <option value={r} selected={r === OST_ROK}>{r}</option>)}</select>
+    </div>
+  </div>
+  <label class="przelacznik"><input type="checkbox" name="bez" value="1" checked /> Bez obniżki, gdy ceny spadły (deflacja)</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="wcz-dl"></dl>
+  <ul class="uwagi" id="wcz-uwagi" hidden></ul>
+  <p class="blad" id="wcz-blad" hidden></p>
+  <div class="suma"><span>Nowy czynsz</span><strong id="wcz-wynik" data-glowny="Nowy czynsz"></strong></div>
+  <div class="stopka-paragonu" id="wcz-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import { waloryzacjaMiesiac, waloryzacjaNarastajaco, waloryzacjaRoczna, OST_MIES, OST_ROK } from '../../lib/waloryzacja-czynszu';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-wcz') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+  const MIES_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  const pr = (x: number) => `${x.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+
+  const licz = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tryb]').forEach((x) => (x.hidden = !x.dataset.tryb!.split(' ').includes(tryb)));
+    $('wcz-m-et').textContent = tryb === 'nar' ? 'Czynsz ustalony w' : 'Wskaźnik za';
+    const k = Math.max(0, liczba(val('k'))), bez = el('bez').checked;
+    const od = +val('od'), d = +val('do'), m = +val('m'), r = +val('r');
+    const blad = $('wcz-blad'); blad.hidden = true;
+    const uwagi: string[] = [];
+    const wiersze: [string, string][] = [['Obecny czynsz', zl(k)]];
+    let w;
+    if (tryb === 'rok') {
+      w = d > od ? waloryzacjaRoczna(k, od, d, bez) : null;
+      if (!w) { blad.textContent = 'Rok podwyżki musi być późniejszy niż rok ustalenia czynszu.'; blad.hidden = false; }
+      else {
+        for (const s of w.kroki.slice(-8)) wiersze.push([`${s.rok} (+${pr(s.proc)})`, zl(s.po)]);
+        if (w.kroki.length > 8) uwagi.push(`Pokazujemy 8 ostatnich waloryzacji z ${w.kroki.length}.`);
+        uwagi.push(w.kroki.length === 1
+          ? `Podwyżka w ${d} r. o średnioroczną inflację za ${d - 1} r. – ${pr(w.proc)}. Do tej wysokości podwyżka czynszu za mieszkanie jest z mocy prawa uzasadniona (art. 8a ust. 4e ustawy o ochronie praw lokatorów).`
+          : `${w.kroki.length} waloryzacji z rzędu, co rok o inflację za poprzedni rok: łącznie +${pr(w.proc)}.`);
+        const sz = w.kroki.find((s) => s.szacunek);
+        if (sz) uwagi.push(`Inflację za ${sz.zaRok} r. GUS ogłosi w połowie stycznia ${sz.zaRok + 1} r. Do tego czasu liczymy szacunek ze średniej cen z miesięcy, które już znamy (do ${MIES_D[OST_MIES - 1]} ${OST_ROK}): ${pr(sz.proc)}. Po komunikacie GUS wpiszemy wskaźnik oficjalny.`);
+      }
+    } else if (tryb === 'mies') {
+      w = waloryzacjaMiesiac(k, r, m, bez);
+      if (!w) { blad.textContent = `Brak jeszcze danych GUS za ${MIES[m - 1]} ${r}. Ostatni dostępny miesiąc: ${MIES[OST_MIES - 1]} ${OST_ROK}.`; blad.hidden = false; }
+      else { wiersze.push(['Wskaźnik r/r', pr(w.proc)]); uwagi.push(`Inflacja rok do roku za ${MIES[m - 1]} ${r}: ${pr(w.proc)} – ceny wobec tego samego miesiąca rok wcześniej. Tak liczy się waloryzację, gdy umowa odsyła do wskaźnika z konkretnego miesiąca, np. miesiąca zawarcia umowy.`); }
+    } else {
+      w = waloryzacjaNarastajaco(k, r, m, bez);
+      if (!w) { blad.textContent = `Brak danych GUS dla tej daty. Ostatni dostępny miesiąc: ${MIES[OST_MIES - 1]} ${OST_ROK}.`; blad.hidden = false; }
+      else { wiersze.push(['Inflacja łącznie', pr(w.proc)]); uwagi.push(`Ceny od ${MIES_D[m - 1]} ${r} do ${MIES_D[OST_MIES - 1]} ${OST_ROK} wzrosły o ${pr(w.proc)}. Tyle czynsz powinien urosnąć, żeby zachować wartość z dnia umowy.`); }
+    }
+    if (w) {
+      wiersze.push(['Podwyżka', `+${zl(w.podwyzka)}`]);
+      wiersze.push(['Rocznie więcej', `+${zl(w.podwyzka * 12)}`]);
+      uwagi.push('Gdy umowa nie ma klauzuli waloryzacyjnej, właściciel mieszkania podnosi czynsz, wypowiadając jego wysokość na piśmie z 3-miesięcznym wyprzedzeniem, na koniec miesiąca – nie częściej niż co 6 miesięcy (art. 8a i 9 ustawy o ochronie praw lokatorów). Najemca może w ciągu 2 miesięcy odmówić przyjęcia podwyżki (umowa wtedy wygasa) albo zakwestionować ją w sądzie. Przy najmie okazjonalnym i instytucjonalnym oraz lokalach użytkowych tych zasad nie stosuje się – decyduje umowa.');
+    }
+    $('wcz-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const ul = $('wcz-uwagi'); ul.hidden = !w; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    ustawKwote($('wcz-wynik'), w ? w.po : k);
+    $('wcz-stopka').textContent = w ? `policzalnia.pl · waloryzacja +${pr(w.proc)}` : 'policzalnia.pl';
+  };
+  podlaczKalkulator(form, licz);
+</script>

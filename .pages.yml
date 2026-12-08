@@ -106,6 +106,9 @@ content:
             - { value: transakcje, label: PIT-38 z transakcji (FIFO) }
             - { value: dorabianie, label: Limit dorabiania do emerytury i renty }
             - { value: dzien-wolnosci, label: Dzień wolności podatkowej }
+            - { value: waloryzacja-czynszu, label: Waloryzacja czynszu najmu }
+            - { value: karta-kredytowa, label: Spłata karty kredytowej }
+            - { value: sprzedaz-samochodu, label: Podatek od sprzedaży samochodu }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }

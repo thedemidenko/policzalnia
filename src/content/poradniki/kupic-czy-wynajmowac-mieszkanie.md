@@ -71,7 +71,7 @@ Gdy czynsz przekroczy koszt własności, role się odwracają i to kupujący odk
 - mieszkanie **500 000 zł**, wkład 20%, kredyt 400 000 zł na 30 lat i 6%,
 - koszty zakupu z podstawowym wyposażeniem 15 000 zł, sprzedaży 2%,
 - utrzymanie i ubezpieczenie: 1% wartości rocznie,
-- czynsz dla właściciela **2400 zł**, rośnie o 2,5% rocznie,
+- czynsz dla właściciela **2400 zł**, rośnie o 2,5% rocznie (tak działa coroczna [waloryzacja czynszu](/kredyty/waloryzacja-czynszu/) o inflację),
 - ceny mieszkań rosną o **2%**, oszczędności zarabiają **4%** po podatku.
 
 Rata wynosi 2398 zł, a pełny koszt własności na start – **2815 zł** miesięcznie. To 415 zł więcej niż czynsz.

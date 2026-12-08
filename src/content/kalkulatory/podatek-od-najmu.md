@@ -69,6 +69,8 @@ Pomnóż przychód z najmu przez **8,5%**. Gdy przychód od początku roku przek
 
 Przy czynszu 10 000 zł przychód dobija do 100 000 zł w październiku, więc za listopad i grudzień ryczałt rośnie do 1250 zł. Przy najmie własnej spółce w 2027 r. byłoby to 1500 zł, a za cały rok 11 500 zł.
 
+Jeśli w 2027 r. podnosisz czynsz o inflację, wpisz już nową kwotę – ile wyniesie po podwyżce, pokazuje kalkulator [waloryzacji czynszu](/kredyty/waloryzacja-czynszu/).
+
 ## Kiedy płacić ryczałt od najmu w 2027 roku?
 
 Ryczałt wpłacasz **do 20. dnia następnego miesiąca**, a za grudzień – do 20 stycznia (art. 21 ustawy o ryczałcie). Gdy termin wypada w sobotę, niedzielę lub święto, przesuwa się na najbliższy dzień roboczy (art. 12 § 5 Ordynacji podatkowej). W 2027 r. dotyczy to czterech wpłat:

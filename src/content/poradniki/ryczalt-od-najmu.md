@@ -118,7 +118,7 @@ Małżonkowie mogą też złożyć w urzędzie skarbowym **pisemne oświadczenie
 
 ## Czy media i kaucja to przychód z najmu?
 
-**Kaucja** zwrotna nie jest przychodem – to zabezpieczenie, które wynajmujący oddaje po zakończeniu najmu. Przychodem staje się dopiero ta część kaucji, którą wynajmujący zatrzyma, np. na zaległy czynsz albo naprawę szkód.
+**Kaucja** zwrotna nie jest przychodem – to zabezpieczenie, które wynajmujący oddaje po zakończeniu najmu. Przychodem staje się dopiero ta część kaucji, którą wynajmujący zatrzyma, np. na zaległy czynsz albo naprawę szkód. Przy najmie mieszkania kaucję zwraca się od czynszu z dnia zwrotu, więc po [waloryzacji czynszu](/kredyty/waloryzacja-czynszu/) zwrot bywa wyższy niż wpłata.
 
 **Opłaty, które najemca ponosi za właściciela** – czynsz administracyjny do wspólnoty lub spółdzielni i **media** (prąd, gaz, woda, ogrzewanie) – to kwestia sporna. Urzędy skarbowe w interpretacjach często doliczają je do przychodu wynajmującego. Naczelny Sąd Administracyjny uznał natomiast w wyroku z 30 stycznia 2026 r. (II FSK 559/23), że media rozliczane według zużycia i przekazywane dostawcom bez marży nie są przychodem wynajmującego. Najbezpieczniej, gdy najemca płaci za media bezpośrednio dostawcom albo gdy umowa wyraźnie oddziela czynsz od zwrotu kosztów mediów według liczników.
 

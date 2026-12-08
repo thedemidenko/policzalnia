@@ -89,6 +89,8 @@ Jak liczymy w kalkulatorze:
 - **między miesiącami** – według wskaźników „grudzień poprzedniego roku = 100”, tak jak GUS liczy inflację grudzień do grudnia, a dla tego samego miesiąca w różnych latach – według oficjalnych wskaźników rok do roku,
 - **między latami** („średnio w roku”) – według wskaźników średniorocznych GUS od 1950 r.
 
+Te same wskaźniki służą do podnoszenia czynszów – nowy czynsz po podwyżce o inflację policzysz w kalkulatorze [waloryzacji czynszu najmu](/kredyty/waloryzacja-czynszu/).
+
 ## Inflacja w Polsce – najważniejsze lata
 
 | Rok | Inflacja średnioroczna |

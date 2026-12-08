@@ -1,0 +1,101 @@
+---
+import { odsetkiMaksymalne } from '../../lib/karta-kredytowa';
+const maks = odsetkiMaksymalne(new Date().toISOString().slice(0, 10));
+---
+<form id="k-karta" class="pola" autocomplete="off">
+  <div class="pole-para">
+    <div class="pole">
+      <label for="kk-s">Zadłużenie</label>
+      <div class="kwota" data-jedn="zł"><input id="kk-s" name="s" type="text" inputmode="decimal" value="10000" /></div>
+      <small>saldo z wyciągu</small>
+    </div>
+    <div class="pole">
+      <label for="kk-o">Oprocentowanie</label>
+      <div class="kwota" data-jedn="%"><input id="kk-o" name="o" type="text" inputmode="decimal" value={String(maks).replace('.', ',')} /></div>
+      <small>rocznie, zwykle maksymalne</small>
+    </div>
+  </div>
+  <fieldset class="segmenty">
+    <legend>Jak spłacasz?</legend>
+    <label><input type="radio" name="tryb" value="min" checked /><span>spłata minimalna</span></label>
+    <label><input type="radio" name="tryb" value="stala" /><span>stała kwota</span></label>
+    <label><input type="radio" name="tryb" value="termin" /><span>spłata w terminie</span></label>
+  </fieldset>
+  <div class="pole-para" data-tryb="min">
+    <div class="pole">
+      <label for="kk-mp">Spłata minimalna</label>
+      <div class="kwota" data-jedn="%"><input id="kk-mp" name="mp" type="text" inputmode="decimal" value="3" /></div>
+      <small>zadłużenia, zwykle 3–5%</small>
+    </div>
+    <div class="pole">
+      <label for="kk-mk">Nie mniej niż</label>
+      <div class="kwota" data-jedn="zł"><input id="kk-mk" name="mk" type="text" inputmode="decimal" value="50" /></div>
+    </div>
+  </div>
+  <div class="pole" data-tryb="stala">
+    <label for="kk-st">Wpłata co miesiąc</label>
+    <div class="kwota" data-jedn="zł"><input id="kk-st" name="st" type="text" inputmode="decimal" value="500" /></div>
+  </div>
+  <div class="pole" data-tryb="termin">
+    <label for="kk-n">Chcę spłacić w</label>
+    <select id="kk-n" name="n">{[6, 12, 18, 24, 36, 48, 60].map((n) => <option value={n} selected={n === 12}>{n} miesięcy</option>)}</select>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="kk-dl"></dl>
+  <ul class="uwagi" id="kk-uwagi" hidden></ul>
+  <div class="suma"><span id="kk-et">Zapłacisz odsetek</span><strong id="kk-wynik" data-glowny="Zapłacisz odsetek"></strong></div>
+  <div class="stopka-paragonu" id="kk-stopka">policzalnia.pl</div>
+</div></div>
+<script>
+  import { splata, wplataNa, progMalenia } from '../../lib/karta-kredytowa';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-karta') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const odm = (n: number, a: string, b: string, c: string) => (n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c);
+  const czas = (m: number) => {
+    const l = Math.floor(m / 12), r = m % 12;
+    const ml = `${r} ${odm(r, 'miesiąc', 'miesiące', 'miesięcy')}`;
+    return l ? `${l} ${odm(l, 'rok', 'lata', 'lat')}${r ? ` ${ml}` : ''}` : ml;
+  };
+
+  const licz = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tryb]').forEach((x) => (x.hidden = x.dataset.tryb !== tryb));
+    const s = Math.max(0, liczba(val('s'))), o = Math.max(0, liczba(val('o')));
+    const n = +val('n');
+    const stala = tryb === 'stala' ? Math.max(0, liczba(val('st'))) : tryb === 'termin' ? wplataNa(s, o, n) : undefined;
+    const w = splata({ saldo: s, oproc: o, minProc: Math.max(0.1, liczba(val('mp'))), minKwota: Math.max(0, liczba(val('mk'))), stala });
+    const wiersze: [string, string][] = [['Zadłużenie', zl(s)]];
+    wiersze.push([tryb === 'min' ? '1. wpłata' : 'Co miesiąc', zl(tryb === 'min' ? w.pierwsza : stala!)]);
+    const uwagi: string[] = [];
+    if (!w.splacony) {
+      wiersze.push(['Spłata', 'nigdy']);
+      uwagi.push(`Wpłata ${zl(stala ?? w.pierwsza)} nie pokrywa nawet odsetek (${zl(progMalenia(s, o))} w pierwszym miesiącu), więc dług rośnie. Żeby w ogóle malał, wpłacaj więcej niż odsetki.`);
+    } else {
+      wiersze.push(['Spłata', czas(w.miesiace)]);
+      wiersze.push(['Odsetki', zl(w.odsetki)]);
+      wiersze.push(['Razem', zl(w.wplaty)]);
+      if (tryb === 'min') {
+        uwagi.push(`Spłata minimalna maleje razem z długiem, dlatego spłata trwa tak długo: po roku zostaje ${zl(w.lata[0]?.saldo ?? 0)} długu, a odsetki w pierwszym roku to ${zl(w.lata[0]?.odsetki ?? 0)}.`);
+        const p12 = wplataNa(s, o, 12), p24 = wplataNa(s, o, 24);
+        const a = splata({ saldo: s, oproc: o, stala: p12 }), b = splata({ saldo: s, oproc: o, stala: p24 });
+        uwagi.push(`Stała wpłata ${zl(p12)} spłaci dług w rok – z odsetkami ${zl(a.odsetki)}, a ${zl(p24)} – w 2 lata, z odsetkami ${zl(b.odsetki)}. To ${zl(w.odsetki - b.odsetki)} mniej niż przy spłacie minimalnej.`);
+      } else {
+        const m = splata({ saldo: s, oproc: o, minProc: 3, minKwota: 50 });
+        if (m.splacony && m.odsetki > w.odsetki) uwagi.push(`Przy spłacie minimalnej 3% spłata trwałaby ${czas(m.miesiace)}, a odsetki wyniosłyby ${zl(m.odsetki)} – o ${zl(m.odsetki - w.odsetki)} więcej.`);
+      }
+    }
+    uwagi.push('Liczymy dług, od którego bank już nalicza odsetki. Zakupy spłacone w całości w okresie bezodsetkowym (zwykle do 50–60 dni) nic nie kosztują. Wypłaty gotówki z karty mają odsetki od pierwszego dnia i prowizję.');
+    $('kk-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const ul = $('kk-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+    const g = $('kk-wynik');
+    if (w.splacony) ustawKwote(g, w.odsetki);
+    else { g.textContent = 'dług rośnie'; g.dataset.wartosc = g.textContent; delete g.dataset.n; }
+    $('kk-stopka').textContent = w.splacony ? `policzalnia.pl · spłata w ${czas(w.miesiace)}` : 'policzalnia.pl';
+  };
+  podlaczKalkulator(form, licz);
+</script>

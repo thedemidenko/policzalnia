@@ -132,4 +132,4 @@ Unijna dyrektywa o kredycie konsumenckim (CCD2) miała być stosowana od **20 li
 
 Do czasu wejścia w życie nowych przepisów obowiązują obecne: limit kosztów, odsetki maksymalne, obniżenie kosztów przy wcześniejszej spłacie i 14 dni na odstąpienie od umowy. Zaktualizujemy kalkulator, gdy nowa ustawa zostanie uchwalona.
 
-Masz kilka kredytów? Policz, czy opłaca się [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/). Przy problemach ze spłatą sprawdź [wakacje kredytowe](/poradniki/wakacje-kredytowe/) i [wniosek o restrukturyzację](/wzory/wniosek-o-restrukturyzacje-kredytu/).
+Masz kilka kredytów? Policz, czy opłaca się [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/). Jeśli myślisz o spłacie karty kredytem gotówkowym, porównaj koszt z [kalkulatorem karty kredytowej](/kredyty/karta-kredytowa/). Przy problemach ze spłatą sprawdź [wakacje kredytowe](/poradniki/wakacje-kredytowe/) i [wniosek o restrukturyzację](/wzory/wniosek-o-restrukturyzacje-kredytu/).

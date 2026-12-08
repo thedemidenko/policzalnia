@@ -123,7 +123,7 @@ Ustawa nie ogranicza samego RRSO, tylko dwa składniki kosztów:
 | 10 000 zł na 24 raty | 3000 zł | 1579,86 zł | ok. 69% |
 | 20 000 zł na 48 rat | 9000 zł | 6474,83 zł | ok. 67% |
 
-Najwyższe legalne RRSO liczymy przy pełnym limicie opłat pobranym w dniu wypłaty i odsetkach maksymalnych – to wariant najdroższy dla klienta. Limit MPKK nie dotyczy kredytu w koncie osobistym w twoim banku ani karty kredytowej wydanej przez kredytodawcę (art. 36d). Odsetki od zaległości mają osobny limit – policzysz je w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/).
+Najwyższe legalne RRSO liczymy przy pełnym limicie opłat pobranym w dniu wypłaty i odsetkach maksymalnych – to wariant najdroższy dla klienta. Limit MPKK nie dotyczy kredytu w koncie osobistym w twoim banku ani karty kredytowej wydanej przez kredytodawcę (art. 36d). Odsetki od zaległości mają osobny limit – policzysz je w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/). Ile kosztuje dług na karcie przy spłacie minimalnej, pokazuje [kalkulator karty kredytowej](/kredyty/karta-kredytowa/).
 
 ## Co zrobić, gdy koszty przekraczają limit albo RRSO w umowie się nie zgadza?
 

@@ -84,6 +84,8 @@ Podstawę i podatek **zaokrągla się do pełnych złotych** – końcówki poni
 | pożyczka od znajomego | 10&nbsp;000&nbsp;zł | 50&nbsp;zł |
 | zamiana mieszkań 500 tys. na 420 tys. | różnica 80&nbsp;000&nbsp;zł | 1600&nbsp;zł |
 
+Sprzedający auto PCC nie płaci, ale jeśli sprzedaje je przed upływem pół roku od zakupu, może zapłacić PIT od zysku – sprawdzisz to w kalkulatorze [podatku od sprzedaży samochodu](/firma/podatek-od-sprzedazy-samochodu/).
+
 ## Kiedy nie płaci się PCC?
 
 Najważniejsze zwolnienia i wyłączenia:

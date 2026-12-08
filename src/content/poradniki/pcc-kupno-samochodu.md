@@ -62,7 +62,7 @@ Przy **zamianie** aut płaci się 2% od wartości droższego z nich (płacą obi
 
 ## Ile wynosi PCC przy kupnie auta?
 
-**2% wartości rynkowej** samochodu (art. 7 ust. 1 pkt 1 lit. a). Podstawę i podatek zaokrągla się do pełnych złotych. Jeśli kupujesz auto na kredyt, PCC i ratę razem policzysz w [kalkulatorze kredytu samochodowego](/kredyty/kredyt-samochodowy/).
+**2% wartości rynkowej** samochodu (art. 7 ust. 1 pkt 1 lit. a). Podstawę i podatek zaokrągla się do pełnych złotych. Jeśli kupujesz auto na kredyt, PCC i ratę razem policzysz w [kalkulatorze kredytu samochodowego](/kredyty/kredyt-samochodowy/). Sprzedający płaci PIT tylko wtedy, gdy sprzedaje auto z zyskiem przed upływem pół roku od zakupu – zob. kalkulator [podatku od sprzedaży samochodu](/firma/podatek-od-sprzedazy-samochodu/).
 
 | Wartość auta | PCC |
 | --- | --- |
