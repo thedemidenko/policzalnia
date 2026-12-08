@@ -93,6 +93,23 @@ Rozpisane wyliczenia – składnik po składniku, koszt pracodawcy, wynik do 26 
 
 Przy pensjach od 12 000 zł w górę netto pod koniec roku spada – więcej o tym niżej. Na rękę zostaje zwykle **ok. 70–75% brutto**, a pracodawca płaci **ok. 120,5% brutto**.
 
+## Ile brutto trzeba, żeby dostać daną kwotę na rękę?
+
+Oferty pracy często podają kwotę netto, a w umowie wpisuje się brutto. Tyle brutto potrzeba w 2026 r. na umowie o pracę (koszty 250 zł, PIT-2, pierwszy miesiąc roku):
+
+| Na rękę | Brutto | Do 26 lat | Koszt pracodawcy |
+| --- | --- | --- | --- |
+| [4000 zł](/praca/kalkulator-wynagrodzen/4000-netto-ile-to-brutto/) | **5384,35 zł** | 5093,98 zł | 6487,06 zł |
+| [5000 zł](/praca/kalkulator-wynagrodzen/5000-netto-ile-to-brutto/) | **6850,14 zł** | 6367,49 zł | 8253,05 zł |
+| [6000 zł](/praca/kalkulator-wynagrodzen/6000-netto-ile-to-brutto/) | **8317,21 zł** | 7640,98 zł | 10 020,58 zł |
+| [7000 zł](/praca/kalkulator-wynagrodzen/7000-netto-ile-to-brutto/) | **9784,27 zł** | 8914,48 zł | 11 788,08 zł |
+| [8000 zł](/praca/kalkulator-wynagrodzen/8000-netto-ile-to-brutto/) | **11 251,35 zł** | 10 187,99 zł | 13 555,63 zł |
+| [10 000 zł](/praca/kalkulator-wynagrodzen/10000-netto-ile-to-brutto/) | **14 185,48 zł** | 12 734,97 zł | 17 090,67 zł |
+| [12 000 zł](/praca/kalkulator-wynagrodzen/12000-netto-ile-to-brutto/) | **17 119,62 zł** | 15 281,97 zł | 20 625,72 zł |
+| [15 000 zł](/praca/kalkulator-wynagrodzen/15000-netto-ile-to-brutto/) | **21 519,56 zł** | 19 102,47 zł | 25 926,77 zł |
+
+Kolumna „do 26 lat” dotyczy miesięcy, w których działa ulga dla młodych – przy wyższych pensjach limit 85 528 zł wyczerpie się przed końcem roku. Pełne wyliczenia – także na zleceniu, dziele i fakturze – znajdziesz dla kwot: [4200 zł](/praca/kalkulator-wynagrodzen/4200-netto-ile-to-brutto/), [4500 zł](/praca/kalkulator-wynagrodzen/4500-netto-ile-to-brutto/), [5500 zł](/praca/kalkulator-wynagrodzen/5500-netto-ile-to-brutto/), [6500 zł](/praca/kalkulator-wynagrodzen/6500-netto-ile-to-brutto/), [7500 zł](/praca/kalkulator-wynagrodzen/7500-netto-ile-to-brutto/) i [9000 zł](/praca/kalkulator-wynagrodzen/9000-netto-ile-to-brutto/) oraz kwot z tabeli.
+
 ## Jak obliczyć wynagrodzenie netto – krok po kroku?
 
 Przykład: **7000 zł brutto**, praca w miejscu zamieszkania, złożony PIT-2.

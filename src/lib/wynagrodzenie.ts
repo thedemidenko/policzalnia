@@ -22,6 +22,8 @@ export const adresKwoty = (k: number) => `/praca/kalkulator-wynagrodzen/${k}-bru
 export const MIESIACE = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
 export const MIESIACE_OD = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 export const MIESIACE_W = ['styczniu', 'lutym', 'marcu', 'kwietniu', 'maju', 'czerwcu', 'lipcu', 'sierpniu', 'wrześniu', 'październiku', 'listopadzie', 'grudniu'];
+/** „w marcu”, ale „we wrześniu” (indeks miesiąca 0–11). */
+export const wMiesiacu = (i: number) => `${i === 8 ? 'we' : 'w'} ${MIESIACE_W[i]}`;
 
 /** Zwolnienie z PIT do 85 528 zł przychodu w roku (jeden wspólny limit dla wszystkich czterech ulg). */
 export type Zwolnienie = 'brak' | 'mlodzi' | 'rodzina' | 'powrot' | 'senior';
@@ -191,8 +193,8 @@ export function obliczRok(x: DaneWynagrodzenia): WynikRoczny {
   if (brutto > 0 && brutto < r2(min * etat) - 0.004)
     uwagi.push(`Pensja jest niższa niż płaca minimalna w ${x.rok} r. dla tego wymiaru etatu – ${r2(min * etat).toLocaleString('pl-PL')} zł brutto (${min.toLocaleString('pl-PL')} zł za pełny etat).`);
   if (miesiacProgu >= 0) uwagi.push(`Od ${MIESIACE_OD[miesiacProgu]} dochód od początku roku przekroczy ${(p.progi[0].do ?? 0).toLocaleString('pl-PL')} zł i pracodawca zacznie pobierać zaliczkę według stawki ${Math.round(p.progi[1].stawka * 100)}% – na rękę dostaniesz wtedy mniej.`);
-  if (miesiacLimitu >= 0) uwagi.push(`W ${MIESIACE_W[miesiacLimitu]} suma pensji przekroczy limit 30-krotności (${lim.toLocaleString('pl-PL')} zł) – do końca roku nie płacisz składki emerytalnej i rentowej, więc netto rośnie.`);
-  if (zw && miesiacKoncaUlgi >= 0) uwagi.push(`Limit zerowego PIT (${LIMIT_ULGI.toLocaleString('pl-PL')} zł przychodu w roku) wyczerpie się w ${MIESIACE_W[miesiacKoncaUlgi]} – od tej pory pracodawca pobiera zaliczkę na podatek.`);
+  if (miesiacLimitu >= 0) uwagi.push(`${wMiesiacu(miesiacLimitu).replace(/^w/, "W")} suma pensji przekroczy limit 30-krotności (${lim.toLocaleString('pl-PL')} zł) – do końca roku nie płacisz składki emerytalnej i rentowej, więc netto rośnie.`);
+  if (zw && miesiacKoncaUlgi >= 0) uwagi.push(`Limit zerowego PIT (${LIMIT_ULGI.toLocaleString('pl-PL')} zł przychodu w roku) wyczerpie się ${wMiesiacu(miesiacKoncaUlgi)} – od tej pory pracodawca pobiera zaliczkę na podatek.`);
   if (zw) uwagi.push('Ulga zerowego PIT zwalnia tylko z podatku – składki ZUS i zdrowotną płacisz w całości.');
   if (pit2 === 0 && !zw) uwagi.push('Bez PIT-2 pracodawca nie odlicza 300 zł miesięcznie – nadpłatę (do 3600 zł) odzyskasz w zeznaniu rocznym.');
   if (x.ppk && ppkP < 0.02 && brutto > 1.2 * min) uwagi.push(`Wpłatę pracownika do PPK poniżej 2% można zadeklarować tylko przy wynagrodzeniu do 1,2-krotności płacy minimalnej (${r2(1.2 * min).toLocaleString('pl-PL')} zł).`);

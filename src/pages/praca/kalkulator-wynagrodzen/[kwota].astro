@@ -9,18 +9,23 @@ import Faq from '../../../components/Faq.astro';
 import Autor from '../../../components/Autor.astro';
 import Fiszka from '../../../components/Fiszka.astro';
 import { abs, breadcrumbs, faqPage, graf } from '../../../lib/schema';
-import { KWOTY_STRON, MIESIACE, MIESIACE_OD, MIESIACE_W, adresKwoty, limit30, obliczRok, placaMinimalna, type DaneWynagrodzenia } from '../../../lib/wynagrodzenie';
+import { KWOTY_STRON, MIESIACE, MIESIACE_OD, MIESIACE_W, wMiesiacu, adresKwoty, limit30, obliczRok, placaMinimalna, type DaneWynagrodzenia } from '../../../lib/wynagrodzenie';
 import { obliczZlecenie } from '../../../lib/zlecenie';
 import { obliczDzielo } from '../../../lib/dzielo';
 import { rokPracy } from '../../../lib/dni-robocze';
 import { pit } from '../../../lib/ikze';
 import { zl } from '../../../lib/format';
 import stawki from '../../../data/stawki.json';
+import StronaNetto from '../../../components/StronaNetto.astro';
+import { KWOTY_NETTO, adresNetto } from '../../../lib/netto-brutto';
 
 export function getStaticPaths() {
-  return KWOTY_STRON.map((k) => ({ params: { kwota: `${k}-brutto-ile-to-netto` }, props: { k } }));
+  return [
+    ...KWOTY_STRON.map((k) => ({ params: { kwota: `${k}-brutto-ile-to-netto` }, props: { k, tryb: 'brutto' } })),
+    ...KWOTY_NETTO.map((k) => ({ params: { kwota: `${k}-netto-ile-to-brutto` }, props: { k, tryb: 'netto' } })),
+  ];
 }
-const { k } = Astro.props as { k: number };
+const { k, tryb } = Astro.props as { k: number; tryb: 'brutto' | 'netto' };
 const glowna = (await getEntry('kalkulatory', 'kalkulator-wynagrodzen'))!;
 const rok = new Date().getFullYear();
 const nast = (stawki.lata as Record<string, unknown>)[String(rok + 1)] ? rok + 1 : null;
@@ -77,7 +82,7 @@ const url = adresKwoty(k);
 
 const faq = [
   { pytanie: `Ile to netto ${K} brutto w ${rok} roku?`, odpowiedz: `Na umowie o pracę ${zl(m.netto)} na rękę – przy kosztach 250 zł i złożonym PIT-2. Z pensji odchodzą składki ZUS (${zl(m.spoleczne)}), składka zdrowotna (${zl(m.zdrowotna)}) i zaliczka na PIT (${zl(m.zaliczka)}).${zmienia ? ` W ciągu roku kwota się zmienia – ${R.miesiacProgu >= 0 ? `od ${MIESIACE_OD[R.miesiacProgu]} pracodawca pobiera zaliczkę 32% od nadwyżki ponad ${kw(progDo)} zł dochodu` : ''}${R.miesiacProgu >= 0 && R.miesiacLimitu >= 0 ? ', a ' : ''}${R.miesiacLimitu >= 0 ? `od ${MIESIACE_OD[R.miesiacLimitu]} nie płaci się składkę emerytalną i rentową` : ''}.` : ''}` },
-  { pytanie: `Ile to netto ${K} brutto dla osoby do 26 lat?`, odpowiedz: `${zl(mlodzi.netto)} na rękę – o ${zl(mlodzi.roznica)} więcej, bo ulga dla młodych zwalnia z podatku przychód do ${kw(stawki.stale.ulga_dla_mlodych_limit)} zł w roku. Składki ZUS i zdrowotną płaci się w całości.${k * 12 > stawki.stale.ulga_dla_mlodych_limit ? ` Przy ${K} miesięcznie limit wyczerpie się w ${MIESIACE_W[obliczRok({ ...baza, zwolnienie: 'mlodzi' }).miesiacKoncaUlgi]} – od tej pory pracodawca zacznie pobierać zaliczkę.` : ''}` },
+  { pytanie: `Ile to netto ${K} brutto dla osoby do 26 lat?`, odpowiedz: `${zl(mlodzi.netto)} na rękę – o ${zl(mlodzi.roznica)} więcej, bo ulga dla młodych zwalnia z podatku przychód do ${kw(stawki.stale.ulga_dla_mlodych_limit)} zł w roku. Składki ZUS i zdrowotną płaci się w całości.${k * 12 > stawki.stale.ulga_dla_mlodych_limit ? ` Przy ${K} miesięcznie limit wyczerpie się ${wMiesiacu(obliczRok({ ...baza, zwolnienie: 'mlodzi' }).miesiacKoncaUlgi)} – od tej pory pracodawca zacznie pobierać zaliczkę.` : ''}` },
   { pytanie: `Ile kosztuje pracodawcę ${K} brutto?`, odpowiedz: `${zl(m.kosztPracodawcy)} miesięcznie, czyli ${zl(R.suma.kosztPracodawcy)} rocznie. Do pensji pracodawca dolicza składkę emerytalną (${zl(sp.emerytalna)}), rentową (${zl(sp.rentowa)}), wypadkową (${zl(sp.wypadkowa)}), Fundusz Pracy i Solidarnościowy (${zl(sp.fp)}) oraz FGŚP (${zl(sp.fgsp)}).` },
   { pytanie: `Ile to netto ${K} brutto na umowie zlecenie?`, odpowiedz: `Gdy zlecenie jest jedynym tytułem do ubezpieczeń i płacisz chorobową – ${zl(zlec.netto)} na rękę (z PIT-2). Student przed 26. urodzinami dostaje całe ${zl(stud.netto)}, bo nie płaci składek ani podatku. Na umowie o dzieło zostaje ${zl(dz.netto)}.` },
 ];
@@ -90,6 +95,7 @@ const sciezka = [
 ];
 const schema = graf(breadcrumbs(sciezka), { '@type': 'WebPage', name: title, url: abs(url), description: metaDesc, inLanguage: 'pl-PL', dateModified: glowna.data.updated.toISOString().slice(0, 10) }, faqPage(faq));
 ---
+{tryb === 'netto' ? <StronaNetto k={k} /> : (
 <Base title={metaTitle} description={metaDesc} schema={schema} sidebar>
   <Okruszki sciezka={sciezka} />
   <span class="etykieta" data-sekcja="praca">Praca i płace</span>
@@ -140,7 +146,7 @@ const schema = graf(breadcrumbs(sciezka), { '@type': 'WebPage', name: title, url
     <h2 id="rok">Czy przy {K} brutto netto zmienia się w trakcie roku?</h2>
     {zmienia ? (
       <>
-        <p>Tak. {R.miesiacProgu >= 0 && <>Dochód od początku roku przekroczy {kw(progDo)} zł w <b>{MIESIACE_W[R.miesiacProgu]}</b> – od tej pory pracodawca pobiera zaliczkę 32% od nadwyżki. </>}{R.miesiacLimitu >= 0 && <>W <b>{MIESIACE_W[R.miesiacLimitu]}</b> suma pensji przekroczy limit 30-krotności ({kw(limit30(rok))} zł), więc do końca roku nie płaci się składki emerytalnej i rentowej – netto rośnie. </>}</p>
+        <p>Tak. {R.miesiacProgu >= 0 && <>Dochód od początku roku przekroczy {kw(progDo)} zł <b>{wMiesiacu(R.miesiacProgu)}</b> – od tej pory pracodawca pobiera zaliczkę 32% od nadwyżki. </>}{R.miesiacLimitu >= 0 && <>W <b>{MIESIACE_W[R.miesiacLimitu]}</b> suma pensji przekroczy limit 30-krotności ({kw(limit30(rok))} zł), więc do końca roku nie płaci się składki emerytalnej i rentowej – netto rośnie. </>}</p>
         <table>
           <thead><tr><th>Miesiąc</th><th>Na rękę</th><th>Zaliczka PIT</th></tr></thead>
           <tbody>{R.miesiace.map((q, j) => <tr><td>{MIESIACE[j]}</td><td>{zl(q.netto)}</td><td>{zl(q.zaliczka)}</td></tr>)}</tbody>
@@ -167,6 +173,7 @@ const schema = graf(breadcrumbs(sciezka), { '@type': 'WebPage', name: title, url
       <tbody>{tabSasiedzi.map((s) => <tr><td><a href={adresKwoty(s.k)}>{kw(s.k)} zł brutto</a></td><td>{zl(s.netto)}</td></tr>)}</tbody>
     </table>
     <p>Wszystkie wyliczenia: {KWOTY_STRON.filter((x) => x !== k).map((x, j, a) => <><a href={adresKwoty(x)}>{kw(x)} zł</a>{j < a.length - 1 ? ', ' : '.'}</>)}</p>
+    {KWOTY_NETTO.includes(k) && <p>W drugą stronę: ile brutto trzeba, żeby dostać {K} na rękę, sprawdzisz na stronie <a href={adresNetto(k)}>{K} netto ile to brutto</a>.</p>}
   </article>
   <Reklama slot="przed-faq" />
   <Faq faq={faq} />
@@ -200,4 +207,4 @@ const schema = graf(breadcrumbs(sciezka), { '@type': 'WebPage', name: title, url
       </ol>
     </nav>
   </Fragment>
-</Base>
+</Base>)}

@@ -197,6 +197,6 @@ export const CSV: Record<string, (string | number)[][]> = {
 export const csvTekst = (k: string) => '﻿' + CSV[k].map((w) => w.join(';')).join('\r\n') + '\r\n';
 
 // ---------- podstawianie ----------
-export const podstaw = (t: string) => t.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, k) => { if (!(k in TOKENY)) throw new Error(`Nieznany token {{${k}}} w treści wskaźnika`); return TOKENY[k]; });
+export const podstaw = (t: string) => t.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, k) => { if (!(k in TOKENY)) throw new Error(`Nieznany token {{${k}}} w treści wskaźnika`); return TOKENY[k]; }).replace(/(^|[\s>(])([Ww]) wrześniu/g, '$1$2e wrześniu');
 export const podstawHtml = (h: string) => podstaw(h.replace(/<p>\{\{blok:([a-z0-9_]+)\}\}<\/p>/g, (_, k) => { if (!(k in BLOKI)) throw new Error(`Nieznany blok ${k}`); return BLOKI[k]; }));
 export const ROK_BUDOWY = ROK;

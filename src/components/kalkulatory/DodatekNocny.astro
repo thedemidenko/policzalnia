@@ -79,7 +79,7 @@ const domMies = teraz.getMonth() === 11 ? 1 : teraz.getMonth() + 1;
 </details>
 <script>
   import { godzinyNocneZmiany, obliczDodatekNocny, rokNocny } from '../../lib/dodatek-nocny';
-  import { MIESIACE, MIESIACE_W, placaMinimalna } from '../../lib/wynagrodzenie';
+  import { MIESIACE, MIESIACE_W, wMiesiacu, placaMinimalna } from '../../lib/wynagrodzenie';
   import { liczba, zl } from '../../lib/format';
   import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
 
@@ -115,7 +115,7 @@ const domMies = teraz.getMonth() === 11 ? 1 : teraz.getMonth() + 1;
     $('dn-tab').innerHTML = r.map((m) => `<tr><td>${MIESIACE[m.miesiac - 1]}</td><td>${m.godziny}</td><td>${zl(m.stawka)}</td><td>${zl(m.dodatek)}</td></tr>`).join('');
     $('dn-tab-suma').innerHTML = `<tr><td>Rok</td><td></td><td></td><td><b>${zl(r.reduce((s, m) => s + m.dodatek, 0))}</b></td></tr>`;
 
-    uwagi.unshift(`Dodatek to ${procent.toLocaleString('pl-PL')}% stawki godzinowej z płacy minimalnej (${zl(placaMinimalna(rok))}) podzielonej przez wymiar czasu pracy w ${MIESIACE_W[mies - 1]} – nie zależy od Twojej pensji. Im mniej godzin pracy w miesiącu, tym wyższy dodatek za godzinę.`);
+    uwagi.unshift(`Dodatek to ${procent.toLocaleString('pl-PL')}% stawki godzinowej z płacy minimalnej (${zl(placaMinimalna(rok))}) podzielonej przez wymiar czasu pracy ${wMiesiacu(mies - 1)} – nie zależy od Twojej pensji. Im mniej godzin pracy w miesiącu, tym wyższy dodatek za godzinę.`);
     if (w.netto === undefined) uwagi.push('Dodatek jest częścią pensji – płaci się od niego składki ZUS, zdrowotną i podatek. Na rękę zostaje ok. 68–70%; wpisz pensję w „Więcej opcji”, żeby to policzyć.');
     uwagi.push('Nadgodziny w nocy to osobny dodatek – 100% Twojego wynagrodzenia za każdą godzinę, oprócz dodatku nocnego. Dodatku nocnego nie wlicza się do płacy minimalnej.');
     const ul = $('dn-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');

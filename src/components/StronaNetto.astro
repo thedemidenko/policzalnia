@@ -1,0 +1,171 @@
+---
+// Strona „X zł netto ile to brutto” – odwrotność stron brutto→netto, liczona przy budowie tą samą logiką co kalkulator.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Okruszki from './Okruszki.astro';
+import Kalkulator from './Kalkulator.astro';
+import Reklama from './Reklama.astro';
+import Faq from './Faq.astro';
+import Autor from './Autor.astro';
+import Fiszka from './Fiszka.astro';
+import { abs, breadcrumbs, faqPage, graf } from '../lib/schema';
+import { KWOTY_STRON, MIESIACE, MIESIACE_W, wMiesiacu, adresKwoty, obliczRok, placaMinimalna, type DaneWynagrodzenia } from '../lib/wynagrodzenie';
+import { KWOTY_NETTO, adresNetto, bruttoDzielo, bruttoEtat, bruttoZlecenie } from '../lib/netto-brutto';
+import { pit } from '../lib/ikze';
+import { zl } from '../lib/format';
+import stawki from '../data/stawki.json';
+
+interface Props { k: number }
+const { k } = Astro.props;
+const glowna = (await getEntry('kalkulatory', 'kalkulator-wynagrodzen'))!;
+const rok = new Date().getFullYear();
+const nast = (stawki.lata as Record<string, unknown>)[String(rok + 1)] ? rok + 1 : null;
+const baza: Omit<DaneWynagrodzenia, 'brutto'> = { rok, pit2: 300 };
+const B = bruttoEtat(k, baza);
+const R = obliczRok({ ...baza, brutto: B });
+const m = R.miesiace[0];
+const Bn = nast ? bruttoEtat(k, { ...baza, rok: nast }) : null;
+const kw = (n: number) => n.toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+const K = `${kw(k)} zł`;
+const progDo = pit(rok).progi[0].do ?? 120000;
+const minRok = placaMinimalna(rok);
+
+const wariant = (opis: string, x: Partial<DaneWynagrodzenia>) => { const b = bruttoEtat(k, { ...baza, ...x }); return { opis, brutto: b, roznica: Math.round((b - B) * 100) / 100 }; };
+const warianty = [
+  wariant('Standard: koszty 250 zł, PIT-2', {}),
+  wariant('Do 26 lat (ulga dla młodych)', { zwolnienie: 'mlodzi' }),
+  wariant('Z PPK (2% + 1,5% od pracodawcy)', { ppk: true }),
+  wariant('Dojazd z innej miejscowości (koszty 300 zł)', { podwyzszoneKoszty: true }),
+  wariant('Bez złożonego PIT-2', { pit2: 0 }),
+];
+const zlec = bruttoZlecenie(k, { rok, sytuacja: 'brak', chorobowe: true, pit2: 300 });
+const stud = bruttoZlecenie(k, { rok, sytuacja: 'student' });
+const dz = bruttoDzielo(k, { pit2: 300 });
+const umowy = [
+  { nazwa: 'Umowa o pracę', brutto: B },
+  { nazwa: 'Umowa zlecenie (jedyny tytuł, z chorobową)', brutto: zlec },
+  { nazwa: 'Umowa zlecenie – student do 26 lat', brutto: stud },
+  { nazwa: 'Umowa o dzieło', brutto: dz },
+];
+const vat = Math.round(k * 123) / 100;
+const zmienia = R.miesiacProgu >= 0 || R.miesiacLimitu >= 0;
+const Rm = obliczRok({ ...baza, brutto: warianty[1].brutto, zwolnienie: 'mlodzi' });
+const koniecUlgi = Rm.miesiacKoncaUlgi >= 0 ? `Przy tej pensji limit wyczerpie się ${wMiesiacu(Rm.miesiacKoncaUlgi)} – później, żeby dostać ${K}, potrzeba ${zl(B)} brutto jak bez ulgi.` : '';
+
+const i = KWOTY_NETTO.indexOf(k);
+const sasiedzi = KWOTY_NETTO.slice(Math.max(0, i - 2), i + 3).filter((x) => x !== k).map((x) => ({ k: x, brutto: bruttoEtat(x, baza) }));
+const bliska = KWOTY_STRON.reduce((a, x) => (Math.abs(x - B) < Math.abs(a - B) ? x : a), KWOTY_STRON[0]);
+const netBliska = obliczRok({ ...baza, brutto: bliska }).miesiace[0].netto;
+
+const title = `${K} netto ile to brutto w ${rok}${nast ? ` i ${nast}` : ''} roku?`;
+const metaTitle = `${k} zł netto ile to brutto w ${rok}${nast ? ` i ${nast}` : ''} roku | Policzalnia`;
+const metaDesc = `Żeby dostać ${K} na rękę na umowie o pracę, potrzebujesz ${zl(B)} brutto. Ile brutto na zleceniu, dziele, do 26 lat, z PPK i ile kosztuje to firmę.`;
+const url = adresNetto(k);
+
+const faq = [
+  { pytanie: `Ile brutto to ${K} netto na umowie o pracę?`, odpowiedz: `${zl(B)} brutto miesięcznie – przy kosztach 250 zł i złożonym PIT-2. Z tej kwoty odchodzą składki ZUS (${zl(m.spoleczne)}), składka zdrowotna (${zl(m.zdrowotna)}) i zaliczka na PIT (${zl(m.zaliczka)}). Pracodawcę taki etat kosztuje ${zl(m.kosztPracodawcy)}.` },
+  { pytanie: `Ile brutto to ${K} netto dla osoby do 26 lat?`, odpowiedz: `${zl(warianty[1].brutto)} brutto – o ${zl(Math.abs(warianty[1].roznica))} mniej, bo ulga dla młodych zwalnia z podatku przychód do ${kw(stawki.stale.ulga_dla_mlodych_limit)} zł w roku. Składki ZUS i zdrowotną płaci się w całości.${koniecUlgi ? ` ${koniecUlgi}` : ''}` },
+  { pytanie: `Ile brutto to ${K} netto na umowie zlecenie?`, odpowiedz: `${zl(zlec)} brutto, gdy zlecenie jest jedynym tytułem do ubezpieczeń i płacisz chorobową (z PIT-2). Student przed 26. urodzinami nie płaci składek ani podatku, więc brutto równa się netto – ${zl(stud)}. Na umowie o dzieło trzeba ${zl(dz)} brutto.` },
+  { pytanie: `Ile to brutto ${K} netto na fakturze?`, odpowiedz: `Na fakturze netto i brutto znaczą co innego niż w pensji: brutto to netto plus VAT. Przy stawce 23% faktura na ${K} netto ma ${zl(vat)} brutto. Ile z faktury B2B zostaje na rękę po ZUS i podatku, policzysz w kalkulatorze B2B.` },
+];
+
+const sciezka = [
+  { nazwa: 'Policzalnia', url: '/' },
+  { nazwa: 'Praca i płace', url: '/praca/' },
+  { nazwa: glowna.data.nazwa_krotka ?? glowna.data.title, url: `/praca/${glowna.data.slug}/` },
+  { nazwa: `${K} netto`, url },
+];
+const schema = graf(breadcrumbs(sciezka), { '@type': 'WebPage', name: title, url: abs(url), description: metaDesc, inLanguage: 'pl-PL', dateModified: glowna.data.updated.toISOString().slice(0, 10) }, faqPage(faq));
+---
+<Base title={metaTitle} description={metaDesc} schema={schema} sidebar>
+  <Okruszki sciezka={sciezka} />
+  <span class="etykieta" data-sekcja="praca">Praca i płace</span>
+  <h1>{title}</h1>
+  <p class="lead"><b>{K} netto to {zl(B)} brutto</b> na umowie o pracę w {rok} r. – tyle trzeba wpisać w umowie, żeby co miesiąc dostać {K} na rękę. Pracodawcę taki etat kosztuje {zl(m.kosztPracodawcy)} miesięcznie. Zmień ustawienia w kalkulatorze, żeby policzyć swój przypadek.</p>
+  <Kalkulator klucz="wynagrodzenie" kwota={k} kierunek="netto" />
+  <Reklama slot="pod-wynikiem" />
+  <article class="tresc">
+    <h2 id="sklad">Skąd bierze się {zl(B)} brutto?</h2>
+    <p>Wyliczenie dla pierwszego miesiąca {rok} r.: praca w miejscu zamieszkania (koszty 250 zł), złożony PIT-2, bez PPK i ulg.</p>
+    <table>
+      <thead><tr><th>Pozycja</th><th>Kwota</th></tr></thead>
+      <tbody>
+        <tr><td>Wynagrodzenie brutto</td><td>{zl(m.brutto)}</td></tr>
+        <tr><td>Składki emerytalna, rentowa i chorobowa</td><td>−{zl(m.spoleczne)}</td></tr>
+        <tr><td>Składka zdrowotna 9%</td><td>−{zl(m.zdrowotna)}</td></tr>
+        <tr><td>Zaliczka na PIT</td><td>−{zl(m.zaliczka)}</td></tr>
+        <tr><td><b>Na rękę</b></td><td><b>{zl(m.netto)}</b></td></tr>
+      </tbody>
+    </table>
+    <p>Netto stanowi ok. {(Math.round((k / B) * 1000) / 10).toLocaleString('pl-PL')}% brutto. {m.netto > k && <>Na rękę wychodzi {zl(m.netto)}, a nie równo {K}, bo zaliczkę na podatek zaokrągla się do pełnych złotych. </>}{Bn !== null && (Bn === B ? <>W {nast} r. stawki składek i podatku się nie zmieniają, więc brutto będzie takie samo.</> : <>W {nast} r. potrzeba {zl(Bn)} brutto.</>)} Wyliczenie w drugą stronę: <a href={adresKwoty(bliska)}>{kw(bliska)} zł brutto</a> to {zl(netBliska)} na rękę.</p>
+
+    <h2 id="warianty">Ile brutto potrzeba w różnych sytuacjach?</h2>
+    <table>
+      <thead><tr><th>Sytuacja</th><th>Brutto</th><th>Różnica</th></tr></thead>
+      <tbody>{warianty.map((w) => <tr><td>{w.opis}</td><td>{zl(w.brutto)}</td><td>{w.roznica === 0 ? '–' : `${w.roznica > 0 ? '+' : '−'}${zl(Math.abs(w.roznica))}`}</td></tr>)}</tbody>
+    </table>
+    <p>Do 26 lat wystarczy niższe brutto, bo pensja do limitu {kw(stawki.stale.ulga_dla_mlodych_limit)} zł w roku jest zwolniona z podatku. {koniecUlgi} Z PPK trzeba wyższej pensji, bo z wypłaty odchodzi 2% wpłaty pracownika, a wpłata pracodawcy zwiększa podatek. Bez PIT-2 pracodawca nie odlicza co miesiąc 300 zł kwoty zmniejszającej – tę różnicę odzyskasz w zeznaniu rocznym.</p>
+
+    <h2 id="umowy">Ile brutto to {K} netto na zleceniu i umowie o dzieło?</h2>
+    <table>
+      <thead><tr><th>Umowa</th><th>Brutto</th></tr></thead>
+      <tbody>{umowy.map((u) => <tr><td>{u.nazwa}</td><td>{zl(u.brutto)}</td></tr>)}</tbody>
+    </table>
+    <p>Wszystkie warianty z PIT-2. Na zleceniu i dziele koszty uzyskania przychodu to 20%, a dzieło nie jest oskładkowane – dlatego wystarczy niższe brutto, ale bez prawa do urlopu i L4 i bez składek na emeryturę. Szczegóły policzysz w kalkulatorach <a href="/praca/umowa-zlecenie/">umowy zlecenia</a> i <a href="/praca/umowa-o-dzielo/">umowy o dzieło</a>.</p>
+
+    <h2 id="faktura">Ile to brutto {K} netto na fakturze?</h2>
+    <p>Na fakturze netto i brutto znaczą co innego: brutto to kwota netto powiększona o VAT. Faktura na {K} netto ze stawką 23% ma <b>{zl(vat)} brutto</b>, a VAT wynosi {zl(Math.round((vat - k) * 100) / 100)}. Inne stawki policzysz w <a href="/firma/kalkulator-vat/">kalkulatorze VAT</a>. Ile z faktury zostaje na rękę po składkach ZUS i podatku na ryczałcie, liniowym czy skali – i jaką fakturę wystawić, żeby dostać tyle co z etatu – sprawdzisz w <a href="/firma/kalkulator-b2b/">kalkulatorze B2B</a>.</p>
+
+    <h2 id="rok">Czy {K} na rękę będzie co miesiąc?</h2>
+    {zmienia ? (
+      <>
+        <p>Nie zawsze. {R.miesiacProgu >= 0 && <>Przy {zl(B)} brutto dochód od początku roku przekroczy {kw(progDo)} zł <b>{wMiesiacu(R.miesiacProgu)}</b> – od tej pory pracodawca pobiera zaliczkę 32% od nadwyżki i na rękę jest mniej. </>}{R.miesiacLimitu >= 0 && <>W <b>{MIESIACE_W[R.miesiacLimitu]}</b> pensje przekroczą limit składek emerytalnej i rentowej – do końca roku netto rośnie. </>}</p>
+        <table>
+          <thead><tr><th>Miesiąc</th><th>Na rękę</th></tr></thead>
+          <tbody>{R.miesiace.map((q, j) => <tr><td>{MIESIACE[j]}</td><td>{zl(q.netto)}</td></tr>)}</tbody>
+        </table>
+        <p>Przez cały rok na rękę trafi {zl(R.suma.netto)}, średnio {zl(Math.round((R.suma.netto / 12) * 100) / 100)} miesięcznie.</p>
+      </>
+    ) : (
+      <p>Tak. Przy {zl(B)} brutto dochód za cały rok nie przekroczy progu {kw(progDo)} zł, więc na rękę co miesiąc trafi tyle samo – rocznie {zl(R.suma.netto)}.{B < minRok ? ` Uwaga: to mniej niż płaca minimalna w ${rok} r. (${kw(minRok)} zł brutto) – tyle może zarabiać osoba na części etatu.` : ''}</p>
+    )}
+
+    <h2 id="inne">Ile brutto przy innych kwotach netto?</h2>
+    <table>
+      <thead><tr><th>Na rękę</th><th>Brutto</th></tr></thead>
+      <tbody>{sasiedzi.map((s) => <tr><td><a href={adresNetto(s.k)}>{kw(s.k)} zł netto</a></td><td>{zl(s.brutto)}</td></tr>)}</tbody>
+    </table>
+    <p>Wszystkie wyliczenia netto na brutto: {KWOTY_NETTO.filter((x) => x !== k).map((x, j, a) => <><a href={adresNetto(x)}>{kw(x)} zł</a>{j < a.length - 1 ? ', ' : '.'}</>)}</p>
+  </article>
+  <Reklama slot="przed-faq" />
+  <Faq faq={faq} />
+  <section class="powiazane">
+    <h2>Podobne kalkulatory</h2>
+    <ul class="fiszki">
+      <Fiszka href={`/praca/${glowna.data.slug}/`} tytul={glowna.data.nazwa_krotka ?? glowna.data.title} sekcja="praca" />
+      <Fiszka href="/firma/kalkulator-b2b/" tytul="Etat czy B2B" sekcja="firma" />
+      <Fiszka href="/praca/umowa-zlecenie/" tytul="Kalkulator umowy zlecenia" sekcja="praca" />
+    </ul>
+  </section>
+  <Autor autor={glowna.data.autor} updated={glowna.data.updated} zrodla={glowna.data.zrodla} />
+
+  <Fragment slot="sidebar">
+    <div class="sidebar-kalk" data-sekcja="praca">
+      <small>{K} na rękę</small>
+      <b>{zl(B)} brutto</b>
+      <a class="przycisk" href="#kalkulator">Zmień ustawienia →</a>
+    </div>
+    <nav class="sidebar-spis" aria-label="Spis treści">
+      <small>Na tej stronie</small>
+      <ol>
+        <li><a href="#sklad">Skąd to brutto</a></li>
+        <li><a href="#warianty">Różne sytuacje</a></li>
+        <li><a href="#umowy">Zlecenie i dzieło</a></li>
+        <li><a href="#faktura">Netto na fakturze</a></li>
+        <li><a href="#rok">Co miesiąc tyle samo?</a></li>
+        <li><a href="#inne">Inne kwoty</a></li>
+        <li><a href="#faq">Najczęściej zadawane pytania</a></li>
+      </ol>
+    </nav>
+  </Fragment>
+</Base>

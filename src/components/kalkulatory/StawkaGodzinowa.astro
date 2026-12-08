@@ -65,7 +65,7 @@ const domMies = teraz.getMonth() === 11 ? 1 : teraz.getMonth() + 1;
 <script>
   import { minimalnaGodzinowaEtat, podsumujRok, sredniaGodzin, zGodzinowej, zMiesiecznej, type UmowaStawki } from '../../lib/stawka-godzinowa';
   import { stawkaGodzinowaMin } from '../../lib/zlecenie';
-  import { placaMinimalna, MIESIACE, MIESIACE_W } from '../../lib/wynagrodzenie';
+  import { placaMinimalna, MIESIACE, MIESIACE_W, wMiesiacu } from '../../lib/wynagrodzenie';
   import { liczba, zl } from '../../lib/format';
   import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
 
@@ -105,8 +105,8 @@ const domMies = teraz.getMonth() === 11 ? 1 : teraz.getMonth() + 1;
       const min = minimalnaGodzinowaEtat(rok, mies);
       if (kierunek === 'godzinowa') uwagi.push(`Na etacie wypłata za godzinę zmienia się z liczbą godzin w miesiącu – w ${rok} r. od ${h(Math.min(...rokM.map((x) => x.godziny)))} do ${h(Math.max(...rokM.map((x) => x.godziny)))}. Średnio miesiąc ma ${h(r2s(sredniaGodzin(rok) * u.etat))}.`);
       else uwagi.push(`Przy stałej pensji stawka za godzinę jest różna w każdym miesiącu – im mniej godzin pracy (np. przez święta), tym więcej za godzinę.`);
-      if (m.wyrownanie) uwagi.push(`Pensja wychodzi poniżej płacy minimalnej ${u.etat < 1 ? 'dla tego etatu ' : ''}(${zl(placaMinimalna(rok) * u.etat)}), więc pracodawca dopłaca wyrównanie – w ${MIESIACE_W[mies - 1]} najniższa stawka to ${zlh(min)} (art. 7 ustawy o minimalnym wynagrodzeniu).`);
-      else uwagi.push(`Najniższa stawka na etacie w ${MIESIACE_W[mies - 1]} ${rok} r. to ${zlh(min)} – płaca minimalna ${zl(placaMinimalna(rok))} podzielona przez wymiar czasu pracy.`);
+      if (m.wyrownanie) uwagi.push(`Pensja wychodzi poniżej płacy minimalnej ${u.etat < 1 ? 'dla tego etatu ' : ''}(${zl(placaMinimalna(rok) * u.etat)}), więc pracodawca dopłaca wyrównanie – ${wMiesiacu(mies - 1)} najniższa stawka to ${zlh(min)} (art. 7 ustawy o minimalnym wynagrodzeniu).`);
+      else uwagi.push(`Najniższa stawka na etacie ${wMiesiacu(mies - 1)} ${rok} r. to ${zlh(min)} – płaca minimalna ${zl(placaMinimalna(rok))} podzielona przez wymiar czasu pracy.`);
       if (suma.wyrownanie) uwagi.push(`W całym roku wyrównania do płacy minimalnej wyniosą ${zl(suma.wyrownanie)}.`);
     } else {
       const min = stawkaGodzinowaMin(rok);
