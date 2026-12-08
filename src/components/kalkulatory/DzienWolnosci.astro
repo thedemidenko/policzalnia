@@ -1,0 +1,101 @@
+<form id="k-dwp" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Jak pracujesz?</legend>
+    <label><input type="radio" name="tryb" value="etat" checked /><span>umowa o pracę</span></label>
+    <label><input type="radio" name="tryb" value="firma" /><span>własna firma (B2B)</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="dwp-kw" id="dwp-kw-et">Pensja brutto</label>
+      <div class="kwota" data-jedn="zł"><input id="dwp-kw" name="kw" type="text" inputmode="decimal" value="7000" /></div>
+      <small id="dwp-kw-info">miesięcznie</small>
+    </div>
+    <div class="pole">
+      <label for="dwp-rok">Rok</label>
+      <select id="dwp-rok" name="rok"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+    </div>
+  </div>
+  <label class="przelacznik" data-tryb="etat"><input type="checkbox" name="koszt" value="1" checked /> Wliczaj składki, które płaci za mnie pracodawca</label>
+  <div class="pole-para" data-tryb="firma">
+    <div class="pole">
+      <label for="dwp-forma">Opodatkowanie</label>
+      <select id="dwp-forma" name="forma">
+        <option value="r8.5">ryczałt 8,5%</option>
+        <option value="r12" selected>ryczałt 12% (IT)</option>
+        <option value="r15">ryczałt 15%</option>
+        <option value="liniowy">podatek liniowy 19%</option>
+        <option value="skala">skala (12% i 32%)</option>
+      </select>
+    </div>
+    <div class="pole">
+      <label for="dwp-etap">ZUS</label>
+      <select id="dwp-etap" name="etap"><option value="start">ulga na start</option><option value="pref">preferencyjny</option><option value="pelny" selected>pełny ZUS</option></select>
+    </div>
+  </div>
+  <div class="pole" data-tryb="firma">
+    <label for="dwp-koszty">Koszty firmy miesięcznie</label>
+    <div class="kwota" data-jedn="zł"><input id="dwp-koszty" name="koszty" type="text" inputmode="decimal" value="0" /></div>
+    <small>księgowość, sprzęt, oprogramowanie – netto</small>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <div class="dwp-rok" aria-hidden="true"><i id="dwp-pasek"></i><span>sty</span><span>kwi</span><span>lip</span><span>paź</span></div>
+  <dl id="dwp-dl"></dl>
+  <ul class="uwagi" id="dwp-uwagi" hidden></ul>
+  <div class="suma"><span>Pracujesz na siebie od</span><strong id="dwp-wynik" data-glowny="Pracujesz na siebie od"></strong></div>
+  <div class="stopka-paragonu" id="dwp-stopka">policzalnia.pl</div>
+</div></div>
+<style>
+  .dwp-rok { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 34px; margin: 4px 0 14px; border: 1.5px solid var(--tusz); border-radius: 6px; overflow: hidden; font-family: var(--mono); font-size: .7rem; }
+  .dwp-rok span { position: relative; padding: 2px 4px; border-left: 1px dashed color-mix(in srgb, var(--tusz) 35%, transparent); }
+  .dwp-rok span:first-of-type { border-left: 0; }
+  .dwp-rok i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--firma, #c2410c) 30%, transparent) 0 6px, color-mix(in srgb, var(--firma, #c2410c) 18%, transparent) 6px 12px); border-right: 2px solid var(--tusz); transition: width .4s; }
+</style>
+<script>
+  import { dwpEtat, dwpFirma } from '../../lib/dzien-wolnosci';
+  import type { FormaB2B } from '../../lib/b2b';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-dwp') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const MIES_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  const dataPl = (iso: string) => `${+iso.slice(8)} ${MIES_D[+iso.slice(5, 7) - 1]}`;
+  const proc = (x: number) => `${(x * 100).toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+  const godz = (min: number) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
+
+  const licz = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tryb]').forEach((x) => (x.hidden = x.dataset.tryb !== tryb));
+    $('dwp-kw-et').textContent = tryb === 'etat' ? 'Pensja brutto' : 'Faktura netto';
+    $('dwp-kw-info').textContent = tryb === 'etat' ? 'miesięcznie' : 'miesięcznie, bez VAT';
+    const rok = Number(val('rok')), kw = Math.max(0, liczba(val('kw')));
+    const f = val('forma');
+    const w = tryb === 'etat'
+      ? dwpEtat(rok, kw, el('koszt').checked)
+      : dwpFirma(rok, kw, (f.startsWith('r') ? 'ryczalt' : f) as FormaB2B, { stawkaRyczaltu: f.startsWith('r') ? parseFloat(f.slice(1)) : undefined, koszty: liczba(val('koszty')), etap: val('etap') as 'start' | 'pref' | 'pelny' });
+
+    const wiersze: [string, string][] = w.daniny.filter((d) => d.kwota > 0).map((d) => [d.nazwa.replace('Składki ZUS z pensji', 'ZUS').replace('Składki pracodawcy', 'ZUS firmy').replace('Składka zdrowotna', 'Zdrowotna').replace('Składki ZUS', 'ZUS'), zl(d.kwota)]);
+    wiersze.push(['Razem', zl(w.razem)]);
+    wiersze.push(['Udział', proc(w.udzial)]);
+    wiersze.push(['Dni pracy', `${w.dniRobocze}`]);
+    wiersze.push(['Dziennie', godz(w.minutDziennie)]);
+    $('dwp-dl').innerHTML = wiersze.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+
+    const uwagi: string[] = [];
+    const podst = tryb === 'etat' ? (el('koszt').checked ? 'kosztu pracodawcy' : 'pensji brutto') : 'przychodu firmy po kosztach';
+    uwagi.push(`Na składki i podatki idzie ${proc(w.udzial)} ${podst} (${zl(w.podstawa)} w roku). Gdyby cały zarobek od 1 stycznia szedł najpierw na daniny, praca na nie trwałaby do ${dataPl(new Date(Date.parse(w.data) - 864e5).toISOString().slice(0, 10))} – ${w.dni} dni w roku, czyli ${w.dniRobocze} dni roboczych. Z każdego 8-godzinnego dnia pracy ${godz(w.minutDziennie)} to praca na daniny.`);
+    uwagi.push('Ogólnopolski dzień wolności podatkowej w 2026 r. wypadł 9 lipca. Centrum im. Adama Smitha liczy go z wydatków całego sektora publicznego wobec PKB – razem z VAT, akcyzą i podatkami firm, więc ta data jest zwykle późniejsza niż osobista.');
+    uwagi.push('Nie liczymy VAT i akcyzy, które płacisz w cenach zakupów, ani podatku od nieruchomości. Z nimi Twoja data przesunęłaby się o kilka tygodni.');
+    if (tryb === 'etat' && el('koszt').checked) uwagi.push('Składki pracodawcy (emerytalna, rentowa, wypadkowa, Fundusz Pracy, FGŚP) nie widać na pasku wypłaty, ale to część kosztu Twojej pracy.');
+    const ul = $('dwp-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+
+    const g = $('dwp-wynik');
+    g.textContent = dataPl(w.data); g.dataset.wartosc = g.textContent; delete g.dataset.n;
+    ($('dwp-pasek') as HTMLElement).style.setProperty('--w', `${Math.min(100, w.udzial * 100).toFixed(1)}%`);
+    $('dwp-stopka').textContent = `policzalnia.pl · ${proc(w.udzial)} na podatki i ZUS · ${rok}`;
+  };
+  podlaczKalkulator(form, licz);
+</script>

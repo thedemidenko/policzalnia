@@ -131,6 +131,8 @@ Przy takich kosztach ryczałt przegrywa wyraźnie, a skala wygrywa dzięki kwoci
 
 **Sklep, ryczałt 3%.** Przychód 50 000 zł miesięcznie, koszty (głównie towar) 80%: ryczałt 61 851 zł, liniowy 74 267 zł, skala **80 135 zł**. W handlu z niską marżą ryczałt rzadko się opłaca, mimo najniższej stawki.
 
+Ile procent przychodu zabierają podatek i składki przy każdej formie – i do którego dnia roku pracujesz na nie – policzysz w kalkulatorze [dnia wolności podatkowej](/praca/dzien-wolnosci-podatkowej/).
+
 ![Programista pracuje przy laptopie – ryczałt 12% na B2B](../../assets/poradniki/ryczalt-czy-liniowy/programista.jpg)
 
 ## Co oznacza weto prezydenta dla wyboru na 2027 rok?

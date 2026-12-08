@@ -221,7 +221,7 @@ export const NAZWY_KATALOG: Record<string, string> = {
 /** Grupy tematyczne na stronach działów. Kalkulator spoza grup trafia do „Pozostałe” (test pilnuje, by takich nie było). */
 export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
   praca: [
-    { nazwa: 'Wynagrodzenie i umowy', slugi: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'umowa-o-dzielo', 'stawka-godzinowa', 'nadgodziny', 'dodatek-nocny', 'dodatek-stazowy', 'potracenia-z-wynagrodzenia', 'kalkulator-zwrotu-podatku'] },
+    { nazwa: 'Wynagrodzenie i umowy', slugi: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'umowa-o-dzielo', 'stawka-godzinowa', 'nadgodziny', 'dodatek-nocny', 'dodatek-stazowy', 'potracenia-z-wynagrodzenia', 'kalkulator-zwrotu-podatku', 'dzien-wolnosci-podatkowej'] },
     { nazwa: 'Urlop i czas pracy', slugi: ['kalkulator-urlopu', 'wynagrodzenie-urlopowe', 'ekwiwalent-za-urlop', 'dni-robocze', 'kalkulator-dat', 'staz-pracy', 'urlop-macierzynski'] },
     { nazwa: 'Zasiłki i świadczenia', slugi: ['zwolnienie-lekarskie', 'zasilek-opiekunczy', 'swiadczenie-wspierajace', 'renta-z-tytulu-niezdolnosci'] },
     { nazwa: 'Zmiana i utrata pracy', slugi: ['okres-wypowiedzenia', 'umowy-na-czas-okreslony', 'odprawa', 'zasilek-dla-bezrobotnych'] },

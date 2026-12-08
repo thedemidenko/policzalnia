@@ -135,7 +135,7 @@ Do pensji brutto pracodawca dokłada własne składki:
 | FGŚP | 0,1% | 7,00 zł |
 | **Razem** | **20,48%** | **1433,60 zł** |
 
-Łączny koszt etatu za 7000 zł brutto to **8433,60 zł** miesięcznie, czyli ponad 101 000 zł rocznie. Z PPK pracodawca dopłaca jeszcze co najmniej 1,5% brutto.
+Łączny koszt etatu za 7000 zł brutto to **8433,60 zł** miesięcznie, czyli ponad 101 000 zł rocznie. Z PPK pracodawca dopłaca jeszcze co najmniej 1,5% brutto. Jaka część tego kosztu trafia do państwa i do którego dnia roku pracujesz na podatki i składki, pokazuje kalkulator [dnia wolności podatkowej](/praca/dzien-wolnosci-podatkowej/).
 
 Funduszu Pracy nie płaci się, gdy pensja jest niższa od płacy minimalnej – np. przy części etatu. Pracodawca nie płaci też Funduszu Pracy ani FGŚP za:
 

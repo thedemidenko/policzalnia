@@ -145,4 +145,4 @@ Ryzyko dotyczy przede wszystkim „etatu na fakturze”: stałe godziny, podleg�
 
 Przed decyzją policz też [składki ZUS na każdym etapie](/firma/skladki-zus/) i sprawdź, czy przy Twoich przychodach nie lepszy jest [Mały ZUS Plus](/firma/maly-zus-plus/). Przy bardzo wysokich zyskach i zatrudnianiu pracowników porównaj JDG ze spółką w [kalkulatorze estońskiego CIT](/firma/estonski-cit/). Programiści tworzący oprogramowanie w ramach prac B+R mogą obniżyć podatek do 5% – sprawdź [kalkulator IP Box](/firma/ip-box/).
 
-Kiedy zapłacić ZUS, PIT i VAT przy własnej firmie, pokazuje [terminarz podatkowy 2027](/terminarz/).
+Kiedy zapłacić ZUS, PIT i VAT przy własnej firmie, pokazuje [terminarz podatkowy 2027](/terminarz/). Ile dni w roku pracujesz na daniny na etacie, a ile w firmie, porównasz w kalkulatorze [dnia wolności podatkowej](/praca/dzien-wolnosci-podatkowej/).

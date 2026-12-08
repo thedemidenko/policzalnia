@@ -116,7 +116,7 @@ Po przekroczeniu progu z każdej podwyżki zostaje mniej. Ile osób zarabia tak 
 | Zaliczka na PIT | −104,00 zł | −276,00 zł |
 | **Na rękę** | **681,24 zł** | **509,24 zł** |
 
-Powyżej progu z każdej dodatkowej złotówki zostaje więc ok. 51 groszy, a nie 68. Mimo to **podwyżka zawsze się opłaca** – 32% dotyczy tylko nadwyżki, więc nigdy nie dostaniesz mniej na rękę niż przed podwyżką.
+Powyżej progu z każdej dodatkowej złotówki zostaje więc ok. 51 groszy, a nie 68. Mimo to **podwyżka zawsze się opłaca** – 32% dotyczy tylko nadwyżki, więc nigdy nie dostaniesz mniej na rękę niż przed podwyżką. Przy pensji 15 000 zł brutto na podatki i składki idzie już 44,6% kosztu pracodawcy – to praca na państwo do połowy czerwca, co pokazuje kalkulator [dnia wolności podatkowej](/praca/dzien-wolnosci-podatkowej/).
 
 ![Mężczyzna liczy podatek z dokumentami i laptopem – drugi próg podatkowy](../../assets/poradniki/drugi-prog/kalkulator.jpg)
 
