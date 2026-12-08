@@ -99,7 +99,7 @@ Ten sam formularz służy do kilku innych oświadczeń i wniosków (art. 32 ust.
 - **podwyższone koszty** (300 zł zamiast 250 zł miesięcznie) – gdy dojeżdżasz do pracy z innej miejscowości; zasady opisujemy w poradniku [koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/),
 - **rezygnacja z ulgi dla młodych** albo z kosztów uzyskania – np. gdy pracujesz u kilku płatników i limit 85 528 zł zostałby przekroczony,
 - **rezygnacja z kosztów** przy zleceniu (20% lub 50%),
-- **ulgi zerowego PIT w części G** – na powrót, dla rodzin 4+ i [dla pracujących seniorów](/poradniki/ulga-dla-seniora/); bez tego oświadczenia płatnik ich nie stosuje.
+- **ulgi zerowego PIT w części G** – na powrót, [dla rodzin 4+](/poradniki/ulga-dla-rodzin-4plus/) i [dla pracujących seniorów](/poradniki/ulga-dla-seniora/); bez tego oświadczenia płatnik ich nie stosuje.
 
 Dzięki oświadczeniu o wspólnym rozliczeniu nie spadnie Ci pensja na rękę po przekroczeniu 120 000 zł – więcej w poradniku o [drugim progu podatkowym](/poradniki/drugi-prog-podatkowy/).
 

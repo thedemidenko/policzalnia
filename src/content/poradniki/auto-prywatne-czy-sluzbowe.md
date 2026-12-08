@@ -72,7 +72,7 @@ Najczęstszy błąd to porównywanie kilometrówki tylko z ceną paliwa. Na kosz
 
 - **paliwo albo prąd** – przy spalaniu 7 l/100 km i cenie 6 zł/l to 0,42 zł za 1 km (swoje spalanie i koszt kilometra policzysz w [kalkulatorze kosztów paliwa](/oszczedzanie/koszt-paliwa/)),
 - **serwis i eksploatacja** – oleje, filtry, klocki, opony; w kompaktowym aucie zwykle kilkanaście groszy na 1 km,
-- **utrata wartości** – każdy kilometr obniża cenę auta przy sprzedaży; przy kilkuletnim samochodzie to zwykle kilkanaście–kilkadziesiąt groszy na 1 km,
+- **utrata wartości** – każdy kilometr obniża cenę auta przy [sprzedaży](/poradniki/sprzedaz-samochodu/); przy kilkuletnim samochodzie to zwykle kilkanaście–kilkadziesiąt groszy na 1 km,
 - **większe ryzyko szkód** – stłuczka w trakcie jazdy służbowej obciąża twoją polisę i zniżki, chyba że umowa z pracodawcą stanowi inaczej.
 
 Ubezpieczenie OC, przegląd i podatek płacisz i tak, więc przy dodatkowych kilometrach liczą się głównie paliwo, eksploatacja i utrata wartości. W przykładzie poniżej przyjmujemy łącznie **0,80–0,85 zł za 1 km** – w swoim aucie warto to policzyć na własnych liczbach.

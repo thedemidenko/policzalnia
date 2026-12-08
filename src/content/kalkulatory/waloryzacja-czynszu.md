@@ -97,7 +97,7 @@ Zasady dla najmu mieszkań ustala ustawa o ochronie praw lokatorów:
 
 Te zasady nie dotyczą **najmu okazjonalnego i instytucjonalnego** – tam art. 8a i 9 nie stosuje się (art. 19e i 19j), więc o podwyżce decyduje wyłącznie umowa. Dlatego w takich umowach klauzula waloryzacyjna jest szczególnie ważna.
 
-Gdy umowa ma klauzulę waloryzacyjną, czynsz zmienia się według niej. Czy przy klauzuli trzeba też zachować tryb wypowiedzenia z art. 8a, prawnicy oceniają różnie – bezpieczniej przesłać najemcy pismo z nową kwotą i wyliczeniem z odpowiednim wyprzedzeniem. Przy najmie lokalu użytkowego decydują umowa i Kodeks cywilny (art. 685¹).
+Gdy umowa ma klauzulę waloryzacyjną, czynsz zmienia się według niej. Czy przy klauzuli trzeba też zachować tryb wypowiedzenia z art. 8a, prawnicy oceniają różnie – bezpieczniej przesłać najemcy pismo z nową kwotą i wyliczeniem z odpowiednim wyprzedzeniem. Przy najmie lokalu użytkowego decydują umowa i Kodeks cywilny (art. 685¹). Wzór wypowiedzenia wysokości czynszu i prawa lokatora opisujemy w poradniku [podwyżka czynszu](/poradniki/podwyzka-czynszu/).
 
 ## Czy po waloryzacji zapłacisz wyższy podatek od najmu?
 

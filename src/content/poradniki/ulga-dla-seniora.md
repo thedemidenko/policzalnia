@@ -58,7 +58,7 @@ draft: false
 
 To zwolnienie z PIT dla osób w wieku emerytalnym, które zamiast przejść na emeryturę pracują dalej (art. 21 ust. 1 pkt 154 ustawy o PIT). Nie płacą podatku od przychodu do **85 528 zł rocznie** – a od nadwyżki ponad limit liczy się podatek ze zwykłą kwotą wolną. Ulga ma zachęcać do odłożenia emerytury: senior nie płaci podatku od pensji, a każdy rok pracy podnosi przyszłe świadczenie.
 
-Ulga należy do czterech ulg zerowego PIT – obok [ulgi dla młodych](/poradniki/ulga-dla-mlodych/), [ulgi na powrót](/poradniki/ulga-na-powrot/) i ulgi dla rodzin 4+. W 2027 r. jej zasady i limit się nie zmieniają.
+Ulga należy do czterech ulg zerowego PIT – obok [ulgi dla młodych](/poradniki/ulga-dla-mlodych/), [ulgi na powrót](/poradniki/ulga-na-powrot/) i [ulgi dla rodzin 4+](/poradniki/ulga-dla-rodzin-4plus/). W 2027 r. jej zasady i limit się nie zmieniają.
 
 ## Kto może skorzystać z ulgi dla seniora?
 

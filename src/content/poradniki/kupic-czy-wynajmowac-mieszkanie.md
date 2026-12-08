@@ -221,7 +221,7 @@ Kto kupuje mieszkanie z myślą o wynajmie na doby, musi doliczyć prowizje plat
 
 - możesz się przeprowadzić w ciągu **3–5 lat**,
 - praca lub dochód są niepewne,
-- czynsz jest niski wobec ceny (poniżej ok. 4,8% rocznie),
+- czynsz jest niski wobec ceny (poniżej ok. 4,8% rocznie) – a jego wzrost ogranicza ustawa: o [podwyżce czynszu](/poradniki/podwyzka-czynszu/) właściciel musi uprzedzić 3 miesiące wcześniej,
 - zakup zabrałby całe oszczędności,
 - konsekwentnie inwestujesz różnicę.
 

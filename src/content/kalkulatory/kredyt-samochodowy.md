@@ -97,7 +97,7 @@ Kredyt samochodowy bywa niżej oprocentowany, ale prowizja i obowiązkowe AC cz�
 | raty równe | 1447,96 zł | 1447,96 zł | 22 877 zł |
 | balon 30% ceny (24 000 zł) | 1134,66 zł | 25 134 zł | 28 079 zł |
 
-Na koniec umowy balon spłacasz z oszczędności, ze sprzedaży auta albo kolejnym kredytem. Uważaj, gdy wkład jest mały, a balon duży – jeśli auto straci na wartości szybciej, niż zakładałeś, sprzedaż nie pokryje długu. Kalkulator ostrzega, gdy saldo przed spłatą balonu przekracza szacowaną wartość auta.
+Na koniec umowy balon spłacasz z oszczędności, ze sprzedaży auta albo kolejnym kredytem. Uważaj, gdy wkład jest mały, a balon duży – jeśli auto straci na wartości szybciej, niż zakładano, sprzedaż nie pokryje długu. Kalkulator ostrzega, gdy saldo przed spłatą balonu przekracza szacowaną wartość auta.
 
 **Kredyt 50/50** (także 60/40 itp.) to skrajny przypadek balonu: połowę ceny płacisz od razu, a drugą połowę po 12 lub 24 miesiącach. Reklamowany jako „0%” kosztuje tyle, ile prowizja – przy aucie za 80 000 zł i prowizji 4% to 1600 zł, czyli RRSO 4,17% przy spłacie po roku.
 

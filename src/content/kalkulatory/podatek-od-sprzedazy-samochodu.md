@@ -98,7 +98,7 @@ Sprzedaż bez podatku byłaby możliwa od 1 lutego 2027 r. – niecałe dwa mies
 - **strata** – gdy sprzedajesz taniej, niż kupiono, podatku nie ma, ale sprzedaż przed terminem i tak wykazujesz z dochodem 0 zł,
 - **dokumenty** – umowy kupna i sprzedaży oraz faktury za naprawy trzeba przechowywać, bo na ich podstawie urząd sprawdzi koszty.
 
-Sprzedaż po upływie pół roku nie jest przychodem – nie wykazujesz jej w żadnym zeznaniu. Jak złożyć PIT-36 i co zmienia się względem PIT-37, opisujemy w poradniku [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/).
+Sprzedaż po upływie pół roku nie jest przychodem – nie wykazujesz jej w żadnym zeznaniu. Jak złożyć PIT-36 i co zmienia się względem PIT-37, opisujemy w poradniku [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/), a umowę, zgłoszenie zbycia i OC – w poradniku [sprzedaż samochodu krok po kroku](/poradniki/sprzedaz-samochodu/).
 
 ## Co ze sprzedażą samochodu firmowego?
 

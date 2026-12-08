@@ -112,7 +112,7 @@ Warunek aktywności zawodowej nie dotyczy rodzin, w których dziecko jest **obyw
 
 ## Czy 800 plus jest opodatkowane i kiedy można je stracić?
 
-- **Podatek** – 800 plus jest **zwolnione z PIT** (art. 21 ust. 1 pkt 8 ustawy o PIT); nie wykazuje się go w zeznaniu.
+- **Podatek** – 800 plus jest **zwolnione z PIT** (art. 21 ust. 1 pkt 8 ustawy o PIT); nie wykazuje się go w zeznaniu. Rodzice co najmniej czworga dzieci nie płacą też podatku od pensji do 85 528 zł – to [ulga dla rodzin 4+](/poradniki/ulga-dla-rodzin-4plus/).
 - **Nienależnie pobrane świadczenie** – np. po wyjeździe dziecka za granicę, przekazaniu go pod opiekę drugiego rodzica czy umieszczeniu w pieczy zastępczej – trzeba zwrócić z odsetkami. Zmiany sytuacji rodziny trzeba zgłaszać w ZUS.
 - **Wywiad i wezwanie** – ZUS może wezwać do wyjaśnień, np. czy rodzina rzeczywiście mieszka w Polsce; bez odpowiedzi w terminie wniosek zostaje bez rozpatrzenia (art. 23).
 

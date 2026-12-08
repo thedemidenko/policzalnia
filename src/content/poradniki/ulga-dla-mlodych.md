@@ -124,7 +124,7 @@ Ulga przysługuje rodzicowi (także opiekunowi prawnemu i rodzinie zastępczej) 
 - pełnoletnie pobierające zasiłek (dodatek) pielęgnacyjny lub rentę socjalną,
 - uczące się do 25. roku życia, jeśli ich dochody nie przekroczyły 12-krotności renty socjalnej.
 
-Z ulgi mogą korzystać **oboje rodzice** – każde do 85 528 zł. W rodzinie, w której oboje pracują, z podatku może być więc zwolnione nawet 171 056 zł rocznie. Ulgę można stosować na bieżąco (oświadczenie u pracodawcy) albo rozliczyć w zeznaniu – trzeba wtedy podać liczbę dzieci i ich numery PESEL.
+Z ulgi mogą korzystać **oboje rodzice** – każde do 85 528 zł. W rodzinie, w której oboje pracują, z podatku może być więc zwolnione nawet 171 056 zł rocznie. Ulgę można stosować na bieżąco (oświadczenie u pracodawcy) albo rozliczyć w zeznaniu – trzeba wtedy podać liczbę dzieci i ich numery PESEL. Które dzieci się liczą, ile zyskuje rodzina i czym jest PIT-DZ, opisujemy w poradniku [ulga dla rodzin 4+](/poradniki/ulga-dla-rodzin-4plus/).
 
 ![Duża rodzina z czworgiem dzieci – ulga dla rodzin 4+ w 2027 roku](../../assets/poradniki/zerowy-pit/rodzina.jpg)
 

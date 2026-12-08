@@ -90,7 +90,7 @@ Próg 100 000 zł liczy się **narastająco od początku roku**. Przy czynszu 10
 nazwa: najem-ryczalt
 ```
 
-Harmonogram wpłat z terminami, wpłaty kwartalne, stawkę 15% i rentowność mieszkania policzysz w [kalkulatorze podatku od najmu](/firma/podatek-od-najmu/).
+Harmonogram wpłat z terminami, wpłaty kwartalne, stawkę 15% i rentowność mieszkania policzysz w [kalkulatorze podatku od najmu](/firma/podatek-od-najmu/). Jak i o ile można podnieść czynsz, wyjaśniamy w poradniku [podwyżka czynszu](/poradniki/podwyzka-czynszu/).
 
 ![Podpisanie umowy najmu mieszkania i przekazanie kluczy](../../assets/poradniki/ryczalt-od-najmu/umowa.jpg)
 
