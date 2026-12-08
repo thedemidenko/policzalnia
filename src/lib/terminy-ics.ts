@@ -1,6 +1,6 @@
 // Plik kalendarza (RFC 5545): zdarzenia całodniowe z przypomnieniem dwa dni wcześniej. Używane w buildzie i w przeglądarce.
 export interface Zdarzenie { id: string; data: string; tytul: string; opis: string; href?: string }
-const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 const zwykly = (iso: string) => iso.replace(/-/g, '');
 /** linia do 75 bajtów – polskie litery liczą się podwójnie */
 function zawin(l: string): string {

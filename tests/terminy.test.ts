@@ -31,3 +31,12 @@ describe('terminarz 2027', () => {
     expect(s).toContain('DTSTART;VALUE=DATE:20270222');
   });
 });
+
+import { ics as icsPlik } from '../src/lib/terminy-ics';
+describe('plik .ics – escapowanie', () => {
+  it('średnik, przecinek i backslash są escapowane (RFC 5545)', () => {
+    const t = icsPlik('Test', [{ id: 'x', data: '2027-01-20', tytul: 'A; B, C', opis: 'D\\E' }]);
+    expect(t).toContain('SUMMARY:A\\; B\\, C');
+    expect(t).toContain('DESCRIPTION:D\\\\E');
+  });
+});
