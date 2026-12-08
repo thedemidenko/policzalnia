@@ -14,8 +14,9 @@ const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lip
   </div>
   <div class="pole-para" data-tryb="rentownosc">
     <div class="pole">
-      <label for="nj-kz">Koszty zakupu (PCC, notariusz, prowizja)</label>
+      <label for="nj-kz">Koszty zakupu</label>
       <div class="kwota" data-jedn="% ceny"><input id="nj-kz" name="kz" type="text" inputmode="decimal" value="4" /></div>
+      <small>PCC, notariusz, prowizja</small>
     </div>
     <div class="pole">
       <label for="nj-remont">Remont i wyposażenie</label>
@@ -41,12 +42,14 @@ const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lip
   </div>
   <div class="pole-para" data-tryb="rentownosc">
     <div class="pole">
-      <label for="nj-pusto">Miesiące bez najemcy w roku</label>
+      <label for="nj-pusto">Bez najemcy</label>
       <div class="kwota" data-jedn="mies."><input id="nj-pusto" name="pusto" type="text" inputmode="decimal" value="1" /></div>
+      <small>miesięcy w roku</small>
     </div>
     <div class="pole">
-      <label for="nj-koszty">Twoje koszty rocznie (wspólnota, ubezpieczenie, podatek od nieruchomości, naprawy)</label>
+      <label for="nj-koszty">Twoje koszty rocznie</label>
       <div class="kwota" data-jedn="zł"><input id="nj-koszty" name="koszty" type="text" inputmode="decimal" value="4000" /></div>
+      <small>wspólnota, ubezpieczenie, podatek od nieruchomości, naprawy</small>
     </div>
   </div>
 

@@ -117,8 +117,12 @@ mark, .zakresl {
 .kalkulator textarea { width: 100%; font: 500 .95rem/1.5 var(--mono); color: var(--tusz); padding: 12px 14px; border: 1.5px solid var(--tusz); border-radius: 10px; background: var(--papier); resize: vertical; }
 .kalkulator .wplata-wiersz { border: 1.5px dashed var(--linia, #c9c2b3); border-radius: 12px; padding: 10px 14px 14px; margin: 0; display: grid; gap: 12px; min-width: 0; }
 .kalkulator .wplata-wiersz legend { font-weight: 650; padding: 0 6px; }
-.pole-para { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 380px) { .pole-para { grid-template-columns: 1fr; } }
+.pole-para { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 0; }
+/* etykieta, pole i dopisek w osobnych wierszach wspólnych dla pary – pola stoją równo, nawet gdy jedna etykieta ma dwie linie */
+.pole-para > * { grid-row: span 3; }
+.pole-para > .pole { display: grid; grid-template-rows: subgrid; align-content: start; }
+.pole-para > .pole > label, .pole-para > .pole > .nazwa { align-self: end; }
+@media (max-width: 380px) { .pole-para { grid-template-columns: 1fr; } .pole-para > * + * { margin-top: 12px; } }
 .przelacznik { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; cursor: pointer; }
 .przelacznik[hidden] { display: none; }
 .przelacznik input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--dlugopis); flex: none; }

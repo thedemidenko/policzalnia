@@ -21,12 +21,14 @@
       <select id="tx-rok" name="rok"><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select>
     </div>
     <div class="pole" data-rodzaj="papiery">
-      <label for="tx-strata">Strata z lat ubiegłych odliczana w tym roku</label>
+      <label for="tx-strata">Odliczana strata</label>
       <div class="kwota" data-jedn="zł"><input id="tx-strata" name="strata" type="text" inputmode="decimal" value="0" /></div>
+      <small>z lat ubiegłych, w tym roku</small>
     </div>
     <div class="pole" data-rodzaj="krypto">
-      <label for="tx-nadw">Nadwyżka kosztów z poprzedniego roku</label>
+      <label for="tx-nadw">Nadwyżka kosztów</label>
       <div class="kwota" data-jedn="zł"><input id="tx-nadw" name="nadw" type="text" inputmode="decimal" value="0" /></div>
+      <small>z PIT-38 za poprzedni rok</small>
     </div>
   </div>
 </form>
