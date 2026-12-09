@@ -69,11 +69,12 @@ const schema = graf(
   <header class="kalk-glowa" data-sekcja={d.sekcja}>
     <a class="kg-dzial" href={`/${d.sekcja}/`}>{dzial?.data.title}</a>
     <h1>{d.title}</h1>
-    <p class="lead">{d.lead}</p>
+    <p class="lead kg-lead" id="kg-lead">{d.lead}</p>
+    <button type="button" class="kg-wiecej" aria-controls="kg-lead" aria-expanded="false" hidden>więcej</button>
     <ul class="kg-chipy" aria-label="O kalkulatorze">
       <li>Aktualizacja: <time datetime={d.updated.toISOString().slice(0, 10)}>{dataPl}</time></li>
       {d.zrodla.length > 0 && <li><a href="#zrodla">Podstawa prawna: {d.zrodla.length} {d.zrodla.length === 1 ? 'źródło' : d.zrodla.length < 5 ? 'źródła' : 'źródeł'}</a></li>}
-      <li>Bez konta, liczy w przeglądarce</li>
+      <li class="kg-bez-konta">Bez konta, liczy w przeglądarce</li>
     </ul>
   </header>
   <Kalkulator klucz={d.kalkulator} />
@@ -105,4 +106,13 @@ const schema = graf(
 <script>
   import { spisTresci } from '../../lib/strona-klient';
   spisTresci();
+</script>
+<script>
+  // Na telefonie wstęp kalkulatora jest skrócony do 3 linii, żeby formularz był wyżej; „więcej” rozwija całość.
+  const lead = document.getElementById('kg-lead');
+  const btn = document.querySelector<HTMLButtonElement>('.kg-wiecej');
+  if (lead && btn && lead.scrollHeight > lead.clientHeight + 2) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => { lead.classList.add('rozwiniety'); btn.hidden = true; btn.setAttribute('aria-expanded', 'true'); });
+  }
 </script>

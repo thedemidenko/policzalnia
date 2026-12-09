@@ -156,6 +156,20 @@ const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)
         if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); otworz(); }
         else if (e.key === '/' && !pole) { e.preventDefault(); const hero = document.getElementById('gl-szukaj'); hero ? hero.focus() : otworz(); }
       });
+      // Szerokie tabele na telefonie: wyblaknięcie przy prawej krawędzi i podpis „przesuń →”, dopóki jest co przewijać.
+      const sprawdzTabele = (w: HTMLElement) => {
+        const da = w.scrollWidth - w.clientWidth > 4;
+        const koniec = w.scrollLeft + w.clientWidth >= w.scrollWidth - 4;
+        w.classList.toggle('przewin', da && !koniec);
+        let h = w.previousElementSibling as HTMLElement | null;
+        if (da && !h?.classList.contains('przewin-hint')) { h = Object.assign(document.createElement('p'), { className: 'przewin-hint', textContent: 'Przesuń tabelę →' }); h.setAttribute('aria-hidden', 'true'); w.before(h); }
+        if (h?.classList.contains('przewin-hint')) h.hidden = !da || w.scrollLeft > 0;
+      };
+      const ro = new ResizeObserver((wpisy) => wpisy.forEach((x) => sprawdzTabele((x.target as HTMLElement).closest('.tabela-przewijana, .tabela-tresc') as HTMLElement)));
+      document.querySelectorAll<HTMLElement>('.tabela-przewijana, .tabela-tresc').forEach((w) => {
+        w.addEventListener('scroll', () => sprawdzTabele(w), { passive: true });
+        ro.observe(w); const tab = w.querySelector('table'); if (tab) ro.observe(tab);
+      });
       if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('.szukaj-przycisk kbd').forEach((k) => (k.textContent = 'Ctrl K'));
     </script>
     <script is:inline>document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-ck-open]')){e.preventDefault();var g=window.googlefc=window.googlefc||{};g.callbackQueue=g.callbackQueue||[];g.callbackQueue.push(function(){googlefc.showRevocationMessage()});}});</script>

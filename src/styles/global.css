@@ -690,3 +690,8 @@ mark, .zakresl {
 .temat-lista b { font-size: .98rem; line-height: 1.35; }
 .temat-lista a:hover b { color: var(--kolor-dzialu); }
 .temat-lista small { color: var(--olowek); font-size: .84rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Szerokie tabele: podpowiedź przewijania (skrypt w Base.astro) */
+.przewin { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+.przewin-hint { margin: 0 0 6px; text-align: right; font: 600 .75rem var(--mono); color: var(--olowek); }
+.przewin-hint[hidden] { display: none; }
+@media print { .przewin-hint { display: none !important; } .przewin { -webkit-mask-image: none; mask-image: none; } }
