@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { KWOTY_STRON, adresKwoty } from '../lib/wynagrodzenie';
 import { KWOTY_NETTO, adresNetto } from '../lib/netto-brutto';
+import { TEMATY, urlTematu } from '../data/tematy';
 
 const SITE = 'https://policzalnia.pl';
 const iso = (d?: Date) => (d ? `<lastmod>${d.toISOString().slice(0, 10)}</lastmod>` : '');
@@ -23,6 +24,7 @@ export async function GET() {
     ...KWOTY_STRON.map((k) => [adresKwoty(k), kalk.find((e) => e.data.slug === 'kalkulator-wynagrodzen')?.data.updated]),
     ...KWOTY_NETTO.map((k) => [adresNetto(k), kalk.find((e) => e.data.slug === 'kalkulator-wynagrodzen')?.data.updated]),
     ['/poradniki/', max(datyPor)],
+    ...TEMATY.map((t) => [urlTematu(t), max(por.filter((p) => t.poradniki.includes(p.data.slug)).map((p) => p.data.updated ?? p.data.date))]),
     ...por.map((p) => [`/poradniki/${p.data.slug}/`, p.data.updated ?? p.data.date]),
     ['/wskazniki/', max(wsk.map((w) => w.data.updated))],
     ...wsk.map((w) => [`/wskazniki/${w.data.slug}/`, w.data.updated]),

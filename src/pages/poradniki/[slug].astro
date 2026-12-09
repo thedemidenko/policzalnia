@@ -11,6 +11,7 @@ import '../../styles/strona.css';
 import KartaPoradnika from '../../components/KartaPoradnika.astro';
 import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
 import { DZIALY, czasCzytania } from '../../lib/poradniki';
+import { tematPoradnika, urlTematu } from '../../data/tematy';
 
 export async function getStaticPaths() {
   const items = await getCollection('poradniki', (p) => !p.data.draft);
@@ -20,7 +21,8 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content, headings } = await render(entry);
 const url = `/poradniki/${d.slug}/`;
-const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Poradniki', url: '/poradniki/' }, { nazwa: d.title, url }];
+const temat = tematPoradnika(d.slug);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Poradniki', url: '/poradniki/' }, ...(temat ? [{ nazwa: temat.nazwa, url: urlTematu(temat) }] : []), { nazwa: d.title, url }];
 const autor = await getEntry(d.autor);
 const wszystkieKalk = await getCollection('kalkulatory', (e) => !e.data.draft);
 const kalk = d.kalkulatory.map((s) => wszystkieKalk.find((e) => e.data.slug === s)).filter((e) => !!e);
@@ -30,9 +32,10 @@ const minuty = czasCzytania(entry.body);
 const zmiana = d.updated ?? d.date;
 const dataPl = (x: Date) => x.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const spis = headings.filter((h) => h.depth === 2);
-// czytaj też: wskazane ręcznie, potem najnowsze z tego samego działu
+// czytaj też: wskazane ręcznie, potem z tego samego tematu (w kolejności tematu), potem najnowsze z tego samego działu
 const inne = (await getCollection('poradniki', (p) => !p.data.draft && p.data.slug !== d.slug)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
-const czytaj = [...d.czytaj_tez.map((s) => inne.find((p) => p.data.slug === s)).filter((p) => !!p), ...inne.filter((p) => p.data.sekcja === d.sekcja && !d.czytaj_tez.includes(p.data.slug))].slice(0, 3);
+const zTematu = (temat?.poradniki ?? []).map((s) => inne.find((p) => p.data.slug === s)).filter((p) => !!p);
+const czytaj = [...new Set([...d.czytaj_tez.map((s) => inne.find((p) => p.data.slug === s)).filter((p) => !!p), ...zTematu, ...inne.filter((p) => p.data.sekcja === d.sekcja)])].slice(0, 3);
 const wzory = await getCollection('wzory', (w) => !w.data.draft && (w.data.poradniki.includes(d.slug) || w.data.kalkulatory.some((k) => d.kalkulatory.includes(k))));
 const narzedzia: Karta[] = [
   ...kalk.slice(0, 3).map((e): Karta => ({ typ: 'Kalkulator', tytul: e.data.nazwa_krotka ?? e.data.title, opis: e.data.lead, href: href(e), sekcja: e.data.sekcja })),
@@ -56,7 +59,7 @@ const schema = graf(
   <div class="postep" aria-hidden="true" data-sekcja={d.sekcja}><span></span></div>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}>
-    <a class="pm-dzial" href={`/${d.sekcja}/`}>{DZIALY[d.sekcja]}</a>
+    {temat ? <a class="pm-dzial" href={urlTematu(temat)}>{temat.nazwa}</a> : <a class="pm-dzial" href={`/${d.sekcja}/`}>{DZIALY[d.sekcja]}</a>}
     <span>Poradnik · {minuty} min czytania · aktualizacja <time datetime={zmiana.toISOString().slice(0, 10)}>{dataPl(zmiana)}</time></span>
   </div>
   <h1>{d.title}</h1>
@@ -102,7 +105,7 @@ const schema = graf(
   <Faq faq={d.faq} />
   <CoDalej tytul="Policz to sam" podtytul="Kalkulatory i wzory pism do tego tematu." karty={narzedzia} />
   {czytaj.length > 0 && (
-    <section class="powiazane"><h2>Czytaj też</h2><ul class="karty-poradnikow male">{czytaj.map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={DZIALY[p.data.sekcja]} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}</ul></section>
+    <section class="powiazane"><h2>Czytaj też</h2><ul class="karty-poradnikow male">{czytaj.map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={tematPoradnika(p.data.slug)?.nazwa ?? DZIALY[p.data.sekcja]} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}</ul></section>
   )}
   <Autor autor={d.autor} updated={zmiana} zrodla={d.zrodla} />
 

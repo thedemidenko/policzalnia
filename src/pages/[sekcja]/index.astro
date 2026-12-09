@@ -4,6 +4,8 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import KartaPoradnika from '../../components/KartaPoradnika.astro';
+import TematyNav from '../../components/TematyNav.astro';
+import { tematPoradnika } from '../../data/tematy';
 import { DZIALY, czasCzytania } from '../../lib/poradniki';
 import { GRUPY, NAZWY_KATALOG, TOP_DZIALU } from '../../data/glowna';
 import '../../styles/dzial.css';
@@ -88,11 +90,9 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
 
       {poradniki.length > 0 && (
         <section class="hub-sekcja" aria-labelledby="h-por" data-dodatkowe>
-          <div class="hub-naglowek"><h2 class="hub-h2" id="h-por">Poradniki z działu</h2><a href="/poradniki/">Wszystkie poradniki →</a></div>
-          <ul class="karty-poradnikow male">{poradniki.slice(0, 4).map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={DZIALY[p.data.sekcja]} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}</ul>
-          {poradniki.length > 4 && (
-            <ul class="hub-por-lista">{poradniki.slice(4, 16).map((p) => <li><a href={`/poradniki/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul>
-          )}
+          <div class="hub-naglowek"><h2 class="hub-h2" id="h-por">Najnowsze poradniki z działu</h2><a href="/poradniki/">Wszystkie poradniki →</a></div>
+          <ul class="karty-poradnikow male">{poradniki.slice(0, 4).map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={tematPoradnika(p.data.slug)?.nazwa ?? DZIALY[p.data.sekcja]} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}</ul>
+          <TematyNav sekcja={d.slug} tytul="Poradniki według tematów" klasa="w-dziale" />
         </section>
       )}
 

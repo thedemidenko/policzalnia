@@ -3,38 +3,47 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import KartaPoradnika from '../../components/KartaPoradnika.astro';
-import { breadcrumbs, graf } from '../../lib/schema';
-import { DZIALY, czasCzytania } from '../../lib/poradniki';
+import TematyNav from '../../components/TematyNav.astro';
+import { abs, breadcrumbs, graf } from '../../lib/schema';
+import { czasCzytania } from '../../lib/poradniki';
+import { TEMATY, tematPoradnika, urlTematu } from '../../data/tematy';
 const lista = (await getCollection('poradniki', (p) => !p.data.draft)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
 const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Poradniki', url: '/poradniki/' }];
-const dzialy = Object.entries(DZIALY).filter(([k]) => lista.some((p) => p.data.sekcja === k));
-const karta = (p: (typeof lista)[number], duza = false) => ({ href: `/poradniki/${p.data.slug}/`, tytul: p.data.title, lead: p.data.lead, sekcja: p.data.sekcja, dzial: DZIALY[p.data.sekcja], minuty: czasCzytania(p.body), data: p.data.updated ?? p.data.date, duza, okladka: p.data.okladka });
-const [pierwszy, ...reszta] = lista;
+const wgSlug = new Map(lista.map((p) => [p.data.slug, p]));
+// najnowsze = ostatnio opublikowane (nie aktualizowane), żeby nie migały te same odświeżane teksty
+const najnowsze = [...lista].sort((a, b) => +b.data.date - +a.data.date).slice(0, 5);
+const karta = (p: (typeof lista)[number], duza = false) => ({ href: `/poradniki/${p.data.slug}/`, tytul: p.data.title, lead: p.data.lead, sekcja: p.data.sekcja, dzial: tematPoradnika(p.data.slug)?.nazwa ?? 'Poradnik', minuty: czasCzytania(p.body), data: p.data.updated ?? p.data.date, duza, okladka: p.data.okladka });
+const grupy = TEMATY.map((t) => ({ t, lista: t.poradniki.map((s) => wgSlug.get(s)).filter((p) => !!p) })).filter((g) => g.lista.length);
+const schema = graf(breadcrumbs(sciezka), {
+  '@type': 'CollectionPage', name: 'Poradniki', url: abs('/poradniki/'), inLanguage: 'pl-PL',
+  hasPart: TEMATY.map((t) => ({ '@type': 'CollectionPage', name: t.nazwa, url: abs(urlTematu(t)) })),
+});
 ---
-<Base title="Poradniki - stawki, wyliczenia i porównania | Policzalnia" description="Poradniki o pensji, podatkach, ZUS, kredytach i oszczędzaniu – aktualne stawki, przykłady krok po kroku i porównania. Każdy z kalkulatorem do własnych wyliczeń." schema={graf(breadcrumbs(sciezka))}>
+<Base title="Poradniki - stawki, wyliczenia i porównania | Policzalnia" description="Poradniki o pensji, podatkach, ZUS, kredytach i oszczędzaniu – aktualne stawki, przykłady krok po kroku i porównania. Każdy z kalkulatorem do własnych wyliczeń." schema={schema}>
   <Okruszki sciezka={sciezka} />
   <h1>Poradniki</h1>
-  <p class="lead">Aktualne stawki, przykłady krok po kroku i porównania – a przy każdym poradniku kalkulator, w którym policzysz to na swoich liczbach.</p>
+  <p class="lead">Aktualne stawki, przykłady krok po kroku i porównania – a przy każdym poradniku kalkulator, w którym policzysz to na swoich liczbach. {lista.length} poradników w {grupy.length} tematach.</p>
   {lista.length === 0 ? <p class="wkrotce">Pierwsze poradniki już wkrótce.</p> : (
     <>
-      {dzialy.length > 1 && (
-        <div class="filtry-poradnikow" role="group" aria-label="Filtruj według działu">
-          <button type="button" class="aktywny" data-filtr="">Wszystkie</button>
-          {dzialy.map(([k, n]) => <button type="button" data-filtr={k} data-sekcja={k}>{n}</button>)}
-        </div>
-      )}
-      <ul class="karty-poradnikow">
-        <KartaPoradnika {...karta(pierwszy, true)} />
-        {reszta.map((p) => <KartaPoradnika {...karta(p)} />)}
-      </ul>
+      <TematyNav tytul="Wybierz temat" klasa="na-gorze" />
+
+      <section class="por-temat" aria-labelledby="h-nowe">
+        <div class="por-temat-naglowek" data-sekcja="poradniki"><h2 id="h-nowe">Najnowsze poradniki</h2></div>
+        <ul class="karty-poradnikow">
+          <KartaPoradnika {...karta(najnowsze[0], true)} />
+          {najnowsze.slice(1).map((p) => <KartaPoradnika {...karta(p)} />)}
+        </ul>
+      </section>
+
+      {grupy.map(({ t, lista: l }) => (
+        <section class="por-temat" id={t.slug} aria-labelledby={`h-${t.slug}`} data-sekcja={t.sekcja}>
+          <div class="por-temat-naglowek">
+            <h2 id={`h-${t.slug}`}><a href={urlTematu(t)}>{t.nazwa}</a></h2>
+            <a href={urlTematu(t)}>Cały temat ({l.length}) →</a>
+          </div>
+          <ul class="por-temat-lista">{l.map((p) => <li><a href={`/poradniki/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul>
+        </section>
+      ))}
     </>
   )}
 </Base>
-<script>
-  const przyciski = document.querySelectorAll<HTMLButtonElement>('[data-filtr]');
-  przyciski.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.filtr;
-    przyciski.forEach((x) => x.classList.toggle('aktywny', x === b));
-    document.querySelectorAll<HTMLElement>('.karta-poradnika').forEach((k) => (k.hidden = !!f && k.dataset.sekcja !== f));
-  }));
-</script>

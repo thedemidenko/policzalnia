@@ -1,0 +1,77 @@
+---
+// Strona tematu poradników (/poradniki/temat/<slug>/): wszystkie poradniki tematu, kalkulatory i wzory pism z nimi związane.
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Okruszki from '../../../components/Okruszki.astro';
+import KartaPoradnika from '../../../components/KartaPoradnika.astro';
+import TematyNav from '../../../components/TematyNav.astro';
+import { abs, breadcrumbs, graf } from '../../../lib/schema';
+import { DZIALY, czasCzytania } from '../../../lib/poradniki';
+import { TEMATY, urlTematu, type Temat } from '../../../data/tematy';
+import '../../../styles/dzial.css';
+
+export function getStaticPaths() {
+  return TEMATY.map((t) => ({ params: { temat: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Temat };
+const url = urlTematu(t);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Poradniki', url: '/poradniki/' }, { nazwa: t.nazwa, url }];
+const wszystkie = await getCollection('poradniki', (p) => !p.data.draft);
+const lista = t.poradniki.map((s) => wszystkie.find((p) => p.data.slug === s)).filter((p) => !!p);
+
+// Kalkulatory: z poradników tematu, częściej wskazywane wyżej (pierwszy kalkulator poradnika liczy się podwójnie).
+const punkty = new Map<string, number>();
+for (const p of lista) p.data.kalkulatory.forEach((k, i) => punkty.set(k, (punkty.get(k) ?? 0) + (i === 0 ? 2 : 1)));
+const kalkAll = await getCollection('kalkulatory', (e) => !e.data.draft);
+const kalk = [...punkty.entries()].sort((a, b) => b[1] - a[1]).map(([s]) => kalkAll.find((e) => e.data.slug === s)).filter((e) => !!e).slice(0, 8);
+const slugiPor = new Set(t.poradniki);
+const wzory = await getCollection('wzory', (w) => !w.data.draft && w.data.poradniki.some((p) => slugiPor.has(p)));
+
+const schema = graf(breadcrumbs(sciezka), {
+  '@type': 'CollectionPage', name: t.nazwa, description: t.meta_description, url: abs(url), inLanguage: 'pl-PL',
+  mainEntity: { '@type': 'ItemList', itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/poradniki/${p.data.slug}/`), name: p.data.title })) },
+});
+---
+<Base title={t.meta_title} description={t.meta_description} schema={schema}>
+  <Okruszki sciezka={sciezka} />
+  <div class="hub temat" data-sekcja={t.sekcja}>
+    <header class="hub-gora">
+      <div>
+        <h1>{t.nazwa}</h1>
+        <p class="lead">{t.lead}</p>
+        <ul class="hub-liczby">
+          <li><b>{lista.length}</b> {lista.length < 5 ? 'poradniki' : 'poradników'}</li>
+          {kalk.length > 0 && <li><b>{kalk.length}</b> {kalk.length < 5 ? 'kalkulatory' : 'kalkulatorów'}</li>}
+          {wzory.length > 0 && <li><b>{wzory.length}</b> {wzory.length === 1 ? 'wzór pisma' : 'wzory pism'}</li>}
+        </ul>
+      </div>
+    </header>
+
+    <ul class="karty-poradnikow">
+      {lista.slice(0, 4).map((p) => <KartaPoradnika href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} lead={p.data.lead} sekcja={p.data.sekcja} dzial={t.nazwa} minuty={czasCzytania(p.body)} data={p.data.updated ?? p.data.date} okladka={p.data.okladka} />)}
+    </ul>
+    {lista.length > 4 && (
+      <ul class="temat-lista">
+        {lista.slice(4).map((p) => <li><a href={`/poradniki/${p.data.slug}/`}><b>{p.data.title}</b><small>{p.data.lead}</small></a></li>)}
+      </ul>
+    )}
+
+    {kalk.length > 0 && (
+      <section class="hub-sekcja" aria-labelledby="h-kalk">
+        <h2 class="hub-h2" id="h-kalk">Kalkulatory do tego tematu</h2>
+        <ul class="hub-karty">
+          {kalk.map((e) => <li data-sekcja={e.data.sekcja}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><b>{e.data.nazwa_krotka ?? e.data.title}</b><small>{e.data.lead}</small><span class="hk-policz">Policz →</span></a></li>)}
+        </ul>
+      </section>
+    )}
+
+    {wzory.length > 0 && (
+      <section class="hub-sekcja" aria-labelledby="h-wz">
+        <div class="hub-naglowek"><h2 class="hub-h2" id="h-wz">Wzory pism</h2><a href="/wzory/">Wszystkie wzory →</a></div>
+        <ul class="hub-wzory">{wzory.map((w) => <li><a href={`/wzory/${w.data.slug}/`}><b>{w.data.nazwa_krotka}</b><small>{w.data.opis}</small></a></li>)}</ul>
+      </section>
+    )}
+
+    <TematyNav aktywny={t.slug} tytul="Inne tematy poradników" />
+  </div>
+</Base>
