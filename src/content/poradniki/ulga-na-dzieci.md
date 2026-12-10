@@ -133,6 +133,8 @@ Po rozwodzie lub przy separacji zasady są takie:
 - bez porozumienia przy pieczy naprzemiennej – ulga po równo,
 - w pozostałych przypadkach ulga w całości przysługuje rodzicowi, u którego dziecko mieszka.
 
+Rodzic płacący alimenty, który ma władzę rodzicielską, może więc odliczyć część ulgi, jeśli drugi rodzic się zgodzi. Jak rozliczyć same alimenty, wyjaśniamy w poradniku [alimenty w PIT](/poradniki/alimenty-w-pit/).
+
 Jeśli w jednym miesiącu władzę rodzicielską sprawowały różne osoby (np. rodzic i rodzina zastępcza), każdej przysługuje 1/30 kwoty za każdy dzień opieki.
 
 ## Kto nie skorzysta z ulgi na dzieci?

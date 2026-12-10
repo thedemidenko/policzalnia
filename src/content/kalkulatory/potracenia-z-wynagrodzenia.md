@@ -34,6 +34,7 @@ powiazane:
 poradniki:
   - placa-minimalna
   - fundusz-alimentacyjny
+  - alimenty-w-pit
   - 13-emerytura
   - 800-plus
 zrodla:

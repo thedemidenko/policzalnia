@@ -12,7 +12,7 @@ w_skrocie:
   - "Warunek: <b>bezskuteczna egzekucja</b> – przez ostatnie 2 miesiące komornik nie ściągnął pełnych alimentów. Świadczenie przysługuje do 18 lat, do 25 lat w czasie nauki, a przy znacznym stopniu niepełnosprawności bez limitu wieku."
   - "Okres: <b>1 października 2027 – 30 września 2028</b>. Wnioski online od <b>1 lipca</b>, papierowe od <b>1 sierpnia</b>; złożone do 31 sierpnia – wypłata za październik do 31 października."
 kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku]
-czytaj_tez: [800-plus, becikowe, ulga-na-dzieci]
+czytaj_tez: [alimenty-w-pit, 800-plus, ulga-na-dzieci]
 okladka: ../../assets/poradniki/fundusz-alimentacyjny/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -131,5 +131,5 @@ Oświadczenia we wniosku składa się pod **rygorem odpowiedzialności karnej**.
 - **800 plus** – 800 zł miesięcznie na każde dziecko, bez kryterium dochodowego; przy opiece naprzemiennej po 400 zł – więcej w poradniku [800 plus](/poradniki/800-plus/).
 - **Zasiłek rodzinny** – 95–135 zł miesięcznie na dziecko przy dochodzie do 674 zł netto na osobę, z dodatkami – zob. [zasiłek rodzinny](/poradniki/zasilek-rodzinny/).
 - **Rozliczenie PIT z dzieckiem** – samotny rodzic może rozliczyć się jak z małżonkiem, co obniża podatek nawet o kilka tysięcy złotych; warunki opisujemy w poradniku [samotny rodzic w PIT](/poradniki/samotny-rodzic-pit/), a kwotę policzysz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
-- **Ulga na dzieci** – 1112,04 zł rocznie na pierwsze i drugie dziecko, więcej na kolejne – szczegóły w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/).
+- **Ulga na dzieci** – 1112,04 zł rocznie na pierwsze i drugie dziecko, więcej na kolejne – szczegóły w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/). Same alimenty na dziecko są wolne od podatku – zob. [alimenty w PIT](/poradniki/alimenty-w-pit/).
 - **Becikowe** – przy narodzinach dziecka 1000 zł dla rodzin z dochodem do 1922 zł na osobę; samotny rodzic co do zasady musi mieć zasądzone alimenty – więcej w poradniku [becikowe](/poradniki/becikowe/).

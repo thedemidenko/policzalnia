@@ -3188,6 +3188,33 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // alimenty w PIT: dla kogo + kwota → zwolnione, opodatkowane, podatek (art. 21 ust. 1 pkt 127)
+  'alimenty-pit': async () => {
+    const { alimentyPit } = await import('./alimenty');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy od Twoich alimentów trzeba zapłacić podatek?</h3>
+        <label>Na kogo są alimenty?<select data-i="o"><option value="dziecko">dziecko do 25 lat lub z zasiłkiem pielęgn.</option><option value="inna-sad">inna osoba – z wyroku lub ugody sądu</option><option value="inna-dobrowolnie">inna osoba – dobrowolnie, bez sądu</option></select></label>
+        <label>Kwota miesięcznie <output data-o="k"></output><input type="range" min="100" max="5000" step="50" value="1500" data-i="k"></label>
+        <label>Liczba miesięcy w 2026 r.<input type="number" min="1" max="12" step="1" value="12" data-i="m"></label>
+        <label>Twoje inne dochody na skali w roku (po kosztach i składkach)<input type="number" min="0" step="1000" value="70000" data-i="d"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const v = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = alimentyPit({ odbiorca: v('o') as 'dziecko', miesiecznie: +v('k') || 0, miesiecy: +v('m') || 12, inneDochody: +v('d') || 0 });
+        o('k').textContent = zc(+v('k'));
+        o('lista').innerHTML = ([['Alimenty w roku', zc(w.razem)], ['Zwolnione z podatku', zc(w.zwolnione)], ['Do opodatkowania', zc(w.opodatkowane)], ['Podatek od alimentów', zc(w.podatek)]] as [string, string][])
+          .map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = !w.pit36 ? 'Alimenty są w całości wolne od podatku' : w.podatek ? `Podatek: ${zc(w.podatek)}` : 'Podatek 0 zł, ale alimenty trzeba wykazać';
+        o('opis').textContent = !w.pit36 ? 'Nie wpisujesz ich do zeznania.' : 'Opodatkowaną część wykazujesz w PIT-36 jako przychód z innych źródeł, razem z pozostałymi dochodami na skali. Wyliczenie według skali 12% i 32% za 2026 r., bez ulg.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // samotny rodzic: pensja brutto + liczba dzieci → zwrot osobno i jako samotny rodzic (art. 6 ust. 4c–4d)
   'samotny-rodzic': async () => {
     const [{ obliczWspolne }, { obliczRok }] = await Promise.all([import('./wspolne-rozliczenie'), import('./wynagrodzenie')]);

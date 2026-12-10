@@ -139,7 +139,7 @@ Dla dziecka **małoletniego** i dla dziecka z zasiłkiem pielęgnacyjnym lub ren
 3. **Małżeństwo** bez orzeczonej separacji – chyba że małżonek jest w więzieniu albo pozbawiony praw rodzicielskich.
 4. **Dziecko uczące się z dochodem ponad limit.**
 
-Samo płacenie alimentów przez drugiego rodzica albo kontakty z dzieckiem co drugi weekend **nie oznaczają** wspólnego wychowywania – tak przyjmują organy podatkowe w interpretacjach. Liczy się, kto na co dzień utrzymuje dziecko i się nim zajmuje. Przy podziale opieki „pół na pół” bezpieczniej założyć, że prawa nie ma.
+Samo płacenie alimentów przez drugiego rodzica (alimenty na dziecko są wolne od podatku – zob. [alimenty w PIT](/poradniki/alimenty-w-pit/)) albo kontakty z dzieckiem co drugi weekend **nie oznaczają** wspólnego wychowywania – tak przyjmują organy podatkowe w interpretacjach. Liczy się, kto na co dzień utrzymuje dziecko i się nim zajmuje. Przy podziale opieki „pół na pół” bezpieczniej założyć, że prawa nie ma.
 
 Nowy partner, który nie jest rodzicem ani opiekunem prawnym dziecka, nie odbiera prawa. Dopóki nie ma ślubu, wciąż wychowujesz dziecko samotnie w rozumieniu ustawy.
 
