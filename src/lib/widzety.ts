@@ -3188,6 +3188,40 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // samotny rodzic: pensja brutto + liczba dzieci → zwrot osobno i jako samotny rodzic (art. 6 ust. 4c–4d)
+  'samotny-rodzic': async () => {
+    const [{ obliczWspolne }, { obliczRok }] = await Promise.all([import('./wspolne-rozliczenie'), import('./wynagrodzenie')]);
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile zyskasz, rozliczając się jako samotny rodzic?</h3>
+        <label>Pensja brutto miesięcznie w 2026 r. <output data-o="b"></output><input type="range" min="4800" max="25000" step="100" value="${el.dataset.brutto ?? 6000}" data-i="b"></label>
+        <label>Liczba dzieci<select data-i="d"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +el.querySelector<HTMLInputElement>('[data-i="b"]')!.value, d = +el.querySelector<HTMLSelectElement>('[data-i="d"]')!.value;
+        o('b').textContent = zc(b);
+        const r = obliczRok({ rok: 2026, brutto: b, pit2: 300 });
+        const w = obliczWspolne({ rok: 2026, tryb: 'samotny', dzieci: d, a: { przychod: r.suma.brutto, koszty: r.suma.koszty, spoleczne: r.suma.spoleczne, zdrowotna: r.suma.zdrowotna, zaliczki: r.suma.zaliczka } });
+        const wynik = (s: number) => (s >= 0 ? `zwrot ${zc(s)}` : `dopłata ${zc(-s)}`);
+        o('lista').innerHTML = ([
+          ['Dochód po składkach', zc(w.osoby[0].dochod)],
+          ['Zaliczki pobrane przez pracodawcę', zc(r.suma.zaliczka)],
+          ['Podatek osobno (przed ulgą na dzieci)', zc(w.osobno.podatekPrzedUlga)],
+          ['Podatek jako samotny rodzic (przed ulgą)', zc(w.razem.podatekPrzedUlga)],
+          ['Ulga na dzieci', zc(w.ulga)],
+          ['Wynik PIT-37 osobno', wynik(w.osobno.saldo)],
+          ['Wynik PIT-37 jako samotny rodzic', wynik(w.razem.saldo)],
+        ] as [string, string][]).map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = w.oszczednosc > 0 ? `Zyskujesz ${zc(w.oszczednosc)} rocznie` : 'Przy tym dochodzie nie zyskujesz nic';
+        o('opis').textContent = `Etat przez cały 2026 r., PIT-2 złożony, skala 12% i 32%. ${w.uwagi.join(' ')} Ulgę na dzieci liczymy dla jednego rodzica – jeśli dzielisz ją z drugim rodzicem, będzie niższa.`.trim();
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // PIT-36L pole po polu: KPiR → pozycje 28–146 zeznania na podatku liniowym
   'pit-36l-pola': async () => {
     const { pit36l } = await import('./pit36l');

@@ -92,7 +92,7 @@ Zwrot przychodzi w ciągu **45 dni** od wysłania zeznania przez internet i w ci
 - **indywidualnie**,
 - **wspólnie z małżonkiem** – trzeba być w związku małżeńskim i mieć wspólność majątkową przez cały rok (albo od ślubu zawartego w 2026 r.),
 - **jako wdowa lub wdowiec** – gdy małżonek zmarł w 2026 r. albo w 2027 r. przed złożeniem zeznania (art. 6a),
-- **jako osoba samotnie wychowująca dzieci**.
+- **jako osoba samotnie wychowująca dzieci** – warunki opisujemy w poradniku [samotny rodzic w PIT](/poradniki/samotny-rodzic-pit/).
 
 Kwadraty 5 i 6 dotyczą tylko nierezydentów z Unii Europejskiej, Europejskiego Obszaru Gospodarczego i Szwajcarii, którzy mają certyfikat rezydencji (art. 29 ust. 4 ustawy o PIT).
 

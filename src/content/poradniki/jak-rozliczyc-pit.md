@@ -117,7 +117,7 @@ Zeznań, które nie są akceptowane automatycznie (np. przy firmie), nie można 
 ## Jak rozliczyć się z małżonkiem, dzieckiem i ulgami?
 
 - **Wspólne rozliczenie z małżonkiem** – opłaca się, gdy dochody są nierówne; zaznaczasz je w zeznaniu (PIT-37 albo PIT-36). Warunek: małżeństwo i wspólność majątkowa przez cały 2026 r. albo od ślubu do końca roku. Kiedy się opłaca, wyjaśniamy w poradniku [wspólne rozliczenie z małżonkiem](/poradniki/wspolne-rozliczenie-z-malzonkiem/).
-- **Samotny rodzic** – rozlicza się z dzieckiem tak jak wspólnie z małżonkiem.
+- **[Samotny rodzic](/poradniki/samotny-rodzic-pit/)** – rozlicza się z dzieckiem tak jak wspólnie z małżonkiem.
 - **Ulga na dzieci** – 1112,04 zł na 1. i 2. dziecko, 2000,04 zł na 3., 2700 zł na kolejne; niewykorzystana część wraca do wysokości składek. Szczegóły w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/).
 - **Emeryci** – jeśli ZUS wystawił PIT-40A, a nie ma ulg ani innych dochodów, nie trzeba nic składać. Najczęstsza ulga emerytów to [ulga rehabilitacyjna](/poradniki/ulga-rehabilitacyjna/). Wszystkie sytuacje emerytów opisujemy w poradniku [PIT dla emeryta](/poradniki/pit-dla-emeryta/).
 

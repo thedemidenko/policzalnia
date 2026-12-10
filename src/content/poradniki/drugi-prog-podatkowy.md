@@ -150,7 +150,7 @@ Warunki: małżeństwo przez cały rok (albo od ślubu do końca roku) i wspóln
 
 ### Czy samotny rodzic może rozliczyć się podobnie?
 
-Tak. Osoba samotnie wychowująca dziecko małoletnie, uczące się do 25. roku życia (o ile nie ma ono dochodów ponad roczny limit) albo pobierające zasiłek pielęgnacyjny lub rentę socjalną może rozliczyć się tak jak małżonkowie – podatek od połowy dochodu razy dwa. Przy dochodzie 152 322 zł daje to 10 065 zł mniej podatku.
+Tak. Osoba samotnie wychowująca dziecko małoletnie, uczące się do 25. roku życia (o ile nie ma ono dochodów ponad roczny limit) albo pobierające zasiłek pielęgnacyjny lub rentę socjalną może rozliczyć się tak jak małżonkowie – podatek od połowy dochodu razy dwa. Przy dochodzie 152 322 zł daje to 10 065 zł mniej podatku. Warunki opisujemy w poradniku [samotny rodzic w PIT](/poradniki/samotny-rodzic-pit/).
 
 ### Ile daje wpłata na IKZE?
 

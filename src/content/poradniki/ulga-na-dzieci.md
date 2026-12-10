@@ -92,7 +92,7 @@ Limit dotyczy **tylko rodziców jednego dziecka**:
 | Sytuacja rodzica | Limit dochodu w 2026 r. |
 | --- | --- |
 | w związku małżeńskim przez cały rok | 112 000 zł łącznie z małżonkiem |
-| samotnie wychowujący dziecko | 112 000 zł |
+| [samotnie wychowujący dziecko](/poradniki/samotny-rodzic-pit/) | 112 000 zł |
 | bez małżonka (w tym przez część roku), niewychowujący samotnie | 56 000 zł |
 
 Samotny rodzic, któremu drugi rodzic nie płaci zasądzonych alimentów, może dodatkowo dostać świadczenie z [funduszu alimentacyjnego](/poradniki/fundusz-alimentacyjny/) – do 1000 zł miesięcznie na dziecko, wolne od podatku.

@@ -130,6 +130,6 @@ Oświadczenia we wniosku składa się pod **rygorem odpowiedzialności karnej**.
 
 - **800 plus** – 800 zł miesięcznie na każde dziecko, bez kryterium dochodowego; przy opiece naprzemiennej po 400 zł – więcej w poradniku [800 plus](/poradniki/800-plus/).
 - **Zasiłek rodzinny** – 95–135 zł miesięcznie na dziecko przy dochodzie do 674 zł netto na osobę, z dodatkami – zob. [zasiłek rodzinny](/poradniki/zasilek-rodzinny/).
-- **Rozliczenie PIT z dzieckiem** – samotny rodzic może rozliczyć się jak z małżonkiem, co przy wyższych dochodach obniża podatek; policzysz to w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
+- **Rozliczenie PIT z dzieckiem** – samotny rodzic może rozliczyć się jak z małżonkiem, co obniża podatek nawet o kilka tysięcy złotych; warunki opisujemy w poradniku [samotny rodzic w PIT](/poradniki/samotny-rodzic-pit/), a kwotę policzysz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/).
 - **Ulga na dzieci** – 1112,04 zł rocznie na pierwsze i drugie dziecko, więcej na kolejne – szczegóły w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/).
 - **Becikowe** – przy narodzinach dziecka 1000 zł dla rodzin z dochodem do 1922 zł na osobę; samotny rodzic co do zasady musi mieć zasądzone alimenty – więcej w poradniku [becikowe](/poradniki/becikowe/).
