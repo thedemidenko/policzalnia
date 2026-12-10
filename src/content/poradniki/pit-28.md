@@ -12,7 +12,7 @@ w_skrocie:
   - "Przy kilku stawkach odliczenia dzieli się <b>proporcjonalnie</b> do przychodów."
   - "Nie ma kwoty wolnej, ulgi na dzieci ani wspólnego rozliczenia. Są m.in. <b>IKZE, darowizny i termomodernizacja</b>."
 kalkulatory: [ryczalt, skladka-zdrowotna, odsetki-podatkowe]
-czytaj_tez: [ryczalt-czy-liniowy, ryczalt-od-najmu, pit-36]
+czytaj_tez: [ryczalt-czy-liniowy, ryczalt-od-najmu, pit-36l]
 okladka: ../../assets/poradniki/pit-28/okladka.jpg
 zdjecia: Freepik
 faq:

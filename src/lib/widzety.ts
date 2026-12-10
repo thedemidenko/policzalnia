@@ -3188,6 +3188,46 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // PIT-36L pole po polu: KPiR → pozycje 28–146 zeznania na podatku liniowym
+  'pit-36l-pola': async () => {
+    const { pit36l } = await import('./pit36l');
+    return (el) => {
+      const zg = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const zc = (n: number) => n.toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Co wpisać w PIT-36L za 2026 rok?</h3>
+        <label>Przychód z KPiR za 2026 r.<input type="number" min="0" step="0.01" value="240000" data-i="p"></label>
+        <label>Koszty z KPiR<input type="number" min="0" step="0.01" value="40000" data-i="k"></label>
+        <label>Składki społeczne zapłacone w 2026 r.<input type="number" min="0" step="0.01" value="20000" data-i="sp"></label>
+        <label>Składka zdrowotna zapłacona w 2026 r. (poza kosztami)<input type="number" min="0" step="0.01" value="8820" data-i="zd"></label>
+        <label>Zdrowotna wpisana w koszty w ciągu roku<input type="number" min="0" step="0.01" value="0" data-i="zk"></label>
+        <label>Strata z lat ubiegłych do odliczenia<input type="number" min="0" step="0.01" value="0" data-i="st"></label>
+        <label>Odliczenia z PIT/O (IKZE, termomodernizacja)<input type="number" min="0" step="0.01" value="0" data-i="o"></label>
+        <label>Zaliczki należne za 2026 r. (suma)<input type="number" min="0" step="1" value="32300" data-i="z"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const w = pit36l({ przychod: i('p'), koszty: i('k'), spoleczne: i('sp'), zdrowotna: i('zd'), zdrowotnaWKosztach: i('zk'), strata: i('st'), pitO: i('o'), zaliczkiNalezne: i('z') });
+        const wiersze: [string, string][] = [
+          ['28 – przychód', zg(w.p28)], ['29 – koszty', zg(w.p29)],
+          [w.p31 ? '31 – strata' : '30 – dochód', zg(w.p31 || w.p30)], ['32 – należne zaliczki', zc(w.p32)],
+          ...(w.p39 ? [['39 – strata z lat ubiegłych', zg(w.p39)] as [string, string]] : []),
+          ['40 – składki społeczne', zg(w.p40)], ['41 – składka zdrowotna', zg(w.p41)],
+          ...(w.p42 ? [['42 – odliczenia z PIT/O', zg(w.p42)] as [string, string]] : []),
+          ['50 – dochód po odliczeniach', zg(w.p50)], ['73 – podstawa', zc(w.p73)], ['74 – podatek 19%', zg(w.p74)],
+          ['81 – podatek należny', zc(w.p81)],
+          [w.p145 ? '145 – podatek do zapłaty' : '146 – nadpłata', zc(w.p145 || w.p146)],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">poz. ${n}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = w.wynik > 0 ? `Zwrot: ${zc(w.wynik)}` : w.wynik < 0 ? `Dopłata do 30 kwietnia 2027 r.: ${zc(-w.wynik)}` : 'Rozliczenie na zero';
+        o('opis').textContent = `Wzór PIT-36L (21), stawka 19%, limit odliczenia zdrowotnej za 2026 r. ${zc(w.limit)} (razem z częścią wpisaną w koszty).${w.zdrowotnaPrzepada ? ` Nadwyżka ${zg(w.zdrowotnaPrzepada)} składki przepada.` : ''} Przyjęto, że wpłacone zaliczki równają się należnym. Organizacji pożytku publicznego możesz przekazać do ${zg(w.opp)} (poz. 173).`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // ulga na start: harmonogram ulga → preferencyjny ZUS → Mały ZUS Plus i oszczędność składek społecznych
   'ulga-na-start': async () => {
     const { oszczednoscUlgi } = await import('./ulga-na-start');

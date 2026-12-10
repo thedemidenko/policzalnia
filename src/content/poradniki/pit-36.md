@@ -12,7 +12,7 @@ w_skrocie:
   - "Etat i firma na skali to <b>jeden PIT-36</b>. Etat i firma na liniowym – <b>PIT-37 i PIT-36L</b>."
   - "Zeznania firmowego nie zostawiaj bez akceptacji – Twój e-PIT <b>nie zna Twoich przychodów i kosztów</b>."
 kalkulatory: [kalkulator-b2b, skladka-zdrowotna, skladki-zus]
-czytaj_tez: [ryczalt-czy-liniowy, pit-28, doplata-podatku]
+czytaj_tez: [pit-36l, ryczalt-czy-liniowy, pit-28]
 okladka: ../../assets/poradniki/pit-36/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -114,7 +114,7 @@ Stawka wynosi 19% bez względu na wysokość dochodu (art. 30c). Nie ma kwoty wo
 - darowizny na kształcenie zawodowe (do 6% dochodu),
 - wybrane ulgi dla firm i stratę z lat ubiegłych.
 
-Nie ma wspólnego rozliczenia i ulgi na dzieci. Dochodów z liniowego nie łączy się z pensją. Na 2027 r. limit składki zdrowotnej rośnie do 15 100 zł, ale w zeznaniu za 2026 r. stosuje się 14 100 zł.
+Nie ma wspólnego rozliczenia i ulgi na dzieci. Dochodów z liniowego nie łączy się z pensją. Co wpisać w każdej pozycji formularza, pokazujemy w poradniku [PIT-36L pole po polu](/poradniki/pit-36l/). Na 2027 r. limit składki zdrowotnej rośnie do 15 100 zł, ale w zeznaniu za 2026 r. stosuje się 14 100 zł.
 
 Sam podatek, bez składki zdrowotnej i ulg, wygląda tak:
 

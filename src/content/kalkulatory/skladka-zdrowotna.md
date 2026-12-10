@@ -28,6 +28,7 @@ powiazane:
   - odsetki-zus
 poradniki:
   - ryczalt-czy-liniowy
+  - pit-36l
   - zmiany-od-1-stycznia-2027
   - wakacje-skladkowe
 zrodla:

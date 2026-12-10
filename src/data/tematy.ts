@@ -83,7 +83,7 @@ export const TEMATY: Temat[] = [
     sekcja: 'firma',
     poradniki: [
       'z-etatu-na-b2b', 'ryczalt-czy-liniowy', 'dzialalnosc-nierejestrowana', 'ulga-na-start', 'wakacje-skladkowe', 'zwolnienie-z-vat',
-      'ksef-2027', 'kasa-fiskalna', 'pit-28', 'pit-36', 'zaleglosci-w-zus', 'ip-box-korekta-wstecz', 'wyplata-ze-spolki-estonski-cit',
+      'ksef-2027', 'kasa-fiskalna', 'pit-28', 'pit-36', 'pit-36l', 'zaleglosci-w-zus', 'ip-box-korekta-wstecz', 'wyplata-ze-spolki-estonski-cit',
     ],
   },
   {
