@@ -2,7 +2,7 @@
 slug: ulga-dla-rodzin-4plus
 title: Ulga dla rodzin 4+ w 2027 - zerowy PIT dla rodziców czworga dzieci. Kto może i ile zyska?
 meta_title: "Ulga dla rodzin 4+ 2027 - zerowy PIT dla rodziców | Policzalnia"
-meta_description: "Ulga dla rodzin 4+ - każdy z rodziców co najmniej czworga dzieci nie płaci PIT od 85 528 zł przychodu. Które dzieci się liczą, wyliczenia, PIT-2, PIT-DZ i ulga na dzieci."
+meta_description: "Ulga dla rodzin 4+ - każdy z rodziców czworga dzieci nie płaci PIT od 85 528 zł przychodu. Które dzieci się liczą, wyliczenia, PIT-2 i PIT-DZ."
 lead: Rodzic co najmniej czworga dzieci nie płaci podatku od 85 528 zł przychodu rocznie – z etatu, zlecenia, a nawet z firmy. Limit przysługuje każdemu z rodziców osobno, a ulga na dzieci działa dalej, więc rodzina z dwiema pensjami po 9000 zł brutto zyskuje ok. 14 400 zł rocznie. Wyjaśniamy, które dzieci się liczą, jak skorzystać z ulgi u pracodawcy i jak rozliczyć ją w zeznaniu.
 sekcja: praca
 w_skrocie:

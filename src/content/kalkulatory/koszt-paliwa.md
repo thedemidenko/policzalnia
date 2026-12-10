@@ -4,7 +4,7 @@ sekcja: oszczedzanie
 title: Kalkulator kosztów paliwa i spalania - trasa, na osobę, LPG i auto elektryczne
 nazwa_krotka: Koszt paliwa i spalanie
 meta_title: "Kalkulator kosztów paliwa i spalania 2026 | Policzalnia"
-meta_description: "Policz koszt trasy w obie strony i na osobę, dojazdy w miesiącu, średnie spalanie z tankowań, zasięg i porównaj benzynę, LPG, diesel i prąd ze zwrotem instalacji LPG."
+meta_description: "Policz koszt trasy w obie strony i na osobę, dojazdy w miesiącu, spalanie z tankowań i zasięg. Porównaj benzynę, LPG, diesel i prąd."
 kalkulator: paliwo
 lead: Wpisz długość trasy, spalanie i cenę paliwa, a kalkulator policzy koszt przejazdu – w obie strony, na osobę i miesięcznie przy codziennych dojazdach. Policzy też średnie spalanie z kilku tankowań, zasięg za określoną kwotę i roczny koszt jazdy na benzynie, LPG, dieslu i prądzie, razem z tym, po ilu kilometrach zwróci się instalacja gazowa.
 faq:

@@ -19,6 +19,8 @@ const kalk = await getCollection('kalkulatory', (e) => !e.data.draft);
 const kalkMapa = new Map(kalk.map((e) => [`${e.data.sekcja}/${e.data.slug}`, NAZWY_MENU[e.data.slug] ?? e.data.nazwa_krotka ?? e.data.title]));
 const ileWDziale = (s: string) => kalk.filter((e) => e.data.sekcja === s).length;
 const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)).length;
+import fontNaglowkow from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import fontNaglowkowExt from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2?url';
 ---
 <!doctype html>
 <html lang="pl">
@@ -30,6 +32,9 @@ const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {/* font nagłówków (H1 to zwykle LCP) – pobierany od razu, nie dopiero po CSS; latin-ext = polskie znaki */}
+    <link rel="preload" as="font" type="font/woff2" href={fontNaglowkow} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontNaglowkowExt} crossorigin />
     {(site.noindex || noindex) && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={artykul ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />

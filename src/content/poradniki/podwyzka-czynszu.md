@@ -2,7 +2,7 @@
 slug: podwyzka-czynszu
 title: Podwyżka czynszu najmu - o ile, jak często i z jakim wyprzedzeniem? Wzór pisma i prawa lokatora
 meta_title: "Podwyżka czynszu najmu - o ile i jak często? | Policzalnia"
-meta_description: "Podwyżka czynszu za mieszkanie - wypowiedzenie na piśmie z 3-miesięcznym wyprzedzeniem, nie częściej niż co 6 miesięcy, o inflację GUS. Wzór pisma i prawa lokatora."
+meta_description: "Podwyżka czynszu za mieszkanie - wypowiedzenie na piśmie 3 miesiące wcześniej, nie częściej niż co 6 miesięcy, o inflację GUS. Wzór pisma i prawa lokatora."
 lead: Właściciel mieszkania może podnieść czynsz, ale nie dowolnie. Musi wypowiedzieć dotychczasową kwotę na piśmie z 3-miesięcznym wyprzedzeniem, nie częściej niż co pół roku, a podwyżkę o inflację uważa się z góry za uzasadnioną. Wyjaśniamy, o ile można podnieść czynsz, jak napisać wypowiedzenie, co może zrobić lokator i czym różni się najem okazjonalny.
 sekcja: kredyty
 w_skrocie:

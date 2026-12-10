@@ -183,7 +183,7 @@ Darowizny wykazuje się w załączniku **PIT/O**:
 2. W **części D** podaj każdego obdarowanego: pełną nazwę, numer KRS albo NIP i kwotę darowizny.
 3. Suma odliczeń przechodzi do zeznania – PIT-37, PIT-36 albo PIT-28.
 
-Urząd nie dostaje informacji o darowiznach od organizacji, więc w usłudze Twój e-PIT trzeba je dopisać samodzielnie. Przy [wspólnym rozliczeniu z małżonkiem](/praca/wspolne-rozliczenie/) każdy wykazuje swoje darowizny w swojej kolumnie, a limit 6% liczy się od jego własnego dochodu.
+Urząd nie dostaje informacji o darowiznach od organizacji, więc w usłudze Twój e-PIT trzeba je dopisać samodzielnie. Przy [wspólnym rozliczeniu z małżonkiem](/firma/wspolne-rozliczenie/) każdy wykazuje swoje darowizny w swojej kolumnie, a limit 6% liczy się od jego własnego dochodu.
 
 Przedsiębiorcy na ryczałcie mogą też odliczać darowizny w trakcie roku, przy wpłatach ryczałtu, a na skali – przy zaliczkach. Rozliczenie i tak trzeba wykazać w zeznaniu rocznym.
 
