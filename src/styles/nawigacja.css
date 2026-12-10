@@ -100,8 +100,8 @@ dialog::backdrop { background: rgba(23, 25, 43, .45); backdrop-filter: blur(3px)
 .szuflada-dzial::before { content: ""; width: 12px; height: 12px; border-radius: 3px; rotate: 45deg; background: var(--kolor-dzialu); margin-right: 10px; }
 .szuflada-dzial small { margin-left: auto; font: 600 .75rem var(--mono); color: var(--olowek); }
 .szuflada ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.szuflada li a { display: block; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--linia); background: var(--kartka); color: var(--tusz); text-decoration: none; font-size: .88rem; font-weight: 550; }
-.szuflada-reszta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 16px; border-top: 1.5px solid var(--linia); }
+.szuflada li a { display: block; padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--linia); background: var(--kartka); color: var(--tusz); text-decoration: none; font-size: .88rem; font-weight: 550; }
+.szuflada-reszta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 16px; border-top: 1.5px solid var(--linia); }
 .szuflada-reszta a { padding: 12px; border-radius: 12px; border: 1.5px solid var(--tusz); background: var(--kartka); color: var(--tusz); text-decoration: none; font-weight: 650; text-align: center; }
 
 /* ===== Stopka ===== */
@@ -124,3 +124,12 @@ footer a:hover { opacity: 1; color: var(--zakreslacz); }
   footer { background: #0e1613; color: var(--tusz); }
   footer a, footer .logo, footer .logo:hover { color: var(--tusz); }
 }
+
+/* szuflada: szukaj, bieżąca strona, informacje */
+.szuflada-szukaj { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 6px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--tusz); background: var(--kartka); color: var(--olowek); font: 550 .95rem var(--font); cursor: pointer; text-align: left; box-shadow: 3px 3px 0 var(--tusz); }
+.szuflada-dzial small { font-weight: 600; }
+.szuflada-dzial[aria-current] { text-decoration: underline; text-decoration-color: var(--kolor-dzialu); text-underline-offset: 4px; }
+.szuflada li a[aria-current] { background: var(--tusz); border-color: var(--tusz); color: var(--papier); }
+.szuflada-reszta a { padding: 12px 6px; font-size: .9rem; }
+.szuflada-info { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; padding-top: 14px; border-top: 1.5px solid var(--linia); }
+.szuflada-info a { color: var(--olowek); font-size: .88rem; }
