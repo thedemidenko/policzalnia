@@ -695,3 +695,10 @@ mark, .zakresl {
 .przewin-hint { margin: 0 0 6px; text-align: right; font: 600 .75rem var(--mono); color: var(--olowek); }
 .przewin-hint[hidden] { display: none; }
 @media print { .przewin-hint { display: none !important; } .przewin { -webkit-mask-image: none; mask-image: none; } }
+.wyniki-404 { padding: 0; border: 1.5px solid var(--tusz); border-radius: var(--r); background: var(--kartka); }
+/* B2B: porównanie etat/B2B mieści się na telefonie bez przewijania (długie wartości się zawijają) */
+.tabela-b2b { width: 100%; table-layout: fixed; }
+.tabela-b2b th, .tabela-b2b td { white-space: normal !important; overflow-wrap: break-word; hyphens: auto; vertical-align: top; }
+@media (max-width: 480px) { .tabela-b2b { font-size: .8rem; } .tabela-b2b th, .tabela-b2b td { padding: 7px 6px; } }
+.tabela-b2b th:first-child, .tabela-b2b td:first-child { width: 32%; }
+.tabela-b2b thead th:not(:first-child) { text-align: right; }

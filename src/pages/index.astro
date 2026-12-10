@@ -7,7 +7,7 @@ import { DZIALY, czasCzytania } from '../lib/poradniki';
 import { podstaw } from '../lib/wskazniki';
 import { obliczRok, placaMinimalna } from '../lib/wynagrodzenie';
 import { ROK, dzien, terminy } from '../lib/terminy';
-import { NARZEDZIA, NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE } from '../data/glowna';
+import { NARZEDZIA, NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE, TOP_DZIALU } from '../data/glowna';
 import site from '../site.json';
 import '../styles/glowna.css';
 
@@ -157,6 +157,10 @@ const schema = {
     <div class="gl-katalog">
       {dzialy.map((d) => {
         const lista = kalk.filter((e) => e.data.sekcja === d.data.slug).map((e) => ({ e, n: NAZWY_KATALOG[e.data.slug] ?? nazwa(e) })).sort((a, b) => a.n.localeCompare(b.n, 'pl'));
+        // najpierw najczęściej używane (TOP_DZIALU), potem reszta alfabetycznie – na telefonie lista jest zwinięta do 10
+        const top = TOP_DZIALU[d.data.slug] ?? [];
+        const poz = (s: string) => { const i = top.indexOf(s); return i < 0 ? 99 : i; };
+        lista.sort((a, b) => poz(a.e.data.slug) - poz(b.e.data.slug));
         return (
           <section class="gk-dzial" data-sekcja={d.data.slug}>
             <h3><a href={`/${d.data.slug}/`}>{d.data.title}</a> <small>{lista.length}</small></h3>

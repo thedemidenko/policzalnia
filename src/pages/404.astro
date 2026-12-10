@@ -20,7 +20,7 @@ const popularne = ['kalkulator-wynagrodzen', 'zwolnienie-lekarskie', 'kalkulator
       <p class="lead">Adres <code id="adres-404">tej strony</code> nie istnieje albo się zmienił. Wpisz, co chcesz policzyć – znajdziemy właściwy kalkulator albo poradnik.</p>
       <div class="szukaj" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="szukaj-404" type="search" placeholder="Co policzyć? urlop, VAT, L4…" aria-label="Szukaj kalkulatora lub poradnika" autocomplete="off" />
+        <input id="szukaj-404" type="search" placeholder="Co policzyć? urlop, VAT, L4…" aria-label="Szukaj kalkulatora lub poradnika" autocomplete="off" role="combobox" aria-controls="lista-404" aria-autocomplete="list" />
       </div>
       <p class="szukaj-info" id="info-404" aria-live="polite"></p>
     </div>
@@ -40,11 +40,7 @@ const popularne = ['kalkulator-wynagrodzen', 'zwolnienie-lekarskie', 'kalkulator
 
   <section class="dzial-blok" id="wyniki-404" hidden>
     <div class="dzial-naglowek"><h2>Wyniki wyszukiwania</h2></div>
-    <ul class="fiszki">
-      {kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} opis={e.data.lead} sekcja={e.data.sekcja} />)}
-      {por.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} opis={p.data.lead} sekcja="poradniki" strzalka="Czytaj →" />)}
-    </ul>
-    <p class="brak-wynikow" id="brak-404">Nie mamy jeszcze takiego kalkulatora. <a href="/kontakt/">Napisz, czego szukasz</a> – dodamy go do listy.</p>
+    <div class="sz-lista wyniki-404" id="lista-404" role="listbox" aria-label="Wyniki wyszukiwania"></div>
   </section>
 
   <div id="podpowiedzi-404">
@@ -72,30 +68,22 @@ const popularne = ['kalkulator-wynagrodzen', 'zwolnienie-lekarskie', 'kalkulator
   </div>
 </Base>
 <script>
+  // Wyszukiwanie przez wspólny indeks /szukaj.json (ten sam co ⌘K) – strona nie niesie już listy wszystkich adresów.
+  import { podlacz } from '../lib/szukaj-klient';
   const adres = document.getElementById('adres-404');
   if (adres && location.pathname !== '/404.html') adres.textContent = decodeURIComponent(location.pathname);
   const input = document.getElementById('szukaj-404') as HTMLInputElement;
   const wyniki = document.getElementById('wyniki-404')!;
   const podpowiedzi = document.getElementById('podpowiedzi-404')!;
   const info = document.getElementById('info-404')!;
-  const brak = document.getElementById('brak-404')!;
-  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').trim();
-  const szukaj = () => {
-    const q = norm(input.value);
-    let ile = 0;
-    wyniki.querySelectorAll<HTMLElement>('[data-szukaj]').forEach((li) => {
-      const ok = !!q && q.split(/\s+/).every((t) => li.dataset.szukaj!.includes(t));
-      li.hidden = !ok;
-      if (ok) ile++;
-    });
-    wyniki.hidden = !q;
-    podpowiedzi.hidden = !!q;
-    brak.style.display = q && ile === 0 ? 'block' : 'none';
-    info.textContent = q ? (ile ? `Znaleziono: ${ile}` : '') : '';
-  };
-  input.addEventListener('input', szukaj);
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') wyniki.querySelector<HTMLAnchorElement>('[data-szukaj]:not([hidden]) a')?.click(); });
-  // fraza z adresu, np. /kalkulator-l4 → podpowiedź „kalkulator l4”
-  const zAdresu = location.pathname.split('/').filter(Boolean).pop()?.replace(/[-_]+/g, ' ').replace(/\.html?$/, '') ?? '';
-  if (zAdresu && zAdresu !== '404' && zAdresu.length < 40) { input.value = zAdresu; szukaj(); if (wyniki.querySelector('[data-szukaj]:not([hidden])') === null) { input.value = ''; szukaj(); } }
+  let zAdresuAktywne = false;
+  podlacz(input, document.getElementById('lista-404')!, { poZmianie: (q, ile) => {
+    const jest = !!q.trim();
+    if (zAdresuAktywne) { zAdresuAktywne = false; if (!ile) { input.value = ''; input.dispatchEvent(new Event('input')); return; } }
+    wyniki.hidden = !jest; podpowiedzi.hidden = jest;
+    info.textContent = jest && ile ? `Znaleziono: ${ile}` : '';
+  } });
+  // fraza z adresu, np. /kalkulator-l4 → podpowiedź „kalkulator l4” (znika, jeśli nic nie pasuje)
+  const zAdresu = location.pathname.split('/').filter(Boolean).pop()?.replace(/[-_]+/g, ' ').replace(/\.html?$/, '').replace(/\b\d+\b/g, ' ').replace(/\s+/g, ' ').trim() ?? '';
+  if (zAdresu && zAdresu !== '404' && zAdresu.length < 40) { zAdresuAktywne = true; input.value = zAdresu; input.dispatchEvent(new Event('input')); }
 </script>
