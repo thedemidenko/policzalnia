@@ -14,6 +14,7 @@ export async function GET() {
   const wz = await getCollection('wzory', (t) => !t.data.draft);
   const dzialy = await getCollection('dzialy');
   const strony = await getCollection('strony');
+  const autorzy = (await getCollection('autorzy')).filter((a) => a.data.url?.startsWith('/autorzy/'));
   // lastmod listingów = najnowsza zmiana wśród stron, które na nich są
   const max = (ds: (Date | undefined)[]) => ds.filter((d): d is Date => !!d).sort((a, b) => +b - +a)[0];
   const datyPor = por.map((p) => p.data.updated ?? p.data.date);
@@ -33,6 +34,7 @@ export async function GET() {
     ['/wzory/', max(wz.map((t) => t.data.updated))],
     ...wz.map((t) => [`/wzory/${t.data.slug}/`, t.data.updated]),
     ...strony.map((s) => [`/${s.data.slug}/`, undefined]),
+    ...autorzy.map((a) => [a.data.url!, undefined]),
   ] as [string, Date | undefined][];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${iso(d)}</url>`).join('\n')}\n</urlset>\n`;
   return new Response(body, { headers: { 'Content-Type': 'application/xml' } });

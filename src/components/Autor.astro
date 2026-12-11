@@ -1,5 +1,6 @@
 ---
 import { getEntry, type CollectionEntry } from 'astro:content';
+import { recenzent } from '../lib/recenzent';
 interface Props {
   autor: CollectionEntry<'kalkulatory'>['data']['autor'];
   updated?: Date;
@@ -7,11 +8,23 @@ interface Props {
 }
 const { autor, updated, zrodla } = Astro.props;
 const a = await getEntry(autor);
+const r = await recenzent();
+const dataPl = updated?.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <aside class="autor" id="zrodla">
+  {r && (
+    <div class="autor-ekspert">
+      {r.foto && <img src={r.foto} alt={r.wpis.data.imie} width="48" height="48" loading="lazy" decoding="async" />}
+      <p>
+        <small>Sprawdziła merytorycznie{dataPl ? `, ${dataPl}` : ''}</small>
+        <span><a href={r.wpis.data.url}>{r.wpis.data.imie}</a>, {r.wpis.data.rola}</span>
+        {r.wpis.data.krotko && <em>{r.wpis.data.krotko}</em>}
+      </p>
+    </div>
+  )}
   <div class="autor-gora">
-    {a && <p><small>Sprawdził(a)</small><span>{a.data.url ? <a href={a.data.url}>{a.data.imie}</a> : a.data.imie}, {a.data.rola}</span></p>}
-    {updated && <p><small>Aktualizacja</small><time datetime={updated.toISOString().slice(0, 10)}>{updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>}
+    {a && <p><small>Opracowanie</small><span>{a.data.url ? <a href={a.data.url}>{a.data.imie}</a> : a.data.imie}</span></p>}
+    {updated && <p><small>Aktualizacja</small><time datetime={updated.toISOString().slice(0, 10)}>{dataPl}</time></p>}
     <p><small>Zasady</small><a href="/metodologia/">Jak liczymy i skąd bierzemy stawki</a></p>
   </div>
   {zrodla.length > 0 && (

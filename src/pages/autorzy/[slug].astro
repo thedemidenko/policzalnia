@@ -1,0 +1,75 @@
+---
+// Strony osób (autorzy, ekspertka sprawdzająca) – tylko wpisy z polem `opis` (Redakcja ma /o-nas/).
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import site from '../../site.json';
+import { abs, breadcrumbs, graf, osoba } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const autorzy = await getCollection('autorzy', (a) => !!a.data.opis || a.body?.trim());
+  return autorzy.filter((a) => a.data.url?.startsWith('/autorzy/')).map((a) => ({ params: { slug: a.data.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const d = a.data;
+const { Content } = await render(a);
+const url = `/autorzy/${d.slug}/`;
+const recenzentWszystkiego = (site as { recenzent?: string }).recenzent === a.id;
+const [kalk, por, wzory] = await Promise.all([
+  getCollection('kalkulatory', (e) => !e.data.draft),
+  getCollection('poradniki', (e) => !e.data.draft),
+  getCollection('wzory', (e) => !e.data.draft),
+]);
+const najnowsze = por.sort((x, y) => +(y.data.updated ?? y.data.date) - +(x.data.updated ?? x.data.date)).slice(0, 8);
+const foto = d.zdjecie ? await getImage({ src: d.zdjecie, width: 400, height: 400, format: 'jpg' }) : null;
+const sciezka = [{ nazwa: 'Strona główna', url: '/' }, { nazwa: 'O nas', url: '/o-nas/' }, { nazwa: d.imie, url }];
+const os = osoba(d, foto?.src);
+const schema = graf(
+  breadcrumbs(sciezka),
+  { '@type': 'ProfilePage', '@id': abs(url), url: abs(url), name: d.meta_title ?? d.imie, inLanguage: 'pl-PL', mainEntity: os },
+);
+---
+<Base title={d.meta_title ?? `${d.imie} | Policzalnia`} description={d.meta_description ?? `${d.imie} – ${d.rola}.`} schema={schema} obraz={foto?.src}>
+  <Okruszki sciezka={sciezka} />
+  <div class="kolumna osoba">
+    <header class="osoba-glowa">
+      {d.zdjecie && <Image src={d.zdjecie} alt={d.imie} width={160} height={160} widths={[160, 320]} sizes="160px" loading="eager" class="osoba-foto" />}
+      <div>
+        <p class="etykieta">{recenzentWszystkiego ? 'Ekspertka sprawdzająca treści' : 'Autor'}</p>
+        <h1>{d.imie}</h1>
+        <p class="lead">{d.rola}{d.krotko ? ` · ${d.krotko}` : ''}</p>
+        {d.linkedin && <p class="osoba-linki"><a href={d.linkedin} rel="noopener me" target="_blank">Profil w LinkedIn ↗</a></p>}
+      </div>
+    </header>
+
+    <article class="tresc">
+      <Content />
+      {d.tematy.length > 0 && (
+        <>
+          <h2>Czym zajmuje się w Policzalni?</h2>
+          <ul>{d.tematy.map((t) => <li>{t}</li>)}</ul>
+        </>
+      )}
+      {recenzentWszystkiego && (
+        <>
+          <h2>Co sprawdza?</h2>
+          <p>Wszystkie treści Policzalni: <a href="/#katalog">{kalk.length} kalkulatorów</a>, <a href="/poradniki/">{por.length} poradników</a> i <a href="/wzory/">{wzory.length} wzorów pism</a>. Przy każdej stronie, w ramce ze źródłami, widać datę ostatniego sprawdzenia. Zasady liczenia i aktualizacji stawek opisujemy w <a href="/metodologia/">metodologii</a>.</p>
+          <h2>Ostatnio sprawdzone poradniki</h2>
+          <ul>{najnowsze.map((p) => <li><a href={`/poradniki/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul>
+        </>
+      )}
+      <h2>Jak zgłosić uwagę do tekstu?</h2>
+      <p>Jeśli widzisz błąd albo przepis się zmienił, napisz na <a href={`mailto:${site.email}`}>{site.email}</a>. Każde zgłoszenie sprawdzamy i poprawiamy stronę z nową datą aktualizacji.</p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .osoba-glowa { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: center; margin: 8px 0 24px; }
+  .osoba-glowa :global(.osoba-foto) { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 2px solid var(--tusz); }
+  .osoba-glowa h1 { margin: 4px 0 6px; }
+  .osoba-glowa .lead { margin: 0; }
+  .osoba-linki { margin: 10px 0 0; }
+  @media (max-width: 560px) { .osoba-glowa { grid-template-columns: 1fr; justify-items: start; gap: 14px; } .osoba-glowa :global(.osoba-foto) { width: 120px; height: 120px; } }
+</style>

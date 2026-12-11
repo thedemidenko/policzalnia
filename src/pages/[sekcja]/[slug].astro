@@ -64,7 +64,7 @@ const schema = graf(
   faqPage(d.faq),
 );
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={schema} sidebar>
+<Base title={d.meta_title} description={d.meta_description} schema={schema} sprawdzone={d.updated} sidebar>
   <Okruszki sciezka={sciezka} />
   <header class="kalk-glowa" data-sekcja={d.sekcja}>
     <a class="kg-dzial" href={`/${d.sekcja}/`}>{dzial?.data.title}</a>

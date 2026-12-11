@@ -41,7 +41,7 @@ const schema = graf(
 );
 const w = WYKRESY[d.slug];
 ---
-<Base title={podstaw(d.meta_title)} description={opis} schema={schema} sidebar>
+<Base title={podstaw(d.meta_title)} description={opis} schema={schema} sprawdzone={d.updated} sidebar>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/wskazniki/">Wskaźniki</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
   <h1>{d.title}</h1>

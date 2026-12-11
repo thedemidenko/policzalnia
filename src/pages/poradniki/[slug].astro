@@ -55,7 +55,7 @@ const schema = graf(
   faqPage(d.faq),
 );
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={schema} obraz={og} artykul={{ opublikowano: d.date.toISOString().slice(0, 10), zmieniono: zmiana.toISOString().slice(0, 10) }} sidebar>
+<Base title={d.meta_title} description={d.meta_description} schema={schema} obraz={og} sprawdzone={zmiana} artykul={{ opublikowano: d.date.toISOString().slice(0, 10), zmieniono: zmiana.toISOString().slice(0, 10) }} sidebar>
   <div class="postep" aria-hidden="true" data-sekcja={d.sekcja}><span></span></div>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}>

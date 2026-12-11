@@ -36,6 +36,8 @@ Szczegóły opisujemy na stronie [Metodologia](/metodologia/).
 
 Kalkulatory i poradniki przygotowuje **Redakcja Policzalni**. Każdy tekst przed publikacją sprawdzamy z aktualnymi przepisami, a przy zmianach prawa wracamy do opublikowanych już stron.
 
+Merytorycznie treści sprawdza [Anastasiia Moskaliuk](/autorzy/anastasiia-moskaliuk/) – ekspertka z 10-letnim doświadczeniem w finansach, która prowadzi własne firmy. Na co dzień rozlicza się z fiskusem i ZUS tak jak nasi czytelnicy, więc patrzy na teksty również od strony praktyki: czy wyliczenie zgadza się z tym, co trafia na konto i do deklaracji.
+
 ## Z czego utrzymuje się serwis?
 
 Policzalnia jest bezpłatna i nie wymaga rejestracji. Serwis utrzymuje się z reklam wyświetlanych przez Google. Reklamy nie wpływają na wyniki kalkulatorów ani na treść poradników. Jak działają pliki cookie i zgody na reklamy, opisujemy w [polityce prywatności](/polityka-prywatnosci/).

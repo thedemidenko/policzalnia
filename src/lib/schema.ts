@@ -12,3 +12,25 @@ export const faqPage = (faq: { pytanie: string; odpowiedz: string }[]) => faq.le
 }) : null;
 
 export const graf = (...nodes: (object | null)[]) => ({ '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) });
+
+/** Osoba (autor / recenzent) jako węzeł JSON-LD Person. `obraz` – bezwzględny lub względny URL zdjęcia. */
+export const osoba = (a: { imie: string; rola: string; url?: string; linkedin?: string; tematy?: string[] }, obraz?: string) => ({
+  '@type': 'Person',
+  '@id': abs(`${a.url ?? '/o-nas/'}#osoba`),
+  name: a.imie,
+  jobTitle: a.rola,
+  ...(a.url ? { url: abs(a.url) } : {}),
+  ...(obraz ? { image: abs(obraz) } : {}),
+  ...(a.linkedin ? { sameAs: [a.linkedin] } : {}),
+  ...(a.tematy?.length ? { knowsAbout: a.tematy } : {}),
+  worksFor: { '@type': 'Organization', name: 'Policzalnia', url: abs('/') },
+});
+
+/** Strona sprawdzona merytorycznie: WebPage z reviewedBy i lastReviewed. */
+export const sprawdzonaStrona = (url: string, recenzent: object, data: Date) => ({
+  '@type': 'WebPage',
+  '@id': abs(url),
+  url: abs(url),
+  reviewedBy: recenzent,
+  lastReviewed: data.toISOString().slice(0, 10),
+});

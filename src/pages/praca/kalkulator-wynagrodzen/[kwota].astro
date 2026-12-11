@@ -96,7 +96,7 @@ const sciezka = [
 const schema = graf(breadcrumbs(sciezka), { '@type': 'WebPage', name: title, url: abs(url), description: metaDesc, inLanguage: 'pl-PL', dateModified: glowna.data.updated.toISOString().slice(0, 10) }, faqPage(faq));
 ---
 {tryb === 'netto' ? <StronaNetto k={k} /> : (
-<Base title={metaTitle} description={metaDesc} schema={schema} sidebar>
+<Base title={metaTitle} description={metaDesc} schema={schema} sprawdzone={glowna.data.updated} sidebar>
   <Okruszki sciezka={sciezka} />
   <span class="etykieta" data-sekcja="praca">Praca i płace</span>
   <h1>{title}</h1>

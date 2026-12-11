@@ -30,7 +30,7 @@ const zrodla = [
   { nazwa: 'ZUS – termin składania dokumentów i opłacania składek', url: 'https://www.zus.pl/firmy/rozliczenia-z-zus/dokumenty-rozliczeniowe/termin-skladania-dokumentow-i-oplacania-skladek' },
 ];
 ---
-<Base title="Terminarz podatkowy 2027 - ZUS, PIT, VAT i JPK | Policzalnia" description="Terminy podatkowe 2027 z przesunięciami na dni robocze: ZUS, PIT, VAT, JPK, CIT i PPK. Wybierz, co cię dotyczy, i dodaj daty do kalendarza w telefonie." schema={graf(breadcrumbs(sciezka), faqPage(faq))}>
+<Base title="Terminarz podatkowy 2027 - ZUS, PIT, VAT i JPK | Policzalnia" description="Terminy podatkowe 2027 z przesunięciami na dni robocze: ZUS, PIT, VAT, JPK, CIT i PPK. Wybierz, co cię dotyczy, i dodaj daty do kalendarza w telefonie." schema={graf(breadcrumbs(sciezka), faqPage(faq))} sprawdzone={new Date('2026-12-03')}>
   <Okruszki sciezka={sciezka} />
   <h1>Terminarz podatkowy 2027</h1>
   <p class="wsk-odpowiedz">W 2027 r. przedsiębiorcy płacą <b>ZUS i PIT do 20. dnia</b>, a <b>VAT i JPK do 25. dnia</b> miesiąca. Zeznanie PIT składa się do <b>30 kwietnia</b>. Daty poniżej uwzględniają weekendy i święta – przesuwają one {przes} z {TERMINY.length} terminów na liście.</p>

@@ -23,6 +23,7 @@ Pod każdym kalkulatorem podajemy źródła, z których korzystaliśmy.
 2. **Przykłady kontrolne.** Każdy kalkulator ma zestaw przykładów, których wynik porównujemy z oficjalnymi kalkulatorami (np. ZUS, Ministerstwa Finansów) albo z wyliczeniem ręcznym na podstawie przepisów.
 3. **Testy automatyczne.** Przykłady kontrolne działają jako testy: przy każdej zmianie strony są uruchamiane ponownie, a zmiana, która psuje choć jeden wynik, nie zostanie opublikowana.
 4. **Przypadki szczególne.** Sprawdzamy wartości graniczne – progi podatkowe, limity składek, lata przestępne, święta przypadające w sobotę.
+5. **Kontrola eksperta.** Wyniki i opisy kalkulatorów, poradniki i wzory pism sprawdza merytorycznie [Anastasiia Moskaliuk](/autorzy/anastasiia-moskaliuk/), ekspertka ds. finansów z 10-letnim doświadczeniem. Datę ostatniej kontroli podajemy pod każdym tekstem.
 
 ## Jak aktualizujemy stawki?
 

@@ -154,11 +154,19 @@ const strony = defineCollection({
 
 const autorzy = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/autorzy' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     slug: z.string(),
     imie: z.string(),
     rola: z.string(),
     url: z.string().optional(),
+    // pola dla osób (strona /autorzy/<slug>/, podpis „Sprawdziła merytorycznie”, JSON-LD Person)
+    zdjecie: image().optional(),
+    krotko: z.string().optional(),
+    opis: z.string().optional(),
+    linkedin: z.string().url().optional(),
+    meta_title: z.string().optional(),
+    meta_description: z.string().optional(),
+    tematy: z.array(z.string()).default([]),
   }),
 });
 

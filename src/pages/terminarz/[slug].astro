@@ -26,7 +26,7 @@ const inne = (await getCollection('terminarz', (t) => !t.data.draft && t.data.sl
 const zmiana = d.updated.toISOString().slice(0, 10);
 const plik = `/terminarz/${d.slug}.ics`;
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} sidebar>
+<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} sprawdzone={d.updated} sidebar>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/terminarz/">Terminarz</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
   <h1>{d.title}</h1>

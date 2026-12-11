@@ -4,12 +4,19 @@ import site from '../site.json';
 import Reklama from '../components/Reklama.astro';
 import Logo from '../components/Logo.astro';
 import Zgoda from '../components/Zgoda.astro';
+import { recenzent } from '../lib/recenzent';
+import { sprawdzonaStrona } from '../lib/schema';
 import { KROTKIE, NAZWY_MENU, TOP_DZIALU } from '../data/glowna';
 import '../styles/global.css';
 import '../styles/nawigacja.css';
 
-interface Props { title: string; description: string; schema?: object; sidebar?: boolean; obraz?: string; artykul?: { opublikowano: string; zmieniono: string }; noindex?: boolean }
-const { title, description, schema, sidebar = false, obraz, artykul, noindex = false } = Astro.props;
+interface Props { title: string; description: string; schema?: object; sidebar?: boolean; obraz?: string; artykul?: { opublikowano: string; zmieniono: string }; noindex?: boolean; sprawdzone?: Date }
+const { title, description, schema: schemaStrony, sidebar = false, obraz, artykul, noindex = false, sprawdzone } = Astro.props;
+// strony ze źródłami (kalkulatory, poradniki, wzory…) – w JSON-LD WebPage z reviewedBy ekspertki
+const rec = sprawdzone ? await recenzent() : null;
+const schema = rec && schemaStrony && '@graph' in schemaStrony
+  ? { ...schemaStrony, '@graph': [...(schemaStrony as { '@graph': object[] })['@graph'], sprawdzonaStrona(Astro.url.pathname, rec.schema, sprawdzone!)] }
+  : schemaStrony;
 const ogObraz = new URL(obraz ?? '/og.png', Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const dzialy = (await getCollection('dzialy')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);

@@ -38,6 +38,10 @@
 
 /* Autor i źródła */
 .autor { margin-top: 48px; display: block; padding: 0; border: 1.5px solid var(--tusz); border-radius: var(--r); background: var(--kartka); color: var(--tusz); overflow: hidden; scroll-margin-top: 90px; }
+.autor-ekspert { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1.5px dashed var(--linia); background: color-mix(in srgb, var(--kolor, var(--tusz)) 6%, transparent); }
+.autor-ekspert img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--tusz); }
+.autor-ekspert p { margin: 0; display: grid; gap: 2px; font-size: .9rem; }
+.autor-ekspert em { font-style: normal; font-size: .8rem; color: var(--olowek); }
 .autor-gora { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 0; border-bottom: 1.5px dashed var(--linia); }
 .autor-gora p { margin: 0; padding: 14px 18px; display: grid; gap: 2px; font-size: .9rem; }
 .autor-gora p + p { border-left: 1.5px dashed var(--linia); }
