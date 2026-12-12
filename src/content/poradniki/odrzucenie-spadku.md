@@ -11,7 +11,7 @@ w_skrocie:
   - "Oświadczenie składa się u notariusza (ok. 125–155 zł z VAT i wypisem) albo w sądzie (<b>100 zł</b>)."
   - "Po odrzuceniu spadek przechodzi na twoje dzieci, potem wnuki – każda z tych osób musi odrzucić go osobno, w swoim terminie."
   - "Za małoletnie dziecko rodzice mogą odrzucić spadek <b>bez zgody sądu</b>, jeśli dziecko dziedziczy dlatego, że spadek odrzucił rodzic, a oboje rodzice działają zgodnie."
-kalkulatory: [podatek-od-spadku-i-darowizny, zachowek, przedawnienie]
+kalkulatory: [taksa-notarialna, podatek-od-spadku-i-darowizny, zachowek, przedawnienie]
 czytaj_tez: [stwierdzenie-nabycia-spadku, testament-i-wydziedziczenie, jak-odzyskac-dlug]
 okladka: ../../assets/poradniki/odrzucenie-spadku/okladka.jpg
 zdjecia: Freepik
@@ -91,7 +91,7 @@ Trzy rzeczy, które warto wiedzieć o terminie:
 
 ## Jak odrzucić spadek u notariusza albo w sądzie?
 
-Oświadczenie składa się przed notariuszem albo przed sądem, ustnie albo na piśmie z urzędowo poświadczonym podpisem (art. 1018 § 3). W sądzie właściwy jest sąd rejonowy miejsca zamieszkania osoby, która składa oświadczenie (art. 640 § 1 KPC). Notariusz albo ten sąd przesyła je do sądu spadku.
+Oświadczenie składa się przed notariuszem albo przed sądem, ustnie albo na piśmie z urzędowo poświadczonym podpisem (art. 1018 § 3). W sądzie właściwy jest sąd rejonowy miejsca zamieszkania osoby, która składa oświadczenie (art. 640 § 1 KPC). Notariusz albo ten sąd przesyła je do sądu spadku. Koszt u notariusza – przy kilku osobach w jednym akcie taksa liczona od każdej – pokaże [kalkulator taksy notarialnej](/firma/taksa-notarialna/).
 
 ![Starsza kobieta przy oknie czyta stary list](../../assets/poradniki/odrzucenie-spadku/list.jpg)
 

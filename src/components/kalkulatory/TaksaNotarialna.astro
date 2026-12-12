@@ -1,0 +1,105 @@
+---
+import { CZYNNOSCI } from '../../lib/taksa-notarialna';
+const grupy = [...new Set(CZYNNOSCI.map((c) => c.grupa))];
+---
+<form id="k-tn" class="pola" autocomplete="off">
+  <div class="pole">
+    <label for="tn-cz">Czynność notarialna</label>
+    <select id="tn-cz" name="czynnosc">
+      {grupy.map((g) => (
+        <optgroup label={g}>
+          {CZYNNOSCI.filter((c) => c.grupa === g).map((c) => <option value={c.id}>{c.nazwa}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </div>
+  <div class="pole" data-pole="wartosc">
+    <label for="tn-w" id="tn-w-et">Wartość</label>
+    <div class="kwota" data-jedn="zł"><input id="tn-w" name="wartosc" type="text" inputmode="decimal" value="600000" aria-describedby="tn-w-pod" /></div>
+    <small id="tn-w-pod">Wartość rynkowa lub cena – bez odliczania kredytu i obciążeń (§ 4).</small>
+  </div>
+  <div class="pole" data-pole="osoby" hidden>
+    <label for="tn-os">Liczba osób</label>
+    <div class="kwota" data-jedn="os."><input id="tn-os" name="osoby" type="text" inputmode="numeric" value="1" /></div>
+  </div>
+  <div class="pole" data-pole="strony" hidden>
+    <label for="tn-sd">Stron dokumentu</label>
+    <div class="kwota" data-jedn="str."><input id="tn-sd" name="stronDokumentu" type="text" inputmode="numeric" value="5" /></div>
+  </div>
+  <label class="przelacznik" data-pole="kw"><input type="checkbox" name="wniosekKW" value="1" checked /> Notariusz składa wniosek do księgi wieczystej</label>
+  <label class="przelacznik"><input type="checkbox" name="vat" value="1" checked /> Dolicz 23% VAT</label>
+  <details class="wplaty">
+    <summary>Wypisy, dojazd notariusza i więcej</summary>
+    <div class="pole-para" data-pole="wypisy">
+      <div class="pole">
+        <label for="tn-wyp">Liczba wypisów</label>
+        <div class="kwota" data-jedn="szt."><input id="tn-wyp" name="wypisy" type="text" inputmode="numeric" value="3" /></div>
+      </div>
+      <div class="pole">
+        <label for="tn-str">Stron aktu</label>
+        <div class="kwota" data-jedn="str."><input id="tn-str" name="strony" type="text" inputmode="numeric" value="8" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="tn-h">Godziny poza kancelarią</label>
+        <div class="kwota" data-jedn="h"><input id="tn-h" name="godziny" type="text" inputmode="numeric" placeholder="0" aria-describedby="tn-h-pod" /></div>
+        <small id="tn-h-pod">Od wyjścia z kancelarii do powrotu – np. akt w szpitalu lub w domu.</small>
+      </div>
+      <div class="pole">
+        <label for="tn-pora">Pora</label>
+        <select id="tn-pora" name="pora"><option value="dzien">dzień (8–20)</option><option value="noc">noc lub dzień wolny</option></select>
+      </div>
+    </div>
+    <label class="przelacznik" data-pole="grupa"><input type="checkbox" name="grupaI" value="1" /> Strony z I grupy podatkowej (rodzina) – niższy limit przy wartości ponad 5 mln zł</label>
+  </details>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="tn-dl"></dl>
+  <ul class="uwagi" id="tn-uwagi" hidden></ul>
+  <div class="suma"><span>Razem u notariusza</span><strong id="tn-wynik" data-glowny="Razem u notariusza"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · stawki maksymalne od 5.11.2026</div>
+</div></div>
+<script>
+  import { obliczTakse, czynnosc } from '../../lib/taksa-notarialna';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-tn') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => el(n).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pokaz = (pole: string, tak: boolean) => form.querySelectorAll<HTMLElement>(`[data-pole="${pole}"]`).forEach((x) => (x.hidden = !tak));
+
+  const przelicz = () => {
+    const c = czynnosc(val('czynnosc'));
+    const odWartosci = c.typ === 'wartosc' || c.typ === 'podpis';
+    pokaz('wartosc', odWartosci);
+    pokaz('grupa', odWartosci);
+    pokaz('osoby', c.typ === 'stala' && !!c.naOsobe);
+    pokaz('strony', c.typ === 'strony');
+    pokaz('wypisy', c.typ !== 'strony');
+    pokaz('kw', c.typ === 'wartosc' && !!c.kw);
+    $('tn-w-et').textContent = c.typ === 'wartosc' && c.wartosc ? c.wartosc : 'Wartość umowy';
+
+    const w = obliczTakse({
+      czynnosc: c.id, wartosc: liczba(val('wartosc')), grupaI: el('grupaI').checked, osoby: liczba(val('osoby')) || 1,
+      stronDokumentu: liczba(val('stronDokumentu')) || 1, wypisy: liczba(val('wypisy')), stronAktu: liczba(val('strony')) || 1,
+      wniosekKW: el('wniosekKW').checked, godzinyPoza: liczba(val('godziny')), noc: val('pora') === 'noc', vat: el('vat').checked,
+    });
+    const wiersze = w.pozycje.map((p) => `<dt title="${p.nazwa} – ${p.opis ?? ''}">${p.krotko}</dt><dd>${zl(p.kwota)}</dd>`);
+    wiersze.push(`<dt>Netto</dt><dd>${zl(w.netto)}</dd>`);
+    if (w.vat) wiersze.push(`<dt>VAT 23%</dt><dd>${zl(w.vat)}</dd>`);
+    if (w.oplataSadowa) wiersze.push(`<dt>Opłata sądowa</dt><dd>${zl(w.oplataSadowa)}</dd>`);
+    $('tn-dl').innerHTML = wiersze.join('');
+    ustawKwote($('tn-wynik'), w.razem);
+
+    const uwagi: string[] = [];
+    if (c.typ === 'wartosc' && w.ulamek < 1) uwagi.push(`Pełna stawka od tej wartości to ${zl(w.stawkaPelna)}, ale dla tej czynności rozporządzenie obniża ją do ${w.ulamek === 0.5 ? 'połowy' : 'jednej czwartej'}.`);
+    if (c.uwaga) uwagi.push(c.uwaga);
+    if (w.oplataSadowa) uwagi.push('Opłatę sądową za wpis (200 zł) notariusz tylko pobiera i przekazuje do sądu. Przy sprzedaży dochodzi zwykle PCC 2% – policzysz go w <a href="/firma/pcc/">kalkulatorze PCC</a>.');
+    uwagi.push('To stawki maksymalne – notariusz może wziąć mniej, więc o taksę warto zapytać w kilku kancelariach.');
+    const ul = $('tn-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

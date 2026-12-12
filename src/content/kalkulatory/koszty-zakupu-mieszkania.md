@@ -21,6 +21,7 @@ faq:
   - pytanie: Kto płaci koszty notarialne – kupujący czy sprzedający?
     odpowiedz: Zwykle kupujący – tak przyjęło się w praktyce, ale strony mogą umówić się inaczej. Przepisy wskazują wprost tylko podatnika PCC – jest nim kupujący.
 powiazane:
+  - taksa-notarialna
   - kredyt-hipoteczny
   - podatek-od-najmu
   - zdolnosc-kredytowa
@@ -76,7 +77,7 @@ Koszty transakcji przy zakupie za gotówkę (taksa maksymalna z VAT, 4 wypisy po
 | 800&nbsp;000&nbsp;zł | 2441,55&nbsp;zł | 19&nbsp;482,87&nbsp;zł | 3482,87&nbsp;zł | 3582,87&nbsp;zł |
 | 1&nbsp;200&nbsp;000&nbsp;zł | 3179,55&nbsp;zł | 28&nbsp;220,87&nbsp;zł | 4220,87&nbsp;zł | 4320,87&nbsp;zł |
 
-Na rynku wtórnym ponad 80% kosztów to **PCC 2%**. Przy zakupie od dewelopera PCC nie ma, ale dochodzi 100 zł za założenie księgi wieczystej – i osobny akt umowy deweloperskiej, którego tu nie liczymy. Przy kredycie dojdą wpis hipoteki (200 zł), PCC od hipoteki (19 zł) i – jeśli oświadczenie składasz u notariusza – taksa za hipotekę.
+Na rynku wtórnym ponad 80% kosztów to **PCC 2%**. Przy zakupie od dewelopera PCC nie ma, ale dochodzi 100 zł za założenie księgi wieczystej – i osobny akt umowy deweloperskiej, którego tu nie liczymy. Przy kredycie dojdą wpis hipoteki (200 zł), PCC od hipoteki (19 zł) i – jeśli oświadczenie składasz u notariusza – taksa za hipotekę. Taksę za umowę deweloperską, darowiznę czy pełnomocnictwo policzysz w [kalkulatorze taksy notarialnej](/firma/taksa-notarialna/).
 
 ## Ile wynosi taksa notarialna od 5 listopada 2026 roku?
 

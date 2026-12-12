@@ -11,7 +11,7 @@ w_skrocie:
   - "Dzieciom, małżonkowi i rodzicom pominiętym w testamencie zwykle należy się <b>zachowek</b> – połowa udziału ustawowego, a małoletnim i trwale niezdolnym do pracy dwie trzecie."
   - "Wydziedziczenie odbiera zachowek tylko z powodów wymienionych w art. 1008, a powód musi być <b>wpisany w testamencie</b>. Przebaczenie je przekreśla."
   - "Dzieci wydziedziczonego dziecka i tak mają prawo do zachowku po dziadku albo babci."
-kalkulatory: [zachowek, podatek-od-spadku-i-darowizny]
+kalkulatory: [taksa-notarialna, zachowek, podatek-od-spadku-i-darowizny]
 czytaj_tez: [stwierdzenie-nabycia-spadku, odrzucenie-spadku, darowizna-od-rodzicow]
 okladka: ../../assets/poradniki/testament-i-wydziedziczenie/okladka.jpg
 zdjecia: Freepik
@@ -73,7 +73,7 @@ Przy starszych osobach i chorobach spory o „stan świadomości” zdarzają si
 | Z zapisem windykacyjnym | 400 zł | 492 zł |
 | Odwołanie testamentu | 50 zł | 61,50 zł |
 
-Do tego wypisy – 12 zł netto za stronę. Tylko w testamencie notarialnym można zrobić **zapis windykacyjny**, czyli postanowić, że konkretna rzecz – np. mieszkanie – przechodzi na wskazaną osobę od razu z chwilą śmierci (art. 981¹).
+Do tego wypisy – 12 zł netto za stronę. Całość z VAT, wypisami i ewentualnym dojazdem notariusza policzysz w [kalkulatorze taksy notarialnej](/firma/taksa-notarialna/). Tylko w testamencie notarialnym można zrobić **zapis windykacyjny**, czyli postanowić, że konkretna rzecz – np. mieszkanie – przechodzi na wskazaną osobę od razu z chwilą śmierci (art. 981¹).
 
 ![Starsza osoba pisze odręcznie list na papierze](../../assets/poradniki/testament-i-wydziedziczenie/pisanie.jpg)
 

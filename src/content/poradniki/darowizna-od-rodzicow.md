@@ -11,7 +11,7 @@ w_skrocie:
   - "Gotówka do ręki albo spóźnione zgłoszenie oznacza podatek jak w I grupie – od 100 000 zł to 3855 zł. Darowizna ujawniona dopiero przy kontroli – 20%, czyli 20 000 zł."
   - "<b>Zięć i synowa</b> są w I grupie – płacą podatek od nadwyżki ponad 36 120 zł. Darowizna dla samego dziecka trafia do jego majątku osobistego i jest w całości zwolniona."
   - "Mieszkanie od rodziców wymaga aktu notarialnego – wtedy SD-Z2 nie jest potrzebne. Sprzedaż przed upływem 5 lat (licząc od końca roku darowizny) oznacza 19% podatku praktycznie od całej ceny."
-kalkulatory: [podatek-od-spadku-i-darowizny, podatek-od-sprzedazy-mieszkania, kredyt-hipoteczny]
+kalkulatory: [taksa-notarialna, podatek-od-spadku-i-darowizny, podatek-od-sprzedazy-mieszkania, kredyt-hipoteczny]
 czytaj_tez: [sprzedaz-mieszkania-przed-5-latami, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/darowizna-od-rodzicow/okladka.jpg
 zdjecia: Freepik
@@ -161,7 +161,7 @@ Kosztem jest taksa notarialna (koszty kupna mieszkania – z PCC i opłatami są
 | 500 000 zł | 2770 zł | 3407,10 zł |
 | 700 000 zł | 3570 zł | 4391,10 zł |
 
-Do tego dochodzą wypisy aktu i opłaty sądowe za wpis do księgi wieczystej. Taksa może być niższa – notariusz może ją obniżyć, a przy darowiźnie lokalu w I grupie podatkowej, gdy obdarowany może skorzystać z ulgi mieszkaniowej z art. 16 ustawy, maksymalna stawka to połowa (§ 6 pkt 15). Kwotę warto ustalić z notariuszem przed podpisaniem aktu.
+Do tego dochodzą wypisy aktu i opłaty sądowe za wpis do księgi wieczystej. Taksa może być niższa – notariusz może ją obniżyć, a przy darowiźnie lokalu w I grupie podatkowej, gdy obdarowany może skorzystać z ulgi mieszkaniowej z art. 16 ustawy, maksymalna stawka to połowa (§ 6 pkt 15). Kwotę warto ustalić z notariuszem przed podpisaniem aktu – maksymalną taksę z VAT i wypisami pokaże [kalkulator taksy notarialnej](/firma/taksa-notarialna/).
 
 ## Czy można sprzedać mieszkanie z darowizny bez podatku?
 

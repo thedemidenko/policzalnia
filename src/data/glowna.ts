@@ -232,7 +232,7 @@ export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
     { nazwa: 'Własna firma i ZUS', slugi: ['kalkulator-b2b', 'skladki-zus', 'maly-zus-plus', 'skladka-zdrowotna', 'ryczalt', 'marza-i-narzut'] },
     { nazwa: 'Podatki w firmie', slugi: ['kalkulator-vat', 'kursy-walut-nbp', 'dywidenda', 'amortyzacja', 'estonski-cit', 'ip-box', 'odsetki-podatkowe', 'odsetki-zus'] },
     { nazwa: 'Podatki w życiu prywatnym', slugi: ['wspolne-rozliczenie', 'podatek-od-najmu', 'pcc', 'podatek-od-sprzedazy-mieszkania', 'podatek-od-spadku-i-darowizny', 'zachowek', 'podatek-od-sprzedazy-samochodu'] },
-    { nazwa: 'Długi i sąd', slugi: ['przedawnienie', 'koszty-komornicze', 'oplata-sadowa'] },
+    { nazwa: 'Długi, sąd i notariusz', slugi: ['przedawnienie', 'koszty-komornicze', 'oplata-sadowa', 'taksa-notarialna'] },
   ],
   kredyty: [
     { nazwa: 'Kredyty', slugi: ['kredyt-hipoteczny', 'zdolnosc-kredytowa', 'nadplata-kredytu', 'kredyt-gotowkowy', 'rrso', 'karta-kredytowa'] },

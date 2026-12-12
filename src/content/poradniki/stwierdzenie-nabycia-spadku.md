@@ -11,7 +11,7 @@ w_skrocie:
   - "Notariusz pomoże tylko wtedy, gdy spadkobiercy są zgodni. Od niedawna nie wszyscy muszą przyjść razem – wystarczą wcześniej złożone zgody na projekt protokołu."
   - "Dopóki nie minie <b>6 miesięcy od śmierci</b>, sąd i notariusz potwierdzą dziedziczenie tylko wtedy, gdy wszyscy spadkobiercy złożą oświadczenia o przyjęciu lub odrzuceniu spadku."
   - "Najbliższa rodzina ma potem <b>6 miesięcy</b> na zgłoszenie spadku do urzędu skarbowego na SD-Z2 – inaczej zapłaci podatek."
-kalkulatory: [podatek-od-spadku-i-darowizny, oplata-sadowa, zachowek]
+kalkulatory: [taksa-notarialna, podatek-od-spadku-i-darowizny, oplata-sadowa, zachowek]
 czytaj_tez: [odrzucenie-spadku, testament-i-wydziedziczenie, darowizna-od-rodzicow]
 okladka: ../../assets/poradniki/stwierdzenie-nabycia-spadku/okladka.jpg
 zdjecia: Freepik
@@ -86,7 +86,7 @@ Notariusza można wybrać w dowolnym miejscu w Polsce. Sąd jest jeden – **są
 
 W sądzie opłata od wniosku wynosi **100 zł** (art. 49 ust. 1 ustawy o kosztach sądowych). Tyle samo kosztuje osobny wniosek o odebranie oświadczenia o przyjęciu albo odrzuceniu spadku.
 
-U notariusza od 5 listopada 2026 r. obowiązują nowe stawki maksymalne taksy (Dz.U. 2026 poz. 1370):
+U notariusza od 5 listopada 2026 r. obowiązują nowe stawki maksymalne taksy (Dz.U. 2026 poz. 1370) – łączny koszt z VAT i wypisami policzysz w [kalkulatorze taksy notarialnej](/firma/taksa-notarialna/):
 
 | Czynność | Stawka maksymalna (netto) |
 | --- | --- |

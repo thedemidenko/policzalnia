@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>PCC 2%</b> płaci tylko osoba przejmująca, od wartości ponad swój udział: w przykładzie 6000 zł. Dział bez spłat w najbliższej rodzinie jest bez podatku."
   - "<b>Koszty:</b> notariusz z VAT ok. 4600 zł przy 600 000 zł, w sądzie opłata 300 zł (zgodny wniosek) albo 500 zł – plus biegły, gdy jest spór o wartość."
   - "<b>Sprzedaż później:</b> spłata nie jest dochodem w PIT. Odziedziczony udział liczy 5 lat od zakupu przez rodziców, a dokupiona w dziale część – od końca roku działu."
-kalkulatory: [podatek-od-spadku-i-darowizny, podatek-od-sprzedazy-mieszkania, pcc]
+kalkulatory: [taksa-notarialna, podatek-od-spadku-i-darowizny, podatek-od-sprzedazy-mieszkania, pcc]
 czytaj_tez: [stwierdzenie-nabycia-spadku, sprzedaz-mieszkania-przed-5-latami, testament-i-wydziedziczenie]
 okladka: ../../assets/poradniki/dzial-spadku-mieszkanie/okladka.jpg
 zdjecia: Freepik
@@ -109,7 +109,7 @@ Przy umowie spłata może być niższa niż rynkowa – to sprawa rodziny. Trzeb
 
 ## Ile kosztuje dział spadku?
 
-**U notariusza** taksę liczy się od wartości całego dzielonego majątku (§ 2 ust. 3 pkt 2 rozporządzenia w sprawie taksy) – nie od wartości spłat. Dział nie ma obniżonej stawki, jaką ma np. sprzedaż mieszkania. Do taksy dochodzą wypisy aktu, wniosek do księgi wieczystej (300 zł) i 23% VAT. Notariusz pobiera też 200 zł opłaty sądowej za wpis właściciela w księdze wieczystej i przekazuje ją do sądu.
+**U notariusza** taksę liczy się od wartości całego dzielonego majątku (§ 2 ust. 3 pkt 2 rozporządzenia w sprawie taksy) – nie od wartości spłat. Kwotę dla Waszego majątku policzysz w [kalkulatorze taksy notarialnej](/firma/taksa-notarialna/). Dział nie ma obniżonej stawki, jaką ma np. sprzedaż mieszkania. Do taksy dochodzą wypisy aktu, wniosek do księgi wieczystej (300 zł) i 23% VAT. Notariusz pobiera też 200 zł opłaty sądowej za wpis właściciela w księdze wieczystej i przekazuje ją do sądu.
 
 | Wartość mieszkania | Taksa maks. netto | Razem z VAT, wypisami i wnioskiem* |
 | --- | --- | --- |
