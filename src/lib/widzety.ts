@@ -3249,6 +3249,33 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Czy to wpisać do PIT? – zwolnienia z art. 21 i wpływy poza PIT
+  'zwolnione-z-pit': async () => {
+    const { POZYCJE, ocen } = await import('./zwolnienia-pit');
+    return (el) => {
+      const okres: Record<string, string> = { rok: 'w roku', miesiac: 'miesięcznie', jednorazowo: 'jednorazowo' };
+      el.innerHTML = `<h3>Czy to trzeba wpisać do PIT?</h3>
+        <label>Co dostajesz?<select data-i="id">${POZYCJE.map((p) => `<option value="${p.id}">${p.nazwa}</option>`).join('')}</select></label>
+        <label data-o="kw"><span data-o="okres"></span><input type="number" min="0" step="1" value="1500" data-i="k"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const sel = el.querySelector<HTMLSelectElement>('[data-i="id"]')!;
+      const inp = el.querySelector<HTMLInputElement>('[data-i="k"]')!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      sel.value = el.dataset.start ?? 'zfss';
+      const licz = () => {
+        const p = POZYCJE.find((x) => x.id === sel.value)!;
+        const zLimitem = !!p.limit;
+        o('kw').hidden = !zLimitem;
+        o('okres').textContent = zLimitem ? `Kwota ${okres[p.okres!]} (zł)` : '';
+        const w = ocen(p.id, zLimitem ? +inp.value || 0 : 0);
+        o('werdykt').textContent = w.werdykt;
+        o('opis').textContent = w.opis;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Wdowa/wdowiec: PIT-37 wspólnie ze zmarłym małżonkiem (art. 6a) vs osobno
   'pit-zmarly': async () => {
     const { wdowaPit } = await import('./pit-zmarly');

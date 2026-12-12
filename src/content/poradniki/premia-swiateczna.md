@@ -70,7 +70,7 @@ Do premii pracodawca dopłaca swoje składki (ok. 20,5%) – firmę 1000 zł pre
 
 Limit 1000 zł obowiązuje także w 2026 r. – mimo postulatów (m.in. Rzecznika Praw Obywatelskich) nie został podniesiony. Liczą się **wszystkie** świadczenia z funduszu w roku: jeśli latem pracownik dostał 800 zł [„wczasów pod gruszą”](/poradniki/wczasy-pod-grusza/), do świąt zostaje mu tylko 200 zł zwolnienia.
 
-Osobno, **bez limitu**, zwolnione są dopłaty z ZFŚS do pobytu dziecka w żłobku, klubie dziecięcym i przedszkolu (art. 21 ust. 1 pkt 67a).
+Osobno, **bez limitu**, zwolnione są dopłaty z ZFŚS do pobytu dziecka w żłobku, klubie dziecięcym i przedszkolu (art. 21 ust. 1 pkt 67a). Pozostałe zwolnienia – od zapomóg losowych po stypendia – opisujemy w poradniku [co jest zwolnione z PIT](/poradniki/co-jest-zwolnione-z-pit/).
 
 ![Bon podarunkowy w świątecznej kopercie – bony z ZFŚS a podatek](../../assets/poradniki/premia-swiateczna/bon.jpg)
 

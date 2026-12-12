@@ -112,7 +112,7 @@ Kwadraty 5 i 6 dotyczą tylko nierezydentów z Unii Europejskiej, Europejskiego 
 
 Te przychody są zwolnione z podatku, więc **nie wpisuje się ich ponownie w części E**. W PIT-11 pracodawca podaje je w osobnych pozycjach. Łączny limit to **85 528 zł** na osobę, wspólny dla wszystkich czterech ulg i liczony razem z przychodami z firmy. Przy uldze dla rodzin 4+ dołącza się PIT/O z danymi co najmniej czworga dzieci.
 
-Szczegóły ulg opisują poradniki [ulga dla młodych](/poradniki/ulga-dla-mlodych/) i [ulga na powrót](/poradniki/ulga-na-powrot/).
+Szczegóły ulg opisują poradniki [ulga dla młodych](/poradniki/ulga-dla-mlodych/) i [ulga na powrót](/poradniki/ulga-na-powrot/). Świadczeń zwolnionych w całości – 800 plus, zasiłków rodzinnych, stypendiów – nie wpisuje się nigdzie; listę znajdziesz w poradniku [co jest zwolnione z PIT](/poradniki/co-jest-zwolnione-z-pit/).
 
 ## Jak przepisać PIT-11 do części E?
 

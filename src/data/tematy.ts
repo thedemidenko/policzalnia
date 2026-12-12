@@ -25,7 +25,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o PIT: rozliczenie roczne krok po kroku, PIT-37, PIT-11, PIT-2, ulgi na dzieci, dla młodych i seniorów, zwrot i dopłata podatku.',
     sekcja: 'praca',
     poradniki: [
-      'jak-rozliczyc-pit', 'ulgi-podatkowe', 'zwrot-podatku', 'pit-37', 'pit-11', 'pit-2', 'ulga-na-dzieci', 'samotny-rodzic-pit', 'pit-za-zmarlego', 'ulga-dla-mlodych',
+      'jak-rozliczyc-pit', 'ulgi-podatkowe', 'zwrot-podatku', 'pit-37', 'pit-11', 'pit-2', 'ulga-na-dzieci', 'samotny-rodzic-pit', 'pit-za-zmarlego', 'co-jest-zwolnione-z-pit', 'ulga-dla-mlodych',
       'ulga-dla-seniora', 'ulga-dla-rodzin-4plus', 'ulga-na-powrot', 'wspolne-rozliczenie-z-malzonkiem', 'drugi-prog-podatkowy',
       'koszty-uzyskania-przychodu', 'podatek-przed-koncem-roku', 'doplata-podatku', 'korekta-pit', 'dochody-z-zagranicy',
       'ulga-rehabilitacyjna', 'ulga-internetowa', 'darowizny-w-pit', '1-5-procent-podatku', 'zmiany-od-1-stycznia-2027',
