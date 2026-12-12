@@ -3249,6 +3249,42 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Wdowa/wdowiec: PIT-37 wspólnie ze zmarłym małżonkiem (art. 6a) vs osobno
+  'pit-zmarly': async () => {
+    const { wdowaPit } = await import('./pit-zmarly');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile da rozliczenie ze zmarłym małżonkiem?</h3>
+        <label>Twoja pensja brutto miesięcznie w 2026 r. <output data-o="b"></output><input type="range" min="4800" max="25000" step="100" value="${el.dataset.brutto ?? 9000}" data-i="b"></label>
+        <label>Dochód zmarłego małżonka<select data-i="r"><option value="emerytura" selected>emerytura</option><option value="etat">pensja z etatu</option></select></label>
+        <label>Kwota brutto miesięcznie <output data-o="zb"></output><input type="range" min="0" max="15000" step="100" value="3500" data-i="zb"></label>
+        <label>Miesiące wypłat w 2026 r. (do śmierci) <output data-o="m"></output><input type="range" min="0" max="12" step="1" value="3" data-i="m"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const b = +v('b'), zb = +v('zb'), m = +v('m'), r = v('r') as 'etat' | 'emerytura';
+        o('b').textContent = zc(b); o('zb').textContent = zc(zb); o('m').textContent = String(m);
+        const w = wdowaPit({ rok: 2026, brutto: b, zmarly: { rodzaj: r, brutto: zb, miesiecy: m } });
+        const [A, B] = w.osoby;
+        const wynik = (s: number) => (s >= 0 ? `zwrot ${zc(s)}` : `dopłata ${zc(-s)}`);
+        o('lista').innerHTML = ([
+          ['Twój dochód', zc(A.dochod)],
+          ['Dochód zmarłego małżonka', zc(B.dochod)],
+          ['Twój podatek, gdy rozliczasz się sam', zc(A.podatek)],
+          ['Podatek obojga przy rozliczeniu wspólnym', zc(w.razem.podatek)],
+          ['Twój PIT-37 osobno', wynik(A.zaliczki - A.podatek)],
+          ['Wspólny PIT-37 (zaliczki obojga)', wynik(w.razem.saldo)],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.oszczednosc > 1 ? `Wspólne rozliczenie obniża podatek o ${zc(w.oszczednosc)}` : 'Przy tych dochodach wspólne rozliczenie nic nie daje';
+        o('opis').textContent = `Twoja pensja przez cały 2026 r., PIT-2 złożony, skala 12% i 32%, bez ulg. Emerytura: zaliczki ZUS 12% minus 300 zł miesięcznie. Liczymy bez ulgi na dzieci. Rozliczenie wspólne wymaga wspólności majątkowej.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // PIT-36L pole po polu: KPiR → pozycje 28–146 zeznania na podatku liniowym
   'pit-36l-pola': async () => {
     const { pit36l } = await import('./pit36l');

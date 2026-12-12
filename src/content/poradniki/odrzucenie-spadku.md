@@ -159,7 +159,8 @@ Pół roku to niewiele, dlatego warto zacząć od razu:
 - **zapytaj bank** zmarłego o kredyty, debety i karty – po przedstawieniu aktu zgonu i dokumentu potwierdzającego pokrewieństwo,
 - **sprawdź księgę wieczystą** mieszkania – w dziale IV widać hipoteki,
 - **przejrzyj wyciągi** z rachunków – regularne spłaty rat zdradzają pożyczki, także te w firmach pozabankowych,
-- przy firmie – zapytaj ZUS i urząd skarbowy o zaległości.
+- przy firmie – zapytaj ZUS i urząd skarbowy o zaległości,
+- poproś urząd skarbowy o **zaświadczenie o zobowiązaniach spadkodawcy** (art. 306f Ordynacji podatkowej) – pokaże m.in. niezapłacony PIT. Co dalej z podatkiem zmarłego, piszemy w poradniku [PIT za zmarłego](/poradniki/pit-za-zmarlego/).
 
 Jeśli obraz się nie wyjaśnia, a termin się kończy, bezpieczniej jest odrzucić spadek albo świadomie zostać przy dobrodziejstwie inwentarza i od razu złożyć wykaz inwentarza. Przyjęcie proste przy nieznanych długach to największe ryzyko.
 

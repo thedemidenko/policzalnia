@@ -100,7 +100,7 @@ Warunki z art. 6 ustawy o PIT:
 - żaden z małżonków nie płaci **podatku liniowego** ani **ryczałtu** od działalności – ryczałt od prywatnego najmu nie przeszkadza,
 - wniosek składa się w zeznaniu (PIT-37 albo PIT-36) – wystarczy, że złoży go jeden z małżonków.
 
-Wdowa lub wdowiec mogą rozliczyć się wspólnie ze zmarłym małżonkiem, jeśli małżonek zmarł w trakcie roku albo po jego końcu, ale przed złożeniem zeznania (art. 6a).
+Wdowa lub wdowiec mogą rozliczyć się wspólnie ze zmarłym małżonkiem, jeśli małżonek zmarł w trakcie roku albo po jego końcu, ale przed złożeniem zeznania (art. 6a). Jak wypełnić takie zeznanie i ile to daje, pokazujemy w poradniku [PIT za zmarłego](/poradniki/pit-za-zmarlego/).
 
 ## Jak rozlicza się samotny rodzic?
 
