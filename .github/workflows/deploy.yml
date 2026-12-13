@@ -29,6 +29,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: IndexNow – zmienione adresy
+        run: python3 tools/indexnow-ci.py diff
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow
+          path: indexnow-urls.txt
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -41,3 +48,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow
+      - name: Zgłoś do IndexNow
+        run: sleep 30 && python3 tools/indexnow-ci.py send
