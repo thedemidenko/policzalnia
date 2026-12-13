@@ -25,6 +25,7 @@ faq:
   - pytanie: Ile komornik zabierze przy pół etatu?
     odpowiedz: Kwota wolna maleje proporcjonalnie do etatu – w 2027 r. przy 1/2 etatu wynosi 1851,97 zł, przy 3/4 etatu 2777,95 zł. Granica połowy wypłaty na inne długi i 3/5 na alimenty się nie zmienia.
 powiazane:
+  - kalkulator-alimentow
   - kalkulator-wynagrodzen
   - umowa-zlecenie
   - zwolnienie-lekarskie

@@ -19,6 +19,7 @@ faq:
   - pytanie: Kiedy przedawniają się zaległe wynagrodzenie i podatek?
     odpowiedz: Roszczenia ze stosunku pracy, w tym zaległa pensja – po 3 latach od wymagalności, bez przesuwania na koniec roku. Zaległy podatek – z końcem roku, w którym minęło 5 lat od końca roku, w którym upłynął termin płatności.
 powiazane:
+  - kalkulator-alimentow
   - kalkulator-odsetek
   - kalkulator-dat
   - oplata-sadowa

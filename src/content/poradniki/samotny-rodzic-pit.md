@@ -11,7 +11,7 @@ w_skrocie:
   - "Uczące się dziecko 18–25 lat nie może mieć dochodów ponad <b>23 741,88 zł</b> za 2026 r. (renta rodzinna się nie liczy)."
   - "Prawo <b>przepada</b> przy wspólnym wychowywaniu z drugim rodzicem, także w opiece naprzemiennej, oraz przy podatku liniowym lub ryczałcie od firmy."
   - "Ulga na dzieci przysługuje <b>dodatkowo</b>. Przy jednym dziecku limit dochodu samotnego rodzica to 112 000 zł."
-kalkulatory: [wspolne-rozliczenie, kalkulator-zwrotu-podatku, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-alimentow, wspolne-rozliczenie, kalkulator-zwrotu-podatku, kalkulator-wynagrodzen]
 czytaj_tez: [ulga-na-dzieci, pit-37, pit-za-zmarlego]
 okladka: ../../assets/poradniki/samotny-rodzic-pit/okladka.jpg
 zdjecia: Freepik
@@ -183,7 +183,7 @@ Na sytuacje graniczne patrzy się zawsze tak samo: czy w roku podatkowym rodzic 
 
 Jeśli wcześniej rozliczano się indywidualnie, a warunki były spełnione, można złożyć **korektę** zeznania i zmienić sposób rozliczenia. Korektę składa się na tym samym formularzu za dany rok, z zaznaczeniem „korekta”, a nadpłata wraca z urzędu. Termin wynika z przedawnienia – 5 lat od końca roku, w którym minął termin zapłaty podatku. Za 2020 r. to koniec 2026 r. – **na korektę za 2020 r. zostało kilka tygodni**. Za 2021 r. jest czas do końca 2027 r.
 
-Kolejność kroków i zasady zwrotu nadpłaty opisujemy w poradniku [korekta PIT](/poradniki/korekta-pit/). Samotny rodzic, któremu drugi rodzic nie płaci zasądzonych alimentów, może też dostać do 1000 zł miesięcznie na dziecko z [funduszu alimentacyjnego](/poradniki/fundusz-alimentacyjny/).
+Kolejność kroków i zasady zwrotu nadpłaty opisujemy w poradniku [korekta PIT](/poradniki/korekta-pit/). Samotny rodzic, któremu drugi rodzic nie płaci zasądzonych alimentów, może też dostać do 1000 zł miesięcznie na dziecko z [funduszu alimentacyjnego](/poradniki/fundusz-alimentacyjny/). Zaległe alimenty z odsetkami policzysz w [kalkulatorze alimentów](/praca/kalkulator-alimentow/).
 
 ## Jakie błędy zdarzają się najczęściej?
 

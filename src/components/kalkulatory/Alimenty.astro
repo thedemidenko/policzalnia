@@ -1,0 +1,162 @@
+---
+import { KATEGORIE } from '../../lib/alimenty-na-dziecko';
+---
+<form id="k-ali" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Co chcesz policzyć?</legend>
+    <label><input type="radio" name="tryb" value="wysokosc" checked /><span>wysokość alimentów</span></label>
+    <label><input type="radio" name="tryb" value="zalegle" /><span>zaległe z odsetkami</span></label>
+  </fieldset>
+
+  <div data-tryb="wysokosc">
+    <p class="struktura-tytul">Miesięczne koszty utrzymania dziecka</p>
+    <div class="pole-para">
+      {KATEGORIE.map((k) => (
+        <div class="pole">
+          <label for={`al-${k.id}`}>{k.nazwa}</label>
+          <div class="kwota" data-jedn="zł"><input id={`al-${k.id}`} name={k.id} type="text" inputmode="decimal" value={String(k.domyslnie)} /></div>
+        </div>
+      ))}
+    </div>
+    <small style="display:block;margin-bottom:1rem">Przykładowe kwoty – wpisz własne. Liczą się wydatki tylko na dziecko; wspólne (czynsz, prąd) podziel przez liczbę domowników.</small>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="al-a">Dochód netto rodzica, z którym mieszka dziecko</label>
+        <div class="kwota" data-jedn="zł"><input id="al-a" name="dochodA" type="text" inputmode="decimal" value="4500" /></div>
+      </div>
+      <div class="pole">
+        <label for="al-b">Dochód netto drugiego rodzica</label>
+        <div class="kwota" data-jedn="zł"><input id="al-b" name="dochodB" type="text" inputmode="decimal" value="6500" aria-describedby="al-b-pod" /></div>
+        <small id="al-b-pod">Sąd patrzy na możliwości zarobkowe, nie tylko na pensję z umowy.</small>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="al-op">Opieka nad dzieckiem</label>
+        <select id="al-op" name="opieka">
+          <option value="kontakty">u jednego rodzica</option>
+          <option value="naprzemienna">naprzemienna (po połowie)</option>
+        </select>
+      </div>
+      <div class="pole" data-starania>
+        <label for="al-st">Osobiste starania rodzica opiekującego się dzieckiem</label>
+        <select id="al-st" name="starania" aria-describedby="al-st-pod">
+          <option value="0">nie uwzględniaj</option>
+          <option value="0.25">pokrywają ¼ jego udziału</option>
+          <option value="0.5">pokrywają ½ jego udziału</option>
+          <option value="1">pokrywają cały jego udział</option>
+        </select>
+        <small id="al-st-pod">Codzienna opieka to też wykonanie obowiązku alimentacyjnego (art. 135 § 2 KRO).</small>
+      </div>
+    </div>
+  </div>
+
+  <div data-tryb="zalegle" hidden>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="al-rata">Alimenty miesięcznie</label>
+        <div class="kwota" data-jedn="zł"><input id="al-rata" name="rata" type="text" inputmode="decimal" value="1000" /></div>
+      </div>
+      <div class="pole">
+        <label for="al-dz">Płatne do dnia miesiąca</label>
+        <div class="kwota" data-jedn="dzień"><input id="al-dz" name="dzien" type="text" inputmode="numeric" value="10" /></div>
+      </div>
+    </div>
+    <div class="pole-para">
+      <div class="pole">
+        <label for="al-od">Pierwszy niezapłacony miesiąc</label>
+        <input id="al-od" name="od" type="month" />
+      </div>
+      <div class="pole">
+        <label for="al-do">Licz do dnia</label>
+        <input id="al-do" name="do" type="date" />
+      </div>
+    </div>
+    <label class="przelacznik"><input type="checkbox" name="odsetki" value="1" checked /> Dolicz odsetki ustawowe za opóźnienie</label>
+  </div>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="al-dl"></dl>
+  <ul class="uwagi" id="al-uwagi" hidden></ul>
+  <div class="suma"><span id="al-suma-et">Alimenty miesięcznie</span><strong id="al-wynik" data-glowny="Alimenty miesięcznie"></strong></div>
+  <div class="stopka-paragonu" id="al-stopka">policzalnia.pl · szacunek, decyduje sąd</div>
+</div></div>
+<div class="rozbicie zus-podsumowanie" id="al-raty-box" hidden>
+  <p class="struktura-tytul">Zaległe raty</p>
+  <div class="tabela-przewijana"><table class="tabela-etapow"><thead><tr><th>Termin</th><th>Rata</th><th>Odsetki</th><th>Status</th></tr></thead><tbody id="al-raty"></tbody></table></div>
+</div>
+<script>
+  import { KATEGORIE, szacujAlimenty, zalegleAlimenty, type Opieka } from '../../lib/alimenty-na-dziecko';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+  import { stopaOdsetek } from '../../lib/odsetki';
+
+  const form = document.getElementById('k-ali') as HTMLFormElement;
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const pl = (iso: string) => iso.split('-').reverse().join('.');
+  const lokalnie = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const proc = (n: number) => `${n.toLocaleString('pl-PL', { maximumFractionDigits: 1 })}%`;
+
+  if (!el('do').value) el('do').value = lokalnie(new Date());
+  if (!el('od').value) { const t = new Date(); t.setMonth(t.getMonth() - 6); el('od').value = lokalnie(t).slice(0, 7); }
+
+  const przelicz = () => {
+    const tryb = val('tryb');
+    form.querySelectorAll<HTMLElement>('[data-tryb]').forEach((x) => (x.hidden = x.dataset.tryb !== tryb));
+    const uwagi: string[] = [];
+    const ul = $('al-uwagi');
+
+    if (tryb === 'wysokosc') {
+      $('al-raty-box').hidden = true;
+      const opieka = val('opieka') as Opieka;
+      (form.querySelector('[data-starania]') as HTMLElement).hidden = opieka === 'naprzemienna';
+      const koszty = KATEGORIE.reduce((s, k) => s + liczba(val(k.id)), 0);
+      const A = liczba(val('dochodA')), B = liczba(val('dochodB'));
+      const w = szacujAlimenty({ koszty, dochodOpiekuna: A, dochodDrugiego: B, starania: +val('starania'), opieka });
+      $('al-dl').innerHTML = [
+        `<dt>Koszty dziecka</dt><dd>${zl(koszty)}</dd>`,
+        `<dt>Udział płacącego</dt><dd>${proc(w.udzialDrugiego)}</dd>`,
+        `<dt>Podział kosztów</dt><dd>${zl(w.podzialKosztow)}</dd>`,
+        `<dt>Rodzic z dzieckiem</dt><dd>${zl(w.opiekun)}</dd>`,
+        `<dt>% jego dochodu</dt><dd>${proc(w.procentDochodu)}</dd>`,
+        `<dt>Zostaje mu</dt><dd>${zl(w.zostajeDrugiemu)}</dd>`,
+        `<dt>Rocznie</dt><dd>${zl(w.rocznie)}</dd>`,
+      ].join('');
+      $('al-suma-et').textContent = 'Alimenty miesięcznie';
+      $('al-wynik').dataset.glowny = 'Alimenty miesięcznie';
+      ustawKwote($('al-wynik'), w.alimenty);
+      $('al-stopka').textContent = 'policzalnia.pl · szacunek, decyduje sąd';
+      if (opieka === 'naprzemienna') uwagi.push('Przy opiece po połowie każde z rodziców pokrywa koszty na bieżąco. Alimenty płaci zwykle ten, kto zarabia więcej – wyrównują różnicę udziałów w kosztach.');
+      else if (+val('starania') > 0) uwagi.push(`Bez uwzględnienia osobistych starań drugi rodzic pokrywałby ${zl(w.podzialKosztow)} – czyli swój udział w kosztach według dochodów.`);
+      if (w.procentDochodu > 50) uwagi.push('Alimenty przekraczają połowę dochodu płacącego. Sąd bierze pod uwagę jego możliwości i zwykle zostawia mu środki na własne utrzymanie.');
+      uwagi.push('Polskie prawo nie ma tabeli alimentów. Sąd ocenia usprawiedliwione potrzeby dziecka i możliwości zarobkowe rodziców (art. 135 KRO) – wynik to punkt wyjścia do rozmowy, ugody albo pozwu.');
+      uwagi.push('800 plus, zasiłek rodzinny ani świadczenie z funduszu alimentacyjnego nie obniżają alimentów (art. 135 § 3 KRO) – nie odejmuj ich od kosztów.');
+    } else {
+      const doDnia = val('do'), od = val('od');
+      const dz = Math.min(31, Math.max(1, Math.round(liczba(val('dzien'))) || 10));
+      const w = zalegleAlimenty(liczba(val('rata')), od, doDnia, dz, !el('odsetki').checked);
+      $('al-dl').innerHTML = [
+        `<dt>Zaległe raty</dt><dd>${w.liczbaRat}</dd>`,
+        `<dt>Zaległość</dt><dd>${zl(w.kapital)}</dd>`,
+        el('odsetki').checked ? `<dt>Odsetki</dt><dd>${zl(w.odsetki)}</dd>` : '',
+        w.przedawnione ? `<dt>Przedawnione raty</dt><dd>${w.przedawnione}</dd>` : '',
+      ].join('');
+      $('al-suma-et').textContent = 'Do zapłaty';
+      $('al-wynik').dataset.glowny = 'Do zapłaty';
+      ustawKwote($('al-wynik'), w.razem);
+      $('al-stopka').textContent = doDnia ? `policzalnia.pl · stan na ${pl(doDnia)}` : 'policzalnia.pl';
+      const opis = { wymagalna: '', 'moze-przedawniona': 'może być przedawniona', przedawniona: 'przedawniona – poza sumą' };
+      $('al-raty').innerHTML = w.raty.map((r) => `<tr><td>${pl(r.termin)}</td><td>${zl(r.kwota)}</td><td>${zl(r.odsetki)}</td><td>${opis[r.status]}</td></tr>`).join('');
+      $('al-raty-box').hidden = !w.raty.length;
+      if (!w.raty.length) uwagi.push('Brak rat do policzenia – sprawdź kwotę i daty.');
+      if (w.przedawnione) uwagi.push(`${w.przedawnione} najstarsze raty są starsze niż 3 lata i przedawniły się (art. 137 § 1 KRO) – chyba że bieg przedawnienia przerwał np. wniosek do komornika. Wtedy liczą się w całości.`);
+      if (w.watpliwe) uwagi.push(`${w.watpliwe} rat minęło 3 lata, ale nie minął koniec roku kalendarzowego. Część sądów stosuje art. 118 KC i liczy przedawnienie do końca roku – dlatego wliczamy je do sumy.`);
+      uwagi.push(`Odsetki ustawowe za opóźnienie (${doDnia ? `${stopaOdsetek('opoznienie', doDnia).toLocaleString('pl-PL')}% rocznie na ${pl(doDnia)}` : 'stopa referencyjna NBP + 5,5 pkt proc.'}) należą się od dnia po terminie każdej raty (art. 481 KC). Termin w dzień wolny przesuwamy na najbliższy dzień roboczy.`);
+      uwagi.push('Gdy egzekucja komornicza jest bezskuteczna, dziecko może dostać do 1000 zł miesięcznie z funduszu alimentacyjnego – jeśli dochód rodziny nie przekracza 1665 zł netto na osobę.');
+    }
+    ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

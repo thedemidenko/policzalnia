@@ -11,7 +11,7 @@ w_skrocie:
   - "Wniosek do <b>30 kwietnia</b> – wypłata do 30 czerwca; w maju – do 31 lipca; w czerwcu – do 31 sierpnia. Złożony <b>po 30 czerwca</b> daje prawo dopiero od miesiąca złożenia."
   - "Na noworodka wniosek złożony w ciągu <b>3 miesięcy od urodzenia</b> daje świadczenie od miesiąca urodzenia."
   - "800 plus jest <b>wolne od podatku</b>. Cudzoziemcy spoza UE muszą być aktywni zawodowo w Polsce, a dzieci – chodzić do polskiej szkoły."
-kalkulatory: [kalkulator-zwrotu-podatku, urlop-macierzynski, wspolne-rozliczenie]
+kalkulatory: [kalkulator-alimentow, kalkulator-zwrotu-podatku, urlop-macierzynski, wspolne-rozliczenie]
 czytaj_tez: [ulga-na-dzieci, urlop-wychowawczy, urlop-ojcowski]
 okladka: ../../assets/poradniki/800-plus/okladka.jpg
 zdjecia: Freepik
@@ -56,7 +56,7 @@ draft: false
 - **opiekunowi faktycznemu**, prawnemu albo tymczasowemu,
 - **rodzinie zastępczej**, rodzinnemu domowi dziecka, placówce opiekuńczo-wychowawczej, domowi pomocy społecznej.
 
-Gdy o świadczenie wystąpią oboje rodzice, ZUS wypłaca je temu, kto **faktycznie opiekuje się dzieckiem**; przy równej opiece – temu, kto pierwszy złożył wniosek (art. 22). Przy **opiece naprzemiennej** orzeczonej przez sąd każdy z rodziców dostaje **połowę – 400 zł** (art. 5 ust. 2a). 800 plus nie zastępuje alimentów – gdy drugi rodzic ich nie płaci, a egzekucja jest bezskuteczna, pomaga [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/).
+Gdy o świadczenie wystąpią oboje rodzice, ZUS wypłaca je temu, kto **faktycznie opiekuje się dzieckiem**; przy równej opiece – temu, kto pierwszy złożył wniosek (art. 22). Przy **opiece naprzemiennej** orzeczonej przez sąd każdy z rodziców dostaje **połowę – 400 zł** (art. 5 ust. 2a). 800 plus nie zastępuje alimentów – gdy drugi rodzic ich nie płaci, a egzekucja jest bezskuteczna, pomaga [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/). 800 plus nie obniża przy tym alimentów od drugiego rodzica (art. 135 § 3 KRO) – ich wysokość oszacujesz w [kalkulatorze alimentów](/praca/kalkulator-alimentow/).
 
 | Liczba dzieci | Miesięcznie | Rocznie |
 | --- | --- | --- |

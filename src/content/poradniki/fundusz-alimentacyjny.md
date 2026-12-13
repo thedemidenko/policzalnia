@@ -11,7 +11,7 @@ w_skrocie:
   - "Przy przekroczeniu kryterium świadczenie maleje o kwotę nadwyżki (<b>złotówka za złotówkę</b>); poniżej 100 zł nie jest wypłacane."
   - "Warunek: <b>bezskuteczna egzekucja</b> – przez ostatnie 2 miesiące komornik nie ściągnął pełnych alimentów. Świadczenie przysługuje do 18 lat, do 25 lat w czasie nauki, a przy znacznym stopniu niepełnosprawności bez limitu wieku."
   - "Okres: <b>1 października 2027 – 30 września 2028</b>. Wnioski online od <b>1 lipca</b>, papierowe od <b>1 sierpnia</b>; złożone do 31 sierpnia – wypłata za październik do 31 października."
-kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku]
+kalkulatory: [kalkulator-alimentow, kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku]
 czytaj_tez: [alimenty-w-pit, 800-plus, ulga-na-dzieci]
 okladka: ../../assets/poradniki/fundusz-alimentacyjny/okladka.jpg
 zdjecia: Freepik
@@ -54,7 +54,7 @@ draft: false
 
 Świadczenie z funduszu alimentacyjnego dostaje **osoba uprawniona do alimentów** – najczęściej dziecko, w którego imieniu wniosek składa rodzic – gdy spełnione są warunki (art. 2 i 9 ustawy o pomocy osobom uprawnionym do alimentów):
 
-- alimenty są ustalone **tytułem wykonawczym** – wyrokiem, postanowieniem o zabezpieczeniu, ugodą sądową albo przed mediatorem,
+- alimenty są ustalone **tytułem wykonawczym** – wyrokiem, postanowieniem o zabezpieczeniu, ugodą sądową albo przed mediatorem (zaległe raty z odsetkami policzysz w [kalkulatorze alimentów](/praca/kalkulator-alimentow/)),
 - **egzekucja jest bezskuteczna** – przez ostatnie **2 miesiące** komornik nie ściągnął pełnych alimentów (bieżących i zaległych) – ile może zająć z pensji czy emerytury dłużnika, pokazuje [kalkulator potrąceń komorniczych](/praca/potracenia-z-wynagrodzenia/), a opłatę pobieraną przez komornika od dłużnika – [kalkulator kosztów komorniczych](/firma/koszty-komornicze/); bezskuteczna jest też egzekucja, której nie da się prowadzić, bo dłużnik mieszka za granicą,
 - **dochód rodziny** nie przekracza kryterium (z zasadą „złotówka za złotówkę”),
 - dziecko ma **mniej niż 18 lat**, a jeśli uczy się w szkole lub na studiach – **mniej niż 25 lat**; przy orzeczeniu o **znacznym stopniu niepełnosprawności** – bez limitu wieku.

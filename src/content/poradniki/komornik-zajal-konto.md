@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Spłata u komornika w miesiąc</b> od doręczenia zawiadomienia o wszczęciu egzekucji to opłata 3% zamiast 10% – przy długu 10 000 zł to 300 zł zamiast 1000 zł."
   - "<b>Na koncie</b> co miesiąc zostaje wolne 75% płacy minimalnej (3712,50 zł w 2027 r.). 800 plus i świadczenia rodzinne w ogóle nie podlegają zajęciu."
   - "<b>Przedawniony dług:</b> jeśli przedawnił się przed złożeniem wniosku do komornika, możesz żądać umorzenia egzekucji (art. 825 pkt 1¹ KPC)."
-kalkulatory: [potracenia-z-wynagrodzenia, koszty-komornicze, przedawnienie]
+kalkulatory: [kalkulator-alimentow, potracenia-z-wynagrodzenia, koszty-komornicze, przedawnienie]
 czytaj_tez: [nie-mam-z-czego-splacac-kredytu, jak-odzyskac-dlug, konsolidacja-kredytow]
 okladka: ../../assets/poradniki/komornik-zajal-konto/okladka.jpg
 zdjecia: Freepik
@@ -109,7 +109,7 @@ Datę przedawnienia sprawdzisz w [kalkulatorze przedawnienia](/firma/przedawnien
 
 **Konto.** Zajęcie rachunku obejmuje pieniądze, które na nim są, wpłacone później i trafiające na nowe rachunki otwarte w tym banku po zajęciu (art. 890 § 1 KPC). Wolne od zajęcia jest w każdym miesiącu **75% płacy minimalnej** – 3604,50 zł w 2026 r. i **3712,50 zł w 2027 r.** – łącznie na rachunkach w danym banku (art. 54 Prawa bankowego). Przy alimentach tej ochrony nie ma. Poza limitem zajęciu w ogóle nie podlegają m.in. 800 plus, świadczenia rodzinne, dobry start i inne świadczenia wolne od egzekucji (art. 890 § 1¹ KPC). Jeśli bank zablokował takie pieniądze, napisz do komornika i banku z potwierdzeniem, skąd pochodzi wpływ.
 
-**Pensja.** Pracodawca potrąca najwyżej połowę wynagrodzenia na rękę, ale zawsze musi zostać płaca minimalna netto – w 2027 r. 3703,93 zł przy pełnym etacie i PIT-2. Przy alimentach granica to 3/5 pensji bez kwoty wolnej. Dokładne kwoty dla twojej pensji, emerytury czy zlecenia pokaże [kalkulator potrąceń z wynagrodzenia](/praca/potracenia-z-wynagrodzenia/).
+**Pensja.** Pracodawca potrąca najwyżej połowę wynagrodzenia na rękę, ale zawsze musi zostać płaca minimalna netto – w 2027 r. 3703,93 zł przy pełnym etacie i PIT-2. Przy alimentach granica to 3/5 pensji bez kwoty wolnej. Dokładne kwoty dla twojej pensji, emerytury czy zlecenia pokaże [kalkulator potrąceń z wynagrodzenia](/praca/potracenia-z-wynagrodzenia/). Zaległe alimenty z odsetkami ustawowymi policzysz w [kalkulatorze alimentów](/praca/kalkulator-alimentow/).
 
 Uwaga na podwójne zajęcie. Jeśli pensja po potrąceniu u pracodawcy trafia na konto, które też jest zajęte, komornik może sięgnąć po nadwyżkę ponad kwotę wolną rachunku. Pracodawca przy zmianie pracy zawiadamia komornika, a ten kieruje zajęcie do nowego pracodawcy – zmiana etatu niczego nie zatrzyma.
 

@@ -110,6 +110,7 @@ content:
             - { value: karta-kredytowa, label: Spłata karty kredytowej }
             - { value: sprzedaz-samochodu, label: Podatek od sprzedaży samochodu }
             - { value: taksa-notarialna, label: Taksa notarialna }
+            - { value: alimenty, label: Alimenty na dziecko (wysokość i zaległe) }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }

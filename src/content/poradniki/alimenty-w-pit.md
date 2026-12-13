@@ -11,7 +11,7 @@ w_skrocie:
   - "Nadwyżkę ponad 700 zł i alimenty dobrowolne na inne osoby wykazuje się w <b>PIT-36</b> jako przychód z innych źródeł."
   - "Płacący alimenty <b>nie odliczy ich</b> od dochodu ani podatku. Może za to mieć prawo do <b>ulgi na dzieci</b>."
   - "Świadczenia z <b>funduszu alimentacyjnego</b> są wolne od podatku."
-kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-alimentow, kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
 czytaj_tez: [fundusz-alimentacyjny, ulga-na-dzieci, samotny-rodzic-pit]
 okladka: ../../assets/poradniki/alimenty-w-pit/okladka.jpg
 zdjecia: Freepik
@@ -54,7 +54,7 @@ PIT-36 | zeznanie dla opodatkowanej części
 
 ## Czy alimenty są opodatkowane?
 
-Co do zasady tak – alimenty to **przychód z innych źródeł** (art. 20 ust. 1 ustawy o PIT). W praktyce większość z nich jest jednak zwolniona z podatku przez art. 21 ust. 1 pkt 127. Wszystko zależy od tego, **na kogo** są alimenty i **na jakiej podstawie** się je płaci:
+Co do zasady tak – alimenty to **przychód z innych źródeł** (art. 20 ust. 1 ustawy o PIT). W praktyce większość z nich jest jednak zwolniona z podatku przez art. 21 ust. 1 pkt 127. Wszystko zależy od tego, **na kogo** są alimenty i **na jakiej podstawie** się je płaci (samą wysokość alimentów oszacujesz w [kalkulatorze alimentów](/praca/kalkulator-alimentow/)):
 
 | Na kogo | Podstawa | Zwolnienie |
 | --- | --- | --- |
