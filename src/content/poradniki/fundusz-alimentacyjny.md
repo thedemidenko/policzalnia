@@ -12,7 +12,7 @@ w_skrocie:
   - "Warunek: <b>bezskuteczna egzekucja</b> – przez ostatnie 2 miesiące komornik nie ściągnął pełnych alimentów. Świadczenie przysługuje do 18 lat, do 25 lat w czasie nauki, a przy znacznym stopniu niepełnosprawności bez limitu wieku."
   - "Okres: <b>1 października 2027 – 30 września 2028</b>. Wnioski online od <b>1 lipca</b>, papierowe od <b>1 sierpnia</b>; złożone do 31 sierpnia – wypłata za październik do 31 października."
 kalkulatory: [kalkulator-alimentow, kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku]
-czytaj_tez: [alimenty-w-pit, 800-plus, ulga-na-dzieci]
+czytaj_tez: [podwyzszenie-alimentow, alimenty-w-pit, 800-plus]
 okladka: ../../assets/poradniki/fundusz-alimentacyjny/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -63,7 +63,7 @@ draft: false
 
 ## Ile wynosi świadczenie z funduszu alimentacyjnego?
 
-Świadczenie jest równe **bieżąco ustalonym alimentom**, ale wynosi **najwyżej 1000 zł miesięcznie** na dziecko (art. 10 ust. 1). Gdy sąd zasądził jedną kwotę na kilkoro dzieci, na każde przypada jej równa część (art. 11).
+Świadczenie jest równe **bieżąco ustalonym alimentom**, ale wynosi **najwyżej 1000 zł miesięcznie** na dziecko (art. 10 ust. 1). Gdy sąd zasądził jedną kwotę na kilkoro dzieci, na każde przypada jej równa część (art. 11). Niskie alimenty sprzed lat oznaczają więc niskie świadczenie – warto rozważyć [podwyższenie alimentów](/poradniki/podwyzszenie-alimentow/).
 
 | Zasądzone alimenty | Świadczenie (dochód w kryterium) |
 | --- | --- |

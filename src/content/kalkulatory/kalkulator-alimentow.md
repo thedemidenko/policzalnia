@@ -28,6 +28,7 @@ powiazane:
   - oplata-sadowa
   - zachowek
 poradniki:
+  - podwyzszenie-alimentow
   - fundusz-alimentacyjny
   - alimenty-w-pit
   - 800-plus
@@ -66,7 +67,7 @@ Od dwóch rzeczy naraz (art. 135 § 1 Kodeksu rodzinnego i opiekuńczego):
 - **usprawiedliwionych potrzeb dziecka** – jedzenia, ubrań, mieszkania, nauki, leczenia, ale też rozwoju i wypoczynku na poziomie, na jakim żyją rodzice,
 - **możliwości zarobkowych i majątkowych rodziców** – nie tylko tego, ile ktoś zarabia, ale ile mógłby zarabiać przy swoich kwalifikacjach.
 
-Obowiązek ciąży na **obojgu rodzicach** w częściach odpowiadających ich możliwościom (art. 129 § 2 KRO). Dlatego kalkulator dzieli koszty według proporcji dochodów. Gdy rodzic rzucił pracę albo przepisał majątek, żeby płacić mniej, sąd tego nie uwzględni (art. 136 KRO).
+Obowiązek ciąży na **obojgu rodzicach** w częściach odpowiadających ich możliwościom (art. 129 § 2 KRO). Dlatego kalkulator dzieli koszty według proporcji dochodów. Gdy rodzic rzucił pracę albo przepisał majątek, żeby płacić mniej, sąd tego nie uwzględni (art. 136 KRO). Gdy alimenty są już zasądzone, a potrzeby wzrosły, pomaga [pozew o podwyższenie alimentów](/poradniki/podwyzszenie-alimentow/).
 
 Polskie prawo nie ma tabeli alimentów ani procentu od pensji. Ministerstwo Sprawiedliwości opublikowało tablicę alimentacyjną w lipcu 2025 r., ale wycofało ją po dwóch dniach – i nawet wtedy nie była wiążąca. W 2026 r. resort zapowiedział projekt tzw. alimentów podstawowych powiązanych z płacą minimalną; to na razie projekt, nie obowiązujące prawo.
 

@@ -12,7 +12,7 @@ w_skrocie:
   - "Płacący alimenty <b>nie odliczy ich</b> od dochodu ani podatku. Może za to mieć prawo do <b>ulgi na dzieci</b>."
   - "Świadczenia z <b>funduszu alimentacyjnego</b> są wolne od podatku."
 kalkulatory: [kalkulator-alimentow, kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
-czytaj_tez: [fundusz-alimentacyjny, ulga-na-dzieci, samotny-rodzic-pit]
+czytaj_tez: [podwyzszenie-alimentow, fundusz-alimentacyjny, ulga-na-dzieci]
 okladka: ../../assets/poradniki/alimenty-w-pit/okladka.jpg
 zdjecia: Freepik
 faq:

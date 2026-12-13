@@ -3312,6 +3312,44 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Podwyższenie alimentów: inflacja od wyroku, WPS, wyrównanie
+  'podwyzszenie-alimentow': async () => {
+    const { ocenPodwyzszenie } = await import('./podwyzszenie-alimentow');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const rokTeraz = 2026;
+      const lata = Array.from({ length: 16 }, (_, i) => rokTeraz - i);
+      el.innerHTML = `<h3>O ile podnieść alimenty?</h3>
+        <label>Obecne alimenty miesięcznie <output data-o="k"></output><input type="range" min="200" max="4000" step="50" value="${el.dataset.kwota ?? 800}" data-i="k"></label>
+        <label>Rok wyroku lub ugody<select data-i="r">${lata.map((r) => `<option${r === 2021 ? ' selected' : ''}>${r}</option>`).join('')}</select></label>
+        <label>Żądana kwota (0 = po inflacji) <output data-o="z"></output><input type="range" min="0" max="5000" step="50" value="0" data-i="z"></label>
+        <label>Ile miesięcy może trwać sprawa <output data-o="m"></output><input type="range" min="1" max="18" step="1" value="6" data-i="m"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => el.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const k = +v('k'), r = +v('r'), z = +v('z'), m = +v('m');
+        o('k').textContent = zc(k); o('z').textContent = z ? zc(z) : 'po inflacji'; o('m').textContent = String(m);
+        const w = ocenPodwyzszenie({ obecne: k, rok: r, mies: 6, zadane: z, miesiacyProcesu: m });
+        const stan = w.stanNa.split('-').reverse().join('.');
+        o('lista').innerHTML = ([
+          [`Inflacja od połowy ${r} r. do ${stan}`, `${w.inflacja.toLocaleString('pl-PL')}%`],
+          [`${zc(k)} z ${r} r. to dziś`, zc(w.poInflacji)],
+          ['Żądane alimenty', zc(w.zadane)],
+          ['Wartość przedmiotu sporu (różnica × 12)', zc(w.wps)],
+          ['Opłata od pozwu dziecka', '0 zł'],
+          [`Wyrównanie od dnia pozwu za ${m} mies.`, zc(w.wyrownanie)],
+          ['Więcej rocznie', zc(w.rocznie)],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.roznica > 0 ? `+${zc(w.roznica)} miesięcznie` : 'Żądana kwota nie jest wyższa od obecnej';
+        o('opis').textContent = `Inflacja z danych GUS (wskaźnik cen konsumpcyjnych). Sama inflacja to argument, ale sąd oczekuje też dowodów wzrostu potrzeb dziecka lub możliwości rodzica (art. 138 KRO). Gdyby zobowiązany pozwał o obniżenie o tę samą kwotę, zapłaciłby ${zc(w.oplataObnizenie)} opłaty.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // PIT-36L pole po polu: KPiR → pozycje 28–146 zeznania na podatku liniowym
   'pit-36l-pola': async () => {
     const { pit36l } = await import('./pit36l');

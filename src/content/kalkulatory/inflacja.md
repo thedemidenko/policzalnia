@@ -34,6 +34,7 @@ powiazane:
   - waloryzacja-emerytur
 poradniki:
   - obligacje-czy-lokata
+  - podwyzszenie-alimentow
   - nadplacac-kredyt-czy-inwestowac
 zrodla:
   - nazwa: GUS – wskaźniki cen towarów i usług konsumpcyjnych (roczne od 1950 r., miesięczne od 1982 r.)
