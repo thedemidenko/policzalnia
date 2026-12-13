@@ -118,7 +118,7 @@ import { TEMATY, urlTematu } from '../data/tematy';
       <nav class="szuflada-reszta" aria-label="Narzędzia">
         <a href="/wskazniki/">Wskaźniki</a><a href="/terminarz/">Terminarz 2027</a><a href="/wzory/">Wzory pism</a>
       </nav>
-      <nav class="szuflada-info" aria-label="Informacje">{strony.filter((x) => ['o-nas', 'metodologia', 'kontakt'].includes(x.data.slug)).map((x) => <a href={`/${x.data.slug}/`}>{x.data.title}</a>)}</nav>
+      <nav class="szuflada-info" aria-label="Informacje">{strony.filter((x) => ['o-nas', 'metodologia', 'kontakt', 'wspolpraca'].includes(x.data.slug)).map((x) => <a href={`/${x.data.slug}/`}>{x.data.title}</a>)}</nav>
     </dialog>
     <dialog class="szukajka" id="szukajka" aria-label="Szukaj w Policzalni">
       <div class="szukajka-pole">

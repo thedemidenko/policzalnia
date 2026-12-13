@@ -48,4 +48,4 @@ Nie. Wyniki i poradniki mają charakter informacyjny i pomagają zrozumieć wła
 
 ## Jak zgłosić błąd albo pomysł?
 
-Widzisz błąd, nieaktualną stawkę albo brakuje kalkulatora? Napisz na [kontakt@policzalnia.pl](mailto:kontakt@policzalnia.pl) – najlepiej z linkiem do wyliczenia (przycisk „Link do wyliczenia” pod kalkulatorem). Każde zgłoszenie sprawdzamy z przepisami. Więcej na stronie [Kontakt](/kontakt/).
+Widzisz błąd, nieaktualną stawkę albo brakuje kalkulatora? Napisz na [kontakt@policzalnia.pl](mailto:kontakt@policzalnia.pl) – najlepiej z linkiem do wyliczenia (przycisk „Link do wyliczenia” pod kalkulatorem). Każde zgłoszenie sprawdzamy z przepisami. Więcej na stronie [Kontakt](/kontakt/), a propozycje partnerskie opisujemy na stronie [Współpraca](/wspolpraca/).
