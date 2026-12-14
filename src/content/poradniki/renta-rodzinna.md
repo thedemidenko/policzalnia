@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Wdowa i wdowiec</b> – gdy w dniu śmierci małżonka mieli 50 lat, byli niezdolni do pracy albo wychowują uprawnione dziecko. W pozostałych przypadkach – renta okresowa na rok."
   - "<b>Renta wdowia</b> od 2027 r.: 100% jednego świadczenia i 25% drugiego (w 2026 r. – 15%), do 5935,47 zł brutto."
   - "Wniosek złożony najpóźniej w miesiącu po miesiącu śmierci – renta od dnia śmierci. Później – dopiero od miesiąca złożenia wniosku."
-kalkulatory: [renta-wdowia, limit-dorabiania, waloryzacja-emerytur, emerytura]
+kalkulatory: [kalkulator-renty-rodzinnej, renta-wdowia, limit-dorabiania, waloryzacja-emerytur, emerytura]
 czytaj_tez: [13-emerytura, praca-na-emeryturze, zmiany-od-1-stycznia-2027]
 okladka: ../../assets/poradniki/renta-rodzinna/okladka.jpg
 zdjecia: Freepik
@@ -94,7 +94,7 @@ To **jedna renta dla całej rodziny**, dzielona po równo między uprawnionych (
 
 Renta nie może być niższa niż **najniższa renta rodzinna** – 1978,49 zł brutto do 28 lutego 2027 r. Od 1 marca 2027 r. renty rosną z waloryzacją – rząd proponuje wskaźnik co najmniej 3,48%, co daje najniższą rentę ok. 2047 zł. Szacunki dla swojej renty sprawdzisz w [kalkulatorze waloryzacji](/praca/waloryzacja-emerytur/).
 
-Policz rentę rodzinną w swojej rodzinie:
+Szybki szacunek policzysz poniżej, a podział na osoby, kwoty na rękę i harmonogram do 25. urodzin dzieci – w [kalkulatorze renty rodzinnej](/praca/kalkulator-renty-rodzinnej/):
 
 ```widzet
 nazwa: renta-rodzinna

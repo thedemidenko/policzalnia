@@ -11,7 +11,7 @@ w_skrocie:
   - "Gdy za pogrzeb płaci kilka osób, zasiłek <b>dzieli się proporcjonalnie do poniesionych kosztów</b>."
   - "Wniosek <b>Z-12</b> trzeba złożyć w ciągu <b>12 miesięcy od śmierci</b> – w ZUS, przez eZUS, pocztą albo przez zakład pogrzebowy, który może dostać zasiłek na swoje konto."
   - "Zasiłek jest <b>wolny od podatku</b>. Przy nadzwyczajnych kosztach (np. transport z zagranicy) ośrodek pomocy społecznej może przyznać zasiłek celowy – bez kryterium dochodowego."
-kalkulatory: [odprawa, renta-wdowia, emerytura]
+kalkulatory: [kalkulator-renty-rodzinnej, renta-wdowia, odprawa, emerytura]
 czytaj_tez: [renta-rodzinna, 13-emerytura, pit-dla-emeryta]
 okladka: ../../assets/poradniki/zasilek-pogrzebowy/okladka.jpg
 zdjecia: Freepik

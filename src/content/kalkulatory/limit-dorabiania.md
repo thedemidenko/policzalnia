@@ -22,6 +22,7 @@ faq:
     odpowiedz: Do końca lutego 2027 r. – trzeba złożyć zaświadczenie o przychodzie od pracodawcy lub zleceniodawcy, a przy działalności oświadczenie o podstawie wymiaru składek. ZUS rozlicza świadczenie rocznie albo miesięcznie – według wariantu korzystniejszego dla emeryta lub rencisty. Roczne kwoty za 2026 r. to 77 589,80 zł (70%) i 144 095,10 zł (130%).
 powiazane:
   - emerytura
+  - kalkulator-renty-rodzinnej
   - renta-z-tytulu-niezdolnosci
   - kalkulator-wynagrodzen
   - umowa-zlecenie

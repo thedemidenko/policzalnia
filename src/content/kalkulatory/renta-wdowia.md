@@ -23,6 +23,7 @@ faq:
   - pytanie: Czy renta wdowia jest opodatkowana?
     odpowiedz: Tak. Od całej kwoty ZUS potrąca składkę zdrowotną 9% i zaliczkę na podatek 12% pomniejszoną o 300 zł miesięcznie. Renta wdowia 3825 zł brutto to 3321,75 zł na rękę.
 powiazane:
+  - kalkulator-renty-rodzinnej
   - emerytura
   - waloryzacja-emerytur
   - odprawa
@@ -101,7 +102,7 @@ Renta rodzinna to procent świadczenia, które przysługiwało zmarłemu (art. 7
 | 2 osoby (np. wdowa i dziecko) | 90%, dzielone na dwie części |
 | 3 i więcej osób | 95%, dzielone między wszystkich |
 
-Renta rodzinna nie może być niższa niż najniższa renta rodzinna – od 1 marca 2026 r. 1978,49 zł brutto. Przykład: mąż miał emeryturę 4000 zł brutto – renta rodzinna dla wdowy wynosi 3400 zł.
+Renta rodzinna nie może być niższa niż najniższa renta rodzinna – od 1 marca 2026 r. 1978,49 zł brutto. Przykład: mąż miał emeryturę 4000 zł brutto – renta rodzinna dla wdowy wynosi 3400 zł. Gdy rentę dzielą też dzieci, podział i kwoty na rękę każdej osoby policzysz w [kalkulatorze renty rodzinnej](/praca/kalkulator-renty-rodzinnej/).
 
 ## Jak złożyć wniosek o rentę wdowią?
 

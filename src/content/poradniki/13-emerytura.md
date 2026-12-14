@@ -11,7 +11,7 @@ w_skrocie:
   - "Dostaje ją każdy, kto <b>31 marca 2027 r.</b> ma prawo do emerytury lub renty (także renty rodzinnej, socjalnej, z KRUS) – jedna na osobę, bez względu na wysokość świadczenia."
   - "Na rękę zostaje ok. <b>1617–1625 zł</b> – pobiera się składkę zdrowotną 9% i podatek 12%. 13. emerytury nie można zająć ani potrącić."
   - "<b>14. emerytura</b> – jesienią, w tej samej kwocie, ale tylko przy świadczeniu do 2900 zł brutto; powyżej maleje „złotówka za złotówkę”."
-kalkulatory: [waloryzacja-emerytur, emerytura, renta-wdowia]
+kalkulatory: [waloryzacja-emerytur, emerytura, renta-wdowia, kalkulator-renty-rodzinnej]
 czytaj_tez: [pit-dla-emeryta, renta-rodzinna, praca-na-emeryturze]
 okladka: ../../assets/poradniki/13-emerytura/okladka.jpg
 zdjecia: Freepik
