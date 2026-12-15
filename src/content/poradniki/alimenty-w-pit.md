@@ -69,7 +69,7 @@ Co do zasady tak – alimenty to **przychód z innych źródeł** (art. 20 ust. 
 
 Nie. Alimenty na dziecko, które **nie ukończyło 25 lat**, oraz na dziecko w każdym wieku, które pobiera **zasiłek (dodatek) pielęgnacyjny** albo **rentę socjalną**, są zwolnione w całości (art. 21 ust. 1 pkt 127 lit. a). Nie wpisuje się ich do PIT-37, PIT-36 ani żadnego załącznika.
 
-Nie ma znaczenia, kto formalnie je odbiera – rodzic w imieniu małoletniego czy samo pełnoletnie dziecko na własne konto. Dziecko po 18. roku życia nie musi się też uczyć, żeby alimenty były zwolnione. Liczy się tylko wiek poniżej 25 lat albo zasiłek pielęgnacyjny czy renta socjalna.
+Nie ma znaczenia, kto formalnie je odbiera – rodzic w imieniu małoletniego czy samo pełnoletnie dziecko na własne konto. Dziecko po 18. roku życia nie musi się też uczyć, żeby alimenty były zwolnione. Liczy się tylko wiek poniżej 25 lat albo zasiłek pielęgnacyjny czy renta socjalna. Do kiedy rodzic w ogóle musi płacić, wyjaśniamy w poradniku o [alimentach na pełnoletnie dziecko](/poradniki/alimenty-na-pelnoletnie-dziecko/).
 
 Zwolnione są również:
 

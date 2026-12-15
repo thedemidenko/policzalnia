@@ -166,7 +166,7 @@ Przy samej pisemnej umowie stary wyrok nadal obowiązuje – formalnie wciąż m
 
 ## Co z alimentami na pełnoletnie dziecko?
 
-Pełnoletność nie kończy obowiązku alimentacyjnego. Rodzice płacą, dopóki dziecko nie jest w stanie utrzymać się samodzielnie (art. 133 § 1 KRO) – np. gdy się uczy i robi postępy w nauce. Pozew o podwyższenie składa wtedy **samo dziecko** jako powód, bez pośrednictwa rodzica.
+Pełnoletność nie kończy obowiązku alimentacyjnego. Rodzice płacą, dopóki dziecko nie jest w stanie utrzymać się samodzielnie (art. 133 § 1 KRO) – np. gdy się uczy i robi postępy w nauce. Pozew o podwyższenie składa wtedy **samo dziecko** jako powód, bez pośrednictwa rodzica. Więcej o tym w poradniku o [alimentach na pełnoletnie dziecko](/poradniki/alimenty-na-pelnoletnie-dziecko/).
 
 Rodzic może uchylić się od alimentów na dorosłe dziecko, jeśli są one dla niego nadmiernym uszczerbkiem albo dziecko nie stara się usamodzielnić (art. 133 § 3 KRO). Dlatego student, który zalicza kolejne lata, ma mocną pozycję. Osoba, która od lat nie pracuje ani się nie uczy – słabą.
 

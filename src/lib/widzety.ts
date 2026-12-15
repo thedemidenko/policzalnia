@@ -3382,6 +3382,55 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Alimenty na pełnoletnie dziecko: obowiązek, PIT, fundusz, ulga na dzieci, koszt pozwu o uchylenie
+  'alimenty-pelnoletnie': async () => {
+    const { oplataSadowa } = await import('./oplata-sadowa');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Co z alimentami na dorosłe dziecko?</h3>
+        <label>Wiek dziecka <output data-o="w"></output><input type="range" min="18" max="35" step="1" value="${el.dataset.wiek ?? 20}" data-i="w"></label>
+        <label>Alimenty miesięcznie <output data-o="k"></output><input type="range" min="200" max="4000" step="50" value="${el.dataset.kwota ?? 1000}" data-i="k"></label>
+        <label>Co robi dziecko<select data-s="s">
+          <option value="nauka">uczy się (szkoła, studia) i zalicza</option>
+          <option value="praca">pracuje i zarabia</option>
+          <option value="nic">nie uczy się i nie pracuje</option>
+          <option value="niepelnosprawne">niepełnosprawne, nie może pracować</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const w = v('w'), k = v('k');
+        const s = el.querySelector<HTMLSelectElement>('[data-s="s"]')!.value;
+        o('w').textContent = `${w} lat`; o('k').textContent = zc(k);
+        const np = s === 'niepelnosprawne', nauka = s === 'nauka';
+        const pit = w < 25 || np ? 'zwolnione w całości' : k > 700 ? `zwolnione 700 zł, ${zc(k - 700)} do PIT-36` : 'zwolnione (z wyroku lub ugody)';
+        const fundusz = np ? 'tak, bez limitu wieku (znaczny stopień)' : nauka && w < 25 ? 'tak, do 25 lat w czasie nauki' : 'nie';
+        const ulga = np ? 'tak, przy zasiłku pielęgnacyjnym lub rencie socjalnej' : nauka && w < 25 ? 'tak, jeśli dochód dziecka ≤ 23 741,88 zł' : 'nie';
+        const wps = k * 12;
+        o('lista').innerHTML = ([
+          ['Podatek od alimentów (u dziecka)', pit],
+          ['Fundusz alimentacyjny przy bezskutecznej egzekucji', fundusz],
+          ['Ulga na dzieci w PIT rodzica', ulga],
+          ['Pozew o alimenty – opłata dla dziecka', '0 zł'],
+          ['Pozew rodzica o uchylenie – WPS (kwota × 12)', zc(wps)],
+          ['Opłata od pozwu o uchylenie', zc(oplataSadowa(wps).oplata)],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const werdykt: Record<string, [string, string]> = {
+          nauka: ['Obowiązek zwykle trwa', 'Dopóki dziecko uczy się z postępami i realnie zmierza do samodzielności. Powtarzanie lat, częste zmiany kierunku czy „wieczne studia” osłabiają jego pozycję.'],
+          praca: ['Obowiązek może wygasnąć lub zmaleć', 'Liczy się, czy zarobki pozwalają na samodzielne utrzymanie. Praca dorywcza przy studiach zwykle nie kończy alimentów, stały etat – często tak.'],
+          nic: ['Rodzic może żądać uchylenia', 'Gdy dorosłe dziecko nie stara się usamodzielnić, rodzic może uchylić się od alimentów (art. 133 § 3 KRO) – ale tylko przez sąd, nie przestając płacić na własną rękę.'],
+          niepelnosprawne: ['Obowiązek może trwać bez końca', 'Rodzice płacą, dopóki dziecko nie jest w stanie utrzymać się samodzielnie – przy trwałej niezdolności do pracy nawet przez całe życie, w granicach swoich możliwości.'],
+        };
+        o('werdykt').textContent = werdykt[s][0];
+        o('opis').textContent = werdykt[s][1] + ' Wynik to orientacja, nie ocena konkretnej sprawy.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // PIT-36L pole po polu: KPiR → pozycje 28–146 zeznania na podatku liniowym
   'pit-36l-pola': async () => {
     const { pit36l } = await import('./pit36l');
