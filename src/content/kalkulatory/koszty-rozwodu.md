@@ -28,6 +28,7 @@ powiazane:
   - wspolne-rozliczenie
   - koszty-komornicze
 poradniki:
+  - podzial-majatku-po-rozwodzie
   - podwyzszenie-alimentow
   - obnizenie-alimentow
   - alimenty-na-pelnoletnie-dziecko
@@ -90,7 +91,7 @@ Opłata za sądowy podział majątku wspólnego jest stała (art. 38 ustawy o ko
 | podział w wyroku rozwodowym (art. 58 § 3 KRO) | 300 lub 1000 zł | sąd pobiera w wyroku (art. 26 ust. 2) |
 | umowa u notariusza | taksa notarialna od wartości | przy podpisaniu aktu |
 
-Sąd dzieli majątek w wyroku rozwodowym tylko wtedy, gdy nie spowoduje to nadmiernej zwłoki. W praktyce robi to głównie przy zgodnym projekcie. Spór o majątek zwykle trafia do osobnej sprawy, często trwającej dłużej niż sam rozwód.
+Sąd dzieli majątek w wyroku rozwodowym tylko wtedy, gdy nie spowoduje to nadmiernej zwłoki. W praktyce robi to głównie przy zgodnym projekcie. Spór o majątek zwykle trafia do osobnej sprawy, często trwającej dłużej niż sam rozwód – jak liczy się spłatę i co z kredytem, opisujemy w poradniku o [podziale majątku po rozwodzie](/poradniki/podzial-majatku-po-rozwodzie/).
 
 Do tego dochodzą koszty, których kalkulator nie liczy: **biegły rzeczoznawca** wyceniający mieszkanie czy firmę, a przy podziale u notariusza – taksa notarialna i opłaty sądowe za wpis w księdze wieczystej. Taksę policzysz w [kalkulatorze taksy notarialnej](/firma/taksa-notarialna/). Jeśli po podziale sprzedajecie mieszkanie, sprawdź też [podatek od sprzedaży mieszkania](/firma/podatek-od-sprzedazy-mieszkania/).
 

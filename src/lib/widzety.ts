@@ -3382,6 +3382,62 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Podział majątku po rozwodzie: spłata (bez odliczania kredytu – SN III CZP 21/18 – i przy umownym odliczeniu), koszt sąd vs notariusz
+  'podzial-majatku': async () => {
+    const { taksaPelna, VAT, WNIOSEK_KW } = await import('./koszty-mieszkania');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile wyniesie spłata przy podziale majątku?</h3>
+        <label>Wartość rynkowa mieszkania<input type="number" min="0" step="1000" value="${el.dataset.mieszkanie ?? 600000}" data-i="m"></label>
+        <label>Kredyt do spłaty<input type="number" min="0" step="1000" value="${el.dataset.kredyt ?? 250000}" data-i="k"></label>
+        <label>Inne składniki, które zostają u Ciebie (auto, konto)<input type="number" min="0" step="1000" value="40000" data-i="a"></label>
+        <label>Inne składniki, które zostają u byłego małżonka<input type="number" min="0" step="1000" value="20000" data-i="b"></label>
+        <label>Twój nakład z majątku osobistego (np. darowizna od rodziców na wkład własny)<input type="number" min="0" step="1000" value="0" data-i="n"></label>
+        <label>Kto bierze mieszkanie<select data-s="kto">
+          <option value="ja">ja</option>
+          <option value="on">były małżonek</option>
+          <option value="sprzedaz">sprzedajemy</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const M = v('m'), K = Math.min(v('k'), M), a = v('a'), b = v('b'), N = v('n');
+        const kto = el.querySelector<HTMLSelectElement>('[data-s="kto"]')!.value;
+        const W = M + a + b;
+        const twoje = (w: number) => Math.max(0, w - N) / 2 + Math.min(N, w); // udział po zwrocie nakładu (art. 45 KRO)
+        const U = twoje(W), Unetto = twoje(W - K);
+        const masz = kto === 'ja' ? M + a : a;
+        const splata = U - masz, splataNetto = Unetto - (kto === 'ja' ? M - K + a : a);
+        const z = (x: number) => (x >= 0 ? `dostajesz ${zc(x)}` : `płacisz ${zc(-x)}`);
+        const notariusz = (taksaPelna(W, true) + WNIOSEK_KW) * (1 + VAT) + 200;
+        const wiersze: [string, string][] = [
+          ['Majątek do podziału (bez odliczania kredytu)', zc(W)],
+          ['Twój udział z rozliczeniem nakładu', zc(U)],
+        ];
+        if (kto === 'sprzedaz') {
+          wiersze.push(['Z ceny mieszkania po spłacie kredytu', zc(U - a - K / 2)]);
+        } else {
+          wiersze.push(['Spłata wg sądu – kredyt nie obniża wartości', z(splata)]);
+          wiersze.push(['Spłata, gdy umownie odliczacie kredyt', z(splataNetto)]);
+        }
+        wiersze.push(['Sąd – opłata (zgodny / sporny wniosek)', '300 / 1000 zł']);
+        wiersze.push(['Notariusz – maks. taksa + KW + VAT + wpis', zc(notariusz)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (kto === 'sprzedaz') {
+          o('werdykt').textContent = `Do Ciebie trafi ok. ${zc(Math.max(0, U - a - K / 2))}`;
+          o('opis').textContent = 'Kredyt spłaca się z ceny sprzedaży, resztę dzielicie według udziałów, z uwzględnieniem tego, co już każde ma i zwrotu nakładów. Bez wydatków na sprzedaż i ewentualnego PIT.';
+        } else {
+          o('werdykt').textContent = splata >= 0 ? `Dostajesz ${zc(splata)} spłaty` : `Płacisz ${zc(-splata)} spłaty`;
+          o('opis').textContent = `Sąd liczy wartość mieszkania bez odejmowania kredytu (uchwała 7 sędziów SN, III CZP 21/18) – ale oboje nadal odpowiadacie wobec banku, dopóki ten nie zwolni jednego z was. Jeśli osoba z mieszkaniem przejmuje kredyt, a bank zwalnia drugą, w umowie zwykle odlicza się dług – wtedy spłata wynosi ${zc(Math.abs(splataNetto))}.`;
+        }
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Alimenty na pełnoletnie dziecko: obowiązek, PIT, fundusz, ulga na dzieci, koszt pozwu o uchylenie
   'alimenty-pelnoletnie': async () => {
     const { oplataSadowa } = await import('./oplata-sadowa');

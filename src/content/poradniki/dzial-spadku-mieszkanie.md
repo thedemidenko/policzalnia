@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Koszty:</b> notariusz z VAT ok. 4600 zł przy 600 000 zł, w sądzie opłata 300 zł (zgodny wniosek) albo 500 zł – plus biegły, gdy jest spór o wartość."
   - "<b>Sprzedaż później:</b> spłata nie jest dochodem w PIT. Odziedziczony udział liczy 5 lat od zakupu przez rodziców, a dokupiona w dziale część – od końca roku działu."
 kalkulatory: [taksa-notarialna, podatek-od-spadku-i-darowizny, podatek-od-sprzedazy-mieszkania, pcc]
-czytaj_tez: [stwierdzenie-nabycia-spadku, sprzedaz-mieszkania-przed-5-latami, testament-i-wydziedziczenie]
+czytaj_tez: [stwierdzenie-nabycia-spadku, sprzedaz-mieszkania-przed-5-latami, testament-i-wydziedziczenie, podzial-majatku-po-rozwodzie]
 okladka: ../../assets/poradniki/dzial-spadku-mieszkanie/okladka.jpg
 zdjecia: Freepik
 faq:

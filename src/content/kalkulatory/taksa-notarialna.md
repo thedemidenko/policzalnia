@@ -33,6 +33,7 @@ poradniki:
   - odrzucenie-spadku
   - darowizna-od-rodzicow
   - dzial-spadku-mieszkanie
+  - podzial-majatku-po-rozwodzie
 zrodla:
   - nazwa: Rozporządzenie Ministra Sprawiedliwości w sprawie maksymalnych stawek taksy notarialnej – § 2–13, 17 (tekst jednolity Dz.U. 2024 poz. 1566)
     url: https://eli.gov.pl/eli/DU/2024/1566/ogl
