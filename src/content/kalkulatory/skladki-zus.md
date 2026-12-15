@@ -1,18 +1,18 @@
 ---
 slug: skladki-zus
 sekcja: firma
-title: Kalkulator składek ZUS 2026 i 2027 - ile zapłaci przedsiębiorca
+title: Kalkulator składek ZUS 2027 - ile zapłaci przedsiębiorca
 nazwa_krotka: Kalkulator składek ZUS
-meta_title: "Składki ZUS 2026 i 2027 przedsiębiorcy - kalkulator | Policzalnia"
-meta_description: "Policz składki ZUS i zdrowotną w JDG na 2026 i 2027 – ulga na start, preferencyjny, pełny ZUS, skala, liniowy, ryczałt, wakacje składkowe i rozpiska miesięcy."
+meta_title: "Składki ZUS 2027 przedsiębiorcy - kalkulator | Policzalnia"
+meta_description: "Policz składki ZUS i zdrowotną w JDG na 2027 – ulga na start, preferencyjny, pełny ZUS, skala, liniowy, ryczałt, wakacje składkowe i rozpiska miesięcy."
 kalkulator: skladki-zus
 lead: Wybierz etap składek i formę opodatkowania, a kalkulator policzy składki społeczne, Fundusz Pracy i składkę zdrowotną w jednoosobowej działalności – miesiąc po miesiącu, z wakacjami składkowymi, progami ryczałtu i rocznym rozliczeniem zdrowotnej.
 faq:
-  - pytanie: Ile wynosi ZUS przedsiębiorcy w 2026 roku?
-    odpowiedz: Pełny ZUS z dobrowolną chorobową to 1926,76 zł miesięcznie (składki społeczne 1788,29 zł i Fundusz Pracy 138,47 zł), bez chorobowej – 1788,29 zł. Do tego dochodzi składka zdrowotna – co najmniej 432,54 zł. Razem minimum 2359,30 zł miesięcznie.
-  - pytanie: Ile wynosi preferencyjny ZUS w 2026 roku?
-    odpowiedz: 456,18 zł miesięcznie z chorobową (emerytalna 281,44 zł, rentowa 115,34 zł, chorobowa 35,32 zł, wypadkowa 24,08 zł) i 420,86 zł bez niej. Przy preferencyjnym ZUS nie płaci się Funduszu Pracy. Do tego składka zdrowotna – razem co najmniej 888,72 zł.
-  - pytanie: Ile wynosi składka zdrowotna dla przedsiębiorcy w 2026 roku?
+  - pytanie: Ile wynosi ZUS przedsiębiorcy w 2027 roku?
+    odpowiedz: Pełny ZUS z dobrowolną chorobową to 2052,15 zł miesięcznie (składki społeczne 1904,66 zł i Fundusz Pracy 147,49 zł), bez chorobowej – 1904,66 zł. Podstawa to 6019,80 zł. Do tego dochodzi składka zdrowotna – w styczniu co najmniej 432,54 zł, od lutego 445,50 zł. W 2026 r. pełny ZUS wynosił 1926,76 zł.
+  - pytanie: Ile wynosi preferencyjny ZUS w 2027 roku?
+    odpowiedz: 469,85 zł miesięcznie z chorobową (emerytalna 289,87 zł, rentowa 118,80 zł, chorobowa 36,38 zł, wypadkowa 24,80 zł) i 433,47 zł bez niej – od podstawy 1485 zł. Przy preferencyjnym ZUS nie płaci się Funduszu Pracy. Do tego składka zdrowotna – razem co najmniej 902,39 zł w styczniu i 915,35 zł od lutego.
+  - pytanie: Ile wynosi składka zdrowotna dla przedsiębiorcy w 2026 roku (do stycznia 2027 r.)?
     odpowiedz: Na skali 9% dochodu, na liniowym 4,9% dochodu – w obu przypadkach co najmniej 432,54 zł (w styczniu 2026 r. – 314,96 zł). Na ryczałcie 498,35 zł przy przychodach do 60 000 zł, 830,58 zł do 300 000 zł i 1495,04 zł powyżej. Na karcie podatkowej 432,54 zł.
   - pytanie: Czy przy etacie trzeba płacić ZUS z działalności?
     odpowiedz: Jeśli pensja z umowy o pracę (u innego pracodawcy) wynosi co najmniej płacę minimalną – 4806 zł brutto w 2026 r. i 4950 zł w 2027 r. – z firmy płacisz tylko składkę zdrowotną. Składki społeczne są wtedy dobrowolne. Przy niższej pensji płacisz składki z firmy w całości.
@@ -48,7 +48,7 @@ zrodla:
   - nazwa: ZUS – zwolnienie z opłacenia składek (wakacje składkowe)
     url: https://www.zus.pl/-/zwolnienie-z-op%C5%82acania-sk%C5%82adek-zus-wakacje-sk%C5%82adkowe
 autor: redakcja
-updated: 2026-12-06
+updated: 2027-01-01
 draft: false
 ---
 
@@ -62,23 +62,25 @@ Kalkulator liczy składki osoby prowadzącej **jednoosobową działalność gosp
 
 W „Więcej opcji” zaznaczysz etat u innego pracodawcy, emeryturę, wiek 55/60+, wakacje składkowe i swoją stawkę wypadkową. Wynik pokazuje składki w typowym miesiącu, porównanie etapów, kwoty do odliczenia od podatku i zasiłek z chorobowej. W tabeli zobaczysz **każdy miesiąc roku** – razem ze styczniem liczonym według zeszłorocznej zdrowotnej, miesiącem wakacji i przekroczeniem progu ryczałtu.
 
-## Ile wynosi ZUS przedsiębiorcy w 2026 roku?
+## Ile wynosi ZUS przedsiębiorcy w 2027 roku?
 
 Składki społeczne liczy się od podstawy, która zależy od etapu prowadzenia firmy:
 
-| Składka | Pełny ZUS (podstawa 5652 zł) | Preferencyjny (podstawa 1441,80 zł) |
+| Składka | Pełny ZUS (podstawa 6019,80 zł) | Preferencyjny (podstawa 1485 zł) |
 | --- | --- | --- |
-| Emerytalna 19,52% | 1103,27 zł | 281,44 zł |
-| Rentowa 8% | 452,16 zł | 115,34 zł |
-| Chorobowa 2,45% (dobrowolna) | 138,47 zł | 35,32 zł |
-| Wypadkowa 1,67% | 94,39 zł | 24,08 zł |
-| Fundusz Pracy 2,45% | 138,47 zł | – |
-| **Razem z chorobową** | **1926,76 zł** | **456,18 zł** |
-| Razem bez chorobowej | 1788,29 zł | 420,86 zł |
+| Emerytalna 19,52% | 1175,06 zł | 289,87 zł |
+| Rentowa 8% | 481,58 zł | 118,80 zł |
+| Chorobowa 2,45% (dobrowolna) | 147,49 zł | 36,38 zł |
+| Wypadkowa 1,67% | 100,53 zł | 24,80 zł |
+| Fundusz Pracy 2,45% | 147,49 zł | – |
+| **Razem z chorobową** | **2052,15 zł** | **469,85 zł** |
+| Razem bez chorobowej | 1904,66 zł | 433,47 zł |
+
+W 2026 r. pełny ZUS z chorobową kosztował 1926,76 zł (podstawa 5652 zł), a preferencyjny 456,18 zł (podstawa 1441,80 zł).
 
 Podstawa pełnego ZUS to 60% [prognozowanego przeciętnego wynagrodzenia](/wskazniki/limity-zus/) (9420 zł w 2026 r., 10 033 zł w 2027 r.), a preferencyjnego – 30% płacy minimalnej (4806 zł, w 2027 r. 4950 zł). Funduszu Pracy nie płaci się przy preferencyjnym ZUS (podstawa niższa od płacy minimalnej) ani gdy kobieta skończyła 55, a mężczyzna 60 lat.
 
-Do składek społecznych zawsze dochodzi **składka zdrowotna** – w 2026 r. co najmniej 432,54 zł miesięcznie. Najmniej, ile płaci przedsiębiorca na pełnym ZUS, to więc **2359,30 zł** miesięcznie, a na preferencyjnym – **888,72 zł**.
+Do składek społecznych zawsze dochodzi **składka zdrowotna** – w styczniu 2027 r. co najmniej 432,54 zł, a od lutego 445,50 zł miesięcznie. Najmniej, ile płaci przedsiębiorca na pełnym ZUS od lutego 2027 r., to więc **2497,65 zł** miesięcznie, a na preferencyjnym – **915,35 zł**.
 
 ## Ile wynosi składka zdrowotna w 2026 roku?
 
@@ -99,12 +101,12 @@ Na skali i liniowym zdrowotną liczy się od **dochodu z poprzedniego miesiąca*
 
 ## Jak zmieniają się składki w pierwszych latach firmy?
 
-| Etap | Jak długo | Miesięcznie w 2026 r. (z chorobową i minimalną zdrowotną) |
+| Etap | Jak długo | Miesięcznie od lutego 2027 r. (z chorobową i minimalną zdrowotną) |
 | --- | --- | --- |
-| Ulga na start | 6 pełnych miesięcy | 432,54 zł – tylko zdrowotna |
-| Preferencyjny ZUS | 24 miesiące | 888,72 zł |
-| Mały ZUS Plus | do 36 miesięcy w każdych 60 | od ok. 889 do 2359 zł – zależnie od dochodu |
-| Pełny ZUS | bez ograniczeń | 2359,30 zł |
+| Ulga na start | 6 pełnych miesięcy | 445,50 zł – tylko zdrowotna |
+| Preferencyjny ZUS | 24 miesiące | 915,35 zł |
+| Mały ZUS Plus | do 36 miesięcy w każdych 60 | od ok. 915 do 2498 zł – zależnie od dochodu |
+| Pełny ZUS | bez ograniczeń | 2497,65 zł |
 
 [Ulga na start](/poradniki/ulga-na-start/) przysługuje, gdy zakładasz firmę po raz pierwszy albo po co najmniej 60 miesiącach przerwy i nie pracujesz dla byłego pracodawcy. Przez 6 miesięcy nie płacisz składek społecznych, ale też nie masz prawa do zasiłków i nie zbierasz składek na emeryturę.
 

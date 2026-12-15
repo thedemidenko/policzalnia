@@ -46,7 +46,7 @@ zrodla:
   - nazwa: Narodowy Bank Polski – kursy średnie walut (tabela A)
     url: https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/
 autor: redakcja
-updated: 2026-12-03
+updated: 2027-01-01
 draft: false
 ---
 
@@ -63,7 +63,7 @@ Co załatwić przed wyjazdem (A1, zaliczka, ubezpieczenie), kiedy można odmówi
 
 ## Ile wynosi dieta zagraniczna w 2026 i 2027 roku?
 
-Dietę i limit na nocleg określa załącznik do rozporządzenia w sprawie podróży służbowych. Obecne stawki obowiązują od **29 listopada 2022 r.** i do 3 grudnia 2026 r. nie ogłoszono ich zmiany na 2027 r.. Najczęstsze kierunki:
+Dietę i limit na nocleg określa załącznik do rozporządzenia w sprawie podróży służbowych. Obecne stawki obowiązują od **29 listopada 2022 r.** – zmiana zapowiadana w projekcie nie została ogłoszona przed 2027 r. Najczęstsze kierunki:
 
 | Państwo | Dieta za dobę | Limit na nocleg |
 | --- | --- | --- |

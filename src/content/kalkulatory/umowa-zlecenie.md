@@ -1,14 +1,14 @@
 ---
 slug: umowa-zlecenie
 sekcja: praca
-title: Kalkulator umowy zlecenia 2026 i 2027 - brutto, netto i koszt zleceniodawcy
+title: Kalkulator umowy zlecenia 2027 - brutto, netto i koszt zleceniodawcy
 nazwa_krotka: Kalkulator umowy zlecenia
-meta_title: "Kalkulator umowy zlecenia 2026 i 2027 - netto | Policzalnia"
-meta_description: "Przelicz zlecenie z brutto na netto i odwrotnie – student do 26 lat, zbieg z etatem, chorobowe, ulga dla młodych, stawka 31,40 zł i koszt zleceniodawcy."
+meta_title: "Kalkulator umowy zlecenia 2027 - netto | Policzalnia"
+meta_description: "Przelicz zlecenie z brutto na netto i odwrotnie – student do 26 lat, zbieg z etatem, chorobowe, ulga dla młodych, stawka 32,30 zł i koszt zleceniodawcy."
 kalkulator: zlecenie
 lead: Wybierz swoją sytuację i wpisz kwotę, a kalkulator policzy składki ZUS, zdrowotną, podatek i kwotę na rękę ze zlecenia – albo ile brutto wpisać w umowę, żeby dostać konkretną kwotę. Pokaże też, ile zlecenie kosztuje firmę.
 faq:
-  - pytanie: Ile wynosi netto z umowy zlecenia w 2026 roku?
+  - pytanie: Ile wynosi netto z umowy zlecenia w 2027 roku?
     odpowiedz: Zależy od sytuacji. Gdy zlecenie jest jedynym źródłem składek i płacisz chorobową, z 5000 zł brutto zostaje 3512,19 zł. Bez chorobowej – 3611,67 zł. Przy etacie u innego pracodawcy – 4070 zł. Student przed 26. urodzinami dostaje całe 5000 zł.
   - pytanie: Czy student na zleceniu płaci ZUS i podatek?
     odpowiedz: Nie, jeśli jest uczniem albo studentem i nie skończył 26 lat. Nie płaci składek ZUS ani zdrowotnej, a dzięki uldze dla młodych także podatku (do 85 528 zł przychodu w roku). Po obronie dyplomu albo 26. urodzinach zwolnienie ze składek się kończy.
@@ -43,7 +43,7 @@ zrodla:
   - nazwa: Rozporządzenie w sprawie minimalnego wynagrodzenia na 2027 r. (Dz.U. 2026 poz. 1213)
     url: https://eli.gov.pl/eli/DU/2026/1213
 autor: redakcja
-updated: 2026-12-03
+updated: 2027-01-01
 draft: false
 ---
 
@@ -60,7 +60,7 @@ Najważniejsze jest pole **„Twoja sytuacja”** – od niego zależą składki
 
 Kalkulator odejmuje składki, liczy [koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/) 20% (albo 50% za prawa autorskie) od kwoty po składkach, a od dochodu – zaliczkę 12% pomniejszoną o PIT-2. Zaznacz „mam mniej niż 26 lat”, żeby uwzględnić ulgę dla młodych. Wybierz „na rękę”, żeby policzyć, ile brutto wpisać w umowę.
 
-## Ile wynosi netto z umowy zlecenia w 2026 roku?
+## Ile wynosi netto z umowy zlecenia w 2027 roku?
 
 | Brutto | Jedyny tytuł, z chorobową | Jedyny tytuł, bez chorobowej | Etat u innego pracodawcy | Do 26 lat (nie student) | Student do 26 lat |
 | --- | --- | --- | --- | --- | --- |

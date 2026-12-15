@@ -7,7 +7,7 @@ lead: Raz w roku przedsiębiorca może nie płacić składek społecznych za wyb
 sekcja: firma
 w_skrocie:
   - "Wakacje składkowe zwalniają ze składek społecznych i Funduszu Pracy za <b>jeden miesiąc w roku</b>. Przy pełnym ZUS to <b>2052,15 zł w 2027 r.</b> (1926,76 zł w 2026 r.). Składki zdrowotnej nie obejmują."
-  - "Wniosek RWS składa się w eZUS <b>w miesiącu poprzedzającym</b> miesiąc zwolnienia – za styczeń 2027 r. do 31 grudnia 2026 r."
+  - "Wniosek RWS składa się w eZUS <b>w miesiącu poprzedzającym</b> miesiąc zwolnienia – np. za marzec 2027 r. od 1 do 28 lutego 2027 r."
   - "Skorzystasz, jeśli masz do 10 ubezpieczonych, przychód do 2 mln euro, wolny limit pomocy de minimis i nie pracujesz dla byłego pracodawcy. Nie w czasie ulgi na start."
   - "Realnie zyskujesz mniej, bo zwolnionych składek nie odliczysz od podatku: ok. 1820 zł na ryczałcie 12%, ok. 1590 zł na liniowym i ok. 1640 zł na skali."
 kalkulatory: [skladki-zus, maly-zus-plus, ryczalt]
@@ -18,7 +18,7 @@ faq:
   - pytanie: Ile można zaoszczędzić na wakacjach składkowych w 2027 roku?
     odpowiedz: Przy pełnym ZUS z chorobową 2052,15 zł (bez chorobowej 1904,66 zł), przy preferencyjnym ZUS – 469,85 zł. Po uwzględnieniu podatku realny zysk jest mniejszy, bo zwolnionych składek nie odliczysz – na ryczałcie 12% to ok. 1820 zł, na liniowym ok. 1590 zł, na skali ok. 1640 zł.
   - pytanie: Do kiedy złożyć wniosek o wakacje składkowe?
-    odpowiedz: W miesiącu poprzedzającym miesiąc, który ma być zwolniony – za styczeń 2027 r. od 1 do 31 grudnia 2026 r. Wniosek złożony wcześniej albo później ZUS pozostawi bez rozpoznania. Składa się go tylko elektronicznie, na formularzu RWS w eZUS.
+    odpowiedz: W miesiącu poprzedzającym miesiąc, który ma być zwolniony – np. za marzec 2027 r. od 1 do 28 lutego 2027 r. Wniosek złożony wcześniej albo później ZUS pozostawi bez rozpoznania. Składa się go tylko elektronicznie, na formularzu RWS w eZUS.
   - pytanie: Czy wakacje składkowe obejmują składkę zdrowotną?
     odpowiedz: Nie. Zwolnienie dotyczy składek emerytalnej, rentowej, wypadkowej, dobrowolnej chorobowej oraz Funduszu Pracy i Funduszu Solidarnościowego. Składkę zdrowotną za miesiąc wakacji trzeba zapłacić normalnie, do 20. dnia następnego miesiąca.
   - pytanie: Czy wakacje składkowe obniżają emeryturę?
@@ -42,7 +42,7 @@ zrodla:
     url: https://eur-lex.europa.eu/eli/reg/2023/2831/oj
 autor: redakcja
 date: 2026-11-28
-updated: 2026-12-06
+updated: 2027-01-01
 draft: false
 ---
 
@@ -154,7 +154,7 @@ Jeśli zrezygnujesz z [ulgi na start](/poradniki/ulga-na-start/) i od razu zgło
 
 1. **Zaloguj się do eZUS** (dawniej PUE ZUS) na profil płatnika – wniosek przyjmowany jest tylko elektronicznie.
 2. **Wypełnij formularz RWS** – wskaż miesiąc zwolnienia, złóż oświadczenia o warunkach i podaj informacje o otrzymanej pomocy de minimis z ostatnich 3 lat. ZUS dodał do formularza pole „Wersja PKD”, a od 2027 r. obowiązuje PKD 2025.
-3. **Wyślij go w miesiącu poprzedzającym** miesiąc wakacji – za styczeń 2027 r. od 1 do 31 grudnia 2026 r. Wniosek złożony w innym terminie ZUS pozostawi bez rozpoznania.
+3. **Wyślij go w miesiącu poprzedzającym** miesiąc wakacji – np. za marzec 2027 r. od 1 do 28 lutego 2027 r. Wniosek złożony w innym terminie ZUS pozostawi bez rozpoznania.
 4. **Poczekaj na rozstrzygnięcie** – gdy ZUS uwzględni wniosek w całości, informuje o tym w eZUS bez decyzji. Przy odmowie wydaje decyzję, od której można się odwołać do sądu.
 5. **Złóż deklarację za miesiąc wakacji** i zapłać składkę zdrowotną do 20. dnia następnego miesiąca.
 
@@ -172,7 +172,7 @@ Zwolnienie liczy się od podstawy z danego miesiąca, więc wybierz ten, w któr
 
 ### Czy można mieć dwa miesiące wakacji z rzędu?
 
-Tak – limit to jeden miesiąc **w każdym roku kalendarzowym**. Wakacje w grudniu 2026 r. i styczniu 2027 r. dają dwa kolejne miesiące bez składek społecznych – razem 3978,91 zł przy pełnym ZUS z chorobową. Wniosek za grudzień trzeba złożyć do 30 listopada, a za styczeń – w grudniu. Pamiętaj tylko, że wykorzystanie stycznia zamyka wakacje na cały 2027 r.
+Tak – limit to jeden miesiąc **w każdym roku kalendarzowym**. Wakacje w grudniu 2027 r. i styczniu 2028 r. dają dwa kolejne miesiące bez składek społecznych – przy pełnym ZUS z chorobową to ponad 4100 zł (2 × 2052,15 zł według stawek z 2027 r.). Wniosek za grudzień trzeba złożyć do 30 listopada, a za styczeń – w grudniu. Pamiętaj tylko, że wykorzystanie stycznia zamyka wakacje na cały 2028 r.
 
 ## Czy wakacje składkowe się opłacają?
 

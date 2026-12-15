@@ -1,14 +1,14 @@
 ---
 slug: nadgodziny
 sekcja: praca
-title: Kalkulator nadgodzin 2026 i 2027 - ile zapłacą za nadgodziny z dodatkiem 50% i 100%
+title: Kalkulator nadgodzin 2027 - ile zapłacą za nadgodziny z dodatkiem 50% i 100%
 nazwa_krotka: Kalkulator nadgodzin
 meta_title: "Kalkulator nadgodzin 2027 - dodatek 50% i 100% | Policzalnia"
 meta_description: "Policz wynagrodzenie za nadgodziny ze stawką z wymiaru miesiąca, dodatkiem 50% lub 100% i nocnym. Zobacz też, ile czasu wolnego należy się zamiast tego."
 kalkulator: nadgodziny
 lead: Wpisz pensję albo stawkę godzinową, miesiąc i liczbę nadgodzin, a kalkulator policzy wynagrodzenie z dodatkiem 50% albo 100% i dodatkiem nocnym – ze stawką liczoną od wymiaru czasu pracy w wybranym miesiącu.
 faq:
-  - pytanie: Ile płatne są nadgodziny w 2026 roku?
+  - pytanie: Ile płatne są nadgodziny w 2027 roku?
     odpowiedz: Za każdą nadgodzinę przysługuje normalne wynagrodzenie za godzinę plus dodatek 50% (w zwykły dzień) albo 100% (w nocy, w niedzielę lub święto wolne od pracy, w dniu wolnym za pracę w niedzielę lub święto oraz za przekroczenie normy tygodniowej). Godzina nadliczbowa kosztuje więc 150% albo 200% stawki.
   - pytanie: Jak obliczyć stawkę za godzinę przy pensji miesięcznej?
     odpowiedz: Podziel pensję przez liczbę godzin pracy w danym miesiącu. Przy pensji 7000 zł w lutym 2026 r. (160 godzin) to 43,75 zł, a w lipcu (184 godziny) – 38,04 zł. Dlatego te same nadgodziny są w lipcu płatne mniej niż w lutym.
@@ -16,8 +16,8 @@ faq:
     odpowiedz: Do 150 godzin w roku kalendarzowym z powodu szczególnych potrzeb pracodawcy. Regulamin pracy, układ zbiorowy albo umowa mogą ustalić inny limit, ale tygodniowy czas pracy razem z nadgodzinami nie może średnio przekraczać 48 godzin – czyli rocznie najwyżej ok. 416 nadgodzin.
   - pytanie: Czy zamiast pieniędzy można dostać wolne za nadgodziny?
     odpowiedz: Tak. Na twój pisemny wniosek pracodawca może dać tyle samo czasu wolnego (1:1). Może też dać wolne bez wniosku – wtedy o połowę więcej (1,5 godziny za każdą nadgodzinę), do końca okresu rozliczeniowego. W obu przypadkach dodatek się nie należy.
-  - pytanie: Ile wynosi dodatek za pracę w nocy w 2026 roku?
-    odpowiedz: 20% stawki godzinowej z płacy minimalnej (4806 zł) – zależnie od liczby godzin pracy w miesiącu od 5,22 zł (lipiec, 184 godziny) do 6,01 zł (miesiące po 160 godzin). Należy się za każdą godzinę między 21 a 7, także nadliczbową, obok dodatku 100%.
+  - pytanie: Ile wynosi dodatek za pracę w nocy w 2027 roku?
+    odpowiedz: 20% stawki godzinowej z płacy minimalnej (4950 zł) – zależnie od liczby godzin pracy w miesiącu od 5,63 zł (miesiące po 176 godzin) do 6,88 zł (maj, 144 godziny). W 2026 r. przy płacy minimalnej 4806 zł było to od 5,22 do 6,01 zł. Należy się za każdą godzinę między 21 a 7, także nadliczbową, obok dodatku 100%.
   - pytanie: Czy praca w sobotę to nadgodziny?
     odpowiedz: Nie zawsze. Jeśli praca w sobotę wolną z rozkładu przekroczyła normę, pracodawca musi przede wszystkim dać ci inny dzień wolny do końca okresu rozliczeniowego. Dopiero gdy tego nie zrobi, za przekroczenie normy tygodniowej należy się dodatek 100%.
   - pytanie: Czy na pół etatu przysługuje dodatek za nadgodziny?
@@ -38,7 +38,7 @@ zrodla:
   - nazwa: Kodeks pracy, art. 151–151¹¹ (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
 autor: redakcja
-updated: 2026-12-03
+updated: 2027-01-01
 draft: false
 ---
 

@@ -13,7 +13,7 @@ faq:
   - pytanie: Jakie jest oprocentowanie kredytów hipotecznych w listopadzie 2026 roku?
     odpowiedz: Według rankingów Bankier.pl z listopada 2026 r. oprocentowanie zmienne w najtańszych ofertach wynosi 5,05–6,31% (POLSTR 1M albo WIBOR 6M plus marża 1,63–2,90%), a okresowo stałe na 5 lat – 5,83–6,63%. Wskaźnik POLSTR 1M wynosi 3,48%, WIBOR 3M – 3,89% (24 listopada 2026 r.).
   - pytanie: Co to jest POLSTR?
-    odpowiedz: To nowy wskaźnik referencyjny, który zastępuje WIBOR w kredytach o zmiennej stopie. Opiera się na faktycznych transakcjach overnight między bankami. Banki oferują już kredyty na POLSTR – w rankingach z listopada 2026 r. to większość ofert ze stopą zmienną. Zgodnie z harmonogramem reformy WIBOR można stosować w nowych umowach do końca 2026 r., a od 2027 r. nowe kredyty o zmiennej stopie opierają się na POLSTR.
+    odpowiedz: To nowy wskaźnik referencyjny, który zastępuje WIBOR w kredytach o zmiennej stopie. Opiera się na faktycznych transakcjach overnight między bankami. Banki oferują już kredyty na POLSTR – w rankingach z listopada 2026 r. to większość ofert ze stopą zmienną. Zgodnie z harmonogramem reformy WIBOR można było stosować w nowych umowach do końca 2026 r., a od 2027 r. nowe kredyty o zmiennej stopie opierają się na POLSTR.
   - pytanie: Co jest lepsze – raty równe czy malejące?
     odpowiedz: Raty malejące kosztują mniej, ale na początku są wyższe. Przy kredycie 480 000 zł na 25 lat i 5,28% pierwsza rata malejąca to 3712 zł, a równa – 2884,89 zł. Za to odsetki są niższe o ok. 67,6 tys. zł. Wyższa pierwsza rata obniża jednak zdolność kredytową, dlatego większość osób wybiera raty równe.
   - pytanie: Ile wkładu własnego potrzeba na kredyt hipoteczny?
@@ -50,7 +50,7 @@ zrodla:
   - nazwa: Bankier.pl – ranking kredytów hipotecznych z okresowo stałym oprocentowaniem, listopad 2026
     url: https://www.bankier.pl/wiadomosc/Ranking-kredytow-hipotecznych-listopad-2026-9226720.html
 autor: redakcja
-updated: 2026-12-03
+updated: 2027-01-01
 draft: false
 ---
 
@@ -97,7 +97,7 @@ Stopa referencyjna NBP wynosi 3,75%. Wysokość marży zależy od wkładu własn
 
 **POLSTR** to nowy wskaźnik referencyjny publikowany przez GPW Benchmark. W przeciwieństwie do WIBOR-u opiera się na rzeczywistych transakcjach overnight na rynku międzybankowym. Jest niższy od WIBOR-u (POLSTR 3M 3,53% wobec WIBOR 3M 3,89%), ale banki stosują przy nim wyższe marże, więc oprocentowanie wychodzi podobne.
 
-Zgodnie z harmonogramem reformy wskaźników **WIBOR można stosować w nowych umowach do 31 grudnia 2026 r.** – od 2027 r. nowe kredyty o zmiennej stopie oparte są na POLSTR albo mają stałą stopę. W rankingach z listopada 2026 r. większość ofert zmiennych jest już na POLSTR 1M, którego wartość zmienia się co miesiąc.
+Zgodnie z harmonogramem reformy wskaźników **WIBOR można było stosować w nowych umowach do 31 grudnia 2026 r.** – od 2027 r. nowe kredyty o zmiennej stopie oparte są na POLSTR albo mają stałą stopę. W rankingach z listopada 2026 r. większość ofert zmiennych jest już na POLSTR 1M, którego wartość zmienia się co miesiąc.
 
 ## Stałe czy zmienne oprocentowanie?
 

@@ -2,12 +2,12 @@
 slug: ip-box-korekta-wstecz
 title: IP Box wstecz - jak odzyskać podatek za poprzednie lata?
 meta_title: "IP Box wstecz - jak odzyskać podatek za lata ubiegłe? | Policzalnia"
-meta_description: "Korekta PIT z IP Box za lata wstecz: do kiedy (2020 tylko do 31.12.2026), ile zwrotu, ewidencja, umowa o prawa autorskie, interpretacja i PIT/IP."
-lead: IP Box nie musi zaczynać się od bieżącego roku. Programista, który tworzył oprogramowanie na B2B i płacił 19% podatku liniowego, może skorygować zeznania za poprzednie lata i odzyskać różnicę do 5% – nawet kilkadziesiąt tysięcy złotych za rok. Ale zegar tyka – za 2020 rok korektę trzeba złożyć do 31 grudnia 2026 r. Pokazujemy, ile da się odzyskać, co przygotować i na czym najczęściej wykładają się korekty.
+meta_description: "Korekta PIT z IP Box za lata wstecz: do kiedy (2021 tylko do 31.12.2027), ile zwrotu, ewidencja, umowa o prawa autorskie, interpretacja i PIT/IP."
+lead: IP Box nie musi zaczynać się od bieżącego roku. Programista, który tworzył oprogramowanie na B2B i płacił 19% podatku liniowego, może skorygować zeznania za poprzednie lata i odzyskać różnicę do 5% – nawet kilkadziesiąt tysięcy złotych za rok. Ale zegar tyka – za 2021 rok korektę trzeba złożyć do 31 grudnia 2027 r. Pokazujemy, ile da się odzyskać, co przygotować i na czym najczęściej wykładają się korekty.
 sekcja: firma
 w_skrocie:
   - "<b>Korekta wstecz jest możliwa</b> przez 5 lat od końca roku, w którym minął termin zapłaty podatku. PIT za rok R można poprawić do 31 grudnia roku R + 6."
-  - "<b>Rok 2020</b> to ostatnia chwila – korekta i wniosek o stwierdzenie nadpłaty muszą trafić do urzędu najpóźniej 31 grudnia 2026 r. Za 2021 r. termin mija 31 grudnia 2027 r."
+  - "<b>Rok 2021</b> to najstarszy rok do poprawienia – korekta i wniosek o stwierdzenie nadpłaty muszą trafić do urzędu najpóźniej 31 grudnia 2027 r. Rok 2020 przedawnił się z końcem 2026 r."
   - "<b>Zwrot</b> przy podatku liniowym to 14% kwalifikowanego dochodu: przy 200 000 zł rocznie – 28 000 zł za każdy rok."
   - "<b>Bez dokumentów ani rusz:</b> odrębna ewidencja dochodu z każdego programu, opis prac B+R, umowy przenoszące prawa autorskie na piśmie i faktury, z których da się wyliczyć dochód z IP."
   - "<b>Interpretacja indywidualna</b> (40 zł opłaty) przed korektą to najlepsza ochrona – przy kilkudziesięciu tysiącach zwrotu urząd często sprawdza każdy szczegół."
@@ -18,8 +18,8 @@ zdjecia: Freepik
 faq:
   - pytanie: Czy można skorzystać z IP Box wstecz?
     odpowiedz: Tak. Preferencję wykazuje się w zeznaniu rocznym, więc za poprzednie lata stosuje się ją przez korektę PIT-36 albo PIT-36L z załącznikiem PIT/IP i wnioskiem o stwierdzenie nadpłaty (art. 75 i 81 Ordynacji podatkowej). Warunki IP Box – prace B+R, prawa autorskie do programu i ewidencja – muszą być spełnione za dany rok.
-  - pytanie: Do kiedy można złożyć korektę z IP Box za 2020 rok?
-    odpowiedz: Do 31 grudnia 2026 r. Termin zapłaty PIT za 2020 r. minął w 2021 r., a zobowiązanie przedawnia się po 5 latach od końca roku, w którym upłynął termin płatności (art. 70 § 1 Ordynacji). Z przedawnieniem wygasa też prawo do stwierdzenia nadpłaty (art. 79 § 2). Za 2021 r. termin mija 31 grudnia 2027 r.
+  - pytanie: Do kiedy można złożyć korektę z IP Box za 2021 rok?
+    odpowiedz: Do 31 grudnia 2027 r. Termin zapłaty PIT za 2021 r. minął w 2022 r., a zobowiązanie przedawnia się po 5 latach od końca roku, w którym upłynął termin płatności (art. 70 § 1 Ordynacji). Z przedawnieniem wygasa też prawo do stwierdzenia nadpłaty (art. 79 § 2). Za 2022 r. termin mija 31 grudnia 2028 r., a za 2020 r. minął 31 grudnia 2026 r.
   - pytanie: Ile można odzyskać z IP Box za lata wstecz?
     odpowiedz: Różnicę między dotychczasowym podatkiem a 5% od kwalifikowanego dochodu. Przy podatku liniowym to 14% kwalifikowanego dochodu – przy 200 000 zł rocznie 28 000 zł za rok, za pięć lat 140 000 zł. Przy skali w progu 32% różnica wynosi 27% od dochodu w tym progu.
   - pytanie: Czy ewidencję IP Box można zrobić po fakcie?
@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/24/ogl
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2027-01-01
 draft: false
 ---
 
@@ -57,14 +57,14 @@ Korekta zeznania i nadpłata są możliwe, dopóki zobowiązanie podatkowe się 
 
 | PIT za rok | Termin zapłaty podatku | Ostatni dzień na korektę |
 | --- | --- | --- |
-| 2020 | 2021 | **31 grudnia 2026 r.** |
-| 2021 | 2022 | 31 grudnia 2027 r. |
+| 2020 | 2021 | 31 grudnia 2026 r. – przedawniony |
+| 2021 | 2022 | **31 grudnia 2027 r.** |
 | 2022 | 2023 | 31 grudnia 2028 r. |
 | 2023 | 2024 | 31 grudnia 2029 r. |
 | 2024 | 2025 | 31 grudnia 2030 r. |
 | 2025 | 2026 | 31 grudnia 2031 r. |
 
-**Rok 2019** – pierwszy, w którym działał IP Box – przedawnił się z końcem 2025 r. **Rok 2020** to w grudniu 2026 r. ostatnia szansa: korekta z wnioskiem musi trafić do urzędu najpóźniej 31 grudnia. Przez e-Urząd Skarbowy można ją złożyć nawet ostatniego dnia, ale przygotowanie dokumentów zajmuje zwykle kilka tygodni.
+**Rok 2019** – pierwszy, w którym działał IP Box – przedawnił się z końcem 2025 r., a **rok 2020** z końcem 2026 r. Najstarszy rok, który da się jeszcze poprawić, to **2021** – korekta z wnioskiem musi trafić do urzędu najpóźniej 31 grudnia 2027 r. PIT za 2026 r. nie wymaga korekty: IP Box wykażesz od razu w zeznaniu składanym do 30 kwietnia 2027 r. Przez e-Urząd Skarbowy można ją złożyć nawet ostatniego dnia, ale przygotowanie dokumentów zajmuje zwykle kilka tygodni.
 
 ```widzet
 nazwa: ip-box-korekta
@@ -74,11 +74,11 @@ nazwa: ip-box-korekta
 
 Zwrot to różnica między podatkiem zapłaconym według dotychczasowej stawki a 5% od kwalifikowanego dochodu. Przy **podatku liniowym** to **14 punktów procentowych** kwalifikowanego dochodu.
 
-| Kwalifikowany dochód rocznie | Zwrot za rok (liniowy) | Zwrot za 2020–2025 (6 lat) |
+| Kwalifikowany dochód rocznie | Zwrot za rok (liniowy) | Zwrot za 2021–2025 (5 lat) |
 | --- | --- | --- |
-| 100 000 zł | 14 000 zł | 84 000 zł |
-| 200 000 zł | 28 000 zł | 168 000 zł |
-| 300 000 zł | 42 000 zł | 252 000 zł |
+| 100 000 zł | 14 000 zł | 70 000 zł |
+| 200 000 zł | 28 000 zł | 140 000 zł |
+| 300 000 zł | 42 000 zł | 210 000 zł |
 
 Przy **skali podatkowej** różnica wynosi 27 punktów procentowych dla dochodu w progu 32% i 7 punktów w progu 12%. **Wskaźnik nexus** poniżej 1 – gdy program powstawał z wykorzystaniem kupionych wyników prac – proporcjonalnie zmniejsza kwalifikowany dochód. Składka zdrowotna się nie zmienia, bo liczy się ją od całego dochodu z działalności.
 
@@ -96,7 +96,7 @@ Korekta z IP Box to najczęściej kilkadziesiąt tysięcy złotych zwrotu – ur
 4. **Faktury i rejestr godzin** – pozwalają rozdzielić przychód z IP od innych usług.
 5. **Wyliczenie dla każdego roku** – dochód z IP, nexus, kwalifikowany dochód, podatek 5% i różnica do zwrotu.
 
-Wszystkie te dokumenty dotyczą **każdego roku osobno** – rok 2020 trzeba udokumentować tak samo starannie jak 2025.
+Wszystkie te dokumenty dotyczą **każdego roku osobno** – rok 2021 trzeba udokumentować tak samo starannie jak 2025.
 
 ## Czy ewidencję można sporządzić po fakcie?
 
@@ -125,7 +125,7 @@ Wniosek o interpretację powinien precyzyjnie opisywać:
 - jak przenosisz prawa albo udzielasz licencji,
 - jak prowadzisz ewidencję i liczysz nexus.
 
-Uwaga na termin: jeśli korekta za 2020 r. ma zdążyć przed 31 grudnia 2026 r., na interpretację nie ma już czasu. Wtedy można złożyć korektę i równolegle wniosek o interpretację – ale ochrona z interpretacji zadziała dopiero po jej wydaniu, a w razie negatywnej odpowiedzi trzeba będzie korektę wycofać lub bronić się w postępowaniu.
+Uwaga na termin: interpretacja trwa zwykle do 3 miesięcy, więc przy korekcie za 2021 r. wniosek o nią warto złożyć najpóźniej we wrześniu 2027 r. Gdy czasu jest mniej, na interpretację nie ma już miejsca. Wtedy można złożyć korektę i równolegle wniosek o interpretację – ale ochrona z interpretacji zadziała dopiero po jej wydaniu, a w razie negatywnej odpowiedzi trzeba będzie korektę wycofać lub bronić się w postępowaniu.
 
 ![Programista przy biurku z dwoma monitorami](../../assets/poradniki/ip-box-korekta-wstecz/biurko.jpg)
 

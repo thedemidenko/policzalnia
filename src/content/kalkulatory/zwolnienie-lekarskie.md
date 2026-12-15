@@ -1,14 +1,14 @@
 ---
 slug: zwolnienie-lekarskie
 sekcja: praca
-title: Kalkulator L4 2026 i 2027 - ile dostanę na zwolnieniu lekarskim
+title: Kalkulator L4 2027 - ile dostanę na zwolnieniu lekarskim
 nazwa_krotka: Kalkulator L4
-meta_title: "Kalkulator L4 2026 i 2027 - chorobowe i zasiłek 80% | Policzalnia"
+meta_title: "Kalkulator L4 2027 - chorobowe i zasiłek 80% | Policzalnia"
 meta_description: "Policz, ile dostaniesz za L4 na etacie, zleceniu i w JDG – dni płatne przez pracodawcę i ZUS, 80% lub 100%, okres zasiłkowy i kwota na rękę."
 kalkulator: l4
 lead: Wpisz wynagrodzenie i liczbę dni zwolnienia, a kalkulator policzy wynagrodzenie chorobowe i zasiłek z ZUS – z podziałem na dni płatne przez pracodawcę i przez ZUS, stawką 80% albo 100% i kwotą na rękę.
 faq:
-  - pytanie: Ile wynosi L4 w 2026 roku?
+  - pytanie: Ile wynosi L4 w 2027 roku?
     odpowiedz: Zwykle 80% podstawy, czyli przeciętnego wynagrodzenia z 12 miesięcy pomniejszonego o 13,71% składek. Przy pensji 7000 zł brutto to 161,07 zł brutto za każdy dzień zwolnienia. 100% przysługuje w ciąży, po wypadku w drodze do pracy lub z pracy i dawcom narządów.
   - pytanie: Ile płatne jest L4 w szpitalu?
     odpowiedz: 80%, tak samo jak zwykłe zwolnienie. Niższa stawka 70% za pobyt w szpitalu została zniesiona 1 stycznia 2022 r. – część kalkulatorów i poradników wciąż ją podaje.
@@ -42,7 +42,7 @@ zrodla:
   - nazwa: ZUS – nowe przepisy w zasiłkach i orzekaniu
     url: https://www.zus.pl/-/nowe-przepisy-w-zasi%C5%82kach-i-orzekaniu-co-si%C4%99-zmienia-i-od-kiedy-
 autor: redakcja
-updated: 2026-12-07
+updated: 2027-01-01
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Wybierz rodzaj umowy, wpisz średnie wynagrodzenie z ostatnich 12 miesięcy i li
 
 Jeśli w tym roku było już zwolnienie, wpisz liczbę tamtych dni – od nich zależy, kiedy kończy się limit pracodawcy.
 
-## Ile płatne jest L4 w 2026 roku?
+## Ile płatne jest L4 w 2027 roku?
 
 | Sytuacja | Stawka |
 | --- | --- |

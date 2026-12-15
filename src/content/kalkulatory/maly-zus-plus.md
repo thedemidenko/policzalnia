@@ -1,15 +1,15 @@
 ---
 slug: maly-zus-plus
 sekcja: firma
-title: Kalkulator Mały ZUS Plus 2026 i 2027 - podstawa, składki i oszczędność
+title: Kalkulator Mały ZUS Plus 2027 - podstawa, składki i oszczędność
 nazwa_krotka: Kalkulator Mały ZUS Plus
-meta_title: "Mały ZUS Plus 2026 i 2027 - kalkulator składek | Policzalnia"
+meta_title: "Mały ZUS Plus 2027 - kalkulator składek | Policzalnia"
 meta_description: "Policz podstawę i składki na Mały ZUS Plus z dochodu na skali, liniowym, ryczałcie lub karcie. Limit 120 000 zł, porównanie z pełnym ZUS, 36 miesięcy ulgi."
 kalkulator: maly-zus
 lead: Wpisz przychód i dochód z poprzedniego roku, a kalkulator sprawdzi, czy możesz płacić Mały ZUS Plus, policzy podstawę i wszystkie składki na 2026 albo 2027 rok, porówna je z pełnym ZUS i pokaże, ile realnie zaoszczędzisz. Policzy też, do kiedy możesz korzystać z ulgi według zasad obowiązujących od 2026 roku.
 faq:
-  - pytanie: Ile wynosi Mały ZUS Plus w 2026 roku?
-    odpowiedz: Zależy od dochodu z 2025 r. Podstawa składek to połowa przeciętnego miesięcznego dochodu, ale nie mniej niż 1441,80 zł i nie więcej niż 5652 zł. Najniższe składki społeczne z chorobowym wynoszą 456,18 zł miesięcznie, a bez chorobowego 420,86 zł. Do tego dochodzi składka zdrowotna.
+  - pytanie: Ile wynosi Mały ZUS Plus w 2027 roku?
+    odpowiedz: Zależy od dochodu z 2026 r. Podstawa składek to połowa przeciętnego miesięcznego dochodu, ale nie mniej niż 1485 zł (30% płacy minimalnej) i nie więcej niż 6019,80 zł (60% prognozowanego przeciętnego wynagrodzenia). Najniższe składki społeczne z chorobowym wynoszą 469,85 zł miesięcznie, a bez chorobowego 433,47 zł. Do tego dochodzi składka zdrowotna.
   - pytanie: Ile wyniesie Mały ZUS Plus w 2027 roku?
     odpowiedz: W 2027 r. podstawa wyniesie od 1485 zł (30% płacy minimalnej 4950 zł) do 6019,80 zł (60% prognozowanego przeciętnego wynagrodzenia 10 033 zł). Najniższe składki społeczne z chorobowym to 469,85 zł miesięcznie. Podstawę liczy się z dochodu z 2026 r.
   - pytanie: Kto może skorzystać z Małego ZUS Plus?
@@ -47,7 +47,7 @@ zrodla:
   - nazwa: ZUS – Kalkulator MDG (podstawa wymiaru składek)
     url: https://www.zus.pl/firmy/przedsiebiorco-przeczytaj-wazne/maly-zus-mdg-/kalkulator-mdg
 autor: redakcja
-updated: 2026-11-26
+updated: 2027-01-01
 draft: false
 ---
 
