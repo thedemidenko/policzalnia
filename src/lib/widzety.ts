@@ -3350,6 +3350,38 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // obniżenie alimentów: WPS, opłata od pozwu (płaci zobowiązany) i ile zostaje w kieszeni
+  'obnizenie-alimentow': async () => {
+    const { oplataSadowa } = await import('./oplata-sadowa');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile kosztuje i ile da obniżenie alimentów?</h3>
+        <label>Obecne alimenty miesięcznie <output data-o="k"></output><input type="range" min="300" max="4000" step="50" value="${el.dataset.kwota ?? 1200}" data-i="k"></label>
+        <label>Żądasz obniżenia do <output data-o="z"></output><input type="range" min="0" max="4000" step="50" value="${el.dataset.zadane ?? 800}" data-i="z"></label>
+        <label>Ile miesięcy może trwać sprawa <output data-o="m"></output><input type="range" min="1" max="18" step="1" value="6" data-i="m"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const k = v('k'), z = Math.min(v('z'), k), m = v('m');
+        o('k').textContent = zc(k); o('z').textContent = zc(z); o('m').textContent = String(m);
+        const roznica = k - z, wps = roznica * 12;
+        const oplata = roznica > 0 ? oplataSadowa(wps).oplata : 0;
+        o('lista').innerHTML = ([
+          ['Wartość przedmiotu sporu (różnica × 12)', zc(wps)],
+          ['Opłata od pozwu (płaci powód)', zc(oplata)],
+          ['Opłata od apelacji – tyle samo', zc(oplata)],
+          [`Mniej przez ${m} mies. procesu – jeśli sąd obniży od dnia pozwu`, zc(roznica * m)],
+          ['Mniej rocznie po wyroku', zc(wps)],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = roznica > 0 ? `−${zc(roznica)} miesięcznie` : 'Żądana kwota musi być niższa od obecnej';
+        o('opis').textContent = `Opłata stała z art. 13 ustawy o kosztach sądowych (do 20 000 zł WPS), powyżej – 5% WPS. Dziecko jako pozwany nie płaci kosztów (art. 96 ust. 1 pkt 2). Wynik to rachunek, nie ocena szans – sąd obniży alimenty tylko przy istotnej i trwałej zmianie stosunków.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // PIT-36L pole po polu: KPiR → pozycje 28–146 zeznania na podatku liniowym
   'pit-36l-pola': async () => {
     const { pit36l } = await import('./pit36l');

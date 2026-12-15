@@ -172,7 +172,7 @@ Rodzic może uchylić się od alimentów na dorosłe dziecko, jeśli są one dla
 
 ## A jeśli to drugi rodzic chce obniżyć alimenty?
 
-Zobowiązany może pozwać o **obniżenie** albo uchylenie alimentów – też na podstawie art. 138 KRO. Musi wykazać zmianę stosunków: trwałą utratę pracy bez swojej winy, chorobę, nowe obowiązki alimentacyjne.
+Zobowiązany może pozwać o **[obniżenie alimentów](/poradniki/obnizenie-alimentow/)** albo ich uchylenie – też na podstawie art. 138 KRO. Musi wykazać zmianę stosunków: trwałą utratę pracy bez swojej winy, chorobę, nowe obowiązki alimentacyjne.
 
 ![Figurki rodziny, młotek sędziowski i kodeks – sprawa rodzinna w sądzie](../../assets/poradniki/podwyzszenie-alimentow/sad.jpg)
 
