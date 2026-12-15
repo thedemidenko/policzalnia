@@ -21,6 +21,7 @@ faq:
   - pytanie: Czy kalkulator uwzględnia ulgę dla młodych?
     odpowiedz: Tak, pośrednio – przychód zwolniony ulgą dla młodych (do 85 528 zł) jest w PIT-11 w osobnej rubryce i nie wpisuje się go do kalkulatora. Wpisz tylko przychód opodatkowany i zaliczki – jeśli pracodawca stosował ulgę, zaliczki zwykle są zerowe.
 powiazane:
+  - kalkulator-ulgi-na-dzieci
   - wspolne-rozliczenie
   - kalkulator-wynagrodzen
   - ikze

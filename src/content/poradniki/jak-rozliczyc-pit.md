@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Twój e-PIT</b> od 15 lutego udostępnia wypełnione zeznanie – wystarczy sprawdzić dane, dodać ulgi i wysłać. Od 2027 r. zasady są w ustawie o Krajowej Administracji Skarbowej."
   - "Zwrot przy zeznaniu online – w <b>45 dni</b> (przy wysłaniu do 15 lutego najpóźniej 1 kwietnia), przy papierowym – w 3 miesiące. Dopłata – do 30 kwietnia."
   - "<b>1,5% podatku</b> przekażesz wybranej organizacji pożytku publicznego, jeśli złożysz zeznanie w terminie."
-kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-zwrotu-podatku, kalkulator-ulgi-na-dzieci, wspolne-rozliczenie, kalkulator-wynagrodzen]
 czytaj_tez: [zwrot-podatku, ulgi-podatkowe, pit-2]
 okladka: ../../assets/poradniki/jak-rozliczyc-pit/okladka.jpg
 zdjecia: Freepik

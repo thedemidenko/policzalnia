@@ -11,7 +11,7 @@ w_skrocie:
   - "Uczące się dziecko 18–25 lat nie może mieć dochodów ponad <b>23 741,88 zł</b> za 2026 r. (renta rodzinna się nie liczy)."
   - "Prawo <b>przepada</b> przy wspólnym wychowywaniu z drugim rodzicem, także w opiece naprzemiennej, oraz przy podatku liniowym lub ryczałcie od firmy."
   - "Ulga na dzieci przysługuje <b>dodatkowo</b>. Przy jednym dziecku limit dochodu samotnego rodzica to 112 000 zł."
-kalkulatory: [kalkulator-alimentow, wspolne-rozliczenie, kalkulator-zwrotu-podatku, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-ulgi-na-dzieci, kalkulator-alimentow, wspolne-rozliczenie, kalkulator-zwrotu-podatku, kalkulator-wynagrodzen]
 czytaj_tez: [ulga-na-dzieci, pit-37, pit-za-zmarlego]
 okladka: ../../assets/poradniki/samotny-rodzic-pit/okladka.jpg
 zdjecia: Freepik

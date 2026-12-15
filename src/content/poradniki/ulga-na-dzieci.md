@@ -11,7 +11,7 @@ w_skrocie:
   - "Jeśli podatek jest niższy niż ulga, urząd <b>zwraca różnicę</b> – najwyżej do sumy zapłaconych składek ZUS i zdrowotnej."
   - "Dorosłe dziecko się liczy, jeśli uczy się do 25 lat i zarobiło najwyżej <b>23 741,88 zł</b> (12 rent socjalnych) – albo pobiera zasiłek pielęgnacyjny lub rentę socjalną."
   - "Ulgę rozliczasz w zeznaniu od <b>15 lutego do 30 kwietnia 2027 r.</b> Zwrot przy rozliczeniu przez internet – do 45 dni."
-kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-ulgi-na-dzieci, kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
 czytaj_tez: [zwrot-podatku, jak-rozliczyc-pit, ulga-dla-mlodych]
 okladka: ../../assets/poradniki/ulga-na-dzieci/okladka.jpg
 zdjecia: Freepik
@@ -113,7 +113,7 @@ Ulgę odlicza się od podatku. Jeśli podatek jest niższy niż ulga, **urząd z
 | 4 dzieci, jeden rodzic na płacy minimalnej | 6924,12 zł | 2012 zł | 2012,00 zł | 4912,12 zł |
 | 2 dzieci, jeden rodzic na 3000 zł brutto | 2224,08 zł | 0 zł | 0 zł | 2224,08 zł |
 
-Wyliczenia przy pracy przez cały rok, z PIT-2 i bez innych ulg. Rodzina z czworgiem dzieci i jedną pensją minimalną odzyska więc cały podatek (2012 zł) i dostanie jeszcze 4912,12 zł przelewem.
+Wyliczenia przy pracy przez cały rok, z PIT-2 i bez innych ulg. Rodzina z czworgiem dzieci i jedną pensją minimalną odzyska więc cały podatek (2012 zł) i dostanie jeszcze 4912,12 zł przelewem. Swój przypadek – z dziećmi urodzonymi w trakcie roku, limitem dochodu i podziałem między małżonków – policzysz w [kalkulatorze ulgi na dzieci](/praca/kalkulator-ulgi-na-dzieci/).
 
 ```widzet
 nazwa: ulga-na-dzieci
