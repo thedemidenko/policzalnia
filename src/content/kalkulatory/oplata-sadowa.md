@@ -22,6 +22,7 @@ faq:
     odpowiedz: Całą – gdy pozew cofniesz przed wysłaniem odpisu pozwanemu albo strony zawrą ugodę przed rozpoczęciem rozprawy; 3/4 – przy ugodzie przed mediatorem po rozpoczęciu rozprawy; połowę – gdy pozew cofniesz przed rozpoczęciem posiedzenia (art. 79).
 powiazane:
   - kalkulator-odsetek
+  - koszty-rozwodu
   - odsetki-podatkowe
   - zachowek
   - potracenia-z-wynagrodzenia

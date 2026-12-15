@@ -87,7 +87,7 @@ Podatek pojawia się przy alimentach na **inne osoby niż dziecko do 25 lat** �
 
 Limit 700 zł liczy się **za każdy miesiąc osobno**, a nie za cały rok. Nie da się „przenieść” niewykorzystanej części z miesiąca, w którym przyszło mniej. Ugoda zawarta u notariusza czy mediatora bez zatwierdzenia przez sąd to nie jest ugoda sądowa.
 
-> **Przykład.** Sąd przy rozwodzie zasądził na byłą żonę 1500 zł alimentów miesięcznie. Z każdej wpłaty 700 zł jest zwolnione, a 800 zł opodatkowane – w 2026 r. to **9600 zł** przychodu do PIT-36. Jeśli była żona ma też pensję i jej dochód po składkach wynosi 70 000 zł, alimenty wpadają w stawkę 12% i podatek od nich to **1152 zł**. Bez innych dochodów zmieściłyby się w kwocie wolnej 30 000 zł i podatek wyniósłby 0 zł.
+> **Przykład.** Sąd przy rozwodzie zasądził na byłą żonę 1500 zł alimentów miesięcznie (od takich alimentów sąd pobiera w wyroku opłatę – policzysz ją w [kalkulatorze kosztów rozwodu](/praca/koszty-rozwodu/)). Z każdej wpłaty 700 zł jest zwolnione, a 800 zł opodatkowane – w 2026 r. to **9600 zł** przychodu do PIT-36. Jeśli była żona ma też pensję i jej dochód po składkach wynosi 70 000 zł, alimenty wpadają w stawkę 12% i podatek od nich to **1152 zł**. Bez innych dochodów zmieściłyby się w kwocie wolnej 30 000 zł i podatek wyniósłby 0 zł.
 
 | Alimenty z wyroku (zł/mies.) | Zwolnione (zł/rok) | Opodatkowane (zł/rok) |
 | --- | --- | --- |

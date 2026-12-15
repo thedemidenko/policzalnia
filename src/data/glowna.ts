@@ -223,7 +223,7 @@ export const GRUPY: Record<string, { nazwa: string; slugi: string[] }[]> = {
   praca: [
     { nazwa: 'Wynagrodzenie i umowy', slugi: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'umowa-o-dzielo', 'stawka-godzinowa', 'nadgodziny', 'dodatek-nocny', 'dodatek-stazowy', 'potracenia-z-wynagrodzenia', 'kalkulator-zwrotu-podatku', 'kalkulator-ulgi-na-dzieci', 'dzien-wolnosci-podatkowej'] },
     { nazwa: 'Urlop i czas pracy', slugi: ['kalkulator-urlopu', 'wynagrodzenie-urlopowe', 'ekwiwalent-za-urlop', 'dni-robocze', 'kalkulator-dat', 'staz-pracy', 'urlop-macierzynski'] },
-    { nazwa: 'Zasiłki i świadczenia', slugi: ['zwolnienie-lekarskie', 'zasilek-opiekunczy', 'swiadczenie-wspierajace', 'renta-z-tytulu-niezdolnosci', 'kalkulator-alimentow'] },
+    { nazwa: 'Zasiłki i świadczenia', slugi: ['zwolnienie-lekarskie', 'zasilek-opiekunczy', 'swiadczenie-wspierajace', 'renta-z-tytulu-niezdolnosci', 'kalkulator-alimentow', 'koszty-rozwodu'] },
     { nazwa: 'Zmiana i utrata pracy', slugi: ['okres-wypowiedzenia', 'umowy-na-czas-okreslony', 'odprawa', 'zasilek-dla-bezrobotnych'] },
     { nazwa: 'Podróże służbowe', slugi: ['delegacja', 'dieta-zagraniczna', 'kilometrowka'] },
     { nazwa: 'Emerytura i renta', slugi: ['emerytura', 'emerytura-pomostowa', 'waloryzacja-emerytur', 'renta-wdowia', 'kalkulator-renty-rodzinnej', 'limit-dorabiania'] },

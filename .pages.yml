@@ -123,6 +123,7 @@ content:
             - { value: swiadczenie-wspierajace, label: Świadczenie wspierające }
             - { value: zachowek, label: Zachowek i dziedziczenie ustawowe }
             - { value: oplata-sadowa, label: Opłata sądowa od pozwu }
+            - { value: koszty-rozwodu, label: Koszty rozwodu }
             - { value: ip-box, label: IP Box }
             - { value: renta-niezdolnosc, label: Renta z tytułu niezdolności do pracy }
             - { value: podatek-nieruchomosci, label: Podatek od nieruchomości }

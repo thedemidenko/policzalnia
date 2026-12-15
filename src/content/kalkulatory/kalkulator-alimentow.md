@@ -21,6 +21,7 @@ faq:
   - pytanie: Czy alimenty płaci się przy opiece naprzemiennej?
     odpowiedz: Często tak. Przy opiece po połowie każde z rodziców pokrywa koszty na bieżąco, ale jeśli jedno zarabia wyraźnie więcej, sąd może zasądzić od niego alimenty wyrównujące różnicę udziałów. Przy równych dochodach alimentów zwykle się nie zasądza.
 powiazane:
+  - koszty-rozwodu
   - potracenia-z-wynagrodzenia
   - kalkulator-odsetek
   - przedawnienie
