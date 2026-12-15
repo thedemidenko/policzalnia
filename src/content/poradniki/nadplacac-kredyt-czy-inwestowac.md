@@ -241,7 +241,7 @@ Tak i dla większości kredytobiorców to najlepsze rozwiązanie. Zamiast wybier
 
 1. **Poduszka finansowa** – 3–6 miesięcy wydatków na koncie oszczędnościowym, lokacie albo w obligacjach ROR/DOR.
 2. **Spłata drogich długów** – karty, debetu, kredytów gotówkowych i ratalnych.
-3. **IKZE do limitu** (11 304 zł w 2026 r.), jeśli płacisz podatek wg skali 32% albo liniowy – zwrot podatku to pewny zysk od razu.
+3. **IKZE do limitu** (11 304 zł w 2026 r., 12 039,60 zł w 2027 r.), jeśli płacisz podatek wg skali 32% albo liniowy – zwrot podatku to pewny zysk od razu.
 4. **Podział reszty** – np. połowa na nadpłatę, połowa na IKE lub OKI. Taki podział zmniejsza ryzyko pomyłki w obie strony: kredyt maleje szybciej, a inwestycje rosną.
 
 Proporcje dopasuj do oprocentowania kredytu i swojej odporności na ryzyko.

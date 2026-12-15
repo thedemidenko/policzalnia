@@ -25,7 +25,7 @@ faq:
   - pytanie: Czy PPK zmniejsza pensję netto?
     odpowiedz: Tak. Twoja wpłata (zwykle 2% brutto) jest potrącana z wypłaty, a wpłata pracodawcy (1,5%) jest Twoim przychodem i zwiększa zaliczkę na podatek. Przy 7000 zł brutto na rękę zostaje 4949,67 zł zamiast 5101,67 zł, ale na konto PPK co miesiąc trafia 245 zł.
   - pytanie: Ile wynosi pensja netto na pół etatu?
-    odpowiedz: Przy płacy minimalnej na pół etatu (2403 zł brutto w 2026 r.) na rękę zostaje 1886,93 zł. Podatku nie ma, bo kwota zmniejszająca 300 zł z PIT-2 w całości pokrywa zaliczkę. Pracodawca nie płaci przy tej pensji Funduszu Pracy, więc etat kosztuje go 2836,26 zł.
+    odpowiedz: Przy płacy minimalnej na pół etatu (2403 zł brutto w 2026 r.) na rękę zostaje 1886,93 zł, a od 2027 r. (2475 zł brutto) – 1943,46 zł. Podatku nie ma, bo kwota zmniejszająca 300 zł z PIT-2 w całości pokrywa zaliczkę. Pracodawca nie płaci przy tej pensji Funduszu Pracy, więc etat kosztuje go 2836,26 zł.
   - pytanie: Czy zmiany w PIT od 2027 roku zmienią moją pensję netto?
     odpowiedz: Nie. Prezydent zawetował 27 listopada 2026 r. ustawę, która podnosiła próg do 130 000 zł i dodawała stawkę 24%. W 2027 r. zostaje skala 12% i 32% z progiem 120 000 zł oraz kwota zmniejszająca podatek 300 zł miesięcznie. Pensja netto zmieni się głównie przez nowy limit składek ZUS i wyższą płacę minimalną.
 powiazane:
@@ -206,7 +206,7 @@ Przy 7000 zł brutto z PPK na rękę zostaje **4949,67 zł** (o 152 zł mniej), 
 
 ## Ile wynosi pensja na część etatu i stawka godzinowa?
 
-Na części etatu płaca minimalna przysługuje proporcjonalnie – na pół etatu to **2403 zł brutto** w 2026 r. Na rękę zostaje **1886,93 zł**: kwota zmniejszająca 300 zł z PIT-2 w całości pokrywa zaliczkę, więc podatku nie ma. Pracodawca nie płaci przy tej pensji Funduszu Pracy (jest niższa od pełnej płacy minimalnej), więc etat kosztuje go 2836,26 zł.
+Na części etatu płaca minimalna przysługuje proporcjonalnie – na pół etatu to **2403 zł brutto** w 2026 r. i **2475 zł** od 2027 r. Na rękę zostaje **1886,93 zł** (w 2027 r. 1943,46 zł): kwota zmniejszająca 300 zł z PIT-2 w całości pokrywa zaliczkę, więc podatku nie ma. Pracodawca nie płaci przy tej pensji Funduszu Pracy (jest niższa od pełnej płacy minimalnej), więc etat kosztuje go 2836,26 zł.
 
 Pełny etat w 2026 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesiącu. Płaca minimalna daje więc ok. 28,72 zł brutto i 21,55 zł na rękę za godzinę. Swoją stawkę godzinową zobaczysz na stronach z gotowymi wyliczeniami dla popularnych kwot, a pensję na stawkę w każdym miesiącu roku (i odwrotnie) przeliczysz w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/).
 

@@ -23,7 +23,7 @@ faq:
   - pytanie: Od kiedy przysługuje L4 w nowej pracy?
     odpowiedz: Na umowie o pracę po 30 dniach nieprzerwanego ubezpieczenia chorobowego, a przy dobrowolnym ubezpieczeniu (zlecenie, JDG) po 90 dniach. Od pierwszego dnia – po wypadku w drodze do pracy, absolwentom zgłoszonym w ciągu 90 dni od ukończenia szkoły lub studiów i osobom z co najmniej 10 latami wcześniejszego ubezpieczenia obowiązkowego.
   - pytanie: Czy przedsiębiorca dostaje L4?
-    odpowiedz: Tak, jeśli płaci dobrowolną składkę chorobową od co najmniej 90 dni i nie ma zaległości w ZUS powyżej 1% płacy minimalnej. Zasiłek liczy się od zadeklarowanej podstawy – przy najniższej podstawie w 2026 r. (5652 zł) to 130,06 zł za dzień.
+    odpowiedz: Tak, jeśli płaci dobrowolną składkę chorobową od co najmniej 90 dni i nie ma zaległości w ZUS powyżej 1% płacy minimalnej. Zasiłek liczy się od zadeklarowanej podstawy – przy najniższej podstawie w 2026 r. (5652 zł) to 130,06 zł za dzień, a w 2027 r. (6019,80 zł) – 138,52 zł.
 powiazane:
   - urlop-macierzynski
   - kalkulator-wynagrodzen

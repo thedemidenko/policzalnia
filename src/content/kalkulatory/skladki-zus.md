@@ -15,7 +15,7 @@ faq:
   - pytanie: Ile wynosi składka zdrowotna dla przedsiębiorcy w 2026 roku?
     odpowiedz: Na skali 9% dochodu, na liniowym 4,9% dochodu – w obu przypadkach co najmniej 432,54 zł (w styczniu 2026 r. – 314,96 zł). Na ryczałcie 498,35 zł przy przychodach do 60 000 zł, 830,58 zł do 300 000 zł i 1495,04 zł powyżej. Na karcie podatkowej 432,54 zł.
   - pytanie: Czy przy etacie trzeba płacić ZUS z działalności?
-    odpowiedz: Jeśli pensja z umowy o pracę (u innego pracodawcy) wynosi co najmniej płacę minimalną – 4806 zł brutto w 2026 r. – z firmy płacisz tylko składkę zdrowotną. Składki społeczne są wtedy dobrowolne. Przy niższej pensji płacisz składki z firmy w całości.
+    odpowiedz: Jeśli pensja z umowy o pracę (u innego pracodawcy) wynosi co najmniej płacę minimalną – 4806 zł brutto w 2026 r. i 4950 zł w 2027 r. – z firmy płacisz tylko składkę zdrowotną. Składki społeczne są wtedy dobrowolne. Przy niższej pensji płacisz składki z firmy w całości.
   - pytanie: Czy warto płacić dobrowolną składkę chorobową?
     odpowiedz: Przy pełnym ZUS kosztuje 138,47 zł miesięcznie, a daje prawo do zasiłku chorobowego ok. 3901,69 zł za pełny miesiąc zwolnienia i do zasiłku macierzyńskiego. Zasiłek przysługuje po 90 dniach nieprzerwanego opłacania. Przy preferencyjnym ZUS chorobowa kosztuje 35,32 zł, a zasiłek wynosi ok. 995,30 zł miesięcznie.
   - pytanie: Czym są wakacje składkowe?
@@ -76,7 +76,7 @@ Składki społeczne liczy się od podstawy, która zależy od etapu prowadzenia 
 | **Razem z chorobową** | **1926,76 zł** | **456,18 zł** |
 | Razem bez chorobowej | 1788,29 zł | 420,86 zł |
 
-Podstawa pełnego ZUS to 60% [prognozowanego przeciętnego wynagrodzenia](/wskazniki/limity-zus/) (9420 zł), a preferencyjnego – 30% płacy minimalnej (4806 zł). Funduszu Pracy nie płaci się przy preferencyjnym ZUS (podstawa niższa od płacy minimalnej) ani gdy kobieta skończyła 55, a mężczyzna 60 lat.
+Podstawa pełnego ZUS to 60% [prognozowanego przeciętnego wynagrodzenia](/wskazniki/limity-zus/) (9420 zł w 2026 r., 10 033 zł w 2027 r.), a preferencyjnego – 30% płacy minimalnej (4806 zł, w 2027 r. 4950 zł). Funduszu Pracy nie płaci się przy preferencyjnym ZUS (podstawa niższa od płacy minimalnej) ani gdy kobieta skończyła 55, a mężczyzna 60 lat.
 
 Do składek społecznych zawsze dochodzi **składka zdrowotna** – w 2026 r. co najmniej 432,54 zł miesięcznie. Najmniej, ile płaci przedsiębiorca na pełnym ZUS, to więc **2359,30 zł** miesięcznie, a na preferencyjnym – **888,72 zł**.
 

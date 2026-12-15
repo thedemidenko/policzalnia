@@ -46,7 +46,7 @@ draft: false
 
 ```liczby
 28 260 zł | limit wpłat na IKE w 2026 r.
-11 304 zł | limit wpłat na IKZE w 2026 r. (JDG: 16 956 zł)
+11 304 zł | limit wpłat na IKZE w 2026 r. (JDG: 16 956 zł); w 2027 r. 12 039,60 zł
 30 099 zł | limit wpłat na IKE w 2027 r.
 12 039,60 zł | limit wpłat na IKZE w 2027 r. (JDG: 18 059,40 zł)
 ```
@@ -160,7 +160,7 @@ Od **1 stycznia 2027 r.** działają Osobiste Konta Inwestycyjne. Zyski na OKI n
 
 | | IKE | IKZE | OKI (od 2027) |
 | --- | --- | --- | --- |
-| Limit wpłat | 28 260 zł (2026) | 11 304 zł (2026) | brak – limit zwolnienia 100 000 zł |
+| Limit wpłat | 28 260 zł (2026), 30 099 zł (2027) | 11 304 zł (2026), 12 039,60 zł (2027) | brak – limit zwolnienia 100 000 zł |
 | Ulga przy wpłacie | – | tak | – |
 | Podatek od zysków | 0% po 60. roku życia | 10% przy wypłacie | 0% (podatek od wartości ponad limit) |
 | Kiedy można wypłacić | od 60 lat bez podatku | od 65 lat | w każdej chwili |

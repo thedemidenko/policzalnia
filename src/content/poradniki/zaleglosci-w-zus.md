@@ -6,7 +6,7 @@ meta_description: "Zaległości w ZUS – odsetki, co grozi, ile kosztuje układ
 lead: Dług w ZUS nie znika sam – co roku rośnie o ok. 10,5% odsetek, a przedsiębiorcy z zaległościami tracą prawo do zasiłku. Dobra wiadomość jest taka, że ZUS chętnie rozkłada składki na raty, a odsetki przestają rosnąć już od dnia po złożeniu wniosku. Wyjaśniamy, co zrobić krok po kroku i ile to kosztuje.
 sekcja: firma
 w_skrocie:
-  - "Odsetki od zaległych składek wynoszą w 2026 r. <b>10,5% rocznie</b>. Nie płacisz ich, gdy wyniosą mniej niż 1% płacy minimalnej (48,06 zł)."
+  - "Odsetki od zaległych składek wynoszą w 2026 r. <b>10,5% rocznie</b>. Nie płacisz ich, gdy wyniosą mniej niż 1% płacy minimalnej (48,06 zł, w 2027 r. 49,50 zł)."
   - "Układ ratalny zatrzymuje odsetki od dnia po złożeniu wniosku. Zamiast nich ZUS pobiera opłatę prolongacyjną – <b>połowę stawki odsetek</b>."
   - "Przedsiębiorca z długiem powyżej 48,06 zł nie dostanie zasiłku chorobowego ani macierzyńskiego, dopóki nie spłaci całości – a po 6 miesiącach traci do niego prawo."
   - "Składki przedawniają się po 5 latach, ale układ ratalny i egzekucja zawieszają ten termin. Umorzenie jest możliwe, ale rzadkie."
@@ -83,7 +83,7 @@ Samo niezapłacenie składek **nie jest przestępstwem** – to wykroczenie, za 
 
 Odsetki za zwłokę liczy się jak od zaległości podatkowych – według stawki z Ordynacji podatkowej: 200% stopy lombardowej NBP plus 2 punkty procentowe. Od 5 marca 2026 r. stopa lombardowa wynosi 4,25%, więc odsetki to **10,5% rocznie**. W ZUS nie ma obniżonej stawki za samodzielną korektę, jak przy podatkach.
 
-Odsetek nie płacisz, jeśli od danej składki wyniosłyby mniej niż **1% płacy minimalnej** – w 2026 r. to 48,06 zł (w praktyce ZUS pobiera je od 49 zł). Liczy się je osobno od każdego miesiąca i każdego funduszu.
+Odsetek nie płacisz, jeśli od danej składki wyniosłyby mniej niż **1% płacy minimalnej** – w 2026 r. to 48,06 zł (w praktyce ZUS pobiera je od 49 zł), a w 2027 r. 49,50 zł. Liczy się je osobno od każdego miesiąca i każdego funduszu.
 
 > **Przykład.** Przedsiębiorca na pełnym ZUS nie zapłacił składek społecznych i na Fundusz Pracy za 6 miesięcy – po 1926,76 zł miesięcznie, razem 11 560,56 zł. Każdy miesiąc zwłoki to ok. 100 zł odsetek od całej kwoty, a rok – ok. 1200 zł. Do tego dochodzi niezapłacona składka zdrowotna, od której też naliczane są odsetki.
 

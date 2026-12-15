@@ -13,7 +13,7 @@ faq:
   - pytanie: Czy student na zleceniu płaci ZUS i podatek?
     odpowiedz: Nie, jeśli jest uczniem albo studentem i nie skończył 26 lat. Nie płaci składek ZUS ani zdrowotnej, a dzięki uldze dla młodych także podatku (do 85 528 zł przychodu w roku). Po obronie dyplomu albo 26. urodzinach zwolnienie ze składek się kończy.
   - pytanie: Czy przy umowie o pracę i zleceniu płaci się podwójny ZUS?
-    odpowiedz: Nie, jeśli pensja z etatu u innego pracodawcy wynosi co najmniej płacę minimalną (4806 zł w 2026 r.). Wtedy ze zlecenia płacisz tylko składkę zdrowotną, a składki społeczne są dobrowolne. Jeśli zlecenie jest u twojego pracodawcy, płacisz pełne składki jak od pensji.
+    odpowiedz: Nie, jeśli pensja z etatu u innego pracodawcy wynosi co najmniej płacę minimalną (4806 zł w 2026 r., 4950 zł w 2027 r.). Wtedy ze zlecenia płacisz tylko składkę zdrowotną, a składki społeczne są dobrowolne. Jeśli zlecenie jest u twojego pracodawcy, płacisz pełne składki jak od pensji.
   - pytanie: Czy składka chorobowa na zleceniu jest obowiązkowa?
     odpowiedz: Nie, jest dobrowolna i wynosi 2,45%. Bez niej nie dostaniesz zasiłku chorobowego ani macierzyńskiego z tego zlecenia. Zasiłek przysługuje dopiero po 90 dniach nieprzerwanego dobrowolnego ubezpieczenia.
   - pytanie: Jaka jest minimalna stawka godzinowa na zleceniu?
