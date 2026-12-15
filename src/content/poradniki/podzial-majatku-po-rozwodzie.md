@@ -12,7 +12,7 @@ w_skrocie:
   - "Wydatki z majątku osobistego na wspólny – np. darowizna od rodziców na wkład własny – <b>wracają</b> przy podziale (art. 45 KRO). Nierówne udziały sąd ustala tylko z ważnych powodów."
   - "Podział majątku wspólnego <b>nie podlega PCC</b> nawet ze spłatą, a mieszkanie sprzedane później liczy 5 lat od zakupu do majątku wspólnego."
 kalkulatory: [koszty-rozwodu, taksa-notarialna, podatek-od-sprzedazy-mieszkania]
-czytaj_tez: [dzial-spadku-mieszkanie, sprzedaz-mieszkania-przed-5-latami, wspolne-rozliczenie-z-malzonkiem]
+czytaj_tez: [rozwod-krok-po-kroku, dzial-spadku-mieszkanie, sprzedaz-mieszkania-przed-5-latami, wspolne-rozliczenie-z-malzonkiem]
 okladka: ../../assets/poradniki/podzial-majatku-po-rozwodzie/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -49,7 +49,7 @@ draft: false
 
 ## Od kiedy można dzielić majątek po rozwodzie?
 
-Od dnia, w którym **wyrok rozwodowy się uprawomocni**. Wtedy kończy się wspólność ustawowa, a majątek wspólny staje się współwłasnością byłych małżonków w częściach ułamkowych – co do zasady **po połowie** (art. 43 § 1 KRO). Do jego podziału stosuje się odpowiednio przepisy o dziale spadku (art. 46 KRO).
+Od dnia, w którym **wyrok rozwodowy się uprawomocni** (jak przebiega sama sprawa, opisujemy w poradniku [rozwód krok po kroku](/poradniki/rozwod-krok-po-kroku/)). Wtedy kończy się wspólność ustawowa, a majątek wspólny staje się współwłasnością byłych małżonków w częściach ułamkowych – co do zasady **po połowie** (art. 43 § 1 KRO). Do jego podziału stosuje się odpowiednio przepisy o dziale spadku (art. 46 KRO).
 
 W czasie trwania wspólności żadne z małżonków nie może żądać podziału ani sprzedać „swojej połowy” (art. 35 KRO). Wyjątkiem jest sytuacja, gdy wspólność skończy się wcześniej – przez **intercyzę** zawartą u notariusza, separację albo wyrok o rozdzielności majątkowej. Wtedy majątek można podzielić jeszcze przed rozwodem.
 

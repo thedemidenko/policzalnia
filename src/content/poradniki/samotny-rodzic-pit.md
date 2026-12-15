@@ -174,7 +174,7 @@ W ciągu roku pracodawca **nie uwzględnia** tego sposobu – zaliczki liczy nor
 ## Co, jeśli w trakcie roku był rozwód, ślub albo śmierć małżonka?
 
 - **Śmierć małżonka w 2026 r.** – za ten rok można rozliczyć się wspólnie ze zmarłym małżonkiem (art. 6a), co zwykle daje podobny efekt – jak to zrobić, opisujemy w poradniku [PIT za zmarłego](/poradniki/pit-za-zmarlego/). Od 2027 r. wdowa lub wdowiec wychowujący dziecko rozlicza się już jako samotny rodzic.
-- **Rozwód w trakcie roku** – organy podatkowe dopuszczają rozliczenie samotnego rodzica, jeśli po rozwodzie rodzic faktycznie sam wychowywał dziecko. Wspólne rozliczenie z byłym małżonkiem za ten rok jest niemożliwe, bo małżeństwo nie trwało do końca roku.
+- **Rozwód w trakcie roku** – organy podatkowe dopuszczają rozliczenie samotnego rodzica, jeśli po rozwodzie rodzic faktycznie sam wychowywał dziecko. Wspólne rozliczenie z byłym małżonkiem za ten rok jest niemożliwe, bo małżeństwo nie trwało do końca roku. Co jeszcze zmienia się po wyroku, opisujemy w poradniku [rozwód krok po kroku](/poradniki/rozwod-krok-po-kroku/).
 - **Ślub w trakcie roku** – z nowym małżonkiem można rozliczyć się wspólnie od dnia ślubu. Rozliczenie jako samotny rodzic za ten rok jest sporne. W razie wątpliwości warto wystąpić o interpretację indywidualną albo wybrać bezpieczniejsze wspólne rozliczenie.
 
 Na sytuacje graniczne patrzy się zawsze tak samo: czy w roku podatkowym rodzic **faktycznie sam** zajmował się dzieckiem i czy w tym czasie **nie był w małżeństwie**.

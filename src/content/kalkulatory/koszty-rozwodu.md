@@ -28,6 +28,7 @@ powiazane:
   - wspolne-rozliczenie
   - koszty-komornicze
 poradniki:
+  - rozwod-krok-po-kroku
   - podzial-majatku-po-rozwodzie
   - podwyzszenie-alimentow
   - obnizenie-alimentow
@@ -66,7 +67,7 @@ Kwoty opłat sądowych pochodzą z ustawy o kosztach sądowych w sprawach cywiln
 
 Najmniej. Pozew kosztuje **600 zł**, ale gdy oboje małżonkowie zgodnie wnoszą o rozwód bez orzekania o winie, sąd po uprawomocnieniu wyroku zwraca z urzędu **połowę opłaty – 300 zł** (art. 79 ust. 1 pkt 3 lit. b ustawy o kosztach sądowych). Nie trzeba o to wnioskować – wystarczy podać w pozwie numer konta.
 
-Pozostałe 300 zł to koszt sprawy, który sąd rozlicza w wyroku. Najczęściej dzieli go po równo – małżonek oddaje powodowi **150 zł**. Czasem sąd znosi koszty wzajemnie i każdy zostaje z tym, co zapłacił. Realnie zgodny rozwód kosztuje więc każde z małżonków 150 zł opłaty, a cała sprawa często kończy się na jednej rozprawie.
+Pozostałe 300 zł to koszt sprawy, który sąd rozlicza w wyroku. Najczęściej dzieli go po równo – małżonek oddaje powodowi **150 zł**. Czasem sąd znosi koszty wzajemnie i każdy zostaje z tym, co zapłacił. Realnie zgodny rozwód kosztuje więc każde z małżonków 150 zł opłaty, a cała sprawa często kończy się na jednej rozprawie. Jak napisać pozew i jak wygląda rozprawa, opisujemy w poradniku [rozwód krok po kroku](/poradniki/rozwod-krok-po-kroku/).
 
 ## Ile kosztuje rozwód z orzekaniem o winie?
 

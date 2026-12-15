@@ -3382,6 +3382,58 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Rozwód krok po kroku: ścieżka (z winą/bez), alimenty na małżonka (art. 60 KRO), orientacyjny przebieg i koszt
+  'rozwod-sciezka': async () => {
+    const { kosztyRozwodu } = await import('./koszty-rozwodu');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const sel = (k: string, opcje: [string, string][]) => `<select data-s="${k}">${opcje.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
+      el.innerHTML = `<h3>Jaki rozwód w Twojej sytuacji?</h3>
+        <label>Czy oboje chcecie rozwodu?${sel('zgoda', [['tak', 'tak'], ['nie', 'nie – drugie się sprzeciwia']])}</label>
+        <label>Wina rozkładu pożycia${sel('wina', [['bez', 'bez orzekania o winie'], ['malzonek', 'wyłączna wina małżonka'], ['spor', 'spór o winę']])}</label>
+        <label>Wspólne małoletnie dzieci${sel('dzieci', [['nie', 'nie'], ['porozumienie', 'tak, mamy porozumienie rodzicielskie'], ['spor', 'tak, spór o dzieci']])}</label>
+        <label>Majątek wspólny${sel('majatek', [['nie', 'nie dzielimy teraz'], ['zgoda', 'zgodny projekt podziału'], ['spor', 'spór o majątek']])}</label>
+        <label>Czy po rozwodzie zabraknie Ci na podstawowe potrzeby?${sel('niedostatek', [['nie', 'nie'], ['tak', 'tak – będę w niedostatku']])}</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const zgoda = s('zgoda') === 'tak', wina = s('wina'), dzieci = s('dzieci'), majatek = s('majatek'), niedostatek = s('niedostatek') === 'tak';
+        const bezWiny = wina === 'bez' && zgoda;
+        const k = kosztyRozwodu({
+          sprawa: 'rozwod', tryb: bezWiny ? 'bez-winy' : 'wina',
+          podzial: majatek === 'zgoda' ? 'w-wyroku' : 'brak', podzialZgodny: majatek === 'zgoda', majatek: 0,
+          alimentyMalzonek: 0, eksmisja: false, mediacjaPosiedzen: 0, uzasadnienie: false, apelacja: false, pelnomocnik: 0,
+        });
+        const proste = bezWiny && dzieci !== 'spor' && majatek !== 'spor';
+        const przebieg = proste ? (dzieci === 'nie' ? 'zwykle jedna rozprawa' : 'zwykle 1–2 rozprawy') : 'kilka rozpraw, świadkowie, często ponad rok';
+        let alimenty = 'nie dotyczy';
+        if (niedostatek) alimenty = wina === 'malzonek' ? 'możliwe – bez limitu czasu, jeśli małżonek wyłącznie winny' : bezWiny ? 'możliwe, ale zwykle najwyżej 5 lat (art. 60 § 3)' : 'możliwe, jeśli sąd nie uzna, że to Ty ponosisz wyłączną winę';
+        else if (wina === 'malzonek') alimenty = 'możliwe przy istotnym pogorszeniu sytuacji (art. 60 § 2)';
+        o('lista').innerHTML = ([
+          ['Ścieżka', bezWiny ? 'bez orzekania o winie' : 'z orzekaniem o winie'],
+          ['Przebieg w sądzie', przebieg],
+          ['Opłaty sądowe – Twój koszt', `${zc(k.twojKoszt)}${k.podzialWWyroku ? ' (z podziałem)' : ''}`],
+          ['Dzieci', dzieci === 'nie' ? '–' : dzieci === 'porozumienie' ? 'sąd uwzględni porozumienie, jeśli służy dziecku' : 'wywiad kuratora, czasem opinia OZSS'],
+          ['Alimenty na Ciebie od małżonka', alimenty],
+          ['Mediacja', proste ? 'opcjonalna' : 'warto – ugoda w sprawie dzieci i majątku skraca proces'],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (!zgoda && wina === 'bez') {
+          o('werdykt').textContent = 'Bez zgody obojga nie ma „rozwodu bez winy”';
+          o('opis').textContent = 'Sąd zaniecha orzekania o winie tylko na zgodne żądanie małżonków (art. 57 § 2 KRO). Jeśli drugie się sprzeciwia, sąd ustali winę – albo, gdy brak zupełnego i trwałego rozkładu pożycia, oddali pozew.';
+        } else if (proste) {
+          o('werdykt').textContent = 'Najprostsza ścieżka: zgodny rozwód';
+          o('opis').textContent = `Wystarczy pozew z wnioskiem o rozwód bez orzekania o winie${dzieci === 'porozumienie' ? ' i porozumienie rodzicielskie' : ''}. Sąd przesłucha strony, a po uprawomocnieniu zwróci 300 zł opłaty.`;
+        } else {
+          o('werdykt').textContent = 'Przygotuj się na dłuższy proces';
+          o('opis').textContent = 'Spór o winę, dzieci albo majątek oznacza świadków, dokumenty i zwykle kilka rozpraw. Pełnomocnik i mediacja przy takim sporze zwykle się opłacają.';
+        }
+      };
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Podział majątku po rozwodzie: spłata (bez odliczania kredytu – SN III CZP 21/18 – i przy umownym odliczeniu), koszt sąd vs notariusz
   'podzial-majatku': async () => {
     const { taksaPelna, VAT, WNIOSEK_KW } = await import('./koszty-mieszkania');
