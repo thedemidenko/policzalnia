@@ -84,8 +84,6 @@ Matce albo ojcu dziecka, opiekunowi faktycznemu, który wystąpił o przysposobi
 | umowa o pracę | nie – przysługuje zasiłek macierzyński |
 | firma albo zlecenie z chorobowym | nie – przysługuje zasiłek macierzyński, co najmniej 1000 zł |
 
-![Mama trzyma noworodka przy oknie w domu](../../assets/poradniki/kosiniakowe/okladka.jpg)
-
 Jeśli masz prawo do zasiłku macierzyńskiego, zwykle wychodzisz na tym lepiej – zasiłek nie może być niższy niż kosiniakowe, a przy przeciętnej pensji jest kilka razy wyższy. Ile wyniesie, policzysz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/). Osoby prowadzące firmę mogą rozważyć dobrowolne chorobowe. Do zasiłku macierzyńskiego wystarczy podlegać mu w dniu porodu – okres wyczekiwania dotyczy tylko zasiłku chorobowego – ale wysokość zależy od podstawy, od której płacisz składki.
 
 ## Kosiniakowe czy zasiłek macierzyński – co wybrać, gdy prowadzisz firmę?
