@@ -66,7 +66,7 @@ To drobna działalność zarobkowa, której – według art. 5 Prawa przedsiębi
 2. **przychód należny** w żadnym kwartale nie przekracza **225% płacy minimalnej**,
 3. ta osoba **nie prowadziła firmy w ostatnich 60 miesiącach**.
 
-Typowe przykłady to rękodzieło i jego sprzedaż w internecie, korepetycje, opieka nad zwierzętami, drobne naprawy, sesje zdjęciowe, projekty graficzne czy prowadzenie zajęć. Działalnością nie jest natomiast sprzedaż własnych, prywatnych rzeczy – np. ubrań czy mebli z domu.
+Typowe przykłady to rękodzieło i jego sprzedaż w internecie, korepetycje, opieka nad zwierzętami, drobne naprawy, sesje zdjęciowe, projekty graficzne czy prowadzenie zajęć. Działalnością nie jest natomiast sprzedaż własnych, prywatnych rzeczy – np. ubrań czy mebli z domu (więcej w poradniku o tym, [kiedy sprzedaż na Vinted i OLX podlega podatkowi](/poradniki/vinted-olx-podatek/)).
 
 ![Kobieta pakuje zamówienia ze sklepu internetowego – działalność nierejestrowana](../../assets/poradniki/dzialalnosc-nierejestrowana/paczki.jpg)
 

@@ -29,6 +29,7 @@ powiazane:
   - amortyzacja
   - maly-zus-plus
 poradniki:
+  - vinted-olx-podatek
   - zwolnienie-z-vat
   - dzialalnosc-nierejestrowana
   - kasa-fiskalna

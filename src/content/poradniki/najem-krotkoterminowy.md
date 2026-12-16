@@ -149,7 +149,7 @@ Ile wyniesie ryczałt przy Twoich przychodach z wynajmu na doby i kiedy go wpła
 
 Przychodem jest **cała kwota należna od gości**. Ryczałt nie pozwala odliczyć kosztów – prowizja platformy, sprzątanie, pranie, media i wyposażenie nie zmniejszają podatku. Przy najmie na doby koszty są dużo wyższe niż przy zwykłym najmie, więc ryczałt zjada większą część zysku.
 
-Fiskus wie o najmie z platform. Operatorzy platform cyfrowych przekazują administracji skarbowej dane o przychodach wynajmujących (unijna dyrektywa DAC7), a nowy rejestr połączy oferty z konkretnymi lokalami. Nierozliczony najem jest więc łatwy do wykrycia.
+Fiskus wie o najmie z platform. Operatorzy platform cyfrowych przekazują administracji skarbowej dane o przychodach wynajmujących (unijna dyrektywa DAC7 – ta sama, przez którą skarbówka dostaje [dane sprzedających z Vinted i OLX](/poradniki/vinted-olx-podatek/)), a nowy rejestr połączy oferty z konkretnymi lokalami. Nierozliczony najem jest więc łatwy do wykrycia.
 
 ## Kiedy od najmu na doby trzeba płacić VAT?
 

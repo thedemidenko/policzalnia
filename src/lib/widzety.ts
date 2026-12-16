@@ -3477,6 +3477,55 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Sprzedaż na Vinted/OLX: raport DAC7 (30 sprzedaży / 2000 euro), PIT od rzeczy sprzedanych przed pół rokiem
+  // i od handlu, limit działalności nierejestrowanej (src/lib/sprzedaz-online.ts)
+  'vinted-olx': async () => {
+    const { sprzedazOnline } = await import('./sprzedaz-online');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy trafisz do raportu DAC7 i zapłacisz podatek?</h3>
+        <label>Rok sprzedaży<select data-s="rok"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+        <label>Liczba sprzedaży w roku na jednej platformie<input type="number" min="0" step="1" value="35" data-i="t"></label>
+        <label>Suma wypłat z tej platformy (po prowizjach)<input type="number" min="0" step="100" value="2400" data-i="w"></label>
+        <label>Co sprzedajesz<select data-s="rodz">
+          <option value="prywatne">własne rzeczy z domu</option>
+          <option value="handel">towar do odsprzedaży lub rękodzieło</option>
+        </select></label>
+        <label data-p="pr">Przychód z rzeczy sprzedanych przed upływem pół roku od zakupu<input type="number" min="0" step="50" value="0" data-i="pk"></label>
+        <label data-p="pr">Ile te rzeczy kosztowały przy zakupie<input type="number" min="0" step="50" value="0" data-i="kk"></label>
+        <label data-p="ha">Koszty w roku (towar, materiały, wysyłka, opakowania)<input type="number" min="0" step="100" value="0" data-i="ko"></label>
+        <label data-p="ha">Najwyższy przychód w jednym kwartale<input type="number" min="0" step="100" value="0" data-i="kw"></label>
+        <label>Twoje inne dochody w roku<select data-s="inne">
+          <option value="etat">etat, zlecenie, emerytura</option><option value="brak">brak innych dochodów</option><option value="prog32">ponad 120 000 zł rocznie</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rodzaj = s('rodz') as 'prywatne' | 'handel';
+        el.querySelectorAll<HTMLElement>('[data-p="pr"]').forEach((e) => { e.style.display = rodzaj === 'prywatne' ? '' : 'none'; });
+        el.querySelectorAll<HTMLElement>('[data-p="ha"]').forEach((e) => { e.style.display = rodzaj === 'handel' ? '' : 'none'; });
+        const rok = +s('rok') as 2026 | 2027;
+        const w = sprzedazOnline({ rok, transakcje: v('t'), wynagrodzenie: v('w'), rodzaj, przychodKrotko: v('pk'), kosztKrotko: v('kk'), koszty: v('ko'), maxKwartal: v('kw') || undefined, inne: s('inne') as 'etat' | 'brak' | 'prog32' });
+        const wiersze: [string, string][] = [
+          [`Próg 2000 euro w ${rok} r.${rok === 2027 ? ' (szacunek)' : ''}`, zc(w.progZl)],
+          ['Raport DAC7 do skarbówki', w.raport ? `tak – ${w.powodRaportu}` : 'nie'],
+          ['Dochód do opodatkowania', zc(w.dochod)],
+          ['Podatek', zc(w.podatek)],
+        ];
+        if (w.formularz) wiersze.push(['Gdzie rozliczyć', w.formularz]);
+        if (rodzaj === 'handel') wiersze.push(['Limit nierejestrowanej na kwartał', zc(w.limitKwartal)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.podatek > 0 ? `Do zapłaty ok. ${zc(w.podatek)} PIT` : (w.formularz && w.formularz !== 'PIT-36' ? 'Trzeba zarejestrować firmę' : 'Bez podatku');
+        o('opis').textContent = `${w.opis}${w.raport ? ' Raport DAC7 sam w sobie nie oznacza podatku.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Bon senioralny (ustawa z 11.06.2026, rozporządzenie Dz.U. 2026 poz. 1277): warunki, dochód z emerytury
   // (z 13. emeryturą w średniej), godziny i wartość pomocy (src/lib/bon-senioralny.ts)
   'bon-senioralny': async () => {

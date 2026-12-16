@@ -198,7 +198,7 @@ Niektóre wpływy nie podlegają PIT albo są rozliczane poza zeznaniem rocznym:
 
 **Odsetki** z lokat i obligacji to tzw. [podatek Belki](/oszczedzanie/podatek-belki/) – bank lub biuro maklerskie pobiera 19% i rozlicza go sam. Wyjątek to zysk z akcji i funduszy, który wykazujesz w PIT-38.
 
-**Sprzedaż rzeczy** – ubrań na Vinted, mebli na OLX czy samochodu – nie jest przychodem, jeśli od końca miesiąca zakupu minęło pół roku (art. 10 ust. 1 pkt 8 lit. d). Wcześniejszą sprzedaż z zyskiem wpisujesz w PIT-36. Inaczej jest przy regularnym handlu – wtedy to działalność gospodarcza.
+**Sprzedaż rzeczy** – ubrań na Vinted, mebli na OLX czy samochodu – nie jest przychodem, jeśli od końca miesiąca zakupu minęło pół roku (art. 10 ust. 1 pkt 8 lit. d). Wcześniejszą sprzedaż z zyskiem wpisujesz w PIT-36. Inaczej jest przy regularnym handlu – wtedy to działalność gospodarcza. Szczegóły, także o raportach platform do skarbówki, opisujemy w poradniku [Vinted i OLX a podatek](/poradniki/vinted-olx-podatek/).
 
 ## Jak sprawdzić, czy dochód jest zwolniony?
 

@@ -30,6 +30,7 @@ powiazane:
   - odsetki-podatkowe
 poradniki:
   - zwrot-podatku
+  - vinted-olx-podatek
   - ulgi-podatkowe
   - jak-rozliczyc-pit
   - pit-37
