@@ -51,7 +51,7 @@ draft: false
 
 Od dnia, w którym **wyrok rozwodowy się uprawomocni** (jak przebiega sama sprawa, opisujemy w poradniku [rozwód krok po kroku](/poradniki/rozwod-krok-po-kroku/)). Wtedy kończy się wspólność ustawowa, a majątek wspólny staje się współwłasnością byłych małżonków w częściach ułamkowych – co do zasady **po połowie** (art. 43 § 1 KRO). Do jego podziału stosuje się odpowiednio przepisy o dziale spadku (art. 46 KRO).
 
-W czasie trwania wspólności żadne z małżonków nie może żądać podziału ani sprzedać „swojej połowy” (art. 35 KRO). Wyjątkiem jest sytuacja, gdy wspólność skończy się wcześniej – przez **intercyzę** zawartą u notariusza, separację albo wyrok o rozdzielności majątkowej. Wtedy majątek można podzielić jeszcze przed rozwodem.
+W czasie trwania wspólności żadne z małżonków nie może żądać podziału ani sprzedać „swojej połowy” (art. 35 KRO). Wyjątkiem jest sytuacja, gdy wspólność skończy się wcześniej – przez **[intercyzę](/poradniki/intercyza/)** zawartą u notariusza, separację albo wyrok o rozdzielności majątkowej. Wtedy majątek można podzielić jeszcze przed rozwodem.
 
 Żądanie podziału **nie przedawnia się**. Można je zgłosić rok, pięć czy dziesięć lat po rozwodzie. Tyle że skład majątku ustala się według stanu z dnia ustania wspólności, a wartość – według cen z dnia podziału. Mieszkanie kupione za 300 000 zł, dziś warte 600 000 zł, dzieli się według dzisiejszej wartości.
 

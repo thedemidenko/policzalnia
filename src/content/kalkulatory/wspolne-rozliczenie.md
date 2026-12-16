@@ -34,6 +34,7 @@ powiazane:
   - maly-zus-plus
 poradniki:
   - wspolne-rozliczenie-z-malzonkiem
+  - intercyza
   - zwrot-podatku
   - ulgi-podatkowe
 zrodla:

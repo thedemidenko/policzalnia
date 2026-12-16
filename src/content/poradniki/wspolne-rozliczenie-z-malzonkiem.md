@@ -96,7 +96,7 @@ Wspólnie można się rozliczyć także wtedy, gdy **jedno z małżonków nie mi
 
 ## Kiedy wspólne rozliczenie jest niemożliwe?
 
-- **Rozdzielność majątkowa** choćby przez część roku – także po intercyzie zawartej w trakcie roku.
+- **Rozdzielność majątkowa** choćby przez część roku – także po intercyzie zawartej w trakcie roku (co jeszcze zmienia rozdzielność, opisujemy w poradniku o [intercyzie](/poradniki/intercyza/)).
 - **Separacja** orzeczona przez sąd lub rozwód w trakcie roku (ile kosztuje sprawa, pokazuje [kalkulator kosztów rozwodu](/praca/koszty-rozwodu/), a jak podzielić majątek – poradnik o [podziale majątku po rozwodzie](/poradniki/podzial-majatku-po-rozwodzie/)).
 - **Podatek liniowy albo ryczałt z działalności** u któregokolwiek z małżonków – także gdy drugie ma tylko etat (art. 6 ust. 8). Wyjątek: **ryczałt od najmu prywatnego** nie przeszkadza – najem rozlicza się osobno w PIT-28, a dochody ze skali wspólnie.
 - **Podatek tonażowy** u jednego z małżonków.

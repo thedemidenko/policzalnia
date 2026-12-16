@@ -28,6 +28,7 @@ powiazane:
   - oplata-sadowa
   - kalkulator-vat
 poradniki:
+  - intercyza
   - testament-i-wydziedziczenie
   - stwierdzenie-nabycia-spadku
   - odrzucenie-spadku
@@ -120,7 +121,7 @@ Czynności bez wartości mają stawki stałe. Rozporządzenie z 13 października
 | protokół dziedziczenia | 100&nbsp;zł | 200&nbsp;zł |
 | akt poświadczenia dziedziczenia | 50&nbsp;zł | 200&nbsp;zł |
 | poświadczenie podpisu (np. na pełnomocnictwie) | 20&nbsp;zł | 60&nbsp;zł |
-| intercyza (umowa majątkowa małżeńska) | 400&nbsp;zł | 400&nbsp;zł |
+| [intercyza](/poradniki/intercyza/) (umowa majątkowa małżeńska) | 400&nbsp;zł | 400&nbsp;zł |
 
 To kwoty netto – do każdej dochodzi VAT i wypisy. Jak wybrać rodzaj testamentu, wyjaśniamy w poradniku o [testamencie i wydziedziczeniu](/poradniki/testament-i-wydziedziczenie/). Porównanie poświadczenia dziedziczenia u notariusza z postępowaniem w sądzie znajdziesz w tekście o [stwierdzeniu nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/), a koszty odrzucenia spadku – w poradniku o [odrzuceniu spadku](/poradniki/odrzucenie-spadku/).
 

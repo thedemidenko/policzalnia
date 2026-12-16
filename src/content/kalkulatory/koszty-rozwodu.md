@@ -154,7 +154,7 @@ Bezpłatną poradę i pomoc w napisaniu pozwu dają też punkty **nieodpłatnej 
 | separacja na zgodne żądanie (bez wspólnych małoletnich dzieci) | 100 zł | brak |
 | zniesienie separacji | 100 zł | – |
 
-Separacja nie rozwiązuje małżeństwa, ale powoduje rozdzielność majątkową. Później można przekształcić ją w rozwód – wtedy płaci się opłatę od pozwu o rozwód od nowa.
+Separacja nie rozwiązuje małżeństwa, ale powoduje rozdzielność majątkową (taką samą jak [intercyza](/poradniki/intercyza/), tylko z mocy wyroku). Później można przekształcić ją w rozwód – wtedy płaci się opłatę od pozwu o rozwód od nowa.
 
 ## Czy da się rozwieść w urzędzie stanu cywilnego?
 

@@ -3434,6 +3434,57 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Intercyza: co dostaje każde z małżonków przy wspólności, rozdzielności i rozdzielności z wyrównaniem dorobków
+  // (art. 31, 43, 51, 51³–51⁴ KRO), koszt u notariusza (§ 8 pkt 2 taksy – 400 zł + wypisy § 12 + VAT)
+  // i utracona korzyść ze wspólnego PIT (art. 6 ust. 2 PIT – wymaga wspólności przez cały rok).
+  'intercyza': async () => {
+    const [{ kosztWypisu, VAT }, { obliczWspolne }] = await Promise.all([import('./koszty-mieszkania'), import('./wspolne-rozliczenie')]);
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Wspólność czy rozdzielność – co się zmieni?</h3>
+        <label>Ile Ty odłożysz w trakcie małżeństwa (mieszkanie, oszczędności, firma)<input type="number" min="0" step="10000" value="${el.dataset.ty ?? 400000}" data-i="a"></label>
+        <label>Ile odłoży małżonek<input type="number" min="0" step="10000" value="${el.dataset.malzonek ?? 100000}" data-i="b"></label>
+        <label>Twój roczny dochód do opodatkowania<input type="number" min="0" step="1000" value="${el.dataset.dochod ?? 150000}" data-i="da"></label>
+        <label>Roczny dochód małżonka<input type="number" min="0" step="1000" value="${el.dataset.dochodm ?? 40000}" data-i="db"></label>
+        <label>Kiedy podpisujecie<select data-s="kiedy">
+          <option value="przed">przed ślubem</option>
+          <option value="po">po ślubie – bez podziału majątku</option>
+          <option value="podzial">po ślubie – razem z podziałem majątku</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const A = v('a'), B = v('b'), da = v('da'), db = v('db');
+        const kiedy = el.querySelector<HTMLSelectElement>('[data-s="kiedy"]')!.value;
+        const wspolnosc = (A + B) / 2;
+        const notariusz = (400 + 2 * kosztWypisu(4)) * (1 + VAT);
+        const pit = obliczWspolne({ rok: 2026, tryb: 'malzonkowie', a: { przychod: da }, b: { przychod: db } }).oszczednosc;
+        const wiersze: [string, string][] = [
+          ['Wspólność: przy rozwodzie każde dostaje połowę', zc(wspolnosc)],
+          ['Rozdzielność: zostaje przy Tobie to, co odłożysz', zc(A)],
+          [A >= B ? 'Z wyrównaniem dorobków: oddajesz małżonkowi' : 'Z wyrównaniem dorobków: dostajesz od małżonka', zc(Math.abs(A - B) / 2)],
+          ['Notariusz: maks. taksa 400 zł + 2 wypisy + VAT', zc(notariusz)],
+          ['Wspólny PIT, który tracicie co roku', pit > 0 ? zc(pit) : '0 zł'],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const roznica = A - wspolnosc;
+        o('werdykt').textContent = roznica > 0
+          ? `Rozdzielność zostawia przy Tobie ${zc(roznica)} więcej`
+          : roznica < 0 ? `Przy rozdzielności tracisz ${zc(-roznica)} względem wspólności` : 'Przy równych dorobkach ustrój nie zmienia podziału';
+        const opis = [
+          pit > 0 ? `Koszt rozdzielności to nie tylko ${zc(notariusz)} u notariusza – co roku tracicie też ${zc(pit)} korzyści ze wspólnego rozliczenia PIT.` : 'Przy takich dochodach wspólne rozliczenie PIT nic wam nie daje, więc rozdzielność nie kosztuje podatkowo.',
+          kiedy === 'podzial' ? 'Jeśli przy okazji dzielicie majątek wspólny, notariusz doliczy taksę od wartości dzielonego majątku – policzysz ją w kalkulatorze taksy notarialnej.' : '',
+          kiedy !== 'przed' ? 'Umowa działa od dnia podpisania: nie chroni przed długami (w tym podatkami i składkami ZUS) zaciągniętymi wcześniej.' : '',
+        ];
+        o('opis').textContent = opis.filter(Boolean).join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Podział majątku po rozwodzie: spłata (bez odliczania kredytu – SN III CZP 21/18 – i przy umownym odliczeniu), koszt sąd vs notariusz
   'podzial-majatku': async () => {
     const { taksaPelna, VAT, WNIOSEK_KW } = await import('./koszty-mieszkania');
