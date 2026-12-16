@@ -33,6 +33,7 @@ powiazane:
 poradniki:
   - 13-emerytura
   - mama-4-plus
+  - bon-senioralny
   - wczesniejsza-emerytura
   - praca-na-emeryturze
   - pit-dla-emeryta

@@ -3477,6 +3477,58 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Bon senioralny (ustawa z 11.06.2026, rozporządzenie Dz.U. 2026 poz. 1277): warunki, dochód z emerytury
+  // (z 13. emeryturą w średniej), godziny i wartość pomocy (src/lib/bon-senioralny.ts)
+  'bon-senioralny': async () => {
+    const { bonSenioralny, progEmerytury, TRZYNASTKA } = await import('./bon-senioralny');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy dostaniesz bon senioralny i ile godzin pomocy?</h3>
+        <label>Wiek seniora<input type="number" min="50" max="110" step="1" value="78" data-i="wiek"></label>
+        <label>Emerytura lub renta brutto miesięcznie<input type="number" min="0" step="50" value="${el.dataset.emerytura ?? 3000}" data-i="em"></label>
+        <label>Inne dochody na rękę miesięcznie (praca, najem)<input type="number" min="0" step="50" value="0" data-i="inne"></label>
+        <label>W 3 miesiącach przed wnioskiem była 13. emerytura<select data-s="tr"><option value="nie">nie</option><option value="tak">tak (kwiecień – wniosek w maju–lipcu)</option></select></label>
+        <label>Senior nie radzi sobie samodzielnie z ubieraniem, posiłkami, higieną lub poruszaniem się<select data-s="pot"><option value="tak">tak</option><option value="nie">nie</option></select></label>
+        <label>Jest ktoś z rodziny, kto może regularnie pomagać<select data-s="op"><option value="nie">nie</option><option value="tak">tak</option></select></label>
+        <label>Senior korzysta z<select data-s="wyk">
+          <option value="brak">żadnej z poniższych form</option><option value="wspierajace">świadczenia wspierającego</option>
+          <option value="pielegnacyjne">świadczenia pielęgnacyjnego / zasiłku dla opiekuna (ustalonego na seniora)</option>
+          <option value="dps">DPS, ZOL lub innej opieki całodobowej</option><option value="uslugi-program">usług opiekuńczych lub asystencji z programu rządowego</option>
+          <option value="opieka-dzienna">domu dziennego pobytu</option>
+        </select></label>
+        <label>Stawka za godzinę ustalona przez wojewodę (maks. 48 zł)<input type="number" min="20" max="48" step="1" value="48" data-i="st"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const tr = s('tr') === 'tak' ? TRZYNASTKA : 0;
+        const w = bonSenioralny({ wiek: v('wiek'), emerytura: v('em'), inne: v('inne'), dodatkowa: tr, potrzeby: s('pot') === 'tak', opiekun: s('op') === 'tak', wykluczenie: s('wyk') as never, stawka: v('st') || 48 });
+        const wiersze: [string, string][] = w.warunki.map((x) => [x.nazwa, x.ok ? '✓' : '✗']);
+        wiersze.push(['Średni dochód z 3 miesięcy', zc(w.dochod)]);
+        wiersze.push([w.zapas >= 0 ? 'Zapas do kryterium' : 'Przekroczenie kryterium', zc(Math.abs(w.zapas))]);
+        if (w.spelnia) {
+          wiersze.push(['Maksymalnie godzin pomocy miesięcznie', `${w.maksGodzin} h (ok. ${Math.round(w.maksGodzin / 4.33)} h tygodniowo)`]);
+          wiersze.push(['Wartość pomocy miesięcznie', zc(w.wartosc)]);
+        }
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (w.spelnia) {
+          o('werdykt').textContent = `Bon do ${zc(w.wartosc)} miesięcznie (${w.maksGodzin} h pomocy)`;
+          o('opis').textContent = 'To górna granica – liczbę godzin gmina ustala według potrzeb. Senior nic nie płaci. Sprawdź w OPS, czy Twoja gmina realizuje program.';
+        } else {
+          o('werdykt').textContent = 'Warunki nie są spełnione';
+          const dochodNie = !w.warunki[4].ok;
+          o('opis').textContent = dochodNie
+            ? `Przy samej emeryturze limit to ok. ${zc(Math.floor(progEmerytury(0, w.kryterium)))} brutto${tr ? `, a z 13. emeryturą w średniej – ok. ${zc(Math.floor(progEmerytury(tr, w.kryterium)))}. Złóż wniosek w miesiącu, gdy 3 poprzednie miesiące nie obejmują 13. emerytury.` : '.'}`
+            : 'Sprawdź pozycje oznaczone ✗ – wszystkie warunki muszą być spełnione jednocześnie.';
+        }
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
   // i zachowek dla pozostałych dzieci (src/lib/dozywocie.ts)
   'dozywocie': async () => {
