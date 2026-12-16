@@ -3434,6 +3434,49 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Mama 4 plus (rodzicielskie świadczenie uzupełniające): warunki, kwota dopełnienia, na rękę, ryzyko odmowy (src/lib/mama-4-plus.ts)
+  'mama-4-plus': async () => {
+    const { mama4plus } = await import('./mama-4-plus');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy dostaniesz Mama 4 plus i ile?</h3>
+        <label>Kto składa wniosek<select data-s="rola"><option value="matka">matka</option><option value="ojciec">ojciec</option></select></label>
+        <label data-p="oj">Matka dzieci zmarła, porzuciła je lub przestała je wychowywać<select data-s="oj"><option value="tak">tak</option><option value="nie">nie</option></select></label>
+        <label>Wiek<input type="number" min="40" max="110" step="1" value="${el.dataset.wiek ?? 62}" data-i="wiek"></label>
+        <label>Liczba urodzonych lub wychowanych dzieci<input type="number" min="0" max="20" step="1" value="4" data-i="dzieci"></label>
+        <label>Lata życia w Polsce po 16. urodzinach<input type="number" min="0" max="100" step="1" value="40" data-i="pl"></label>
+        <label>Twoja emerytura lub renta brutto (0, jeśli brak)<input type="number" min="0" step="10" value="${el.dataset.emerytura ?? 900}" data-i="em"></label>
+        <label>Inne dochody na rękę miesięcznie (praca, najem, gospodarstwo)<input type="number" min="0" step="10" value="0" data-i="inne"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rola = s('rola') as 'matka' | 'ojciec';
+        el.querySelector<HTMLElement>('[data-p="oj"]')!.style.display = rola === 'ojciec' ? '' : 'none';
+        const w = mama4plus({ rola, ojciecWarunek: s('oj') === 'tak', wiek: v('wiek'), dzieci: v('dzieci'), lataWPolsce: v('pl'), swiadczenie: v('em'), inne: v('inne') });
+        const wiersze: [string, string][] = w.warunki.map((x) => [x.nazwa, x.ok ? '✓ spełniony' : '✗ niespełniony']);
+        if (w.spelnia) {
+          wiersze.push(['Świadczenie brutto (dopełnienie)', zc(w.kwota)]);
+          wiersze.push([v('em') > 0 ? 'Emerytura + świadczenie na rękę' : 'Na rękę', zc(w.razemNetto)]);
+        }
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (!w.spelnia) {
+          o('werdykt').textContent = 'Nie spełniasz warunków ustawy';
+          o('opis').textContent = !w.warunki[w.warunki.length - 1].ok ? 'Świadczenie nie przysługuje, gdy emerytura lub renta jest co najmniej równa najniższej emeryturze (art. 3 ust. 9).' : 'Sprawdź warunki oznaczone ✗ – wszystkie muszą być spełnione jednocześnie.';
+          return;
+        }
+        o('werdykt').textContent = `ZUS może przyznać ${zc(w.kwota)} brutto`;
+        o('opis').textContent = w.ryzyko === 'wysokie'
+          ? `Uwaga: Twoje dochody (${zc(w.dochod)} na rękę) przekraczają najniższą emeryturę netto (${zc(w.progNetto)}). Świadczenie jest uznaniowe, a ZUS porównuje dochód właśnie z tą kwotą – odmowa jest prawdopodobna.`
+          : `Dochody poniżej najniższej emerytury netto (${zc(w.progNetto)}) – warunek „braku niezbędnych środków utrzymania” wygląda na spełniony. Świadczenie przysługuje od miesiąca wydania decyzji, więc nie zwlekaj z wnioskiem.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kosiniakowe (świadczenie rodzicielskie, art. 17c ustawy o świadczeniach rodzinnych): okres, kwoty miesięczne,
   // termin 3 miesięcy na wniosek i kwota tracona przy spóźnieniu (src/lib/swiadczenie-rodzicielskie.ts)
   'kosiniakowe': async () => {

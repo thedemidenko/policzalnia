@@ -32,6 +32,7 @@ powiazane:
   - ppk
 poradniki:
   - 13-emerytura
+  - mama-4-plus
   - wczesniejsza-emerytura
   - praca-na-emeryturze
   - pit-dla-emeryta

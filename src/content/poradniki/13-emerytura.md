@@ -84,7 +84,7 @@ Każdy, kto **31 marca 2027 r.** ma prawo do jednego ze świadczeń (art. 2), m.
 - **emerytury lub renty rolniczej** z KRUS,
 - **[renty socjalnej](/poradniki/renta-socjalna/)**,
 - **świadczenia lub zasiłku przedemerytalnego**, nauczycielskiego świadczenia kompensacyjnego, emerytury pomostowej,
-- **rodzicielskiego świadczenia uzupełniającego** (Mama 4+),
+- **rodzicielskiego świadczenia uzupełniającego** ([Mama 4 plus](/poradniki/mama-4-plus/)),
 - emerytury lub renty mundurowej, kombatanckiej, inwalidy wojennego.
 
 Ważne szczegóły:
