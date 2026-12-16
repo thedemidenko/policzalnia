@@ -33,6 +33,7 @@ powiazane:
   - staz-pracy
   - ekwiwalent-za-urlop
 poradniki:
+  - kosiniakowe
   - urlop-ojcowski
   - aktywny-rodzic
   - l4-80-czy-100
@@ -113,7 +114,7 @@ W JDG podstawą jest **średnia zadeklarowana podstawa składek** z 12 miesięcy
 
 **Przykład 2 – pełny ZUS.** Najniższa podstawa składek w 2026 r. to 5652 zł (60% prognozowanego przeciętnego wynagrodzenia). Podstawa zasiłku: 4877,11 zł, czyli 3974,84 zł miesięcznie przy 81,5% albo 4877,11 zł i 3413,98 zł przy 100% i 70%. Kto płacił składki od wyższej podstawy (maksymalnie 23 550 zł; w 2027 r. najniższa podstawa to 6019,80 zł, a najwyższa 25 082,50 zł), dostanie odpowiednio więcej.
 
-**Przykład 3 – mały ZUS.** Przy podstawie 1441,80 zł (30% płacy minimalnej) zasiłek 81,5% wyniósłby 1013,97 zł brutto, czyli ok. 892 zł na rękę. Ponieważ to mniej niż świadczenie rodzicielskie, **ZUS podwyższa go do 1000 zł na rękę**.
+**Przykład 3 – mały ZUS.** Przy podstawie 1441,80 zł (30% płacy minimalnej) zasiłek 81,5% wyniósłby 1013,97 zł brutto, czyli ok. 892 zł na rękę. Ponieważ to mniej niż świadczenie rodzicielskie, **ZUS podwyższa go do 1000 zł na rękę**. Kto nie płaci chorobowego, dostaje tyle samo z gminy – jako [kosiniakowe](/poradniki/kosiniakowe/).
 
 Jeśli ubezpieczenie chorobowe trwało krócej niż 12 miesięcy, ZUS liczy podstawę według specjalnego wzoru (art. 48a ustawy zasiłkowej): za brakujące miesiące przyjmuje najniższą podstawę.
 

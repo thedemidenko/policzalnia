@@ -12,7 +12,7 @@ w_skrocie:
   - "Na noworodka wniosek złożony w ciągu <b>3 miesięcy od urodzenia</b> daje świadczenie od miesiąca urodzenia."
   - "800 plus jest <b>wolne od podatku</b>. Cudzoziemcy spoza UE muszą być aktywni zawodowo w Polsce, a dzieci – chodzić do polskiej szkoły."
 kalkulatory: [kalkulator-alimentow, kalkulator-zwrotu-podatku, urlop-macierzynski, wspolne-rozliczenie]
-czytaj_tez: [ulga-na-dzieci, urlop-wychowawczy, urlop-ojcowski]
+czytaj_tez: [kosiniakowe, ulga-na-dzieci, urlop-wychowawczy, urlop-ojcowski]
 okladka: ../../assets/poradniki/800-plus/okladka.jpg
 zdjecia: Freepik
 faq:

@@ -30,6 +30,7 @@ powiazane:
   - umowa-zlecenie
 poradniki:
   - wypowiedzenie-czy-porozumienie
+  - kosiniakowe
   - zwolnienie-z-pracy
   - dzialalnosc-nierejestrowana
 zrodla:

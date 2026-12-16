@@ -3434,6 +3434,67 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Kosiniakowe (świadczenie rodzicielskie, art. 17c ustawy o świadczeniach rodzinnych): okres, kwoty miesięczne,
+  // termin 3 miesięcy na wniosek i kwota tracona przy spóźnieniu (src/lib/swiadczenie-rodzicielskie.ts)
+  'kosiniakowe': async () => {
+    const { swiadczenieRodzicielskie } = await import('./swiadczenie-rodzicielskie');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const data = (s: string) => s.split('-').reverse().join('.');
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Ile dostaniesz kosiniakowego?</h3>
+        <label>Data porodu (planowana albo faktyczna)<input type="date" value="${el.dataset.porod ?? dzis}" data-i="porod"></label>
+        <label>Liczba dzieci z jednego porodu<select data-s="dzieci">
+          <option value="1">jedno</option><option value="2">bliźnięta</option><option value="3">trojaczki</option><option value="4">czworaczki</option><option value="5">pięcioro i więcej</option>
+        </select></label>
+        <label>Twoja sytuacja przy porodzie<select data-s="syt">
+          <option value="brak">bez chorobowego (studia, dzieło, brak pracy)</option>
+          <option value="bezrobotna">z zasiłkiem dla bezrobotnych</option>
+          <option value="chorobowe">etat lub firma z chorobowym</option>
+        </select></label>
+        <label data-p="zas">Zasiłek dla bezrobotnych na rękę (miesięcznie)<input type="number" min="0" step="10" value="0" data-i="zas"></label>
+        <label>Tygodnie wcześniaka w szpitalu (wydłużają okres)<input type="number" min="0" max="15" step="1" value="0" data-i="wyd"></label>
+        <label>Kiedy złożysz wniosek (puste = w terminie)<input type="date" value="" data-i="wniosek"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const syt = s('syt');
+        el.querySelector<HTMLElement>('[data-p="zas"]')!.style.display = syt === 'bezrobotna' ? '' : 'none';
+        const porod = i('porod').value || dzis;
+        if (syt === 'chorobowe') {
+          o('lista').innerHTML = '';
+          o('werdykt').textContent = 'Kosiniakowe Ci nie przysługuje';
+          o('opis').textContent = 'Świadczenie rodzicielskie nie przysługuje, gdy któreś z rodziców pobiera zasiłek macierzyński (art. 17c ust. 9 pkt 1). Zasiłek macierzyński jest zwykle wyższy – minimum to 1000 zł, tyle samo co kosiniakowe. Policz go w kalkulatorze urlopu macierzyńskiego.';
+          return;
+        }
+        const w = swiadczenieRodzicielskie({
+          porod, dzieci: +s('dzieci'), wydluzenie: Math.min(15, Math.max(0, +i('wyd').value || 0)),
+          wniosek: i('wniosek').value || undefined, zasilekBezrobotny: syt === 'bezrobotna' ? Math.max(0, +i('zas').value || 0) : 0,
+        });
+        const wiersze: [string, string][] = [
+          ['Okres wypłaty', `${data(w.od)} – ${data(w.do)} (${w.tygodnie} tyg.)`],
+          ['Wniosek złóż do', data(w.termin)],
+          ['Kwota za pełny miesiąc', zc(w.kwotaMiesieczna)],
+          [`Pierwszy miesiąc (${w.miesiace[0].dni} dni)`, zc(w.miesiace[0].kwota)],
+          ['Razem do wypłaty', zc(w.suma)],
+        ];
+        if (w.utracone > 0) wiersze.push(['Przepada przez spóźniony wniosek', zc(w.utracone)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.kwotaMiesieczna > 0 ? `Dostaniesz łącznie ${zc(w.suma)}` : 'Zasiłek dla bezrobotnych jest wyższy niż 1000 zł – dopłaty nie będzie';
+        o('opis').textContent = [
+          w.wTerminie ? `Złóż wniosek w gminie albo przez internet (emp@tia, ePUAP) do ${data(w.termin)} – wtedy świadczenie przysługuje od dnia porodu.` : `Wniosek po ${data(w.termin)} daje świadczenie dopiero od miesiąca złożenia – tracisz ${zc(w.utracone)}.`,
+          syt === 'bezrobotna' ? 'Przy zasiłku dla bezrobotnych dostajesz różnicę do 1000 zł (art. 17c ust. 6).' : '',
+          'Świadczenie jest zwolnione z PIT i nie podlega egzekucji komorniczej.',
+        ].filter(Boolean).join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Intercyza: co dostaje każde z małżonków przy wspólności, rozdzielności i rozdzielności z wyrównaniem dorobków
   // (art. 31, 43, 51, 51³–51⁴ KRO), koszt u notariusza (§ 8 pkt 2 taksy – 400 zł + wypisy § 12 + VAT)
   // i utracona korzyść ze wspólnego PIT (art. 6 ust. 2 PIT – wymaga wspólności przez cały rok).
