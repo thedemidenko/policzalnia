@@ -32,7 +32,7 @@
 .hub-spis::-webkit-scrollbar { display: none; }
 .hub-spis a { flex: none; padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--tusz); background: var(--kartka); color: var(--tusz); text-decoration: none; font-weight: 600; font-size: .88rem; }
 .hub-spis a:hover { background: color-mix(in srgb, var(--kolor-dzialu) 15%, var(--kartka)); color: var(--tusz); }
-.hub-spis small { font: 600 .72rem var(--mono); color: var(--kolor-dzialu); margin-left: 3px; }
+.hub-spis small { font: 600 .75rem var(--mono); color: var(--kolor-dzialu); margin-left: 3px; }
 
 /* Grupy kalkulatorów */
 .hub-grupa { margin-top: 34px; scroll-margin-top: 130px; }
@@ -52,7 +52,7 @@
 .hub-sekcja { margin-top: 60px; }
 .hub-naglowek { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; margin-bottom: 16px; }
 .hub-naglowek .hub-h2 { margin: 0; }
-.hub-naglowek a { font: 600 .85rem var(--mono); text-decoration: none; }
+.hub-naglowek a { font: 600 .85rem var(--mono); text-decoration: none; display: inline-block; padding: 10px 0; margin: -10px 0; }
 .hub-por-lista { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .hub-por-lista a { display: block; padding: 8px 0; border-bottom: 1px solid var(--linia); color: var(--tusz); text-decoration: none; font-weight: 550; font-size: .94rem; line-height: 1.4; }
 .hub-por-lista a:hover { color: var(--kolor-dzialu); }
@@ -65,7 +65,7 @@
 
 /* Inne działy */
 .hub-inne { margin-top: 64px; padding-top: 22px; border-top: 1.5px solid var(--tusz); }
-.hub-inne > p { margin: 0 0 12px; font: 600 .74rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--olowek); }
+.hub-inne > p { margin: 0 0 12px; font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--olowek); }
 .hub-inne ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .hub-inne a { display: grid; gap: 4px; height: 100%; padding: 16px 18px; border-radius: var(--r); border: 1.5px solid var(--tusz); border-top: 5px solid var(--kolor-dzialu); background: var(--kartka); color: var(--tusz); text-decoration: none; }
 .hub-inne a:hover { box-shadow: 4px 4px 0 var(--kolor-dzialu); }
