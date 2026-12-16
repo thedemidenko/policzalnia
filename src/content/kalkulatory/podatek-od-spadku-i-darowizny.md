@@ -29,6 +29,7 @@ powiazane:
   - wspolne-rozliczenie
 poradniki:
   - darowizna-od-rodzicow
+  - dozywocie-czy-darowizna
   - sprzedaz-mieszkania-przed-5-latami
 zrodla:
   - nazwa: Ustawa o podatku od spadków i darowizn – art. 4a, 9, 14, 15, 16, 17a (tekst jednolity Dz.U. 2026 poz. 478)

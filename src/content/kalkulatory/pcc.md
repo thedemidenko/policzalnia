@@ -30,6 +30,7 @@ powiazane:
 poradniki:
   - pcc-kupno-samochodu
   - darowizna-od-rodzicow
+  - dozywocie-czy-darowizna
   - samochod-w-firmie
   - sprzedaz-mieszkania-przed-5-latami
 zrodla:
@@ -116,4 +117,4 @@ Deklarację **PCC-3** składa się w ciągu **14 dni od zawarcia umowy** (art. 1
 
 Deklaracji **nie składa się**, gdy umowę zawarto **u notariusza** – wtedy notariusz jako płatnik pobiera podatek i sam go odprowadza. Tak jest zawsze przy kupnie mieszkania, domu czy działki.
 
-PCC płaci **kupujący** (przy sprzedaży), **biorący pożyczkę**, **nabywca** przy dożywociu i ten, kto przy zniesieniu współwłasności dostaje więcej, niż wynosił jego udział. Przy zamianie podatek ciąży na obu stronach solidarnie. Kupując samochód na firmę, sprawdź też, jak go rozliczyć – piszemy o tym w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/). Jak wygląda to przy mieszkaniu po rodzicach, pokazujemy w poradniku o [dziale spadku](/poradniki/dzial-spadku-mieszkanie/).
+PCC płaci **kupujący** (przy sprzedaży), **biorący pożyczkę**, **nabywca** przy dożywociu (kiedy dożywocie opłaca się bardziej niż darowizna, wyjaśniamy w poradniku [dożywocie czy darowizna ze służebnością](/poradniki/dozywocie-czy-darowizna/)) i ten, kto przy zniesieniu współwłasności dostaje więcej, niż wynosił jego udział. Przy zamianie podatek ciąży na obu stronach solidarnie. Kupując samochód na firmę, sprawdź też, jak go rozliczyć – piszemy o tym w poradniku [samochód w firmie](/poradniki/samochod-w-firmie/). Jak wygląda to przy mieszkaniu po rodzicach, pokazujemy w poradniku o [dziale spadku](/poradniki/dzial-spadku-mieszkanie/).

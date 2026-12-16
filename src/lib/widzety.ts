@@ -3477,6 +3477,57 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
+  // i zachowek dla pozostałych dzieci (src/lib/dozywocie.ts)
+  'dozywocie': async () => {
+    const { porownaj } = await import('./dozywocie');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Dożywocie czy darowizna – ile zapłacisz i jaki zachowek?</h3>
+        <label>Wartość rynkowa nieruchomości<input type="number" min="0" step="10000" value="${el.dataset.wartosc ?? 500000}" data-i="w"></label>
+        <label>Kto przejmuje nieruchomość<select data-s="kto">
+          <option value="dziecko">dziecko</option><option value="wnuk">wnuk lub inna osoba z najbliższej rodziny</option>
+          <option value="ziec">zięć, synowa (I grupa)</option><option value="dalsza">siostrzeniec, bratanek (II grupa)</option><option value="obcy">osoba obca (III grupa)</option>
+        </select></label>
+        <label>Darowizna ze służebnością mieszkania dla rodzica<select data-s="sl"><option value="tak">tak</option><option value="nie">nie – sama darowizna</option></select></label>
+        <label>Liczba dzieci rodzica (łącznie z obdarowanym, jeśli to dziecko)<input type="number" min="0" max="15" step="1" value="2" data-i="dz"></label>
+        <label>Małżonek rodzica żyje<select data-s="m"><option value="nie">nie</option><option value="tak">tak</option></select></label>
+        <label data-p="lata">Ile lat rodzic może korzystać ze służebności (szacunek)<input type="number" min="0" max="40" step="1" value="10" data-i="lata"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const sl = s('sl') === 'tak';
+        el.querySelector<HTMLElement>('[data-p="lata"]')!.style.display = sl ? '' : 'none';
+        const kto = s('kto') as 'dziecko' | 'wnuk' | 'ziec' | 'dalsza' | 'obcy';
+        const w = porownaj({ wartosc: v('w'), kto, sluzebnosc: sl, dzieci: v('dz'), malzonek: s('m') === 'tak', lataSluzebnosci: v('lata') });
+        const d = w.darowizna, z = w.dozywocie;
+        const wiersze: [string, string][] = [
+          ['Darowizna: notariusz z VAT + sąd', zc(d.notariusz + d.sad)],
+          ['Darowizna: podatek od darowizny', d.podatek ? zc(d.podatek) : '0 zł – zwolnienie'],
+        ];
+        if (d.podatekDarczyncy) wiersze.push(['Darowizna: podatek rodzica od służebności', zc(d.podatekDarczyncy)]);
+        wiersze.push(['Darowizna razem', zc(d.razem)]);
+        wiersze.push(['Dożywocie: notariusz z VAT + sąd', zc(z.notariusz + z.sad)]);
+        wiersze.push(['Dożywocie: PCC 2%', zc(z.podatek)]);
+        wiersze.push(['Dożywocie razem', zc(z.razem)]);
+        if (w.uprawnieniDzieci) wiersze.push([w.uprawnieniDzieci === 1 ? 'Zachowek z darowizny dla pozostałego dziecka' : `Zachowek z darowizny dla każdego z ${w.uprawnieniDzieci} pozostałych dzieci`, zc(w.zachowekDziecka)]);
+        if (w.zachowekMalzonka) wiersze.push(['Zachowek z darowizny dla małżonka', zc(w.zachowekMalzonka)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const roznica = Math.abs(z.razem - d.razem);
+        o('werdykt').textContent = d.razem <= z.razem ? `Darowizna taniej o ${zc(roznica)}` : `Dożywocie taniej o ${zc(roznica)}`;
+        const zach = w.uprawnieniDzieci || w.zachowekMalzonka
+          ? ` Przy darowiźnie rodzina może jednak żądać zachowku (liczymy, gdy rodzic nie zostawi innego majątku)${w.limit10lat ? ' – tylko jeśli umrze w ciągu 10 lat od darowizny' : ''}. Dożywocia nie dolicza się do spadku.`
+          : '';
+        o('opis').textContent = `Maksymalna taksa, 3 wypisy, wniosek i wpisy w księdze wieczystej.${sl ? ` Służebność wyceniona na ${zc(w.wartoscSluzebnosci)} (4% × 10 lat).` : ''}${zach}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kosiniakowe (świadczenie rodzicielskie, art. 17c ustawy o świadczeniach rodzinnych): okres, kwoty miesięczne,
   // termin 3 miesięcy na wniosek i kwota tracona przy spóźnieniu (src/lib/swiadczenie-rodzicielskie.ts)
   'kosiniakowe': async () => {

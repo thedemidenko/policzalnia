@@ -33,6 +33,7 @@ poradniki:
   - stwierdzenie-nabycia-spadku
   - odrzucenie-spadku
   - darowizna-od-rodzicow
+  - dozywocie-czy-darowizna
   - dzial-spadku-mieszkanie
   - podzial-majatku-po-rozwodzie
 zrodla:

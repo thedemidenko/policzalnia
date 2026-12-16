@@ -28,6 +28,7 @@ powiazane:
   - oplata-sadowa
   - kalkulator-odsetek
 poradniki:
+  - dozywocie-czy-darowizna
   - darowizna-od-rodzicow
   - renta-rodzinna
   - zasilek-pogrzebowy
