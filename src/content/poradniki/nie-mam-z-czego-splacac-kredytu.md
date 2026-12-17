@@ -191,7 +191,7 @@ Wypowiedzenie zwykle ma termin **30 dni**, chyba że umowa daje więcej. Po nim 
 
 ## Jak długo zaległość zostanie w BIK?
 
-Dane o spłacanym kredycie są w BIK przez cały czas trwania umowy. Po spłacie bank może je trzymać **bez twojej zgody do 5 lat**, jeśli opóźnienie przekroczyło 60 dni i od powiadomienia minęło co najmniej 30 dni (art. 105a ust. 3 i 5 Prawa bankowego). Bez takiego opóźnienia informacja po spłacie jest widoczna dla innych banków tylko za twoją zgodą.
+Dane o spłacanym kredycie są w BIK przez cały czas trwania umowy. Po spłacie bank może je trzymać **bez twojej zgody do 5 lat**, jeśli opóźnienie przekroczyło 60 dni i od powiadomienia minęło co najmniej 30 dni (art. 105a ust. 3 i 5 Prawa bankowego). Bez takiego opóźnienia informacja po spłacie jest widoczna dla innych banków tylko za twoją zgodą. Jak sprawdzić swoje wpisy i do kiedy będą widoczne, pokazujemy w poradniku o [raporcie BIK](/poradniki/raport-bik/).
 
 Wniosek: opóźnienie do 60 dni szkodzi mniej niż dłuższe. Jeśli nie możesz zapłacić całej raty, wpłać, ile się da, i od razu złóż wniosek o restrukturyzację.
 

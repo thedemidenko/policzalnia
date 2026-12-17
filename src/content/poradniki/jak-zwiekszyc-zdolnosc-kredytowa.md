@@ -178,7 +178,7 @@ Dawna rada „składaj wnioski tylko w jednym banku” straciła więc sens, je�
 
 ## Jak poprawić historię kredytową?
 
-1. Pobierz raport i sprawdź, czy dane są prawdziwe.
+1. Pobierz raport i sprawdź, czy dane są prawdziwe – ceny, bezpłatną kopię danych i ocenę punktową opisujemy w poradniku o [raporcie BIK](/poradniki/raport-bik/).
 2. Błąd zgłoś **instytucji, która go przekazała** – to ona poprawia wpis.
 3. Ureguluj zaległości, nawet drobne.
 4. Ustaw stałe zlecenia, żeby nie spóźniać się o kilka dni.

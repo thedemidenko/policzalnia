@@ -3667,6 +3667,42 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // BIK: jak długo banki widzą spłacony kredyt (art. 105a Prawa bankowego) + koszt raportów – src/lib/bik.ts
+  'bik': async () => {
+    const { widocznoscWBik, kosztRaportow } = await import('./bik');
+    return (el) => {
+      const data = (s: string) => s ? new Date(s + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '–';
+      el.innerHTML = `<h3>Jak długo kredyt będzie widoczny w BIK?</h3>
+        <label>Data spłaty kredytu<input type="date" value="2026-06-30" data-t="sp"></label>
+        <label>Najdłuższe opóźnienie w spłacie (dni)<input type="number" min="0" max="3650" step="1" value="0" data-i="op"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="pw"> Bank pisał, że przetworzy dane bez zgody</label>
+        <label class="przelacznik"><input type="checkbox" data-c="zg" checked> Zgoda na przetwarzanie danych po spłacie</label>
+        <label>Ile raportów BIK w roku?<input type="number" min="0" max="50" step="1" value="2" data-i="n"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="al"> Chcę też Alerty BIK</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const c = (k: string) => el.querySelector<HTMLInputElement>(`[data-c="${k}"]`)!.checked;
+      const licz = () => {
+        const w = widocznoscWBik({ splata: el.querySelector<HTMLInputElement>('[data-t="sp"]')!.value, opoznienie: v('op'), powiadomiono: c('pw'), zgoda: c('zg') });
+        const koszty = kosztRaportow(v('n'), c('al'));
+        const wiersze: [string, string][] = [
+          ['Banki widzą kredyt', w.tryb === 'zgoda' ? 'do odwołania zgody' : w.tryb === 'bez-zgody' ? `do ${data(w.bankiWidzaDo)}` : 'tylko do spłaty'],
+          ['Dane do celów statystycznych', `do ${data(w.statystykaDo)}`],
+          ['Podstawa', w.podstawa],
+          ...koszty.map((k, i): [string, string] => [i === 0 ? `Najtaniej: ${k.wariant}` : k.wariant, `${k.koszt} zł`]),
+        ];
+        if (v('n') <= 2) wiersze.push(['Kopia danych (bez oceny punktowej)', '0 zł, raz na 6 miesięcy']);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.tryb === 'bez-zgody' ? `Negatywny wpis do ${data(w.bankiWidzaDo)}` : w.tryb === 'zgoda' ? 'Pozytywna historia – do odwołania zgody' : 'Kredyt zniknie z widoku banków po spłacie';
+        o('opis').textContent = w.opis + ' Ceny raportów według cennika BIK od 1.07.2026.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

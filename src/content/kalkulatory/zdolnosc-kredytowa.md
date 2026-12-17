@@ -30,6 +30,7 @@ powiazane:
   - kalkulator-wynagrodzen
   - inflacja
 poradniki:
+  - raport-bik
   - jak-zwiekszyc-zdolnosc-kredytowa
   - raty-rowne-czy-malejace
   - stala-czy-zmienna-stopa
