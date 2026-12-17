@@ -29,6 +29,7 @@ powiazane:
   - kalkulator-wynagrodzen
   - umowa-zlecenie
 poradniki:
+  - swiadczenie-przedemerytalne
   - wypowiedzenie-czy-porozumienie
   - kosiniakowe
   - zwolnienie-z-pracy

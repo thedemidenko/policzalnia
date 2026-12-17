@@ -31,6 +31,7 @@ powiazane:
   - ike
   - ppk
 poradniki:
+  - swiadczenie-przedemerytalne
   - 13-emerytura
   - mama-4-plus
   - bon-senioralny

@@ -3526,6 +3526,63 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Świadczenie przedemerytalne: ścieżki z art. 2 ust. 1, kwota przy dorabianiu (art. 5) – src/lib/przedemerytalne.ts
+  'przedemerytalne': async () => {
+    const { swiadczeniePrzedemerytalne, OKRES_KWOT } = await import('./przedemerytalne');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy przysługuje Ci świadczenie przedemerytalne?</h3>
+        <label>Płeć (decyduje o progach wieku i stażu)<select data-s="plec"><option value="k">kobieta</option><option value="m">mężczyzna</option></select></label>
+        <label>Dlaczego kończy się praca lub świadczenie?<select data-s="prz">
+          <option value="zwolnienie">zwolnienie z przyczyn pracodawcy</option>
+          <option value="likwidacja">likwidacja lub niewypłacalność pracodawcy</option>
+          <option value="upadlosc-firmy">upadłość mojej działalności</option>
+          <option value="renta">koniec renty z tytułu niezdolności do pracy</option>
+          <option value="opieka">koniec świadczenia pielęgnacyjnego lub zasiłku dla opiekuna</option>
+        </select></label>
+        <label>Wiek w dniu utraty pracy lub świadczenia<input type="number" min="40" max="70" step="1" value="56" data-i="wiek"></label>
+        <label>Staż: lata składkowe i nieskładkowe<input type="number" min="0" max="50" step="1" value="31" data-i="staz"></label>
+        <label data-p="m"><span data-o="etm">Miesiące pracy u ostatniego pracodawcy</span><input type="number" min="0" step="1" value="24" data-i="mies"></label>
+        <label>Planowany przychód z dorabiania miesięcznie (brutto)<input type="number" min="0" step="100" value="0" data-i="prz"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const ETYKIETY: Record<string, [string, number]> = {
+        zwolnienie: ['Miesiące pracy u ostatniego pracodawcy', 1], likwidacja: ['Miesiące pracy u ostatniego pracodawcy', 1],
+        'upadlosc-firmy': ['Lata prowadzenia działalności przed upadłością', 12], renta: ['Lata nieprzerwanego pobierania renty', 12],
+        opieka: ['Miesiące pobierania świadczenia opiekuńczego', 1],
+      };
+      let ostatnia = s('prz');
+      const licz = () => {
+        const przyczyna = s('prz');
+        const [et, mnoznik] = ETYKIETY[przyczyna];
+        o('etm').textContent = et;
+        if (przyczyna !== ostatnia) {
+          el.querySelector<HTMLInputElement>('[data-i="mies"]')!.value = mnoznik === 12 ? '5' : '24';
+          ostatnia = przyczyna;
+        }
+        const w = swiadczeniePrzedemerytalne({ plec: s('plec') as 'k' | 'm', wiek: v('wiek'), staz: v('staz'), przyczyna: przyczyna as 'zwolnienie', miesiacePracy: v('mies') * mnoznik, przychod: v('prz') });
+        const wiersze: [string, string][] = w.warunki.map((x) => [x.punkt, x.spelniony ? 'spełnione' : `brakuje: ${x.brakuje.join(', ')}`]);
+        if (w.prawo) {
+          wiersze.push(
+            ['Świadczenie brutto', w.stan === 'zawieszone' ? 'zawieszone' : zc(w.brutto)],
+            ['Na rękę', w.stan === 'zawieszone' ? '0,00 zł' : zc(w.netto)],
+            ['Wypłata do', `${w.wiekEmerytalny}. urodzin (ok. ${w.latDoEmerytury} ${w.latDoEmerytury === 1 ? 'rok' : w.latDoEmerytury < 5 && w.latDoEmerytury > 1 ? 'lata' : 'lat'})`],
+          );
+        }
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = !w.prawo ? 'Warunki niespełnione' : w.stan === 'pelne' ? `Tak – ${zc(w.brutto)} brutto` : w.stan === 'zmniejszone' ? `Tak, zmniejszone do ${zc(w.brutto)}` : 'Tak, ale przy tym przychodzie zawieszone';
+        o('opis').textContent = w.prawo
+          ? `Najpierw 180 dni zasiłku dla bezrobotnych, potem wniosek do ZUS w 30 dni. Kwoty i limity: ${OKRES_KWOT}.`
+          : 'Próg wieku i stażu trzeba spełnić w dniu utraty pracy (lub ustania renty czy świadczenia). Staż liczy się jak do emerytury.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

@@ -69,7 +69,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki dla seniorów: kiedy przejść na emeryturę, wcześniejsza emerytura, praca na emeryturze, 13. emerytura, renta rodzinna i socjalna.',
     sekcja: 'praca',
     poradniki: [
-      'kiedy-przejsc-na-emeryture', 'wczesniejsza-emerytura', 'praca-na-emeryturze', '13-emerytura', 'odprawa-emerytalna',
+      'kiedy-przejsc-na-emeryture', 'wczesniejsza-emerytura', 'swiadczenie-przedemerytalne', 'praca-na-emeryturze', '13-emerytura', 'odprawa-emerytalna',
       'pit-dla-emeryta', 'renta-rodzinna', 'renta-socjalna', 'mama-4-plus', 'bon-senioralny', 'dodatek-pielegnacyjny',
     ],
   },
