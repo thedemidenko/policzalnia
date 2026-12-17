@@ -109,7 +109,7 @@ export const TEMATY: Temat[] = [
     sekcja: 'kredyty',
     poradniki: [
       'jak-zwiekszyc-zdolnosc-kredytowa', 'raty-rowne-czy-malejace', 'stala-czy-zmienna-stopa', 'skrocic-okres-czy-obnizyc-rate',
-      'nadplacac-kredyt-czy-inwestowac', 'refinansowanie-kredytu-hipotecznego', 'konsolidacja-kredytow', 'zwrot-prowizji',
+      'nadplacac-kredyt-czy-inwestowac', 'refinansowanie-kredytu-hipotecznego', 'konsolidacja-kredytow', 'upadlosc-konsumencka', 'zwrot-prowizji',
       'wakacje-kredytowe', 'raty-zero-procent', 'nie-mam-z-czego-splacac-kredytu', 'komornik-zajal-konto', 'jak-odzyskac-dlug',
     ],
   },

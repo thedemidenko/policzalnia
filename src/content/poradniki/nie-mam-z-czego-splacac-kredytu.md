@@ -224,7 +224,7 @@ Jeśli spłacasz za dwoje, zbieraj potwierdzenia przelewów. Możesz potem żąd
 
 Gdy nie regulujesz wymagalnych długów i nie ma realnej szansy na spłatę. Opłata od wniosku to **30 zł**, a składa się go przez Krajowy Rejestr Zadłużonych. Sąd może ustalić plan spłaty, zwykle **do 36 miesięcy**, a przy umyślnym lub rażąco niedbałym zadłużeniu dłuższy.
 
-Majątek, w tym mieszkanie, może zostać sprzedany. Nie wszystkie długi znikają, np. alimenty. Przed decyzją porozmawiaj z prawnikiem.
+Majątek, w tym mieszkanie, może zostać sprzedany. Nie wszystkie długi znikają, np. alimenty. Koszty, przebieg i plan spłaty krok po kroku opisujemy w poradniku [upadłość konsumencka](/poradniki/upadlosc-konsumencka/). Przed decyzją porozmawiaj z prawnikiem.
 
 ## Gdzie szukać bezpłatnej pomocy?
 

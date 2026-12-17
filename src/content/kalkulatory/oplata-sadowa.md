@@ -29,6 +29,7 @@ powiazane:
   - kalkulator-vat
   - pcc
 poradniki:
+  - upadlosc-konsumencka
   - obnizenie-alimentow
   - zwolnienie-z-pracy
   - darowizna-od-rodzicow

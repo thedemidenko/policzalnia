@@ -33,6 +33,7 @@ powiazane:
   - emerytura
   - kalkulator-odsetek
 poradniki:
+  - upadlosc-konsumencka
   - placa-minimalna
   - fundusz-alimentacyjny
   - alimenty-w-pit

@@ -3526,6 +3526,45 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
+  'upadlosc': async () => {
+    const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Jak mógłby wyglądać Twój plan spłaty?</h3>
+        <label>Dochód netto miesięcznie (pensja, emerytura, zlecenia)<input type="number" min="0" step="100" value="5200" data-i="doch"></label>
+        <label>Osoby na utrzymaniu (bez Ciebie)<input type="number" min="0" max="10" step="1" value="1" data-i="os"></label>
+        <label>Rozsądne koszty życia miesięcznie (czynsz, jedzenie, leki)<input type="number" min="0" step="100" value="3800" data-i="ko"></label>
+        <label>Wszystkie długi razem<input type="number" min="0" step="1000" value="150000" data-i="dl"></label>
+        <label>Majątek do sprzedaży bez mieszkania (auto, oszczędności)<input type="number" min="0" step="1000" value="0" data-i="mj"></label>
+        <label>Wartość mieszkania lub domu, w którym mieszkasz (0 – brak)<input type="number" min="0" step="10000" value="0" data-i="mi"></label>
+        <label data-p="cz">Czynsz najmu podobnego mieszkania w okolicy<input type="number" min="0" step="100" value="2200" data-i="cz"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="um"> Długi zaciągnięte celowo lub z rażącego niedbalstwa</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        el.querySelector<HTMLElement>('[data-p="cz"]')!.style.display = v('mi') > 0 ? '' : 'none';
+        const w = planSplaty({ dochod: v('doch'), osoby: v('os'), koszty: v('ko'), dlugi: v('dl'), majatek: v('mj'), mieszkanie: v('mi'), czynsz: v('cz'), umyslnie: el.querySelector<HTMLInputElement>('[data-c="um"]')!.checked });
+        const wiersze: [string, string][] = [
+          ['Zostaje na życie miesięcznie', zc(w.zostaje)],
+          ['Minimum chronione ustawą (art. 63)', zc(w.chroniony)],
+        ];
+        if (w.dlaUpadlegoZMieszkania[1] > 0) wiersze.push(['Z ceny mieszkania na wynajem (12–24 mies.)', `${zc(w.dlaUpadlegoZMieszkania[0])} – ${zc(w.dlaUpadlegoZMieszkania[1])}`]);
+        if (w.wariant === 'plan') {
+          wiersze.push(['Rata planu (szacunek)', zc(w.rata)], ['Długość planu', `${w.miesiace} mies.`], ['Koszty postępowania (min.)', zc(SYNDYK_MIN)], ['Wierzyciele dostają', `${zc(w.splacone)} (${w.procent.toLocaleString('pl-PL')}%)`]);
+        }
+        wiersze.push(['Umorzone po zakończeniu', zc(w.umorzone)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.wariant === 'plan' ? `Plan na ${w.miesiace} mies., umorzone ok. ${zc(w.umorzone)}` : 'Prawdopodobnie umorzenie bez planu spłaty';
+        o('opis').textContent = `${w.opis} To szacunek – ratę i długość planu ustala sąd.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Bon senioralny (ustawa z 11.06.2026, rozporządzenie Dz.U. 2026 poz. 1277): warunki, dochód z emerytury
   // (z 13. emeryturą w średniej), godziny i wartość pomocy (src/lib/bon-senioralny.ts)
   'bon-senioralny': async () => {
