@@ -3624,6 +3624,49 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Zadatek a zaliczka: kto ile dostaje, gdy umowa nie dojdzie do skutku (art. 394, 494 KC) – src/lib/zadatek.ts
+  'zadatek': async () => {
+    const { rozliczenie, procentCeny } = await import('./zadatek');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Kto ile dostanie, gdy transakcja się nie uda?</h3>
+        <label>Cena z umowy<input type="number" min="0" step="10000" value="600000" data-i="cena"></label>
+        <label>Wpłacona kwota<input type="number" min="0" step="1000" value="50000" data-i="kw"></label>
+        <label>Jak nazwano wpłatę w umowie?<select data-s="r"><option value="zadatek">zadatek</option><option value="zaliczka">zaliczka (lub brak nazwy)</option></select></label>
+        <label>Co się stało?<select data-s="sc">
+          <option value="wina-kupujacego">kupujący się wycofał</option>
+          <option value="wina-sprzedajacego">sprzedający się wycofał</option>
+          <option value="bez-winy">nikt nie zawinił lub rozwiązanie umowy</option>
+          <option value="wykonana">umowa zawarta</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rodzaj = s('r') as 'zadatek' | 'zaliczka';
+        const sc = s('sc') as 'wykonana';
+        const w = rozliczenie(rodzaj, sc, v('kw'), v('cena'));
+        const wiersze: [string, string][] = [['Wpłata to', `${procentCeny(v('kw'), v('cena')).toLocaleString('pl-PL')}% ceny`]];
+        if (sc === 'wykonana') wiersze.push(['Zaliczone na cenę', zc(w.sprzedajacyZatrzymuje)], ['Do zapłaty przy umowie', zc(w.doZaplaty)]);
+        else {
+          wiersze.push(['Kupujący odzyskuje', zc(w.kupujacyOdzyskuje)], ['Sprzedający zatrzymuje', zc(w.sprzedajacyZatrzymuje)]);
+          if (w.nadwyzka > 0) wiersze.push(['Kupujący zyskuje ponad wpłatę', zc(w.nadwyzka)]);
+          wiersze.push(['Odszkodowanie na zasadach ogólnych', w.odszkodowanie ? 'możliwe – trzeba wykazać szkodę' : rodzaj === 'zadatek' && sc !== 'bez-winy' ? 'zamiast zadatku – trzeba wykazać szkodę' : 'nie']);
+        }
+        wiersze.push(['Podstawa', w.podstawa]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = sc === 'wykonana' ? `Do dopłaty ${zc(w.doZaplaty)}`
+          : w.sprzedajacyZatrzymuje > 0 ? `Przepada ${zc(w.sprzedajacyZatrzymuje)}`
+          : w.nadwyzka > 0 ? `Kupujący dostaje ${zc(w.kupujacyOdzyskuje)}` : `Zwrot ${zc(w.kupujacyOdzyskuje)}`;
+        o('opis').textContent = w.opis + (rodzaj === 'zadatek' && sc !== 'wykonana' ? ' Umowa może przewidywać inne skutki zadatku – liczy się jej treść.' : '');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

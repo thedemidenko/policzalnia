@@ -30,6 +30,7 @@ powiazane:
 poradniki:
   - intercyza
   - najem-okazjonalny
+  - zadatek-a-zaliczka
   - testament-i-wydziedziczenie
   - stwierdzenie-nabycia-spadku
   - odrzucenie-spadku
