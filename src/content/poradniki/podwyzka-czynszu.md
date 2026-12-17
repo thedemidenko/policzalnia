@@ -115,7 +115,7 @@ Przy wyższej podwyżce warto najpierw złożyć **pisemne żądanie uzasadnieni
 
 ## Kiedy te zasady nie obowiązują?
 
-- **Najem okazjonalny i instytucjonalny** – art. 8a i 9 nie stosuje się (art. 19e i 19j). O podwyżce decyduje wyłącznie umowa, więc bez klauzuli waloryzacyjnej podwyżka wymaga zgody najemcy (aneksu) albo nowej umowy.
+- **[Najem okazjonalny](/poradniki/najem-okazjonalny/) i instytucjonalny** – art. 8a i 9 nie stosuje się (art. 19e i 19j). O podwyżce decyduje wyłącznie umowa, więc bez klauzuli waloryzacyjnej podwyżka wymaga zgody najemcy (aneksu) albo nowej umowy.
 - **Opłaty niezależne od właściciela** – woda, ścieki, wywóz śmieci, ogrzewanie z sieci, jeśli płaci je właściciel. Można je podnosić bez wypowiedzenia i bez limitu 6 miesięcy, ale z pisemnym zestawieniem i przyczyną, i tylko do wysokości faktycznych kosztów (art. 8a ust. 8, art. 9 ust. 2).
 - **Lokal użytkowy** – biuro czy sklep wynajmowany na działalność; tu decydują umowa i Kodeks cywilny (art. 685¹).
 - **Czynsz w spółdzielni i wspólnocie** – to opłaty eksploatacyjne i zaliczki na koszty zarządu, o których decyduje zarząd lub uchwała właścicieli, a nie umowa najmu.

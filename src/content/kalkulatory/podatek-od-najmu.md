@@ -31,6 +31,7 @@ powiazane:
   - ryczalt
 poradniki:
   - ryczalt-od-najmu
+  - najem-okazjonalny
   - najem-krotkoterminowy
   - kupic-czy-wynajmowac-mieszkanie
 zrodla:

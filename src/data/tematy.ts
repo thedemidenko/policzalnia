@@ -95,7 +95,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o mieszkaniu: zakup krok po kroku, wkład własny, kupić czy wynajmować, ryczałt od najmu, podwyżka czynszu, sprzedaż przed 5 latami.',
     sekcja: 'kredyty',
     poradniki: [
-      'zakup-mieszkania-krok-po-kroku', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-krotkoterminowy',
+      'zakup-mieszkania-krok-po-kroku', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-okazjonalny', 'najem-krotkoterminowy',
       'podwyzka-czynszu', 'sprzedaz-mieszkania-przed-5-latami', 'podatek-od-nieruchomosci', 'ulga-termomodernizacyjna',
     ],
   },

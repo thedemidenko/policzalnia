@@ -29,6 +29,7 @@ powiazane:
   - kalkulator-vat
 poradniki:
   - intercyza
+  - najem-okazjonalny
   - testament-i-wydziedziczenie
   - stwierdzenie-nabycia-spadku
   - odrzucenie-spadku

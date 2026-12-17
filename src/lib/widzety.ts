@@ -3583,6 +3583,47 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Najem okazjonalny: notariusz, kaucja, terminy, waloryzacja kaucji (art. 6, 19a–19d u.o.p.l.) – src/lib/najem-okazjonalny.ts
+  'najem-okazjonalny': async () => {
+    const { najemOkazjonalny, zwrotKaucji, kosztyOproznienia } = await import('./najem-okazjonalny');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const data = (s: string) => s ? new Date(s + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '–';
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Ile kosztuje najem okazjonalny i jaka kaucja?</h3>
+        <label>Czynsz najmu miesięcznie (bez mediów)<input type="number" min="0" step="100" value="3000" data-i="cz"></label>
+        <label>Kaucja – ile czynszów?<select data-s="kr"><option value="0">bez kaucji</option><option value="1">1 czynsz</option><option value="2" selected>2 czynsze</option><option value="3">3 czynsze</option><option value="4">4 czynsze</option><option value="5">5 czynszów</option><option value="6">6 czynszów (maksimum)</option></select></label>
+        <label>Wizyta u notariusza w roku<select data-s="rok"><option value="2026">2026 (płaca minimalna 4806 zł)</option><option value="2027">2027 (płaca minimalna 4950 zł)</option></select></label>
+        <label>Liczba wypisów aktu<input type="number" min="0" max="6" step="1" value="2" data-i="wy"></label>
+        <label>Data rozpoczęcia najmu<input type="date" value="${dzis}" data-t="st"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="po" checked> Podpis właściciela lokalu zastępczego poświadczony u notariusza</label>
+        <label>Czynsz w dniu zwrotu kaucji (do waloryzacji)<input type="number" min="0" step="100" value="3200" data-i="cz2"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const w = najemOkazjonalny({ czynsz: v('cz'), krotnosc: +s('kr'), rok: +s('rok'), wypisy: v('wy'), stronAktu: 3, podpisWlasciciela: el.querySelector<HTMLInputElement>('[data-c="po"]')!.checked, start: el.querySelector<HTMLInputElement>('[data-t="st"]')!.value });
+        const z = zwrotKaucji(w.kaucja, v('cz'), v('cz2'));
+        const e = kosztyOproznienia();
+        const wiersze: [string, string][] = w.pozycje.map((p) => [p.nazwa, `${zc(p.brutto)} z VAT`]);
+        wiersze.push(
+          ['Kaucja (limit 6 czynszów)', `${zc(w.kaucja)} z maks. ${zc(w.kaucjaMaks)}`],
+          ['Zwrot kaucji po waloryzacji', w.kaucja > 0 ? zc(z.zwaloryzowana) : '–'],
+          ['Zgłoszenie do urzędu skarbowego', `najpóźniej ${data(w.terminUS)}`],
+          ['Umowa najdłużej do', data(w.najdluzejDo)],
+          ['Koszty eksmisji (podpis, klauzula, komornik)', `ok. ${zc(e.razem)}`],
+        );
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `U notariusza najwyżej ${zc(w.notariusz)}`;
+        o('opis').textContent = 'Taksa to górny limit – notariusz może wziąć mniej. Zwykle płaci najemca, ale strony mogą umówić się inaczej. Bez zgłoszenia do urzędu skarbowego w 14 dni umowa działa jak zwykły najem, bez szybkiej eksmisji.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');
