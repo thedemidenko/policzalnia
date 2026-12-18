@@ -82,7 +82,7 @@ Na etacie ulga dla młodych działa tak, że pracodawca nie pobiera zaliczki na 
 
 Umowa o pracę przez cały rok, z PIT-2 i kosztami 250 zł, bez PPK. Kwota na rękę z ulgą – w miesiącach, w których mieści się ona w limicie. Podatek za rok – według zeznania rocznego.
 
-Przy pensji powyżej 7128 zł brutto limit wyczerpie się przed końcem roku – przy 10 000 zł we wrześniu. Od tego momentu pracodawca pobiera zaliczki, ale **w zeznaniu rocznym część z nich wróci**: od przychodu ponad limit odlicza się kwotę zmniejszającą podatek (3600 zł). Dlatego przy pensji 10 000 zł podatek za cały rok wynosi 0 zł, a z zeznania wróci 2248 zł zaliczek. Na etacie z PIT-2 bez podatku można zarobić ok. **10 314 zł brutto miesięcznie**, czyli ok. 123 700 zł rocznie.
+Przy pensji powyżej 7128 zł brutto limit wyczerpie się przed końcem roku – przy 10 000 zł we wrześniu. Od tego momentu pracodawca pobiera zaliczki, ale **w zeznaniu rocznym część z nich wróci**: od przychodu ponad limit odlicza się [kwotę zmniejszającą podatek](/poradniki/kwota-wolna-od-podatku/) (3600 zł). Dlatego przy pensji 10 000 zł podatek za cały rok wynosi 0 zł, a z zeznania wróci 2248 zł zaliczek. Na etacie z PIT-2 bez podatku można zarobić ok. **10 314 zł brutto miesięcznie**, czyli ok. 123 700 zł rocznie.
 
 ```widzet
 nazwa: zerowy-pit

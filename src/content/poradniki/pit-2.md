@@ -50,7 +50,7 @@ draft: false
 
 PIT-2 to oświadczenie pracownika (oficjalnie: oświadczenie lub wniosek do celów obliczania miesięcznych zaliczek), na podstawie którego płatnik **pomniejsza co miesiąc zaliczkę na podatek o 1/12 kwoty zmniejszającej podatek** – czyli o **300 zł** (art. 31b ustawy o PIT).
 
-Kwota zmniejszająca podatek (3600 zł rocznie) to właśnie to, co tworzy kwotę wolną 30 000 zł. Z PIT-2 dostajesz ją w 12 ratach po 300 zł razem z pensją. Bez PIT-2 płacisz wyższe zaliczki, a pieniądze wracają dopiero w **zwrocie podatku** po złożeniu zeznania.
+Kwota zmniejszająca podatek (3600 zł rocznie) to właśnie to, co tworzy [kwotę wolną 30 000 zł](/poradniki/kwota-wolna-od-podatku/). Z PIT-2 dostajesz ją w 12 ratach po 300 zł razem z pensją. Bez PIT-2 płacisz wyższe zaliczki, a pieniądze wracają dopiero w **zwrocie podatku** po złożeniu zeznania.
 
 | Pensja 6000 zł brutto | Z PIT-2 | Bez PIT-2 |
 | --- | --- | --- |

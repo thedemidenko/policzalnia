@@ -3703,6 +3703,58 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Kwota wolna od podatku: ile daje przy pensji lub emeryturze, PIT-2 (1/12, 1/24, 1/36), ulga dla młodych, wspólne rozliczenie (src/lib/kwota-wolna.ts)
+  'kwota-wolna': async () => {
+    const { etat, emerytura, efektKwotyWolnej, wspolneRozliczenie, pensjaBezPodatku } = await import('./kwota-wolna');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile daje Ci kwota wolna od podatku?</h3>
+        <label>Rok<select data-s="rok"><option value="2026">2026 (PIT za 2026)</option><option value="2027" selected>2027</option></select></label>
+        <label>Źródło dochodu<select data-s="zr"><option value="etat">pensja z umowy o pracę</option><option value="emer">emerytura lub renta z ZUS</option></select></label>
+        <label>Kwota brutto miesięcznie<input type="number" min="0" step="100" value="4950" data-i="b"></label>
+        <label>Pomniejszenie zaliczki (PIT-2)<select data-s="p2"><option value="300">300 zł – u jednego płatnika</option><option value="150">150 zł – u dwóch płatników</option><option value="100">100 zł – u trzech płatników</option><option value="0">bez pomniejszenia</option></select></label>
+        <label class="przelacznik" data-p="ml"><input type="checkbox" data-c="ml"> Mam mniej niż 26 lat (ulga dla młodych)</label>
+        <label class="przelacznik"><input type="checkbox" data-c="mz"> Małżonek bez dochodów – rozliczamy się wspólnie</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const c = (k: string) => el.querySelector<HTMLInputElement>(`[data-c="${k}"]`)!.checked;
+      const licz = () => {
+        const rok = +s('rok'), emer = s('zr') === 'emer', p2 = +s('p2');
+        const b = Math.max(0, +el.querySelector<HTMLInputElement>('[data-i="b"]')!.value || 0);
+        el.querySelector<HTMLElement>('[data-p="ml"]')!.style.display = emer ? 'none' : '';
+        let dochod: number, podatek: number, zalZ: number, zalBez: number, zwrot: number;
+        if (emer) {
+          const e = emerytura(b, p2);
+          dochod = Math.round(b * 12); podatek = e.podatekRoczny; zalZ = e.zaliczka; zalBez = emerytura(b, 0).zaliczka; zwrot = e.zaliczkiRok - podatek;
+        } else {
+          const e = etat(rok, b, p2, c('ml'));
+          dochod = e.dochod; podatek = e.podatek; zalZ = e.zaliczkaStyczen; zalBez = e.zaliczkaBezPit2; zwrot = e.roznicaZeznanie;
+        }
+        const efekt = efektKwotyWolnej(dochod);
+        const wsp = c('mz') ? wspolneRozliczenie(dochod, 0) : null;
+        const wiersze: [string, string][] = [
+          ['Dochód w roku', zc(dochod)],
+          ['Podatek bez kwoty wolnej', zc(podatek + efekt)],
+          ['Podatek za rok (PIT)', zc(podatek)],
+          ['Kwota wolna to', zc(efekt)],
+          [p2 ? `Zaliczka z PIT-2 (−${p2} zł)` : 'Zaliczka miesięcznie', zc(zalZ)],
+          ['Zaliczka bez PIT-2', zc(zalBez)],
+        ];
+        if (Math.abs(zwrot) >= 10) wiersze.push([zwrot > 0 ? 'Zwrot w zeznaniu (ok.)' : 'Dopłata w zeznaniu (ok.)', zc(Math.abs(zwrot))]);
+        if (wsp) wiersze.push(['Zysk ze wspólnego rozliczenia', zc(wsp.zysk)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = dochod === 0 ? 'Dochód zwolniony – kwota wolna nie działa'
+          : efekt < 3600 ? `Podatek 0 zł – wykorzystujesz ${zc(efekt)} z 3600 zł` : `3600 zł mniej podatku w roku`;
+        const prog = emer ? 'Emerytura do 2500 zł brutto miesięcznie jest wolna od podatku.' : `Pensja do ${zc(pensjaBezPodatku(rok))} brutto miesięcznie jest w ${rok} r. wolna od podatku (koszty 250 zł, bez ulg).`;
+        o('opis').textContent = `${prog} Składka zdrowotna (9%) i tak jest pobierana. ${wsp ? 'Przy wspólnym rozliczeniu wykorzystujecie także kwotę wolną małżonka. ' : ''}Szacunek: skala 12% i 32%, bez innych ulg.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');
