@@ -12,7 +12,7 @@ w_skrocie:
   - "Dorabianie: do <b>6522,00 zł</b> brutto miesięcznie renta bez zmian, powyżej – zmniejszenie (najwyżej o 989,41 zł), ponad <b>12 112,20 zł</b> – zawieszenie (progi od 1 grudnia 2026 r.)."
   - "Renty socjalnej nie łączy się z emeryturą ani rentą z tytułu niezdolności do pracy; z rentą rodzinną – do łącznie 300% najniższej renty."
 kalkulatory: [limit-dorabiania, waloryzacja-emerytur, renta-wdowia, emerytura]
-czytaj_tez: [swiadczenie-pielegnacyjne, renta-rodzinna, dodatek-pielegnacyjny]
+czytaj_tez: [mama-4-plus, swiadczenie-pielegnacyjne, renta-rodzinna, dodatek-pielegnacyjny]
 okladka: ../../assets/poradniki/renta-socjalna/okladka.jpg
 zdjecia: Freepik
 faq:

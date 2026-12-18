@@ -12,7 +12,7 @@ w_skrocie:
   - "Płacący alimenty <b>nie odliczy ich</b> od dochodu ani podatku. Może za to mieć prawo do <b>ulgi na dzieci</b>."
   - "Świadczenia z <b>funduszu alimentacyjnego</b> są wolne od podatku."
 kalkulatory: [kalkulator-alimentow, kalkulator-zwrotu-podatku, wspolne-rozliczenie, kalkulator-wynagrodzen]
-czytaj_tez: [podwyzszenie-alimentow, fundusz-alimentacyjny, ulga-na-dzieci]
+czytaj_tez: [rozwod-krok-po-kroku, podwyzszenie-alimentow, obnizenie-alimentow, fundusz-alimentacyjny, ulga-na-dzieci]
 okladka: ../../assets/poradniki/alimenty-w-pit/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -69,7 +69,7 @@ Co do zasady tak – alimenty to **przychód z innych źródeł** (art. 20 ust. 
 
 Nie. Alimenty na dziecko, które **nie ukończyło 25 lat**, oraz na dziecko w każdym wieku, które pobiera **zasiłek (dodatek) pielęgnacyjny** albo **rentę socjalną**, są zwolnione w całości (art. 21 ust. 1 pkt 127 lit. a). Nie wpisuje się ich do PIT-37, PIT-36 ani żadnego załącznika.
 
-Nie ma znaczenia, kto formalnie je odbiera – rodzic w imieniu małoletniego czy samo pełnoletnie dziecko na własne konto. Dziecko po 18. roku życia nie musi się też uczyć, żeby alimenty były zwolnione. Liczy się tylko wiek poniżej 25 lat albo zasiłek pielęgnacyjny czy renta socjalna.
+Nie ma znaczenia, kto formalnie je odbiera – rodzic w imieniu małoletniego czy samo pełnoletnie dziecko na własne konto. Dziecko po 18. roku życia nie musi się też uczyć, żeby alimenty były zwolnione. Liczy się tylko wiek poniżej 25 lat albo zasiłek pielęgnacyjny czy renta socjalna. Do kiedy rodzic w ogóle musi płacić, wyjaśniamy w poradniku o [alimentach na pełnoletnie dziecko](/poradniki/alimenty-na-pelnoletnie-dziecko/).
 
 Zwolnione są również:
 
@@ -87,7 +87,7 @@ Podatek pojawia się przy alimentach na **inne osoby niż dziecko do 25 lat** �
 
 Limit 700 zł liczy się **za każdy miesiąc osobno**, a nie za cały rok. Nie da się „przenieść” niewykorzystanej części z miesiąca, w którym przyszło mniej. Ugoda zawarta u notariusza czy mediatora bez zatwierdzenia przez sąd to nie jest ugoda sądowa.
 
-> **Przykład.** Sąd przy rozwodzie zasądził na byłą żonę 1500 zł alimentów miesięcznie. Z każdej wpłaty 700 zł jest zwolnione, a 800 zł opodatkowane – w 2026 r. to **9600 zł** przychodu do PIT-36. Jeśli była żona ma też pensję i jej dochód po składkach wynosi 70 000 zł, alimenty wpadają w stawkę 12% i podatek od nich to **1152 zł**. Bez innych dochodów zmieściłyby się w kwocie wolnej 30 000 zł i podatek wyniósłby 0 zł.
+> **Przykład.** Sąd przy rozwodzie zasądził na byłą żonę 1500 zł alimentów miesięcznie (od takich alimentów sąd pobiera w wyroku opłatę – policzysz ją w [kalkulatorze kosztów rozwodu](/praca/koszty-rozwodu/)). Z każdej wpłaty 700 zł jest zwolnione, a 800 zł opodatkowane – w 2026 r. to **9600 zł** przychodu do PIT-36. Jeśli była żona ma też pensję i jej dochód po składkach wynosi 70 000 zł, alimenty wpadają w stawkę 12% i podatek od nich to **1152 zł**. Bez innych dochodów zmieściłyby się w kwocie wolnej 30 000 zł i podatek wyniósłby 0 zł.
 
 | Alimenty z wyroku (zł/mies.) | Zwolnione (zł/rok) | Opodatkowane (zł/rok) |
 | --- | --- | --- |

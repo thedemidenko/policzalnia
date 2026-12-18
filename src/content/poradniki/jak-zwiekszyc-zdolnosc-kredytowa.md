@@ -28,7 +28,7 @@ faq:
   - pytanie: Czy większy wkład własny zwiększa zdolność?
     odpowiedz: Nie zwiększa kwoty, jaką udźwigniesz w racie, ale zmniejsza potrzebny kredyt. Przy 20% wkładu bank może też dać niższą marżę.
   - pytanie: Czy rozdzielność majątkowa pomaga?
-    odpowiedz: Pozwala starać się o kredyt jednej osobie bez długów małżonka, ale tracisz jego dochód. To decyzja majątkowa na lata, a nie tylko sposób na kredyt.
+    odpowiedz: Pozwala starać się o kredyt jednej osobie bez długów małżonka, ale tracisz jego dochód. To decyzja majątkowa na lata, a nie tylko sposób na kredyt – co jeszcze zmienia intercyza, opisujemy w osobnym poradniku.
   - pytanie: Ile trzeba zarabiać, żeby dostać 500 tys. zł kredytu?
     odpowiedz: Według naszego kalkulatora przy 30 latach i stopie 5,28% osoba sama potrzebuje ok. 7190 zł netto, a para bez dzieci ok. 8990 zł. Inne raty i limity kart podnoszą tę kwotę.
   - pytanie: Czy bank musi wyjaśnić, dlaczego odmówił kredytu?
@@ -178,7 +178,7 @@ Dawna rada „składaj wnioski tylko w jednym banku” straciła więc sens, je�
 
 ## Jak poprawić historię kredytową?
 
-1. Pobierz raport i sprawdź, czy dane są prawdziwe.
+1. Pobierz raport i sprawdź, czy dane są prawdziwe – ceny, bezpłatną kopię danych i ocenę punktową opisujemy w poradniku o [raporcie BIK](/poradniki/raport-bik/).
 2. Błąd zgłoś **instytucji, która go przekazała** – to ona poprawia wpis.
 3. Ureguluj zaległości, nawet drobne.
 4. Ustaw stałe zlecenia, żeby nie spóźniać się o kilka dni.

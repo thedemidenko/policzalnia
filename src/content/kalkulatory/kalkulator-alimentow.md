@@ -21,6 +21,7 @@ faq:
   - pytanie: Czy alimenty płaci się przy opiece naprzemiennej?
     odpowiedz: Często tak. Przy opiece po połowie każde z rodziców pokrywa koszty na bieżąco, ale jeśli jedno zarabia wyraźnie więcej, sąd może zasądzić od niego alimenty wyrównujące różnicę udziałów. Przy równych dochodach alimentów zwykle się nie zasądza.
 powiazane:
+  - koszty-rozwodu
   - potracenia-z-wynagrodzenia
   - kalkulator-odsetek
   - przedawnienie
@@ -28,7 +29,10 @@ powiazane:
   - oplata-sadowa
   - zachowek
 poradniki:
+  - rozwod-krok-po-kroku
   - podwyzszenie-alimentow
+  - obnizenie-alimentow
+  - alimenty-na-pelnoletnie-dziecko
   - fundusz-alimentacyjny
   - alimenty-w-pit
   - 800-plus
@@ -67,7 +71,7 @@ Od dwóch rzeczy naraz (art. 135 § 1 Kodeksu rodzinnego i opiekuńczego):
 - **usprawiedliwionych potrzeb dziecka** – jedzenia, ubrań, mieszkania, nauki, leczenia, ale też rozwoju i wypoczynku na poziomie, na jakim żyją rodzice,
 - **możliwości zarobkowych i majątkowych rodziców** – nie tylko tego, ile ktoś zarabia, ale ile mógłby zarabiać przy swoich kwalifikacjach.
 
-Obowiązek ciąży na **obojgu rodzicach** w częściach odpowiadających ich możliwościom (art. 129 § 2 KRO). Dlatego kalkulator dzieli koszty według proporcji dochodów. Gdy rodzic rzucił pracę albo przepisał majątek, żeby płacić mniej, sąd tego nie uwzględni (art. 136 KRO). Gdy alimenty są już zasądzone, a potrzeby wzrosły, pomaga [pozew o podwyższenie alimentów](/poradniki/podwyzszenie-alimentow/).
+Obowiązek ciąży na **obojgu rodzicach** w częściach odpowiadających ich możliwościom (art. 129 § 2 KRO). Dlatego kalkulator dzieli koszty według proporcji dochodów. Gdy rodzic rzucił pracę albo przepisał majątek, żeby płacić mniej, sąd tego nie uwzględni (art. 136 KRO). Gdy alimenty są już zasądzone, a potrzeby wzrosły, pomaga [pozew o podwyższenie alimentów](/poradniki/podwyzszenie-alimentow/), a gdy trwale spadły możliwości płacącego – [pozew o obniżenie alimentów](/poradniki/obnizenie-alimentow/).
 
 Polskie prawo nie ma tabeli alimentów ani procentu od pensji. Ministerstwo Sprawiedliwości opublikowało tablicę alimentacyjną w lipcu 2025 r., ale wycofało ją po dwóch dniach – i nawet wtedy nie była wiążąca. W 2026 r. resort zapowiedział projekt tzw. alimentów podstawowych powiązanych z płacą minimalną; to na razie projekt, nie obowiązujące prawo.
 

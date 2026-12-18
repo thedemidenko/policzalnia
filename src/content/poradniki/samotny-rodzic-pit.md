@@ -11,7 +11,7 @@ w_skrocie:
   - "Uczące się dziecko 18–25 lat nie może mieć dochodów ponad <b>23 741,88 zł</b> za 2026 r. (renta rodzinna się nie liczy)."
   - "Prawo <b>przepada</b> przy wspólnym wychowywaniu z drugim rodzicem, także w opiece naprzemiennej, oraz przy podatku liniowym lub ryczałcie od firmy."
   - "Ulga na dzieci przysługuje <b>dodatkowo</b>. Przy jednym dziecku limit dochodu samotnego rodzica to 112 000 zł."
-kalkulatory: [kalkulator-alimentow, wspolne-rozliczenie, kalkulator-zwrotu-podatku, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-ulgi-na-dzieci, kalkulator-alimentow, wspolne-rozliczenie, kalkulator-zwrotu-podatku, kalkulator-wynagrodzen]
 czytaj_tez: [ulga-na-dzieci, pit-37, pit-za-zmarlego]
 okladka: ../../assets/poradniki/samotny-rodzic-pit/okladka.jpg
 zdjecia: Freepik
@@ -174,7 +174,7 @@ W ciągu roku pracodawca **nie uwzględnia** tego sposobu – zaliczki liczy nor
 ## Co, jeśli w trakcie roku był rozwód, ślub albo śmierć małżonka?
 
 - **Śmierć małżonka w 2026 r.** – za ten rok można rozliczyć się wspólnie ze zmarłym małżonkiem (art. 6a), co zwykle daje podobny efekt – jak to zrobić, opisujemy w poradniku [PIT za zmarłego](/poradniki/pit-za-zmarlego/). Od 2027 r. wdowa lub wdowiec wychowujący dziecko rozlicza się już jako samotny rodzic.
-- **Rozwód w trakcie roku** – organy podatkowe dopuszczają rozliczenie samotnego rodzica, jeśli po rozwodzie rodzic faktycznie sam wychowywał dziecko. Wspólne rozliczenie z byłym małżonkiem za ten rok jest niemożliwe, bo małżeństwo nie trwało do końca roku.
+- **Rozwód w trakcie roku** – organy podatkowe dopuszczają rozliczenie samotnego rodzica, jeśli po rozwodzie rodzic faktycznie sam wychowywał dziecko. Wspólne rozliczenie z byłym małżonkiem za ten rok jest niemożliwe, bo małżeństwo nie trwało do końca roku. Co jeszcze zmienia się po wyroku, opisujemy w poradniku [rozwód krok po kroku](/poradniki/rozwod-krok-po-kroku/).
 - **Ślub w trakcie roku** – z nowym małżonkiem można rozliczyć się wspólnie od dnia ślubu. Rozliczenie jako samotny rodzic za ten rok jest sporne. W razie wątpliwości warto wystąpić o interpretację indywidualną albo wybrać bezpieczniejsze wspólne rozliczenie.
 
 Na sytuacje graniczne patrzy się zawsze tak samo: czy w roku podatkowym rodzic **faktycznie sam** zajmował się dzieckiem i czy w tym czasie **nie był w małżeństwie**.

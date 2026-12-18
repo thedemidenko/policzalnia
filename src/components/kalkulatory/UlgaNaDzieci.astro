@@ -1,0 +1,117 @@
+---
+const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+---
+<form id="k-und" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Kto rozlicza ulgę?</legend>
+    <label><input type="radio" name="syt" value="malzenstwo" checked /><span>małżonkowie</span></label>
+    <label><input type="radio" name="syt" value="samotny" /><span>samotny rodzic</span></label>
+    <label><input type="radio" name="syt" value="inny" /><span>inna sytuacja</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="und-a" id="und-a-et">Twoje zarobki brutto w 2026 r.</label>
+      <div class="kwota" data-jedn="zł"><input id="und-a" name="a" type="text" inputmode="decimal" value="84000" aria-describedby="und-a-pod" /></div>
+      <small id="und-a-pod">Suma brutto z umowy o pracę za rok (z PIT-11 – przychód).</small>
+    </div>
+    <div class="pole" data-malz>
+      <label for="und-b">Zarobki brutto współmałżonka</label>
+      <div class="kwota" data-jedn="zł"><input id="und-b" name="b" type="text" inputmode="decimal" value="60000" /></div>
+    </div>
+  </div>
+  <div class="pole">
+    <label for="und-n">Ile dzieci</label>
+    <select id="und-n" name="n">
+      <option value="1">1 dziecko</option><option value="2" selected>2 dzieci</option><option value="3">3 dzieci</option><option value="4">4 dzieci</option><option value="5">5 dzieci</option><option value="6">6 dzieci</option>
+    </select>
+  </div>
+  {[0, 1, 2, 3, 4, 5].map((i) => (
+    <fieldset class="und-dz" data-dz={String(i)} style="border:1px solid var(--linia,#ddd);border-radius:10px;padding:.6rem .8rem .8rem;margin:.9rem 0 0">
+      <legend style="padding:0 .3rem;font-weight:600">Dziecko {i + 1}</legend>
+      <div class="pole">
+        <label for={`und-s${i}`}>Kto to jest</label>
+        <select id={`und-s${i}`} name={`s${i}`}>
+          <option value="maloletnie">dziecko do 18 lat</option>
+          <option value="uczace">uczy się, 18–25 lat</option>
+          <option value="niepelnosprawne">z orzeczeniem o niepełnosprawności</option>
+        </select>
+      </div>
+      <div class="pole-para">
+        <div class="pole">
+          <label for={`und-od${i}`}>Od miesiąca</label>
+          <select id={`und-od${i}`} name={`od${i}`}>{MIES.map((m, k) => <option value={String(k + 1)} selected={k === 0}>{m}</option>)}</select>
+        </div>
+        <div class="pole">
+          <label for={`und-do${i}`}>Do miesiąca</label>
+          <select id={`und-do${i}`} name={`do${i}`}>{MIES.map((m, k) => <option value={String(k + 1)} selected={k === 11}>{m}</option>)}</select>
+        </div>
+      </div>
+      <div class="pole" data-doch>
+        <label for={`und-d${i}`}>Dochód dziecka w 2026 r.</label>
+        <div class="kwota" data-jedn="zł"><input id={`und-d${i}`} name={`d${i}`} type="text" inputmode="decimal" value="0" aria-describedby={`und-d${i}-pod`} /></div>
+        <small id={`und-d${i}-pod`}>Bez renty rodzinnej. Limit: 23 741,88 zł.</small>
+      </div>
+    </fieldset>
+  ))}
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="und-dl"></dl>
+  <ul class="uwagi" id="und-uwagi" hidden></ul>
+  <div class="suma"><span>Ulga daje w sumie</span><strong id="und-wynik" data-glowny="Ulga daje w sumie"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · PIT za 2026 r., art. 27f</div>
+</div></div>
+<div class="rozbicie zus-podsumowanie">
+  <p class="struktura-tytul">Ulga na każde dziecko</p>
+  <div class="tabela-przewijana"><table class="tabela-etapow"><thead><tr><th>Dziecko</th><th>Miesiące</th><th>Ulga</th><th>Uwagi</th></tr></thead><tbody id="und-tab"></tbody></table></div>
+</div>
+<script>
+  import { obliczUlge, LIMIT_DZIECKA, type Sytuacja, type StatusDziecka, type Dziecko } from '../../lib/ulga-na-dzieci';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-und') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const $ = (id: string) => document.getElementById(id)!;
+  const KR = ['', 'sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+
+  const przelicz = () => {
+    const syt = val('syt') as Sytuacja;
+    const malz = syt === 'malzenstwo';
+    (form.querySelector('[data-malz]') as HTMLElement).hidden = !malz;
+    $('und-a-et').textContent = malz ? 'Twoje zarobki brutto w 2026 r.' : 'Zarobki brutto rodzica w 2026 r.';
+    const n = +val('n');
+    const dzieci: Dziecko[] = [];
+    form.querySelectorAll<HTMLFieldSetElement>('.und-dz').forEach((fs, i) => {
+      fs.hidden = i >= n;
+      const status = val(`s${i}`) as StatusDziecka;
+      (fs.querySelector('[data-doch]') as HTMLElement).hidden = status !== 'uczace';
+      if (i < n) dzieci.push({ status, od: +val(`od${i}`), do: +val(`do${i}`), dochod: liczba(val(`d${i}`)) });
+    });
+    const w = obliczUlge({ sytuacja: syt, dzieci, bruttoA: liczba(val('a')), bruttoB: malz ? liczba(val('b')) : 0 });
+    const uwagi: string[] = [];
+
+    $('und-dl').innerHTML = [
+      `<dt>Ulga</dt><dd>${zl(w.ulga)}</dd>`,
+      malz ? `<dt>Od Twojego PIT</dt><dd>${zl(w.odliczonaA)}</dd>` : `<dt>Odliczona od PIT</dt><dd>${zl(w.odliczonaA)}</dd>`,
+      malz ? `<dt>Od PIT małżonka</dt><dd>${zl(w.odliczonaB)}</dd>` : '',
+      `<dt>Zwrot z urzędu</dt><dd>${zl(w.zwrot)}</dd>`,
+      w.przepada > 0 ? `<dt>Przepada</dt><dd>${zl(w.przepada)}</dd>` : '',
+    ].join('');
+    ustawKwote($('und-wynik'), w.korzysc);
+
+    $('und-tab').innerHTML = w.dzieci.map((d, i) => {
+      const okres = d.od === 1 && d.do === 12 ? 'cały rok' : `${KR[d.od]}–${KR[d.do]}`;
+      return `<tr><td>${i + 1}.</td><td>${d.uprawnione ? `${d.miesiace} (${okres})` : '–'}</td><td>${zl(d.kwota > 0 ? d.kwota : 0)}</td><td>${d.uprawnione ? (i >= 2 ? `${i === 2 ? 'trzecie' : 'czwarte i dalsze'} – wyższa stawka` : '') : d.powod ?? ''}</td></tr>`;
+    }).join('');
+
+    if (w.przekroczony) uwagi.push(`Przy jednym dziecku ulga przysługuje tylko przy dochodzie do ${zl(w.limitDochodu!)} ${malz ? '(łącznie obojga małżonków)' : syt === 'samotny' ? '(samotny rodzic)' : ''}. Wasz dochód po odjęciu kosztów i składek ZUS to ok. ${zl(w.dochodDoLimitu)} – przepada ${zl(w.utraconaLimitem)}. Limit nie dotyczy dziecka z orzeczeniem o niepełnosprawności ani miesięcy, w których ulga przysługuje na co najmniej dwoje dzieci.`);
+    if (w.zwrot > 0) uwagi.push(`Podatek jest niższy niż ulga, więc urząd zwróci ${zl(w.zwrot)} ponad podatek – najwyżej do sumy składek ZUS i zdrowotnej (${zl(w.limitZwrotu)}${malz ? ' łącznie obojga' : ''}).`);
+    if (w.przepada > 0) uwagi.push(`${zl(w.przepada)} ulgi przepada – przekracza podatek i sumę składek.`);
+    if (malz && w.odliczonaA + w.odliczonaB > 0) uwagi.push('Małżonkowie mogą podzielić ulgę dowolnie. Kalkulator odlicza ją najpierw od podatku tego, kto płaci więcej – w załącznikach PIT/O wpiszcie kwoty z wyniku.');
+    if (dzieci.some((d) => d.status === 'uczace')) uwagi.push(`Dziecko 18–25 lat liczy się, gdy się uczy, a jego dochód za 2026 r. nie przekroczył ${zl(LIMIT_DZIECKA)} (12 rent socjalnych). Renty rodzinnej nie wlicza się do limitu.`);
+    if (syt === 'inny') uwagi.push('Limit 56 000 zł dotyczy rodzica, który nie jest w związku małżeńskim i nie wychowuje dziecka samotnie (np. żyje w konkubinacie). Drugi rodzic może odliczyć część ulgi u siebie, jeśli tak się umówicie.');
+    uwagi.push('Kalkulator zakłada umowę o pracę przez cały rok (koszty 250 zł miesięcznie, PIT według skali). Przy działalności na liniowym lub ryczałcie ulgi nie odlicza się od tego podatku. Przy innych dochodach – policz w kalkulatorze zwrotu podatku.');
+    const ul = $('und-uwagi'); ul.hidden = !uwagi.length; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

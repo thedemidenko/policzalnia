@@ -173,6 +173,6 @@ Po zakończeniu egzekucji sprawdź jeszcze swój raport w BIK i rejestrach dłu�
 
 - **Nieodpłatna pomoc prawna** – punkty w każdym powiecie, także porady przez telefon. Zapisy przez starostwo albo urząd miasta.
 - **Sąd rejonowy nadzorujący komornika** – może z urzędu usuwać uchybienia w egzekucji (art. 759 § 2 KPC). Warto o nich zawiadomić, gdy komornik nie reaguje na pisma.
-- **Doradca kredytowy lub prawnik** – przy kilku egzekucjach naraz i długach w bankach. Gdy długów nie da się spłacić, ostatnią drogą jest upadłość konsumencka.
+- **Doradca kredytowy lub prawnik** – przy kilku egzekucjach naraz i długach w bankach. Gdy długów nie da się spłacić, ostatnią drogą jest [upadłość konsumencka](/poradniki/upadlosc-konsumencka/) - wtedy egzekucje komornicze z mocy prawa się kończą.
 
 Jeśli egzekucja dotyczy kredytu, a spłata przerasta budżet, przeczytaj poradnik [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/) – opisujemy w nim restrukturyzację i Fundusz Wsparcia Kredytobiorców. Przy kilku mniejszych długach pomóc może [konsolidacja kredytów](/poradniki/konsolidacja-kredytow/), o ile nie ma jeszcze zaległości.

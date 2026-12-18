@@ -12,7 +12,7 @@ w_skrocie:
   - "Wniosek w urzędzie gminy (albo elektronicznie) w ciągu <b>12 miesięcy od narodzin</b> – później zostaje bez rozpatrzenia."
   - "Przy dochodzie do <b>674 zł na osobę</b> (764 zł z dzieckiem z orzeczeniem) przysługuje też <b>dodatek z tytułu urodzenia dziecka</b> – kolejne 1000 zł do zasiłku rodzinnego."
 kalkulatory: [urlop-macierzynski, kalkulator-zwrotu-podatku, kalkulator-wynagrodzen]
-czytaj_tez: [800-plus, urlop-ojcowski, ulga-na-dzieci]
+czytaj_tez: [kosiniakowe, 800-plus, urlop-ojcowski, ulga-na-dzieci]
 okladka: ../../assets/poradniki/becikowe/okladka.jpg
 zdjecia: Freepik
 faq:

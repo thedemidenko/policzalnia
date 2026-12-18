@@ -168,6 +168,8 @@ Decyzja WZON z wynikiem poniżej 70 punktów (albo z wynikiem niższym, niż wyn
 2. **Odwołanie do sądu** pracy i ubezpieczeń społecznych – od decyzji wydanej po ponownym rozpatrzeniu (art. 6c ust. 8).
 3. **Nowy wniosek** – gdy stan zdrowia lub sytuacja się zmieniły, można w każdej chwili wystąpić o nową decyzję (art. 6b6).
 
+Osoba po 65. roku życia, która nie dostała świadczenia wspierającego, może w tym czasie złożyć w gminie wniosek o [bon senioralny](/poradniki/bon-senioralny/) – bezpłatne usługi opiekuńcze w domu przy dochodzie do 3410 zł. Oba wsparcia się wykluczają, więc po przyznaniu świadczenia umowa o bon wygaśnie.
+
 Przy odwołaniu do sądu termin 3 miesięcy na wniosek do ZUS liczy się od dnia **uprawomocnienia się** decyzji (art. 26 ust. 4). Jeśli sąd podwyższy punkty, świadczenie nadal może przysługiwać od miesiąca pierwszego wniosku do WZON.
 
 Od odmowy ZUS (np. z powodu pobytu w DPS) przysługuje odwołanie do sądu ubezpieczeń społecznych (art. 30 ustawy o świadczeniu wspierającym). Sąd w tej sprawie nie zmieni jednak liczby punktów – o punktach decyduje wyłącznie postępowanie przed WZON.

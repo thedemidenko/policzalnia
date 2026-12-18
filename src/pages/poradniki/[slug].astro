@@ -63,7 +63,8 @@ const schema = graf(
     <span>Poradnik · {minuty} min czytania · aktualizacja <time datetime={zmiana.toISOString().slice(0, 10)}>{dataPl(zmiana)}</time></span>
   </div>
   <h1>{d.title}</h1>
-  <p class="lead">{d.lead}</p>
+  <p class="lead kg-lead pr-lead" id="kg-lead">{d.lead}</p>
+  <button type="button" class="kg-wiecej" aria-controls="kg-lead" aria-expanded="false" hidden>więcej</button>
   {d.okladka && (
     <figure class="okladka">
       <Image src={d.okladka} alt={d.title} widths={[480, 800, 1200, 1600]} sizes="(min-width: 1100px) 740px, 100vw" loading="eager" fetchpriority="high" />
@@ -129,6 +130,13 @@ const schema = graf(
   import { WIDZETY } from '../../lib/widzety';
   import { postepCzytania, spisTresci } from '../../lib/strona-klient';
   spisTresci();
+  // Na telefonie wstęp poradnika jest skrócony do 5 linii (CSS), „więcej” rozwija całość.
+  const lead = document.getElementById('kg-lead');
+  const wiecej = document.querySelector<HTMLButtonElement>('.kg-wiecej');
+  if (lead && wiecej && lead.scrollHeight > lead.clientHeight + 2) {
+    wiecej.hidden = false;
+    wiecej.addEventListener('click', () => { lead.classList.add('rozwiniety'); wiecej.hidden = true; wiecej.setAttribute('aria-expanded', 'true'); });
+  }
   postepCzytania(document.getElementById('tresc-poradnika'));
   // animacje wykresów i kafelków po wejściu na ekran
   const ruch = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;

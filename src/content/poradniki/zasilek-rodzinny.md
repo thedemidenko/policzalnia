@@ -12,7 +12,7 @@ w_skrocie:
   - "Okres zasiłkowy: <b>1 listopada – 31 października</b>. W okresie 2026/2027 liczy się dochód z 2025 r., w okresie 2027/2028 – z 2026 r."
   - "Kwoty obowiązują od 1 listopada 2024 r. i są weryfikowane co 3 lata – nowe mogą wejść <b>od 1 listopada 2027 r.</b>"
 kalkulatory: [urlop-macierzynski, kalkulator-zwrotu-podatku, wspolne-rozliczenie]
-czytaj_tez: [800-plus, becikowe, fundusz-alimentacyjny]
+czytaj_tez: [800-plus, becikowe, kosiniakowe, fundusz-alimentacyjny]
 okladka: ../../assets/poradniki/zasilek-rodzinny/okladka.jpg
 zdjecia: Freepik
 faq:

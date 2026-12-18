@@ -28,6 +28,8 @@ powiazane:
   - ike
 poradniki:
   - 13-emerytura
+  - mama-4-plus
+  - bon-senioralny
   - pit-dla-emeryta
   - renta-rodzinna
 zrodla:

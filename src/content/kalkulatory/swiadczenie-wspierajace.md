@@ -29,6 +29,7 @@ powiazane:
   - potracenia-z-wynagrodzenia
 poradniki:
   - swiadczenie-wspierajace-wniosek
+  - bon-senioralny
   - renta-socjalna
   - swiadczenie-pielegnacyjne
   - dodatek-pielegnacyjny

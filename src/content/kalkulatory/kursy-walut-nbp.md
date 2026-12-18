@@ -32,6 +32,7 @@ poradniki:
   - pit-38
   - dochody-z-zagranicy
   - ksef-2027
+  - vinted-olx-podatek
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 11a, art. 14 ust. 1c, art. 14b, art. 22 ust. 5d i 6b, art. 24c (tekst jednolity Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl

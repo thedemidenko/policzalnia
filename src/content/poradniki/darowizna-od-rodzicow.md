@@ -163,6 +163,8 @@ Kosztem jest taksa notarialna (koszty kupna mieszkania – z PCC i opłatami są
 
 Do tego dochodzą wypisy aktu i opłaty sądowe za wpis do księgi wieczystej. Taksa może być niższa – notariusz może ją obniżyć, a przy darowiźnie lokalu w I grupie podatkowej, gdy obdarowany może skorzystać z ulgi mieszkaniowej z art. 16 ustawy, maksymalna stawka to połowa (§ 6 pkt 15). Kwotę warto ustalić z notariuszem przed podpisaniem aktu – maksymalną taksę z VAT i wypisami pokaże [kalkulator taksy notarialnej](/firma/taksa-notarialna/).
 
+Jeśli rodzic chce dalej mieszkać w przekazanym mieszkaniu, w akcie można zastrzec służebność mieszkania albo zamiast darowizny zawrzeć umowę dożywocia. Różnice w kosztach, zachowku i możliwości odwołania porównujemy w poradniku [dożywocie czy darowizna ze służebnością](/poradniki/dozywocie-czy-darowizna/).
+
 ## Czy można sprzedać mieszkanie z darowizny bez podatku?
 
 Tak, ale dopiero po **5 latach licząc od końca roku**, w którym dziecko dostało mieszkanie. Przy darowiźnie w 2027 r. sprzedaż bez podatku dochodowego jest możliwa od 1 stycznia 2033 r.

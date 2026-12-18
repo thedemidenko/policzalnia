@@ -112,6 +112,7 @@ content:
             - { value: taksa-notarialna, label: Taksa notarialna }
             - { value: alimenty, label: Alimenty na dziecko (wysokość i zaległe) }
             - { value: renta-rodzinna, label: Renta rodzinna (cała rodzina) }
+            - { value: ulga-na-dzieci, label: Ulga na dzieci (PIT) }
             - { value: dodatek-nocny, label: Dodatek za pracę w nocy }
             - { value: dodatek-stazowy, label: Dodatek stażowy }
             - { value: koszty-mieszkania, label: Koszty zakupu mieszkania }
@@ -122,6 +123,7 @@ content:
             - { value: swiadczenie-wspierajace, label: Świadczenie wspierające }
             - { value: zachowek, label: Zachowek i dziedziczenie ustawowe }
             - { value: oplata-sadowa, label: Opłata sądowa od pozwu }
+            - { value: koszty-rozwodu, label: Koszty rozwodu }
             - { value: ip-box, label: IP Box }
             - { value: renta-niezdolnosc, label: Renta z tytułu niezdolności do pracy }
             - { value: podatek-nieruchomosci, label: Podatek od nieruchomości }

@@ -29,6 +29,7 @@ powiazane:
   - kalkulator-procentowy
 poradniki:
   - ryczalt-od-najmu
+  - najem-okazjonalny
   - kupic-czy-wynajmowac-mieszkanie
   - najem-krotkoterminowy
 zrodla:

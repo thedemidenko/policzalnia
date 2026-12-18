@@ -30,6 +30,7 @@ powiazane:
   - kalkulator-wynagrodzen
 poradniki:
   - renta-rodzinna
+  - mama-4-plus
   - zasilek-pogrzebowy
   - praca-na-emeryturze
   - ulga-rehabilitacyjna

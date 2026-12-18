@@ -12,7 +12,7 @@ w_skrocie:
   - "Od złożenia wniosku do końca urlopu pracodawca <b>nie może wypowiedzieć ani rozwiązać umowy</b> z tatą (poza dyscyplinarką za zgodą związku i likwidacją firmy)."
   - "Do tego <b>2 dni urlopu okolicznościowego</b> z powodu narodzin dziecka – płatne jak urlop wypoczynkowy."
 kalkulatory: [urlop-macierzynski, kalkulator-wynagrodzen, kalkulator-urlopu]
-czytaj_tez: [l4-80-czy-100, ulga-na-dzieci, wspolne-rozliczenie-z-malzonkiem]
+czytaj_tez: [kosiniakowe, l4-80-czy-100, ulga-na-dzieci, wspolne-rozliczenie-z-malzonkiem]
 okladka: ../../assets/poradniki/urlop-ojcowski/okladka.jpg
 zdjecia: Freepik
 faq:

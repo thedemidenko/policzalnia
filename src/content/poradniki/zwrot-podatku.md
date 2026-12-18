@@ -11,7 +11,7 @@ w_skrocie:
   - "<b>Ulga na internet</b> (760 zł) znika od 2027 r. Kto skorzysta z niej po raz pierwszy w zeznaniu za 2026 r., zachowa ją też za 2027 r."
   - "Jeśli nic nie zrobisz, e-Urząd Skarbowy zaakceptuje Twoje zeznanie automatycznie <b>30 kwietnia 2027 r.</b> – ale tylko z ulgami, o których wie."
   - "Spóźniony zwrot jest oprocentowany jak zaległość podatkowa."
-kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, ikze, kalkulator-wynagrodzen]
+kalkulatory: [kalkulator-zwrotu-podatku, kalkulator-ulgi-na-dzieci, wspolne-rozliczenie, ikze]
 czytaj_tez: [jak-rozliczyc-pit, pit-2, ulga-na-dzieci]
 okladka: ../../assets/poradniki/zwrot-podatku/okladka.jpg
 zdjecia: Freepik

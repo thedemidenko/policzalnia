@@ -25,7 +25,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o PIT: rozliczenie roczne krok po kroku, PIT-37, PIT-11, PIT-2, ulgi na dzieci, dla młodych i seniorów, zwrot i dopłata podatku.',
     sekcja: 'praca',
     poradniki: [
-      'jak-rozliczyc-pit', 'ulgi-podatkowe', 'zwrot-podatku', 'pit-37', 'pit-11', 'pit-2', 'ulga-na-dzieci', 'samotny-rodzic-pit', 'pit-za-zmarlego', 'co-jest-zwolnione-z-pit', 'ulga-dla-mlodych',
+      'jak-rozliczyc-pit', 'ulgi-podatkowe', 'zwrot-podatku', 'pit-37', 'pit-11', 'pit-2', 'ulga-na-dzieci', 'samotny-rodzic-pit', 'pit-za-zmarlego', 'co-jest-zwolnione-z-pit', 'vinted-olx-podatek', 'ulga-dla-mlodych',
       'ulga-dla-seniora', 'ulga-dla-rodzin-4plus', 'ulga-na-powrot', 'wspolne-rozliczenie-z-malzonkiem', 'drugi-prog-podatkowy',
       'koszty-uzyskania-przychodu', 'podatek-przed-koncem-roku', 'doplata-podatku', 'korekta-pit', 'dochody-z-zagranicy',
       'ulga-rehabilitacyjna', 'ulga-internetowa', 'darowizny-w-pit', '1-5-procent-podatku', 'zmiany-od-1-stycznia-2027',
@@ -56,7 +56,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o świadczeniach: 800 plus, babciowe, becikowe, zasiłek rodzinny, fundusz alimentacyjny, świadczenie pielęgnacyjne, urlop ojcowski.',
     sekcja: 'praca',
     poradniki: [
-      '800-plus', 'aktywny-rodzic', 'becikowe', 'zasilek-rodzinny', 'urlop-ojcowski', 'urlop-wychowawczy', 'fundusz-alimentacyjny', 'podwyzszenie-alimentow', 'alimenty-w-pit',
+      '800-plus', 'aktywny-rodzic', 'becikowe', 'zasilek-rodzinny', 'urlop-ojcowski', 'urlop-wychowawczy', 'fundusz-alimentacyjny', 'podwyzszenie-alimentow', 'obnizenie-alimentow', 'alimenty-na-pelnoletnie-dziecko', 'podzial-majatku-po-rozwodzie', 'rozwod-krok-po-kroku', 'intercyza', 'kosiniakowe', 'alimenty-w-pit',
       'swiadczenie-pielegnacyjne', 'swiadczenie-wspierajace-wniosek', 'dodatek-mieszkaniowy', 'zasilek-pogrzebowy',
     ],
   },
@@ -69,8 +69,8 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki dla seniorów: kiedy przejść na emeryturę, wcześniejsza emerytura, praca na emeryturze, 13. emerytura, renta rodzinna i socjalna.',
     sekcja: 'praca',
     poradniki: [
-      'kiedy-przejsc-na-emeryture', 'wczesniejsza-emerytura', 'praca-na-emeryturze', '13-emerytura', 'odprawa-emerytalna',
-      'pit-dla-emeryta', 'renta-rodzinna', 'renta-socjalna', 'dodatek-pielegnacyjny',
+      'kiedy-przejsc-na-emeryture', 'wczesniejsza-emerytura', 'swiadczenie-przedemerytalne', 'praca-na-emeryturze', '13-emerytura', 'odprawa-emerytalna',
+      'pit-dla-emeryta', 'renta-rodzinna', 'renta-socjalna', 'mama-4-plus', 'bon-senioralny', 'dodatek-pielegnacyjny',
     ],
   },
   {
@@ -95,7 +95,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o mieszkaniu: zakup krok po kroku, wkład własny, kupić czy wynajmować, ryczałt od najmu, podwyżka czynszu, sprzedaż przed 5 latami.',
     sekcja: 'kredyty',
     poradniki: [
-      'zakup-mieszkania-krok-po-kroku', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-krotkoterminowy',
+      'zakup-mieszkania-krok-po-kroku', 'zadatek-a-zaliczka', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-okazjonalny', 'najem-krotkoterminowy',
       'podwyzka-czynszu', 'sprzedaz-mieszkania-przed-5-latami', 'podatek-od-nieruchomosci', 'ulga-termomodernizacyjna',
     ],
   },
@@ -109,7 +109,7 @@ export const TEMATY: Temat[] = [
     sekcja: 'kredyty',
     poradniki: [
       'jak-zwiekszyc-zdolnosc-kredytowa', 'raty-rowne-czy-malejace', 'stala-czy-zmienna-stopa', 'skrocic-okres-czy-obnizyc-rate',
-      'nadplacac-kredyt-czy-inwestowac', 'refinansowanie-kredytu-hipotecznego', 'konsolidacja-kredytow', 'zwrot-prowizji',
+      'nadplacac-kredyt-czy-inwestowac', 'refinansowanie-kredytu-hipotecznego', 'konsolidacja-kredytow', 'raport-bik', 'upadlosc-konsumencka', 'zwrot-prowizji',
       'wakacje-kredytowe', 'raty-zero-procent', 'nie-mam-z-czego-splacac-kredytu', 'komornik-zajal-konto', 'jak-odzyskac-dlug',
     ],
   },
@@ -131,7 +131,7 @@ export const TEMATY: Temat[] = [
     meta_title: 'Spadki i darowizny - poradniki | Policzalnia',
     meta_description: 'Poradniki o spadkach: testament i wydziedziczenie, stwierdzenie nabycia spadku, odrzucenie spadku, dział mieszkania, darowizna od rodziców.',
     sekcja: 'oszczedzanie',
-    poradniki: ['stwierdzenie-nabycia-spadku', 'odrzucenie-spadku', 'dzial-spadku-mieszkanie', 'testament-i-wydziedziczenie', 'darowizna-od-rodzicow'],
+    poradniki: ['stwierdzenie-nabycia-spadku', 'odrzucenie-spadku', 'dzial-spadku-mieszkanie', 'testament-i-wydziedziczenie', 'darowizna-od-rodzicow', 'dozywocie-czy-darowizna'],
   },
   {
     slug: 'oszczedzanie',

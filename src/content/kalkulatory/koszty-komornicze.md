@@ -24,6 +24,7 @@ powiazane:
   - odsetki-zus
   - odsetki-podatkowe
 poradniki:
+  - upadlosc-konsumencka
   - zaleglosci-w-zus
   - fundusz-alimentacyjny
   - zwolnienie-z-pracy

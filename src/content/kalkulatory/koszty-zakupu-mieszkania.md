@@ -30,6 +30,7 @@ powiazane:
   - podatek-od-spadku-i-darowizny
   - kalkulator-vat
 poradniki:
+  - zadatek-a-zaliczka
   - sprzedaz-mieszkania-przed-5-latami
   - stala-czy-zmienna-stopa
   - darowizna-od-rodzicow

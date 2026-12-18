@@ -231,7 +231,7 @@ Czekaj, jeśli po zakupie zostałoby mniej niż **3 miesiące wydatków** albo r
 
 ## Jakich błędów unikać przy wkładzie?
 
-- **Zadatek z ostatnich pieniędzy.** Bez kredytu możesz go stracić – ustal w umowie, co dzieje się przy odmowie banku.
+- **Zadatek z ostatnich pieniędzy.** Bez kredytu możesz go stracić ([kiedy zadatek przepada](/poradniki/zadatek-a-zaliczka/)) – ustal w umowie, co dzieje się przy odmowie banku.
 - **Pożyczka na wkład.** Nie zostanie uznana, a obniży zdolność.
 - **Brak pieniędzy na koszty.** Bank nie sfinansuje notariusza i podatku z kredytu na cenę.
 - **Inwestycja w akcje na rok przed zakupem.** Spadek o 20% może przesunąć zakup o lata.

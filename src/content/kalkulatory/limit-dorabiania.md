@@ -29,6 +29,7 @@ powiazane:
   - waloryzacja-emerytur
   - emerytura-pomostowa
 poradniki:
+  - swiadczenie-przedemerytalne
   - praca-na-emeryturze
   - wczesniejsza-emerytura
   - renta-rodzinna

@@ -1,0 +1,122 @@
+<form id="k-roz" class="pola" autocomplete="off">
+  <fieldset class="segmenty">
+    <legend>Sprawa</legend>
+    <label><input type="radio" name="sprawa" value="rozwod" checked /><span>rozwód</span></label>
+    <label><input type="radio" name="sprawa" value="separacja" /><span>separacja z pozwu</span></label>
+    <label><input type="radio" name="sprawa" value="separacja-zgodna" /><span>separacja na zgodny wniosek</span></label>
+  </fieldset>
+  <fieldset class="segmenty" data-wina>
+    <legend>Wina rozkładu pożycia</legend>
+    <label><input type="radio" name="tryb" value="bez-winy" checked /><span>bez orzekania o winie</span></label>
+    <label><input type="radio" name="tryb" value="wina" /><span>z orzekaniem o winie</span></label>
+  </fieldset>
+  <div class="pole-para">
+    <div class="pole">
+      <label for="rz-p">Podział majątku wspólnego</label>
+      <select id="rz-p" name="podzial">
+        <option value="brak">nie dzielimy w sądzie</option>
+        <option value="w-wyroku">w wyroku rozwodowym (art. 58 § 3 KRO)</option>
+        <option value="osobno">osobny wniosek po rozwodzie</option>
+      </select>
+    </div>
+    <div class="pole" data-majatek>
+      <label for="rz-m">Wartość całego majątku wspólnego</label>
+      <div class="kwota" data-jedn="zł"><input id="rz-m" name="majatek" type="text" inputmode="decimal" value="400000" aria-describedby="rz-m-pod" /></div>
+      <small id="rz-m-pod">Mieszkanie, auto, oszczędności minus wspólne długi – potrzebne do stawki pełnomocnika.</small>
+    </div>
+  </div>
+  <label class="przelacznik" data-majatek><input type="checkbox" name="zgodny" value="1" /> Mamy zgodny projekt podziału (opłata 300 zł zamiast 1000 zł)</label>
+  <div class="pole-para" data-niezgodna>
+    <div class="pole">
+      <label for="rz-a">Alimenty na małżonka – miesięcznie</label>
+      <div class="kwota" data-jedn="zł"><input id="rz-a" name="alimenty" type="text" inputmode="decimal" value="0" aria-describedby="rz-a-pod" /></div>
+      <small id="rz-a-pod">0, jeśli nikt nie żąda. Alimentów na dzieci nie wpisuj – od nich opłaty nie ma.</small>
+    </div>
+    <div class="pole">
+      <label for="rz-med">Mediacja ze skierowania sądu</label>
+      <select id="rz-med" name="mediacja">
+        <option value="0">bez mediacji</option>
+        <option value="1">1 posiedzenie</option>
+        <option value="2">2 posiedzenia</option>
+        <option value="3">3 posiedzenia</option>
+        <option value="4">4 i więcej</option>
+      </select>
+    </div>
+  </div>
+  <div class="pole">
+    <label for="rz-pel">Twój pełnomocnik – honorarium z umowy</label>
+    <div class="kwota" data-jedn="zł"><input id="rz-pel" name="pelnomocnik" type="text" inputmode="decimal" value="0" aria-describedby="rz-pel-pod" /></div>
+    <small id="rz-pel-pod">0, jeśli prowadzisz sprawę sam. Ceny kancelarii ustala umowa – zwykle kilka tysięcy złotych.</small>
+  </div>
+  <label class="przelacznik" data-niezgodna><input type="checkbox" name="eksmisja" value="1" /> Żądanie eksmisji małżonka ze wspólnego mieszkania</label>
+  <label class="przelacznik"><input type="checkbox" name="uzasadnienie" value="1" /> Wniosek o uzasadnienie wyroku (100 zł)</label>
+  <label class="przelacznik"><input type="checkbox" name="apelacja" value="1" /> Apelacja</label>
+</form>
+<div class="paragon-cien"><div class="paragon" data-wynik aria-live="polite">
+  <dl id="rz-dl"></dl>
+  <ul class="uwagi" id="rz-uwagi" hidden></ul>
+  <div class="suma"><span>Twój koszt</span><strong id="rz-wynik" data-glowny="Twój koszt"></strong></div>
+  <div class="stopka-paragonu">policzalnia.pl · opłaty z ustawy, stawki 2026</div>
+</div></div>
+<div class="rozbicie zus-podsumowanie">
+  <p class="struktura-tytul">Kto i kiedy płaci</p>
+  <div class="tabela-przewijana"><table class="tabela-etapow"><thead><tr><th>Kiedy</th><th>Pozycja</th><th>Kwota</th><th>Kto</th></tr></thead><tbody id="rz-tab"></tbody></table></div>
+</div>
+<script>
+  import { kosztyRozwodu, type Sprawa, type Tryb, type Podzial } from '../../lib/koszty-rozwodu';
+  import { liczba, zl } from '../../lib/format';
+  import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
+
+  const form = document.getElementById('k-roz') as HTMLFormElement;
+  const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement).value;
+  const chk = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).checked;
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const przelicz = () => {
+    const sprawa = val('sprawa') as Sprawa, podzial = val('podzial') as Podzial;
+    const zgodna = sprawa === 'separacja-zgodna';
+    (form.querySelector('[data-wina]') as HTMLElement).hidden = zgodna;
+    form.querySelectorAll<HTMLElement>('[data-niezgodna]').forEach((x) => (x.hidden = zgodna));
+    form.querySelectorAll<HTMLElement>('[data-majatek]').forEach((x) => (x.hidden = podzial === 'brak'));
+    const w = kosztyRozwodu({
+      sprawa, tryb: val('tryb') as Tryb, podzial, podzialZgodny: chk('zgodny'), majatek: liczba(val('majatek')),
+      alimentyMalzonek: zgodna ? 0 : liczba(val('alimenty')), eksmisja: !zgodna && chk('eksmisja'),
+      mediacjaPosiedzen: zgodna ? 0 : +val('mediacja'), uzasadnienie: chk('uzasadnienie'), apelacja: chk('apelacja'),
+      pelnomocnik: liczba(val('pelnomocnik')),
+    });
+    const dl: [string, string][] = [['Z pozwem płacisz', zl(w.naStart)]];
+    if (w.zwrot) dl.push(['Sąd zwraca', `−${zl(w.zwrot)}`]);
+    if (w.odDrugiejStrony) dl.push(['Zwykle oddaje małżonek', `−${zl(w.odDrugiejStrony)}`]);
+    if (w.podzialWWyroku + w.podzialOsobno) dl.push(['Podział – Twoja połowa', zl((w.podzialWWyroku + w.podzialOsobno) / 2)]);
+    if (w.mediacja) dl.push(['Mediator – połowa', zl(w.mediacja / 2)]);
+    if (w.uzasadnienie) dl.push(['Uzasadnienie', zl(w.uzasadnienie)]);
+    if (w.apelacja) dl.push(['Apelacja', zl(w.apelacja)]);
+    if (w.pelnomocnik) dl.push(['Pełnomocnik', zl(w.pelnomocnik)]);
+    $('rz-dl').innerHTML = dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    ustawKwote($('rz-wynik'), w.twojKoszt);
+
+    const wiersze: [string, string, number, string][] = [];
+    wiersze.push(['z pozwem', zgodna ? 'opłata od wniosku o separację' : `opłata od pozwu o ${sprawa === 'rozwod' ? 'rozwód' : 'separację'}`, w.oplataPozew, 'Ty']);
+    if (w.podzialOsobno) wiersze.push(['z wnioskiem o podział', `opłata od wniosku${chk('zgodny') ? ' (zgodny projekt)' : ''}`, w.podzialOsobno, 'wnioskodawca, potem zwykle po połowie']);
+    if (w.mediacja) wiersze.push(['w trakcie sprawy', 'wynagrodzenie mediatora (+ do 110 zł za salę, do 50 zł korespondencja)', w.mediacja, 'zwykle po połowie']);
+    if (w.podzialWWyroku) wiersze.push(['w wyroku', `opłata za podział majątku${chk('zgodny') ? ' (zgodny projekt)' : ''}`, w.podzialWWyroku, 'wg rozstrzygnięcia, zwykle po połowie']);
+    if (w.oplataAlimenty) wiersze.push(['w wyroku', `opłata od alimentów na małżonka (12 × ${zl(w.alimentyWps / 12)})`, w.oplataAlimenty, 'małżonek zobowiązany do alimentów']);
+    if (w.oplataEksmisja) wiersze.push(['w wyroku', 'opłata od eksmisji', w.oplataEksmisja, 'wg rozstrzygnięcia sądu']);
+    if (w.zwrot) wiersze.push(['po uprawomocnieniu', 'zwrot połowy opłaty od pozwu', -w.zwrot, 'sąd oddaje Tobie']);
+    if (w.uzasadnienie) wiersze.push(['tydzień po wyroku', 'wniosek o uzasadnienie', w.uzasadnienie, 'Ty']);
+    if (w.apelacja) wiersze.push(['2 tygodnie po doręczeniu uzasadnienia', w.uzasadnienie ? 'opłata od apelacji (po zaliczeniu 100 zł za uzasadnienie)' : 'opłata od apelacji', w.apelacja, 'Ty']);
+    if (w.pelnomocnik) wiersze.push(['wg umowy', 'honorarium pełnomocnika', w.pelnomocnik, 'Ty']);
+    $('rz-tab').innerHTML = wiersze.map(([k, p, kw, kto]) => `<tr><td>${k}</td><td>${p}</td><td>${kw < 0 ? '−' + zl(-kw) : zl(kw)}</td><td>${kto}</td></tr>`).join('');
+
+    const uwagi: string[] = [];
+    if (zgodna) uwagi.push('Separację na zgodne żądanie sąd orzeka w postępowaniu nieprocesowym, gdy małżonkowie nie mają wspólnych małoletnich dzieci – opłata to 100 zł (art. 37 pkt 3 ustawy o kosztach sądowych).');
+    else if (w.tryb === 'bez-winy') uwagi.push(`Przy ${sprawa === 'rozwod' ? 'rozwodzie' : 'separacji'} na zgodny wniosek bez orzekania o winie sąd zwraca z urzędu połowę opłaty – 300 zł – po uprawomocnieniu wyroku (art. 79 ust. 1 pkt 3 lit. b). Pozostałe 300 zł sądy najczęściej dzielą po równo, więc małżonek oddaje Ci 150 zł – albo znoszą koszty wzajemnie.`);
+    else uwagi.push(`Przy orzekaniu o winie zwrotu nie ma, a koszty ponosi zwykle małżonek uznany za winnego. Jeśli wyłącznie winny okaże się małżonek, odda Ci ${zl(w.oplataPozew)} opłaty${w.pelnomocnik ? ` i co najmniej ${zl(w.stawkaMin)} kosztów zastępstwa` : ''}. Jeśli sąd uzna, że wyłączną winę ponosisz Ty, a małżonek miał pełnomocnika – zapłacisz mu co najmniej ${zl(w.przegrana)}. Przy winie obu stron sąd zwykle znosi koszty wzajemnie.`);
+    if (w.stawkaMin) uwagi.push(`Stawka minimalna pełnomocnika, którą sąd zasądza jako zwrot kosztów: ${zl(w.stawkaMin)}${w.stawkaPodzial ? ` (rozwód 720 zł + podział od wartości udziału ${zl(w.stawkaPodzial)})` : ''}. To nie cennik kancelarii – honorarium z umowy jest zwykle wyższe.`);
+    if (w.oplataAlimenty) uwagi.push(`Od alimentów na małżonka sąd pobiera w wyroku opłatę od 12 rat (${zl(w.alimentyWps)}) od tego, kto ma płacić (art. 26 ust. 2). Od alimentów na dzieci opłaty nie ma.`);
+    if (!zgodna && sprawa === 'rozwod' && !w.mediacja) uwagi.push('Mediacja ze skierowania sądu kosztuje od 17 lutego 2026 r. 300 zł za pierwsze posiedzenie i 200 zł za każde kolejne, najwyżej 900 zł (Dz.U. 2026 poz. 170). Ugoda przed mediatorem często skraca sprawę.');
+    uwagi.push('Jeśli nie stać Cię na koszty bez uszczerbku dla utrzymania siebie i rodziny, złóż wniosek o zwolnienie od kosztów sądowych i ewentualnie o pełnomocnika z urzędu.');
+    const ul = $('rz-uwagi'); ul.hidden = false; ul.innerHTML = uwagi.map((x) => `<li>${x}</li>`).join('');
+  };
+  podlaczKalkulator(form, przelicz);
+</script>

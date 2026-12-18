@@ -3350,6 +3350,718 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // obniżenie alimentów: WPS, opłata od pozwu (płaci zobowiązany) i ile zostaje w kieszeni
+  'obnizenie-alimentow': async () => {
+    const { oplataSadowa } = await import('./oplata-sadowa');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile kosztuje i ile da obniżenie alimentów?</h3>
+        <label>Obecne alimenty miesięcznie <output data-o="k"></output><input type="range" min="300" max="4000" step="50" value="${el.dataset.kwota ?? 1200}" data-i="k"></label>
+        <label>Żądasz obniżenia do <output data-o="z"></output><input type="range" min="0" max="4000" step="50" value="${el.dataset.zadane ?? 800}" data-i="z"></label>
+        <label>Ile miesięcy może trwać sprawa <output data-o="m"></output><input type="range" min="1" max="18" step="1" value="6" data-i="m"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const k = v('k'), z = Math.min(v('z'), k), m = v('m');
+        o('k').textContent = zc(k); o('z').textContent = zc(z); o('m').textContent = String(m);
+        const roznica = k - z, wps = roznica * 12;
+        const oplata = roznica > 0 ? oplataSadowa(wps).oplata : 0;
+        o('lista').innerHTML = ([
+          ['Wartość przedmiotu sporu (różnica × 12)', zc(wps)],
+          ['Opłata od pozwu (płaci powód)', zc(oplata)],
+          ['Opłata od apelacji – tyle samo', zc(oplata)],
+          [`Mniej przez ${m} mies. procesu – jeśli sąd obniży od dnia pozwu`, zc(roznica * m)],
+          ['Mniej rocznie po wyroku', zc(wps)],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = roznica > 0 ? `−${zc(roznica)} miesięcznie` : 'Żądana kwota musi być niższa od obecnej';
+        o('opis').textContent = `Opłata stała z art. 13 ustawy o kosztach sądowych (do 20 000 zł WPS), powyżej – 5% WPS. Dziecko jako pozwany nie płaci kosztów (art. 96 ust. 1 pkt 2). Wynik to rachunek, nie ocena szans – sąd obniży alimenty tylko przy istotnej i trwałej zmianie stosunków.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
+  // Rozwód krok po kroku: ścieżka (z winą/bez), alimenty na małżonka (art. 60 KRO), orientacyjny przebieg i koszt
+  'rozwod-sciezka': async () => {
+    const { kosztyRozwodu } = await import('./koszty-rozwodu');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const sel = (k: string, opcje: [string, string][]) => `<select data-s="${k}">${opcje.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
+      el.innerHTML = `<h3>Jaki rozwód w Twojej sytuacji?</h3>
+        <label>Czy oboje chcecie rozwodu?${sel('zgoda', [['tak', 'tak'], ['nie', 'nie – drugie się sprzeciwia']])}</label>
+        <label>Wina rozkładu pożycia${sel('wina', [['bez', 'bez orzekania o winie'], ['malzonek', 'wyłączna wina małżonka'], ['spor', 'spór o winę']])}</label>
+        <label>Wspólne małoletnie dzieci${sel('dzieci', [['nie', 'nie'], ['porozumienie', 'tak, mamy porozumienie rodzicielskie'], ['spor', 'tak, spór o dzieci']])}</label>
+        <label>Majątek wspólny${sel('majatek', [['nie', 'nie dzielimy teraz'], ['zgoda', 'zgodny projekt podziału'], ['spor', 'spór o majątek']])}</label>
+        <label>Czy po rozwodzie zabraknie Ci na podstawowe potrzeby?${sel('niedostatek', [['nie', 'nie'], ['tak', 'tak – będę w niedostatku']])}</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const zgoda = s('zgoda') === 'tak', wina = s('wina'), dzieci = s('dzieci'), majatek = s('majatek'), niedostatek = s('niedostatek') === 'tak';
+        const bezWiny = wina === 'bez' && zgoda;
+        const k = kosztyRozwodu({
+          sprawa: 'rozwod', tryb: bezWiny ? 'bez-winy' : 'wina',
+          podzial: majatek === 'zgoda' ? 'w-wyroku' : 'brak', podzialZgodny: majatek === 'zgoda', majatek: 0,
+          alimentyMalzonek: 0, eksmisja: false, mediacjaPosiedzen: 0, uzasadnienie: false, apelacja: false, pelnomocnik: 0,
+        });
+        const proste = bezWiny && dzieci !== 'spor' && majatek !== 'spor';
+        const przebieg = proste ? (dzieci === 'nie' ? 'zwykle jedna rozprawa' : 'zwykle 1–2 rozprawy') : 'kilka rozpraw, świadkowie, często ponad rok';
+        let alimenty = 'nie dotyczy';
+        if (niedostatek) alimenty = wina === 'malzonek' ? 'możliwe – bez limitu czasu, jeśli małżonek wyłącznie winny' : bezWiny ? 'możliwe, ale zwykle najwyżej 5 lat (art. 60 § 3)' : 'możliwe, jeśli sąd nie uzna, że to Ty ponosisz wyłączną winę';
+        else if (wina === 'malzonek') alimenty = 'możliwe przy istotnym pogorszeniu sytuacji (art. 60 § 2)';
+        o('lista').innerHTML = ([
+          ['Ścieżka', bezWiny ? 'bez orzekania o winie' : 'z orzekaniem o winie'],
+          ['Przebieg w sądzie', przebieg],
+          ['Opłaty sądowe – Twój koszt', `${zc(k.twojKoszt)}${k.podzialWWyroku ? ' (z podziałem)' : ''}`],
+          ['Dzieci', dzieci === 'nie' ? '–' : dzieci === 'porozumienie' ? 'sąd uwzględni porozumienie, jeśli służy dziecku' : 'wywiad kuratora, czasem opinia OZSS'],
+          ['Alimenty na Ciebie od małżonka', alimenty],
+          ['Mediacja', proste ? 'opcjonalna' : 'warto – ugoda w sprawie dzieci i majątku skraca proces'],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (!zgoda && wina === 'bez') {
+          o('werdykt').textContent = 'Bez zgody obojga nie ma „rozwodu bez winy”';
+          o('opis').textContent = 'Sąd zaniecha orzekania o winie tylko na zgodne żądanie małżonków (art. 57 § 2 KRO). Jeśli drugie się sprzeciwia, sąd ustali winę – albo, gdy brak zupełnego i trwałego rozkładu pożycia, oddali pozew.';
+        } else if (proste) {
+          o('werdykt').textContent = 'Najprostsza ścieżka: zgodny rozwód';
+          o('opis').textContent = `Wystarczy pozew z wnioskiem o rozwód bez orzekania o winie${dzieci === 'porozumienie' ? ' i porozumienie rodzicielskie' : ''}. Sąd przesłucha strony, a po uprawomocnieniu zwróci 300 zł opłaty.`;
+        } else {
+          o('werdykt').textContent = 'Przygotuj się na dłuższy proces';
+          o('opis').textContent = 'Spór o winę, dzieci albo majątek oznacza świadków, dokumenty i zwykle kilka rozpraw. Pełnomocnik i mediacja przy takim sporze zwykle się opłacają.';
+        }
+      };
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Mama 4 plus (rodzicielskie świadczenie uzupełniające): warunki, kwota dopełnienia, na rękę, ryzyko odmowy (src/lib/mama-4-plus.ts)
+  'mama-4-plus': async () => {
+    const { mama4plus } = await import('./mama-4-plus');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy dostaniesz Mama 4 plus i ile?</h3>
+        <label>Kto składa wniosek<select data-s="rola"><option value="matka">matka</option><option value="ojciec">ojciec</option></select></label>
+        <label data-p="oj">Matka dzieci zmarła, porzuciła je lub przestała je wychowywać<select data-s="oj"><option value="tak">tak</option><option value="nie">nie</option></select></label>
+        <label>Wiek<input type="number" min="40" max="110" step="1" value="${el.dataset.wiek ?? 62}" data-i="wiek"></label>
+        <label>Liczba urodzonych lub wychowanych dzieci<input type="number" min="0" max="20" step="1" value="4" data-i="dzieci"></label>
+        <label>Lata życia w Polsce po 16. urodzinach<input type="number" min="0" max="100" step="1" value="40" data-i="pl"></label>
+        <label>Twoja emerytura lub renta brutto (0, jeśli brak)<input type="number" min="0" step="10" value="${el.dataset.emerytura ?? 900}" data-i="em"></label>
+        <label>Inne dochody na rękę miesięcznie (praca, najem, gospodarstwo)<input type="number" min="0" step="10" value="0" data-i="inne"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rola = s('rola') as 'matka' | 'ojciec';
+        el.querySelector<HTMLElement>('[data-p="oj"]')!.style.display = rola === 'ojciec' ? '' : 'none';
+        const w = mama4plus({ rola, ojciecWarunek: s('oj') === 'tak', wiek: v('wiek'), dzieci: v('dzieci'), lataWPolsce: v('pl'), swiadczenie: v('em'), inne: v('inne') });
+        const wiersze: [string, string][] = w.warunki.map((x) => [x.nazwa, x.ok ? '✓ spełniony' : '✗ niespełniony']);
+        if (w.spelnia) {
+          wiersze.push(['Świadczenie brutto (dopełnienie)', zc(w.kwota)]);
+          wiersze.push([v('em') > 0 ? 'Emerytura + świadczenie na rękę' : 'Na rękę', zc(w.razemNetto)]);
+        }
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (!w.spelnia) {
+          o('werdykt').textContent = 'Nie spełniasz warunków ustawy';
+          o('opis').textContent = !w.warunki[w.warunki.length - 1].ok ? 'Świadczenie nie przysługuje, gdy emerytura lub renta jest co najmniej równa najniższej emeryturze (art. 3 ust. 9).' : 'Sprawdź warunki oznaczone ✗ – wszystkie muszą być spełnione jednocześnie.';
+          return;
+        }
+        o('werdykt').textContent = `ZUS może przyznać ${zc(w.kwota)} brutto`;
+        o('opis').textContent = w.ryzyko === 'wysokie'
+          ? `Uwaga: Twoje dochody (${zc(w.dochod)} na rękę) przekraczają najniższą emeryturę netto (${zc(w.progNetto)}). Świadczenie jest uznaniowe, a ZUS porównuje dochód właśnie z tą kwotą – odmowa jest prawdopodobna.`
+          : `Dochody poniżej najniższej emerytury netto (${zc(w.progNetto)}) – warunek „braku niezbędnych środków utrzymania” wygląda na spełniony. Świadczenie przysługuje od miesiąca wydania decyzji, więc nie zwlekaj z wnioskiem.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Sprzedaż na Vinted/OLX: raport DAC7 (30 sprzedaży / 2000 euro), PIT od rzeczy sprzedanych przed pół rokiem
+  // i od handlu, limit działalności nierejestrowanej (src/lib/sprzedaz-online.ts)
+  'vinted-olx': async () => {
+    const { sprzedazOnline } = await import('./sprzedaz-online');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy trafisz do raportu DAC7 i zapłacisz podatek?</h3>
+        <label>Rok sprzedaży<select data-s="rok"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+        <label>Liczba sprzedaży w roku na jednej platformie<input type="number" min="0" step="1" value="35" data-i="t"></label>
+        <label>Suma wypłat z tej platformy (po prowizjach)<input type="number" min="0" step="100" value="2400" data-i="w"></label>
+        <label>Co sprzedajesz<select data-s="rodz">
+          <option value="prywatne">własne rzeczy z domu</option>
+          <option value="handel">towar do odsprzedaży lub rękodzieło</option>
+        </select></label>
+        <label data-p="pr">Przychód z rzeczy sprzedanych przed upływem pół roku od zakupu<input type="number" min="0" step="50" value="0" data-i="pk"></label>
+        <label data-p="pr">Ile te rzeczy kosztowały przy zakupie<input type="number" min="0" step="50" value="0" data-i="kk"></label>
+        <label data-p="ha">Koszty w roku (towar, materiały, wysyłka, opakowania)<input type="number" min="0" step="100" value="0" data-i="ko"></label>
+        <label data-p="ha">Najwyższy przychód w jednym kwartale<input type="number" min="0" step="100" value="0" data-i="kw"></label>
+        <label>Twoje inne dochody w roku<select data-s="inne">
+          <option value="etat">etat, zlecenie, emerytura</option><option value="brak">brak innych dochodów</option><option value="prog32">ponad 120 000 zł rocznie</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rodzaj = s('rodz') as 'prywatne' | 'handel';
+        el.querySelectorAll<HTMLElement>('[data-p="pr"]').forEach((e) => { e.style.display = rodzaj === 'prywatne' ? '' : 'none'; });
+        el.querySelectorAll<HTMLElement>('[data-p="ha"]').forEach((e) => { e.style.display = rodzaj === 'handel' ? '' : 'none'; });
+        const rok = +s('rok') as 2026 | 2027;
+        const w = sprzedazOnline({ rok, transakcje: v('t'), wynagrodzenie: v('w'), rodzaj, przychodKrotko: v('pk'), kosztKrotko: v('kk'), koszty: v('ko'), maxKwartal: v('kw') || undefined, inne: s('inne') as 'etat' | 'brak' | 'prog32' });
+        const wiersze: [string, string][] = [
+          [`Próg 2000 euro w ${rok} r.${rok === 2027 ? ' (szacunek)' : ''}`, zc(w.progZl)],
+          ['Raport DAC7 do skarbówki', w.raport ? `tak – ${w.powodRaportu}` : 'nie'],
+          ['Dochód do opodatkowania', zc(w.dochod)],
+          ['Podatek', zc(w.podatek)],
+        ];
+        if (w.formularz) wiersze.push(['Gdzie rozliczyć', w.formularz]);
+        if (rodzaj === 'handel') wiersze.push(['Limit nierejestrowanej na kwartał', zc(w.limitKwartal)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.podatek > 0 ? `Do zapłaty ok. ${zc(w.podatek)} PIT` : (w.formularz && w.formularz !== 'PIT-36' ? 'Trzeba zarejestrować firmę' : 'Bez podatku');
+        o('opis').textContent = `${w.opis}${w.raport ? ' Raport DAC7 sam w sobie nie oznacza podatku.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Świadczenie przedemerytalne: ścieżki z art. 2 ust. 1, kwota przy dorabianiu (art. 5) – src/lib/przedemerytalne.ts
+  'przedemerytalne': async () => {
+    const { swiadczeniePrzedemerytalne, OKRES_KWOT } = await import('./przedemerytalne');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy przysługuje Ci świadczenie przedemerytalne?</h3>
+        <label>Płeć (decyduje o progach wieku i stażu)<select data-s="plec"><option value="k">kobieta</option><option value="m">mężczyzna</option></select></label>
+        <label>Dlaczego kończy się praca lub świadczenie?<select data-s="prz">
+          <option value="zwolnienie">zwolnienie z przyczyn pracodawcy</option>
+          <option value="likwidacja">likwidacja lub niewypłacalność pracodawcy</option>
+          <option value="upadlosc-firmy">upadłość mojej działalności</option>
+          <option value="renta">koniec renty z tytułu niezdolności do pracy</option>
+          <option value="opieka">koniec świadczenia pielęgnacyjnego lub zasiłku dla opiekuna</option>
+        </select></label>
+        <label>Wiek w dniu utraty pracy lub świadczenia<input type="number" min="40" max="70" step="1" value="56" data-i="wiek"></label>
+        <label>Staż: lata składkowe i nieskładkowe<input type="number" min="0" max="50" step="1" value="31" data-i="staz"></label>
+        <label data-p="m"><span data-o="etm">Miesiące pracy u ostatniego pracodawcy</span><input type="number" min="0" step="1" value="24" data-i="mies"></label>
+        <label>Planowany przychód z dorabiania miesięcznie (brutto)<input type="number" min="0" step="100" value="0" data-i="prz"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const ETYKIETY: Record<string, [string, number]> = {
+        zwolnienie: ['Miesiące pracy u ostatniego pracodawcy', 1], likwidacja: ['Miesiące pracy u ostatniego pracodawcy', 1],
+        'upadlosc-firmy': ['Lata prowadzenia działalności przed upadłością', 12], renta: ['Lata nieprzerwanego pobierania renty', 12],
+        opieka: ['Miesiące pobierania świadczenia opiekuńczego', 1],
+      };
+      let ostatnia = s('prz');
+      const licz = () => {
+        const przyczyna = s('prz');
+        const [et, mnoznik] = ETYKIETY[przyczyna];
+        o('etm').textContent = et;
+        if (przyczyna !== ostatnia) {
+          el.querySelector<HTMLInputElement>('[data-i="mies"]')!.value = mnoznik === 12 ? '5' : '24';
+          ostatnia = przyczyna;
+        }
+        const w = swiadczeniePrzedemerytalne({ plec: s('plec') as 'k' | 'm', wiek: v('wiek'), staz: v('staz'), przyczyna: przyczyna as 'zwolnienie', miesiacePracy: v('mies') * mnoznik, przychod: v('prz') });
+        const wiersze: [string, string][] = w.warunki.map((x) => [x.punkt, x.spelniony ? 'spełnione' : `brakuje: ${x.brakuje.join(', ')}`]);
+        if (w.prawo) {
+          wiersze.push(
+            ['Świadczenie brutto', w.stan === 'zawieszone' ? 'zawieszone' : zc(w.brutto)],
+            ['Na rękę', w.stan === 'zawieszone' ? '0,00 zł' : zc(w.netto)],
+            ['Wypłata do', `${w.wiekEmerytalny}. urodzin (ok. ${w.latDoEmerytury} ${w.latDoEmerytury === 1 ? 'rok' : w.latDoEmerytury < 5 && w.latDoEmerytury > 1 ? 'lata' : 'lat'})`],
+          );
+        }
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = !w.prawo ? 'Warunki niespełnione' : w.stan === 'pelne' ? `Tak – ${zc(w.brutto)} brutto` : w.stan === 'zmniejszone' ? `Tak, zmniejszone do ${zc(w.brutto)}` : 'Tak, ale przy tym przychodzie zawieszone';
+        o('opis').textContent = w.prawo
+          ? `Najpierw 180 dni zasiłku dla bezrobotnych, potem wniosek do ZUS w 30 dni. Kwoty i limity: ${OKRES_KWOT}.`
+          : 'Próg wieku i stażu trzeba spełnić w dniu utraty pracy (lub ustania renty czy świadczenia). Staż liczy się jak do emerytury.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Najem okazjonalny: notariusz, kaucja, terminy, waloryzacja kaucji (art. 6, 19a–19d u.o.p.l.) – src/lib/najem-okazjonalny.ts
+  'najem-okazjonalny': async () => {
+    const { najemOkazjonalny, zwrotKaucji, kosztyOproznienia } = await import('./najem-okazjonalny');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const data = (s: string) => s ? new Date(s + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '–';
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Ile kosztuje najem okazjonalny i jaka kaucja?</h3>
+        <label>Czynsz najmu miesięcznie (bez mediów)<input type="number" min="0" step="100" value="3000" data-i="cz"></label>
+        <label>Kaucja – ile czynszów?<select data-s="kr"><option value="0">bez kaucji</option><option value="1">1 czynsz</option><option value="2" selected>2 czynsze</option><option value="3">3 czynsze</option><option value="4">4 czynsze</option><option value="5">5 czynszów</option><option value="6">6 czynszów (maksimum)</option></select></label>
+        <label>Wizyta u notariusza w roku<select data-s="rok"><option value="2026">2026 (płaca minimalna 4806 zł)</option><option value="2027">2027 (płaca minimalna 4950 zł)</option></select></label>
+        <label>Liczba wypisów aktu<input type="number" min="0" max="6" step="1" value="2" data-i="wy"></label>
+        <label>Data rozpoczęcia najmu<input type="date" value="${dzis}" data-t="st"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="po" checked> Podpis właściciela lokalu zastępczego poświadczony u notariusza</label>
+        <label>Czynsz w dniu zwrotu kaucji (do waloryzacji)<input type="number" min="0" step="100" value="3200" data-i="cz2"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const w = najemOkazjonalny({ czynsz: v('cz'), krotnosc: +s('kr'), rok: +s('rok'), wypisy: v('wy'), stronAktu: 3, podpisWlasciciela: el.querySelector<HTMLInputElement>('[data-c="po"]')!.checked, start: el.querySelector<HTMLInputElement>('[data-t="st"]')!.value });
+        const z = zwrotKaucji(w.kaucja, v('cz'), v('cz2'));
+        const e = kosztyOproznienia();
+        const wiersze: [string, string][] = w.pozycje.map((p) => [p.nazwa, `${zc(p.brutto)} z VAT`]);
+        wiersze.push(
+          ['Kaucja (limit 6 czynszów)', `${zc(w.kaucja)} z maks. ${zc(w.kaucjaMaks)}`],
+          ['Zwrot kaucji po waloryzacji', w.kaucja > 0 ? zc(z.zwaloryzowana) : '–'],
+          ['Zgłoszenie do urzędu skarbowego', `najpóźniej ${data(w.terminUS)}`],
+          ['Umowa najdłużej do', data(w.najdluzejDo)],
+          ['Koszty eksmisji (podpis, klauzula, komornik)', `ok. ${zc(e.razem)}`],
+        );
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `U notariusza najwyżej ${zc(w.notariusz)}`;
+        o('opis').textContent = 'Taksa to górny limit – notariusz może wziąć mniej. Zwykle płaci najemca, ale strony mogą umówić się inaczej. Bez zgłoszenia do urzędu skarbowego w 14 dni umowa działa jak zwykły najem, bez szybkiej eksmisji.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Zadatek a zaliczka: kto ile dostaje, gdy umowa nie dojdzie do skutku (art. 394, 494 KC) – src/lib/zadatek.ts
+  'zadatek': async () => {
+    const { rozliczenie, procentCeny } = await import('./zadatek');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Kto ile dostanie, gdy transakcja się nie uda?</h3>
+        <label>Cena z umowy<input type="number" min="0" step="10000" value="600000" data-i="cena"></label>
+        <label>Wpłacona kwota<input type="number" min="0" step="1000" value="50000" data-i="kw"></label>
+        <label>Jak nazwano wpłatę w umowie?<select data-s="r"><option value="zadatek">zadatek</option><option value="zaliczka">zaliczka (lub brak nazwy)</option></select></label>
+        <label>Co się stało?<select data-s="sc">
+          <option value="wina-kupujacego">kupujący się wycofał</option>
+          <option value="wina-sprzedajacego">sprzedający się wycofał</option>
+          <option value="bez-winy">nikt nie zawinił lub rozwiązanie umowy</option>
+          <option value="wykonana">umowa zawarta</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rodzaj = s('r') as 'zadatek' | 'zaliczka';
+        const sc = s('sc') as 'wykonana';
+        const w = rozliczenie(rodzaj, sc, v('kw'), v('cena'));
+        const wiersze: [string, string][] = [['Wpłata to', `${procentCeny(v('kw'), v('cena')).toLocaleString('pl-PL')}% ceny`]];
+        if (sc === 'wykonana') wiersze.push(['Zaliczone na cenę', zc(w.sprzedajacyZatrzymuje)], ['Do zapłaty przy umowie', zc(w.doZaplaty)]);
+        else {
+          wiersze.push(['Kupujący odzyskuje', zc(w.kupujacyOdzyskuje)], ['Sprzedający zatrzymuje', zc(w.sprzedajacyZatrzymuje)]);
+          if (w.nadwyzka > 0) wiersze.push(['Kupujący zyskuje ponad wpłatę', zc(w.nadwyzka)]);
+          wiersze.push(['Odszkodowanie na zasadach ogólnych', w.odszkodowanie ? 'możliwe – trzeba wykazać szkodę' : rodzaj === 'zadatek' && sc !== 'bez-winy' ? 'zamiast zadatku – trzeba wykazać szkodę' : 'nie']);
+        }
+        wiersze.push(['Podstawa', w.podstawa]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = sc === 'wykonana' ? `Do dopłaty ${zc(w.doZaplaty)}`
+          : w.sprzedajacyZatrzymuje > 0 ? `Przepada ${zc(w.sprzedajacyZatrzymuje)}`
+          : w.nadwyzka > 0 ? `Kupujący dostaje ${zc(w.kupujacyOdzyskuje)}` : `Zwrot ${zc(w.kupujacyOdzyskuje)}`;
+        o('opis').textContent = w.opis + (rodzaj === 'zadatek' && sc !== 'wykonana' ? ' Umowa może przewidywać inne skutki zadatku – liczy się jej treść.' : '');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // BIK: jak długo banki widzą spłacony kredyt (art. 105a Prawa bankowego) + koszt raportów – src/lib/bik.ts
+  'bik': async () => {
+    const { widocznoscWBik, kosztRaportow } = await import('./bik');
+    return (el) => {
+      const data = (s: string) => s ? new Date(s + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '–';
+      el.innerHTML = `<h3>Jak długo kredyt będzie widoczny w BIK?</h3>
+        <label>Data spłaty kredytu<input type="date" value="2026-06-30" data-t="sp"></label>
+        <label>Najdłuższe opóźnienie w spłacie (dni)<input type="number" min="0" max="3650" step="1" value="0" data-i="op"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="pw"> Bank pisał, że przetworzy dane bez zgody</label>
+        <label class="przelacznik"><input type="checkbox" data-c="zg" checked> Zgoda na przetwarzanie danych po spłacie</label>
+        <label>Ile raportów BIK w roku?<input type="number" min="0" max="50" step="1" value="2" data-i="n"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="al"> Chcę też Alerty BIK</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const c = (k: string) => el.querySelector<HTMLInputElement>(`[data-c="${k}"]`)!.checked;
+      const licz = () => {
+        const w = widocznoscWBik({ splata: el.querySelector<HTMLInputElement>('[data-t="sp"]')!.value, opoznienie: v('op'), powiadomiono: c('pw'), zgoda: c('zg') });
+        const koszty = kosztRaportow(v('n'), c('al'));
+        const wiersze: [string, string][] = [
+          ['Banki widzą kredyt', w.tryb === 'zgoda' ? 'do odwołania zgody' : w.tryb === 'bez-zgody' ? `do ${data(w.bankiWidzaDo)}` : 'tylko do spłaty'],
+          ['Dane do celów statystycznych', `do ${data(w.statystykaDo)}`],
+          ['Podstawa', w.podstawa],
+          ...koszty.map((k, i): [string, string] => [i === 0 ? `Najtaniej: ${k.wariant}` : k.wariant, `${k.koszt} zł`]),
+        ];
+        if (v('n') <= 2) wiersze.push(['Kopia danych (bez oceny punktowej)', '0 zł, raz na 6 miesięcy']);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.tryb === 'bez-zgody' ? `Negatywny wpis do ${data(w.bankiWidzaDo)}` : w.tryb === 'zgoda' ? 'Pozytywna historia – do odwołania zgody' : 'Kredyt zniknie z widoku banków po spłacie';
+        o('opis').textContent = w.opis + ' Ceny raportów według cennika BIK od 1.07.2026.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
+  'upadlosc': async () => {
+    const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Jak mógłby wyglądać Twój plan spłaty?</h3>
+        <label>Dochód netto miesięcznie (pensja, emerytura, zlecenia)<input type="number" min="0" step="100" value="5200" data-i="doch"></label>
+        <label>Osoby na utrzymaniu (bez Ciebie)<input type="number" min="0" max="10" step="1" value="1" data-i="os"></label>
+        <label>Rozsądne koszty życia miesięcznie (czynsz, jedzenie, leki)<input type="number" min="0" step="100" value="3800" data-i="ko"></label>
+        <label>Wszystkie długi razem<input type="number" min="0" step="1000" value="150000" data-i="dl"></label>
+        <label>Majątek do sprzedaży bez mieszkania (auto, oszczędności)<input type="number" min="0" step="1000" value="0" data-i="mj"></label>
+        <label>Wartość mieszkania lub domu, w którym mieszkasz (0 – brak)<input type="number" min="0" step="10000" value="0" data-i="mi"></label>
+        <label data-p="cz">Czynsz najmu podobnego mieszkania w okolicy<input type="number" min="0" step="100" value="2200" data-i="cz"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="um"> Długi zaciągnięte celowo lub z rażącego niedbalstwa</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        el.querySelector<HTMLElement>('[data-p="cz"]')!.style.display = v('mi') > 0 ? '' : 'none';
+        const w = planSplaty({ dochod: v('doch'), osoby: v('os'), koszty: v('ko'), dlugi: v('dl'), majatek: v('mj'), mieszkanie: v('mi'), czynsz: v('cz'), umyslnie: el.querySelector<HTMLInputElement>('[data-c="um"]')!.checked });
+        const wiersze: [string, string][] = [
+          ['Zostaje na życie miesięcznie', zc(w.zostaje)],
+          ['Minimum chronione ustawą (art. 63)', zc(w.chroniony)],
+        ];
+        if (w.dlaUpadlegoZMieszkania[1] > 0) wiersze.push(['Z ceny mieszkania na wynajem (12–24 mies.)', `${zc(w.dlaUpadlegoZMieszkania[0])} – ${zc(w.dlaUpadlegoZMieszkania[1])}`]);
+        if (w.wariant === 'plan') {
+          wiersze.push(['Rata planu (szacunek)', zc(w.rata)], ['Długość planu', `${w.miesiace} mies.`], ['Koszty postępowania (min.)', zc(SYNDYK_MIN)], ['Wierzyciele dostają', `${zc(w.splacone)} (${w.procent.toLocaleString('pl-PL')}%)`]);
+        }
+        wiersze.push(['Umorzone po zakończeniu', zc(w.umorzone)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.wariant === 'plan' ? `Plan na ${w.miesiace} mies., umorzone ok. ${zc(w.umorzone)}` : 'Prawdopodobnie umorzenie bez planu spłaty';
+        o('opis').textContent = `${w.opis} To szacunek – ratę i długość planu ustala sąd.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Bon senioralny (ustawa z 11.06.2026, rozporządzenie Dz.U. 2026 poz. 1277): warunki, dochód z emerytury
+  // (z 13. emeryturą w średniej), godziny i wartość pomocy (src/lib/bon-senioralny.ts)
+  'bon-senioralny': async () => {
+    const { bonSenioralny, progEmerytury, TRZYNASTKA } = await import('./bon-senioralny');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Czy dostaniesz bon senioralny i ile godzin pomocy?</h3>
+        <label>Wiek seniora<input type="number" min="50" max="110" step="1" value="78" data-i="wiek"></label>
+        <label>Emerytura lub renta brutto miesięcznie<input type="number" min="0" step="50" value="${el.dataset.emerytura ?? 3000}" data-i="em"></label>
+        <label>Inne dochody na rękę miesięcznie (praca, najem)<input type="number" min="0" step="50" value="0" data-i="inne"></label>
+        <label>W 3 miesiącach przed wnioskiem była 13. emerytura<select data-s="tr"><option value="nie">nie</option><option value="tak">tak (kwiecień – wniosek w maju–lipcu)</option></select></label>
+        <label>Senior nie radzi sobie samodzielnie z ubieraniem, posiłkami, higieną lub poruszaniem się<select data-s="pot"><option value="tak">tak</option><option value="nie">nie</option></select></label>
+        <label>Jest ktoś z rodziny, kto może regularnie pomagać<select data-s="op"><option value="nie">nie</option><option value="tak">tak</option></select></label>
+        <label>Senior korzysta z<select data-s="wyk">
+          <option value="brak">żadnej z poniższych form</option><option value="wspierajace">świadczenia wspierającego</option>
+          <option value="pielegnacyjne">świadczenia pielęgnacyjnego / zasiłku dla opiekuna (ustalonego na seniora)</option>
+          <option value="dps">DPS, ZOL lub innej opieki całodobowej</option><option value="uslugi-program">usług opiekuńczych lub asystencji z programu rządowego</option>
+          <option value="opieka-dzienna">domu dziennego pobytu</option>
+        </select></label>
+        <label>Stawka za godzinę ustalona przez wojewodę (maks. 48 zł)<input type="number" min="20" max="48" step="1" value="48" data-i="st"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const tr = s('tr') === 'tak' ? TRZYNASTKA : 0;
+        const w = bonSenioralny({ wiek: v('wiek'), emerytura: v('em'), inne: v('inne'), dodatkowa: tr, potrzeby: s('pot') === 'tak', opiekun: s('op') === 'tak', wykluczenie: s('wyk') as never, stawka: v('st') || 48 });
+        const wiersze: [string, string][] = w.warunki.map((x) => [x.nazwa, x.ok ? '✓' : '✗']);
+        wiersze.push(['Średni dochód z 3 miesięcy', zc(w.dochod)]);
+        wiersze.push([w.zapas >= 0 ? 'Zapas do kryterium' : 'Przekroczenie kryterium', zc(Math.abs(w.zapas))]);
+        if (w.spelnia) {
+          wiersze.push(['Maksymalnie godzin pomocy miesięcznie', `${w.maksGodzin} h (ok. ${Math.round(w.maksGodzin / 4.33)} h tygodniowo)`]);
+          wiersze.push(['Wartość pomocy miesięcznie', zc(w.wartosc)]);
+        }
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (w.spelnia) {
+          o('werdykt').textContent = `Bon do ${zc(w.wartosc)} miesięcznie (${w.maksGodzin} h pomocy)`;
+          o('opis').textContent = 'To górna granica – liczbę godzin gmina ustala według potrzeb. Senior nic nie płaci. Sprawdź w OPS, czy Twoja gmina realizuje program.';
+        } else {
+          o('werdykt').textContent = 'Warunki nie są spełnione';
+          const dochodNie = !w.warunki[4].ok;
+          o('opis').textContent = dochodNie
+            ? `Przy samej emeryturze limit to ok. ${zc(Math.floor(progEmerytury(0, w.kryterium)))} brutto${tr ? `, a z 13. emeryturą w średniej – ok. ${zc(Math.floor(progEmerytury(tr, w.kryterium)))}. Złóż wniosek w miesiącu, gdy 3 poprzednie miesiące nie obejmują 13. emerytury.` : '.'}`
+            : 'Sprawdź pozycje oznaczone ✗ – wszystkie warunki muszą być spełnione jednocześnie.';
+        }
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
+  // i zachowek dla pozostałych dzieci (src/lib/dozywocie.ts)
+  'dozywocie': async () => {
+    const { porownaj } = await import('./dozywocie');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Dożywocie czy darowizna – ile zapłacisz i jaki zachowek?</h3>
+        <label>Wartość rynkowa nieruchomości<input type="number" min="0" step="10000" value="${el.dataset.wartosc ?? 500000}" data-i="w"></label>
+        <label>Kto przejmuje nieruchomość<select data-s="kto">
+          <option value="dziecko">dziecko</option><option value="wnuk">wnuk lub inna osoba z najbliższej rodziny</option>
+          <option value="ziec">zięć, synowa (I grupa)</option><option value="dalsza">siostrzeniec, bratanek (II grupa)</option><option value="obcy">osoba obca (III grupa)</option>
+        </select></label>
+        <label>Darowizna ze służebnością mieszkania dla rodzica<select data-s="sl"><option value="tak">tak</option><option value="nie">nie – sama darowizna</option></select></label>
+        <label>Liczba dzieci rodzica (łącznie z obdarowanym, jeśli to dziecko)<input type="number" min="0" max="15" step="1" value="2" data-i="dz"></label>
+        <label>Małżonek rodzica żyje<select data-s="m"><option value="nie">nie</option><option value="tak">tak</option></select></label>
+        <label data-p="lata">Ile lat rodzic może korzystać ze służebności (szacunek)<input type="number" min="0" max="40" step="1" value="10" data-i="lata"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const sl = s('sl') === 'tak';
+        el.querySelector<HTMLElement>('[data-p="lata"]')!.style.display = sl ? '' : 'none';
+        const kto = s('kto') as 'dziecko' | 'wnuk' | 'ziec' | 'dalsza' | 'obcy';
+        const w = porownaj({ wartosc: v('w'), kto, sluzebnosc: sl, dzieci: v('dz'), malzonek: s('m') === 'tak', lataSluzebnosci: v('lata') });
+        const d = w.darowizna, z = w.dozywocie;
+        const wiersze: [string, string][] = [
+          ['Darowizna: notariusz z VAT + sąd', zc(d.notariusz + d.sad)],
+          ['Darowizna: podatek od darowizny', d.podatek ? zc(d.podatek) : '0 zł – zwolnienie'],
+        ];
+        if (d.podatekDarczyncy) wiersze.push(['Darowizna: podatek rodzica od służebności', zc(d.podatekDarczyncy)]);
+        wiersze.push(['Darowizna razem', zc(d.razem)]);
+        wiersze.push(['Dożywocie: notariusz z VAT + sąd', zc(z.notariusz + z.sad)]);
+        wiersze.push(['Dożywocie: PCC 2%', zc(z.podatek)]);
+        wiersze.push(['Dożywocie razem', zc(z.razem)]);
+        if (w.uprawnieniDzieci) wiersze.push([w.uprawnieniDzieci === 1 ? 'Zachowek z darowizny dla pozostałego dziecka' : `Zachowek z darowizny dla każdego z ${w.uprawnieniDzieci} pozostałych dzieci`, zc(w.zachowekDziecka)]);
+        if (w.zachowekMalzonka) wiersze.push(['Zachowek z darowizny dla małżonka', zc(w.zachowekMalzonka)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const roznica = Math.abs(z.razem - d.razem);
+        o('werdykt').textContent = d.razem <= z.razem ? `Darowizna taniej o ${zc(roznica)}` : `Dożywocie taniej o ${zc(roznica)}`;
+        const zach = w.uprawnieniDzieci || w.zachowekMalzonka
+          ? ` Przy darowiźnie rodzina może jednak żądać zachowku (liczymy, gdy rodzic nie zostawi innego majątku)${w.limit10lat ? ' – tylko jeśli umrze w ciągu 10 lat od darowizny' : ''}. Dożywocia nie dolicza się do spadku.`
+          : '';
+        o('opis').textContent = `Maksymalna taksa, 3 wypisy, wniosek i wpisy w księdze wieczystej.${sl ? ` Służebność wyceniona na ${zc(w.wartoscSluzebnosci)} (4% × 10 lat).` : ''}${zach}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Kosiniakowe (świadczenie rodzicielskie, art. 17c ustawy o świadczeniach rodzinnych): okres, kwoty miesięczne,
+  // termin 3 miesięcy na wniosek i kwota tracona przy spóźnieniu (src/lib/swiadczenie-rodzicielskie.ts)
+  'kosiniakowe': async () => {
+    const { swiadczenieRodzicielskie } = await import('./swiadczenie-rodzicielskie');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const data = (s: string) => s.split('-').reverse().join('.');
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Ile dostaniesz kosiniakowego?</h3>
+        <label>Data porodu (planowana albo faktyczna)<input type="date" value="${el.dataset.porod ?? dzis}" data-i="porod"></label>
+        <label>Liczba dzieci z jednego porodu<select data-s="dzieci">
+          <option value="1">jedno</option><option value="2">bliźnięta</option><option value="3">trojaczki</option><option value="4">czworaczki</option><option value="5">pięcioro i więcej</option>
+        </select></label>
+        <label>Twoja sytuacja przy porodzie<select data-s="syt">
+          <option value="brak">bez chorobowego (studia, dzieło, brak pracy)</option>
+          <option value="bezrobotna">z zasiłkiem dla bezrobotnych</option>
+          <option value="chorobowe">etat lub firma z chorobowym</option>
+        </select></label>
+        <label data-p="zas">Zasiłek dla bezrobotnych na rękę (miesięcznie)<input type="number" min="0" step="10" value="0" data-i="zas"></label>
+        <label>Tygodnie wcześniaka w szpitalu (wydłużają okres)<input type="number" min="0" max="15" step="1" value="0" data-i="wyd"></label>
+        <label>Kiedy złożysz wniosek (puste = w terminie)<input type="date" value="" data-i="wniosek"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const syt = s('syt');
+        el.querySelector<HTMLElement>('[data-p="zas"]')!.style.display = syt === 'bezrobotna' ? '' : 'none';
+        const porod = i('porod').value || dzis;
+        if (syt === 'chorobowe') {
+          o('lista').innerHTML = '';
+          o('werdykt').textContent = 'Kosiniakowe Ci nie przysługuje';
+          o('opis').textContent = 'Świadczenie rodzicielskie nie przysługuje, gdy któreś z rodziców pobiera zasiłek macierzyński (art. 17c ust. 9 pkt 1). Zasiłek macierzyński jest zwykle wyższy – minimum to 1000 zł, tyle samo co kosiniakowe. Policz go w kalkulatorze urlopu macierzyńskiego.';
+          return;
+        }
+        const w = swiadczenieRodzicielskie({
+          porod, dzieci: +s('dzieci'), wydluzenie: Math.min(15, Math.max(0, +i('wyd').value || 0)),
+          wniosek: i('wniosek').value || undefined, zasilekBezrobotny: syt === 'bezrobotna' ? Math.max(0, +i('zas').value || 0) : 0,
+        });
+        const wiersze: [string, string][] = [
+          ['Okres wypłaty', `${data(w.od)} – ${data(w.do)} (${w.tygodnie} tyg.)`],
+          ['Wniosek złóż do', data(w.termin)],
+          ['Kwota za pełny miesiąc', zc(w.kwotaMiesieczna)],
+          [`Pierwszy miesiąc (${w.miesiace[0].dni} dni)`, zc(w.miesiace[0].kwota)],
+          ['Razem do wypłaty', zc(w.suma)],
+        ];
+        if (w.utracone > 0) wiersze.push(['Przepada przez spóźniony wniosek', zc(w.utracone)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = w.kwotaMiesieczna > 0 ? `Dostaniesz łącznie ${zc(w.suma)}` : 'Zasiłek dla bezrobotnych jest wyższy niż 1000 zł – dopłaty nie będzie';
+        o('opis').textContent = [
+          w.wTerminie ? `Złóż wniosek w gminie albo przez internet (emp@tia, ePUAP) do ${data(w.termin)} – wtedy świadczenie przysługuje od dnia porodu.` : `Wniosek po ${data(w.termin)} daje świadczenie dopiero od miesiąca złożenia – tracisz ${zc(w.utracone)}.`,
+          syt === 'bezrobotna' ? 'Przy zasiłku dla bezrobotnych dostajesz różnicę do 1000 zł (art. 17c ust. 6).' : '',
+          'Świadczenie jest zwolnione z PIT i nie podlega egzekucji komorniczej.',
+        ].filter(Boolean).join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Intercyza: co dostaje każde z małżonków przy wspólności, rozdzielności i rozdzielności z wyrównaniem dorobków
+  // (art. 31, 43, 51, 51³–51⁴ KRO), koszt u notariusza (§ 8 pkt 2 taksy – 400 zł + wypisy § 12 + VAT)
+  // i utracona korzyść ze wspólnego PIT (art. 6 ust. 2 PIT – wymaga wspólności przez cały rok).
+  'intercyza': async () => {
+    const [{ kosztWypisu, VAT }, { obliczWspolne }] = await Promise.all([import('./koszty-mieszkania'), import('./wspolne-rozliczenie')]);
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Wspólność czy rozdzielność – co się zmieni?</h3>
+        <label>Ile Ty odłożysz w trakcie małżeństwa (mieszkanie, oszczędności, firma)<input type="number" min="0" step="10000" value="${el.dataset.ty ?? 400000}" data-i="a"></label>
+        <label>Ile odłoży małżonek<input type="number" min="0" step="10000" value="${el.dataset.malzonek ?? 100000}" data-i="b"></label>
+        <label>Twój roczny dochód do opodatkowania<input type="number" min="0" step="1000" value="${el.dataset.dochod ?? 150000}" data-i="da"></label>
+        <label>Roczny dochód małżonka<input type="number" min="0" step="1000" value="${el.dataset.dochodm ?? 40000}" data-i="db"></label>
+        <label>Kiedy podpisujecie<select data-s="kiedy">
+          <option value="przed">przed ślubem</option>
+          <option value="po">po ślubie – bez podziału majątku</option>
+          <option value="podzial">po ślubie – razem z podziałem majątku</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const A = v('a'), B = v('b'), da = v('da'), db = v('db');
+        const kiedy = el.querySelector<HTMLSelectElement>('[data-s="kiedy"]')!.value;
+        const wspolnosc = (A + B) / 2;
+        const notariusz = (400 + 2 * kosztWypisu(4)) * (1 + VAT);
+        const pit = obliczWspolne({ rok: 2026, tryb: 'malzonkowie', a: { przychod: da }, b: { przychod: db } }).oszczednosc;
+        const wiersze: [string, string][] = [
+          ['Wspólność: przy rozwodzie każde dostaje połowę', zc(wspolnosc)],
+          ['Rozdzielność: zostaje przy Tobie to, co odłożysz', zc(A)],
+          [A >= B ? 'Z wyrównaniem dorobków: oddajesz małżonkowi' : 'Z wyrównaniem dorobków: dostajesz od małżonka', zc(Math.abs(A - B) / 2)],
+          ['Notariusz: maks. taksa 400 zł + 2 wypisy + VAT', zc(notariusz)],
+          ['Wspólny PIT, który tracicie co roku', pit > 0 ? zc(pit) : '0 zł'],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const roznica = A - wspolnosc;
+        o('werdykt').textContent = roznica > 0
+          ? `Rozdzielność zostawia przy Tobie ${zc(roznica)} więcej`
+          : roznica < 0 ? `Przy rozdzielności tracisz ${zc(-roznica)} względem wspólności` : 'Przy równych dorobkach ustrój nie zmienia podziału';
+        const opis = [
+          pit > 0 ? `Koszt rozdzielności to nie tylko ${zc(notariusz)} u notariusza – co roku tracicie też ${zc(pit)} korzyści ze wspólnego rozliczenia PIT.` : 'Przy takich dochodach wspólne rozliczenie PIT nic wam nie daje, więc rozdzielność nie kosztuje podatkowo.',
+          kiedy === 'podzial' ? 'Jeśli przy okazji dzielicie majątek wspólny, notariusz doliczy taksę od wartości dzielonego majątku – policzysz ją w kalkulatorze taksy notarialnej.' : '',
+          kiedy !== 'przed' ? 'Umowa działa od dnia podpisania: nie chroni przed długami (w tym podatkami i składkami ZUS) zaciągniętymi wcześniej.' : '',
+        ];
+        o('opis').textContent = opis.filter(Boolean).join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Podział majątku po rozwodzie: spłata (bez odliczania kredytu – SN III CZP 21/18 – i przy umownym odliczeniu), koszt sąd vs notariusz
+  'podzial-majatku': async () => {
+    const { taksaPelna, VAT, WNIOSEK_KW } = await import('./koszty-mieszkania');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile wyniesie spłata przy podziale majątku?</h3>
+        <label>Wartość rynkowa mieszkania<input type="number" min="0" step="1000" value="${el.dataset.mieszkanie ?? 600000}" data-i="m"></label>
+        <label>Kredyt do spłaty<input type="number" min="0" step="1000" value="${el.dataset.kredyt ?? 250000}" data-i="k"></label>
+        <label>Inne składniki, które zostają u Ciebie (auto, konto)<input type="number" min="0" step="1000" value="40000" data-i="a"></label>
+        <label>Inne składniki, które zostają u byłego małżonka<input type="number" min="0" step="1000" value="20000" data-i="b"></label>
+        <label>Twój nakład z majątku osobistego (np. darowizna od rodziców na wkład własny)<input type="number" min="0" step="1000" value="0" data-i="n"></label>
+        <label>Kto bierze mieszkanie<select data-s="kto">
+          <option value="ja">ja</option>
+          <option value="on">były małżonek</option>
+          <option value="sprzedaz">sprzedajemy</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const M = v('m'), K = Math.min(v('k'), M), a = v('a'), b = v('b'), N = v('n');
+        const kto = el.querySelector<HTMLSelectElement>('[data-s="kto"]')!.value;
+        const W = M + a + b;
+        const twoje = (w: number) => Math.max(0, w - N) / 2 + Math.min(N, w); // udział po zwrocie nakładu (art. 45 KRO)
+        const U = twoje(W), Unetto = twoje(W - K);
+        const masz = kto === 'ja' ? M + a : a;
+        const splata = U - masz, splataNetto = Unetto - (kto === 'ja' ? M - K + a : a);
+        const z = (x: number) => (x >= 0 ? `dostajesz ${zc(x)}` : `płacisz ${zc(-x)}`);
+        const notariusz = (taksaPelna(W, true) + WNIOSEK_KW) * (1 + VAT) + 200;
+        const wiersze: [string, string][] = [
+          ['Majątek do podziału (bez odliczania kredytu)', zc(W)],
+          ['Twój udział z rozliczeniem nakładu', zc(U)],
+        ];
+        if (kto === 'sprzedaz') {
+          wiersze.push(['Z ceny mieszkania po spłacie kredytu', zc(U - a - K / 2)]);
+        } else {
+          wiersze.push(['Spłata wg sądu – kredyt nie obniża wartości', z(splata)]);
+          wiersze.push(['Spłata, gdy umownie odliczacie kredyt', z(splataNetto)]);
+        }
+        wiersze.push(['Sąd – opłata (zgodny / sporny wniosek)', '300 / 1000 zł']);
+        wiersze.push(['Notariusz – maks. taksa + KW + VAT + wpis', zc(notariusz)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (kto === 'sprzedaz') {
+          o('werdykt').textContent = `Do Ciebie trafi ok. ${zc(Math.max(0, U - a - K / 2))}`;
+          o('opis').textContent = 'Kredyt spłaca się z ceny sprzedaży, resztę dzielicie według udziałów, z uwzględnieniem tego, co już każde ma i zwrotu nakładów. Bez wydatków na sprzedaż i ewentualnego PIT.';
+        } else {
+          o('werdykt').textContent = splata >= 0 ? `Dostajesz ${zc(splata)} spłaty` : `Płacisz ${zc(-splata)} spłaty`;
+          o('opis').textContent = `Sąd liczy wartość mieszkania bez odejmowania kredytu (uchwała 7 sędziów SN, III CZP 21/18) – ale oboje nadal odpowiadacie wobec banku, dopóki ten nie zwolni jednego z was. Jeśli osoba z mieszkaniem przejmuje kredyt, a bank zwalnia drugą, w umowie zwykle odlicza się dług – wtedy spłata wynosi ${zc(Math.abs(splataNetto))}.`;
+        }
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Alimenty na pełnoletnie dziecko: obowiązek, PIT, fundusz, ulga na dzieci, koszt pozwu o uchylenie
+  'alimenty-pelnoletnie': async () => {
+    const { oplataSadowa } = await import('./oplata-sadowa');
+    return (el) => {
+      const zc = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Co z alimentami na dorosłe dziecko?</h3>
+        <label>Wiek dziecka <output data-o="w"></output><input type="range" min="18" max="35" step="1" value="${el.dataset.wiek ?? 20}" data-i="w"></label>
+        <label>Alimenty miesięcznie <output data-o="k"></output><input type="range" min="200" max="4000" step="50" value="${el.dataset.kwota ?? 1000}" data-i="k"></label>
+        <label>Co robi dziecko<select data-s="s">
+          <option value="nauka">uczy się (szkoła, studia) i zalicza</option>
+          <option value="praca">pracuje i zarabia</option>
+          <option value="nic">nie uczy się i nie pracuje</option>
+          <option value="niepelnosprawne">niepełnosprawne, nie może pracować</option>
+        </select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const w = v('w'), k = v('k');
+        const s = el.querySelector<HTMLSelectElement>('[data-s="s"]')!.value;
+        o('w').textContent = `${w} lat`; o('k').textContent = zc(k);
+        const np = s === 'niepelnosprawne', nauka = s === 'nauka';
+        const pit = w < 25 || np ? 'zwolnione w całości' : k > 700 ? `zwolnione 700 zł, ${zc(k - 700)} do PIT-36` : 'zwolnione (z wyroku lub ugody)';
+        const fundusz = np ? 'tak, bez limitu wieku (znaczny stopień)' : nauka && w < 25 ? 'tak, do 25 lat w czasie nauki' : 'nie';
+        const ulga = np ? 'tak, przy zasiłku pielęgnacyjnym lub rencie socjalnej' : nauka && w < 25 ? 'tak, jeśli dochód dziecka ≤ 23 741,88 zł' : 'nie';
+        const wps = k * 12;
+        o('lista').innerHTML = ([
+          ['Podatek od alimentów (u dziecka)', pit],
+          ['Fundusz alimentacyjny przy bezskutecznej egzekucji', fundusz],
+          ['Ulga na dzieci w PIT rodzica', ulga],
+          ['Pozew o alimenty – opłata dla dziecka', '0 zł'],
+          ['Pozew rodzica o uchylenie – WPS (kwota × 12)', zc(wps)],
+          ['Opłata od pozwu o uchylenie', zc(oplataSadowa(wps).oplata)],
+        ] as [string, string][]).map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const werdykt: Record<string, [string, string]> = {
+          nauka: ['Obowiązek zwykle trwa', 'Dopóki dziecko uczy się z postępami i realnie zmierza do samodzielności. Powtarzanie lat, częste zmiany kierunku czy „wieczne studia” osłabiają jego pozycję.'],
+          praca: ['Obowiązek może wygasnąć lub zmaleć', 'Liczy się, czy zarobki pozwalają na samodzielne utrzymanie. Praca dorywcza przy studiach zwykle nie kończy alimentów, stały etat – często tak.'],
+          nic: ['Rodzic może żądać uchylenia', 'Gdy dorosłe dziecko nie stara się usamodzielnić, rodzic może uchylić się od alimentów (art. 133 § 3 KRO) – ale tylko przez sąd, nie przestając płacić na własną rękę.'],
+          niepelnosprawne: ['Obowiązek może trwać bez końca', 'Rodzice płacą, dopóki dziecko nie jest w stanie utrzymać się samodzielnie – przy trwałej niezdolności do pracy nawet przez całe życie, w granicach swoich możliwości.'],
+        };
+        o('werdykt').textContent = werdykt[s][0];
+        o('opis').textContent = werdykt[s][1] + ' Wynik to orientacja, nie ocena konkretnej sprawy.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // PIT-36L pole po polu: KPiR → pozycje 28–146 zeznania na podatku liniowym
   'pit-36l-pola': async () => {
     const { pit36l } = await import('./pit36l');

@@ -154,7 +154,7 @@ Notarialna umowa przedwstępna kosztuje, ale przy wysokim zadatku, długim termi
 
 Zadatek działa w obie strony (art. 394 KC): jeśli sprzedający się rozmyśli, możesz odstąpić od umowy i żądać **dwukrotności** zadatku. Gdy umowa nie dochodzi do skutku z przyczyn, za które nikt nie odpowiada, albo gdy odpowiadają za nie obie strony, zadatek wraca w pojedynczej wysokości (art. 394 § 3). Czy odmowa kredytu jest taką przyczyną, w razie sporu oceni sąd. Dlatego **warunek kredytowy** w umowie przedwstępnej to dobra praktyka.
 
-Zadatek wpłacaj przelewem z tytułem odwołującym się do umowy – bank przy kredycie potraktuje go jako część wkładu własnego.
+Zadatek wpłacaj przelewem z tytułem odwołującym się do umowy – bank przy kredycie potraktuje go jako część wkładu własnego. Wszystkie scenariusze, opłatę rezerwacyjną u dewelopera i podatki rozpisujemy w poradniku [zadatek a zaliczka](/poradniki/zadatek-a-zaliczka/).
 
 ## Jak wygląda zakup z kredytem hipotecznym?
 

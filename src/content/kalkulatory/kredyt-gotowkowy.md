@@ -32,6 +32,7 @@ powiazane:
   - leasing
   - inflacja
 poradniki:
+  - raport-bik
   - zwrot-prowizji
   - ulga-termomodernizacyjna
   - nadplacac-kredyt-czy-inwestowac
