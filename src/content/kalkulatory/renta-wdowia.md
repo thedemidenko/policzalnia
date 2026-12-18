@@ -6,12 +6,12 @@ nazwa_krotka: Renta wdowia
 meta_title: "Kalkulator renty wdowiej 2027 - 25% od stycznia | Policzalnia"
 meta_description: "Policz rentę wdowią: emerytura + 25% renty rodzinnej albo renta rodzinna + 25% emerytury. Limit 5935,47 zł, kwota na rękę i podwyżka od 1 stycznia 2027 r."
 kalkulator: renta-wdowia
-lead: Wpisz swoją emeryturę i rentę rodzinną po małżonku, a kalkulator wybierze korzystniejszy wariant renty wdowiej, uwzględni limit 3 najniższych emerytur i policzy kwotę na rękę. Pokaże też, o ile wzrośnie świadczenie od 1 stycznia 2027 r., gdy udział drugiego świadczenia wzrośnie z 15% do 25%.
+lead: Wpisz swoją emeryturę i rentę rodzinną po małżonku, a kalkulator wybierze korzystniejszy wariant renty wdowiej, uwzględni limit 3 najniższych emerytur i policzy kwotę na rękę. Pokaże też, o ile wzrosło świadczenie od 1 stycznia 2027 r., gdy udział drugiego świadczenia wzrósł z 15% do 25%.
 faq:
   - pytanie: Ile wynosi renta wdowia od 2027 roku?
     odpowiedz: Od 1 stycznia 2027 r. to 100% jednego świadczenia i 25% drugiego (wcześniej 15%). Przy emeryturze 2500 zł i rencie rodzinnej 3200 zł brutto renta wdowia wyniesie 3825 zł brutto (3200 zł + 25% z 2500 zł), czyli 3321,75 zł na rękę – o 250 zł brutto więcej niż w 2026 r.
   - pytanie: Czy trzeba składać wniosek o wyższą rentę wdowią od 2027 roku?
-    odpowiedz: Nie. Osobom, które już pobierają rentę wdowią, ZUS przeliczy świadczenie z urzędu od 1 stycznia 2027 r. Wniosek składają tylko osoby, które jeszcze nie korzystają z renty wdowiej.
+    odpowiedz: Nie. Osobom, które już pobierają rentę wdowią, ZUS przelicza świadczenie z urzędu od 1 stycznia 2027 r. Wniosek składają tylko osoby, które jeszcze nie korzystają z renty wdowiej.
   - pytanie: Jaki jest limit renty wdowiej?
     odpowiedz: Suma świadczeń w zbiegu nie może przekroczyć trzykrotności najniższej emerytury. Od 1 marca 2026 r. do 28 lutego 2027 r. to 5935,47 zł brutto. Nadwyżkę ZUS odejmuje od wypłaty. Od marca 2027 r. limit wzrośnie razem z najniższą emeryturą.
   - pytanie: Kto może dostać rentę wdowią?
@@ -54,7 +54,7 @@ Wpisz:
 - **rentę rodzinną brutto** po zmarłym małżonku – z decyzji ZUS. Jeśli jej nie znasz, wybierz „emeryturę małżonka”, a kalkulator przyjmie 85% jego świadczenia (nie mniej niż najniższa renta rodzinna),
 - **okres** – 2026 r. (15%) albo od 2027 r. (25%).
 
-Kalkulator policzy oba warianty, wybierze korzystniejszy, sprawdzi limit i pokaże kwotę na rękę. W tabeli pod wynikiem zobaczysz, o ile wzrośnie renta wdowia od stycznia 2027 r.
+Kalkulator policzy oba warianty, wybierze korzystniejszy, sprawdzi limit i pokaże kwotę na rękę. W tabeli pod wynikiem zobaczysz, o ile wzrosła renta wdowia od stycznia 2027 r.
 
 ## Ile wyniesie renta wdowia w 2027 roku?
 
@@ -109,7 +109,7 @@ Renta rodzinna nie może być niższa niż najniższa renta rodzinna – od 1 ma
 
 Wniosek składa się w ZUS – przez eZUS, w placówce albo pocztą (jeśli jedno ze świadczeń wypłaca KRUS albo biuro emerytalne służb mundurowych, można złożyć go także tam). We wniosku wskazujesz wybrany wariant. Na stronie ZUS jest też ankieta, która sprawdza, czy spełniasz warunki. Osobny wniosek (Z-12) składa się o [zasiłek pogrzebowy](/poradniki/zasilek-pogrzebowy/) – 7000 zł dla osoby, która pokryła koszty pogrzebu.
 
-Osoby, które **już pobierają rentę wdowią**, nie muszą nic robić – od 1 stycznia 2027 r. ZUS przeliczy udział drugiego świadczenia z 15% na 25% z urzędu.
+Osoby, które **już pobierają rentę wdowią**, nie muszą nic robić – od 1 stycznia 2027 r. ZUS przelicza udział drugiego świadczenia z 15% na 25% z urzędu.
 
 ## Ile wynosi renta wdowia na rękę?
 

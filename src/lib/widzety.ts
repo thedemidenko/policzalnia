@@ -3593,7 +3593,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       el.innerHTML = `<h3>Ile kosztuje najem okazjonalny i jaka kaucja?</h3>
         <label>Czynsz najmu miesięcznie (bez mediów)<input type="number" min="0" step="100" value="3000" data-i="cz"></label>
         <label>Kaucja – ile czynszów?<select data-s="kr"><option value="0">bez kaucji</option><option value="1">1 czynsz</option><option value="2" selected>2 czynsze</option><option value="3">3 czynsze</option><option value="4">4 czynsze</option><option value="5">5 czynszów</option><option value="6">6 czynszów (maksimum)</option></select></label>
-        <label>Wizyta u notariusza w roku<select data-s="rok"><option value="2026">2026 (płaca minimalna 4806 zł)</option><option value="2027">2027 (płaca minimalna 4950 zł)</option></select></label>
+        <label>Wizyta u notariusza w roku<select data-s="rok"><option value="2026">2026 (płaca minimalna 4806 zł)</option><option value="2027" selected>2027 (płaca minimalna 4950 zł)</option></select></label>
         <label>Liczba wypisów aktu<input type="number" min="0" max="6" step="1" value="2" data-i="wy"></label>
         <label>Data rozpoczęcia najmu<input type="date" value="${dzis}" data-t="st"></label>
         <label class="przelacznik"><input type="checkbox" data-c="po" checked> Podpis właściciela lokalu zastępczego poświadczony u notariusza</label>

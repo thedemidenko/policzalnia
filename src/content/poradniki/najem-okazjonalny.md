@@ -1,7 +1,7 @@
 ---
 slug: najem-okazjonalny
-title: Najem okazjonalny 2026 - ile kosztuje u notariusza, jak zgłosić do urzędu skarbowego i ile może wynosić kaucja?
-meta_title: "Najem okazjonalny 2026 - ile kosztuje, jak zgłosić? | Policzalnia"
+title: Najem okazjonalny 2027 - ile kosztuje u notariusza, jak zgłosić do urzędu skarbowego i ile może wynosić kaucja?
+meta_title: "Najem okazjonalny 2027 - ile kosztuje, jak zgłosić? | Policzalnia"
 meta_description: "Najem okazjonalny: notariusz maks. 480,60 zł netto (591,14 zł z VAT), zgłoszenie do US w 14 dni, kaucja do 6 czynszów, eksmisja krok po kroku. Kalkulator."
 lead: Najem okazjonalny to umowa najmu mieszkania, w której najemca od razu, u notariusza, zgadza się wyprowadzić na wezwanie właściciela. Dzięki temu w razie problemów właściciel nie musi prowadzić procesu o eksmisję – wystarczy żądanie na piśmie, klauzula wykonalności i komornik. W zamian ustawa stawia warunki – umowa najwyżej na 10 lat, wskazany lokal zastępczy, kaucja do 6 czynszów i zgłoszenie do urzędu skarbowego w 14 dni. Taksa za akt notarialny to w 2026 r. najwyżej 480,60 zł netto (591,14 zł z VAT), a w 2027 r. 495 zł netto. Wyjaśniamy koszty, dokumenty, terminy, zasady kaucji i eksmisji, a w kalkulatorze policzysz własny przypadek.
 sekcja: kredyty
@@ -51,7 +51,7 @@ draft: false
 
 ```liczby
 6 czynszów | maksymalna kaucja
-591,14 zł | najwyższa taksa z VAT w 2026 r.
+608,85 zł | najwyższa taksa z VAT w 2027 r. (2026: 591,14 zł)
 14 dni | na zgłoszenie do urzędu skarbowego
 10 lat | najdłuższa umowa
 ```
@@ -107,7 +107,7 @@ zrodlo: art. 19a ust. 7 u.o.p.l.; płaca minimalna od 1 stycznia (2023–2024 od
 2027 | 495
 ```
 
-Limit rośnie razem z płacą minimalną. W 2027 r. płaca minimalna wynosi 4950 zł, więc taksa wzrośnie o 14,40 zł netto. Kto planuje podpisać akt na przełomie roku, zapłaci według stawki z dnia wizyty u notariusza.
+Limit rośnie razem z płacą minimalną. W 2027 r. płaca minimalna wynosi 4950 zł, więc taksa wzrosła o 14,40 zł netto. O stawce decyduje dzień wizyty u notariusza.
 
 Kto płaci? Przepisy tego nie mówią. W praktyce zwykle najemca, bo to jego oświadczenie, ale to kwestia umowy. Wypisy i ewentualne poświadczenie podpisu na zgodzie właściciela lokalu zastępczego to dodatkowe kilkadziesiąt złotych.
 
@@ -201,11 +201,11 @@ nazwa: najem-okazjonalny
 
 Przykłady przy dwóch wypisach i poświadczonym podpisie właściciela lokalu zastępczego:
 
-| Czynsz | Kaucja | Notariusz (2026, maks.) | Razem na start z 1. czynszem |
+| Czynsz | Kaucja | Notariusz (2027, maks.) | Razem na start z 1. czynszem |
 | --- | --- | --- | --- |
-| 2000 zł | 1 czynsz – 2000 zł | 753,50 zł | 4753,50 zł |
-| 3000 zł | 2 czynsze – 6000 zł | 753,50 zł | 9753,50 zł |
-| 4000 zł | 2 czynsze – 8000 zł | 753,50 zł | 12 753,50 zł |
+| 2000 zł | 1 czynsz – 2000 zł | 771,21 zł | 4771,21 zł |
+| 3000 zł | 2 czynsze – 6000 zł | 771,21 zł | 9771,21 zł |
+| 4000 zł | 2 czynsze – 8000 zł | 771,21 zł | 12 771,21 zł |
 
 ## Jak wygląda eksmisja przy najmie okazjonalnym?
 

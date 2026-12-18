@@ -1,7 +1,7 @@
 ---
 slug: raport-bik
-title: Raport BIK 2026 - ile kosztuje, jak pobrać za darmo, co zawiera i jak długo dane zostają w BIK?
-meta_title: "Raport BIK 2026 - ile kosztuje i jak go pobrać? | Policzalnia"
+title: Raport BIK 2027 - ile kosztuje, jak pobrać za darmo, co zawiera i jak długo dane zostają w BIK?
+meta_title: "Raport BIK 2027 - ile kosztuje i jak go pobrać? | Policzalnia"
 meta_description: "Raport BIK: 59 zł jednorazowo, pakiet 139 zł/rok, bezpłatna kopia danych raz na 6 miesięcy. Ocena punktowa 1–100, jak długo dane zostają w BIK. Kalkulator."
 lead: Raport BIK pokazuje Twoją historię kredytową tak, jak widzą ją banki – wszystkie kredyty, karty, limity, raty i opóźnienia, a do tego ocenę punktową od 1 do 100. Według cennika BIK od 1 lipca 2026 r. pojedynczy raport kosztuje 59 zł, a pakiet z 6 raportami i alertami 139 zł na rok. Za darmo raz na 6 miesięcy można dostać kopię danych – bez oceny punktowej i zwykle dopiero po kilku tygodniach. Wyjaśniamy, co zawiera raport, jak go czytać, kiedy dane znikają z BIK, czym BIK różni się od BIG i KRD oraz jak chronić się przed wyłudzeniem kredytu. W kalkulatorze sprawdzisz, jak długo banki będą widzieć Twój kredyt i który wariant raportów jest najtańszy.
 sekcja: kredyty
@@ -16,7 +16,7 @@ czytaj_tez: [jak-zwiekszyc-zdolnosc-kredytowa, konsolidacja-kredytow, raty-zero-
 okladka: ../../assets/poradniki/raport-bik/okladka.jpg
 zdjecia: Freepik
 faq:
-  - pytanie: Ile kosztuje raport BIK w 2026 r.?
+  - pytanie: Ile kosztuje raport BIK w 2027 r.?
     odpowiedz: Według cennika BIK obowiązującego od 1 lipca 2026 r. pojedynczy raport kosztuje 59 zł, dwa raporty do wykorzystania w 3 miesiące 89 zł, Pakiet BIK (6 raportów, alerty, stały podgląd oceny) 139 zł za rok, a Pakiet BIK Max z raportami bez limitu 239 zł za rok. BIK okresowo prowadzi promocje, więc na stronie można trafić na niższe ceny.
   - pytanie: Jak pobrać raport BIK za darmo?
     odpowiedz: Za darmo BIK udostępnia kopię danych – raz na 6 miesięcy. Wniosek można wysłać pocztą (z imieniem, nazwiskiem, adresem, PESEL i numerem dowodu), e-mailem z kwalifikowanym podpisem elektronicznym albo przez formularz w portalu BIK po zalogowaniu. BIK ma na odpowiedź miesiąc. Kopia nie zawiera oceny punktowej ani analizy.
@@ -74,7 +74,7 @@ Raport BIK to zestawienie tych danych o Tobie. Według BIK obejmuje:
 
 Raport płatny jest interaktywny i można go pobrać jako PDF. Zostaje na koncie przez 2 lata.
 
-## Ile kosztuje raport BIK w 2026 r.?
+## Ile kosztuje raport BIK w 2027 r.?
 
 | Produkt (cennik BIK od 1.07.2026) | Cena | Co obejmuje |
 | --- | --- | --- |

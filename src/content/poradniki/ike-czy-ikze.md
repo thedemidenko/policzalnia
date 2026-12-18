@@ -1,6 +1,6 @@
 ---
 slug: ike-czy-ikze
-title: IKE czy IKZE – co wybrać w 2026 i 2027 roku?
+title: IKE czy IKZE – co wybrać w 2027 roku?
 meta_title: "IKE czy IKZE 2027 - co się bardziej opłaca | Policzalnia"
 meta_description: "IKE czy IKZE? Porównanie na liczbach – limity 2026 i 2027, ulga w PIT, podatek przy wypłacie, ryczałt i JDG, OKI od 2027 r. Z kalkulatorem."
 lead: IKZE daje ulgę w podatku od razu, IKE – brak podatku przy wypłacie. Liczymy, przy jakiej stawce podatku wygrywa które konto, co zmienia ryczałt, wiek i nowe OKI od 2027 roku – i dlaczego najczęściej warto mieć oba.
@@ -16,7 +16,7 @@ okladka: ../../assets/poradniki/ike-czy-ikze/okladka.jpg
 zdjecia: Freepik
 faq:
   - pytanie: Czy można mieć jednocześnie IKE i IKZE?
-    odpowiedz: Tak. Można mieć jedno IKE i jedno IKZE – w tej samej albo w różnych instytucjach – i wpłacać na oba do ich osobnych limitów. W 2026 r. to łącznie 39 564 zł rocznie (45 216 zł przy IKZE dla przedsiębiorcy).
+    odpowiedz: Tak. Można mieć jedno IKE i jedno IKZE – w tej samej albo w różnych instytucjach – i wpłacać na oba do ich osobnych limitów. W 2027 r. to łącznie 42 138,60 zł rocznie (48 158,40 zł przy IKZE dla przedsiębiorcy).
   - pytanie: Czy IKE i IKZE są bezpieczne?
     odpowiedz: Bezpieczeństwo zależy od tego, w co inwestujesz. Pieniądze na IKE i IKZE w banku są objęte gwarancją BFG do równowartości 100 000 euro, obligacje skarbowe gwarantuje Skarb Państwa, a jednostki funduszy i papiery na rachunku maklerskim są oddzielone od majątku instytucji. Konto nie chroni natomiast przed spadkiem wartości akcji czy funduszy.
   - pytanie: Czy IKE i IKZE podlegają dziedziczeniu?
