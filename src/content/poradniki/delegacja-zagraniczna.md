@@ -11,7 +11,7 @@ w_skrocie:
   - "Zaliczkę wypłaca się w walucie. Rozliczenie składa się w ciągu <b>14 dni</b> od powrotu."
   - "W UE warto mieć zaświadczenie A1 z ZUS. Bez zgody nie można wysłać w delegację osoby w ciąży ani rodzica dziecka do 8 lat."
 kalkulatory: [dieta-zagraniczna, delegacja, nadgodziny]
-czytaj_tez: [samochod-w-firmie, koszt-pracownika, placa-minimalna]
+czytaj_tez: [rozliczenie-podatku-z-niemiec, samochod-w-firmie, koszt-pracownika, placa-minimalna]
 okladka: ../../assets/poradniki/delegacja-zagraniczna/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -217,7 +217,7 @@ Praca na miejscu ponad normę dobową to **nadgodziny** – z dodatkiem 50% albo
 
 ## Czy dieta z delegacji zagranicznej jest opodatkowana?
 
-Diety i inne należności z podróży służbowej pracownika są **zwolnione z PIT** do wysokości określonej w rozporządzeniu (art. 21 ust. 1 pkt 16 ustawy o PIT) i do tej wysokości nie są oskładkowane. Jeśli pracodawca płaci więcej – np. własną, wyższą dietę – nadwyżka jest przychodem pracownika.
+Diety i inne należności z podróży służbowej pracownika są **zwolnione z PIT** do wysokości określonej w rozporządzeniu (art. 21 ust. 1 pkt 16 ustawy o PIT) i do tej wysokości nie są oskładkowane. Jeśli pracodawca płaci więcej – np. własną, wyższą dietę – nadwyżka jest przychodem pracownika. Inaczej jest przy pracy u niemieckiego pracodawcy: tam podatek pobiera się w Niemczech, a część wraca po [rozliczeniu podatku z Niemiec](/poradniki/rozliczenie-podatku-z-niemiec/).
 
 Firma prywatna nie musi stosować stawek z rozporządzenia. Może ustalić własne zasady w regulaminie wynagradzania albo w umowie, ale **dieta za dobę nie może być niższa niż dieta krajowa**, czyli 45 zł (art. 77⁵ Kodeksu pracy). Jeśli firma nie ma własnych zasad, obowiązuje rozporządzenie.
 

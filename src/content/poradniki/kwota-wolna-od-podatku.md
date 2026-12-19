@@ -12,7 +12,7 @@ w_skrocie:
   - "Kwota wolna działa tylko na <b>skali podatkowej</b>. Nie ma jej na podatku liniowym, ryczałcie, w PIT-38 i PIT-39. Niewykorzystana część przepada."
   - "Podwyżki do 60 000 zł <b>nie ma</b> – dwa projekty poselskie utknęły w Sejmie na pierwszym czytaniu. Realnie kwota wolna traci na wartości: w 2022 r. była to 83% rocznej płacy minimalnej, w 2027 r. – 50,5%."
 kalkulatory: [kalkulator-wynagrodzen, wspolne-rozliczenie, kalkulator-zwrotu-podatku, umowa-zlecenie]
-czytaj_tez: [pit-2, drugi-prog-podatkowy, wspolne-rozliczenie-z-malzonkiem]
+czytaj_tez: [pit-2, drugi-prog-podatkowy, wspolne-rozliczenie-z-malzonkiem, rozliczenie-podatku-z-niemiec]
 okladka: ../../assets/poradniki/kwota-wolna-od-podatku/okladka.jpg
 zdjecia: Freepik
 faq:

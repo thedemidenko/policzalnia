@@ -76,7 +76,7 @@ Zasada: dochody **na skali** (12% i 32%) rozlicza się razem w jednym zeznaniu �
 - **PIT-37** – gdy wszystkie dochody na skali pochodzą od **płatników**: pracodawcy, zleceniodawcy, ZUS. Jak go wypełnić, opisujemy w poradniku [PIT-37 pole po polu](/poradniki/pit-37/).
 - **PIT-36** – gdy obok tego masz **firmę na skali**, dochody **z zagranicy**, [działalność nierejestrowaną](/poradniki/dzialalnosc-nierejestrowana/) albo inne przychody bez płatnika – wtedy etat też wpisujesz do PIT-36 (zamiast PIT-37).
 - **[PIT-36L](/poradniki/pit-36l/), [PIT-28](/poradniki/pit-28/), PIT-38, PIT-39** – składa się **dodatkowo**, osobno od PIT-37 lub PIT-36.
-- **Załącznik PIT/O** – gdy odliczasz ulgi (na dzieci, internet, IKZE, darowizny…), PIT/ZG – przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/).
+- **Załącznik PIT/O** – gdy odliczasz ulgi (na dzieci, internet, IKZE, darowizny…), PIT/ZG – przy [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/). Zeznanie w Niemczech to osobna sprawa – opisujemy ją w poradniku [rozliczenie podatku z Niemiec](/poradniki/rozliczenie-podatku-z-niemiec/).
 
 Wygranych w Lotto, zakładach i konkursach z Unii Europejskiej nie wpisuje się do żadnego zeznania – 10% podatku pobiera organizator. Ile wyniesie, sprawdzisz w [kalkulatorze podatku od wygranej](/oszczedzanie/podatek-od-wygranej/). Nie wpisuje się też 800 plus, zasiłków rodzinnych, stypendiów i innych świadczeń zwolnionych – listę z limitami znajdziesz w poradniku [co jest zwolnione z PIT](/poradniki/co-jest-zwolnione-z-pit/).
 

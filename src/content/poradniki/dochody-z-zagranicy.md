@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Ulga abolicyjna</b> zmniejsza podatek najwyżej o <b>1360 zł</b>. Limit nie dotyczy pracy poza terytorium lądowym państw."
   - "Formularz to <b>PIT-36 z PIT/ZG</b> – osobny załącznik dla każdego państwa, do 30 kwietnia 2027 r."
 kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, dieta-zagraniczna]
-czytaj_tez: [ulga-na-powrot, doplata-podatku, pit-36]
+czytaj_tez: [rozliczenie-podatku-z-niemiec, ulga-na-powrot, doplata-podatku, pit-36]
 okladka: ../../assets/poradniki/dochody-z-zagranicy/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -187,7 +187,7 @@ Opóźnienie oznacza odsetki – pokaże je [kalkulator odsetek podatkowych](/fi
 - **PIT/O** – ulga abolicyjna i inne odliczenia.
 - **PIT-36L lub PIT-28** – gdy zagraniczny dochód pochodzi z firmy na liniowym albo ryczałcie. Ulga abolicyjna działa również tam.
 
-Do zeznania nie dołącza się zaświadczeń, ale trzeba je przechowywać: roczną informację od pracodawcy (np. niemiecką Lohnsteuerbescheinigung, holenderskie jaaropgaaf, brytyjski P60), decyzję podatkową i potwierdzenia wypłat. Usługa Twój e-PIT zwykle nie ma tych kwot, więc dodaje się je ręcznie. Ogólne zasady wysyłki są w poradniku [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/), a budowę formularza opisuje tekst o [PIT-36](/poradniki/pit-36/).
+Do zeznania nie dołącza się zaświadczeń, ale trzeba je przechowywać: roczną informację od pracodawcy (np. niemiecką Lohnsteuerbescheinigung, holenderskie jaaropgaaf, brytyjski P60), decyzję podatkową i potwierdzenia wypłat. Usługa Twój e-PIT zwykle nie ma tych kwot, więc dodaje się je ręcznie. Ogólne zasady wysyłki są w poradniku [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/), a budowę formularza opisuje tekst o [PIT-36](/poradniki/pit-36/). Jak odzyskać nadpłacony podatek po drugiej stronie granicy, opisujemy w poradniku [rozliczenie podatku z Niemiec](/poradniki/rozliczenie-podatku-z-niemiec/).
 
 ![Osoba w kasku i kamizelce na placu budowy](../../assets/poradniki/dochody-z-zagranicy/budowa.jpg)
 

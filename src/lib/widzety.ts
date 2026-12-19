@@ -3755,6 +3755,64 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Zwrot podatku z Niemiec za 2026 r.: taryfa §32a EStG, Werbungskosten, Splitting z małżonkiem w Polsce (src/lib/podatek-niemcy.ts)
+  'zwrot-niemcy': async () => {
+    const { zwrotNiemcy } = await import('./podatek-niemcy');
+    return (el) => {
+      const eur = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 0, maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+      el.innerHTML = `<h3>Ile może wrócić z Niemiec za 2026 rok?</h3>
+        <label>Stan cywilny<select data-s="st"><option value="s">samotnie</option><option value="m">w małżeństwie (małżonek w PL)</option></select></label>
+        <label data-p="kl">Klasa podatkowa w Niemczech<select data-s="kl"><option value="I">I</option><option value="III">III</option></select></label>
+        <label>Zarobki brutto w Niemczech w 2026 r. (€)<input type="number" min="0" step="500" value="36000" data-i="b"></label>
+        <label>Miesiące pracy w Niemczech<input type="number" min="1" max="12" step="1" value="12" data-i="m"></label>
+        <label>Pobrany podatek z Lohnsteuerbescheinigung (€, 0 – oszacuj)<input type="number" min="0" step="50" value="0" data-i="p"></label>
+        <label>Twój dochód poza Niemcami w 2026 r., np. w Polsce (€)<input type="number" min="0" step="500" value="0" data-i="pl"></label>
+        <label data-p="kl">Dochód małżonka w 2026 r. (€)<input type="number" min="0" step="500" value="0" data-i="plm"></label>
+        <label>Dojazd do pracy w Niemczech (km w jedną stronę)<input type="number" min="0" step="1" value="10" data-i="km"></label>
+        <label>Dni pracy w roku<input type="number" min="0" max="366" step="1" value="220" data-i="dn"></label>
+        <label>Odległość z pracy do domu w Polsce (km, 0 – brak)<input type="number" min="0" step="10" value="0" data-i="kd"></label>
+        <label data-p="dom">Przejazdy do domu w roku (najwyżej 1 tygodniowo)<input type="number" min="0" max="53" step="1" value="40" data-i="pd"></label>
+        <label data-p="dom">Nocleg w Niemczech miesięcznie (€)<input type="number" min="0" step="50" value="400" data-i="no"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="bd"> Nie mam dzieci (wyższa składka pielęgnacyjna)</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const m = s('st') === 'm', dom = v('kd') > 0, mies = Math.min(12, Math.max(1, v('m') || 12));
+        el.querySelectorAll<HTMLElement>('[data-p="kl"]').forEach((x) => (x.style.display = m ? '' : 'none'));
+        el.querySelectorAll<HTMLElement>('[data-p="dom"]').forEach((x) => (x.style.display = dom ? '' : 'none'));
+        const r = zwrotNiemcy({
+          brutto: v('b'), miesiace: mies, malzenstwo: m, klasa: m ? (s('kl') as 'I' | 'III') : 'I', pobrany: v('p'), dochodPl: v('pl'), dochodPlMalzonka: v('plm'),
+          kmDojazd: v('km'), dniPracy: v('dn'), kmDom: dom ? v('kd') : 0, przejazdyDom: v('pd'), noclegMies: dom ? v('no') : 0, miesiaceNoclegu: mies,
+          bezDzieci: el.querySelector<HTMLInputElement>('[data-c="bd"]')!.checked,
+        });
+        const w: [string, string][] = [
+          ['Koszty pracy (min. 1230 €)', eur(r.koszty.przyjete)],
+          ...(r.koszty.dom ? [['w tym przejazdy do domu', eur(r.koszty.dom)] as [string, string]] : []),
+          ...(r.koszty.nocleg ? [['w tym nocleg', eur(r.koszty.nocleg)] as [string, string]] : []),
+          ['Składki do odliczenia (szacunek)', eur(r.skladki)],
+          ['Dochód do opodatkowania', eur(r.zve)],
+          [r.splitting ? 'Podatek należny (Splitting)' : 'Podatek należny', eur(r.nalezny)],
+          [v('p') ? 'Pobrany podatek' : 'Pobrany podatek (szacunek)', eur(r.pobrany)],
+        ];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = r.zwrot >= 1 ? `Zwrot ok. ${eur(r.zwrot)}` : r.zwrot <= -1 ? `Dopłata ok. ${eur(-r.zwrot)}` : 'Ani zwrotu, ani dopłaty';
+        const uw: string[] = [];
+        if (m && !r.warunek) uw.push(`Dochody spoza Niemiec przekraczają ${eur(r.limit)} i 10% całości – bez wspólnego rozliczenia, podatek jak dla osoby samotnej.`);
+        else if (m) uw.push(`Wspólne rozliczenie wymaga zaświadczenia polskiego urzędu skarbowego o dochodach (Bescheinigung EU/EWR).`);
+        else if (!r.warunek) uw.push(`Dochód spoza Niemiec przekracza ${eur(r.limit)} i 10% całości – rozliczysz się jako nierezydent, wynik zwykle podobny.`);
+        if (v('pl') || (m && v('plm'))) uw.push('Dochody spoza Niemiec nie są tam opodatkowane, ale podnoszą stawkę od niemieckiej pensji.');
+        if (dom) uw.push('Przejazdy do domu i nocleg wolno odliczyć przy podwójnym gospodarstwie domowym: własne mieszkanie w Polsce i udział w jego kosztach.');
+        uw.push('Bez podatku kościelnego. Składki według średnich stawek 2026, wynik to szacunek – ostateczną kwotę ustala Finanzamt.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');
