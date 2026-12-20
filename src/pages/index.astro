@@ -49,6 +49,10 @@ const IKONY: Record<string, string> = {
   walizka: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V4h6v3M9 11v4M15 11v4M7 21h.01M17 21h.01"/>',
   zarowka: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
   metka: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  dokument: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+  globus: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  budynek: '<path d="M4 21V5l8-2v18M12 8h8v13M3 21h18M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
+  rozstaje: '<path d="M12 21v-6M12 15 6 7M12 15l6-8M3.5 8.5 6 7l.5 3M20.5 8.5 18 7l-.5 3"/>',
 };
 const ikona = (n: string) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKONY[n] ?? ''}</svg>`;
 
@@ -139,7 +143,7 @@ const schema = {
   </section>
 
   <section class="gl-sekcja" aria-labelledby="h-sytuacje">
-    <div class="gl-naglowek"><h2 id="h-sytuacje">Co się u Ciebie dzieje?</h2><p>Wybierz sytuację – podsuniemy kalkulatory i poradniki po kolei.</p></div>
+    <div class="gl-naglowek"><h2 id="h-sytuacje">Co się u Ciebie dzieje?</h2><p>Wybierz sytuację – podsuniemy kalkulatory i poradniki po kolei. <span class="gl-przesun">{SYTUACJE.length} sytuacji – przesuń w bok →</span></p></div>
     <ul class="gl-sytuacje">
       {SYTUACJE.map((s) => (
         <li data-sekcja={s.sekcja}>
@@ -165,8 +169,8 @@ const schema = {
           <section class="gk-dzial" data-sekcja={d.data.slug}>
             <h3><a href={`/${d.data.slug}/`}>{d.data.title}</a> <small>{lista.length}</small></h3>
             <p>{d.data.lead}</p>
-            <ul data-zwin={lista.length > 10 ? '' : undefined}>{lista.map(({ e, n }) => <li><a href={`/${e.data.sekcja}/${e.data.slug}/`}>{n}</a></li>)}</ul>
-            {lista.length > 10 && <button type="button" class="gk-wiecej" aria-expanded="false">Pokaż wszystkie ({lista.length})</button>}
+            <ul data-zwin={lista.length > 6 ? '' : undefined}>{lista.map(({ e, n }) => <li><a href={`/${e.data.sekcja}/${e.data.slug}/`}>{n}</a></li>)}</ul>
+            {lista.length > 6 && <button type="button" class:list={['gk-wiecej', lista.length <= 10 && 'gk-tylko-mob']} aria-expanded="false">Pokaż wszystkie ({lista.length})</button>}
           </section>
         );
       })}

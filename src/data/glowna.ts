@@ -45,6 +45,12 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
     { t: 'Urlop czy ekwiwalent', h: '/poradniki/urlop-czy-ekwiwalent/', typ: 'poradnik' },
     { t: 'Wzór wypowiedzenia', h: '/wzory/wypowiedzenie-umowy-o-prace/', typ: 'wzor' },
   ] },
+  { tytul: 'Rozliczam PIT', opis: 'Zwrot, ulgi, wspólne rozliczenie – do 30 kwietnia.', ikona: 'dokument', sekcja: 'praca', linki: [
+    { t: 'Kalkulator zwrotu podatku', h: '/praca/kalkulator-zwrotu-podatku/' },
+    { t: 'Jak rozliczyć PIT', h: '/poradniki/jak-rozliczyc-pit/', typ: 'poradnik' },
+    { t: 'Ulgi podatkowe', h: '/poradniki/ulgi-podatkowe/', typ: 'poradnik' },
+    { t: 'Wspólne rozliczenie', h: '/firma/wspolne-rozliczenie/' },
+  ] },
   { tytul: 'Przechodzę na B2B', opis: 'Faktura, ZUS, podatek – i czy to się opłaca.', ikona: 'laptop', sekcja: 'firma', linki: [
     { t: 'B2B czy umowa o pracę', h: '/firma/kalkulator-b2b/' },
     { t: 'Ryczałt czy liniowy', h: '/poradniki/ryczalt-czy-liniowy/', typ: 'poradnik' },
@@ -57,11 +63,23 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
     { t: 'Koszty zakupu mieszkania', h: '/kredyty/koszty-zakupu-mieszkania/' },
     { t: 'Zakup krok po kroku', h: '/poradniki/zakup-mieszkania-krok-po-kroku/', typ: 'poradnik' },
   ] },
+  { tytul: 'Wynajmuję mieszkanie', opis: 'Umowa, kaucja, podatek od najmu, czynsz.', ikona: 'budynek', sekcja: 'kredyty', linki: [
+    { t: 'Podatek od najmu', h: '/firma/podatek-od-najmu/' },
+    { t: 'Najem okazjonalny', h: '/poradniki/najem-okazjonalny/', typ: 'poradnik' },
+    { t: 'Waloryzacja czynszu', h: '/kredyty/waloryzacja-czynszu/' },
+    { t: 'Zadatek a zaliczka', h: '/poradniki/zadatek-a-zaliczka/', typ: 'poradnik' },
+  ] },
   { tytul: 'Będzie dziecko', opis: 'Macierzyński, 800 plus, ulgi i zasiłki.', ikona: 'wozek', sekcja: 'praca', linki: [
     { t: 'Urlop macierzyński i rodzicielski', h: '/praca/urlop-macierzynski/' },
     { t: '800 plus', h: '/poradniki/800-plus/', typ: 'poradnik' },
     { t: 'Becikowe', h: '/poradniki/becikowe/', typ: 'poradnik' },
     { t: 'Ulga na dzieci', h: '/poradniki/ulga-na-dzieci/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Rozwodzę się', opis: 'Koszty sprawy, alimenty, podział majątku.', ikona: 'rozstaje', sekcja: 'praca', linki: [
+    { t: 'Koszty rozwodu', h: '/praca/koszty-rozwodu/' },
+    { t: 'Rozwód krok po kroku', h: '/poradniki/rozwod-krok-po-kroku/', typ: 'poradnik' },
+    { t: 'Kalkulator alimentów', h: '/praca/kalkulator-alimentow/' },
+    { t: 'Podział majątku', h: '/poradniki/podzial-majatku-po-rozwodzie/', typ: 'poradnik' },
   ] },
   { tytul: 'Tracę pracę', opis: 'Odprawa, zasiłek, urząd pracy – po kolei.', ikona: 'drzwi', sekcja: 'praca', linki: [
     { t: 'Zasiłek dla bezrobotnych', h: '/praca/zasilek-dla-bezrobotnych/' },
@@ -99,6 +117,12 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
     { t: 'Kilometrówka', h: '/praca/kilometrowka/' },
     { t: 'Delegacja zagraniczna', h: '/poradniki/delegacja-zagraniczna/', typ: 'poradnik' },
   ] },
+  { tytul: 'Pracuję za granicą', opis: 'Zwrot podatku, Kindergeld i PIT w Polsce.', ikona: 'globus', sekcja: 'praca', linki: [
+    { t: 'Podatek z Niemiec', h: '/poradniki/rozliczenie-podatku-z-niemiec/', typ: 'poradnik' },
+    { t: 'Kindergeld a 800 plus', h: '/poradniki/kindergeld/', typ: 'poradnik' },
+    { t: 'Dochody z zagranicy w PIT', h: '/poradniki/dochody-z-zagranicy/', typ: 'poradnik' },
+    { t: 'Kursy walut NBP', h: '/firma/kursy-walut-nbp/' },
+  ] },
   { tytul: 'Liczę domowe rachunki', opis: 'Prąd, paliwo, ocieplenie domu i inflacja.', ikona: 'zarowka', sekcja: 'oszczedzanie', linki: [
     { t: 'Rachunek za prąd', h: '/oszczedzanie/rachunek-za-prad/' },
     { t: 'Koszt paliwa', h: '/oszczedzanie/koszt-paliwa/' },
@@ -129,6 +153,8 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'PIT-11 – co z nim zrobić', h: '/poradniki/pit-11/', typ: 'poradnik' },
     { t: 'Jak rozliczyć PIT', h: '/poradniki/jak-rozliczyc-pit/', typ: 'poradnik' },
     { t: 'Rozliczenie zdrowotnej', h: '/firma/skladka-zdrowotna/' },
+    { t: 'Kwota wolna od podatku', h: '/poradniki/kwota-wolna-od-podatku/', typ: 'poradnik' },
+    { t: 'Zwrot podatku z Niemiec', h: '/poradniki/rozliczenie-podatku-z-niemiec/', typ: 'poradnik' },
   ] },
   3: { tytul: 'Marzec – waloryzacja i PIT-y', linki: [
     { t: 'Waloryzacja emerytur', h: '/praca/waloryzacja-emerytur/' },
