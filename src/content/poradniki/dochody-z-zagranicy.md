@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Ulga abolicyjna</b> zmniejsza podatek najwyżej o <b>1360 zł</b>. Limit nie dotyczy pracy poza terytorium lądowym państw."
   - "Formularz to <b>PIT-36 z PIT/ZG</b> – osobny załącznik dla każdego państwa, do 30 kwietnia 2027 r."
 kalkulatory: [kalkulator-zwrotu-podatku, wspolne-rozliczenie, dieta-zagraniczna]
-czytaj_tez: [rozliczenie-podatku-z-niemiec, ulga-na-powrot, doplata-podatku, pit-36]
+czytaj_tez: [rozliczenie-podatku-z-niemiec, kindergeld, ulga-na-powrot, doplata-podatku, pit-36]
 okladka: ../../assets/poradniki/dochody-z-zagranicy/okladka.jpg
 zdjecia: Freepik
 faq:

@@ -3813,6 +3813,75 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
+  'kindergeld-800': async () => {
+    const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');
+    return (el) => {
+      const zl = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const eur = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+      el.innerHTML = `<h3>Kindergeld czy 800 plus – ile dostanie Twoja rodzina?</h3>
+        <label>Sytuacja rodziny (dzieci mieszkają w Polsce)<select data-s="sy">
+          <option value="de-praca-pl-dom">praca w DE, drugi rodzic nie pracuje</option>
+          <option value="de-praca-pl-praca">jedno pracuje w DE, drugie w PL</option>
+          <option value="samotny-de">samotny rodzic w PL, praca w DE</option>
+          <option value="bez-pracy">nikt nie pracuje ani nie ma renty</option></select></label>
+        <label>Rok<select data-s="rk"><option value="2026">2026 – 259 €</option><option value="2027">2027 – 267 € (projekt)</option></select></label>
+        <label>Dzieci do 18 lat<input type="number" min="0" max="12" step="1" value="2" data-i="dm"></label>
+        <label>Dzieci 18–24 lata w nauce<input type="number" min="0" max="12" step="1" value="0" data-i="ds"></label>
+        <label>Inne polskie świadczenia na dziecko, np. zasiłek rodzinny (zł/mies.)<input type="number" min="0" step="10" value="0" data-i="in"></label>
+        <label>Kurs euro (zł)<input type="number" min="1" step="0.01" value="4.45" data-i="ku"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rok = +s('rk') as 2026 | 2027;
+        const r = kindergeld800({ sytuacja: s('sy') as never, rok, dzieciMlodsze: v('dm'), dzieciStarsze: v('ds'), inneZl: v('in'), kurs: v('ku') || 4.45 });
+        const w: [string, string][] = [
+          ['Pierwszeństwo', r.pierwszenstwo === 'DE' ? 'Niemcy – pełne Kindergeld' : 'Polska – pełne 800 plus'],
+          ['Z Niemiec miesięcznie', r.deEur ? `${eur(r.deEur)} (ok. ${zl(Math.round(r.deEur * (v('ku') || 4.45)))})` : '0 €'],
+          ['Z Polski miesięcznie', zl(r.plZl)],
+        ];
+        if (v('dm')) w.push(['Na dziecko do 18 lat', `${eur(r.mlodsze.de)} + ${zl(r.mlodsze.pl)}`]);
+        if (v('ds')) w.push(['Na dziecko 18–24 lata', `${eur(r.starsze.de)} + ${zl(r.starsze.pl)}`]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Razem ok. ${zl(Math.round(r.razemZl))} miesięcznie`;
+        const uw: string[] = [];
+        if (s('sy') === 'bez-pracy') uw.push('Gdy nikt nie pracuje, właściwa jest Polska (kraj zamieszkania dziecka), a Niemcy nie dopłacają różnicy.');
+        else if (r.pierwszenstwo === 'DE') uw.push('Niemcy płacą pełne Kindergeld, a Polska tylko różnicę, jeśli polskie świadczenia są wyższe – przy 800 zł zwykle nie są.');
+        else uw.push('Polska płaci pełne 800 plus, a Familienkasse dopłaca różnicę do Kindergeld.');
+        if (v('ds') && s('sy') !== 'bez-pracy') uw.push('800 plus kończy się w miesiącu 18. urodzin, Kindergeld przy nauce trwa do 25 lat.');
+        if (!KINDERGELD_PEWNY[rok]) uw.push('267 € to projekt rządu – do uchwalenia obowiązuje 259 €.');
+        uw.push('Szacunek – kurs przy dopłacie ustala instytucja według kursu EBC.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Kindergeld: terminy wypłat 2027 wg końcówki numeru (Familienkasse)
+  'kindergeld-terminy': async () => {
+    const { terminy2027 } = await import('./kindergeld');
+    return (el) => {
+      el.innerHTML = `<h3>Kiedy wpłynie Kindergeld w 2027 roku?</h3>
+        <label>Ostatnia cyfra numeru Kindergeld<select data-s="k">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => `<option value="${x}">${x}</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const d = terminy2027(+el.querySelector<HTMLSelectElement>('[data-s="k"]')!.value);
+        o('lista').innerHTML = d.map((x) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${x.toLocaleDateString('pl-PL', { month: 'long' })}</span><b>${x.toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'numeric' })}</b></div>`).join('');
+        const dzis = new Date();
+        const nast = d.find((x) => x >= new Date(dzis.getFullYear(), dzis.getMonth(), dzis.getDate()));
+        o('werdykt').textContent = nast ? `Najbliższa wypłata: ${nast.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}` : 'Terminy na 2028 r. Familienkasse poda pod koniec 2027 r.';
+        o('opis').textContent = 'Daty przelewów Familienkasse. W weekendy i święta wpływ może się przesunąć – Familienkasse nie gwarantuje wypłaty w konkretnym dniu.';
+      };
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

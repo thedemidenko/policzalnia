@@ -12,7 +12,7 @@ w_skrocie:
   - "Wspólne rozliczenie z małżonkiem z Polski wymaga, żeby dochody spoza Niemiec nie przekraczały <b>18 522 €</b> (za 2026 r.) albo 10% dochodów pary, oraz zaświadczenia polskiego urzędu skarbowego."
   - "W Polsce pensja z Niemiec jest zwolniona, ale przy innych dochodach w Polsce trzeba złożyć <b>PIT-36 z PIT/ZG</b> do 30 kwietnia 2027 r."
 kalkulatory: [kalkulator-zwrotu-podatku, kursy-walut-nbp, wspolne-rozliczenie, dieta-zagraniczna]
-czytaj_tez: [dochody-z-zagranicy, delegacja-zagraniczna, kwota-wolna-od-podatku]
+czytaj_tez: [dochody-z-zagranicy, kindergeld, delegacja-zagraniczna, kwota-wolna-od-podatku]
 okladka: ../../assets/poradniki/rozliczenie-podatku-z-niemiec/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -116,7 +116,7 @@ Mogą, na wniosek. Osoba bez miejsca zamieszkania w Niemczech, która tam pracuj
 
 Kwota 9261 € to trzy czwarte niemieckiej kwoty wolnej (12 348 €). Polska należy do drugiej grupy państw, dla której kwoty obniża się do ¾ – potwierdza to pismo Federalnego Ministerstwa Finansów z 2 grudnia 2025 r. o podziale państw na grupy od 2025 r.
 
-Najważniejsza korzyść dotyczy małżeństw. Obywatel UE traktowany jak rezydent może rozliczyć się razem z małżonkiem mieszkającym w Polsce (§ 1a EStG) – wtedy limit się podwaja do **18 522 €** dochodów spoza Niemiec dla obojga, a podatek liczy się metodą Splittingu: od połowy wspólnego dochodu, razy dwa.
+Najważniejsza korzyść dotyczy małżeństw. Obywatel UE traktowany jak rezydent może rozliczyć się razem z małżonkiem mieszkającym w Polsce (§ 1a EStG) – wtedy limit się podwaja do **18 522 €** dochodów spoza Niemiec dla obojga, a podatek liczy się metodą Splittingu: od połowy wspólnego dochodu, razy dwa. Na dzieci mieszkające w Polsce przysługuje osobno niemiecki zasiłek – zasady i zbieg z 800 plus opisujemy w poradniku [Kindergeld](/poradniki/kindergeld/).
 
 | Sytuacja (2026 r.) | Limit dochodów spoza Niemiec | Co to daje |
 | --- | --- | --- |

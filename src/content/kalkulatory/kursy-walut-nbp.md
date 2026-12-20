@@ -31,6 +31,7 @@ powiazane:
 poradniki:
   - pit-38
   - dochody-z-zagranicy
+  - kindergeld
   - ksef-2027
   - vinted-olx-podatek
 zrodla:

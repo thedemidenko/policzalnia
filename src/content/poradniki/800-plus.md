@@ -12,7 +12,7 @@ w_skrocie:
   - "Na noworodka wniosek złożony w ciągu <b>3 miesięcy od urodzenia</b> daje świadczenie od miesiąca urodzenia."
   - "800 plus jest <b>wolne od podatku</b>. Cudzoziemcy spoza UE muszą być aktywni zawodowo w Polsce, a dzieci – chodzić do polskiej szkoły."
 kalkulatory: [kalkulator-alimentow, kalkulator-zwrotu-podatku, urlop-macierzynski, wspolne-rozliczenie]
-czytaj_tez: [kosiniakowe, ulga-na-dzieci, urlop-wychowawczy, urlop-ojcowski]
+czytaj_tez: [kosiniakowe, kindergeld, ulga-na-dzieci, urlop-wychowawczy, urlop-ojcowski]
 okladka: ../../assets/poradniki/800-plus/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -95,7 +95,7 @@ Do wniosku dołącza się dokumenty tylko w szczególnych sytuacjach, np.:
 
 - **orzeczenie o rozwodzie lub separacji**, orzeczenie sądu o opiece naprzemiennej,
 - dokumenty z postępowania o **przysposobienie** albo ustanowienie opiekuna,
-- dokumenty dotyczące **pracy za granicą** rodzica (wtedy świadczenie może być koordynowane z innym państwem UE).
+- dokumenty dotyczące **pracy za granicą** rodzica (wtedy świadczenie może być koordynowane z innym państwem UE). Ile wtedy płaci Polska, a ile Niemcy, pokazujemy w poradniku [Kindergeld a 800 plus](/poradniki/kindergeld/).
 
 ZUS przelewa świadczenie co miesiąc na wskazany rachunek. Informacje o przyznaniu i wypłatach są w eZUS.
 
