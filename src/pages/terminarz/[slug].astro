@@ -24,6 +24,8 @@ const porW = await getCollection('poradniki', (e) => !e.data.draft);
 const por = d.poradniki.map((s) => porW.find((e) => e.data.slug === s)).filter((e) => !!e);
 const inne = (await getCollection('terminarz', (t) => !t.data.draft && t.data.slug !== d.slug)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const zmiana = d.updated.toISOString().slice(0, 10);
+/** strona wypłat ma własne narzędzie i tabele zamiast listy terminów podatkowych */
+const wyplaty = d.slug === 'wyplaty-swiadczen';
 const plik = `/terminarz/${d.slug}.ics`;
 ---
 <Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} sprawdzone={d.updated} sidebar>
@@ -31,12 +33,12 @@ const plik = `/terminarz/${d.slug}.ics`;
   <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/terminarz/">Terminarz</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
   <h1>{d.title}</h1>
   <p class="wsk-odpowiedz" set:html={d.odpowiedz} />
-  <div class="ter-najblizszy" data-najblizszy hidden></div>
-  <p class="ter-akcje"><a class="przycisk glowny" href={plik} download>Dodaj do kalendarza (.ics)</a><a class="przycisk" href={`webcal://policzalnia.pl${plik}`}>Subskrybuj</a></p>
+  {wyplaty && <div class="widzet" id="kalendarz" data-widzet="terminy-wyplat" data-naglowek={d.naglowek_listy}><noscript>Ten element działa z włączonym JavaScriptem. Wszystkie daty są w tabelach poniżej.</noscript></div>}
+  {!wyplaty && <div class="ter-najblizszy" data-najblizszy hidden></div>}
+  {!wyplaty && <p class="ter-akcje"><a class="przycisk glowny" href={plik} download>Dodaj do kalendarza (.ics)</a><a class="przycisk" href={`webcal://policzalnia.pl${plik}`}>Subskrybuj</a></p>}
   {spis.length > 2 && <details class="spis-tresci"><summary>Spis treści</summary><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
   <article class="tresc">
-    <h2 id="kalendarz">{d.naglowek_listy}</h2>
-    <ListaTerminow lista={wybor(d.slug)} />
+    {!wyplaty && <><h2 id="kalendarz">{d.naglowek_listy}</h2><ListaTerminow lista={wybor(d.slug)} /></>}
     <Content />
   </article>
   <Reklama slot="przed-faq" />
@@ -52,5 +54,15 @@ const plik = `/terminarz/${d.slug}.ics`;
 </Base>
 <script>
   import { uruchomTerminarz } from '../../lib/terminarz-klient';
+  import { WIDZETY } from '../../lib/widzety';
   uruchomTerminarz();
+  document.querySelectorAll<HTMLElement>('[data-widzet]').forEach(async (el, n) => {
+    const w = WIDZETY[el.dataset.widzet ?? ''];
+    if (!w) return;
+    (await w())(el);
+    el.querySelectorAll('label').forEach((l, i) => {
+      const pole = l.querySelector<HTMLInputElement | HTMLSelectElement>('input, select');
+      if (pole && !pole.id) { pole.id = `wz${n}-${i}`; l.htmlFor = pole.id; }
+    });
+  });
 </script>

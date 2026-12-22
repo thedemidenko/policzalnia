@@ -44,7 +44,7 @@ zrodla:
   - nazwa: GazetaPrawna.pl – Waloryzacja emerytur 2027 po danych GUS z 13 listopada
     url: https://www.gazetaprawna.pl/praca/emerytury-i-renty/artykuly/11344442,ile-moga-wzrosnac-emerytury-po-marcowej-waloryzacji-w-2027-roku.html
 autor: redakcja
-updated: 2026-11-29
+updated: 2026-12-22
 draft: false
 ---
 
@@ -59,6 +59,8 @@ Wpisz emeryturę lub rentę **brutto** z decyzji ZUS i wybierz wariant wskaźnik
 Ostateczny wskaźnik waloryzacji rząd ogłosi w **lutym 2027 r.** – wtedy zaktualizujemy kalkulator.
 
 ## Ile wzrosną emerytury od 1 marca 2027 roku?
+
+Pierwsze podwyższone przelewy przyjdą 1, 5, 10, 15, 19 i 25 marca 2027 r., zależnie od Twojego [terminu wypłaty z ZUS](/terminarz/wyplaty-swiadczen/).
 
 Emerytury i renty waloryzuje się co roku 1 marca – mnoży się je przez wskaźnik waloryzacji, który zależy od [inflacji](/wskazniki/inflacja/) dla gospodarstw emerytów i od realnego wzrostu wynagrodzeń w poprzednim roku (co najmniej 20% tego wzrostu). Warianty na 2027 r.:
 

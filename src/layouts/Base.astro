@@ -92,6 +92,7 @@ import { TEMATY, urlTematu } from '../data/tematy';
               <ul>
                 <li><a href="/wskazniki/">Wskaźniki i stawki</a></li>
                 <li><a href="/terminarz/">Terminarz 2027</a></li>
+                <li><a href="/terminarz/wyplaty-swiadczen/">Terminy wypłat ZUS</a></li>
                 <li><a href="/wzory/">Wzory pism</a></li>
               </ul>
             </div>
@@ -123,7 +124,7 @@ import { TEMATY, urlTematu } from '../data/tematy';
         <ul>{TEMATY.map((x) => <li><a href={urlTematu(x)} aria-current={Astro.url.pathname === urlTematu(x) ? 'page' : undefined}>{x.nazwa}</a></li>)}</ul>
       </section>
       <nav class="szuflada-reszta" aria-label="Narzędzia">
-        <a href="/wskazniki/">Wskaźniki</a><a href="/terminarz/">Terminarz 2027</a><a href="/wzory/">Wzory pism</a>
+        <a href="/wskazniki/">Wskaźniki</a><a href="/terminarz/">Terminarz 2027</a><a href="/terminarz/wyplaty-swiadczen/">Terminy wypłat ZUS</a><a href="/wzory/">Wzory pism</a>
       </nav>
       <nav class="szuflada-info" aria-label="Informacje">{strony.filter((x) => ['o-nas', 'metodologia', 'kontakt', 'wspolpraca'].includes(x.data.slug)).map((x) => <a href={`/${x.data.slug}/`}>{x.data.title}</a>)}</nav>
     </dialog>

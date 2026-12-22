@@ -144,7 +144,7 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'Zmiany od 1 stycznia 2027', h: '/poradniki/zmiany-od-1-stycznia-2027/', typ: 'poradnik' },
     { t: 'Płaca minimalna 2027', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
     { t: 'Ryczałt czy liniowy – wybór do 20 lutego', h: '/poradniki/ryczalt-czy-liniowy/', typ: 'poradnik' },
-    { t: 'Terminarz 2027', h: '/terminarz/', typ: 'terminarz' },
+    { t: 'Terminy wypłat ZUS i 800 plus', h: '/terminarz/wyplaty-swiadczen/', typ: 'terminarz' },
     { t: 'Rachunek za prąd w 2027', h: '/oszczedzanie/rachunek-za-prad/' },
     { t: 'Wymiar czasu pracy 2027', h: '/praca/dni-robocze/' },
   ] },
@@ -217,7 +217,7 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'IP Box za 2020 – tylko do 31.12', h: '/poradniki/ip-box-korekta-wstecz/', typ: 'poradnik' },
     { t: 'Płaca minimalna 2027', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
     { t: 'Praca w święta', h: '/poradniki/praca-w-swieta/', typ: 'poradnik' },
-    { t: 'Zwrot prezentu', h: '/poradniki/zwrot-prezentu/', typ: 'poradnik' },
+    { t: 'Terminy wypłat ZUS i 800 plus', h: '/terminarz/wyplaty-swiadczen/', typ: 'terminarz' },
   ] },
 };
 

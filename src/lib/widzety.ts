@@ -4083,6 +4083,48 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
       licz();
     };
   },
+  // Terminy wypłat z ZUS: najbliższy przelew, wszystkie daty roku i plik .ics (src/lib/wyplaty.ts)
+  'terminy-wyplat': async () => {
+    const [{ SWIADCZENIA, ROK_WYPLAT, najblizsza, rokWyplat }, { ics }] = await Promise.all([import('./wyplaty'), import('./terminy-ics')]);
+    type R = keyof typeof SWIADCZENIA;
+    return (el) => {
+      const start = (el.dataset.rodzaj as R) in SWIADCZENIA ? (el.dataset.rodzaj as R) : 'emerytura';
+      const t0 = new Date(), dzis = `${t0.getFullYear()}-${String(t0.getMonth() + 1).padStart(2, '0')}-${String(t0.getDate()).padStart(2, '0')}`;
+      const data = (iso: string, o: Intl.DateTimeFormatOptions = {}) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', timeZone: 'UTC', ...o });
+      el.innerHTML = `<h3>${el.dataset.naglowek ?? 'Kiedy dostaniesz najbliższy przelew?'}</h3>
+        <label>Świadczenie<select data-i="s">${(Object.keys(SWIADCZENIA) as R[]).map((k) => `<option value="${k}"${k === start ? ' selected' : ''}>${SWIADCZENIA[k].nazwa}</option>`).join('')}</select></label>
+        <label data-o="ld">Twój stały dzień wypłaty<select data-i="d"></select></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>
+        <details class="wz-daty"><summary>Wszystkie przelewy w ${ROK_WYPLAT} r.</summary><ol data-o="lista"></ol></details>
+        <p class="ter-akcje"><button class="przycisk glowny" type="button" data-o="ics">Dodaj daty do kalendarza</button></p>`;
+      const i = (k: string) => el.querySelector<HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const dniWyboru = () => {
+        const dni = SWIADCZENIA[i('s').value as R].dni;
+        i('d').innerHTML = dni.map((d) => `<option value="${d}">${d ? `${d}. dzień miesiąca` : 'ostatni dzień roboczy'}</option>`).join('');
+        o('ld').hidden = dni.length < 2;
+      };
+      const licz = () => {
+        const d = +i('d').value, w = najblizsza(d, dzis), ile = Math.round((Date.parse(w.przelew) - Date.parse(dzis)) / 864e5);
+        o('werdykt').textContent = `${data(w.przelew, { weekday: 'long' })} – ${ile === 0 ? 'dziś' : ile === 1 ? 'jutro' : `za ${ile} dni`}`;
+        o('opis').textContent = w.wczesniej ? `Wcześniej niż zwykle: ${data(w.termin)} to ${w.powod}. ZUS wypłaca wtedy pieniądze w ostatni dzień roboczy przed terminem.` : 'Najpóźniej w tym dniu pieniądze powinny być na koncie. Bank może je zaksięgować dzień wcześniej.';
+        o('lista').innerHTML = rokWyplat(d).map((x) => `<li${x.przelew < dzis ? ' class="minal"' : ''}><b>${data(x.przelew, x.przelew.startsWith(String(ROK_WYPLAT)) ? {} : { year: 'numeric' })}</b> <span>${data(x.przelew, { weekday: 'long', day: undefined, month: undefined })}${x.wczesniej ? ` – wcześniej, ${data(x.termin)} to ${x.powod}` : ''}</span></li>`).join('');
+      };
+      i('s').addEventListener('change', () => { dniWyboru(); licz(); });
+      i('d').addEventListener('change', licz);
+      o('ics').addEventListener('click', () => {
+        const s = i('s').value as R, d = +i('d').value, n = SWIADCZENIA[s].krotko;
+        const lista = rokWyplat(d).filter((x) => x.przelew >= dzis).map((x) => ({ id: `wyplata-${s}-${d}-${x.termin}`, data: x.przelew, tytul: `${n} – przelew z ZUS`, opis: x.wczesniej ? `Wcześniej, bo ${data(x.termin)} to ${x.powod}.` : 'Stały termin wypłaty.', href: '/terminarz/wyplaty-swiadczen/' }));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics(`${n} – terminy wypłat`, lista)], { type: 'text/calendar' }));
+        a.download = 'terminy-wyplat-zus.ics';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      });
+      dniWyboru();
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

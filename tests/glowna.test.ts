@@ -10,6 +10,7 @@ const adresy = new Set<string>(['/terminarz/', '/wzory/', '/poradniki/', '/wskaz
 fm('kalkulatory').filter((k) => !k.draft).forEach((k) => adresy.add(`/${k.sekcja}/${k.slug}/`));
 fm('poradniki').filter((k) => !k.draft).forEach((k) => adresy.add(`/poradniki/${k.slug}/`));
 fm('wzory').forEach((k) => adresy.add(`/wzory/${k.slug}/`));
+fm('terminarz').filter((k) => !k.draft).forEach((k) => adresy.add(`/terminarz/${k.slug}/`));
 
 describe('linki strony głównej', () => {
   const wszystkie = [

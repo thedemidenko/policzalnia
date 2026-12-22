@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/MP/2026/220/ogl
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-22
 draft: false
 ---
 
@@ -175,6 +175,8 @@ Przy odwołaniu do sądu termin 3 miesięcy na wniosek do ZUS liczy się od dnia
 Od odmowy ZUS (np. z powodu pobytu w DPS) przysługuje odwołanie do sądu ubezpieczeń społecznych (art. 30 ustawy o świadczeniu wspierającym). Sąd w tej sprawie nie zmieni jednak liczby punktów – o punktach decyduje wyłącznie postępowanie przed WZON.
 
 ## Jak długo wypłacane jest świadczenie i co z kolejną decyzją?
+
+ZUS przelewa pieniądze co miesiąc, w stałym dniu przypisanym do osoby. Gdy to dzień wolny, przelew przychodzi wcześniej – daty na cały rok są na stronie [terminy wypłat ZUS 2027](/terminarz/wyplaty-swiadczen/).
 
 Decyzja o poziomie potrzeby wsparcia obowiązuje przez okres ważności orzeczenia o niepełnosprawności, ale **nie dłużej niż 7 lat** (art. 6b5 ustawy o rehabilitacji). ZUS przyznaje świadczenie do końca miesiąca, w którym decyzja traci ważność (art. 26 ust. 5).
 
