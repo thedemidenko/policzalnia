@@ -141,7 +141,7 @@ export const TEMATY: Temat[] = [
     meta_title: 'Oszczędzanie i inwestycje - poradniki | Policzalnia',
     meta_description: 'Poradniki o oszczędzaniu: obligacje czy lokata, IKE czy IKZE, rezygnacja z PPK, PIT-38 z akcji i ETF, abonament RTV, zwrot prezentu.',
     sekcja: 'oszczedzanie',
-    poradniki: ['obligacje-czy-lokata', 'ike-czy-ikze', 'rezygnacja-z-ppk-czy-warto', 'pit-38', 'abonament-rtv', 'zwrot-prezentu'],
+    poradniki: ['konto-oki', 'obligacje-czy-lokata', 'ike-czy-ikze', 'rezygnacja-z-ppk-czy-warto', 'pit-38', 'abonament-rtv', 'zwrot-prezentu'],
   },
 ];
 

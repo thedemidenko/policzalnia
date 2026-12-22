@@ -4036,6 +4036,53 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
       licz();
     };
   },
+  // Konto OKI: porównanie ze zwykłym kontem i podatkiem Belki (Dz.U. 2026 poz. 1098 – src/lib/oki.ts)
+  'konto-oki': async () => {
+    const { porownajOki, podstawaOki } = await import('./oki');
+    return (el) => {
+      const z = (n: number) => Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>OKI czy zwykłe konto?</h3>
+        <label>Lokaty, konto oszczędnościowe, obligacje oszczędnościowe (zł)<input type="number" min="0" step="1000" value="25000" data-i="o"></label>
+        <label>Polskie akcje, obligacje z giełdy, fundusze z 70% polskich aktywów (zł)<input type="number" min="0" step="1000" value="50000" data-i="p"></label>
+        <label>Globalne ETF-y, zagraniczne akcje, waluty (zł)<input type="number" min="0" step="1000" value="25000" data-i="z"></label>
+        <label>Oprocentowanie oszczędności (% rocznie)<input type="number" min="0" max="20" step="0.1" value="4" data-i="so"></label>
+        <label>Zakładany zysk z inwestycji (% rocznie, może być ujemny)<input type="number" min="-50" max="30" step="0.5" value="7" data-i="si"></label>
+        <label>Na ile lat <output data-o="lt"></output><input type="range" min="1" max="30" step="1" value="10" data-i="l"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0;
+      const licz = () => {
+        const kw = { oszczednosci: Math.max(0, v('o')), polskie: Math.max(0, v('p')), zagraniczne: Math.max(0, v('z')) };
+        const lata = Math.max(1, v('l')), si = Math.max(-90, v('si')), so = Math.max(0, v('so'));
+        const r = porownajOki({ ...kw, stopaO: so, stopaP: si, stopaZ: si, lata, stopaNbp: 3.75 });
+        o('lt').textContent = `${lata} ${lata === 1 ? 'rok' : [2, 3, 4].includes(lata % 10) && ![12, 13, 14].includes(lata % 100) ? 'lata' : 'lat'}`;
+        const roz = (g: { oki: number; zwykle: number }) => {
+          const d = Math.round(g.oki - g.zwykle);
+          return d === 0 ? 'bez różnicy' : d > 0 ? `OKI +${z(d)}` : `zwykłe +${z(-d)}`;
+        };
+        const w: [string, string][] = [];
+        if (kw.oszczednosci) w.push(['Oszczędności – co daje więcej', roz(r.oszczednosci)]);
+        if (kw.polskie) w.push(['Polskie inwestycje – co daje więcej', roz(r.polskie)]);
+        if (kw.zagraniczne) w.push(['Globalne inwestycje – co daje więcej', roz(r.zagraniczne)]);
+        w.push(['Podatek OKI za pierwszy rok', z(r.podatekRok1)], ['Podatek OKI przez cały okres', z(r.podatekOki)], ['Podatek Belki przez cały okres', z(r.podatekBelki)]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const d = Math.round(r.okiRazem - r.zwykleRazem);
+        const suma = kw.oszczednosci + kw.polskie + kw.zagraniczne;
+        o('werdykt').textContent = !suma ? 'Wpisz kwotę' : d === 0 ? 'Wychodzi tak samo' : d > 0 ? `Na OKI zostanie o ${z(d)} więcej` : `Na zwykłym koncie zostanie o ${z(-d)} więcej`;
+        const uw: string[] = [];
+        const b = podstawaOki(kw);
+        if (b.oszczednosci > 0 && so < 4.47) uw.push('Oszczędności ponad 25 000 zł przy oprocentowaniu poniżej ok. 4,47% lepiej w 2027 r. zostawić na zwykłej lokacie.');
+        if (kw.zagraniczne && r.zagraniczne.oki < r.zagraniczne.zwykle) uw.push('Globalne inwestycje przy tych założeniach lepiej trzymać poza OKI, a najlepiej na IKE.');
+        else if (kw.zagraniczne) uw.push('Globalne inwestycje płacą na OKI podatek od pierwszej złotówki. Na IKE nie ma go wcale.');
+        if (si < 0 && r.podatekOki > 0) uw.push('Podatek od wartości konta płaci się mimo straty.');
+        uw.push('Szacunek: jedna wpłata na początku 2027 r., stawka 0,85%, a od 2028 r. 0,71% (stopa NBP 3,75%), bez prowizji i waloryzacji limitów. Belka od inwestycji raz, przy sprzedaży na końcu.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

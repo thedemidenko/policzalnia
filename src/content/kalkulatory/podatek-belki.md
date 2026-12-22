@@ -116,6 +116,6 @@ Legalnie podatek Belki ograniczają konta emerytalne:
 
 - **IKE** – bez podatku przy wypłacie po 60. roku życia (lub po 55., gdy nabyło się prawo do emerytury),
 - **IKZE** – wpłaty odliczasz od dochodu, a przy wypłacie po 65. roku życia płacisz 10% ryczałtu,
-- **OKI (osobiste konto inwestycyjne)** – od 2027 r. zamiast podatku Belki płaci się podatek od średniej wartości aktywów; zwolnione jest do 25 000 zł w gotówce i obligacjach skarbowych oraz łącznie do 100 000 zł z funduszami i akcjami (art. 26 ustawy o OKI). Ile to przy lokacie, pokaże [kalkulator lokat](/oszczedzanie/lokaty/).
+- **[OKI (osobiste konto inwestycyjne)](/poradniki/konto-oki/)** – od 2027 r. zamiast podatku Belki płaci się podatek od średniej wartości aktywów; zwolnione jest do 25 000 zł w gotówce i obligacjach skarbowych oraz łącznie do 100 000 zł z funduszami i akcjami (art. 26 ustawy o OKI). Ile to przy lokacie, pokaże [kalkulator lokat](/oszczedzanie/lokaty/).
 
 Porównanie IKE i IKZE znajdziesz w poradniku [IKE czy IKZE](/poradniki/ike-czy-ikze/), a zyski z inwestycji po podatku policzysz w [kalkulatorze inwestycji](/oszczedzanie/inwestycje/). Odsetki z lokat po podatku pokaże [kalkulator lokat](/oszczedzanie/lokaty/).

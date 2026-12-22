@@ -33,6 +33,7 @@ powiazane:
   - lokaty
 poradniki:
   - ike-czy-ikze
+  - konto-oki
   - pit-38
   - obligacje-czy-lokata
 zrodla:
@@ -128,4 +129,4 @@ Przy 12% PIT oba konta dają prawie to samo, przy wyższym podatku wygrywa IKZE 
 - **IKE w funduszach inwestycyjnych** (TFI) i **ubezpieczeniowe**.
 - **IKE bankowe** – lokaty i rachunki oszczędnościowe.
 
-Możesz mieć tylko jedno IKE, ale możesz je przenieść do innej instytucji (wypłata transferowa). Od 2027 r. obok IKE i IKZE możesz mieć też OKI – konto inwestycyjne bez podatku Belki do 100 000 zł wartości aktywów (25 000 zł dla oszczędności), ale z podatkiem od wartości aktywów ponad ten limit.
+Możesz mieć tylko jedno IKE, ale możesz je przenieść do innej instytucji (wypłata transferowa). Od 2027 r. obok IKE i IKZE możesz mieć też [OKI](/poradniki/konto-oki/) – konto inwestycyjne bez podatku Belki do 100 000 zł wartości aktywów (25 000 zł dla oszczędności), ale z podatkiem od wartości aktywów ponad ten limit.

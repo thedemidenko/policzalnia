@@ -11,7 +11,7 @@ w_skrocie:
   - "Na ryczałcie 8,5% i niższym IKZE wychodzi gorzej niż IKE – odliczasz mniej, niż zapłacisz przy wypłacie."
   - "Najczęściej najlepiej: najpierw IKZE do limitu, zwrot podatku na IKE, potem dalsze wpłaty na IKE."
 kalkulatory: [ikze, ike, procent-skladany]
-czytaj_tez: [pit-38, rezygnacja-z-ppk-czy-warto, obligacje-czy-lokata]
+czytaj_tez: [konto-oki, pit-38, rezygnacja-z-ppk-czy-warto, obligacje-czy-lokata]
 okladka: ../../assets/poradniki/ike-czy-ikze/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -40,7 +40,7 @@ zrodla:
     url: https://www.analizy.pl/tylko-u-nas/39385/ike-i-ikze-podsumowanie-2025
 autor: redakcja
 date: 2026-11-26
-updated: 2026-12-03
+updated: 2026-12-22
 draft: false
 ---
 
@@ -156,11 +156,11 @@ Warunek 5 lat obowiązuje na obu kontach, więc nawet osoba po pięćdziesiątce
 
 ## IKE, IKZE czy OKI od 2027 roku?
 
-Od **1 stycznia 2027 r.** działają Osobiste Konta Inwestycyjne. Zyski na OKI nie są objęte podatkiem Belki, a zamiast niego płaci się podatek od średniej wartości majątku na koncie – w 2027 r. **0,85%** rocznie, ale tylko od nadwyżki ponad 100 000 zł (dla lokat, gotówki i obligacji skarbowych zwolnienie wynosi 25 000 zł).
+Od **1 stycznia 2027 r.** działają Osobiste Konta Inwestycyjne. Zyski na OKI nie są objęte podatkiem Belki, a zamiast niego płaci się podatek od średniej wartości majątku na koncie – w 2027 r. **0,85%** rocznie, ale do 100 000 zł polskich inwestycji jest zwolnione, w tym do 25 000 zł na lokatach i w obligacjach oszczędnościowych. Globalne ETF-y i zagraniczne akcje zwolnienia nie mają – od nich podatek płaci się od pierwszej złotówki, więc lepiej trzymać je na IKE.
 
 | | IKE | IKZE | OKI (od 2027) |
 | --- | --- | --- | --- |
-| Limit wpłat | 28 260 zł (2026), 30 099 zł (2027) | 11 304 zł (2026), 12 039,60 zł (2027) | brak – limit zwolnienia 100 000 zł |
+| Limit wpłat | 28 260 zł (2026), 30 099 zł (2027) | 11 304 zł (2026), 12 039,60 zł (2027) | brak – zwolnienie do 100 000 zł polskich aktywów |
 | Ulga przy wpłacie | – | tak | – |
 | Podatek od zysków | 0% po 60. roku życia | 10% przy wypłacie | 0% (podatek od wartości ponad limit) |
 | Kiedy można wypłacić | od 60 lat bez podatku | od 65 lat | w każdej chwili |
@@ -168,7 +168,7 @@ Od **1 stycznia 2027 r.** działają Osobiste Konta Inwestycyjne. Zyski na OKI n
 
 ![Inwestowanie przez internet – wykres notowań na ekranie laptopa](../../assets/poradniki/ike-czy-ikze/inwestowanie.jpg)
 
-OKI nie zastępuje IKE i IKZE – na emeryturę są one korzystniejsze, bo nie mają podatku od wartości i dają ulgę (IKZE). OKI przyda się na pieniądze, których możesz potrzebować wcześniej, i na kwoty ponad limity IKE i IKZE.
+OKI nie zastępuje IKE i IKZE – na emeryturę są one korzystniejsze, bo nie mają podatku od wartości i dają ulgę (IKZE). OKI przyda się na pieniądze, których możesz potrzebować wcześniej, i na kwoty ponad limity IKE i IKZE. Kiedy się opłaca i gdzie je założyć, opisuje poradnik [konto OKI](/poradniki/konto-oki/).
 
 ## Gdzie założyć IKE i IKZE?
 
