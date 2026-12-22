@@ -20,6 +20,10 @@ faq:
     odpowiedz: 1000 zł jednorazowo na każde urodzone dziecko (art. 15b ustawy o świadczeniach rodzinnych). Rodziny z prawem do zasiłku rodzinnego mogą dostać dodatkowo 1000 zł dodatku z tytułu urodzenia dziecka – łącznie 2000 zł.
   - pytanie: Jakie jest kryterium dochodowe becikowego?
     odpowiedz: Dochód rodziny w przeliczeniu na osobę nie może przekroczyć 1922 zł netto miesięcznie (rozporządzenie Rady Ministrów z 13 sierpnia 2024 r.). Liczy się przeciętny miesięczny dochód z roku poprzedzającego okres zasiłkowy – przy dziecku urodzonym od stycznia do października 2027 r. z 2025 r., w listopadzie i grudniu 2027 r. – z 2026 r.
+  - pytanie: Czy dochód do becikowego liczy się brutto czy netto?
+    odpowiedz: Netto, ale nie jest to dokładnie kwota „na rękę”. Od przychodu odejmuje się składki, podatek i koszty uzyskania przychodu – na etacie zwykle 250 zł miesięcznie. Dochód do becikowego jest więc trochę niższy niż wypłata na konto.
+  - pytanie: Czy becikowe wzrośnie w 2027 roku?
+    odpowiedz: Na razie to nadal 1000 zł, a próg wynosi 1922 zł na osobę. W 2027 r. przypada ustawowa weryfikacja kwot, która odbywa się co 3 lata. Nowe kwoty mają być znane najpóźniej do 15 sierpnia, a poprzednie obowiązywały od 1 listopada. Weryfikacja nie oznacza automatycznej podwyżki.
   - pytanie: Do kiedy złożyć wniosek o becikowe?
     odpowiedz: W ciągu 12 miesięcy od dnia narodzin dziecka. Przy dziecku przysposobionym albo objętym opieką prawną lub faktyczną – w ciągu 12 miesięcy od objęcia opieką lub przysposobienia. Wniosek złożony po terminie gmina pozostawia bez rozpoznania.
   - pytanie: Czy becikowe przysługuje bez zaświadczenia o opiece w ciąży?
@@ -29,7 +33,7 @@ faq:
   - pytanie: Czy samotna matka dostanie becikowe?
     odpowiedz: Tak, jeśli spełnia kryterium dochodowe – ale co do zasady musi mieć ustalone przez sąd alimenty od drugiego rodzica. Wyjątki dotyczą m.in. sytuacji, gdy ojciec dziecka jest nieznany, nie żyje albo powództwo o alimenty oddalono.
 zrodla:
-  - nazwa: Ustawa o świadczeniach rodzinnych – art. 3, 9, 15b (tekst jednolity Dz.U. 2026 poz. 1240)
+  - nazwa: Ustawa o świadczeniach rodzinnych – art. 3, 9, 15b, 18, 19 (tekst jednolity Dz.U. 2026 poz. 1240)
     url: https://eli.gov.pl/eli/DU/2026/1240/ogl
   - nazwa: Rozporządzenie Rady Ministrów z 13 sierpnia 2024 r. w sprawie wysokości dochodu rodziny… oraz wysokości świadczeń rodzinnych (Dz.U. 2024 poz. 1238)
     url: https://eli.gov.pl/eli/DU/2024/1238/ogl
@@ -37,7 +41,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-07
+updated: 2026-12-22
 draft: false
 ---
 
@@ -76,13 +80,40 @@ Liczy się **przeciętny miesięczny dochód netto** (po podatku i składkach) z
 - dziecko urodzone od **stycznia do października 2027 r.** – dochód z **2025 r.**,
 - dziecko urodzone w **listopadzie lub grudniu 2027 r.** – dochód z **2026 r.**
 
-Jeśli od tego czasu ktoś w rodzinie stracił pracę albo zaczął pracować, dochód koryguje się według zasad o utracie i uzyskaniu dochodu. Sprawdź swoją rodzinę:
+### Ile mogą zarabiać rodzice, żeby dostać becikowe?
+
+Od pensji brutto odejmuje się składki, podatek i **koszty uzyskania przychodu** (art. 3 ustawy) – na etacie zwykle 250 zł miesięcznie. Tabela pokazuje najwyższą pensję brutto, przy której rodzina mieści się w progu:
+
+| Rodzina z noworodkiem | Pracuje jedno z rodziców | Pracują oboje, równe pensje |
+| --- | --- | --- |
+| rodzice i 1 dziecko | 8340&nbsp;zł | 4110&nbsp;zł każde |
+| rodzice i 2 dzieci | 11&nbsp;160&nbsp;zł | 5520&nbsp;zł każde |
+| rodzice i 3 dzieci | 14&nbsp;690&nbsp;zł | 6930&nbsp;zł każde |
+
+To przybliżenie dla etatu przez cały rok, bez ulg, PPK i innych dochodów.
+
+**Przykład.** Oboje rodzice zarabiali w 2025 r. płacę minimalną, 4666 zł brutto. Dochód każdego z nich to ok. 3261 zł miesięcznie, razem 6522 zł. Przy pierwszym dziecku wychodzi 2174 zł na osobę, czyli **za dużo** – becikowe nie przysługuje. Przy drugim dziecku to już 1630 zł na osobę i rodzina dostanie 1000 zł.
+
+Jeśli po roku, z którego liczy się dochód, ktoś w rodzinie stracił pracę albo zaczął pracować, dochód koryguje się według zasad o utracie i uzyskaniu dochodu. Sprawdź swoją rodzinę:
 
 ```widzet
 nazwa: becikowe
 ```
 
 ![Kobieta w ciąży na badaniu USG u lekarki – opieka medyczna od 10. tygodnia](../../assets/poradniki/becikowe/usg.jpg)
+
+## Czy becikowe zmieni się w 2027 roku?
+
+Kwota 1000 zł i próg 1922 zł obowiązują od 1 listopada 2024 r. Ustawa nakazuje sprawdzać je **co 3 lata**, więc kolejna weryfikacja przypada w 2027 r. (art. 18–19 ustawy o świadczeniach rodzinnych):
+
+| Termin | Co się dzieje? |
+| --- | --- |
+| do 15 maja 2027 r. | rząd przedstawia propozycję kwot Radzie Dialogu Społecznego |
+| do 15 czerwca 2027 r. | Rada uzgadnia kwoty |
+| do 15 sierpnia 2027 r. | ogłoszenie kwot; bez zgody Rady ustala je rząd |
+| 1 listopada 2027 r. | nowy okres zasiłkowy – poprzednie kwoty weszły w życie właśnie 1 listopada |
+
+Weryfikacja nie oznacza podwyżki – kwoty mogą zostać bez zmian. Na 22 grudnia 2026 r. rząd nie ogłosił propozycji.
 
 ## Czym jest dodatek z tytułu urodzenia dziecka?
 

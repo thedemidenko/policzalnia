@@ -8,8 +8,10 @@ meta_description: "Policz dietę zagraniczną dla 120 państw: niepełne doby, p
 kalkulator: dieta-zagraniczna
 lead: Wybierz państwo, wpisz godzinę wylotu lub przekroczenia granicy i powrotu, a kalkulator policzy dietę zagraniczną według rozporządzenia – z niepełnymi dobami, posiłkami, noclegiem, ryczałtami na dojazdy i komunikację, częścią krajową i przeliczeniem na złote po kursie NBP. Policzysz też podróż do kilku państw i rozliczenie zaliczki.
 faq:
-  - pytanie: Ile wynosi dieta zagraniczna w 2026 i 2027 roku?
-    odpowiedz: Zależy od państwa docelowego. Na przykład w Niemczech to 49 EUR za dobę, we Francji 55 EUR, w Czechach 41 EUR, w Wielkiej Brytanii 45 GBP, a w USA 59 USD. Stawki obowiązują bez zmian od 29 listopada 2022 r. Dla państw, których nie ma w tabeli, dieta wynosi 41 EUR.
+  - pytanie: Ile wynosi dieta zagraniczna w 2027 roku?
+    odpowiedz: Zależy od państwa docelowego. Na przykład w Niemczech to 49 EUR za dobę, we Francji 55 EUR, w Czechach 41 EUR, w Wielkiej Brytanii 45 GBP, a w USA 59 USD. Stawki obowiązują od 29 listopada 2022 r. i do 22 grudnia 2026 r. nie ogłoszono ich zmiany. Dla państw, których nie ma w tabeli, dieta wynosi 41 EUR.
+  - pytanie: Czy diety zagraniczne wzrosną od 1 stycznia 2027 roku?
+    odpowiedz: Jest taki projekt – wersja z 21 maja 2026 r. zakłada nowe stawki od 1 stycznia 2027 r. Do 22 grudnia 2026 r. rozporządzenia nie ogłoszono w Dzienniku Ustaw, więc obowiązują dotychczasowe stawki. Po ogłoszeniu zmienimy je w kalkulatorze.
   - pytanie: Jak liczyć dietę zagraniczną za niepełną dobę?
     odpowiedz: Za każdą pełną dobę przysługuje cała dieta. Za niepełną dobę – do 8 godzin 1/3 diety, ponad 8 do 12 godzin połowa diety, a ponad 12 godzin cała dieta. W podróży zagranicznej nie ma minimalnego czasu, więc nawet za kilka godzin za granicą przysługuje 1/3 diety.
   - pytanie: Od kiedy liczy się czas delegacji zagranicznej?
@@ -45,6 +47,8 @@ zrodla:
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350
   - nazwa: Projekt rozporządzenia MRPiPS zmieniającego stawki diet (styczeń 2026) – Rządowe Centrum Legislacji
     url: https://legislacja.gov.pl/
+  - nazwa: Forsal – stan prac nad projektem z 21 maja 2026 r. i wejście w życie od 1 stycznia 2027 r.
+    url: https://forsal.pl/praca/aktualnosci/artykuly/11338503,czy-beda-wyzsze-diety-krajowe-i-zagraniczne-od-1-stycznia-2027-r-co-z-noclegami-podczas-delegacji-projekt-rozporzadzenia.html
   - nazwa: Narodowy Bank Polski – kursy średnie walut (tabela A)
     url: https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/
 autor: redakcja
@@ -63,9 +67,9 @@ Wynik zobaczysz w walucie i w złotych, razem z rozliczeniem krok po kroku i kwo
 
 Co załatwić przed wyjazdem (A1, zaliczka, ubezpieczenie), kiedy można odmówić wyjazdu i jak liczyć czas pracy w podróży – opisujemy w poradniku [Delegacja zagraniczna krok po kroku](/poradniki/delegacja-zagraniczna/).
 
-## Ile wynosi dieta zagraniczna w 2026 i 2027 roku?
+## Ile wynosi dieta zagraniczna w 2027 roku?
 
-Dietę i limit na nocleg określa załącznik do rozporządzenia w sprawie podróży służbowych. Obecne stawki obowiązują od **29 listopada 2022 r.** – zmiana zapowiadana w projekcie nie została ogłoszona przed 2027 r. Najczęstsze kierunki:
+Dietę i limit na nocleg określa załącznik do rozporządzenia w sprawie podróży służbowych. Obecne stawki obowiązują od **29 listopada 2022 r.** i do 22 grudnia 2026 r. nie ogłoszono ich zmiany na 2027 r. [Projekt podwyżki](#czy-stawki-diet-zagranicznych-się-zmienią) opisujemy niżej. Najczęstsze kierunki:
 
 | Państwo | Dieta za dobę | Limit na nocleg |
 | --- | --- | --- |
@@ -83,6 +87,7 @@ Dietę i limit na nocleg określa załącznik do rozporządzenia w sprawie podr�
 | Szwajcaria | 88 CHF | 220 CHF |
 | Szwecja | 510 SEK | 2000 SEK |
 | Norwegia | 496 NOK | 1650 NOK |
+| Dania | 446 DKK | 1430 DKK |
 | USA | 59 USD | 200 USD (Nowy Jork 350, Waszyngton 300) |
 | Inne państwa | 41 EUR | 140 EUR |
 
@@ -97,6 +102,18 @@ Za każdą **pełną dobę** (24 godziny) za granicą przysługuje cała dieta. 
 | do 8 godzin | 1/3 diety |
 | ponad 8 do 12 godzin | 50% diety |
 | ponad 12 godzin | 100% diety |
+
+Dla najczęstszych kierunków wychodzi:
+
+| Państwo | Do 8 godzin | Ponad 8 do 12 godzin | Cała doba | 5 dób |
+| --- | --- | --- | --- | --- |
+| Niemcy | 16,33 EUR | 24,50 EUR | 49 EUR | 245 EUR |
+| Holandia | 16,67 EUR | 25 EUR | 50 EUR | 250 EUR |
+| Belgia, Francja | 18,33 EUR | 27,50 EUR | 55 EUR | 275 EUR |
+| Austria | 19 EUR | 28,50 EUR | 57 EUR | 285 EUR |
+| Czechy | 13,67 EUR | 20,50 EUR | 41 EUR | 205 EUR |
+| Dania | 148,67 DKK | 223 DKK | 446 DKK | 2230 DKK |
+| Norwegia | 165,33 NOK | 248 NOK | 496 NOK | 2480 NOK |
 
 W przeciwieństwie do delegacji krajowej nie ma progu minimalnego – za 5 godzin w Czechach przysługuje 1/3 diety, czyli 13,67 EUR.
 
@@ -172,7 +189,7 @@ Prywatny pracodawca może ustalić własne stawki w regulaminie, ale **dieta za 
 
 ## Czy stawki diet zagranicznych się zmienią?
 
-Ministerstwo Rodziny, Pracy i Polityki Społecznej przygotowało projekt rozporządzenia (wersja ze stycznia 2026 r.), który podnosi dietę krajową do 60 zł i zmienia część stawek zagranicznych:
+Ministerstwo Rodziny, Pracy i Polityki Społecznej przygotowało projekt rozporządzenia, który podnosi dietę krajową do 60 zł i zmienia część stawek zagranicznych. Według wersji z 21 maja 2026 r. nowe stawki mają obowiązywać **od 1 stycznia 2027 r.** Na przełomie października i listopada projekt był wciąż na etapie uzgodnień, a do 22 grudnia nie trafił do Dziennika Ustaw. Kwoty w tabeli pochodzą z pierwszej wersji projektu, ze stycznia 2026 r.:
 
 | Państwo | Teraz | Projekt |
 | --- | --- | --- |
@@ -186,9 +203,11 @@ Ministerstwo Rodziny, Pracy i Polityki Społecznej przygotowało projekt rozporz
 | Dania | 446 DKK, limit 1430 DKK | 67 EUR, limit 348 EUR |
 | Inne państwa | dieta 41 EUR, limit 140 EUR | dieta 45 EUR, limit 160 EUR |
 
-Projekt nie został jeszcze ogłoszony w Dzienniku Ustaw, więc kalkulator liczy według obowiązujących stawek. Gdy wybierzesz państwo, którego dotyczy zmiana, kalkulator to zaznaczy.
+**Delegacja na przełomie roku.** Projekt przewiduje podział: za czas przed wejściem zmian w życie przysługują stare stawki, a za czas po tej dacie – nowe. Zapisz więc dokładne godziny podróży, jeśli wyjeżdżasz w grudniu, a wracasz w styczniu.
 
-## Tabela diet zagranicznych 2026 – wszystkie państwa
+Projekt nie jest jeszcze obowiązującym prawem, więc kalkulator liczy według dotychczasowych stawek. Gdy wybierzesz państwo, którego dotyczy zmiana, kalkulator to zaznaczy.
+
+## Jak wygląda tabela diet zagranicznych 2027 dla wszystkich państw?
 
 Stawki według załącznika do rozporządzenia, obowiązujące od 29 listopada 2022 r. Dla Gibraltaru stosuje się stawki Wielkiej Brytanii.
 

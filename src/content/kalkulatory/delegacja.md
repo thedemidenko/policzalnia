@@ -9,7 +9,7 @@ kalkulator: delegacja
 lead: Wpisz godzinę wyjazdu i powrotu, posiłki, nocleg i przejazd, a kalkulator rozliczy delegację krajową według rozporządzenia – z dietą, ryczałtami, kilometrówką i kwotą do wypłaty po odjęciu zaliczki.
 faq:
   - pytanie: Ile wynosi dieta krajowa w 2026 i 2027 roku?
-    odpowiedz: 45 zł za dobę podróży (stan na 3 grudnia 2026 r.) – tyle samo od 1 stycznia 2023 r. Rząd przygotował projekt podwyżki do 60 zł od 2027 r., ale do czasu ogłoszenia rozporządzenia w Dzienniku Ustaw obowiązuje 45 zł.
+    odpowiedz: 45 zł za dobę podróży (stan na 22 grudnia 2026 r.) – tyle samo od 1 stycznia 2023 r. Rząd przygotował projekt podwyżki do 60 zł od 2027 r., ale do czasu ogłoszenia rozporządzenia w Dzienniku Ustaw obowiązuje 45 zł.
   - pytanie: Od ilu godzin należy się dieta?
     odpowiedz: Przy podróży do jednej doby – od 8 godzin. Za 8–12 godzin przysługuje połowa diety (22,50 zł), a za ponad 12 godzin cała (45 zł). Przy dłuższej podróży każda pełna doba to 45 zł, a za ostatnią niepełną dobę do 8 godzin 22,50 zł, ponad 8 godzin 45 zł.
   - pytanie: O ile zmniejsza się dieta za posiłki?
@@ -45,7 +45,7 @@ zrodla:
   - nazwa: Kodeks pracy, art. 77⁵ (ISAP)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-22
 draft: false
 ---
 

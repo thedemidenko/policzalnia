@@ -16,8 +16,8 @@ czytaj_tez: [13-emerytura, pit-dla-emeryta, dodatek-mieszkaniowy]
 okladka: ../../assets/poradniki/dodatek-pielegnacyjny/okladka.jpg
 zdjecia: Freepik
 faq:
-  - pytanie: Ile wynosi dodatek pielęgnacyjny w 2027 roku?
-    odpowiedz: Do lutego 2027 r. 366,68 zł miesięcznie. Od 1 marca 2027 r. dodatek wzrośnie o wskaźnik waloryzacji emerytur – przy 103,48% do 379,44 zł, przy 103,96% do 381,20 zł. Ostateczną kwotę ZUS ogłosi w lutym 2027 r.
+  - pytanie: Ile wynosi dodatek pielęgnacyjny po 75. roku życia w 2027 roku?
+    odpowiedz: Do lutego 2027 r. 366,68 zł miesięcznie. Od 1 marca 2027 r. dodatek wzrośnie o wskaźnik waloryzacji emerytur – przy 103,48% do 379,44 zł, przy 103,96% do 381,20 zł. Ostateczną kwotę ZUS ogłosi w lutym 2027 r. To kwota na rękę, bo od dodatku nie potrąca się podatku ani składki zdrowotnej.
   - pytanie: Komu przysługuje dodatek pielęgnacyjny?
     odpowiedz: Osobie uprawnionej do emerytury lub renty, która ukończyła 75 lat albo została uznana przez lekarza orzecznika ZUS za całkowicie niezdolną do pracy i do samodzielnej egzystencji (art. 75 ustawy o emeryturach i rentach z FUS).
   - pytanie: Czy trzeba składać wniosek o dodatek pielęgnacyjny po 75. roku życia?
@@ -33,11 +33,15 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl
   - nazwa: Komunikat Prezesa ZUS z 17 lutego 2026 r. – dodatek pielęgnacyjny od 1.03.2026 r. 366,68 zł (M.P. 2026 poz. 220)
     url: https://eli.gov.pl/eli/MP/2026/220/ogl
+  - nazwa: Ustawa o świadczeniach rodzinnych – art. 16, 18, 19 (tekst jednolity Dz.U. 2026 poz. 1240)
+    url: https://eli.gov.pl/eli/DU/2026/1240/ogl
+  - nazwa: Rozporządzenie Rady Ministrów z 13 sierpnia 2024 r. – zasiłek pielęgnacyjny 215,84 zł (Dz.U. 2024 poz. 1238)
+    url: https://eli.gov.pl/eli/DU/2024/1238/ogl
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 21 ust. 1 pkt 8 (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-22
 draft: false
 ---
 
@@ -70,13 +74,42 @@ Dodatek waloryzuje się co roku od **1 marca** tym samym wskaźnikiem co emerytu
 | od 1 marca 2027 r. – wskaźnik 103,68% | 380,17 zł |
 | od 1 marca 2027 r. – wskaźnik 103,96% | 381,20 zł |
 
-Ostateczny wskaźnik waloryzacji rząd ogłosi w lutym 2027 r., a kwotę dodatku – Prezes ZUS w komunikacie. W całym 2027 r. dodatek przyniesie ok. **4530 zł**. Ile wzrośnie sama emerytura, sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/).
+Ostateczny wskaźnik waloryzacji rząd ogłosi w lutym 2027 r., a kwotę dodatku – Prezes ZUS w komunikacie. Dodatek jest co miesiąc wypłacany razem z emeryturą – daty przelewów są w [terminach wypłat ZUS 2027](/terminarz/wyplaty-swiadczen/). W całym 2027 r. dodatek przyniesie ok. **4530 zł**. Ile wzrośnie sama emerytura, sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/).
 
 ```widzet
 nazwa: pielegnacyjny
 ```
 
 ![Córka obejmuje ojca na wózku inwalidzkim – dodatek pielęgnacyjny](../../assets/poradniki/dodatek-pielegnacyjny/wozek.jpg)
+
+## Ile wynosi emerytura z dodatkiem pielęgnacyjnym na rękę?
+
+Od emerytury ZUS potrąca składkę zdrowotną i podatek, a dodatek dolicza w całości. Razem na konto przychodzi:
+
+| Emerytura brutto teraz | Na rękę z dodatkiem do lutego 2027 r. | Na rękę z dodatkiem od marca 2027 r. |
+| --- | --- | --- |
+| 1978,49&nbsp;zł (najniższa) | 2167,11&nbsp;zł | 2242,52&nbsp;zł |
+| 2500&nbsp;zł | 2641,68&nbsp;zł | 2723,61&nbsp;zł |
+| 3000&nbsp;zł | 3036,68&nbsp;zł | 3132,44&nbsp;zł |
+| 4000&nbsp;zł | 3826,68&nbsp;zł | 3949,11&nbsp;zł |
+| 5000&nbsp;zł | 4616,68&nbsp;zł | 4766,78&nbsp;zł |
+
+Kwoty od marca to szacunek przy waloryzacji 103,48%.
+
+## Czym różni się dodatek pielęgnacyjny od zasiłku pielęgnacyjnego?
+
+Nazwy są podobne, ale to dwa świadczenia i nie można pobierać obu naraz:
+
+| | Dodatek pielęgnacyjny | Zasiłek pielęgnacyjny |
+| --- | --- | --- |
+| Ile wynosi? | 366,68&nbsp;zł, od marca ok. 379–381&nbsp;zł | 215,84&nbsp;zł |
+| Kto wypłaca? | ZUS, razem z emeryturą lub rentą | gmina (MOPS, GOPS) |
+| Dla kogo? | emeryt i rencista po 75. roku życia albo niezdolny do samodzielnej egzystencji | dziecko z niepełnosprawnością, osoba ze znacznym stopniem niepełnosprawności, osoba po 75. roku życia bez prawa do dodatku |
+| Czy rośnie co roku? | tak, od 1 marca | nie, kwotę sprawdza się co 3 lata |
+
+Zasiłek dostanie też osoba z umiarkowanym stopniem niepełnosprawności, jeśli niepełnosprawność powstała przed 21. urodzinami (art. 16 ustawy o świadczeniach rodzinnych). Kwota 215,84 zł obowiązuje od 1 listopada 2024 r. Kolejna weryfikacja przypada w 2027 r., ale nie musi oznaczać podwyżki.
+
+Gdy ZUS przyzna dodatek za miesiące, w których gmina wypłacała zasiłek, sam rozlicza się z gminą. Potrąca z emerytury lub renty kwotę wypłaconego zasiłku i przekazuje ją gminie (art. 16 ust. 7). Dlatego pierwsza wypłata z dodatkiem może być niższa, niż się spodziewasz.
 
 ## Kiedy dodatek pielęgnacyjny nie przysługuje?
 
