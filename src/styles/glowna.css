@@ -40,6 +40,20 @@
 .gp-opis { margin: 12px 0 0; font-size: .78rem; line-height: 1.45; opacity: .85; }
 .gp-opis a { font-weight: 650; }
 
+/* Sezon PIT (1.01–30.04) – pokazywany skryptem */
+.gl-pit { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 20px; border: 1.5px solid var(--tusz); border-radius: 16px; background: var(--kartka); box-shadow: 4px 4px 0 var(--tusz); }
+.gl-pit[hidden] { display: none; }
+.gl-pit-licznik { display: flex; align-items: baseline; gap: 10px; }
+.gl-pit-licznik b { font: 700 2rem/1 var(--mono); letter-spacing: -.04em; color: var(--dlugopis); }
+.gl-pit-licznik span { font-size: .9rem; line-height: 1.3; }
+.gl-pit-licznik strong { display: block; font-size: 1rem; }
+.gl-pit ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gl-pit ul a { display: block; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--tusz); color: var(--tusz); text-decoration: none; font-weight: 600; font-size: .88rem; transition: background .15s; }
+.gl-pit ul a:hover { background: var(--zakreslacz); color: #17192b; }
+.gl-pit ul li:first-child a { background: var(--tusz); color: var(--papier); }
+.gl-pit ul li:first-child a:hover { background: var(--dlugopis); color: #fff; }
+@media (max-width: 700px) { .gl-pit { padding: 14px 16px; } .gl-pit ul { margin-left: 0; } .gl-pit ul a { padding: 6px 12px; font-size: .84rem; } }
+
 /* Liczby */
 .gl-liczby { list-style: none; margin: 40px 0 0; padding: 14px 0; display: flex; flex-wrap: wrap; gap: 8px 28px; border-top: 1.5px solid var(--tusz); border-bottom: 1.5px solid var(--tusz); font-size: .92rem; color: var(--olowek); }
 .gl-liczby b { color: var(--tusz); font: 700 1.05rem var(--mono); margin-right: 4px; }
@@ -173,7 +187,21 @@
 
 /* ===== Telefon: krócej i więcej w zasięgu kciuka ===== */
 @media (max-width: 700px) {
-  .gl-hero { padding-top: 28px; gap: 28px; }
+  .gl-hero { padding-top: 28px; gap: 22px; }
+  /* paragon niższy, żeby „Najczęściej liczone” było bliżej */
+  .gl-paragon { width: 100%; rotate: 0deg; }
+  .gl-paragon .paragon { padding: 14px 16px 24px; font-size: .86rem; line-height: 1.4; }
+  .gl-paragon .paragon::before { margin-bottom: 8px; font-size: .7rem; }
+  .gp-pole { gap: 4px; font-size: .72rem; }
+  .gp-kwota input { font-size: 1.45rem; padding: 7px 40px 7px 10px; }
+  .gp-rok { margin: 8px 0 10px; }
+  .gp-rok button { padding: 4px; font-size: .8rem; }
+  .gl-paragon .paragon dl { row-gap: 2px; }
+  .gl-paragon .paragon .suma { margin-top: 10px; padding-top: 8px; }
+  .gl-paragon .suma strong { font-size: 1.45rem; }
+  .gp-opis { margin-top: 8px; font-size: .75rem; }
+  .gl-liczby { margin-top: 28px; }
+  .gl-pit { margin-top: 28px; }
   .gl-sekcja { margin-top: 56px; }
   .gl-bento { grid-template-columns: 1fr 1fr; gap: 10px; }
   .gl-bento .duzy { grid-column: 1 / -1; }

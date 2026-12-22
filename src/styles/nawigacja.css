@@ -142,3 +142,9 @@ footer a:hover { opacity: 1; color: var(--zakreslacz); }
 footer ul { gap: 0; }
 footer li a, .stopka-dol nav a { display: inline-block; padding: 6px 0; }
 .stopka-dol nav { gap: 2px 20px; }
+/* Telefon: działy w dwóch kolumnach zamiast jednej długiej listy */
+@media (max-width: 600px) {
+  .stopka-gora { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .stopka-dzial { font-size: .7rem; letter-spacing: .05em; }
+  footer a { font-size: .88rem; }
+}
