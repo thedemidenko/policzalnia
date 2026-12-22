@@ -1,7 +1,7 @@
 // Holenderski podatek dochodowy 2026 (box 1) – szacunek zwrotu dla pracownika mieszkającego w Polsce.
 // Źródła: Belastingdienst – „Belastingschijven en tarieven” (2026), Fiscale informatie 2026 rozdz. 21 (heffingskortingen)
 // i rozdz. 30 („U woont buiten Nederland”), „Tabel arbeidskorting 2026”, „Heffingskortingen (internationaal)”,
-// Toelichting aangifte C 2025 (premie-inkomen – metoda 2, inkomensverklaring).
+// Handboek Loonheffingen 2026 (październik), Toelichting aangifte C 2025 (premie-inkomen – metoda 2, inkomensverklaring).
 // Stawka w 1. progu 35,75% = 8,10% podatku + 27,65% składek volksverzekeringen (AOW 17,90 + Anw 0,10 + Wlz 9,65).
 
 export const PROG_1 = 38883;
@@ -45,13 +45,16 @@ export function podatekBox1(dochod: number): number {
 /**
  * Szacunek podatku pobranego przez pracodawcę: tabela miesięczna liczy tak, jakby pensja trwała cały rok,
  * i co miesiąc odlicza 1/12 ulg (loonheffingskorting), jeśli pracownik o nią poprosił.
+ * Mieszkańcowi innego państwa UE pracodawca odlicza część składkową obu ulg, a część podatkową tylko z arbeidskorting
+ * (Handboek Loonheffingen 2026, par. 9.3.7 – landenkring 2c – i 24.1).
  */
 export function pobranySzacunek(dochod: number, miesiace: number, zUlga: boolean): { pobrany: number; akPracodawcy: number } {
   const m = Math.min(12, Math.max(1, miesiace));
   const roczny = Math.max(0, dochod) * 12 / m;
-  const brutto = podatekBox1(roczny) + STAWKA_PREMIE * Math.min(roczny, PROG_1);
-  const ulgi = zUlga ? ahk2026(roczny) + ak2026(roczny) : 0;
-  return { pobrany: Math.max(0, brutto - ulgi) * m / 12, akPracodawcy: zUlga ? ak2026(roczny) * m / 12 : 0 };
+  const podatek = podatekBox1(roczny), skladki = STAWKA_PREMIE * Math.min(roczny, PROG_1);
+  const ahk = zUlga ? ahk2026(roczny) : 0, ak = zUlga ? ak2026(roczny) : 0;
+  const pobranyRok = Math.max(0, podatek - BELASTINGDEEL * ak) + Math.max(0, skladki - PREMIEDEEL * (ahk + ak));
+  return { pobrany: pobranyRok * m / 12, akPracodawcy: zUlga ? ak2026(roczny) * m / 12 : 0 };
 }
 
 export type DaneNl = {
@@ -80,6 +83,8 @@ export type WynikNl = {
   pobrany: number;
   pobranySzacowany: boolean;
   zwrot: number;
+  /** ulgę za pracę przejęto od pracodawcy (krótka praca) – wynik mniej pewny */
+  akPrzejeta: boolean;
 };
 
 export function zwrotHolandia(d: DaneNl): WynikNl {
@@ -101,6 +106,8 @@ export function zwrotHolandia(d: DaneNl): WynikNl {
   // pracodawca naliczył wyższą arbeidskorting, a dochód z pracy ≤ 45 593 € → urząd ją przejmuje (do 5685 €)
   if (d.zUlga && baza <= AK_GRANICA_PRACODAWCY) ak = Math.max(ak, Math.min(5685, Math.round(szac.akPracodawcy)));
 
+  const akPrzejeta = ak > ak2026(baza);
+
   const podatek = podatekBox1(y);
   // premie-inkomen: najwyżej próg 1 proporcjonalnie do okresu ubezpieczenia (metoda 2)
   const skladki = STAWKA_PREMIE * Math.min(y, PROG_1 * m / 12);
@@ -113,6 +120,6 @@ export function zwrotHolandia(d: DaneNl): WynikNl {
   return {
     kwalifikujacy, udzialNl, podatek: r(podatek), skladki: r(skladki), ahk, ak,
     ulgaPodatek: r(ulgaPodatek), ulgaSkladki: r(ulgaSkladki), nalezny: r(nalezny),
-    pobrany: r(pobrany), pobranySzacowany, zwrot: r(pobrany - nalezny),
+    pobrany: r(pobrany), pobranySzacowany, zwrot: r(pobrany - nalezny), akPrzejeta,
   };
 }

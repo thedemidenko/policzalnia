@@ -3911,9 +3911,10 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
         o('werdykt').textContent = r.zwrot >= 1 ? `Zwrot ok. ${eur(r.zwrot)}` : r.zwrot <= -1 ? `Dopłata ok. ${eur(-r.zwrot)}` : 'Ani zwrotu, ani dopłaty';
         const uw: string[] = [];
         uw.push(r.kwalifikujacy
-          ? `Ponad 90% dochodu z Holandii – masz pełne ulgi, ale potrzebna jest inkomensverklaring potwierdzona przez polski urząd skarbowy.`
+          ? `Co najmniej 90% dochodu z Holandii – przysługują pełne ulgi, ale potrzebna jest inkomensverklaring potwierdzona przez polski urząd skarbowy.`
           : `Z Holandii jest tylko ${Math.round(r.udzialNl * 100)}% dochodu – z części podatkowej ulg zostaje sama arbeidskorting.`);
-        if (r.zwrot <= -1) uw.push('Dopłata bierze się zwykle z ulgi odliczanej co miesiąc przy pracy przez część roku. Gdy przekracza granicę (za 2025 r. 57 €), zeznanie trzeba złożyć nawet bez wezwania.');
+if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy dopłata przekracza granicę urzędu (za 2025 r. 57 €).');
+        if (r.akPrzejeta) uw.push('Przy tak krótkiej pracy wynik jest mniej pewny – sprawdź go w Mijn Belastingdienst.');
         uw.push('Szacunek bez wieku AOW, kosztów i ulg rodzinnych; wiążącą kwotę ustala Belastingdienst.');
         o('opis').textContent = uw.join(' ');
       };

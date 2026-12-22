@@ -19,9 +19,15 @@ describe('podatek w Holandii 2026', () => {
     expect(podatekBox1(78426)).toBeCloseTo(3149.52 + 0.3756 * 39543, 1);
   });
 
-  it('cały rok w Holandii: wyliczenie pracodawcy = podatek roczny, zwrot 0', () => {
+  it('cały rok, 90% z Holandii: wraca część podatkowa ulgi ogólnej, której pracodawca nie odlicza', () => {
     const r = zwrotHolandia({ ...baza, dochod: 40000, miesiace: 12 });
     expect(r.nalezny).toBe(6286);
+    expect(r.zwrot).toBe(557); // 8,10/35,75 × 2458
+  });
+
+  it('cały rok bez statusu 90%: zaliczka pracodawcy = należność', () => {
+    const r = zwrotHolandia({ ...baza, dochod: 40000, miesiace: 12, dochodPoza: 10000 });
+    expect(r.kwalifikujacy).toBe(false);
     expect(r.zwrot).toBe(0);
   });
 

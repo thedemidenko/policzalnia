@@ -7,8 +7,8 @@ lead: Holenderski pracodawca pobiera podatek razem ze składkami na ubezpieczeni
 sekcja: praca
 w_skrocie:
   - "Zeznanie w Holandii można złożyć do <b>5 lat wstecz</b>. Za <b>2021 r.</b> – tylko do <b>31 grudnia 2026 r.</b>, za 2026 r. – do końca 2031 r."
-  - "Zwrot dają głównie: praca przez <b>część roku</b> bez ulgi u pracodawcy (loonheffingskorting) i wyższe ulgi przy niskim dochodzie rocznym."
-  - "Kto dostawał ulgę co miesiąc, a pracował krótko, może mieć <b>dopłatę</b> – część ulgi należy się tylko za miesiące ubezpieczenia w Holandii."
+  - "Zwrot dają głównie: praca przez <b>część roku</b> bez ulgi u pracodawcy (loonheffingskorting) oraz część ulgi ogólnej, której pracodawca nie odlicza osobie mieszkającej w Polsce."
+  - "<b>Dopłata</b> grozi, gdy pracodawca odliczał ulgę co miesiąc, a praca trwała krótko albo w tym samym roku były też dochody w Polsce."
   - "Pełne ulgi przy mieszkaniu w Polsce wymagają, żeby co najmniej <b>90% dochodów</b> roku było opodatkowane w Holandii, i zaświadczenia <b>inkomensverklaring</b> z polskiego urzędu skarbowego."
   - "W Polsce pensję z Holandii trzeba wykazać w <b>PIT-36 z PIT/ZG</b> do 30 kwietnia 2027 r. – Holandia to metoda odliczenia proporcjonalnego, z ulgą abolicyjną do 1360 zł."
 kalkulatory: [kalkulator-zwrotu-podatku, kursy-walut-nbp, dieta-zagraniczna]
@@ -21,7 +21,7 @@ faq:
   - pytanie: Od kiedy można złożyć zeznanie za 2026 rok w Holandii?
     odpowiedz: Od 1 marca 2027 r. przez Mijn Belastingdienst. Kto dostał wezwanie (aangiftebrief), składa je przed 1 maja 2027 r. albo prosi o przedłużenie terminu. Zeznanie wysłane przed 1 kwietnia daje szansę na odpowiedź urzędu przed 1 lipca.
   - pytanie: Dlaczego zamiast zwrotu z Holandii wyszła dopłata?
-    odpowiedz: Najczęściej przez ulgę loonheffingskorting, którą pracodawca odliczał co miesiąc. Przy mieszkaniu w Polsce część składkowa ulg należy się tylko za miesiące ubezpieczenia w Holandii, a część podatkowa ogólnej ulgi – tylko przy co najmniej 90% dochodów z Holandii. Po krótkim sezonie urząd odbiera wtedy część ulgi.
+    odpowiedz: Zwykle dlatego, że pracodawca odliczał ulgę loonheffingskorting według pensji miesięcznej, a w rozliczeniu rocznym wychodzi ona niższa. Zdarza się to po krótkim sezonie, przy dochodach w Polsce powyżej 10% całości (przepada część podatkowa ulgi ogólnej) i wtedy, gdy ulgę stosowało dwóch pracodawców naraz.
   - pytanie: Co to jest inkomensverklaring i gdzie ją potwierdzić?
     odpowiedz: To holenderski formularz z wykazem dochodów z kraju zamieszkania. Wypełnia się go po złożeniu PIT w Polsce, a podpis i pieczęć daje polski urząd skarbowy. Belastingdienst potrzebuje go, żeby przyznać status kwalifikującego się podatnika i pełne ulgi.
   - pytanie: Czy do zeznania w Holandii potrzebny jest DigiD?
@@ -45,6 +45,8 @@ zrodla:
     url: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/buitenlands-belastingplichtig-hoe-doe-ik-aangifte-inkomstenbelasting
   - nazwa: Belastingdienst – kiedy przyjdzie odpowiedź na zeznanie (buitenlands belastingplichtige)
     url: https://www.belastingdienst.nl/wps/wcm/connect/nl/buitenland/content/buiten-nederland-wonen-aangifte-gedaan-wanneer-bericht
+  - nazwa: Belastingdienst – Handboek Loonheffingen 2026, par. 9.3.7 i 24.1 (ulgi u pracodawcy przy mieszkaniu w innym państwie UE)
+    url: https://download.belastingdienst.nl/belastingdienst/docs/handboek-loonheffingen-lh0221t63fd.pdf
   - nazwa: Belastingdienst – Toelichting aangifte C 2025 (inkomensverklaring, premie-inkomen)
     url: https://odb.belastingdienst.nl/wp-content/uploads/2026/03/C-biljet-2025-Toelichting.pdf
   - nazwa: DigiD – wniosek przy zamieszkaniu za granicą
@@ -75,7 +77,7 @@ Rzeczywistą kwotę ustala dopiero urząd (Belastingdienst) po zeznaniu rocznym.
 - praca trwała **część roku**, a pracodawca **nie stosował ulgi** – wtedy cała zaliczka liczona była bez ulg,
 - pensja miesięcznie była wysoka, ale roczny dochód niski – ulgi rosną przy niższym dochodzie rocznym,
 - zmieniali się pracodawcy albo ulgę stosowało dwóch naraz (to częściej daje dopłatę),
-- ponad 90% dochodów roku pochodziło z Holandii i przysługują pełne ulgi.
+- co najmniej 90% dochodów roku pochodziło z Holandii – wtedy odzyskasz część podatkową ulgi ogólnej, której pracodawca nie odlicza osobom mieszkającym w Polsce.
 
 Holenderski urząd nie wypłaca drobnych kwot. Za 2025 r. zwrot poniżej **18 €** nie przysługuje, a dopłatę do **57 €** urząd odpuszcza.
 
@@ -94,7 +96,7 @@ Kto dostał wezwanie do zeznania (aangiftebrief), musi je złożyć w terminie z
 | 2025 | 31.12.2030 |
 | 2026 | 31.12.2031 |
 
-> **Uwaga na rok 2021.** Zostało kilka dni. Zeznanie przez Mijn Belastingdienst wymaga działającego logowania, a o nowe DigiD z zagranicy nie da się postarać w kilka dni. Jeśli konto już jest, wyślij zeznanie za 2021 r. jeszcze w tym roku. Od 1 stycznia 2027 r. najstarszy możliwy rok to 2022.
+> **Uwaga na rok 2021.** Zostało kilka dni. Zeznanie przez Mijn Belastingdienst wymaga działającego logowania, a kod do nowego DigiD odbiera się w punkcie DigiD (np. w ambasadzie Holandii) albo podczas rozmowy wideo, więc czasu może zabraknąć. Jeśli możesz się już zalogować, wyślij zeznanie za 2021 r. jeszcze w tym roku. Od 1 stycznia 2027 r. najstarszy możliwy rok to 2022.
 
 Zeznanie złożone przed 1 kwietnia daje szansę na odpowiedź przed 1 lipca – pismo o przyjęciu zeznania albo decyzję tymczasową (voorlopige aanslag) z wypłatą. Ostateczną decyzję (definitieve aanslag) urząd może wydać do 3 lat po końcu roku. Przy zeznaniu po 1 maja mogą dojść odsetki (belastingrente) – przy dopłacie do zapłaty, a przy zwrocie na Twoją korzyść.
 
@@ -135,7 +137,7 @@ Gdy jesteś **kwalifikującym się podatnikiem zagranicznym** (kwalificerend bui
 
 Inkomensverklaring wypełnia się po złożeniu PIT w Polsce, bo musi pokazywać dochody z polskiego zeznania. Wysyła się ją do biura Belastingdienst w Heerlen (Postbus 2577, 6401 DB Heerlen). Bez niej urząd nie rozpatrzy zeznania jako kwalifikującego się podatnika. Jeśli była już wysłana wcześniej, a sytuacja się nie zmieniła, nowej zwykle nie trzeba.
 
-| Co przysługuje | Ponad 90% dochodu z Holandii | Mniej niż 90% |
+| Co przysługuje | Co najmniej 90% dochodu z Holandii | Mniej niż 90% |
 | --- | --- | --- |
 | Część składkowa ulg | tak – za miesiące ubezpieczenia w Holandii | tak – za miesiące ubezpieczenia w Holandii |
 | Część podatkowa ulgi ogólnej | tak | **nie** |
@@ -146,23 +148,28 @@ Polski dochód w Holandii nie jest opodatkowany, ale może odebrać status – a
 
 ## Dlaczego zamiast zwrotu może wyjść dopłata?
 
-To częsta niespodzianka po krótkim sezonie. Pracodawca stosujący loonheffingskorting odejmuje co miesiąc 1/12 rocznych ulg. Tymczasem przy mieszkaniu w Polsce **część składkowa ulg należy się tylko za miesiące ubezpieczenia** w Holandii. Po dwóch czy sześciu miesiącach pracy urząd odbiera więc część ulgi, którą pracownik już dostał w pensji.
+Pracodawca stosujący loonheffingskorting liczy ulgi od pensji miesięcznej, tak jakby praca trwała cały rok. Osobie mieszkającej w Polsce odlicza część składkową obu ulg, a część podatkową **tylko z ulgi za pracę**. W rozliczeniu rocznym działają dwie siły:
 
-Z drugiej strony zaliczka bez ulgi jest pobierana tak, jakby ulg nie było wcale. Wtedy roczne rozliczenie oddaje różnicę – i to z niej biorą się najwyższe zwroty.
+- **na plus** – przy co najmniej 90% dochodów z Holandii dochodzi część podatkowa ulgi ogólnej (najwyżej ok. 706 €), a sama ulga ogólna bywa wyższa, bo roczny dochód jest niższy, niż zakładał pracodawca,
+- **na minus** – przy niskim dochodzie rocznym spada ulga za pracę, a część składkowa ulg i tak należy się **tylko za miesiące ubezpieczenia** w Holandii.
+
+Po krótkim sezonie minus bywa większy i wychodzi dopłata. Dochody spoza Holandii powyżej 10% całości pogarszają wynik, bo odbierają cały pierwszy plus.
 
 ```wykres
 typ: linia
-tytul: Zwrot (+) albo dopłata (−) przy 3000 € brutto miesięcznie
+tytul: Zwrot (+) albo dopłata (−), gdy pracodawca stosował ulgę – 3000 € brutto miesięcznie
 jednostka: €
-os: 2 mies., 3 mies., 4 mies., 6 mies., 8 mies., 10 mies., 12 mies.
-zrodlo: obliczenia Policzalni według tabel Belastingdienst 2026; ponad 90% dochodu z Holandii, bez innych odliczeń
-bez ulgi u pracodawcy | 952, 1476, 1997, 3669, 5821, 7386, 8212
-z ulgą loonheffingskorting | -363, -456, -490, -437, 346, 543, 0
+os: 6 mies., 7 mies., 8 mies., 9 mies., 10 mies., 11 mies., 12 mies.
+zrodlo: obliczenia Policzalni według tabel Belastingdienst 2026, szacunek
+bez innych dochodów | -130, 254, 756, 1109, 1055, 844, 615
+8000 € dochodu w Polsce | -836, -452, 51, 403, 353, 186, 0
 ```
 
-Jest też mechanizm ochronny. Jeśli pracodawca naliczył wyższą ulgę za pracę niż wynika z rocznego dochodu, a dochód z pracy nie przekracza 45 593 €, urząd przejmuje kwotę pracodawcy (do 5685 €). Ulgi ogólnej ta zasada nie obejmuje.
+Bez ulgi u pracodawcy zaliczka jest pobierana tak, jakby ulg nie było wcale. Stąd biorą się najwyższe zwroty: przy tej samej pensji ok. 3669 € po 6 miesiącach i ok. 8212 € po całym roku. To nie jest dodatkowy zysk – z ulgą te pieniądze przychodzą co miesiąc w wypłacie.
 
-> **Przykład.** Pracownik z Polski przepracował w szklarni 6 miesięcy po 3000 € brutto i nie miał innych dochodów w 2026 r. Bez ulgi u pracodawcy pobrano 6435 €, a należny podatek ze składkami to 2766 € – **zwrot ok. 3669 €**. Ten sam pracownik z ulgą co miesiąc miał pobrane 2329 €, więc w rozliczeniu **dopłaci ok. 437 €**.
+Jest też mechanizm ochronny. Jeśli pracodawca naliczył wyższą ulgę za pracę, niż wynika z rocznego dochodu, a dochód z pracy nie przekracza 45 593 €, urząd przejmuje kwotę pracodawcy (do 5685 €). Dotyczy to zwykle pracy krótszej niż pół roku. Szacunek jest wtedy mniej pewny, więc wynik sprawdź w Mijn Belastingdienst.
+
+> **Przykład.** 6 miesięcy pracy w szklarni po 3000 € brutto, bez innych dochodów w 2026 r. Należny podatek ze składkami to 2766 €. Jeśli pracodawca nie stosował ulgi, pobrał 6435 € – **zwrot ok. 3669 €**. Jeśli stosował ją co miesiąc, pobrał ok. 2636 € – **dopłata ok. 130 €**. Przy 8000 € dochodu w Polsce dopłata rośnie do ok. 836 €.
 
 ![Pracownik zrywa pomidory w szklarni](../../assets/poradniki/zwrot-podatku-z-holandii/szklarnia.jpg)
 
@@ -183,7 +190,7 @@ Kalkulator liczy według tabel na 2026 r. dla osoby przed wiekiem emerytalnym AO
 | BSN (burgerservicenummer) | numer podatnika w Holandii | z rejestracji w gminie albo RNI |
 | Jaaropgaaf od każdego pracodawcy | dochód i pobrana zaliczka | od pracodawcy lub agencji po zakończeniu roku |
 | Ostatni pasek płacowy (loonstrook) | kontrola kwot | od pracodawcy |
-| Inkomensverklaring | pełne ulgi (ponad 90% dochodu z Holandii) | formularz Belastingdienst, potwierdza polski US |
+| Inkomensverklaring | pełne ulgi (co najmniej 90% dochodu z Holandii) | formularz Belastingdienst, potwierdza polski US |
 | DigiD albo europejski login | zeznanie online | digid.nl lub krajowy środek identyfikacji |
 | Numer konta | wypłata zwrotu | podaje się w Mijn Belastingdienst |
 
