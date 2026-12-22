@@ -3882,6 +3882,46 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Zwrot podatku z Holandii za 2026 r. (src/lib/podatek-holandia.ts)
+  'zwrot-holandia': async () => {
+    const { zwrotHolandia } = await import('./podatek-holandia');
+    return (el) => {
+      const eur = (n: number) => n.toLocaleString('pl-PL', { maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+      el.innerHTML = `<h3>Zwrot czy dopłata w Holandii za 2026 rok?</h3>
+        <label>Dochód w Holandii z jaaropgaaf – fiscaal loon (€)<input type="number" min="0" step="500" value="18000" data-i="y"></label>
+        <label>Miesiące pracy w Holandii w 2026 r.<input type="number" min="1" max="12" step="1" value="6" data-i="m"></label>
+        <label>Pobrany podatek – ingehouden loonheffing (€, 0 – oszacuj)<input type="number" min="0" step="50" value="0" data-i="p"></label>
+        <label>Dochody spoza Holandii w 2026 r., np. w Polsce (€)<input type="number" min="0" step="500" value="0" data-i="pl"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="u" checked> Pracodawca stosował ulgę (loonheffingskorting)</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const r = zwrotHolandia({ dochod: v('y'), miesiace: Math.min(12, Math.max(1, v('m') || 12)), dochodPoza: v('pl'), pobrany: v('p'), zUlga: el.querySelector<HTMLInputElement>('[data-c="u"]')!.checked });
+        const w: [string, string][] = [
+          ['Podatek (8,10% w 1. progu)', eur(r.podatek)],
+          ['Składki volksverzekeringen', eur(r.skladki)],
+          ['Ulgi – część podatkowa', '−' + eur(r.ulgaPodatek)],
+          ['Ulgi – część składkowa', '−' + eur(r.ulgaSkladki)],
+          ['Należne za 2026 r.', eur(r.nalezny)],
+          [r.pobranySzacowany ? 'Pobrane (szacunek)' : 'Pobrane przez pracodawcę', eur(r.pobrany)],
+        ];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = r.zwrot >= 1 ? `Zwrot ok. ${eur(r.zwrot)}` : r.zwrot <= -1 ? `Dopłata ok. ${eur(-r.zwrot)}` : 'Ani zwrotu, ani dopłaty';
+        const uw: string[] = [];
+        uw.push(r.kwalifikujacy
+          ? `Ponad 90% dochodu z Holandii – masz pełne ulgi, ale potrzebna jest inkomensverklaring potwierdzona przez polski urząd skarbowy.`
+          : `Z Holandii jest tylko ${Math.round(r.udzialNl * 100)}% dochodu – z części podatkowej ulg zostaje sama arbeidskorting.`);
+        if (r.zwrot <= -1) uw.push('Dopłata bierze się zwykle z ulgi odliczanej co miesiąc przy pracy przez część roku. Gdy przekracza granicę (za 2025 r. 57 €), zeznanie trzeba złożyć nawet bez wezwania.');
+        uw.push('Szacunek bez wieku AOW, kosztów i ulg rodzinnych; wiążącą kwotę ustala Belastingdienst.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

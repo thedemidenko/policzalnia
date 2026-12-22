@@ -120,8 +120,8 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
   { tytul: 'Pracuję za granicą', opis: 'Zwrot podatku, Kindergeld i PIT w Polsce.', ikona: 'globus', sekcja: 'praca', linki: [
     { t: 'Podatek z Niemiec', h: '/poradniki/rozliczenie-podatku-z-niemiec/', typ: 'poradnik' },
     { t: 'Kindergeld a 800 plus', h: '/poradniki/kindergeld/', typ: 'poradnik' },
+    { t: 'Zwrot podatku z Holandii', h: '/poradniki/zwrot-podatku-z-holandii/', typ: 'poradnik' },
     { t: 'Dochody z zagranicy w PIT', h: '/poradniki/dochody-z-zagranicy/', typ: 'poradnik' },
-    { t: 'Kursy walut NBP', h: '/firma/kursy-walut-nbp/' },
   ] },
   { tytul: 'Liczę domowe rachunki', opis: 'Prąd, paliwo, ocieplenie domu i inflacja.', ikona: 'zarowka', sekcja: 'oszczedzanie', linki: [
     { t: 'Rachunek za prąd', h: '/oszczedzanie/rachunek-za-prad/' },
@@ -161,6 +161,7 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'Wspólne rozliczenie z małżonkiem', h: '/firma/wspolne-rozliczenie/' },
     { t: 'Ulgi podatkowe', h: '/poradniki/ulgi-podatkowe/', typ: 'poradnik' },
     { t: 'PIT-37 pole po polu', h: '/poradniki/pit-37/', typ: 'poradnik' },
+    { t: 'Zwrot podatku z Holandii', h: '/poradniki/zwrot-podatku-z-holandii/', typ: 'poradnik' },
   ] },
   4: { tytul: 'Kwiecień – ostatnia prosta z PIT', linki: [
     { t: 'Kalkulator zwrotu podatku', h: '/praca/kalkulator-zwrotu-podatku/' },

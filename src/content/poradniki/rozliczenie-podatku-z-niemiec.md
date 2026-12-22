@@ -12,7 +12,7 @@ w_skrocie:
   - "Wspólne rozliczenie z małżonkiem z Polski wymaga, żeby dochody spoza Niemiec nie przekraczały <b>18 522 €</b> (za 2026 r.) albo 10% dochodów pary, oraz zaświadczenia polskiego urzędu skarbowego."
   - "W Polsce pensja z Niemiec jest zwolniona, ale przy innych dochodach w Polsce trzeba złożyć <b>PIT-36 z PIT/ZG</b> do 30 kwietnia 2027 r."
 kalkulatory: [kalkulator-zwrotu-podatku, kursy-walut-nbp, wspolne-rozliczenie, dieta-zagraniczna]
-czytaj_tez: [dochody-z-zagranicy, kindergeld, delegacja-zagraniczna, kwota-wolna-od-podatku]
+czytaj_tez: [dochody-z-zagranicy, zwrot-podatku-z-holandii, kindergeld, delegacja-zagraniczna, kwota-wolna-od-podatku]
 okladka: ../../assets/poradniki/rozliczenie-podatku-z-niemiec/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -232,6 +232,6 @@ Umowa o unikaniu podwójnego opodatkowania między Polską a Niemcami przewiduje
 - **Pensja z Niemiec to jedyny dochód w roku** – PIT w Polsce składać nie trzeba.
 - **Są też dochody w Polsce** opodatkowane skalą (etat, zlecenie, najem na skali) albo ma być wspólne rozliczenie z małżonkiem – składa się **PIT-36 z PIT/ZG** do 30 kwietnia 2027 r. Euro przelicza się po kursie NBP z ostatniego dnia roboczego przed wypłatą.
 
-Szczegóły – z przykładem liczbowym, przeliczaniem walut i ulgą abolicyjną – są w poradniku [dochody z zagranicy – jak rozliczyć w Polsce](/poradniki/dochody-z-zagranicy/). Kursy z właściwych dni pobierze [kalkulator kursów walut NBP](/firma/kursy-walut-nbp/), a polski zwrot policzy [kalkulator zwrotu podatku](/praca/kalkulator-zwrotu-podatku/).
+Szczegóły – z przykładem liczbowym, przeliczaniem walut i ulgą abolicyjną – są w poradniku [dochody z zagranicy – jak rozliczyć w Polsce](/poradniki/dochody-z-zagranicy/). Kursy z właściwych dni pobierze [kalkulator kursów walut NBP](/firma/kursy-walut-nbp/), a polski zwrot policzy [kalkulator zwrotu podatku](/praca/kalkulator-zwrotu-podatku/). Przy pracy w Holandii zasady są inne – pensję trzeba wykazać w Polsce zawsze, a o zwrocie decydują ulgi holenderskie; opisujemy to w poradniku [zwrot podatku z Holandii](/poradniki/zwrot-podatku-z-holandii/).
 
 Warto pamiętać o kolejności. W zaświadczeniu Bescheinigung EU/EWR polski urząd skarbowy potwierdza dochody z Polski za dany rok, więc przy Splittingu wygodnie jest najpierw złożyć PIT w Polsce, a potem zeznanie w Niemczech. Ogólne zasady polskiego zeznania są w tekście [jak rozliczyć PIT](/poradniki/jak-rozliczyc-pit/), a kwotę wolną w Polsce wyjaśnia poradnik o [kwocie wolnej od podatku](/poradniki/kwota-wolna-od-podatku/). Wyjazdy służbowe – inaczej niż praca u niemieckiego pracodawcy – opisuje poradnik [delegacja zagraniczna](/poradniki/delegacja-zagraniczna/).
