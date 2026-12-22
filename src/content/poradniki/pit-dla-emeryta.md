@@ -10,7 +10,7 @@ w_skrocie:
   - "<b>PIT-37</b> złożysz, gdy chcesz odliczyć ulgę (np. rehabilitacyjną), rozliczyć się z małżonkiem lub jako samotny rodzic albo obok emerytury była praca."
   - "<b>PIT-11A</b> zamiast PIT-40A oznacza, że ZUS nie rozliczył podatku – najczęściej z powodu nadpłaty zaliczek. Zeznanie trzeba wtedy złożyć samodzielnie."
   - "Emerytura do <b>2500 zł brutto</b> miesięcznie jest wolna od podatku – potrąca się tylko składkę zdrowotną 9%."
-  - "Najem prywatny rozlicza się osobno w PIT-28, a emeryturę z zagranicy – w PIT-36."
+  - "Najem prywatny rozlicza się osobno w PIT-28, a emeryturę z zagranicy – w PIT-36, chyba że umowa z danym krajem oddaje podatek tamtemu państwu (tak jest z publiczną emeryturą z Niemiec)."
 kalkulatory: [waloryzacja-emerytur, kalkulator-zwrotu-podatku, renta-wdowia]
 czytaj_tez: [13-emerytura, praca-na-emeryturze, ulga-rehabilitacyjna]
 okladka: ../../assets/poradniki/pit-dla-emeryta/okladka.jpg
@@ -35,7 +35,7 @@ zrodla:
     url: https://www.podatki.gov.pl/media/10334/poradnik-dla-emerytów-i-rencistów-jak-prawidłowo-rozliczyć-pit.pdf
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-22
 draft: false
 ---
 
@@ -59,7 +59,8 @@ Zeznanie składa się tylko w kilku sytuacjach:
 | rozliczenie z małżonkiem albo jako samotny rodzic | PIT-37 |
 | obok emerytury praca na etacie lub zleceniu | PIT-37 (emerytura + pensja razem) |
 | ZUS przysłał **PIT-11A** zamiast PIT-40A | PIT-37 |
-| emerytura z zagranicy | PIT-36 z załącznikiem PIT/ZG |
+| emerytura z zagranicy opodatkowana w Polsce | PIT-36, a przy metodzie z umowy także PIT/ZG |
+| emerytura z niemieckiej Deutsche Rentenversicherung | nic – podatek jest tylko w Niemczech |
 | najem prywatny | PIT-28 (osobno, PIT-40A zostaje) |
 | sprzedaż akcji, mieszkania przed 5 latami | PIT-38, PIT-39 (osobno) |
 
@@ -119,7 +120,7 @@ PIT-37 złożony przez emeryta **zastępuje** PIT-40A – podatek z zeznania jes
 
 - **Praca obok emerytury** – pensję i emeryturę rozlicza się razem w PIT-37. Pracodawca i ZUS pobierają zaliczki osobno, więc przy wyższych dochodach może wyjść dopłata. Zasady dorabiania opisujemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/). W roku przejścia na emeryturę w PIT-11 od pracodawcy jest też [odprawa emerytalna](/poradniki/odprawa-emerytalna/) – opodatkowana, ale bez składek ZUS.
 - **Najem prywatny** – ryczałt 8,5% rozlicza się osobno w PIT-28; PIT-40A pozostaje ważny. Więcej w poradniku o [ryczałcie od najmu](/poradniki/ryczalt-od-najmu/).
-- **Emerytura z zagranicy** (np. z Niemiec) – rozlicza się ją w **PIT-36** z załącznikiem PIT/ZG, metodą wskazaną w umowie o unikaniu podwójnego opodatkowania z danym krajem. Obie metody opisuje poradnik [dochody z zagranicy](/poradniki/dochody-z-zagranicy/).
+- **Emerytura z zagranicy** – o miejscu opodatkowania decyduje umowa z danym krajem. Jeśli podatek należy się w Polsce, składa się **PIT-36**, w razie potrzeby z załącznikiem PIT/ZG. Metody opisuje poradnik [dochody z zagranicy](/poradniki/dochody-z-zagranicy/). Wyjątkiem jest [emerytura z Niemiec](/poradniki/emerytura-z-niemiec/) z Deutsche Rentenversicherung: podatek płaci się tylko tam i nie wykazuje się jej w polskim zeznaniu.
 - **Renta rodzinna lub renta wdowia** – są w PIT-40A razem z emeryturą; nic dodatkowo nie składasz. Ile wynosi renta wdowia, policzysz w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).
 
 Termin na wszystkie zeznania: **od 15 lutego do 30 kwietnia 2027 r.** Jak złożyć zeznanie krok po kroku, opisujemy w poradniku [jak rozliczyć PIT za 2026](/poradniki/jak-rozliczyc-pit/).

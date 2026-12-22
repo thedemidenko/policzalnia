@@ -2167,7 +2167,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
         ['praca', 'obok emerytury praca w 2026 r. (etat, zlecenie)'],
         ['11a', 'ZUS przysłał PIT-11A zamiast PIT-40A'],
         ['najem', 'wynajmuję mieszkanie (najem prywatny)'],
-        ['zagr', 'mam emeryturę z zagranicy'],
+        ['zagr', 'mam emeryturę z zagranicy opodatkowaną w Polsce (niemieckiej z Deutsche Rentenversicherung nie zaznaczaj)'],
         ['kap', 'sprzedaż akcji albo mieszkania przed upływem 5 lat'],
       ];
       el.innerHTML = `<h3>Czy jako emeryt musisz składać PIT za 2026 rok?</h3>
@@ -3976,6 +3976,59 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
         if (cel === 'stypendium' && pit !== 'brak') uw.push('Zapytaj uczelnię, czy przyjmie ZAS-DFU: nie ma na nim przychodów zwolnionych z podatku.');
         if (cel === 'zagranica') uw.push('Formularz w obcym języku wymaga tłumaczenia przysięgłego.');
         if (cel === 'krus') uw.push('Zamiast zaświadczenia KRUS przyjmuje też oświadczenie.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Emerytura z Niemiec: kwota, wiek, składka zdrowotna i podatek (src/lib/emerytura-niemcy.ts)
+  'emerytura-niemcy': async () => {
+    const { emeryturaNiemcy, wiekTekst } = await import('./emerytura-niemcy');
+    return (el) => {
+      const f = (n: number, d: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 0, maximumFractionDigits: d, useGrouping: 'always' } as Intl.NumberFormatOptions);
+      const eur = (n: number) => f(n, 0) + ' €';
+      el.innerHTML = `<h3>Ile emerytury z Niemiec dostaniesz?</h3>
+        <label>Rok urodzenia<input type="number" min="1945" max="2005" step="1" value="1961" data-i="rok"></label>
+        <label>Lata pracy w Niemczech ze składkami<input type="number" min="0" max="50" step="0.5" value="10" data-i="de"></label>
+        <label>Lata ubezpieczenia w Polsce i innych krajach UE<input type="number" min="0" max="50" step="1" value="25" data-i="pl"></label>
+        <label>Średnia pensja w Niemczech, w dzisiejszych realiach (€ brutto miesięcznie)<input type="number" min="0" step="100" value="3000" data-i="b"></label>
+        <label>Emerytura lub renta z ZUS albo KRUS brutto (zł miesięcznie, 0 – brak)<input type="number" min="0" step="100" value="3000" data-i="zus"></label>
+        <label>Kurs euro (zł)<input type="number" min="3" max="7" step="0.01" value="4.43" data-i="k"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="w"> Chcę przejść w wieku 63 lat</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const od63 = el.querySelector<HTMLInputElement>('[data-c="w"]')!.checked;
+        const kurs = v('k') || 4.43;
+        const r = emeryturaNiemcy({ rokUrodzenia: v('rok') || 1961, lataNiemcy: v('de'), lataPolska: v('pl'), brutto: v('b'), od63, polskaZl: v('zus'), kurs });
+        if (r.status !== 'ok') {
+          o('lista').innerHTML = '';
+          o('werdykt').textContent = r.status === 'ponizej-roku' ? 'Niemcy nie wypłacą osobnej emerytury' : 'Za krótki staż – potrzeba 5 lat łącznie';
+          o('opis').textContent = r.status === 'ponizej-roku'
+            ? 'Przy mniej niż roku składek niemiecki okres może uwzględnić ZUS. Podaj go we wniosku na formularzu E 207.'
+            : 'Liczą się razem lata z Niemiec, Polski i innych krajów UE. Bez 5 lat można po osiągnięciu wieku emerytalnego wystąpić o zwrot składek.';
+          return;
+        }
+        const w: [string, string][] = [
+          ['Od jakiego wieku', wiekTekst(r.wiek)],
+          ['Zebrane punkty', f(r.punkty, 2)],
+          ['Emerytura brutto', `${eur(r.brutto)} (${f(r.brutto * kurs, 0)} zł)`],
+          ['Składka zdrowotna w Polsce (9%)', r.zdrowotna ? '−' + eur(r.zdrowotna) : '0 €'],
+          ['Podatek w Niemczech bez wniosku', `${eur(r.podatekOgraniczony)} rocznie`],
+          ['Podatek z pełną kwotą wolną', r.podatekNaWniosek === null ? 'nie przysługuje' : `${eur(r.podatekNaWniosek)} rocznie`],
+        ];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Na rękę ok. ${eur(r.naReke)}, czyli ${f(r.naReke * kurs, 0)} zł miesięcznie`;
+        const uw: string[] = [];
+        if (od63) uw.push(r.mozna63 ? `Wcześniejsze przejście obniża emeryturę na stałe o ${f(r.potracenie * 100, 1)}%.` : 'Przejście w wieku 63 lat wymaga 35 lat stażu łącznie, więc liczymy pełny wiek.');
+        if (r.podatekNaWniosek === null) uw.push('Dochody spoza Niemiec przekraczają 9261 € rocznie. Blisko granicy i tak warto złożyć wniosek, bo urząd liczy je według niemieckich zasad.');
+        else if (r.podatekNaWniosek < r.podatekOgraniczony) uw.push(`Wniosek o pełną kwotę wolną daje ${eur(r.podatekOgraniczony - r.podatekNaWniosek)} rocznie.`);
+        if (!v('zus')) uw.push('Bez polskiej emerytury bank nie pobiera polskiej składki, ale mogą być potrącane niemieckie składki zdrowotne.');
+        uw.push('Szacunek na wartościach z 2026 r. Wiążącą kwotę podaje Deutsche Rentenversicherung.');
         o('opis').textContent = uw.join(' ');
       };
       el.addEventListener('input', licz);

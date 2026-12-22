@@ -89,7 +89,7 @@ Daty zmiany metody według Ministerstwa Finansów:
 | 2024 | Bułgaria, Chiny, Rumunia, Meksyk |
 | 2025 | Tunezja |
 
-> **Uwaga.** Umowa może przewidywać inną metodę dla innego rodzaju dochodu, np. emerytury, dywidendy czy pracy na statku. Przed wysłaniem zeznania sprawdź tekst syntetyczny umowy w wykazie na podatki.gov.pl – lista powyżej dotyczy pracy najemnej i nie obejmuje wszystkich państw.
+> **Uwaga.** Umowa może przewidywać inną metodę dla innego rodzaju dochodu, np. emerytury, dywidendy czy pracy na statku. Publiczna [emerytura z Niemiec](/poradniki/emerytura-z-niemiec/) jest opodatkowana tylko w Niemczech. Przed wysłaniem zeznania sprawdź tekst syntetyczny umowy w wykazie na podatki.gov.pl – lista powyżej dotyczy pracy najemnej i nie obejmuje wszystkich państw.
 
 ## Jak działa wyłączenie z progresją?
 

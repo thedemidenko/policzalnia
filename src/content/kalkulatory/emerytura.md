@@ -34,6 +34,7 @@ poradniki:
   - swiadczenie-przedemerytalne
   - 13-emerytura
   - mama-4-plus
+  - emerytura-z-niemiec
   - bon-senioralny
   - wczesniejsza-emerytura
   - praca-na-emeryturze

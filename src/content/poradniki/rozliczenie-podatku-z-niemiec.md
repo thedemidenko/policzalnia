@@ -12,7 +12,7 @@ w_skrocie:
   - "Wspólne rozliczenie z małżonkiem z Polski wymaga, żeby dochody spoza Niemiec nie przekraczały <b>18 522 €</b> (za 2026 r.) albo 10% dochodów pary, oraz zaświadczenia polskiego urzędu skarbowego."
   - "W Polsce pensja z Niemiec jest zwolniona, ale przy innych dochodach w Polsce trzeba złożyć <b>PIT-36 z PIT/ZG</b> do 30 kwietnia 2027 r."
 kalkulatory: [kalkulator-zwrotu-podatku, kursy-walut-nbp, wspolne-rozliczenie, dieta-zagraniczna]
-czytaj_tez: [dochody-z-zagranicy, zwrot-podatku-z-holandii, kindergeld, delegacja-zagraniczna, kwota-wolna-od-podatku]
+czytaj_tez: [dochody-z-zagranicy, emerytura-z-niemiec, zwrot-podatku-z-holandii, kindergeld, delegacja-zagraniczna, kwota-wolna-od-podatku]
 okladka: ../../assets/poradniki/rozliczenie-podatku-z-niemiec/okladka.jpg
 zdjecia: Freepik
 faq:
