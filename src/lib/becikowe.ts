@@ -17,3 +17,18 @@ export function becikowe(x: { osoby: number; dochod: number; opieka10: boolean; 
   const dodatek = x.opieka10 && naOsobe <= prog ? 1000 : 0;
   return { naOsobe, zapomoga, dodatek, razem: zapomoga + dodatek };
 }
+
+/** Miesięczny dochód z etatu według ustawy (art. 3 pkt 1 lit. a): przychód minus koszty 250 zł, składki 13,71%, zdrowotna 9%
+ *  i należny podatek roczny (skala, kwota zmniejszająca 3600 zł). Pełny rok pracy, bez ulg. Parametry te same w 2025 i 2026 r. */
+export function dochodZEtatu(brutto: number): number {
+  const rok = brutto * 12, skladki = rok * 0.1371, zdrowotna = (rok - skladki) * 0.09, koszty = 3000;
+  const podstawa = Math.round(rok - skladki - koszty);
+  const podatek = Math.max(0, Math.round(podstawa <= 120000 ? podstawa * 0.12 - 3600 : 10800 + (podstawa - 120000) * 0.32));
+  return Math.round(((rok - skladki - zdrowotna - podatek - koszty) / 12) * 100) / 100;
+}
+/** Najwyższa pensja brutto (w pełnych złotych) każdego z pracujących rodziców, przy której rodzina mieści się w progu. */
+export function maksBrutto(osoby: number, pracujacy: number): number {
+  let b = 0;
+  while ((dochodZEtatu(b + 1) * pracujacy) / osoby <= PROG_BECIKOWE) b++;
+  return b;
+}

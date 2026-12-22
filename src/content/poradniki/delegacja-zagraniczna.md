@@ -44,7 +44,7 @@ zrodla:
     url: https://www.portalfk.pl/podroze-sluzbowe/60-zl-diety-krajowej-i-wyzsze-limity-noclegow-rzad-szykuje-zmiany-w-rozliczaniu-podrozy-sluzbowych-51497.html
 autor: redakcja
 date: 2026-11-27
-updated: 2026-12-03
+updated: 2026-12-22
 draft: false
 ---
 
@@ -240,4 +240,4 @@ Firma prywatna nie musi stosować stawek z rozporządzenia. Może ustalić włas
 
 ## Czy stawki diet zagranicznych się zmienią?
 
-W styczniu 2026 r. resort pracy opublikował projekt nowych stawek: dieta krajowa ma wzrosnąć do 60 zł, a część diet i limitów zagranicznych też pójdzie w górę (np. limit hotelu w Niemczech do 220 EUR). Do 27 listopada 2026 r. nowe rozporządzenie nie zostało jednak ogłoszone – obowiązują stawki z 2022 r. Po ogłoszeniu zmian zaktualizujemy ten poradnik i [kalkulator diety zagranicznej](/praca/dieta-zagraniczna/).
+W styczniu 2026 r. resort pracy opublikował projekt nowych stawek: dieta krajowa ma wzrosnąć do 60 zł, a część diet i limitów zagranicznych też pójdzie w górę (np. limit hotelu w Niemczech do 220 EUR). Wersja z 21 maja 2026 r. zakłada start 1 stycznia 2027 r., ale do 22 grudnia 2026 r. rozporządzenie nie zostało ogłoszone – obowiązują stawki z 2022 r. Po ogłoszeniu zmian zaktualizujemy ten poradnik i [kalkulator diety zagranicznej](/praca/dieta-zagraniczna/).

@@ -16,6 +16,10 @@ czytaj_tez: [ulga-na-powrot, ulgi-podatkowe, ulga-na-dzieci]
 okladka: ../../assets/poradniki/zerowy-pit/okladka.jpg
 zdjecia: Freepik
 faq:
+  - pytanie: Czy ulga dla młodych będzie w 2027 roku?
+    odpowiedz: Tak. Ulga dla młodych obowiązuje też w 2027 r., z tym samym limitem 85 528 zł przychodu i na tych samych zasadach. Przysługuje do dnia 26. urodzin włącznie.
+  - pytanie: Czy ulga dla młodych i kwota wolna od podatku się sumują?
+    odpowiedz: Tak. Najpierw do 85 528 zł przychodu działa ulga, a od dochodu ponad ten limit odlicza się jeszcze kwotę wolną 30 000 zł. Na etacie daje to ok. 123 700 zł brutto rocznie bez podatku.
   - pytanie: Do kiedy przysługuje ulga dla młodych?
     odpowiedz: Do dnia 26. urodzin włącznie. Liczy się dzień otrzymania pieniędzy, a nie miesiąc, za który są wypłacane – pensja za miesiąc urodzin wypłacona już po 26. urodzinach jest opodatkowana. Tak wynika z objaśnień podatkowych Ministra Finansów z 14 kwietnia 2020 r.
   - pytanie: Jaki jest limit ulgi dla młodych w 2027 roku?
@@ -39,7 +43,7 @@ zrodla:
     url: https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=1898
 autor: redakcja
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-22
 draft: false
 ---
 
@@ -93,6 +97,14 @@ Wyliczenia dla swojej pensji zrobisz w [kalkulatorze wynagrodzeń](/praca/kalkul
 ### Co z ulgą w roku 26. urodzin?
 
 Ulga przysługuje **do dnia 26. urodzin włącznie**. Liczy się dzień, w którym pieniądze zostały wypłacone (postawione do dyspozycji), a nie miesiąc, za który należy się pensja. Przykład: osoba z urodzinami 15 maja dostaje pensję za kwiecień 10 maja – bez podatku. Pensja za maj wypłacona 10 czerwca jest już opodatkowana, choć dotyczy pracy częściowo przed urodzinami.
+
+| Rok urodzenia | Ulga dla młodych w 2027 r. |
+| --- | --- |
+| 2002 lub później | przez cały rok |
+| 2001 | do dnia 26. urodzin w 2027 r. |
+| 2000 lub wcześniej | nie przysługuje |
+
+Limit **nie maleje proporcjonalnie**. Kto kończy 26 lat w czerwcu 2027 r., ma do dnia urodzin całe 85 528 zł, a nie połowę. Od wypłat po urodzinach nadal odlicza się [kwotę wolną 30 000 zł](/poradniki/kwota-wolna-od-podatku/).
 
 Według objaśnień Ministra Finansów ulgą objęte jest też wynagrodzenie chorobowe wypłacane przez pracodawcę. Zasiłek chorobowy z ZUS już nie – zwalnia się tylko zasiłek macierzyński.
 
