@@ -109,7 +109,7 @@ Ustawa nie zakazuje łączenia. Wyklucza tylko sytuację, w której masz już em
 | renta rodzinna po mężu niższa od najniższej emerytury | dopełnienie do 1978,49 zł brutto |
 | renta rodzinna albo renta wdowia co najmniej równa najniższej emeryturze | nie przysługuje |
 | emerytura rolnicza z KRUS niższa od najniższej | dopełnienie – wniosek składasz w KRUS |
-| emerytura z zagranicy (np. z Niemiec) | liczy się jako dochód – jeśli razem z polską przekracza najniższą emeryturę, ZUS zwykle odmówi |
+| emerytura z zagranicy (np. [z Niemiec](/poradniki/emerytura-z-niemiec/)) | liczy się jako dochód – jeśli razem z polską przekracza najniższą emeryturę, ZUS zwykle odmówi |
 | renta socjalna | nie przysługuje – renta socjalna jest równa najniższej emeryturze |
 | zasiłek stały z pomocy społecznej | Mama 4 plus wlicza się do dochodu, więc zasiłek może zmaleć |
 
@@ -147,7 +147,7 @@ Do wniosku dołącz (art. 4):
 - **zagraniczny akt urodzenia**, jeśli dziecko nie ma polskiego aktu,
 - **postanowienie sądu** o rodzinie zastępczej – przy dzieciach przyjętych na wychowanie,
 - **oświadczenie** o sytuacji osobistej, rodzinnej, majątkowej i materialnej: ile dzieci, czy były przerwy w wychowywaniu, czy masz emeryturę, pracę, gospodarstwo, inne dochody, czy mieszkasz w Polsce,
-- zaświadczenia o dochodach – np. z urzędu skarbowego czy od pracodawcy.
+- [zaświadczenia o dochodach](/poradniki/zaswiadczenie-o-dochodach/) – np. z urzędu skarbowego czy od pracodawcy.
 
 Oświadczenie składa się pod rygorem odpowiedzialności karnej. Jeśli czegoś zabraknie, ZUS wezwie do uzupełnienia w terminie co najmniej 7 dni. Brak odpowiedzi oznacza odmowę (art. 6 ust. 1).
 

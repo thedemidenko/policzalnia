@@ -12,7 +12,7 @@ w_skrocie:
   - "Dopłata z korekty to odsetki <b>10,5% rocznie</b>, a po spełnieniu dwóch warunków – <b>5,25%</b>."
   - "Przy samym błędzie w zeznaniu wystarczy korekta i dopłata. <b>Czynny żal</b> jest na sytuację, gdy zeznania w ogóle nie złożono w terminie."
 kalkulatory: [odsetki-podatkowe, kalkulator-zwrotu-podatku, przedawnienie]
-czytaj_tez: [jak-rozliczyc-pit, doplata-podatku, pit-11]
+czytaj_tez: [jak-rozliczyc-pit, doplata-podatku, pit-11, zaswiadczenie-o-dochodach]
 okladka: ../../assets/poradniki/korekta-pit/okladka.jpg
 zdjecia: Freepik
 faq:

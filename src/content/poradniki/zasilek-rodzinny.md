@@ -12,7 +12,7 @@ w_skrocie:
   - "Okres zasiłkowy: <b>1 listopada – 31 października</b>. W okresie 2026/2027 liczy się dochód z 2025 r., w okresie 2027/2028 – z 2026 r."
   - "Kwoty obowiązują od 1 listopada 2024 r. i są weryfikowane co 3 lata – nowe mogą wejść <b>od 1 listopada 2027 r.</b>"
 kalkulatory: [urlop-macierzynski, kalkulator-zwrotu-podatku, wspolne-rozliczenie]
-czytaj_tez: [800-plus, becikowe, kosiniakowe, fundusz-alimentacyjny]
+czytaj_tez: [800-plus, kindergeld, becikowe, kosiniakowe, fundusz-alimentacyjny]
 okladka: ../../assets/poradniki/zasilek-rodzinny/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -72,7 +72,7 @@ Zasiłek dostają **rodzice**, jeden z rodziców, **opiekun prawny** albo **opie
 - **21 lat**, jeśli uczy się w szkole – podstawowej, ponadpodstawowej albo artystycznej (studia się tu nie liczą),
 - **24 lat**, jeśli uczy się w szkole albo na studiach i ma orzeczenie o umiarkowanym lub znacznym stopniu niepełnosprawności.
 
-**Zasiłek nie przysługuje** (art. 7), gdy dziecko jest w związku małżeńskim, w pieczy zastępczej albo w instytucji zapewniającej całodobowe utrzymanie, gdy pełnoletnie dziecko ma prawo do zasiłku na własne dziecko albo gdy na dziecko przysługuje zasiłek rodzinny za granicą. **Samotny rodzic** musi co do zasady mieć zasądzone alimenty od drugiego rodzica – chyba że ten nie żyje, ojciec jest nieznany, powództwo o alimenty oddalono, sąd zobowiązał jednego rodzica do pokrywania całych kosztów utrzymania albo dziecko jest pod opieką naprzemienną.
+**Zasiłek nie przysługuje** (art. 7), gdy dziecko jest w związku małżeńskim, w pieczy zastępczej albo w instytucji zapewniającej całodobowe utrzymanie, gdy pełnoletnie dziecko ma prawo do zasiłku na własne dziecko albo gdy na dziecko przysługuje zasiłek rodzinny za granicą – przy świadczeniach z innego państwa UE, np. niemieckim [Kindergeld](/poradniki/kindergeld/), o tym, kto płaci, decydują unijne przepisy o koordynacji. **Samotny rodzic** musi co do zasady mieć zasądzone alimenty od drugiego rodzica – chyba że ten nie żyje, ojciec jest nieznany, powództwo o alimenty oddalono, sąd zobowiązał jednego rodzica do pokrywania całych kosztów utrzymania albo dziecko jest pod opieką naprzemienną.
 
 ## Jakie jest kryterium dochodowe i jak działa złotówka za złotówkę?
 

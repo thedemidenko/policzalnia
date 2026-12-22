@@ -70,7 +70,7 @@ Korzyść pojawia się tylko przy **nierównych dochodach**:
 
 Korzyść ma dwa źródła:
 
-1. **Niewykorzystana kwota wolna** – gdy jedno z małżonków ma dochód poniżej 30 000 zł (albo wcale), część jego kwoty wolnej przepada przy rozliczeniu osobnym. Maksymalny zysk z tego tytułu: 3600 zł.
+1. **Niewykorzystana [kwota wolna](/poradniki/kwota-wolna-od-podatku/)** – gdy jedno z małżonków ma dochód poniżej 30 000 zł (albo wcale), część jego kwoty wolnej przepada przy rozliczeniu osobnym. Maksymalny zysk z tego tytułu: 3600 zł.
 2. **Drugi próg** – gdy jedno zarabia ponad 120 000 zł, a drugie mniej, część dochodu „przechodzi” z 32% do 12%. Tu zysk może sięgać kilkunastu tysięcy złotych.
 
 Gdy oboje mają dochód powyżej 30 000 zł i poniżej 120 000 zł, wspólne rozliczenie **nic nie zmienia** – ale też nie szkodzi. Sprawdź swoją parę:

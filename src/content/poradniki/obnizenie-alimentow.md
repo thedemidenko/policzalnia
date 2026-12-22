@@ -137,7 +137,7 @@ Co musi się znaleźć w pozwie (na podstawie karty informacyjnej Ministerstwa S
 3. **Żądanie** – np. „obniżenie alimentów zasądzonych wyrokiem Sądu Rejonowego w … z dnia … (sygn. …) z kwoty 1200 zł do 800 zł miesięcznie, **od dnia wniesienia pozwu**”.
 4. **Wniosek o zabezpieczenie**, jeśli sytuacja jest pilna (o nim niżej).
 5. **Uzasadnienie** – co się zmieniło od ostatniego wyroku i dlaczego zmiana jest trwała i niezawiniona.
-6. **Dowody** – odpis poprzedniego wyroku lub ugody (albo przynajmniej sygnatura sprawy), zaświadczenie o zarobkach lub ich braku, świadectwo pracy, dokumentacja medyczna, akty urodzenia innych dzieci, zestawienie własnych kosztów utrzymania.
+6. **Dowody** – odpis poprzedniego wyroku lub ugody (albo przynajmniej sygnatura sprawy), zaświadczenie o zarobkach lub ich braku (do sprawy o alimenty [zaświadczenie z urzędu skarbowego](/poradniki/zaswiadczenie-o-dochodach/) jest bez opłaty), świadectwo pracy, dokumentacja medyczna, akty urodzenia innych dzieci, zestawienie własnych kosztów utrzymania.
 7. **Dowód uiszczenia opłaty** albo wniosek o zwolnienie od kosztów.
 8. **Podpis i odpis pozwu** z załącznikami dla pozwanego.
 

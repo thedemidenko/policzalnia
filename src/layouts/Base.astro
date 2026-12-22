@@ -78,7 +78,14 @@ import { TEMATY, urlTematu } from '../data/tematy';
               </div>
             </div>
           ))}
-          <a href="/poradniki/" aria-current={sekcja === 'poradniki' ? 'true' : undefined}>Poradniki</a>
+          <div class="menu-dzial">
+            <a href="/poradniki/" aria-current={sekcja === 'poradniki' ? 'true' : undefined}>Poradniki</a>
+            <div class="menu-panel szeroki">
+              <p>Poradniki według tematów</p>
+              <ul>{TEMATY.map((x) => <li><a href={urlTematu(x)} data-sekcja={x.sekcja}>{x.nazwa} <small>{x.poradniki.length}</small></a></li>)}</ul>
+              <a class="menu-wszystkie" href="/poradniki/">Wszystkie poradniki →</a>
+            </div>
+          </div>
           <div class="menu-dzial">
             <a href="/wskazniki/" aria-current={['wskazniki', 'terminarz', 'wzory'].includes(sekcja) ? 'true' : undefined}>Narzędzia</a>
             <div class="menu-panel waski">

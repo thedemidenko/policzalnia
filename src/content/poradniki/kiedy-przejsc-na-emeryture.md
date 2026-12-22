@@ -12,7 +12,7 @@ w_skrocie:
   - "Każdy rok pracy po 60. albo 65. urodzinach podnosi emeryturę o ok. <b>6–10%</b> – dochodzą składki, a dzielnik z tablicy GUS maleje o ok. 9 miesięcy."
   - "Żeby dostawać emeryturę i dalej pracować u tego samego pracodawcy, trzeba <b>rozwiązać umowę</b> – można zatrudnić się ponownie nawet następnego dnia."
 kalkulatory: [emerytura, waloryzacja-emerytur, odprawa]
-czytaj_tez: [mama-4-plus, praca-na-emeryturze, odprawa-emerytalna, pit-dla-emeryta]
+czytaj_tez: [mama-4-plus, praca-na-emeryturze, odprawa-emerytalna, pit-dla-emeryta, emerytura-z-niemiec]
 okladka: ../../assets/poradniki/kiedy-przejsc-na-emeryture/okladka.jpg
 zdjecia: Freepik
 faq:

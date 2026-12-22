@@ -58,7 +58,7 @@ Skala podatkowa w 2027 r. jest taka sama jak w 2026 r.:
 
 | Dochód roczny | Podatek |
 | --- | --- |
-| do 120 000 zł | 12% minus 3600 zł (kwota zmniejszająca podatek) |
+| do 120 000 zł | 12% minus 3600 zł ([kwota zmniejszająca podatek](/poradniki/kwota-wolna-od-podatku/)) |
 | ponad 120 000 zł | 10 800 zł + 32% nadwyżki ponad 120 000 zł |
 
 Najważniejsze zasady:

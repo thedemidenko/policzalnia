@@ -32,6 +32,8 @@ powiazane:
   - nadgodziny
 poradniki:
   - delegacja-zagraniczna
+  - rozliczenie-podatku-z-niemiec
+  - zwrot-podatku-z-holandii
 zrodla:
   - nazwa: Rozporządzenie MPiPS z 29 stycznia 2013 r. w sprawie należności z tytułu podróży służbowej (tekst jednolity Dz.U. 2023 poz. 2190)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230002190

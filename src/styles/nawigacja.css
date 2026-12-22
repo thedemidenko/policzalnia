@@ -22,6 +22,10 @@ header.top { position: sticky; top: 0; z-index: 30; background: color-mix(in srg
 }
 .menu-panel::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; } /* mostek dla kursora */
 .menu-panel.waski { width: 220px; }
+.menu-panel.szeroki { width: 500px; }
+.menu-panel.szeroki ul { grid-template-columns: 1fr 1fr; column-gap: 6px; }
+.menu-panel.szeroki li a { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-left: 3px solid var(--kolor-dzialu, var(--tusz)); border-radius: 0 8px 8px 0; }
+.menu-panel.szeroki li a small { font: 600 .75rem var(--mono); color: var(--kolor-dzialu, var(--olowek)); }
 .menu-dzial:hover .menu-panel, .menu-dzial:focus-within .menu-panel { opacity: 1; visibility: visible; translate: -50% 0; transition-delay: 0s; }
 .menu-panel p { margin: 0 0 8px; font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--kolor-dzialu, var(--olowek)); }
 .menu-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
@@ -138,3 +142,9 @@ footer a:hover { opacity: 1; color: var(--zakreslacz); }
 footer ul { gap: 0; }
 footer li a, .stopka-dol nav a { display: inline-block; padding: 6px 0; }
 .stopka-dol nav { gap: 2px 20px; }
+/* Telefon: działy w dwóch kolumnach zamiast jednej długiej listy */
+@media (max-width: 600px) {
+  .stopka-gora { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .stopka-dzial { font-size: .7rem; letter-spacing: .05em; }
+  footer a { font-size: .88rem; }
+}

@@ -2167,7 +2167,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
         ['praca', 'obok emerytury praca w 2026 r. (etat, zlecenie)'],
         ['11a', 'ZUS przysłał PIT-11A zamiast PIT-40A'],
         ['najem', 'wynajmuję mieszkanie (najem prywatny)'],
-        ['zagr', 'mam emeryturę z zagranicy'],
+        ['zagr', 'mam emeryturę z zagranicy opodatkowaną w Polsce (niemieckiej z Deutsche Rentenversicherung nie zaznaczaj)'],
         ['kap', 'sprzedaż akcji albo mieszkania przed upływem 5 lat'],
       ];
       el.innerHTML = `<h3>Czy jako emeryt musisz składać PIT za 2026 rok?</h3>
@@ -3697,6 +3697,339 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
         o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
         o('werdykt').textContent = w.tryb === 'bez-zgody' ? `Negatywny wpis do ${data(w.bankiWidzaDo)}` : w.tryb === 'zgoda' ? 'Pozytywna historia – do odwołania zgody' : 'Kredyt zniknie z widoku banków po spłacie';
         o('opis').textContent = w.opis + ' Ceny raportów według cennika BIK od 1.07.2026.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Kwota wolna od podatku: ile daje przy pensji lub emeryturze, PIT-2 (1/12, 1/24, 1/36), ulga dla młodych, wspólne rozliczenie (src/lib/kwota-wolna.ts)
+  'kwota-wolna': async () => {
+    const { etat, emerytura, efektKwotyWolnej, wspolneRozliczenie, pensjaBezPodatku } = await import('./kwota-wolna');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile daje Ci kwota wolna od podatku?</h3>
+        <label>Rok<select data-s="rok"><option value="2026">2026 (PIT za 2026)</option><option value="2027" selected>2027</option></select></label>
+        <label>Źródło dochodu<select data-s="zr"><option value="etat">pensja z umowy o pracę</option><option value="emer">emerytura lub renta z ZUS</option></select></label>
+        <label>Kwota brutto miesięcznie<input type="number" min="0" step="100" value="4950" data-i="b"></label>
+        <label>Pomniejszenie zaliczki (PIT-2)<select data-s="p2"><option value="300">300 zł – u jednego płatnika</option><option value="150">150 zł – u dwóch płatników</option><option value="100">100 zł – u trzech płatników</option><option value="0">bez pomniejszenia</option></select></label>
+        <label class="przelacznik" data-p="ml"><input type="checkbox" data-c="ml"> Mam mniej niż 26 lat (ulga dla młodych)</label>
+        <label class="przelacznik"><input type="checkbox" data-c="mz"> Małżonek bez dochodów – rozliczamy się wspólnie</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const c = (k: string) => el.querySelector<HTMLInputElement>(`[data-c="${k}"]`)!.checked;
+      const licz = () => {
+        const rok = +s('rok'), emer = s('zr') === 'emer', p2 = +s('p2');
+        const b = Math.max(0, +el.querySelector<HTMLInputElement>('[data-i="b"]')!.value || 0);
+        el.querySelector<HTMLElement>('[data-p="ml"]')!.style.display = emer ? 'none' : '';
+        let dochod: number, podatek: number, zalZ: number, zalBez: number, zwrot: number;
+        if (emer) {
+          const e = emerytura(b, p2);
+          dochod = Math.round(b * 12); podatek = e.podatekRoczny; zalZ = e.zaliczka; zalBez = emerytura(b, 0).zaliczka; zwrot = e.zaliczkiRok - podatek;
+        } else {
+          const e = etat(rok, b, p2, c('ml'));
+          dochod = e.dochod; podatek = e.podatek; zalZ = e.zaliczkaStyczen; zalBez = e.zaliczkaBezPit2; zwrot = e.roznicaZeznanie;
+        }
+        const efekt = efektKwotyWolnej(dochod);
+        const wsp = c('mz') ? wspolneRozliczenie(dochod, 0) : null;
+        const wiersze: [string, string][] = [
+          ['Dochód w roku', zc(dochod)],
+          ['Podatek bez kwoty wolnej', zc(podatek + efekt)],
+          ['Podatek za rok (PIT)', zc(podatek)],
+          ['Kwota wolna to', zc(efekt)],
+          [p2 ? `Zaliczka z PIT-2 (−${p2} zł)` : 'Zaliczka miesięcznie', zc(zalZ)],
+          ['Zaliczka bez PIT-2', zc(zalBez)],
+        ];
+        if (Math.abs(zwrot) >= 10) wiersze.push([zwrot > 0 ? 'Zwrot w zeznaniu (ok.)' : 'Dopłata w zeznaniu (ok.)', zc(Math.abs(zwrot))]);
+        if (wsp) wiersze.push(['Zysk ze wspólnego rozliczenia', zc(wsp.zysk)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = dochod === 0 ? 'Dochód zwolniony – kwota wolna nie działa'
+          : efekt < 3600 ? `Podatek 0 zł – wykorzystujesz ${zc(efekt)} z 3600 zł` : `3600 zł mniej podatku w roku`;
+        const prog = emer ? 'Emerytura do 2500 zł brutto miesięcznie jest wolna od podatku.' : `Pensja do ${zc(pensjaBezPodatku(rok))} brutto miesięcznie jest w ${rok} r. wolna od podatku (koszty 250 zł, bez ulg).`;
+        o('opis').textContent = `${prog} Składka zdrowotna (9%) i tak jest pobierana. ${wsp ? 'Przy wspólnym rozliczeniu wykorzystujecie także kwotę wolną małżonka. ' : ''}Szacunek: skala 12% i 32%, bez innych ulg.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Zwrot podatku z Niemiec za 2026 r.: taryfa §32a EStG, Werbungskosten, Splitting z małżonkiem w Polsce (src/lib/podatek-niemcy.ts)
+  'zwrot-niemcy': async () => {
+    const { zwrotNiemcy } = await import('./podatek-niemcy');
+    return (el) => {
+      const eur = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 0, maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+      el.innerHTML = `<h3>Ile może wrócić z Niemiec za 2026 rok?</h3>
+        <label>Stan cywilny<select data-s="st"><option value="s">samotnie</option><option value="m">w małżeństwie (małżonek w PL)</option></select></label>
+        <label data-p="kl">Klasa podatkowa w Niemczech<select data-s="kl"><option value="I">I</option><option value="III">III</option></select></label>
+        <label>Zarobki brutto w Niemczech w 2026 r. (€)<input type="number" min="0" step="500" value="36000" data-i="b"></label>
+        <label>Miesiące pracy w Niemczech<input type="number" min="1" max="12" step="1" value="12" data-i="m"></label>
+        <label>Pobrany podatek z Lohnsteuerbescheinigung (€, 0 – oszacuj)<input type="number" min="0" step="50" value="0" data-i="p"></label>
+        <label>Twój dochód poza Niemcami w 2026 r., np. w Polsce (€)<input type="number" min="0" step="500" value="0" data-i="pl"></label>
+        <label data-p="kl">Dochód małżonka w 2026 r. (€)<input type="number" min="0" step="500" value="0" data-i="plm"></label>
+        <label>Dojazd do pracy w Niemczech (km w jedną stronę)<input type="number" min="0" step="1" value="10" data-i="km"></label>
+        <label>Dni pracy w roku<input type="number" min="0" max="366" step="1" value="220" data-i="dn"></label>
+        <label>Odległość z pracy do domu w Polsce (km, 0 – brak)<input type="number" min="0" step="10" value="0" data-i="kd"></label>
+        <label data-p="dom">Przejazdy do domu w roku (najwyżej 1 tygodniowo)<input type="number" min="0" max="53" step="1" value="40" data-i="pd"></label>
+        <label data-p="dom">Nocleg w Niemczech miesięcznie (€)<input type="number" min="0" step="50" value="400" data-i="no"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="bd"> Nie mam dzieci (wyższa składka pielęgnacyjna)</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const m = s('st') === 'm', dom = v('kd') > 0, mies = Math.min(12, Math.max(1, v('m') || 12));
+        el.querySelectorAll<HTMLElement>('[data-p="kl"]').forEach((x) => (x.style.display = m ? '' : 'none'));
+        el.querySelectorAll<HTMLElement>('[data-p="dom"]').forEach((x) => (x.style.display = dom ? '' : 'none'));
+        const r = zwrotNiemcy({
+          brutto: v('b'), miesiace: mies, malzenstwo: m, klasa: m ? (s('kl') as 'I' | 'III') : 'I', pobrany: v('p'), dochodPl: v('pl'), dochodPlMalzonka: v('plm'),
+          kmDojazd: v('km'), dniPracy: v('dn'), kmDom: dom ? v('kd') : 0, przejazdyDom: v('pd'), noclegMies: dom ? v('no') : 0, miesiaceNoclegu: mies,
+          bezDzieci: el.querySelector<HTMLInputElement>('[data-c="bd"]')!.checked,
+        });
+        const w: [string, string][] = [
+          ['Koszty pracy (min. 1230 €)', eur(r.koszty.przyjete)],
+          ...(r.koszty.dom ? [['w tym przejazdy do domu', eur(r.koszty.dom)] as [string, string]] : []),
+          ...(r.koszty.nocleg ? [['w tym nocleg', eur(r.koszty.nocleg)] as [string, string]] : []),
+          ['Składki do odliczenia (szacunek)', eur(r.skladki)],
+          ['Dochód do opodatkowania', eur(r.zve)],
+          [r.splitting ? 'Podatek należny (Splitting)' : 'Podatek należny', eur(r.nalezny)],
+          [v('p') ? 'Pobrany podatek' : 'Pobrany podatek (szacunek)', eur(r.pobrany)],
+        ];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = r.zwrot >= 1 ? `Zwrot ok. ${eur(r.zwrot)}` : r.zwrot <= -1 ? `Dopłata ok. ${eur(-r.zwrot)}` : 'Ani zwrotu, ani dopłaty';
+        const uw: string[] = [];
+        if (m && !r.warunek) uw.push(`Dochody spoza Niemiec przekraczają ${eur(r.limit)} i 10% całości – bez wspólnego rozliczenia, podatek jak dla osoby samotnej.`);
+        else if (m) uw.push(`Wspólne rozliczenie wymaga zaświadczenia polskiego urzędu skarbowego o dochodach (Bescheinigung EU/EWR).`);
+        else if (!r.warunek) uw.push(`Dochód spoza Niemiec przekracza ${eur(r.limit)} i 10% całości – rozliczysz się jako nierezydent, wynik zwykle podobny.`);
+        if (v('pl') || (m && v('plm'))) uw.push('Dochody spoza Niemiec nie są tam opodatkowane, ale podnoszą stawkę od niemieckiej pensji.');
+        if (dom) uw.push('Przejazdy do domu i nocleg wolno odliczyć przy podwójnym gospodarstwie domowym: własne mieszkanie w Polsce i udział w jego kosztach.');
+        uw.push('Bez podatku kościelnego. Składki według średnich stawek 2026, wynik to szacunek – ostateczną kwotę ustala Finanzamt.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
+  'kindergeld-800': async () => {
+    const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');
+    return (el) => {
+      const zl = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const eur = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+      el.innerHTML = `<h3>Kindergeld czy 800 plus – ile dostanie Twoja rodzina?</h3>
+        <label>Sytuacja rodziny (dzieci mieszkają w Polsce)<select data-s="sy">
+          <option value="de-praca-pl-dom">praca w DE, drugi rodzic nie pracuje</option>
+          <option value="de-praca-pl-praca">jedno pracuje w DE, drugie w PL</option>
+          <option value="samotny-de">samotny rodzic w PL, praca w DE</option>
+          <option value="bez-pracy">nikt nie pracuje ani nie ma renty</option></select></label>
+        <label>Rok<select data-s="rk"><option value="2026">2026 – 259 €</option><option value="2027">2027 – 267 € (projekt)</option></select></label>
+        <label>Dzieci do 18 lat<input type="number" min="0" max="12" step="1" value="2" data-i="dm"></label>
+        <label>Dzieci 18–24 lata w nauce<input type="number" min="0" max="12" step="1" value="0" data-i="ds"></label>
+        <label>Inne polskie świadczenia na dziecko, np. zasiłek rodzinny (zł/mies.)<input type="number" min="0" step="10" value="0" data-i="in"></label>
+        <label>Kurs euro (zł)<input type="number" min="1" step="0.01" value="4.45" data-i="ku"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const rok = +s('rk') as 2026 | 2027;
+        const r = kindergeld800({ sytuacja: s('sy') as never, rok, dzieciMlodsze: v('dm'), dzieciStarsze: v('ds'), inneZl: v('in'), kurs: v('ku') || 4.45 });
+        const w: [string, string][] = [
+          ['Pierwszeństwo', r.pierwszenstwo === 'DE' ? 'Niemcy – pełne Kindergeld' : 'Polska – pełne 800 plus'],
+          ['Z Niemiec miesięcznie', r.deEur ? `${eur(r.deEur)} (ok. ${zl(Math.round(r.deEur * (v('ku') || 4.45)))})` : '0 €'],
+          ['Z Polski miesięcznie', zl(r.plZl)],
+        ];
+        if (v('dm')) w.push(['Na dziecko do 18 lat', `${eur(r.mlodsze.de)} + ${zl(r.mlodsze.pl)}`]);
+        if (v('ds')) w.push(['Na dziecko 18–24 lata', `${eur(r.starsze.de)} + ${zl(r.starsze.pl)}`]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Razem ok. ${zl(Math.round(r.razemZl))} miesięcznie`;
+        const uw: string[] = [];
+        if (s('sy') === 'bez-pracy') uw.push('Gdy nikt nie pracuje, właściwa jest Polska (kraj zamieszkania dziecka), a Niemcy nie dopłacają różnicy.');
+        else if (r.pierwszenstwo === 'DE') uw.push('Niemcy płacą pełne Kindergeld, a Polska tylko różnicę, jeśli polskie świadczenia są wyższe – przy 800 zł zwykle nie są.');
+        else uw.push('Polska płaci pełne 800 plus, a Familienkasse dopłaca różnicę do Kindergeld.');
+        if (v('ds') && s('sy') !== 'bez-pracy') uw.push('800 plus kończy się w miesiącu 18. urodzin, Kindergeld przy nauce trwa do 25 lat.');
+        if (!KINDERGELD_PEWNY[rok]) uw.push('267 € to projekt rządu – do uchwalenia obowiązuje 259 €.');
+        uw.push('Szacunek – kurs przy dopłacie ustala instytucja według kursu EBC.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Kindergeld: terminy wypłat 2027 wg końcówki numeru (Familienkasse)
+  'kindergeld-terminy': async () => {
+    const { terminy2027 } = await import('./kindergeld');
+    return (el) => {
+      el.innerHTML = `<h3>Kiedy wpłynie Kindergeld w 2027 roku?</h3>
+        <label>Ostatnia cyfra numeru Kindergeld<select data-s="k">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => `<option value="${x}">${x}</option>`).join('')}</select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const d = terminy2027(+el.querySelector<HTMLSelectElement>('[data-s="k"]')!.value);
+        o('lista').innerHTML = d.map((x) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${x.toLocaleDateString('pl-PL', { month: 'long' })}</span><b>${x.toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'numeric' })}</b></div>`).join('');
+        const dzis = new Date();
+        const nast = d.find((x) => x >= new Date(dzis.getFullYear(), dzis.getMonth(), dzis.getDate()));
+        o('werdykt').textContent = nast ? `Najbliższa wypłata: ${nast.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}` : 'Terminy na 2028 r. Familienkasse poda pod koniec 2027 r.';
+        o('opis').textContent = 'Daty przelewów Familienkasse. W weekendy i święta wpływ może się przesunąć – Familienkasse nie gwarantuje wypłaty w konkretnym dniu.';
+      };
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Zwrot podatku z Holandii za 2026 r. (src/lib/podatek-holandia.ts)
+  'zwrot-holandia': async () => {
+    const { zwrotHolandia } = await import('./podatek-holandia');
+    return (el) => {
+      const eur = (n: number) => n.toLocaleString('pl-PL', { maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' €';
+      el.innerHTML = `<h3>Zwrot czy dopłata w Holandii za 2026 rok?</h3>
+        <label>Dochód w Holandii z jaaropgaaf – fiscaal loon (€)<input type="number" min="0" step="500" value="18000" data-i="y"></label>
+        <label>Miesiące pracy w Holandii w 2026 r.<input type="number" min="1" max="12" step="1" value="6" data-i="m"></label>
+        <label>Pobrany podatek – ingehouden loonheffing (€, 0 – oszacuj)<input type="number" min="0" step="50" value="0" data-i="p"></label>
+        <label>Dochody spoza Holandii w 2026 r., np. w Polsce (€)<input type="number" min="0" step="500" value="0" data-i="pl"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="u" checked> Pracodawca stosował ulgę (loonheffingskorting)</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const r = zwrotHolandia({ dochod: v('y'), miesiace: Math.min(12, Math.max(1, v('m') || 12)), dochodPoza: v('pl'), pobrany: v('p'), zUlga: el.querySelector<HTMLInputElement>('[data-c="u"]')!.checked });
+        const w: [string, string][] = [
+          ['Podatek (8,10% w 1. progu)', eur(r.podatek)],
+          ['Składki volksverzekeringen', eur(r.skladki)],
+          ['Ulgi – część podatkowa', '−' + eur(r.ulgaPodatek)],
+          ['Ulgi – część składkowa', '−' + eur(r.ulgaSkladki)],
+          ['Należne za 2026 r.', eur(r.nalezny)],
+          [r.pobranySzacowany ? 'Pobrane (szacunek)' : 'Pobrane przez pracodawcę', eur(r.pobrany)],
+        ];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = r.zwrot >= 1 ? `Zwrot ok. ${eur(r.zwrot)}` : r.zwrot <= -1 ? `Dopłata ok. ${eur(-r.zwrot)}` : 'Ani zwrotu, ani dopłaty';
+        const uw: string[] = [];
+        uw.push(r.kwalifikujacy
+          ? `Co najmniej 90% dochodu z Holandii – przysługują pełne ulgi, ale potrzebna jest inkomensverklaring potwierdzona przez polski urząd skarbowy.`
+          : `Z Holandii jest tylko ${Math.round(r.udzialNl * 100)}% dochodu – z części podatkowej ulg zostaje sama arbeidskorting.`);
+if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy dopłata przekracza granicę urzędu (za 2025 r. 57 €).');
+        if (r.akPrzejeta) uw.push('Przy tak krótkiej pracy wynik jest mniej pewny – sprawdź go w Mijn Belastingdienst.');
+        uw.push('Szacunek bez wieku AOW, kosztów i ulg rodzinnych; wiążącą kwotę ustala Belastingdienst.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Zaświadczenie o dochodach z urzędu skarbowego: skąd, opłata, termin (src/lib/zaswiadczenie-dochody.ts)
+  'zaswiadczenie-dochody': async () => {
+    const { zaswiadczenie } = await import('./zaswiadczenie-dochody');
+    return (el) => {
+      const teraz = new Date();
+      const dzis = `${teraz.getFullYear()}-${String(teraz.getMonth() + 1).padStart(2, '0')}-${String(teraz.getDate()).padStart(2, '0')}`;
+      const lata = [1, 2, 3].map((n) => teraz.getFullYear() - n);
+      const zl = (n: number) => (n ? `${n} zł` : '0 zł');
+      const dm = (iso: string) => iso.split('-').reverse().map((x, i) => (i < 2 ? String(+x) : x)).map((x) => x.padStart(2, '0')).join('.');
+      el.innerHTML = `<h3>Skąd wziąć zaświadczenie, ile kosztuje i kiedy będzie?</h3>
+        <label>Do czego potrzebne<select data-s="cel">
+          <option value="stypendium">stypendium socjalne lub szkolne</option><option value="swiadczenia">MOPS, zasiłki, dodatek mieszkaniowy</option>
+          <option value="krus">KRUS</option><option value="alimenty">sprawa o alimenty</option><option value="bank">bank, kredyt</option>
+          <option value="zagranica">urząd za granicą (np. Niemcy, Holandia)</option><option value="inny">inny cel</option></select></label>
+        <label>Za jaki okres<select data-s="rok">${[teraz.getFullYear(), ...lata].map((r) => `<option value="${r}"${r === lata[0] ? ' selected' : ''}>cały ${r} rok</option>`).join('')}<option value="mies">ostatnie miesiące (np. 3)</option></select></label>
+        <label data-p="pit">Zeznanie PIT za ten rok<select data-s="pit"><option value="tak">jest złożone</option><option value="nie">jeszcze niezłożone</option><option value="brak">nie było obowiązku (brak dochodu albo tylko zwolniony)</option></select></label>
+        <label data-p="kto">Kto składa wniosek<select data-s="kto"><option value="sam">ja</option><option value="rodzina">małżonek, rodzic, dziecko, rodzeństwo – z pełnomocnictwem</option><option value="obcy">inna osoba – z pełnomocnictwem</option></select></label>
+        <label data-p="data">Dzień złożenia wniosku<input type="date" value="${dzis}" data-i="data"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const pokaz = (w: [string, string][]) => { o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join(''); };
+      const licz = () => {
+        const mies = s('rok') === 'mies';
+        el.querySelectorAll<HTMLElement>('[data-p]').forEach((p) => { p.style.display = mies ? 'none' : ''; });
+        if (mies) {
+          pokaz([['Etat lub zlecenie', 'pracodawca, zleceniodawca'], ['Emerytura lub renta', 'ZUS albo KRUS'], ['Własna firma', 'księga lub ewidencja przychodów']]);
+          o('werdykt').textContent = 'To nie jest dokument z urzędu skarbowego';
+          o('opis').textContent = 'Urząd skarbowy potwierdza dane z zeznań rocznych. Dochód z ostatnich miesięcy zaświadcza ten, kto go wypłaca.';
+          return;
+        }
+        const data = el.querySelector<HTMLInputElement>('[data-i="data"]')!.value || dzis;
+        const cel = s('cel') as Parameters<typeof zaswiadczenie>[0]['cel'];
+        const pit = s('pit');
+        const r = zaswiadczenie({ cel, rok: +s('rok'), kto: s('kto') as 'sam' | 'rodzina' | 'obcy', data });
+        const wniosek = pit === 'brak' ? 'pismo ogólne w e-Urzędzie' : cel === 'zagranica' ? 'formularz zagranicznego urzędu' : 'dochód i składki (ZAS-DFU)';
+        const w: [string, string][] = [['O co wnioskować', wniosek], ['Opłata za zaświadczenie', zl(r.oplata)]];
+        if (s('kto') !== 'sam') w.push(['Opłata za pełnomocnictwo', zl(r.oplataPelnomocnictwa)]);
+        if (pit !== 'nie') w.push([r.zaWczesnie ? 'Wniosek najwcześniej' : 'Wniosek złożony', dm(r.zlozenie)], ['Urząd odpowie najpóźniej', dm(r.termin)]);
+        pokaz(w);
+        const uw: string[] = [];
+        if (pit === 'nie') {
+          o('werdykt').textContent = 'Najpierw złóż PIT';
+          uw.push(`Urząd potwierdza dochód ze złożonego zeznania. Zeznanie za ${s('rok')} r. składa się od ${dm(r.odKiedy)}.`);
+        } else if (r.zaWczesnie) {
+          o('werdykt').textContent = `Za wcześnie – wniosek od ${dm(r.odKiedy)}`;
+          uw.push('Wcześniej urząd nie ma danych z zeznania za ten rok. Sprawdź, czy instytucji nie wystarczy poprzedni rok.');
+        } else o('werdykt').textContent = r.razem ? `${zl(r.razem)}, najpóźniej ${dm(r.termin)}` : `Bez opłaty, najpóźniej ${dm(r.termin)}`;
+        if (r.zwolnione) uw.push('Wpisz cel we wniosku – od niego zależy zwolnienie z opłaty.');
+        if (cel === 'stypendium' && pit !== 'brak') uw.push('Zapytaj uczelnię, czy przyjmie ZAS-DFU: nie ma na nim przychodów zwolnionych z podatku.');
+        if (cel === 'zagranica') uw.push('Formularz w obcym języku wymaga tłumaczenia przysięgłego.');
+        if (cel === 'krus') uw.push('Zamiast zaświadczenia KRUS przyjmuje też oświadczenie.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Emerytura z Niemiec: kwota, wiek, składka zdrowotna i podatek (src/lib/emerytura-niemcy.ts)
+  'emerytura-niemcy': async () => {
+    const { emeryturaNiemcy, wiekTekst } = await import('./emerytura-niemcy');
+    return (el) => {
+      const f = (n: number, d: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 0, maximumFractionDigits: d, useGrouping: 'always' } as Intl.NumberFormatOptions);
+      const eur = (n: number) => f(n, 0) + ' €';
+      el.innerHTML = `<h3>Ile emerytury z Niemiec dostaniesz?</h3>
+        <label>Rok urodzenia<input type="number" min="1945" max="2005" step="1" value="1961" data-i="rok"></label>
+        <label>Lata pracy w Niemczech ze składkami<input type="number" min="0" max="50" step="0.5" value="10" data-i="de"></label>
+        <label>Lata ubezpieczenia w Polsce i innych krajach UE<input type="number" min="0" max="50" step="1" value="25" data-i="pl"></label>
+        <label>Średnia pensja w Niemczech, w dzisiejszych realiach (€ brutto miesięcznie)<input type="number" min="0" step="100" value="3000" data-i="b"></label>
+        <label>Emerytura lub renta z ZUS albo KRUS brutto (zł miesięcznie, 0 – brak)<input type="number" min="0" step="100" value="3000" data-i="zus"></label>
+        <label>Kurs euro (zł)<input type="number" min="3" max="7" step="0.01" value="4.43" data-i="k"></label>
+        <label class="przelacznik"><input type="checkbox" data-c="w"> Chcę przejść w wieku 63 lat</label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const od63 = el.querySelector<HTMLInputElement>('[data-c="w"]')!.checked;
+        const kurs = v('k') || 4.43;
+        const r = emeryturaNiemcy({ rokUrodzenia: v('rok') || 1961, lataNiemcy: v('de'), lataPolska: v('pl'), brutto: v('b'), od63, polskaZl: v('zus'), kurs });
+        if (r.status !== 'ok') {
+          o('lista').innerHTML = '';
+          o('werdykt').textContent = r.status === 'ponizej-roku' ? 'Niemcy nie wypłacą osobnej emerytury' : 'Za krótki staż – potrzeba 5 lat łącznie';
+          o('opis').textContent = r.status === 'ponizej-roku'
+            ? 'Przy mniej niż roku składek niemiecki okres może uwzględnić ZUS. Podaj go we wniosku na formularzu E 207.'
+            : 'Liczą się razem lata z Niemiec, Polski i innych krajów UE. Bez 5 lat można po osiągnięciu wieku emerytalnego wystąpić o zwrot składek.';
+          return;
+        }
+        const w: [string, string][] = [
+          ['Od jakiego wieku', wiekTekst(r.wiek)],
+          ['Zebrane punkty', f(r.punkty, 2)],
+          ['Emerytura brutto', `${eur(r.brutto)} (${f(r.brutto * kurs, 0)} zł)`],
+          ['Składka zdrowotna w Polsce (9%)', r.zdrowotna ? '−' + eur(r.zdrowotna) : '0 €'],
+          ['Podatek w Niemczech bez wniosku', `${eur(r.podatekOgraniczony)} rocznie`],
+          ['Podatek z pełną kwotą wolną', r.podatekNaWniosek === null ? 'nie przysługuje' : `${eur(r.podatekNaWniosek)} rocznie`],
+        ];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Na rękę ok. ${eur(r.naReke)}, czyli ${f(r.naReke * kurs, 0)} zł miesięcznie`;
+        const uw: string[] = [];
+        if (od63) uw.push(r.mozna63 ? `Wcześniejsze przejście obniża emeryturę na stałe o ${f(r.potracenie * 100, 1)}%.` : 'Przejście w wieku 63 lat wymaga 35 lat stażu łącznie, więc liczymy pełny wiek.');
+        if (r.podatekNaWniosek === null) uw.push('Dochody spoza Niemiec przekraczają 9261 € rocznie. Blisko granicy i tak warto złożyć wniosek, bo urząd liczy je według niemieckich zasad.');
+        else if (r.podatekNaWniosek < r.podatekOgraniczony) uw.push(`Wniosek o pełną kwotę wolną daje ${eur(r.podatekOgraniczony - r.podatekNaWniosek)} rocznie.`);
+        if (!v('zus')) uw.push('Bez polskiej emerytury bank nie pobiera polskiej składki, ale mogą być potrącane niemieckie składki zdrowotne.');
+        uw.push('Szacunek na wartościach z 2026 r. Wiążącą kwotę podaje Deutsche Rentenversicherung.');
+        o('opis').textContent = uw.join(' ');
       };
       el.addEventListener('input', licz);
       el.addEventListener('change', licz);

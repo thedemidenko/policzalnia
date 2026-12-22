@@ -33,6 +33,7 @@ powiazane:
   - zwolnienie-lekarskie
 poradniki:
   - pit-2
+  - kwota-wolna-od-podatku
   - ulga-dla-mlodych
   - dzialalnosc-nierejestrowana
 zrodla:
