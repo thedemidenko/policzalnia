@@ -58,7 +58,11 @@ describe('lokata – kapitalizacja, odnawianie, rentierska', () => {
 describe('lokata – podatki, inflacja, cel', () => {
   it('OKI 2027: zamiast Belki 0,85% (art. 43 ustawy o OKI) od nadwyżki ponad 25 000 zł', () => {
     const w = obliczLokate({ kwota: 100000, stopa: 6, okres: 12, jednostka: 'miesiace', podatek: 'oki' });
-    expect([w.podatek, w.podatekOki, w.zysk, w.belkaGdyby]).toEqual([0, 637.5, 5362.5, 1140]);
+    expect([w.podatek, w.podatekOki, w.zysk, w.belkaGdyby]).toEqual([0, 638, 5362, 1140]);
+  });
+  it('OKI: 100 000 zł na 3 miesiące to średnio ok. 25 000 zł w roku – podatek 0 zł', () => {
+    expect(obliczLokate({ kwota: 100000, stopa: 4, okres: 90, jednostka: 'dni', podatek: 'oki' }).podatekOki).toBe(0);
+    expect(obliczLokate({ kwota: 100000, stopa: 4, okres: 6, jednostka: 'miesiace', podatek: 'oki' }).podatekOki).toBeCloseTo(213, -1);
   });
   it('OKI do 25 000 zł – zysk bez podatku', () => {
     expect(obliczLokate({ kwota: 20000, stopa: 5, okres: 6, jednostka: 'miesiace', podatek: 'oki' }).zysk).toBe(500);

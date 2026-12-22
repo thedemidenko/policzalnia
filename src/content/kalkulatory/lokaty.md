@@ -37,6 +37,7 @@ powiazane:
 poradniki:
   - obligacje-czy-lokata
   - ike-czy-ikze
+  - konto-oki
 zrodla:
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 14 ust. 2 pkt 5, art. 30a ust. 1 pkt 3 (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
@@ -127,11 +128,11 @@ Lokata na rok na 5% – podatek Belki czy OKI:
 | Kwota | Podatek Belki | Podatek OKI | Zysk z OKI |
 | --- | --- | --- | --- |
 | 25 000 zł | 237,50 zł | 0 zł | 1250 zł |
-| 50 000 zł | 475 zł | 212,50 zł | 2287,50 zł |
-| 100 000 zł | 950 zł | 637,50 zł | 4362,50 zł |
-| 200 000 zł | 1900 zł | 1487,50 zł | 8512,50 zł |
+| 50 000 zł | 475 zł | 213 zł | 2287 zł |
+| 100 000 zł | 950 zł | 638 zł | 4362 zł |
+| 200 000 zł | 1900 zł | 1488 zł | 8512 zł |
 
-Od kwoty ponad 25 000 zł OKI wychodzi w 2027 r. taniej niż podatek Belki, gdy lokata ma oprocentowanie wyższe niż ok. 4,47% (0,85% ÷ 19%) – a dzięki zwolnieniu 25 000 zł często także przy niższym. Od 2028 r. ten próg zrówna się ze stopą referencyjną NBP. Kalkulator zakłada, że pieniądze leżą na OKI tylko przez czas lokaty.
+Każda złotówka ponad 25 000 zł opłaca się na OKI w 2027 r. dopiero przy oprocentowaniu wyższym niż ok. 4,47% (0,85% ÷ 19%). Od 2028 r. ten próg zrówna się ze stopą referencyjną NBP. Średnią liczy się w skali całego roku, dlatego 100 000 zł na lokacie 90-dniowej to średnio 24 658 zł i podatek 0 zł. Kalkulator zakłada, że poza tą lokatą nie masz na OKI innych oszczędności. Co jeszcze warto trzymać na takim koncie, wyjaśnia poradnik [jak działa konto OKI](/poradniki/konto-oki/).
 
 ## Ile trzeba wpłacić na lokatę?
 

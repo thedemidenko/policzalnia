@@ -25,7 +25,7 @@ faq:
   - pytanie: Czy ulga na internet będzie w 2027 roku?
     odpowiedz: Ulga na internet zostaje zlikwidowana od 1 stycznia 2027 r. Za 2026 r. można ją jeszcze odliczyć, a kto zrobi to po raz pierwszy w zeznaniu za 2026 r., zachowa prawo do odliczenia także w zeznaniu za 2027 r.
   - pytanie: Co to jest OKI?
-    odpowiedz: Osobiste konto inwestycyjne – nowy rodzaj rachunku od 1 stycznia 2027 r. Zamiast 19% podatku od zysków płaci się podatek od średniej wartości aktywów – w 2027 r. 0,85% rocznie. Zwolniona jest średnia wartość do 25 000 zł w bezpiecznych aktywach (konto, obligacje oszczędnościowe, fundusze o najniższym ryzyku) i do 100 000 zł w kwalifikowanych inwestycjach.
+    odpowiedz: Osobiste konto inwestycyjne – nowy rodzaj rachunku od 1 stycznia 2027 r. Zamiast 19% podatku od zysków płaci się podatek od średniej wartości aktywów – w 2027 r. 0,85% rocznie. Zwolniona jest średnia wartość do 25 000 zł w bezpiecznych aktywach (konto, obligacje oszczędnościowe, fundusze o najniższym ryzyku) a razem z polskimi inwestycjami do 100 000 zł. Globalne ETF-y i zagraniczne akcje zwolnienia nie mają.
   - pytanie: Czy od 2027 roku trzeba wystawiać faktury w KSeF?
     odpowiedz: Tak, wszyscy przedsiębiorcy. Do końca 2026 r. firmy z miesięczną sprzedażą na fakturach do 10 000 zł brutto mogły je wystawiać poza KSeF – od 1 stycznia 2027 r. ten wyjątek znika. Zwolnienie z VAT nie zwalnia z KSeF.
   - pytanie: Czy od stycznia 2027 roku rosną emerytury?
@@ -49,7 +49,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-12-03
+updated: 2026-12-22
 draft: false
 ---
 
@@ -124,9 +124,9 @@ Od 1 stycznia 2027 r. **WIBOR nie może być stosowany w nowych umowach** – no
 Od 1 stycznia 2027 r. działają **osobiste konta inwestycyjne (OKI)**. Zamiast 19% podatku od zysków (podatku Belki) płaci się podatek od średniej wartości zgromadzonych aktywów – w 2027 r. **0,85% rocznie**, od 2028 r. 19% stopy referencyjnej NBP. Zwolnione z podatku są:
 
 - do **25 000 zł** średniej wartości bezpiecznych aktywów – środków na rachunku, obligacji oszczędnościowych, funduszy o najniższym ryzyku,
-- do **100 000 zł** średniej wartości kwalifikowanych inwestycji, np. funduszy inwestycyjnych.
+- do **100 000 zł** razem z polskimi inwestycjami, np. akcjami, obligacjami w złotych i funduszami, które w nie inwestują.
 
-OKI może założyć każda osoba pełnoletnia. Czy OKI opłaca się bardziej niż lokata albo IKE, porównasz w [kalkulatorze lokat](/oszczedzanie/lokaty/).
+Globalne ETF-y i zagraniczne akcje zwolnienia nie mają. OKI może założyć każda osoba pełnoletnia. Czy się opłaca, co na nim trzymać i które banki je zapowiadają, sprawdzisz w poradniku [konto OKI](/poradniki/konto-oki/).
 
 ## Co się zmienia dla firm od 2027 roku?
 

@@ -11,7 +11,7 @@ w_skrocie:
   - "Przeciętna lokata (2,94% wg NBP) przegrywa z inflacją – realnie tracisz pieniądze."
   - "Obligacje gwarantuje Skarb Państwa bez limitu, lokaty – BFG do 100 000 euro w jednym banku."
 kalkulatory: [obligacje, lokaty, inflacja]
-czytaj_tez: [pit-38, ike-czy-ikze, nadplacac-kredyt-czy-inwestowac]
+czytaj_tez: [konto-oki, pit-38, ike-czy-ikze, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/obligacje-czy-lokata/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -42,7 +42,7 @@ zrodla:
     url: https://direct.money.pl/artykuly/porady/nbp-pokazal-dane-o-lokatach-90-mld-zl-wplat-i-wyhamowanie-spadku-stawek
 autor: redakcja
 date: 2026-11-26
-updated: 2026-12-03
+updated: 2026-12-22
 draft: false
 ---
 
@@ -217,10 +217,10 @@ Od **1 stycznia 2027 r.** lokaty i obligacje skarbowe można trzymać na **Osobi
 | 50 000 zł na lokacie 4,15% przez rok | Zwykła lokata | Lokata na OKI |
 | --- | --- | --- |
 | Odsetki brutto | 2075 zł | 2075 zł |
-| Podatek | 394,25 zł (Belka) | 212,50 zł (0,85% od 25 000 zł) |
-| Zysk na czysto | 1680,75 zł | **1862,50 zł** |
+| Podatek | 394,25 zł (Belka) | 213 zł (0,85% od 25 000 zł) |
+| Zysk na czysto | 1680,75 zł | **1862 zł** |
 
-Do 25 000 zł oszczędności na OKI nie płacisz żadnego podatku. Jak to wychodzi przy twojej kwocie, policzysz w [kalkulatorze lokat](/oszczedzanie/lokaty/).
+Do 25 000 zł oszczędności na OKI nie płacisz żadnego podatku. Pełne zasady i zapowiedzi banków zebraliśmy w poradniku [konto OKI](/poradniki/konto-oki/). Jak to wychodzi przy twojej kwocie, policzysz w [kalkulatorze lokat](/oszczedzanie/lokaty/).
 
 ## Kiedy lokata, a kiedy obligacje?
 

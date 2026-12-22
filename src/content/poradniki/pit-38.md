@@ -37,7 +37,7 @@ zrodla:
     url: https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/archiwum-tabela-a-csv-xls/
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-22
 draft: false
 ---
 
@@ -125,7 +125,7 @@ Przykład: dywidendy z amerykańskich akcji 1000 zł brutto, pobrane 15% (150 z�
 ## Jak legalnie płacić mniej podatku od inwestycji?
 
 - **IKE i IKZE** – zyski na tych kontach są zwolnione z podatku od zysków kapitałowych (przy wypłacie po 60. roku życia), a wpłaty na IKZE obniżają PIT. Porównanie w poradniku [IKE czy IKZE](/poradniki/ike-czy-ikze/) i w [kalkulatorze IKE](/oszczedzanie/ike/).
-- **OKI od 2027 r.** – nowe osobiste konto inwestycyjne z podatkiem od wartości aktywów (0,85% w 2027 r.) zamiast 19% od zysku. Więcej w poradniku o [zmianach od 1 stycznia 2027](/poradniki/zmiany-od-1-stycznia-2027/).
+- **OKI od 2027 r.** – nowe osobiste konto inwestycyjne z podatkiem od wartości aktywów (0,85% w 2027 r.) zamiast 19% od zysku. Kiedy się opłaca, wyjaśnia poradnik [konto OKI](/poradniki/konto-oki/).
 - **Sprzedaż ze stratą przed końcem roku** – zrealizowana strata obniża zysk z tego samego roku. Polskie przepisy nie zakazują późniejszego odkupienia tych samych akcji.
 - **ETF akumulujące** – dywidendy są reinwestowane w funduszu, więc podatek płaci się dopiero przy sprzedaży.
 

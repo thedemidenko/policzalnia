@@ -104,7 +104,11 @@ export function obliczLokate(d: DaneLokaty) {
 
   // OKI: zamiast podatku Belki podatek od średniej wartości ponad 25 000 zł (szacunek przy lokacie trzymanej na OKI)
   const sredniaWartosc = sumaUlamkow > 0 ? saldoRazyCzas / sumaUlamkow : d.kwota;
-  const podatekOki = pod === 'oki' ? r2((Math.max(0, sredniaWartosc - OKI.limitOszczednosci) * OKI.stawka) / 100 * sumaUlamkow) : 0;
+  // średnią liczy się w skali całego roku (OKI-IN, Dz.U. 2026 poz. 1569), a zwolnienie nie zależy od liczby dni; podatek w pełnych złotych
+  const pelneLata = Math.floor(sumaUlamkow + 0.003);
+  const reszta = Math.max(0, sumaUlamkow - pelneLata);
+  const okiZaRok = (srednia: number) => Math.floor((Math.max(0, srednia - OKI.limitOszczednosci) * OKI.stawka) / 100 + 0.5 + 1e-9);
+  const podatekOki = pod === 'oki' ? pelneLata * okiZaRok(sredniaWartosc) + (reszta > 0.003 ? okiZaRok(sredniaWartosc * reszta) : 0) : 0;
   const zysk = r2(netto - podatekOki);
   const koncowa = r2(d.kwota + zysk);
 
@@ -117,7 +121,7 @@ export function obliczLokate(d: DaneLokaty) {
 
   const uwagi: string[] = [];
   if (koncowa > PROG_BFG) uwagi.push(`Gwarancja BFG obejmuje do 100 000 euro (ok. ${Math.round(PROG_BFG).toLocaleString('pl-PL')} zł) na osobę w jednym banku. Nadwyżkę warto ulokować w innym banku.`);
-  if (pod === 'oki') uwagi.push(`OKI działa od 1 stycznia 2027 r. Zamiast podatku Belki płacisz ${String(OKI.stawka).replace('.', ',')}% rocznie od średniej wartości oszczędności ponad ${OKI.limitOszczednosci.toLocaleString('pl-PL')} zł – w zeznaniu do 31 maja następnego roku.`);
+  if (pod === 'oki') uwagi.push(`OKI działa od 1 stycznia 2027 r. Zamiast podatku Belki płacisz ${String(OKI.stawka).replace('.', ',')}% rocznie od średniej wartości oszczędności ponad ${OKI.limitOszczednosci.toLocaleString('pl-PL')} zł – w zeznaniu do 31 maja następnego roku. Średnią liczy się w skali całego roku, więc krótka lokata obciąża limit tylko częściowo.`);
   if (pod === 'firma') uwagi.push('Odsetki od lokaty firmowej są przychodem z działalności (art. 14 ust. 2 pkt 5 ustawy o PIT) – bank nie pobiera podatku Belki, opodatkujesz je razem z innymi przychodami firmy.');
   if (kap === 'dzienna' && pod === 'belka') uwagi.push('Kapitalizacja dzienna nie pozwala ominąć podatku Belki – podatek zaokrągla się w górę do pełnego grosza, więc od każdej dziennej porcji odsetek pobierany jest co najmniej 1 grosz.');
   if (d.stopa > 0 && infl > 0 && zyskRealny < 0) uwagi.push('Przy tej inflacji lokata nie chroni siły nabywczej – po odjęciu podatku pieniądze realnie tracą na wartości.');

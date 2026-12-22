@@ -17,7 +17,7 @@ faq:
   - pytanie: Czy akcje zawsze zarabiają w długim terminie?
     odpowiedz: Historycznie S&P 500 z dywidendami dał od 1950 r. średnio ok. 11% rocznie w dolarach, ale po drodze zdarzały się spadki o 40–50% (2000–2002, 2008–2009). W symulacji przy 7% rocznie i zmienności 16% szansa straty po 5 latach to ok. 24%, po 20 latach – 9%, po 30 latach – 5%. Długi horyzont zmniejsza ryzyko, ale go nie usuwa.
   - pytanie: Czy od zysków z ETF i akcji płaci się podatek?
-    odpowiedz: Tak, 19% podatku Belki od zysku przy sprzedaży (rozliczasz go w PIT-38) i od dywidend. W IKE i IKZE nie płacisz go wcale (IKZE – 10% przy wypłacie), a od 2027 r. na OKI do 100 000 zł wartości aktywów inwestycyjnych.
+    odpowiedz: Tak, 19% podatku Belki od zysku przy sprzedaży (rozliczasz go w PIT-38) i od dywidend. W IKE i IKZE nie płacisz go wcale (IKZE – 10% przy wypłacie), a od 2027 r. także na OKI, gdzie do 100 000 zł polskich inwestycji nie ma żadnego podatku.
   - pytanie: Co lepsze – złoto czy akcje?
     odpowiedz: W ostatnich latach złoto radziło sobie świetnie – od 2022 r. dało w złotych więcej niż S&P 500. W dłuższym terminie akcje zwykle wygrywają, bo zarabiają firmy, a złoto tylko drożeje. Złoto bywa za to zabezpieczeniem w kryzysie. W kalkulatorze porównasz oba dla dowolnego okresu od 2002 r.
   - pytanie: Skąd pochodzą dane historyczne?
@@ -33,6 +33,7 @@ powiazane:
 poradniki:
   - pit-38
   - ike-czy-ikze
+  - konto-oki
   - nadplacac-kredyt-czy-inwestowac
 zrodla:
   - nazwa: Robert J. Shiller – Online Data (S&P 500, dywidendy, CPI)
@@ -118,7 +119,7 @@ ROI mówi, ile zarobiono łącznie, CAGR – ile średnio rocznie, więc tylko C
 ## Podatek Belki, IKE i koszty
 
 - Od zysku ze sprzedaży akcji, ETF i jednostek funduszy płacisz **19% podatku** (rozliczasz go sam w PIT-38, jeśli inwestujesz przez polskie lub zagraniczne konto maklerskie – kwotę ze stratami z poprzednich lat policzysz w [kalkulatorze podatku Belki](/oszczedzanie/podatek-belki/), a przychód i koszty z listy transakcji – w [kalkulatorze PIT-38](/oszczedzanie/kalkulator-pit-38/)). Od dywidend podatek pobiera zwykle broker.
-- W **IKE** nie ma podatku przy wypłacie po 60. roku życia, w **IKZE** płacisz 10% od całości, ale odliczasz wpłaty od dochodu. Od 2027 r. dochodzi **OKI** – zwolnienie do 100 000 zł wartości aktywów inwestycyjnych. Porównasz je w [kalkulatorze IKE](/oszczedzanie/ike/).
+- W **IKE** nie ma podatku przy wypłacie po 60. roku życia, w **IKZE** płacisz 10% od całości, ale odliczasz wpłaty od dochodu. Od 2027 r. dochodzi **[OKI](/poradniki/konto-oki/)** – bez podatku do 100 000 zł polskich inwestycji, ale globalne ETF-y zwolnienia nie mają. IKE i IKZE porównasz w [kalkulatorze IKE](/oszczedzanie/ike/).
 - **Koszty mają znaczenie**: 1 punkt procentowy opłat rocznie (np. drogi fundusz zamiast ETF) przy 500 zł miesięcznie przez 30 lat zabiera ok. jednej piątej końcowej kwoty. Ustaw je w kalkulatorze.
 
 ## Jak czytać wyniki historyczne?
