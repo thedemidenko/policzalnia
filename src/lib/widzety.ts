@@ -3923,6 +3923,66 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
       licz();
     };
   },
+  // Zaświadczenie o dochodach z urzędu skarbowego: skąd, opłata, termin (src/lib/zaswiadczenie-dochody.ts)
+  'zaswiadczenie-dochody': async () => {
+    const { zaswiadczenie } = await import('./zaswiadczenie-dochody');
+    return (el) => {
+      const teraz = new Date();
+      const dzis = `${teraz.getFullYear()}-${String(teraz.getMonth() + 1).padStart(2, '0')}-${String(teraz.getDate()).padStart(2, '0')}`;
+      const lata = [1, 2, 3].map((n) => teraz.getFullYear() - n);
+      const zl = (n: number) => (n ? `${n} zł` : '0 zł');
+      const dm = (iso: string) => iso.split('-').reverse().map((x, i) => (i < 2 ? String(+x) : x)).map((x) => x.padStart(2, '0')).join('.');
+      el.innerHTML = `<h3>Skąd wziąć zaświadczenie, ile kosztuje i kiedy będzie?</h3>
+        <label>Do czego potrzebne<select data-s="cel">
+          <option value="stypendium">stypendium socjalne lub szkolne</option><option value="swiadczenia">MOPS, zasiłki, dodatek mieszkaniowy</option>
+          <option value="krus">KRUS</option><option value="alimenty">sprawa o alimenty</option><option value="bank">bank, kredyt</option>
+          <option value="zagranica">urząd za granicą (np. Niemcy, Holandia)</option><option value="inny">inny cel</option></select></label>
+        <label>Za jaki okres<select data-s="rok">${[teraz.getFullYear(), ...lata].map((r) => `<option value="${r}"${r === lata[0] ? ' selected' : ''}>cały ${r} rok</option>`).join('')}<option value="mies">ostatnie miesiące (np. 3)</option></select></label>
+        <label data-p="pit">Zeznanie PIT za ten rok<select data-s="pit"><option value="tak">jest złożone</option><option value="nie">jeszcze niezłożone</option><option value="brak">nie było obowiązku (brak dochodu albo tylko zwolniony)</option></select></label>
+        <label data-p="kto">Kto składa wniosek<select data-s="kto"><option value="sam">ja</option><option value="rodzina">małżonek, rodzic, dziecko, rodzeństwo – z pełnomocnictwem</option><option value="obcy">inna osoba – z pełnomocnictwem</option></select></label>
+        <label data-p="data">Dzień złożenia wniosku<input type="date" value="${dzis}" data-i="data"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const pokaz = (w: [string, string][]) => { o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join(''); };
+      const licz = () => {
+        const mies = s('rok') === 'mies';
+        el.querySelectorAll<HTMLElement>('[data-p]').forEach((p) => { p.style.display = mies ? 'none' : ''; });
+        if (mies) {
+          pokaz([['Etat lub zlecenie', 'pracodawca, zleceniodawca'], ['Emerytura lub renta', 'ZUS albo KRUS'], ['Własna firma', 'księga lub ewidencja przychodów']]);
+          o('werdykt').textContent = 'To nie jest dokument z urzędu skarbowego';
+          o('opis').textContent = 'Urząd skarbowy potwierdza dane z zeznań rocznych. Dochód z ostatnich miesięcy zaświadcza ten, kto go wypłaca.';
+          return;
+        }
+        const data = el.querySelector<HTMLInputElement>('[data-i="data"]')!.value || dzis;
+        const cel = s('cel') as Parameters<typeof zaswiadczenie>[0]['cel'];
+        const pit = s('pit');
+        const r = zaswiadczenie({ cel, rok: +s('rok'), kto: s('kto') as 'sam' | 'rodzina' | 'obcy', data });
+        const wniosek = pit === 'brak' ? 'pismo ogólne w e-Urzędzie' : cel === 'zagranica' ? 'formularz zagranicznego urzędu' : 'dochód i składki (ZAS-DFU)';
+        const w: [string, string][] = [['O co wnioskować', wniosek], ['Opłata za zaświadczenie', zl(r.oplata)]];
+        if (s('kto') !== 'sam') w.push(['Opłata za pełnomocnictwo', zl(r.oplataPelnomocnictwa)]);
+        if (pit !== 'nie') w.push([r.zaWczesnie ? 'Wniosek najwcześniej' : 'Wniosek złożony', dm(r.zlozenie)], ['Urząd odpowie najpóźniej', dm(r.termin)]);
+        pokaz(w);
+        const uw: string[] = [];
+        if (pit === 'nie') {
+          o('werdykt').textContent = 'Najpierw złóż PIT';
+          uw.push(`Urząd potwierdza dochód ze złożonego zeznania. Zeznanie za ${s('rok')} r. składa się od ${dm(r.odKiedy)}.`);
+        } else if (r.zaWczesnie) {
+          o('werdykt').textContent = `Za wcześnie – wniosek od ${dm(r.odKiedy)}`;
+          uw.push('Wcześniej urząd nie ma danych z zeznania za ten rok. Sprawdź, czy instytucji nie wystarczy poprzedni rok.');
+        } else o('werdykt').textContent = r.razem ? `${zl(r.razem)}, najpóźniej ${dm(r.termin)}` : `Bez opłaty, najpóźniej ${dm(r.termin)}`;
+        if (r.zwolnione) uw.push('Wpisz cel we wniosku – od niego zależy zwolnienie z opłaty.');
+        if (cel === 'stypendium' && pit !== 'brak') uw.push('Zapytaj uczelnię, czy przyjmie ZAS-DFU: nie ma na nim przychodów zwolnionych z podatku.');
+        if (cel === 'zagranica') uw.push('Formularz w obcym języku wymaga tłumaczenia przysięgłego.');
+        if (cel === 'krus') uw.push('Zamiast zaświadczenia KRUS przyjmuje też oświadczenie.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Upadłość konsumencka: szacunek planu spłaty (art. 63, 342a, 491^9, 491^15, 491^16 Prawa upadłościowego – src/lib/upadlosc.ts)
   'upadlosc': async () => {
     const { planSplaty, SYNDYK_MIN } = await import('./upadlosc');

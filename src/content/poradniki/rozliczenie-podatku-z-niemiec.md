@@ -124,7 +124,7 @@ Najważniejsza korzyść dotyczy małżeństw. Obywatel UE traktowany jak rezyde
 | Małżeństwo, małżonek w Polsce | 18 522 € albo 10% wspólnych dochodów | Splitting, klasa III, podwójna kwota wolna |
 | Limit przekroczony | – | rozliczenie jako nierezydent, kwota wolna 12 348 € zostaje |
 
-Warunek trzeba udowodnić **zaświadczeniem o dochodach spoza Niemiec** (Bescheinigung EU/EWR), potwierdzonym przez polski urząd skarbowy. Formularz ma wersję po polsku. Bez tego zaświadczenia Finanzamt rozliczy osobę jak samotną.
+Warunek trzeba udowodnić **zaświadczeniem o dochodach spoza Niemiec** (Bescheinigung EU/EWR), potwierdzonym przez polski urząd skarbowy (opłata 17 zł, [jak złożyć wniosek o zaświadczenie](/poradniki/zaswiadczenie-o-dochodach/)). Formularz ma wersję po polsku. Bez tego zaświadczenia Finanzamt rozliczy osobę jak samotną.
 
 Dochody z Polski nie są w Niemczech opodatkowane, ale **podnoszą stawkę** od niemieckiej pensji (Progressionsvorbehalt, § 32b EStG). Dotyczy to także osób samotnych: przy 36 000 € brutto w Niemczech i 5000 € dochodu w Polsce podatek w Niemczech będzie wyższy niż bez polskiego dochodu.
 

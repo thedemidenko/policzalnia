@@ -27,7 +27,7 @@ export const TEMATY: Temat[] = [
     poradniki: [
       'jak-rozliczyc-pit', 'ulgi-podatkowe', 'zwrot-podatku', 'pit-37', 'pit-11', 'pit-2', 'ulga-na-dzieci', 'samotny-rodzic-pit', 'pit-za-zmarlego', 'co-jest-zwolnione-z-pit', 'vinted-olx-podatek', 'ulga-dla-mlodych',
       'ulga-dla-seniora', 'ulga-dla-rodzin-4plus', 'ulga-na-powrot', 'wspolne-rozliczenie-z-malzonkiem', 'drugi-prog-podatkowy', 'kwota-wolna-od-podatku',
-      'koszty-uzyskania-przychodu', 'podatek-przed-koncem-roku', 'doplata-podatku', 'korekta-pit', 'dochody-z-zagranicy', 'rozliczenie-podatku-z-niemiec', 'zwrot-podatku-z-holandii',
+      'koszty-uzyskania-przychodu', 'podatek-przed-koncem-roku', 'doplata-podatku', 'korekta-pit', 'zaswiadczenie-o-dochodach', 'dochody-z-zagranicy', 'rozliczenie-podatku-z-niemiec', 'zwrot-podatku-z-holandii',
       'ulga-rehabilitacyjna', 'ulga-internetowa', 'darowizny-w-pit', '1-5-procent-podatku', 'zmiany-od-1-stycznia-2027',
     ],
   },

@@ -12,7 +12,7 @@ w_skrocie:
   - "Zwrot przy zeznaniu online – w <b>45 dni</b> (przy wysłaniu do 15 lutego najpóźniej 1 kwietnia), przy papierowym – w 3 miesiące. Dopłata – do 30 kwietnia."
   - "<b>1,5% podatku</b> przekażesz wybranej organizacji pożytku publicznego, jeśli złożysz zeznanie w terminie."
 kalkulatory: [kalkulator-zwrotu-podatku, kalkulator-ulgi-na-dzieci, wspolne-rozliczenie, kalkulator-wynagrodzen]
-czytaj_tez: [zwrot-podatku, ulgi-podatkowe, pit-2]
+czytaj_tez: [zwrot-podatku, ulgi-podatkowe, pit-2, zaswiadczenie-o-dochodach]
 okladka: ../../assets/poradniki/jak-rozliczyc-pit/okladka.jpg
 zdjecia: Freepik
 faq:

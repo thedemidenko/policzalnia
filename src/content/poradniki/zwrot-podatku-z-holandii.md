@@ -135,7 +135,7 @@ Gdy jesteś **kwalifikującym się podatnikiem zagranicznym** (kwalificerend bui
 - co najmniej **90% dochodu światowego** z roku jest opodatkowane w Holandii,
 - urząd ma **inkomensverklaring** – formularz z wykazem dochodów z kraju zamieszkania, podpisany i opieczętowany przez polski urząd skarbowy.
 
-Inkomensverklaring wypełnia się po złożeniu PIT w Polsce, bo musi pokazywać dochody z polskiego zeznania. Wysyła się ją do biura Belastingdienst w Heerlen (Postbus 2577, 6401 DB Heerlen). Bez niej urząd nie rozpatrzy zeznania jako kwalifikującego się podatnika. Jeśli była już wysłana wcześniej, a sytuacja się nie zmieniła, nowej zwykle nie trzeba.
+Inkomensverklaring wypełnia się po złożeniu PIT w Polsce, bo musi pokazywać dochody z polskiego zeznania. Potwierdzenie kosztuje 17 zł, a do formularza w obcym języku urząd skarbowy wymaga tłumaczenia przysięgłego – zasady są w poradniku o [zaświadczeniu o dochodach](/poradniki/zaswiadczenie-o-dochodach/). Wysyła się ją do biura Belastingdienst w Heerlen (Postbus 2577, 6401 DB Heerlen). Bez niej urząd nie rozpatrzy zeznania jako kwalifikującego się podatnika. Jeśli była już wysłana wcześniej, a sytuacja się nie zmieniła, nowej zwykle nie trzeba.
 
 | Co przysługuje | Co najmniej 90% dochodu z Holandii | Mniej niż 90% |
 | --- | --- | --- |

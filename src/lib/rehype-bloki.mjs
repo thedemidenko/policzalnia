@@ -32,7 +32,7 @@ function parsuj(src) {
 function slupki({ meta, wiersze }) {
   const jedn = meta.jednostka ?? '';
   const dane = wiersze.map(([e, v]) => ({ e, v: liczba(v) })).filter((d) => !Number.isNaN(d.v));
-  const max = Math.max(...dane.map((d) => Math.abs(d.v)), 1);
+  const max = meta.max !== undefined ? liczba(meta.max) : Math.max(...dane.map((d) => Math.abs(d.v)), 1); // max: 100 – pełny pasek = 100%
   const rows = dane.map((d, i) => `<div class="ws-wiersz"><span class="ws-et">${esc(d.e)}</span><span class="ws-pasek"><i style="--w:${((Math.abs(d.v) / max) * 100).toFixed(1)}%;--k:var(--w${i % 6})"></i></span><b>${esc(fmt(d.v, jedn))}</b></div>`).join('');
   return `<figure class="wykres wykres-slupki" data-anim>${meta.tytul ? `<figcaption>${esc(meta.tytul)}</figcaption>` : ''}<div class="ws-dane">${rows}</div>${meta.zrodlo ? `<p class="wykres-zrodlo">${esc(meta.zrodlo)}</p>` : ''}</figure>`;
 }

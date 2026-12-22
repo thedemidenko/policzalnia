@@ -33,6 +33,7 @@ poradniki:
   - dni-wolne-2027
   - ulga-dla-mlodych
   - zwolnienie-z-pracy
+  - zaswiadczenie-o-dochodach
 zrodla:
   - nazwa: Kodeks cywilny, art. 110–116 (t.j. Dz.U. 2026 poz. 795)
     url: https://api.sejm.gov.pl/eli/acts/DU/2026/795/text.pdf

@@ -147,7 +147,7 @@ Do wniosku dołącz (art. 4):
 - **zagraniczny akt urodzenia**, jeśli dziecko nie ma polskiego aktu,
 - **postanowienie sądu** o rodzinie zastępczej – przy dzieciach przyjętych na wychowanie,
 - **oświadczenie** o sytuacji osobistej, rodzinnej, majątkowej i materialnej: ile dzieci, czy były przerwy w wychowywaniu, czy masz emeryturę, pracę, gospodarstwo, inne dochody, czy mieszkasz w Polsce,
-- zaświadczenia o dochodach – np. z urzędu skarbowego czy od pracodawcy.
+- [zaświadczenia o dochodach](/poradniki/zaswiadczenie-o-dochodach/) – np. z urzędu skarbowego czy od pracodawcy.
 
 Oświadczenie składa się pod rygorem odpowiedzialności karnej. Jeśli czegoś zabraknie, ZUS wezwie do uzupełnienia w terminie co najmniej 7 dni. Brak odpowiedzi oznacza odmowę (art. 6 ust. 1).
 
