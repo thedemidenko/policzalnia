@@ -4028,7 +4028,7 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
         if (r.podatekNaWniosek === null) uw.push('Dochody spoza Niemiec przekraczają 9261 € rocznie. Blisko granicy i tak warto złożyć wniosek, bo urząd liczy je według niemieckich zasad.');
         else if (r.podatekNaWniosek < r.podatekOgraniczony) uw.push(`Wniosek o pełną kwotę wolną daje ${eur(r.podatekOgraniczony - r.podatekNaWniosek)} rocznie.`);
         if (!v('zus')) uw.push('Bez polskiej emerytury bank nie pobiera polskiej składki, ale mogą być potrącane niemieckie składki zdrowotne.');
-        uw.push('Szacunek na wartościach z 2026 r. Wiążącą kwotę podaje Deutsche Rentenversicherung.');
+        uw.push('Szacunek na wartościach z 2027 r. Wiążącą kwotę podaje Deutsche Rentenversicherung.');
         o('opis').textContent = uw.join(' ');
       };
       el.addEventListener('input', licz);

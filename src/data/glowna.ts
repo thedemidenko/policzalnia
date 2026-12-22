@@ -211,10 +211,10 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'Premia świąteczna', h: '/poradniki/premia-swiateczna/', typ: 'poradnik' },
     { t: 'Waloryzacja emerytur 2027', h: '/praca/waloryzacja-emerytur/' },
   ] },
-  12: { tytul: 'Grudzień – ostatnia chwila na 2026', linki: [
+  12: { tytul: 'Grudzień – ostatnia chwila na 2027', linki: [
     { t: 'Podatek przed końcem roku', h: '/poradniki/podatek-przed-koncem-roku/', typ: 'poradnik' },
     { t: 'IKZE – wpłata do 31 grudnia', h: '/oszczedzanie/ikze/' },
-    { t: 'IP Box za 2020 – tylko do 31.12', h: '/poradniki/ip-box-korekta-wstecz/', typ: 'poradnik' },
+    { t: 'IP Box za 2021 – tylko do 31.12', h: '/poradniki/ip-box-korekta-wstecz/', typ: 'poradnik' },
     { t: 'Płaca minimalna 2027', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
     { t: 'Praca w święta', h: '/poradniki/praca-w-swieta/', typ: 'poradnik' },
     { t: 'Zwrot prezentu', h: '/poradniki/zwrot-prezentu/', typ: 'poradnik' },

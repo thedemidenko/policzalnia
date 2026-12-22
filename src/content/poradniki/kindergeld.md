@@ -3,10 +3,10 @@ slug: kindergeld
 title: Kindergeld 2027 - ile wynosi, terminy wypłat, Kindergeld a 800 plus i jak złożyć wniosek z Polski?
 meta_title: "Kindergeld 2027 - ile wynosi i kiedy wypłata? | Policzalnia"
 meta_description: "Kindergeld: 259 € na dziecko (2027 r. – 267 € w projekcie), terminy wypłat 2027 wg końcówki numeru, Kindergeld a 800 plus, wniosek z Polski. Kalkulator."
-lead: Kindergeld to niemiecki zasiłek na dziecko – w 2026 r. 259 € miesięcznie, a od 2027 r. rząd chce podnieść go do 267 €. Przysługuje także wtedy, gdy dzieci mieszkają w Polsce, a rodzic pracuje w Niemczech. Nie da się jednak pobierać w pełnej wysokości jednocześnie Kindergeld i 800 plus. Pokazujemy, które państwo płaci pierwsze, ile wynosi dopłata różnicy, kiedy w 2027 r. przychodzą przelewy i jak złożyć wniosek z Polski.
+lead: Kindergeld to niemiecki zasiłek na dziecko – 259 € miesięcznie. Rząd chce podnieść go na 2027 r. do 267 €, ale ustawa nie jest jeszcze uchwalona. Przysługuje także wtedy, gdy dzieci mieszkają w Polsce, a rodzic pracuje w Niemczech. Nie da się jednak pobierać w pełnej wysokości jednocześnie Kindergeld i 800 plus. Pokazujemy, które państwo płaci pierwsze, ile wynosi dopłata różnicy, kiedy w 2027 r. przychodzą przelewy i jak złożyć wniosek z Polski.
 sekcja: praca
 w_skrocie:
-  - "Kindergeld w 2026 r.: <b>259 €</b> miesięcznie na każde dziecko. Projekt rządu przewiduje <b>267 €</b> od 2027 r. i 272 € od 2028 r. – na 20 grudnia 2026 r. ustawa nie jest jeszcze uchwalona."
+  - "Kindergeld wynosi <b>259 €</b> miesięcznie na każde dziecko. Projekt rządu przewiduje <b>267 €</b> na 2027 r. i 272 € od 2028 r., ale ustawa nie jest jeszcze uchwalona."
   - "Termin przelewu zależy od <b>ostatniej cyfry numeru Kindergeld</b>: końcówka 0 dostaje pieniądze na początku miesiąca, końcówka 9 – pod koniec (w styczniu 2027 r. od 8 do 26 stycznia)."
   - "Kindergeld i 800 plus <b>nie sumują się</b>. Gdy rodzic pracuje w Niemczech, a drugi w Polsce nie pracuje – płacą Niemcy (259 €), a 800 plus przepada. Gdy oboje pracują, Polska płaci 800 zł, a Niemcy dopłacają różnicę – ok. 79 € na dziecko."
   - "Kindergeld trwa do 18 lat, a przy nauce, studiach lub szukaniu pracy – do <b>21 lub 25 lat</b>. 800 plus kończy się na 18. urodzinach."
@@ -17,7 +17,7 @@ okladka: ../../assets/poradniki/kindergeld/okladka.jpg
 zdjecia: Freepik
 faq:
   - pytanie: Ile wynosi Kindergeld w 2027 roku?
-    odpowiedz: W 2026 r. Kindergeld wynosi 259 € miesięcznie na każde dziecko. Rządowy projekt Einkommensteuerreformgesetz 2027 przewiduje 267 € od stycznia 2027 r. i 272 € od 2028 r. Na 20 grudnia 2026 r. Bundestag i Bundesrat jeszcze go nie uchwaliły – do tego czasu obowiązuje 259 €.
+    odpowiedz: 259 € miesięcznie na każde dziecko, tyle samo co w 2026 r. Rządowy projekt Einkommensteuerreformgesetz 2027 przewiduje 267 € na 2027 r. i 272 € od 2028 r., ale do końca 2026 r. nie został uchwalony. Dopóki ustawa nie wejdzie w życie, obowiązuje 259 €.
   - pytanie: Czy można dostać Kindergeld i 800 plus jednocześnie?
     odpowiedz: Tak, ale nie w pełnej wysokości. Jedno państwo płaci całe świadczenie, a drugie tylko różnicę, jeśli jego świadczenie jest wyższe. Gdy oboje rodzice pracują – jedno w Polsce, drugie w Niemczech – Polska płaci 800 zł, a Niemcy dopłacają ok. 79 € na dziecko. Gdy w Polsce nikt nie pracuje, Niemcy płacą 259 €, a 800 plus nie przysługuje, bo jest niższe od Kindergeld.
   - pytanie: Kiedy wpłynie Kindergeld w styczniu 2027 roku?
@@ -55,12 +55,12 @@ zrodla:
     url: https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/
 autor: redakcja
 date: 2026-12-20
-updated: 2026-12-20
+updated: 2027-01-01
 draft: false
 ---
 
 ```liczby
-259 € | Kindergeld na dziecko w 2026 r.
+259 € | Kindergeld na dziecko miesięcznie
 267 € | projekt na 2027 r. (jeszcze nieuchwalony)
 ok. 1150 zł | 259 € w złotych przy kursie 4,45 zł
 6 miesięcy | tyle najwyżej wstecz
@@ -68,7 +68,7 @@ ok. 1150 zł | 259 € w złotych przy kursie 4,45 zł
 
 ## Ile wynosi Kindergeld w 2026 i 2027 roku?
 
-W 2026 r. Kindergeld wynosi **259 € miesięcznie na każde dziecko** – tyle samo na pierwsze, drugie i kolejne. Przy kursie 4,45 zł to ok. **1153 zł**, czyli wyraźnie więcej niż 800 plus.
+Kindergeld wynosi **259 € miesięcznie na każde dziecko** – tyle samo na pierwsze, drugie i kolejne. Przy kursie 4,45 zł to ok. **1153 zł**, czyli wyraźnie więcej niż 800 plus.
 
 Na 2027 r. rząd Niemiec zaplanował podwyżkę do **267 €**, a na 2028 r. do **272 €**. Obie kwoty są w projekcie Einkommensteuerreformgesetz 2027, który rząd przyjął 2 września 2026 r. Według strony rządu z 18 grudnia 2026 r. projekt jest wciąż w parlamencie – Bundestag i Bundesrat muszą go jeszcze przyjąć. Dopóki ustawa nie zostanie uchwalona i ogłoszona, obowiązuje 259 €.
 
@@ -87,7 +87,7 @@ zrodlo: § 66 EStG; 2027 i 2028 – rządowy projekt Einkommensteuerreformgesetz
 
 | Świadczenie | Miesięcznie na dziecko | W złotych (kurs 4,45 zł) | Do jakiego wieku |
 | --- | --- | --- | --- |
-| Kindergeld 2026 | 259 € | ok. 1153 zł | 18 lat, przy nauce do 25 |
+| Kindergeld (obecnie) | 259 € | ok. 1153 zł | 18 lat, przy nauce do 25 |
 | Kindergeld 2027 (projekt) | 267 € | ok. 1188 zł | 18 lat, przy nauce do 25 |
 | 800 plus | 800 zł | 800 zł | 18 lat |
 

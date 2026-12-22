@@ -12,11 +12,11 @@ describe('emerytura z Niemiec', () => {
     expect(wiekEmerytalny(1970)).toBe(67 * 12);
   });
 
-  it('punkty: przeciętna pensja = 1, najwyżej 1,95 przy granicy składek', () => {
-    expect(punktyZaRok(51944 / 12)).toBeCloseTo(1, 6);
-    expect(punktyZaRok(20000)).toBeCloseTo(101400 / 51944, 6);
-    expect(emeryturaNiemcy({ ...baza, brutto: 51944 / 12 }).brutto).toBe(425.2);
-    expect(emeryturaNiemcy(baza).brutto).toBe(294.69);
+  it('punkty: przeciętna pensja = 1, najwyżej 1,99 przy granicy składek', () => {
+    expect(punktyZaRok(53452 / 12)).toBeCloseTo(1, 6);
+    expect(punktyZaRok(20000)).toBeCloseTo(106200 / 53452, 6);
+    expect(emeryturaNiemcy({ ...baza, brutto: 53452 / 12 }).brutto).toBe(425.2);
+    expect(emeryturaNiemcy(baza).brutto).toBe(286.37);
   });
 
   it('staż: poniżej roku Niemcy nie płacą, rok w Niemczech + 4 lata w Polsce wystarczą', () => {
@@ -35,12 +35,12 @@ describe('emerytura z Niemiec', () => {
 
   it('składka zdrowotna 9% tylko przy polskiej emeryturze', () => {
     expect(emeryturaNiemcy(baza).zdrowotna).toBe(0);
-    expect(emeryturaNiemcy({ ...baza, polskaZl: 3000 }).zdrowotna).toBe(26.52);
+    expect(emeryturaNiemcy({ ...baza, polskaZl: 3000 }).zdrowotna).toBe(25.77);
   });
 
   it('podatek: bez wniosku od pierwszego euro, na wniosek 0, a przy wyższej emeryturze z ZUS wniosek nie przysługuje', () => {
     const r = emeryturaNiemcy({ ...baza, polskaZl: 3000 });
-    expect(r.podatekOgraniczony).toBe(476); // zve 2868 €: (914,51 × 0,2868 + 1400) × 0,2868
+    expect(r.podatekOgraniczony).toBe(463); // zve 2801 €: (914,51 × 0,2801 + 1400) × 0,2801
     expect(r.podatekNaWniosek).toBe(0);
     expect(emeryturaNiemcy({ ...baza, polskaZl: 4500 }).podatekNaWniosek).toBeNull();
   });

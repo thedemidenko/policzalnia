@@ -2,11 +2,11 @@
 slug: zwrot-podatku-z-holandii
 title: Zwrot podatku z Holandii za 2026 - ile lat wstecz, jakie ulgi i kiedy zamiast zwrotu jest dopłata?
 meta_title: "Zwrot podatku z Holandii 2026 - ile wróci i jak? | Policzalnia"
-meta_description: "Zwrot podatku z Holandii: 5 lat wstecz (2021 tylko do 31.12.2026), ulgi heffingskortingen, zasada 90%, inkomensverklaring, DigiD, PIT w Polsce. Kalkulator."
+meta_description: "Zwrot podatku z Holandii: 5 lat wstecz (2022 tylko do 31.12.2027), ulgi heffingskortingen, zasada 90%, inkomensverklaring, DigiD, PIT w Polsce. Kalkulator."
 lead: Holenderski pracodawca pobiera podatek razem ze składkami na ubezpieczenia narodowe i co miesiąc odlicza ulgi tak, jakby praca trwała cały rok. Po krótkim sezonie rozliczenie roczne kończy się więc czasem dużym zwrotem, a czasem dopłatą. Wyjaśniamy, od czego to zależy, ile lat wstecz można się rozliczyć, kiedy przysługują pełne ulgi przy mieszkaniu w Polsce i co z PIT w Polsce.
 sekcja: praca
 w_skrocie:
-  - "Zeznanie w Holandii można złożyć do <b>5 lat wstecz</b>. Za <b>2021 r.</b> – tylko do <b>31 grudnia 2026 r.</b>, za 2026 r. – do końca 2031 r."
+  - "Zeznanie w Holandii można złożyć do <b>5 lat wstecz</b>. Za <b>2022 r.</b> – tylko do <b>31 grudnia 2027 r.</b>, za 2026 r. – do końca 2031 r."
   - "Zwrot dają głównie: praca przez <b>część roku</b> bez ulgi u pracodawcy (loonheffingskorting) oraz część ulgi ogólnej, której pracodawca nie odlicza osobie mieszkającej w Polsce."
   - "<b>Dopłata</b> grozi, gdy pracodawca odliczał ulgę co miesiąc, a praca trwała krótko albo w tym samym roku były też dochody w Polsce."
   - "Pełne ulgi przy mieszkaniu w Polsce wymagają, żeby co najmniej <b>90% dochodów</b> roku było opodatkowane w Holandii, i zaświadczenia <b>inkomensverklaring</b> z polskiego urzędu skarbowego."
@@ -17,7 +17,7 @@ okladka: ../../assets/poradniki/zwrot-podatku-z-holandii/okladka.jpg
 zdjecia: Freepik
 faq:
   - pytanie: Ile lat wstecz można odzyskać podatek z Holandii?
-    odpowiedz: Pięć. Zeznanie za dany rok można złożyć do końca piątego roku po nim – za 2021 r. do 31 grudnia 2026 r., za 2022 r. do 31 grudnia 2027 r., a za 2026 r. do 31 grudnia 2031 r.
+    odpowiedz: Pięć. Zeznanie za dany rok można złożyć do końca piątego roku po nim – za 2022 r. do 31 grudnia 2027 r., za 2023 r. do 31 grudnia 2028 r., a za 2026 r. do 31 grudnia 2031 r.
   - pytanie: Od kiedy można złożyć zeznanie za 2026 rok w Holandii?
     odpowiedz: Od 1 marca 2027 r. przez Mijn Belastingdienst. Kto dostał wezwanie (aangiftebrief), składa je przed 1 maja 2027 r. albo prosi o przedłużenie terminu. Zeznanie wysłane przed 1 kwietnia daje szansę na odpowiedź urzędu przed 1 lipca.
   - pytanie: Dlaczego zamiast zwrotu z Holandii wyszła dopłata?
@@ -57,13 +57,13 @@ zrodla:
     url: https://podatki.gov.pl/podatkowa-wspolpraca-miedzynarodowa/wykaz-umow-o-unikaniu-podwojnego-opodatkowania
 autor: redakcja
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2027-01-01
 draft: false
 ---
 
 ```liczby
 5 lat | wstecz na zeznanie w Holandii
-31.12.2026 | ostatni dzień na zeznanie za 2021 r.
+31.12.2027 | ostatni dzień na zeznanie za 2022 r.
 35,75% | stawka w 1. progu w 2026 r. (podatek + składki)
 90% | dochodów z Holandii – warunek pełnych ulg
 ```
@@ -89,14 +89,13 @@ Kto dostał wezwanie do zeznania (aangiftebrief), musi je złożyć w terminie z
 
 | Rok podatkowy | Zeznanie dobrowolne – najpóźniej |
 | --- | --- |
-| 2021 | **31.12.2026** |
-| 2022 | 31.12.2027 |
+| 2022 | **31.12.2027** |
 | 2023 | 31.12.2028 |
 | 2024 | 31.12.2029 |
 | 2025 | 31.12.2030 |
 | 2026 | 31.12.2031 |
 
-> **Uwaga na rok 2021.** Zostało kilka dni. Zeznanie przez Mijn Belastingdienst wymaga działającego logowania, a kod do nowego DigiD odbiera się w punkcie DigiD (np. w ambasadzie Holandii) albo podczas rozmowy wideo, więc czasu może zabraknąć. Jeśli możesz się już zalogować, wyślij zeznanie za 2021 r. jeszcze w tym roku. Od 1 stycznia 2027 r. najstarszy możliwy rok to 2022.
+> **Uwaga na rok 2022.** Rok 2021 już przepadł, a 2022 przepadnie z końcem 2027 r. Zeznanie przez Mijn Belastingdienst wymaga działającego logowania, a kod do nowego DigiD odbiera się w punkcie DigiD (np. w ambasadzie Holandii) albo podczas rozmowy wideo, więc zacznij kilka miesięcy przed terminem.
 
 Zeznanie złożone przed 1 kwietnia daje szansę na odpowiedź przed 1 lipca – pismo o przyjęciu zeznania albo decyzję tymczasową (voorlopige aanslag) z wypłatą. Ostateczną decyzję (definitieve aanslag) urząd może wydać do 3 lat po końcu roku. Przy zeznaniu po 1 maja mogą dojść odsetki (belastingrente) – przy dopłacie do zapłaty, a przy zwrocie na Twoją korzyść.
 
@@ -205,7 +204,7 @@ Kto w 2026 r. przeprowadził się do Holandii albo z niej wyjechał i był tam z
 - **Ulga u dwóch pracodawców naraz.** Loonheffingskorting wolno stosować tylko u jednego. Przy dwóch pracach naraz zwykle kończy się dopłatą.
 - **Brak inkomensverklaring.** Bez niej urząd nie przyzna pełnych ulg, nawet gdy cały dochód pochodził z Holandii.
 - **Pominięty pracodawca.** Każda agencja pracy wystawia osobne jaaropgaaf – zeznanie musi obejmować wszystkie.
-- **Przegapiony rok.** Pięć lat mija szybko. Rok 2021 przepada z końcem 2026 r.
+- **Przegapiony rok.** Pięć lat mija szybko. Rok 2022 przepada z końcem 2027 r.
 - **Nieaktualny numer konta.** Zwrot trafia na konto zapisane w urzędzie – po zmianie banku trzeba je zaktualizować.
 
 ![Banknoty euro obok laptopa](../../assets/poradniki/zwrot-podatku-z-holandii/rozliczenie.jpg)

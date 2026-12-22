@@ -2,11 +2,11 @@
 slug: rozliczenie-podatku-z-niemiec
 title: Rozliczenie podatku z Niemiec za 2026 - terminy, ile lat wstecz, co odliczyć i ile może wrócić?
 meta_title: "Rozliczenie podatku z Niemiec 2026 - ile zwrotu? | Policzalnia"
-meta_description: "Zwrot podatku z Niemiec: terminy, rok 2022 tylko do 31.12.2026, dojazdy i podwójne gospodarstwo, Splitting z małżonkiem w Polsce, dokumenty. Kalkulator."
+meta_description: "Zwrot podatku z Niemiec: terminy, rok 2023 tylko do 31.12.2027, dojazdy i podwójne gospodarstwo, Splitting z małżonkiem w Polsce, dokumenty. Kalkulator."
 lead: Niemiecki pracodawca co miesiąc pobiera podatek tak, jakby praca trwała cały rok i nie było żadnych kosztów. Dlatego zeznanie w Niemczech często kończy się zwrotem – Destatis podaje, że średnio 1240 €. Wyjaśniamy, kto może się rozliczyć, do kiedy i ile lat wstecz, co odliczyć przy dojazdach z Polski, kiedy przysługuje wspólne rozliczenie z małżonkiem mieszkającym w Polsce i co z PIT w Polsce.
 sekcja: praca
 w_skrocie:
-  - "Zeznanie za <b>2022 r.</b> można złożyć tylko do <b>31 grudnia 2026 r.</b> Dobrowolne rozliczenie przysługuje do 4 lat wstecz: za 2023 r. do końca 2027 r., za 2026 r. do końca 2030 r."
+  - "Zeznanie za <b>2023 r.</b> można złożyć tylko do <b>31 grudnia 2027 r.</b> Dobrowolne rozliczenie przysługuje do 4 lat wstecz: za 2024 r. do końca 2028 r., za 2026 r. do końca 2030 r."
   - "Kto musi się rozliczyć (np. klasa III z małżonkiem w Polsce), ma termin <b>2 sierpnia 2027 r.</b> za 2026 r., z doradcą podatkowym – 29 lutego 2028 r."
   - "Zwrot dają głównie: praca przez <b>część roku</b>, <b>koszty dojazdu</b> 0,38 € za km, <b>podwójne gospodarstwo</b> (nocleg do 1000 € miesięcznie, przejazd do domu raz w tygodniu) i <b>Splitting</b> z małżonkiem w Polsce."
   - "Wspólne rozliczenie z małżonkiem z Polski wymaga, żeby dochody spoza Niemiec nie przekraczały <b>18 522 €</b> (za 2026 r.) albo 10% dochodów pary, oraz zaświadczenia polskiego urzędu skarbowego."
@@ -19,7 +19,7 @@ faq:
   - pytanie: Do kiedy trzeba rozliczyć podatek w Niemczech za 2026 rok?
     odpowiedz: Jeśli zeznanie jest obowiązkowe – do 31 lipca 2027 r., a ponieważ to sobota, do 2 sierpnia 2027 r. Z doradcą podatkowym lub Lohnsteuerhilfeverein do 29 lutego 2028 r. Kto składa zeznanie dobrowolnie, ma czas do 31 grudnia 2030 r.
   - pytanie: Ile lat wstecz można rozliczyć podatek z Niemiec?
-    odpowiedz: Cztery lata. W grudniu 2026 r. można jeszcze złożyć zeznanie za lata 2022–2025, przy czym za 2022 r. tylko do 31 grudnia 2026 r. – zeznanie musi do tego dnia dotrzeć do Finanzamtu. Od 1 stycznia 2027 r. najstarszy możliwy rok to 2023.
+    odpowiedz: Cztery lata. W 2027 r. można złożyć zeznanie za lata 2023–2026, przy czym za 2023 r. tylko do 31 grudnia 2027 r. – zeznanie musi do tego dnia dotrzeć do Finanzamtu. Rok 2022 już przepadł.
   - pytanie: Ile wynosi średni zwrot podatku z Niemiec?
     odpowiedz: Według Destatis za 2022 r. zwrot dostało 13,2 mln osób, średnio 1240 €. Ponad połowa (53%) dostała od 100 do 1000 €, a tylko 3% więcej niż 5000 €. Przy pracy przez część roku albo przy podwójnym gospodarstwie domowym zwrot bywa znacznie wyższy niż średnia.
   - pytanie: Czy żona w Polsce zwiększa zwrot podatku z Niemiec?
@@ -49,13 +49,13 @@ zrodla:
     url: https://podatki.gov.pl/podatkowa-wspolpraca-miedzynarodowa/wykaz-umow-o-unikaniu-podwojnego-opodatkowania
 autor: redakcja
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2027-01-01
 draft: false
 ---
 
 ```liczby
 1240 € | średni zwrot w Niemczech (Destatis, rok 2022)
-31.12.2026 | ostatni dzień na zeznanie za 2022 r.
+31.12.2027 | ostatni dzień na zeznanie za 2023 r.
 0,38 € | koszt dojazdu za każdy km od 2026 r.
 18 522 € | limit dochodów spoza Niemiec dla Splittingu
 ```
@@ -95,15 +95,15 @@ Pozostali składają zeznanie dobrowolnie – i właśnie wtedy zwykle wychodzi 
 
 | Rok podatkowy | Zeznanie obowiązkowe | Z doradcą lub Lohnsteuerhilfeverein | Dobrowolne – najpóźniej |
 | --- | --- | --- | --- |
-| 2022 | termin minął | termin minął | **31.12.2026** |
-| 2023 | termin minął | termin minął | 31.12.2027 |
+| 2022 | termin minął | termin minął | termin minął |
+| 2023 | termin minął | termin minął | **31.12.2027** |
 | 2024 | termin minął | termin minął | 31.12.2028 |
 | 2025 | 31.07.2026 (minął) | 1.03.2027 | 31.12.2029 |
 | 2026 | 2.08.2027 | 29.02.2028 | 31.12.2030 |
 
 Terminy obowiązkowe wynikają z § 149 Ordynacji podatkowej (Abgabenordnung): 7 miesięcy po końcu roku, z doradcą – koniec lutego drugiego roku. Gdy ostatni dzień wypada w weekend, termin przesuwa się na poniedziałek (31.07.2027 to sobota, 28.02.2027 – niedziela).
 
-> **Uwaga na rok 2022.** Zeznanie za 2022 r. musi **dotrzeć do Finanzamtu** do 31 grudnia 2026 r. – data nadania na poczcie nie wystarczy. Na nowe konto ELSTER czeka się na kod aktywacyjny wysyłany listem, więc przy tak krótkim czasie bezpieczniej jest zanieść podpisane zeznanie osobiście albo wysłać je kurierem z doręczeniem przed końcem roku.
+> **Uwaga na rok 2023.** Zeznanie za 2023 r. musi **dotrzeć do Finanzamtu** do 31 grudnia 2027 r. – data nadania na poczcie nie wystarczy. Na nowe konto ELSTER czeka się na kod aktywacyjny wysyłany listem, więc nie zostawiaj tego na grudzień.
 
 Spóźnione zeznanie obowiązkowe może kosztować dopłatę za zwłokę (Verspätungszuschlag): 0,25% podatku za miesiąc, nie mniej niż 25 € za każdy rozpoczęty miesiąc. Jeśli jednak z zeznania wychodzi zwrot albo podatek 0 €, Finanzamt nie musi jej naliczać (§ 152 ust. 3 AO).
 
@@ -211,7 +211,7 @@ Finanzamt odpowiada decyzją (Steuerbescheid), a zwrot trafia na podany rachunek
 
 ## Jakie błędy najczęściej obniżają zwrot?
 
-- **Czekanie z rozliczeniem latami.** Po 4 latach zwrot przepada bez względu na kwotę. W grudniu 2026 r. dotyczy to roku 2022.
+- **Czekanie z rozliczeniem latami.** Po 4 latach zwrot przepada bez względu na kwotę. Z końcem 2027 r. przepadnie rok 2023.
 - **Liczenie dojazdu w obie strony.** Ryczałt 0,38 € przysługuje za kilometr odległości w jedną stronę – za dzień pracy, nie za każdy przejazd.
 - **Więcej niż jeden przejazd do domu w tygodniu.** Przy podwójnym gospodarstwie Finanzamt uzna najwyżej jeden powrót do Polski tygodniowo.
 - **Diety za cały rok.** Wyżywienie przy podwójnym gospodarstwie odlicza się tylko przez pierwsze 3 miesiące w tym samym miejscu pracy.
