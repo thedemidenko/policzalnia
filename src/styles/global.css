@@ -540,6 +540,14 @@ mark, .zakresl {
 .widzet .wz-wynik { margin-top: 12px; display: grid; gap: 4px; }
 .widzet .wz-wynik b { font: 700 1.5rem var(--mono); }
 .widzet .wz-wynik small { color: var(--olowek); }
+.widzet label[hidden] { display: none; }
+.widzet .wz-daty { margin-top: 12px; }
+.widzet .wz-daty summary { cursor: pointer; font-weight: 600; }
+.widzet .wz-daty ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.widzet .wz-daty li { padding: 5px 0; border-top: 1px solid var(--linia); font-size: .92rem; }
+.widzet .wz-daty li::before { content: none; }
+.widzet .wz-daty li span { color: var(--olowek); }
+.widzet .wz-daty li.minal { opacity: .55; }
 @media (prefers-reduced-motion: reduce) { .ws-pasek i, .wl-linia, .wl-pkt { transition: none !important; } }
 .widzet select { font: inherit; font-size: .95rem; padding: 8px 10px; border: 1.5px solid var(--tusz); border-radius: 8px; background: var(--kartka); color: inherit; }
 .widzet input[type=number], .widzet input[type=date] { font: inherit; font-size: .95rem; padding: 8px 10px; border: 1.5px solid var(--tusz); border-radius: 8px; background: var(--kartka); color: inherit; }

@@ -39,7 +39,7 @@ zrodla:
     url: https://www.rynekzdrowia.pl/Finanse-i-zarzadzanie/Od-1-marca-zmiana-dla-emerytow-i-rencistow-Sa-juz-rzadowe-wyliczenia,291599,1.html
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-22
 draft: false
 ---
 
@@ -70,7 +70,7 @@ nazwa: 13-emerytura
 
 ## Kiedy będzie wypłacona 13. emerytura w 2027 roku?
 
-W **kwietniu 2027 r.**, w zwykłym terminie wypłaty emerytury lub renty – razem z tym świadczeniem, na to samo konto (art. 6). Osoby pobierające **świadczenie lub zasiłek przedemerytalny** dostaną ją w **maju**.
+W **kwietniu 2027 r.**, w zwykłym terminie wypłaty emerytury lub renty – razem z tym świadczeniem, na to samo konto (art. 6). Osoby pobierające **świadczenie lub zasiłek przedemerytalny** dostaną ją w **maju**. Według stałych dni ZUS i dni wolnych będzie to 1, 6, 9, 15, 20 albo 23 kwietnia – swój dzień sprawdzisz w [terminach wypłat ZUS 2027](/terminarz/wyplaty-swiadczen/).
 
 13\. emeryturę wypłaca **z urzędu** organ, który wypłaca świadczenie – ZUS, KRUS, wojskowe biura emerytalne, ZER MSWiA. Nie trzeba składać wniosku. Przy dwóch świadczeniach z różnych instytucji 13. emeryturę wypłaca ZUS.
 

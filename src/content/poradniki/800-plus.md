@@ -9,6 +9,7 @@ w_skrocie:
   - "<b>800 zł miesięcznie na każde dziecko</b> do 18. urodzin, bez kryterium dochodowego. Przy dwójce dzieci to 19 200 zł rocznie."
   - "Okres świadczeniowy: <b>1 czerwca 2027 – 31 maja 2028</b>. Wnioski na ten okres ZUS przyjmuje od <b>1 lutego 2027 r.</b> – tylko elektronicznie."
   - "Wniosek do <b>30 kwietnia</b> – wypłata do 30 czerwca; w maju – do 31 lipca; w czerwcu – do 31 sierpnia. Złożony <b>po 30 czerwca</b> daje prawo dopiero od miesiąca złożenia."
+  - "Przelewy przychodzą <b>2., 4., 7., 9., 12., 14., 16., 18., 20. lub 22. dnia</b> miesiąca, a przy dniu wolnym wcześniej – <b>pełny harmonogram 2027</b> jest w tabeli."
   - "Na noworodka wniosek złożony w ciągu <b>3 miesięcy od urodzenia</b> daje świadczenie od miesiąca urodzenia."
   - "800 plus jest <b>wolne od podatku</b>. Cudzoziemcy spoza UE muszą być aktywni zawodowo w Polsce, a dzieci – chodzić do polskiej szkoły."
 kalkulatory: [kalkulator-alimentow, kalkulator-zwrotu-podatku, urlop-macierzynski, wspolne-rozliczenie]
@@ -18,6 +19,8 @@ zdjecia: Freepik
 faq:
   - pytanie: Kiedy złożyć wniosek o 800 plus na 2027/2028?
     odpowiedz: Od 1 lutego 2027 r. Wniosek złożony do 30 kwietnia gwarantuje ustalenie prawa i wypłatę za czerwiec do 30 czerwca 2027 r. Wniosek z maja – wypłata do 31 lipca, z czerwca – do 31 sierpnia (z wyrównaniem od czerwca).
+  - pytanie: Kiedy będzie wypłata 800 plus w styczniu 2027 roku?
+    odpowiedz: 4, 7, 8, 12, 14, 15, 18, 20 i 22 stycznia – zależnie od stałego dnia rodziny. Kto ma termin 2. dnia miesiąca, dostanie pieniądze za styczeń już 31 grudnia 2026 r.
   - pytanie: Co jeśli złożę wniosek o 800 plus w lipcu?
     odpowiedz: Prawo do świadczenia ustala się od miesiąca złożenia wniosku – przy wniosku w lipcu świadczenie za czerwiec przepada. Wypłata nastąpi do 30 września. Żeby nie stracić żadnego miesiąca, trzeba złożyć wniosek najpóźniej 30 czerwca.
   - pytanie: Czy trzeba co roku składać wniosek o 800 plus?
@@ -33,9 +36,11 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/508/ogl
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 21 ust. 1 pkt 8 (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
+  - nazwa: Infor – harmonogram wypłat 800 plus i przesunięcia (sierpień 2026)
+    url: https://www.infor.pl/twoje-pieniadze/swiadczenia/7632049,zmiany-w-800-plus-w-sierpniu-zus-przesuwa-terminy-wyplaty-pieniedzy-kiedy-przelewy-trafia-teraz-do-rodzicow.html
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-07
+updated: 2026-12-22
 draft: false
 ---
 
@@ -64,6 +69,34 @@ Gdy o świadczenie wystąpią oboje rodzice, ZUS wypłaca je temu, kto **faktycz
 | 2 | 1600 zł | 19 200 zł |
 | 3 | 2400 zł | 28 800 zł |
 | 4 | 3200 zł | 38 400 zł |
+
+## Jaki jest harmonogram wypłat 800 plus w 2027 roku?
+
+ZUS wypłaca 800 plus w **dziesięciu stałych terminach**: 2., 4., 7., 9., 12., 14., 16., 18., 20. i 22. dnia miesiąca. Każda rodzina ma jeden z nich. Gdy wypada w sobotę, niedzielę lub święto, przelew przychodzi **wcześniej**, w ostatni dzień roboczy. Pogrubione daty w tabeli są przesunięte:
+
+| Miesiąc | 2. | 4. | 7. | 9. | 12. | 14. | 16. | 18. | 20. | 22. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| styczeń | **31&nbsp;XII** | 4 | 7 | **8** | 12 | 14 | **15** | 18 | 20 | 22 |
+| luty | 2 | 4 | **5** | 9 | 12 | **12** | 16 | 18 | **19** | 22 |
+| marzec | 2 | 4 | **5** | 9 | 12 | **12** | 16 | 18 | **19** | 22 |
+| kwiecień | 2 | **2** | 7 | 9 | 12 | 14 | 16 | **16** | 20 | 22 |
+| maj | **30&nbsp;IV** | 4 | 7 | **7** | 12 | 14 | **14** | 18 | 20 | **21** |
+| czerwiec | 2 | 4 | 7 | 9 | **11** | 14 | 16 | 18 | **18** | 22 |
+| lipiec | 2 | **2** | 7 | 9 | 12 | 14 | 16 | **16** | 20 | 22 |
+| sierpień | 2 | 4 | **6** | 9 | 12 | **13** | 16 | 18 | 20 | **20** |
+| wrzesień | 2 | **3** | 7 | 9 | **10** | 14 | 16 | **17** | 20 | 22 |
+| październik | **1** | 4 | 7 | **8** | 12 | 14 | **15** | 18 | 20 | 22 |
+| listopad | 2 | 4 | **5** | 9 | 12 | **12** | 16 | 18 | **19** | 22 |
+| grudzień | 2 | **3** | 7 | 9 | **10** | 14 | 16 | **17** | 20 | 22 |
+
+„31&nbsp;XII” w styczniu to 31 grudnia 2026 r., bo 1 stycznia jest świętem, a 2 stycznia sobotą. Rodziny z tym terminem dostaną w grudniu dwa przelewy, a w styczniu żadnego. Wybierz swój dzień i dodaj daty do kalendarza:
+
+```widzet
+nazwa: terminy-wyplat
+rodzaj: 800
+```
+
+Swój termin sprawdzisz na koncie eZUS albo po dacie poprzednich przelewów. Emerytury, renty i Aktywny rodzic mają inne dni – zebraliśmy je na stronie [terminy wypłat ZUS 2027](/terminarz/wyplaty-swiadczen/).
 
 ## Kiedy złożyć wniosek o 800 plus na 2027/2028?
 

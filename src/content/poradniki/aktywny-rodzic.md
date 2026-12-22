@@ -47,7 +47,7 @@ zrodla:
     url: https://www.zus.pl/aktywnyrodzic
 autor: redakcja
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 draft: false
 ---
 
@@ -60,7 +60,7 @@ draft: false
 
 ## Czym jest program Aktywny rodzic?
 
-To trzy świadczenia z ustawy z 15 maja 2024 r. o wspieraniu rodziców w aktywności zawodowej oraz w wychowaniu dziecka. Wypłaca je ZUS od października 2024 r. Dopłata do żłobka zastąpiła dawne dofinansowanie pobytu dziecka w żłobku wypłacane na podstawie ustawy o opiece nad dziećmi do lat 3.
+To trzy świadczenia z ustawy z 15 maja 2024 r. o wspieraniu rodziców w aktywności zawodowej oraz w wychowaniu dziecka. Wypłaca je ZUS od października 2024 r. – „babciowe” i świadczenie aktywnie w domu ostatniego dnia roboczego miesiąca, za poprzedni miesiąc (wszystkie daty: [terminy wypłat ZUS 2027](/terminarz/wyplaty-swiadczen/)). Dopłata do żłobka zastąpiła dawne dofinansowanie pobytu dziecka w żłobku wypłacane na podstawie ustawy o opiece nad dziećmi do lat 3.
 
 | Świadczenie | Kwota miesięcznie | Dla kogo | Wiek dziecka |
 |---|---|---|---|

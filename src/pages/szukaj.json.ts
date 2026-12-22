@@ -33,7 +33,7 @@ export async function GET() {
     ...TEMATY.map((x) => ({ t: `${x.nazwa} – poradniki`, d: x.opis, h: urlTematu(x), k: KAT.temat, s: x.sekcja, a: 'temat poradniki' })),
     ...wz.map((w) => ({ t: w.data.nazwa_krotka, d: krotko(w.data.opis ?? w.data.title), h: `/wzory/${w.data.slug}/`, k: KAT.wzor, s: w.data.sekcja, a: `wzor pisma ${w.data.title}` })),
     ...wsk.map((w) => ({ t: w.data.nazwa_krotka, d: krotko(w.data.title), h: `/wskazniki/${w.data.slug}/`, k: KAT.wskaznik, s: w.data.sekcja, a: w.data.title })),
-    ...ter.map((t) => ({ t: t.data.nazwa_krotka, d: krotko(t.data.title), h: `/terminarz/${t.data.slug}/`, k: KAT.terminarz, s: 'firma', a: 'termin kiedy zaplacic' })),
+    ...ter.map((t) => ({ t: t.data.nazwa_krotka, d: krotko(t.data.title), h: `/terminarz/${t.data.slug}/`, k: KAT.terminarz, s: t.data.sekcja, a: t.data.slug === 'wyplaty-swiadczen' ? 'kiedy przelew zus emerytura renta 800 plus babciowe harmonogram' : 'termin kiedy zaplacic' })),
   ];
   return new Response(JSON.stringify(lista), { headers: { 'content-type': 'application/json; charset=utf-8' } });
 }
