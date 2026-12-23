@@ -12,7 +12,7 @@ w_skrocie:
   - "Darowiznę można <b>odwołać</b> za rażącą niewdzięczność (w ciągu roku). Dożywocia nie - sąd może je najwyżej zamienić na rentę albo w wyjątkowych wypadkach rozwiązać (art. 913 KC)."
   - "Dożywocie i służebność wpisuje się do <b>księgi wieczystej</b> - obowiązują także po sprzedaży nieruchomości."
 kalkulatory: [zachowek, pcc, taksa-notarialna]
-czytaj_tez: [testament-i-wydziedziczenie, darowizna-od-rodzicow, sprzedaz-mieszkania-przed-5-latami]
+czytaj_tez: [testament-i-wydziedziczenie, darowizna-mieszkania, sprzedaz-mieszkania-przed-5-latami]
 okladka: ../../assets/poradniki/dozywocie-czy-darowizna/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -133,7 +133,7 @@ Obdarowany płaci podatek od wartości nieruchomości pomniejszonej o ciężar, 
 | siostrzeńca lub bratanka (II grupa) | 45 626,64 zł | 12 038,34 zł |
 | osoby obcej (III grupa) | 81 012,64 zł | 12 038,34 zł |
 
-Dlatego opiekunowie spoza rodziny, np. sąsiedzi czy dalsi krewni, częściej zawierają dożywocie. Przy umowie z osobą obcą podatek od darowizny sięga 20% nadwyżki ponad kwotę wolną. Dokładną kwotę policzysz w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/).
+Dlatego opiekunowie spoza rodziny, np. sąsiedzi czy dalsi krewni, częściej zawierają dożywocie. Przy umowie z osobą obcą podatek od darowizny sięga 20% nadwyżki ponad kwotę wolną. Dokładną kwotę policzysz w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/). Zięć i synowa mogą skorzystać z ulgi do 110 m² - jej warunki opisuje poradnik o [darowiźnie mieszkania](/poradniki/darowizna-mieszkania/).
 
 ## Jak dożywocie i darowizna wpływają na zachowek?
 

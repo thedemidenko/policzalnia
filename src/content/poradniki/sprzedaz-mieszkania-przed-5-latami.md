@@ -12,7 +12,7 @@ w_skrocie:
   - "Do ulgi liczy się m.in. <b>spłata kredytu na sprzedawane mieszkanie</b>, zakup nowego mieszkania lub działki, budowa i remont własnego mieszkania."
   - "Liczą się tylko wydatki poniesione <b>od dnia sprzedaży</b> – mieszkanie kupione wcześniej się nie liczy (wyjątek – spłata kredytu zaciągniętego przed sprzedażą). PIT-39 – do 30 kwietnia."
 kalkulatory: [podatek-od-sprzedazy-mieszkania, kredyt-hipoteczny, nadplata-kredytu]
-czytaj_tez: [darowizna-od-rodzicow, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
+czytaj_tez: [darowizna-mieszkania, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/sprzedaz-mieszkania-przed-5-latami/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -58,7 +58,7 @@ Sprzedaż mieszkania, domu czy działki jest opodatkowana, jeśli następuje **p
 Szczególne przypadki:
 
 - **spadek** – 5 lat liczy się od końca roku, w którym mieszkanie kupił **spadkodawca** (art. 10 ust. 5) – kto i w jakiej części dziedziczy z ustawy, pokaże [kalkulator dziedziczenia](/firma/zachowek/), a przed sprzedażą potrzebne jest [stwierdzenie nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/),
-- **darowizna** – od końca roku **darowizny** (obdarowany „zaczyna od zera”),
+- **darowizna** – od końca roku **darowizny** (obdarowany „zaczyna od zera”; wyjątek dla małżonków opisuje poradnik o [darowiźnie mieszkania](/poradniki/darowizna-mieszkania/)),
 - **po rozwodzie** – od końca roku, w którym mieszkanie kupiono **do majątku wspólnego** małżonków, a nie od podziału majątku (art. 10 ust. 6) – więcej w poradniku o [podziale majątku po rozwodzie](/poradniki/podzial-majatku-po-rozwodzie/),
 - **dział spadku** – otrzymanie mieszkania w dziale spadku do wysokości swojego udziału nie jest nowym nabyciem (art. 10 ust. 7). Część dokupioną w dziale za spłatę liczy się od końca roku działu – piszemy o tym w poradniku o [dziale spadku](/poradniki/dzial-spadku-mieszkanie/).
 

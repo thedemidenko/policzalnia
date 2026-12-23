@@ -131,7 +131,7 @@ export const TEMATY: Temat[] = [
     meta_title: 'Spadki i darowizny - poradniki | Policzalnia',
     meta_description: 'Poradniki o spadkach: testament i wydziedziczenie, stwierdzenie nabycia spadku, odrzucenie spadku, dział mieszkania, darowizna od rodziców.',
     sekcja: 'oszczedzanie',
-    poradniki: ['stwierdzenie-nabycia-spadku', 'odrzucenie-spadku', 'dzial-spadku-mieszkanie', 'testament-i-wydziedziczenie', 'darowizna-od-rodzicow', 'dozywocie-czy-darowizna'],
+    poradniki: ['stwierdzenie-nabycia-spadku', 'odrzucenie-spadku', 'dzial-spadku-mieszkanie', 'testament-i-wydziedziczenie', 'darowizna-od-rodzicow', 'darowizna-mieszkania', 'dozywocie-czy-darowizna'],
   },
   {
     slug: 'oszczedzanie',

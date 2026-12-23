@@ -28,6 +28,7 @@ powiazane:
   - oplata-sadowa
   - kalkulator-vat
 poradniki:
+  - darowizna-mieszkania
   - intercyza
   - najem-okazjonalny
   - zadatek-a-zaliczka
@@ -106,7 +107,7 @@ Ile to w złotych? Maksymalna taksa netto przy kilku typowych wartościach:
 | 800&nbsp;000&nbsp;zł | 3970&nbsp;zł | 1985&nbsp;zł | 992,50&nbsp;zł |
 | 1&nbsp;000&nbsp;000&nbsp;zł | 4770&nbsp;zł | 2385&nbsp;zł | 1192,50&nbsp;zł |
 
-Darowizna mieszkania wartego 600 000 zł kosztuje więc do 3170 zł taksy netto – dwa razy tyle, co jego sprzedaż. Wyjątek: przy darowiźnie lokalu w I grupie podatkowej, gdy obdarowany może skorzystać z ulgi z art. 16 ustawy o podatku od spadków i darowizn, stawka spada o połowę (§ 6 pkt 15). Więcej o kosztach przekazania mieszkania w rodzinie piszemy w poradniku o [darowiźnie od rodziców](/poradniki/darowizna-od-rodzicow/).
+Darowizna mieszkania wartego 600 000 zł kosztuje więc do 3170 zł taksy netto – dwa razy tyle, co jego sprzedaż. Wyjątek: przy darowiźnie lokalu w I grupie podatkowej, gdy obdarowany może skorzystać z ulgi z art. 16 ustawy o podatku od spadków i darowizn, stawka spada o połowę (§ 6 pkt 15). Więcej o kosztach przekazania mieszkania w rodzinie piszemy w poradniku o [darowiźnie od rodziców](/poradniki/darowizna-od-rodzicow/). Pełny rachunek, warunki tej ulgi i dokumenty opisuje poradnik [darowizna mieszkania](/poradniki/darowizna-mieszkania/).
 
 ## Ile kosztują testament, pełnomocnictwo i sprawy spadkowe od listopada 2026 r.?
 
@@ -138,7 +139,7 @@ Wypisów potrzeba zwykle kilka: dla każdej ze stron, dla sądu wieczystoksięgo
 
 Przy sprzedaży, darowiźnie, dziale spadku czy hipotece notariusz składa elektronicznie wniosek o wpis do księgi wieczystej. Pobiera za to taksę do **300 zł netto** (§ 15c, wcześniej 200 zł) oraz **opłatę sądową** – 200 zł za wpis własności lub hipoteki. Opłatę sądową przekazuje do sądu bez VAT.
 
-Przy zakupie lub darowiźnie notariusz pobiera też podatek – PCC 2% przy sprzedaży, policzysz go w [kalkulatorze PCC](/firma/pcc/). Podatek od darowizny w rodzinie zwykle nie wystąpi dzięki zwolnieniu po zgłoszeniu SD-Z2 – sprawdzisz to w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/). Pełne zestawienie kosztów zakupu mieszkania, z kredytem i pośrednikiem, pokazuje [kalkulator kosztów zakupu mieszkania](/kredyty/koszty-zakupu-mieszkania/).
+Przy zakupie lub darowiźnie notariusz pobiera też podatek – PCC 2% przy sprzedaży, policzysz go w [kalkulatorze PCC](/firma/pcc/). Podatek od darowizny w najbliższej rodzinie nie wystąpi, a przy akcie notarialnym nie trzeba składać SD-Z2 – sprawdzisz to w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/). Pełne zestawienie kosztów zakupu mieszkania, z kredytem i pośrednikiem, pokazuje [kalkulator kosztów zakupu mieszkania](/kredyty/koszty-zakupu-mieszkania/).
 
 ## Czy do taksy notarialnej dolicza się VAT?
 

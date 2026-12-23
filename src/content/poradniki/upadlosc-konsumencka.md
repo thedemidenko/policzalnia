@@ -250,7 +250,7 @@ Kto ogłasza upadłość? W 2025 r. 54% stanowili mężczyźni. Najliczniejsza g
 ## Jakie błędy popełnia się najczęściej?
 
 - **Ukrywanie majątku lub wierzyciela.** Nieprawdziwy wniosek kończy się umorzeniem postępowania, a dług zatajony celowo nie znika.
-- **Przepisywanie mieszkania na rodzinę przed wnioskiem.** Syndyk może zakwestionować darowiznę, a rozdzielność ustanowiona w ostatnim roku nie działa wobec masy.
+- **Przepisywanie mieszkania na rodzinę przed wnioskiem.** Syndyk może zakwestionować darowiznę, a rozdzielność ustanowiona w ostatnim roku nie działa wobec masy. Jak długo wierzyciele mogą ją podważać, wyjaśnia poradnik o [darowiźnie mieszkania](/poradniki/darowizna-mieszkania/).
 - **Zaciąganie nowych długów tuż przed wnioskiem.** To typowy argument za umyślnością i planem do 84 miesięcy.
 - **Brak sprawozdania do końca kwietnia.** To podstawa do uchylenia planu, a wtedy długi zostają.
 - **Płacenie firmom „oddłużeniowym” z góry.** Wniosek można złożyć samodzielnie albo z pomocą punktu nieodpłatnej pomocy prawnej w powiecie. Co robić, zanim dojdzie do upadłości, opisujemy w poradniku [co zrobić, gdy nie masz z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/). Ile komornik może zabrać z pensji przed upadłością, policzysz w [kalkulatorze potrąceń z wynagrodzenia](/praca/potracenia-z-wynagrodzenia/).

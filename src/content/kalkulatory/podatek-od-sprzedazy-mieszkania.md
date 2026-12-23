@@ -28,6 +28,7 @@ powiazane:
   - nadplata-kredytu
   - zdolnosc-kredytowa
 poradniki:
+  - darowizna-mieszkania
   - sprzedaz-mieszkania-przed-5-latami
   - podatek-od-nieruchomosci
   - darowizna-od-rodzicow
@@ -79,7 +80,7 @@ Podatek to **19% dochodu** (art. 30e):
 
 Przykład: zakup w 2023 r. za 450 000 zł, sprzedaż w 2026 r. za 600 000 zł, pośrednik i notariusz 15 000 zł. Przychód 585 000 zł, dochód 135 000 zł, podatek **25 650 zł**.
 
-Przy mieszkaniu z darowizny kosztem nie jest jego wartość – przy sprzedaży mieszkania za 500 000 zł z nakładami 30 000 zł dochód wynosi 470 000 zł, a podatek 89 300 zł. Dlatego mieszkanie z darowizny lepiej sprzedać po upływie 5 lat.
+Przy mieszkaniu z darowizny kosztem nie jest jego wartość – przy sprzedaży mieszkania za 500 000 zł z nakładami 30 000 zł dochód wynosi 470 000 zł, a podatek 89 300 zł. Dlatego mieszkanie z darowizny lepiej sprzedać po upływie 5 lat. Czym różni się pod tym względem spadek, porównujemy w poradniku o [darowiźnie mieszkania](/poradniki/darowizna-mieszkania/).
 
 ## Jak działa ulga mieszkaniowa?
 
