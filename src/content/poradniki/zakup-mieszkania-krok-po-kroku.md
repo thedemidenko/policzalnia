@@ -211,7 +211,7 @@ Formalności, o których łatwo zapomnieć w czasie przeprowadzki:
 - **księga wieczysta** – po kilku tygodniach (w niektórych sądach miesiącach) sprawdź, czy jesteś wpisany jako właściciel, a hipoteka sprzedającego wykreślona,
 - **zameldowanie** – jeśli planujesz.
 
-Jeśli kiedyś zechcesz mieszkanie sprzedać, pamiętaj, że sprzedaż przed upływem 5 lat od końca roku zakupu oznacza podatek – zasady opisujemy w poradniku [sprzedaż mieszkania przed 5 latami](/poradniki/sprzedaz-mieszkania-przed-5-latami/).
+Kupujesz za pieniądze ze sprzedaży poprzedniego mieszkania? Zakup, remont, a nawet kuchnia na wymiar mogą obniżyć podatek od tamtej sprzedaży - zobacz, co obejmuje [ulga mieszkaniowa](/poradniki/ulga-mieszkaniowa/). Jeśli kiedyś zechcesz mieszkanie sprzedać, pamiętaj, że sprzedaż przed upływem 5 lat od końca roku zakupu oznacza podatek – zasady opisujemy w poradniku [sprzedaż mieszkania przed 5 latami](/poradniki/sprzedaz-mieszkania-przed-5-latami/).
 
 ## Jakie błędy przy zakupie mieszkania zdarzają się najczęściej?
 

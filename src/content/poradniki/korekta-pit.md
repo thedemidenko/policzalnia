@@ -218,7 +218,7 @@ Grzywna za wykroczenie to od 1/10 do 20-krotności płacy minimalnej (art. 48). 
 - **pominięta ulga** – lista odliczeń jest w poradniku [ulgi podatkowe](/poradniki/ulgi-podatkowe/),
 - **drugi PIT-11** – z krótkiej umowy albo od poprzedniego pracodawcy,
 - **ulga na dziecko** – oboje rodzice odliczyli 100% zamiast podzielić kwotę,
-- **sprzedaż mieszkania** – wydatki nie zostały poniesione w 3 lata,
+- **sprzedaż mieszkania** – wydatki z [ulgi mieszkaniowej](/poradniki/ulga-mieszkaniowa/) nie zostały poniesione w 3 lata,
 - **dochody z zagranicy** – kto i kiedy je wykazuje, wyjaśnia poradnik [dochody z zagranicy](/poradniki/dochody-z-zagranicy/),
 - **numer konta do zwrotu** – tu zwykle nie trzeba korekty, wystarczy aktualizacja rachunku (ZAP-3 lub e-Urząd Skarbowy).
 

@@ -96,7 +96,7 @@ export const TEMATY: Temat[] = [
     sekcja: 'kredyty',
     poradniki: [
       'zakup-mieszkania-krok-po-kroku', 'zadatek-a-zaliczka', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-okazjonalny', 'najem-krotkoterminowy',
-      'podwyzka-czynszu', 'sprzedaz-mieszkania-przed-5-latami', 'podatek-od-nieruchomosci', 'ulga-termomodernizacyjna',
+      'podwyzka-czynszu', 'sprzedaz-mieszkania-przed-5-latami', 'ulga-mieszkaniowa', 'podatek-od-nieruchomosci', 'ulga-termomodernizacyjna',
     ],
   },
   {

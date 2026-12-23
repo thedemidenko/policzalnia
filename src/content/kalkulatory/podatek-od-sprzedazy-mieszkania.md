@@ -28,8 +28,9 @@ powiazane:
   - nadplata-kredytu
   - zdolnosc-kredytowa
 poradniki:
-  - darowizna-mieszkania
   - sprzedaz-mieszkania-przed-5-latami
+  - ulga-mieszkaniowa
+  - darowizna-mieszkania
   - podatek-od-nieruchomosci
   - darowizna-od-rodzicow
 zrodla:
@@ -96,7 +97,7 @@ Za wydatki na własne cele mieszkaniowe uznaje się m.in. (art. 21 ust. 25):
 - budowę, rozbudowę, przebudowę i remont własnego domu lub mieszkania,
 - spłatę kredytu (pożyczki) zaciągniętego na zakup sprzedawanej albo nowej nieruchomości mieszkalnej, wraz z odsetkami.
 
-Ulgę deklaruje się w PIT-39. Jeśli w ciągu 3 lat wydatki nie zostaną poniesione, trzeba złożyć korektę i zapłacić podatek z odsetkami za zwłokę.
+Czy liczą się też kuchnia na wymiar, pralka albo garaż, sprawdzisz w poradniku o [uldze mieszkaniowej](/poradniki/ulga-mieszkaniowa/). Ulgę deklaruje się w PIT-39. Jeśli w ciągu 3 lat wydatki nie zostaną poniesione, trzeba złożyć korektę i zapłacić podatek z odsetkami za zwłokę.
 
 ## Jak rozliczyć sprzedaż mieszkania?
 
