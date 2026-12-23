@@ -43,7 +43,7 @@ zrodla:
     url: https://www.zus.pl/documents/10182/167567/ZUS_ZZA.pdf
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-23
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Po uldze zaczyna się 24 miesiące **preferencyjnego ZUS**, a potem pełny ZUS a
 | --- | --- | --- | --- |
 | ulga na start | 6 miesięcy | 0 zł | 445,50 zł |
 | preferencyjny ZUS | 24 miesiące | 469,85 zł | 915,35 zł |
-| pełny ZUS | bez limitu | 1904,66 zł (z FP) | 2497,65 zł |
+| pełny ZUS | bez limitu | 2052,15 zł (z FP) | 2497,65 zł |
 
 Kwoty społeczne na preferencyjnym i pełnym ZUS uwzględniają dobrowolną chorobową. Bez niej preferencyjny ZUS to 433,47 zł społecznych. W styczniu 2027 r. minimalna zdrowotna wynosi jeszcze 432,54 zł, a na ryczałcie zdrowotna jest stałą kwotą zależną od przychodu. Wszystkie warianty policzysz w [kalkulatorze składek ZUS](/firma/skladki-zus/).
 
@@ -110,7 +110,7 @@ Ulga trwa **6 pełnych miesięcy** od dnia rozpoczęcia działalności podanego 
 | 1 marca 2027 | 31 sierpnia 2027 | wrzesień 2027 – sierpień 2029 |
 | 20 września 2027 | 31 marca 2028 | kwiecień 2028 – marzec 2030 |
 
-Zawieszenie działalności **nie przerywa** biegu 6 miesięcy – miesiące zawieszenia „zjadają” ulgę. Dlatego zakładanie firmy, a zaraz potem zawieszanie jej nic nie daje.
+Zawieszenie działalności **nie przerywa** biegu 6 miesięcy – miesiące zawieszenia „zjadają” ulgę. Dlatego zakładanie firmy, a zaraz potem zawieszanie jej nic nie daje. Kiedy przerwa się opłaca, wyjaśniamy w poradniku o [zawieszeniu działalności](/poradniki/zawieszenie-dzialalnosci/).
 
 Wpisz datę startu – widżet pokaże terminy kolejnych etapów i ile nie zapłacisz:
 

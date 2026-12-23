@@ -31,6 +31,7 @@ poradniki:
   - pit-36l
   - zmiany-od-1-stycznia-2027
   - wakacje-skladkowe
+  - zawieszenie-dzialalnosci
 zrodla:
   - nazwa: Ustawa o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych – art. 79, 79a, 81 ust. 2–2n (tekst jednolity Dz.U. 2025 poz. 1461)
     url: https://eli.gov.pl/eli/DU/2025/1461/ogl

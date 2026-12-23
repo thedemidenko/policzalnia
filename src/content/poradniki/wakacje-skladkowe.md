@@ -11,7 +11,7 @@ w_skrocie:
   - "Skorzystasz, jeśli masz do 10 ubezpieczonych, przychód do 2 mln euro, wolny limit pomocy de minimis i nie pracujesz dla byłego pracodawcy. Nie w czasie ulgi na start."
   - "Realnie zyskujesz mniej, bo zwolnionych składek nie odliczysz od podatku: ok. 1820 zł na ryczałcie 12%, ok. 1590 zł na liniowym i ok. 1640 zł na skali."
 kalkulatory: [skladki-zus, maly-zus-plus, ryczalt]
-czytaj_tez: [zaleglosci-w-zus, dzialalnosc-nierejestrowana, ryczalt-czy-liniowy]
+czytaj_tez: [zawieszenie-dzialalnosci, zaleglosci-w-zus, ryczalt-czy-liniowy]
 okladka: ../../assets/poradniki/wakacje-skladkowe/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -42,7 +42,7 @@ zrodla:
     url: https://eur-lex.europa.eu/eli/reg/2023/2831/oj
 autor: redakcja
 date: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-23
 draft: false
 ---
 
@@ -185,6 +185,8 @@ Prawie zawsze tak – to pieniądze, których nie oddajesz, a emerytura na tym n
 Ile wynoszą wszystkie składki w Twojej firmie miesiąc po miesiącu – z wakacjami w wybranym miesiącu – policzysz w [kalkulatorze składek ZUS](/firma/skladki-zus/). Zaznacz miesiąc wakacji w „Więcej opcji”.
 
 ![Kobieta pracuje na laptopie w domu – planowanie składek ZUS](../../assets/poradniki/wakacje-skladkowe/planowanie.jpg)
+
+Jeśli przez co najmniej 30 dni nie masz zleceń, więcej da [zawieszenie działalności](/poradniki/zawieszenie-dzialalnosci/). Odpada wtedy także zdrowotna, ale nie można na bieżąco zarabiać.
 
 ## Co się stanie, jeśli nie spełniasz warunków?
 

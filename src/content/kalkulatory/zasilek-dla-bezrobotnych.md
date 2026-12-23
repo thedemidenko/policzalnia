@@ -42,7 +42,7 @@ zrodla:
   - nazwa: Zielona Linia – Zasiłek dla bezrobotnych. Wysokość świadczenia od czerwca 2026 r.
     url: https://zielonalinia.gov.pl/zasilek-dla-bezrobotnych-wysokosc-swiadczenia-od-czerwca-2026-r/
 autor: redakcja
-updated: 2026-11-30
+updated: 2026-12-23
 draft: false
 ---
 
@@ -95,7 +95,7 @@ Porównanie wypowiedzenia, porozumienia stron i własnego wypowiedzenia znajdzie
 Prawo do zasiłku nie przysługuje od dnia rejestracji m.in. osobie, która:
 
 - **rozwiązała umowę na mocy porozumienia stron** – zasiłek dostanie po 90 dniach od rejestracji, a okres jego pobierania skróci się o te 90 dni, chyba że porozumienie zawarto z powodu przeprowadzki, upadłości lub likwidacji pracodawcy albo zmniejszenia zatrudnienia,
-- **zarejestrowała się w czasie zawieszenia działalności** – też po 90 dniach,
+- **zarejestrowała się w czasie [zawieszenia działalności](/poradniki/zawieszenie-dzialalnosci/)** – też po 90 dniach, z okresem krótszym o te 90 dni,
 - **dostała odszkodowanie za skrócenie okresu wypowiedzenia** albo niektóre odprawy z przepisów szczególnych – po upływie okresu, za który je otrzymała.
 
 Odprawa z [Kodeksu pracy albo ustawy o zwolnieniach grupowych](/praca/odprawa/) nie przesuwa zasiłku.

@@ -42,7 +42,7 @@ zrodla:
     url: https://nbp.pl/polityka-pieniezna/
 autor: redakcja
 date: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-23
 draft: false
 ---
 
@@ -196,3 +196,5 @@ Tak. Zaległe składki przedsiębiorcy po jego śmierci przechodzą na spadkobie
 - **Ustaw stałe zlecenie** na indywidualny rachunek składkowy na dzień przed terminem – 20. dnia miesiąca dla przedsiębiorców.
 - **Pilnuj rocznego rozliczenia składki zdrowotnej** – dopłata za poprzedni rok jest płatna do 20 maja.
 - **Złóż wniosek o raty, zanim przyjdzie upomnienie** – bez kosztów egzekucji i z zatrzymaniem odsetek od następnego dnia.
+
+Gdy firma przez dłuższy czas nie zarabia, rozważ [zawieszenie działalności](/poradniki/zawieszenie-dzialalnosci/). Nie kasuje ono starego długu, ale nowe składki przestają narastać.

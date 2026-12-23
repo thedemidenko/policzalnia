@@ -39,7 +39,7 @@ zrodla:
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20042101135
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-23
 draft: false
 ---
 
@@ -102,7 +102,7 @@ Jeśli pracodawca proponuje porozumienie stron, a planujesz korzystać z zasiłk
 Do 365 dni wlicza się nie tylko etat. Kilka sytuacji, w których łatwo się pomylić:
 
 - **Umowa zlecenia.** Liczy się, jeśli były od niej opłacane składki na ubezpieczenia społeczne i Fundusz Pracy, a podstawa składek w przeliczeniu na pełny miesiąc wynosiła co najmniej płacę minimalną (art. 218 ust. 1 pkt 3). Zlecenie studenta do 26. roku życia, bez składek, się nie liczy.
-- **Działalność gospodarcza.** Liczą się okresy, w których składki płacono od podstawy co najmniej równej płacy minimalnej (art. 218 ust. 1 pkt 4). Okresy na preferencyjnym ZUS czy Małym ZUS Plus, z niższą podstawą, zwykle nie wystarczą. Rejestracja w czasie zawieszenia działalności, jeśli to ona daje prawo do zasiłku, oznacza zasiłek dopiero po 90 dniach (art. 220 ust. 1 pkt 4).
+- **Działalność gospodarcza.** Liczą się okresy, w których składki płacono od podstawy co najmniej równej płacy minimalnej (art. 218 ust. 1 pkt 4). Okresy na preferencyjnym ZUS czy Małym ZUS Plus, z niższą podstawą, zwykle nie wystarczą. Rejestracja w czasie zawieszenia działalności, jeśli to ona daje prawo do zasiłku, oznacza zasiłek dopiero po 90 dniach (art. 220 ust. 1 pkt 4) i krótszy o te 90 dni. Oba warianty porównujemy w poradniku [zawiesić czy zamknąć firmę](/poradniki/zawieszenie-dzialalnosci/).
 - **Choroba na koniec umowy.** Jeśli niezdolność do pracy trwa w dniu ustania umowy albo zaczęła się najpóźniej 14 dni później i trwa bez przerwy co najmniej 30 dni, ZUS wypłaca zasiłek chorobowy także po ustaniu umowy – najwyżej przez 91 dni. Do urzędu pracy zgłoś się po wyzdrowieniu – okres takiego zasiłku wlicza się do wymaganych 365 dni, jeśli jego podstawa ze składkami wynosiła co najmniej płacę minimalną. Szczegóły: [zasiłek chorobowy po ustaniu zatrudnienia](/poradniki/zasilek-chorobowy-po-ustaniu-zatrudnienia/).
 - **Praca za granicą w UE.** Okresy pracy w innym państwie UE mogą zostać doliczone – urząd pracy przekazuje wtedy sprawę do wojewódzkiego urzędu pracy (art. 222). Potrzebny jest formularz potwierdzający okresy ubezpieczenia z tamtego kraju.
 
