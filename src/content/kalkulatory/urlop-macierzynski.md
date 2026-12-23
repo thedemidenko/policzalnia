@@ -33,6 +33,7 @@ powiazane:
   - staz-pracy
   - ekwiwalent-za-urlop
 poradniki:
+  - urlop-rodzicielski
   - kosiniakowe
   - urlop-ojcowski
   - aktywny-rodzic
@@ -41,12 +42,12 @@ poradniki:
 zrodla:
   - nazwa: Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 29–31, 36, 48–48a (tekst jednolity Dz.U. 2026 poz. 854)
     url: https://eli.gov.pl/eli/DU/2026/854/ogl
-  - nazwa: Kodeks pracy, art. 180–182³ (Dz.U. 2025 poz. 277)
-    url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
+  - nazwa: Kodeks pracy, art. 180–182³ (Dz.U. 2026 poz. 1245)
+    url: https://eli.gov.pl/eli/DU/2026/1245/ogl
   - nazwa: ZUS – wysokość zasiłku macierzyńskiego
     url: https://www.zus.pl/pl/swiadczenia/zasilki/zasilek-macierzynski/wysokosc
 autor: redakcja
-updated: 2026-12-07
+updated: 2026-12-23
 draft: false
 ---
 
@@ -137,7 +138,7 @@ Od zasiłku macierzyńskiego **nie płaci się składek ZUS ani zdrowotnej** –
 | Co | Termin |
 | --- | --- |
 | Wniosek o 81,5% za cały urlop macierzyński i rodzicielski | do 21 dni po porodzie |
-| Wniosek o urlop rodzicielski (albo jego część) | co najmniej 21 dni przed rozpoczęciem |
+| [Wniosek o urlop rodzicielski](/wzory/wniosek-o-urlop-rodzicielski/) (albo jego część) | co najmniej 21 dni przed rozpoczęciem |
 | Wniosek o urlop ojcowski | co najmniej 7 dni przed rozpoczęciem |
 | Urlop ojcowski | do ukończenia przez dziecko 12 miesięcy |
 | Urlop rodzicielski | do końca roku, w którym dziecko kończy 6 lat |
@@ -145,4 +146,4 @@ Od zasiłku macierzyńskiego **nie płaci się składek ZUS ani zdrowotnej** –
 | Wniosek o [becikowe](/poradniki/becikowe/) | do 12 miesięcy od urodzenia |
 | Wniosek o [babciowe – Aktywny rodzic](/poradniki/aktywny-rodzic/) | w miesiącu, w którym dziecko kończy 12 miesięcy (bez wyrównania wstecz) |
 
-Na urlopie rodzicielskim można **pracować na część etatu** (do połowy). Zasiłek zmniejsza się wtedy proporcjonalnie do wymiaru pracy, a urlop wydłuża. Po urlopie rodzicielskim można jeszcze wziąć bezpłatny [urlop wychowawczy](/poradniki/urlop-wychowawczy/) – do 36 miesięcy, ze składkami emerytalnymi z budżetu.
+Na urlopie rodzicielskim można **pracować na część etatu** (do połowy). Zasiłek zmniejsza się wtedy proporcjonalnie do wymiaru pracy, a urlop wydłuża. Czy to się opłaca, pokazuje poradnik [urlop rodzicielski 2027](/poradniki/urlop-rodzicielski/). Po urlopie rodzicielskim można jeszcze wziąć bezpłatny [urlop wychowawczy](/poradniki/urlop-wychowawczy/) – do 36 miesięcy, ze składkami emerytalnymi z budżetu.

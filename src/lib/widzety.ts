@@ -2701,6 +2701,34 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // urlop rodzicielski łączony z pracą do 1/2 etatu: wydłużenie urlopu, zasiłek i pensja
+  'urlop-rodzicielski': async () => {
+    const { pracaNaRodzicielskim, tygodnieDni } = await import('./urlop-rodzicielski');
+    return (el) => {
+      el.innerHTML = `<h3>Ile zyskasz, łącząc urlop z pracą?</h3>
+        <label>Pensja brutto na pełnym etacie <output data-o="b"></output><input type="range" min="4950" max="20000" step="50" value="${el.dataset.brutto ?? 7000}" data-i="b"></label>
+        <label>Tygodnie urlopu połączone z pracą <output data-o="t"></output><input type="range" min="1" max="34" step="1" value="32" data-i="t"></label>
+        <label>Wymiar pracy<select data-i="e"><option value="0.5">1/2 etatu</option><option value="0.25">1/4 etatu</option><option value="0.125">1/8 etatu</option></select></label>
+        <label>Stawka zasiłku<select data-i="p"><option value="70">70%</option><option value="81.5">81,5% (wniosek mamy do 21 dni po porodzie)</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="d"> Pracuję też w czasie, o który urlop się wydłuży</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +i('b').value, t = +i('t').value;
+        o('b').textContent = zl(b); o('t').textContent = `${t} tyg.`;
+        const r = pracaNaRodzicielskim({ brutto: b, tygodnie: t, etat: +i('e').value, procent: +i('p').value as 70 | 81.5, dalej: i('d').checked });
+        const rows: [string, number, number][] = [['bez pracy', r.zasilekBezPracy, 4], ['z pracą', r.razem, 2]];
+        o('s').innerHTML = rows.map(([n, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${((v / r.razem) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `${zl(r.razem)} brutto zamiast ${zl(r.zasilekBezPracy)}`;
+        o('opis').textContent = `Urlop potrwa ${tygodnieDni(r.razemDni)} zamiast ${tygodnieDni(r.dni)}. W miesiącu z pracą dostaniesz ${zl(r.pensjaMies)} pensji i ${zl(r.zasilekMiesPraca)} zasiłku, a bez pracy ${zl(r.zasilekMies)} zasiłku. Łącznie: ${zl(r.zasilek)} zasiłku i ${zl(r.pensja)} pensji. Kwoty brutto.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // dodatek mieszkaniowy: kryterium dochodu, normatywna powierzchnia, udział własny, limit 70%
   'dodatek-mieszkaniowy': async () => {
     const { obliczDodatek } = await import('./dodatek-mieszkaniowy');

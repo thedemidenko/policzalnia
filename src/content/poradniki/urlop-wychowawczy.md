@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/MP/2026/1098/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-23
 draft: false
 ---
 
@@ -113,4 +113,4 @@ Urlop wychowawczy wpływa też na świadczenia z programu „Aktywny rodzic”. 
 - **Staż pracy**: okres urlopu wychowawczego **wlicza się** do stażu, od którego zależą uprawnienia pracownicze (art. 186⁵).
 - **Urlop wypoczynkowy**: urlop wychowawczy trwający co najmniej miesiąc zmniejsza urlop wypoczynkowy w roku powrotu – wyjaśniamy to w poradniku [urlop czy ekwiwalent](/poradniki/urlop-czy-ekwiwalent/), a liczbę dni policzysz w [kalkulatorze urlopu](/praca/kalkulator-urlopu/).
 
-Wcześniej przysługuje urlop rodzicielski – płatny zasiłkiem macierzyńskim. O uprawnieniach taty piszemy w poradniku [urlop ojcowski i rodzicielski](/poradniki/urlop-ojcowski/), a cały plan urlopów po porodzie rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/).
+Wcześniej przysługuje [urlop rodzicielski](/poradniki/urlop-rodzicielski/) – płatny zasiłkiem macierzyńskim. O uprawnieniach taty piszemy w poradniku [urlop ojcowski i rodzicielski](/poradniki/urlop-ojcowski/), a cały plan urlopów po porodzie rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/).

@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-23
 draft: false
 ---
 
@@ -132,7 +132,7 @@ Tak, ale tylko w trzech sytuacjach (art. 17c ust. 2):
 
 Tata składa wtedy własny wniosek. Termin 3 miesięcy liczy się dla niego od dnia, w którym mama skróciła okres pobierania (art. 24 ust. 10). Rodzice nie mogą pobierać świadczenia jednocześnie.
 
-Jeśli tata pracuje na etacie, ma własne uprawnienia: 2 tygodnie urlopu ojcowskiego i 9 tygodni urlopu rodzicielskiego tylko dla niego. Urlop ojcowski nie koliduje z kosiniakowym mamy. Przy urlopie rodzicielskim taty, płatnym zasiłkiem macierzyńskim, mama na ten czas traci świadczenie. Szczegóły opisujemy w poradniku o [urlopie ojcowskim](/poradniki/urlop-ojcowski/).
+Jeśli tata pracuje na etacie, ma własne uprawnienia: 2 tygodnie urlopu ojcowskiego i 9 tygodni [urlopu rodzicielskiego](/poradniki/urlop-rodzicielski/) tylko dla niego. Urlop ojcowski nie koliduje z kosiniakowym mamy. Przy urlopie rodzicielskim taty, płatnym zasiłkiem macierzyńskim, mama na ten czas traci świadczenie. Szczegóły opisujemy w poradniku o [urlopie ojcowskim](/poradniki/urlop-ojcowski/).
 
 ## Jak złożyć wniosek o kosiniakowe i do kiedy?
 
