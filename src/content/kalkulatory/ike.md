@@ -53,7 +53,7 @@ draft: false
 **Tryb „ile zyskam na IKE”** – wpisz miesięczną wpłatę (albo zaznacz „pełny limit co roku”), swój wiek, wiek wypłaty i oczekiwaną stopę zwrotu. Wybierz, w co inwestujesz – od tego zależy, ile podatku trzeba by zapłacić poza IKE:
 
 - **ETF, akcje, fundusze** – podatek Belki raz, przy sprzedaży,
-- **obligacje skarbowe (EDO)** – podatek co 10 lat, przy wykupie,
+- **[obligacje skarbowe](/poradniki/obligacje-czy-lokata/) (EDO)** – podatek co 10 lat, przy wykupie,
 - **lokata, konto** – podatek co roku, od każdej kapitalizacji.
 
 Kalkulator pokaże kwotę na IKE, ile byłoby bez IKE, ile zostaje dzięki zwolnieniu z podatku i ile wypłacisz przy zwrocie przed 60. rokiem życia. Sprawdzi też warunki wypłaty bez podatku i porówna IKE z IKZE przy twojej stawce PIT.

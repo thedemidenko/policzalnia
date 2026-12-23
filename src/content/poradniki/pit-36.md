@@ -206,7 +206,7 @@ Alternatywą są e-Deklaracje i programy księgowe. Błędy naprawisz później 
 - **brak remanentu** – przy handlu zmienia dochód o tysiące złotych,
 - **pominięta zaliczka za grudzień** – termin to 20 stycznia, nie kwiecień,
 - **PIT-37 zamiast PIT-36** przy firmie na skali,
-- **brak zeznania zerowego** po zawieszeniu działalności,
+- **brak zeznania zerowego** po [zawieszeniu działalności](/poradniki/zawieszenie-dzialalnosci/),
 - **danina solidarnościowa** – przy dochodach ponad 1 000 000 zł składa się jeszcze DSF-1 i płaci 4% nadwyżki.
 
 Kto płaci pełne składki, może je sprawdzić miesiąc po miesiącu w [kalkulatorze składek ZUS](/firma/skladki-zus/) – zapłacone kwoty są potrzebne w zeznaniu.

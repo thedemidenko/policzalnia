@@ -145,7 +145,7 @@ W innych bankach bywa jedna rata w roku albo brak takiej możliwości. Szukaj w 
 
 ## Czy wakacje kredytowe psują BIK?
 
-Uzgodnione zawieszenie **nie jest opóźnieniem**. Może jednak być widoczne i obniżyć ocenę: mBank pisze wprost, że pomoc może wpłynąć na historię w BIK i zdolność kredytową, a kolejny wniosek może poczekać do końca zawieszenia.
+Uzgodnione zawieszenie **nie jest opóźnieniem**. Może jednak być widoczne i obniżyć ocenę: mBank pisze wprost, że pomoc może wpłynąć na [historię w BIK](/poradniki/raport-bik/) i zdolność kredytową, a kolejny wniosek może poczekać do końca zawieszenia.
 
 Nieuzgodniony brak wpłaty jest znacznie gorszy. Powstaje zaległość, odsetki karne i ryzyko wypowiedzenia umowy.
 

@@ -87,7 +87,7 @@ Art. 13 ustawy zasiłkowej wyłącza zasiłek za okres po ustaniu ubezpieczenia,
 
 - ma ustalone prawo do **emerytury** lub **renty z tytułu niezdolności do pracy**,
 - **kontynuuje lub podjęła działalność zarobkową**, która daje tytuł do ubezpieczenia chorobowego – obowiązkowego lub dobrowolnego. Dotyczy to nowej umowy o pracę, umowy zlecenia, a także **własnej firmy**, nawet bez opłacanej chorobowej,
-- jest uprawniona do **zasiłku dla bezrobotnych**, zasiłku lub świadczenia przedemerytalnego, rodzicielskiego świadczenia uzupełniającego albo nauczycielskiego świadczenia kompensacyjnego,
+- jest uprawniona do **zasiłku dla bezrobotnych**, zasiłku lub [świadczenia przedemerytalnego](/poradniki/swiadczenie-przedemerytalne/), rodzicielskiego świadczenia uzupełniającego albo nauczycielskiego świadczenia kompensacyjnego,
 - podlega obowiązkowo ubezpieczeniu w **KRUS**,
 - **nie nabyła prawa do zasiłku w czasie ubezpieczenia**, bo nie minął okres wyczekiwania – 30 dni ubezpieczenia przy umowie o pracę (art. 4). Do tych 30 dni wlicza się wcześniejsze umowy, jeśli przerwa nie przekroczyła 30 dni,
 - **wyczerpała okres zasiłkowy** jeszcze przed końcem umowy (art. 13 ust. 2).

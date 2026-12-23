@@ -105,6 +105,8 @@ W razie śmierci dziecka opiekun zachowuje świadczenie do końca miesiąca nast
 
 ![Ćwiczenia rehabilitacyjne dziecka z terapeutką](../../assets/poradniki/swiadczenie-pielegnacyjne/terapia.jpg)
 
+Opiekujesz się starszym rodzicem? Nowe świadczenie pielęgnacyjne tego nie obejmuje. Seniorowi, który nie ma w rodzinie nikogo do pomocy, gmina może przyznać [bon senioralny](/poradniki/bon-senioralny/).
+
 ## Jak złożyć wniosek o świadczenie pielęgnacyjne?
 
 Wniosek składa się w **gminie** (ośrodku pomocy społecznej albo dziale świadczeń rodzinnych) lub **elektronicznie**, z orzeczeniem o niepełnosprawności dziecka. Świadczenie nie jest przyznawane na okres zasiłkowy (art. 24 ust. 1) – zwykle przysługuje **na czas ważności orzeczenia**, od miesiąca złożenia wniosku.

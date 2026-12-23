@@ -123,7 +123,7 @@ Zwykłe kontakty – weekendy co dwa tygodnie i część wakacji – nie są opi
 Nie. Na zakres alimentów nie wpływają (art. 135 § 3 KRO):
 
 - świadczenie wychowawcze [800 plus](/poradniki/800-plus/),
-- świadczenia rodzinne, w tym zasiłek rodzinny z dodatkami,
+- świadczenia rodzinne, w tym [zasiłek rodzinny](/poradniki/zasilek-rodzinny/) z dodatkami,
 - świadczenie z [funduszu alimentacyjnego](/poradniki/fundusz-alimentacyjny/) i z pomocy społecznej, które zobowiązany musi zwrócić,
 - rodzicielskie świadczenie uzupełniające i środki na dziecko w pieczy zastępczej.
 

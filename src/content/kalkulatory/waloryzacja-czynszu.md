@@ -72,6 +72,8 @@ O średnioroczną inflację za 2026 r., którą Prezes GUS ogłosi w połowie st
 | 3000&nbsp;zł | 84&nbsp;zł | 3084&nbsp;zł | 1008&nbsp;zł |
 | 4000&nbsp;zł | 112&nbsp;zł | 4112&nbsp;zł | 1344&nbsp;zł |
 
+Masz już pismo z nową kwotą? O ile procent rośnie czynsz, pokaże [kalkulator procentowy](/oszczedzanie/kalkulator-procentowy/) – np. zmiana z 2500 na 2570 zł to 2,8%.
+
 ## Jakie były wskaźniki waloryzacji czynszu w poprzednich latach?
 
 Średnioroczna inflacja GUS (rok poprzedni = 100) i rok, w którym zwykle się nią waloryzuje:

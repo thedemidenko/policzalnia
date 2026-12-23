@@ -80,7 +80,7 @@ W **kwietniu 2027 r.**, w zwykłym terminie wypłaty emerytury lub renty – raz
 
 Każdy, kto **31 marca 2027 r.** ma prawo do jednego ze świadczeń (art. 2), m.in.:
 
-- **emerytury lub renty** z ZUS (także renty rodzinnej, z tytułu niezdolności do pracy, renty wdowiej),
+- **emerytury lub renty** z ZUS (także [renty rodzinnej](/praca/kalkulator-renty-rodzinnej/), z tytułu niezdolności do pracy, renty wdowiej),
 - **emerytury lub renty rolniczej** z KRUS,
 - **[renty socjalnej](/poradniki/renta-socjalna/)**,
 - **świadczenia lub zasiłku przedemerytalnego**, nauczycielskiego świadczenia kompensacyjnego, emerytury pomostowej,

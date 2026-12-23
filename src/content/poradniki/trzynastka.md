@@ -85,7 +85,7 @@ nazwa: trzynastka
 
 ## Co wlicza się do podstawy trzynastki?
 
-Do podstawy wchodzi wynagrodzenie, które **pracownik otrzymał** w 2026 r. – składniki brane pod uwagę przy ekwiwalencie za urlop oraz wynagrodzenie za urlop (art. 4 ust. 1):
+Do podstawy wchodzi wynagrodzenie, które **pracownik otrzymał** w 2026 r. – składniki brane pod uwagę przy ekwiwalencie za urlop oraz [wynagrodzenie za urlop](/praca/wynagrodzenie-urlopowe/) (art. 4 ust. 1):
 
 | Wlicza się | Nie wlicza się |
 | --- | --- |

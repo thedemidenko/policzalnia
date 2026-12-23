@@ -78,7 +78,7 @@ W rankingu Bankier.pl z 20 listopada 2026 r. (kredyt 100 000 zł na 60 miesięcy
 - **rata** od 2008,55 zł do 2352,83 zł,
 - **całkowity koszt** od 20 513 zł do 41 170 zł.
 
-Przy kredycie 20 000 zł na 48 miesięcy najtańsze oferty miały oprocentowanie 7,60–8,79% i RRSO 7,87–9,15%. Z ubezpieczeniem kredyty były droższe – RRSO od 8,81% do 21,58%.
+Przy kredycie 20 000 zł na 48 miesięcy najtańsze oferty miały oprocentowanie 7,60–8,79% i RRSO 7,87–9,15%. Z ubezpieczeniem kredyty były droższe – RRSO od 8,81% do 21,58%. To, jaką stawkę zaproponuje Ci bank, zależy też od historii spłat – jak ją sprawdzić, opisuje poradnik o [raporcie BIK](/poradniki/raport-bik/).
 
 ## Dlaczego RRSO jest ważniejsze od oprocentowania?
 

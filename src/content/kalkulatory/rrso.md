@@ -77,7 +77,7 @@ gdzie t i s to czas od pierwszej wypłaty w latach. Założenia z ustawy:
 
 **Przykład z jedną spłatą:** pożyczasz 1000 zł i oddajesz 1200 zł po 1,5 roku. 1000 = 1200 × (1 + X)<sup>−1,5</sup>, więc X = 1,2<sup>1/1,5</sup> − 1 = **12,92%**.
 
-**Przykład z ratami:** 30 000 zł w 48 ratach po 753,69 zł, bez opłat. Raty wynikają z oprocentowania 9,5%, a RRSO wynosi **9,92%** – więcej, bo odsetki spłacane co miesiąc w skali roku działają jak procent składany. Taki sam wynik pokazuje nasz [kalkulator kredytu gotówkowego](/kredyty/kredyt-gotowkowy/), który liczy ratę z oprocentowania.
+**Przykład z ratami:** 30 000 zł w 48 ratach po 753,69 zł, bez opłat. Raty wynikają z oprocentowania 9,5%, a RRSO wynosi **9,92%** – więcej, bo odsetki spłacane co miesiąc w skali roku działają jak [procent składany](/oszczedzanie/procent-skladany/). Taki sam wynik pokazuje nasz [kalkulator kredytu gotówkowego](/kredyty/kredyt-gotowkowy/), który liczy ratę z oprocentowania.
 
 Przy kilkudziesięciu ratach równania nie da się rozwiązać ręcznie – kalkulator szuka stopy metodą kolejnych przybliżeń z dokładnością do ułamka grosza.
 

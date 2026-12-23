@@ -119,7 +119,7 @@ Kapitalizacja dzienna daje najwięcej odsetek, ale przy kwocie 10 000 zł zysk n
 
 Od **1 stycznia 2027 r.** działają Osobiste Konta Inwestycyjne (ustawa z 3 lipca 2026 r., Dz.U. poz. 1098). Lokaty i rachunki bankowe w złotych prowadzone w ramach OKI są **zwolnione z podatku Belki**. Zamiast niego płaci się **podatek od wartości aktywów**:
 
-- zwolnienie dla oszczędności (lokaty, rachunki, obligacje skarbowe) do **25 000 zł średniej wartości w roku** – w ramach łącznego limitu 100 000 zł dla całego OKI,
+- zwolnienie dla oszczędności (lokaty, rachunki, [obligacje skarbowe](/poradniki/obligacje-czy-lokata/)) do **25 000 zł średniej wartości w roku** – w ramach łącznego limitu 100 000 zł dla całego OKI,
 - od nadwyżki – w 2027 r. **0,85%** rocznie (stawka wpisana wprost w ustawę, art. 43), a od 2028 r. **19% [stopy referencyjnej NBP](/wskazniki/stopy-procentowe-nbp/)** z 31 października poprzedniego roku, zaokrąglone w dół (przy dzisiejszej stopie 3,75% byłoby to 0,71%),
 - podatek rozlicza się w zeznaniu w e-Urzędzie Skarbowym od 15 marca do 31 maja następnego roku.
 

@@ -82,7 +82,7 @@ Liczy się **przeciętny miesięczny dochód netto** (po podatku i składkach) z
 
 ### Ile mogą zarabiać rodzice, żeby dostać becikowe?
 
-Od pensji brutto odejmuje się składki, podatek i **koszty uzyskania przychodu** (art. 3 ustawy) – na etacie zwykle 250 zł miesięcznie. Tabela pokazuje najwyższą pensję brutto, przy której rodzina mieści się w progu:
+Od pensji brutto odejmuje się składki, podatek i **[koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/)** (art. 3 ustawy) – na etacie zwykle 250 zł miesięcznie. Tabela pokazuje najwyższą pensję brutto, przy której rodzina mieści się w progu:
 
 | Rodzina z noworodkiem | Pracuje jedno z rodziców | Pracują oboje, równe pensje |
 | --- | --- | --- |
@@ -143,3 +143,4 @@ Becikowe jest **wolne od podatku** (art. 21 ust. 1 pkt 8 ustawy o PIT).
 - **800 plus** – 800 zł miesięcznie bez kryterium dochodowego; wniosek złożony w ciągu 3 miesięcy od narodzin daje świadczenie od miesiąca urodzenia – więcej w poradniku [800 plus](/poradniki/800-plus/).
 - **Urlop macierzyński, rodzicielski i ojcowski** z zasiłkiem – plan z kwotami rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/); o uprawnieniach taty piszemy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/).
 - **Ulga na dzieci w PIT** – 1112,04 zł rocznie na pierwsze i drugie dziecko; szczegóły w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/).
+- **Kosiniakowe** – 1000 zł miesięcznie przez 52 tygodnie dla rodzica bez prawa do zasiłku macierzyńskiego; kto je dostanie, wyjaśnia poradnik o [kosiniakowym](/poradniki/kosiniakowe/).

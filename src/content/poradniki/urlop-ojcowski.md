@@ -88,7 +88,7 @@ Zasiłek liczy się od **podstawy wymiaru** – przeciętnej pensji brutto z 12 
 | własne 9 tyg. (70%) | 6342&nbsp;zł | 8879&nbsp;zł | 12&nbsp;685&nbsp;zł |
 | miesiąc przejęty od mamy (70%) | 3020&nbsp;zł | 4228&nbsp;zł | 6040&nbsp;zł |
 
-Kwoty brutto – od zasiłku pobiera się tylko **zaliczkę na podatek** (12%), bez składek ZUS. Własne 9 tygodni taty są płatne **70% zawsze** (art. 31 ust. 3f ustawy zasiłkowej). Tygodnie przejęte od mamy – 81,5%, jeśli mama złożyła wniosek o 81,5% w ciągu 21 dni od porodu (wtedy miesiąc to 3516 zł, 4923 zł albo 7033 zł), w przeciwnym razie 70%. Zasiłek miesięczny nie może być niższy niż świadczenie rodzicielskie (1000 zł).
+Kwoty brutto – od zasiłku pobiera się tylko **zaliczkę na podatek** (12%), bez składek ZUS. Własne 9 tygodni taty są płatne **70% zawsze** (art. 31 ust. 3f ustawy zasiłkowej). Tygodnie przejęte od mamy – 81,5%, jeśli mama złożyła wniosek o 81,5% w ciągu 21 dni od porodu (wtedy miesiąc to 3516 zł, 4923 zł albo 7033 zł), w przeciwnym razie 70%. Zasiłek miesięczny nie może być niższy niż [świadczenie rodzicielskie](/poradniki/kosiniakowe/) (1000 zł).
 
 ```widzet
 nazwa: tata-urlop

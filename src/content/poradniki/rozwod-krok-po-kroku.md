@@ -101,7 +101,7 @@ W pozwie wpisz:
 5. Opcjonalnie: **alimenty na siebie** (art. 60 KRO), **podział majątku** (art. 58 § 3 KRO), **eksmisję** przy rażąco nagannym zachowaniu.
 6. **Wniosek o zabezpieczenie** na czas procesu – np. alimentów na dzieci czy kontaktów. W trakcie rozwodu nie można wszcząć osobnej sprawy o te kwestie (art. 445 i 445¹ KPC).
 7. **Uzasadnienie** – kiedy i dlaczego doszło do rozkładu pożycia, jak wygląda sytuacja dzieci.
-8. **Dowody i załączniki** – odpis aktu małżeństwa, odpisy aktów urodzenia dzieci, zaświadczenia o zarobkach, wnioski o przesłuchanie świadków.
+8. **Dowody i załączniki** – odpis aktu małżeństwa, odpisy aktów urodzenia dzieci, [zaświadczenia o zarobkach](/poradniki/zaswiadczenie-o-dochodach/), wnioski o przesłuchanie świadków.
 
 Pozew składa się w dwóch egzemplarzach (dla sądu i pozwanego) z dowodem wpłaty **600 zł** – albo z wnioskiem o zwolnienie od kosztów. Wzory pozwów udostępniają sądy okręgowe na swoich stronach.
 

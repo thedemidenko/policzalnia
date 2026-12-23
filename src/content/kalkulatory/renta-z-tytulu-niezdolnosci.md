@@ -48,7 +48,7 @@ draft: false
 Wybierz rodzaj orzeczenia – **całkowita** albo **częściowa niezdolność do pracy** – i wpisz:
 
 - **lata składkowe** – praca na etacie, działalność, zlecenie ze składkami, urlop macierzyński,
-- **lata nieskładkowe** – np. studia, zwolnienia lekarskie, urlop wychowawczy (liczą się najwyżej w 1/3 lat składkowych),
+- **lata nieskładkowe** – np. studia, zwolnienia lekarskie, [urlop wychowawczy](/poradniki/urlop-wychowawczy/) (liczą się najwyżej w 1/3 lat składkowych),
 - **wiek w dniu wniosku**,
 - **zarobki w porównaniu ze średnią krajową** – wskaźnik wysokości podstawy wymiaru (100% = średnia).
 

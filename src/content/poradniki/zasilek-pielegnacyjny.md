@@ -182,12 +182,14 @@ Z dodatkiem z ZUS jest inaczej. W ZOL dodatek co do zasady **nie przysługuje**.
 
 Zasiłek pielęgnacyjny (215,84 zł dla osoby wymagającej opieki) łatwo pomylić ze świadczeniem pielęgnacyjnym. To drugie dostaje **opiekun** dziecka z orzeczeniem.
 
+Osoba po 65. roku życia, która nie ma opiekuna w rodzinie, może też starać się o bezpłatną pomoc w domu – warunki opisuje poradnik o [bonie senioralnym](/poradniki/bon-senioralny/).
+
 ## Czy zasiłek pielęgnacyjny wlicza się do dochodu?
 
 To zależy, o co się starasz:
 
 - **Podatek** – nie. Zasiłek jest zwolniony z PIT i nie wpisuje się go do zeznania.
-- **Zasiłek rodzinny, becikowe i dodatek mieszkaniowy** – nie.
+- **Zasiłek rodzinny, [becikowe](/poradniki/becikowe/) i dodatek mieszkaniowy** – nie.
 - **Pomoc społeczna, np. zasiłek stały lub okresowy z MOPS** – tak. Ustawa nie wymienia go wśród kwot, których się nie wlicza (art. 8 ust. 4).
 
 ## Jakie ulgi w PIT daje zasiłek pielęgnacyjny dziecka?

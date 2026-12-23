@@ -90,6 +90,8 @@ Czy przesunięcie na koniec roku dotyczy też terminów szczególnych – sprzed
 
 Dla **długów sprzed 9 lipca 2018 r.** są przepisy przejściowe (art. 5 ustawy z 13 kwietnia 2018 r.). Dawny termin 10 lat – ogólny i dla wyroków – skrócono do 6 lat liczonych od 9 lipca 2018 r., chyba że 10 lat mijało wcześniej. Takie długi, jeśli biegu nie przerwano ani nie zawieszono, przedawniły się więc najpóźniej 31 grudnia 2024 r. Wyjątek: gdy wierzycielem jest **konsument**, obowiązują dawne zasady.
 
+Datę wypadającą 2, 3 lub 6 lat po konkretnym dniu razem z dniem tygodnia pokaże [kalkulator dat](/praca/kalkulator-dat/).
+
 ## Co przerywa i zawiesza bieg przedawnienia?
 
 Bieg przedawnienia **przerywa** (art. 123 KC):

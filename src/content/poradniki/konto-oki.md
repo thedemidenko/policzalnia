@@ -162,7 +162,7 @@ na OKI | 39522, 93082, 165659, 264004, 397267, 577843
 zwykłe konto | 32607, 78339, 142482, 232444, 358622, 535593
 ```
 
-OKI lepiej wypada też u osób, które **często sprzedają** z zyskiem albo dostają dywidendy. Na zwykłym koncie oddają one 19% od razu. Od dywidend zagranicznych spółek zagraniczny podatek może być pobierany także na OKI.
+OKI lepiej wypada też u osób, które **często sprzedają** z zyskiem albo dostają [dywidendy](/firma/dywidenda/). Na zwykłym koncie oddają one 19% od razu. Od dywidend zagranicznych spółek zagraniczny podatek może być pobierany także na OKI.
 
 ## Ile zyskasz na OKI w swojej sytuacji?
 

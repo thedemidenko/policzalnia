@@ -62,7 +62,7 @@ Ekwiwalent pieniężny należy się wtedy, gdy nie wykorzystasz całego urlopu, 
 
 W trakcie zatrudnienia ekwiwalentu nie ma. Pracownik nie może zrzec się urlopu w zamian za pieniądze (art. 152 § 2) – nawet jeśli obie strony tego chcą. Jedyny wyjątek: gdy od razu podpisujesz kolejną umowę z tym samym pracodawcą, możecie uzgodnić, że urlop przechodzi na nową umowę – wtedy ekwiwalentu nie ma (art. 171 § 3).
 
-Po śmierci pracownika ekwiwalent nie przepada – przechodzi na małżonka i inne osoby uprawnione do renty rodzinnej, a gdy ich nie ma, wchodzi do spadku (art. 63¹).
+Po śmierci pracownika ekwiwalent nie przepada – przechodzi na małżonka i inne osoby uprawnione do [renty rodzinnej](/praca/kalkulator-renty-rodzinnej/), a gdy ich nie ma, wchodzi do spadku (art. 63¹).
 
 ## Ile urlopu przysługuje w roku odejścia z pracy?
 

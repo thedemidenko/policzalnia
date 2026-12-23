@@ -100,7 +100,7 @@ Sąd ocenia dwie rzeczy: **usprawiedliwione potrzeby dziecka** i **możliwości 
 | wyższe zarobki drugiego rodzica | wniosek do sądu o zobowiązanie do złożenia PIT i zaświadczenia o zarobkach, informacje z CEIDG |
 | rodzic zrezygnował z pracy, by płacić mniej | dowody poprzednich zarobków – sąd liczy możliwości, nie deklaracje (art. 136 KRO) |
 
-Najlepiej działa **kosztorys**: tabela miesięcznych wydatków na dziecko w dniu poprzedniego wyroku i dziś. Pomoże w tym [kalkulator alimentów](/praca/kalkulator-alimentow/) – rozpisuje koszty w ośmiu grupach i dzieli je między rodziców według dochodów. Nie odejmuj od kosztów 800 plus ani zasiłku rodzinnego – nie wpływają na zakres alimentów (art. 135 § 3 KRO).
+Najlepiej działa **kosztorys**: tabela miesięcznych wydatków na dziecko w dniu poprzedniego wyroku i dziś. Pomoże w tym [kalkulator alimentów](/praca/kalkulator-alimentow/) – rozpisuje koszty w ośmiu grupach i dzieli je między rodziców według dochodów. Nie odejmuj od kosztów [800 plus](/poradniki/800-plus/) ani [zasiłku rodzinnego](/poradniki/zasilek-rodzinny/) – nie wpływają na zakres alimentów (art. 135 § 3 KRO).
 
 ![Mama liczy wydatki na kalkulatorze, trzymając na rękach małe dziecko](../../assets/poradniki/podwyzszenie-alimentow/rachunki.jpg)
 

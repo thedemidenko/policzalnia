@@ -62,7 +62,7 @@ W „Koszty i podatek” doliczysz prowizję od zakupu i roczną opłatę fundus
 
 **„Ile zarobię”** – wybierz rodzaj inwestycji (ustawi typowy zwrot i zmienność) albo wpisz własne założenia. Kalkulator symuluje 2000 możliwych przebiegów rynku i pokazuje wynik słaby (1 na 10 przypadków jest gorszy), najbardziej prawdopodobny (mediana) i dobry (1 na 10 jest lepszy) oraz szansę, że stracisz.
 
-**„Stopa zwrotu”** – wpisz, ile zainwestowano, ile jest warte teraz, otrzymane dywidendy lub odsetki, prowizje i daty. Dostaniesz ROI, średnioroczną stopę zwrotu (CAGR) przed i po podatku oraz realną – po inflacji GUS.
+**„Stopa zwrotu”** – wpisz, ile zainwestowano, ile jest warte teraz, otrzymane [dywidendy](/firma/dywidenda/) lub odsetki, prowizje i daty. Dostaniesz ROI, średnioroczną stopę zwrotu (CAGR) przed i po podatku oraz realną – po inflacji GUS.
 
 ## Ile byłoby dziś warte? S&P 500 i złoto od 2002 roku
 
@@ -88,7 +88,7 @@ W dolarach S&P 500 z dywidendami dał od 1950 r. średnio ok. 11% rocznie – 10
 
 ## Ile zarobię? Prognoza z ryzykiem
 
-Zwykły kalkulator procentu składanego pokaże jedną liczbę – jakby rynek co roku dawał dokładnie 7%. W rzeczywistości wyniki skaczą: raz +25%, raz −20%. Dlatego kalkulator symuluje 2000 przebiegów i pokazuje rozrzut.
+Zwykły kalkulator [procentu składanego](/oszczedzanie/procent-skladany/) pokaże jedną liczbę – jakby rynek co roku dawał dokładnie 7%. W rzeczywistości wyniki skaczą: raz +25%, raz −20%. Dlatego kalkulator symuluje 2000 przebiegów i pokazuje rozrzut.
 
 500 zł miesięcznie, zwrot 7% rocznie, zmienność 16% (typowa dla akcji), koszty 0,2%, przed podatkiem:
 

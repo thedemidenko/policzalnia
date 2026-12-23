@@ -131,4 +131,4 @@ Nie. Dodatki pielęgnacyjne są **zwolnione z podatku dochodowego** (art. 21 ust
 - **Renta socjalna** – dla dorosłych niezdolnych do pracy od dzieciństwa lub nauki; wyjaśniamy ją w poradniku [renta socjalna 2027](/poradniki/renta-socjalna/).
 - **Świadczenie wspierające** – dla osób z decyzją o poziomie potrzeby wsparcia (od 70 pkt), także seniorów; kwotę policzysz w [kalkulatorze świadczenia wspierającego](/praca/swiadczenie-wspierajace/), a procedurę opisuje [poradnik o wniosku do WZON i ZUS](/poradniki/swiadczenie-wspierajace-wniosek/).
 - **Bon senioralny** – bezpłatna pomoc opiekunki w domu (do 2500 zł miesięcznie) dla osób po 65. roku życia z dochodem do 3410 zł; dodatek pielęgnacyjny go nie wyklucza – szczegóły w poradniku [bon senioralny](/poradniki/bon-senioralny/).
-- **Renta wdowia** – wdowa lub wdowiec z własną emeryturą może pobierać część renty rodzinnej; sprawdzisz to w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).
+- **Renta wdowia** – wdowa lub wdowiec z własną emeryturą może pobierać część [renty rodzinnej](/praca/kalkulator-renty-rodzinnej/); sprawdzisz to w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).

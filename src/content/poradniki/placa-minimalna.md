@@ -84,7 +84,7 @@ Z 4950 zł brutto pracodawca potrąca składki ZUS, składkę zdrowotną i zalic
 
 Zaliczka na podatek to 12% od 4021 zł (pensja minus składki i 250 zł kosztów) pomniejszone o 300 zł z PIT-2. Kwota na rękę zależy od sytuacji pracownika: Czym jest PIT-2 i kiedy go złożyć, wyjaśniamy w osobnym [poradniku o PIT-2](/poradniki/pit-2/).
 
-- **przed 26. urodzinami** (ulga dla młodych) – 3886,93 zł, bo nie ma zaliczki na podatek,
+- **przed 26. urodzinami** ([ulga dla młodych](/poradniki/ulga-dla-mlodych/)) – 3886,93 zł, bo nie ma zaliczki na podatek,
 - **z PPK** (wpłata 2%) – 3595,93 zł; przy płacy minimalnej można obniżyć wpłatę do 0,5% – wtedy 3670,18 zł (czy w ogóle warto zostać w PPK, sprawdzisz w poradniku [rezygnacja z PPK – czy warto](/poradniki/rezygnacja-z-ppk-czy-warto/)),
 - **bez PIT-2** – 3403,93 zł; różnicę (3600 zł w roku) odzyskasz w zeznaniu podatkowym.
 
@@ -144,7 +144,7 @@ Jeśli w danym miesiącu wynagrodzenie bez tych składników jest niższe niż 4
 
 ### Czy pracodawca musi podpisać aneks do umowy?
 
-Nie musi – wyrównanie do płacy minimalnej należy się z mocy ustawy, nawet jeśli w umowie wpisano niższą kwotę. Aneks jest jednak dobrym rozwiązaniem: od pensji z umowy liczy się m.in. wynagrodzenie za urlop, dodatki procentowe czy odprawy, a niezgodna dokumentacja to ryzyko przy kontroli PIP.
+Nie musi – wyrównanie do płacy minimalnej należy się z mocy ustawy, nawet jeśli w umowie wpisano niższą kwotę. Aneks jest jednak dobrym rozwiązaniem: od pensji z umowy liczy się m.in. [wynagrodzenie za urlop](/praca/wynagrodzenie-urlopowe/), dodatki procentowe czy odprawy, a niezgodna dokumentacja to ryzyko przy kontroli PIP.
 
 ## Co jeszcze zależy od płacy minimalnej?
 

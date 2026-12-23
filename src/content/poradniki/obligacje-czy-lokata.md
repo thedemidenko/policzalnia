@@ -228,7 +228,7 @@ Do 25 000 zł oszczędności na OKI nie płacisz żadnego podatku. Pełne zasady
 - **Do roku** – najlepsza lokata z rankingu (sprawdź limit kwoty i warunki) albo ROR, jeśli liczysz się z wcześniejszą wypłatą.
 - **2–3 lata** – TOS (stałe 4,40% przez 3 lata) albo seria dobrych lokat; obligacje DOR, jeśli chcesz odsetek co miesiąc.
 - **4 lata i dłużej** – EDO albo COI: ochrona przed inflacją i wyższa marża. Na emeryturę – EDO na IKE, bez podatku Belki.
-- **Rodziny z 800+** – obligacje rodzinne ROS i ROD mają wyższą marżę niż EDO, ale kupisz je tylko do wysokości otrzymanego świadczenia.
+- **Rodziny z [800+](/poradniki/800-plus/)** – obligacje rodzinne ROS i ROD mają wyższą marżę niż EDO, ale kupisz je tylko do wysokości otrzymanego świadczenia.
 
 ## Jak rozłożyć oszczędności między lokatę a obligacje?
 

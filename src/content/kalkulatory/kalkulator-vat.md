@@ -88,6 +88,8 @@ Przy stawce 8% zamień 1,23 na 1,08, a 23/123 na 8/108. Przy 5% – na 1,05 i 5/
 
 **Przykład 3.** Na paragonie widzisz tylko VAT 46 zł przy 23% – netto to 46 ÷ 0,23 = **200 zł**, a brutto 246 zł.
 
+Ustalasz cenę towaru? VAT doliczasz do ceny, w której jest już Twój zysk, a nie do samego kosztu zakupu. Oba kroki naraz policzy [kalkulator marży i narzutu](/firma/marza-i-narzut/).
+
 ## VAT od sumy czy od każdej pozycji faktury?
 
 Faktura musi zawierać **sumę wartości sprzedaży netto i kwotę podatku w podziale na stawki** (art. 106e ust. 1 pkt 14). Najczęściej VAT liczy się więc od sumy netto w każdej stawce. Dopuszczalne jest też liczenie VAT przy każdej pozycji i ich sumowanie – przez zaokrąglenia wyniki mogą się różnić o grosze.
@@ -115,7 +117,7 @@ Ze zwolnienia nie mogą korzystać – bez względu na obroty – m.in. prawnicy
 
 ## Co jeszcze warto wiedzieć o VAT w firmie?
 
-- **KSeF** – od 2026 r. faktury dla firm wystawia się w Krajowym Systemie e-Faktur: najwięksi podatnicy od 1 lutego, pozostali od 1 kwietnia 2026 r. Najmniejsi (sprzedaż do 10 000 zł miesięcznie) mają czas do końca 2026 r.
+- **[KSeF](/poradniki/ksef-2027/)** – od 2026 r. faktury dla firm wystawia się w Krajowym Systemie e-Faktur: najwięksi podatnicy od 1 lutego, pozostali od 1 kwietnia 2026 r. Najmniejsi (sprzedaż do 10 000 zł miesięcznie) mają czas do końca 2026 r.
 - **Kasa fiskalna** – przy sprzedaży dla osób prywatnych powyżej 20 000 zł rocznie, a w niektórych branżach od pierwszej sprzedaży; zasady i ulgę 700 zł opisujemy w poradniku [kasa fiskalna 2027](/poradniki/kasa-fiskalna/).
 - **Podzielona płatność (MPP)** – obowiązkowa przy fakturach powyżej 15 000 zł brutto na towary i usługi z załącznika nr 15 (np. elektronika, paliwa, usługi budowlane). Faktura musi mieć wtedy dopisek „mechanizm podzielonej płatności”.
 - **Odliczenie VAT od samochodu** – przy aucie osobowym używanym także prywatnie odliczysz 50% VAT od zakupu, leasingu i paliwa.

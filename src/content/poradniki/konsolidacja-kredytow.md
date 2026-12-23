@@ -215,6 +215,8 @@ Bank liczy dochód, wydatki i historię jak przy zwykłym kredycie. Opóźnienia
 
 Jeśli już brakuje na raty, zacznij od [wniosku o restrukturyzację](/wzory/wniosek-o-restrukturyzacje-kredytu/) i poradnika [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/).
 
+Przed złożeniem wniosku sprawdź, co widzi bank. Poradnik o [raporcie BIK](/poradniki/raport-bik/) pokazuje, jak pobrać dane za darmo i jak poprawić błąd.
+
 ## Kiedy konsolidacja się opłaca?
 
 - nowe **RRSO jest wyraźnie niższe** niż obecne,

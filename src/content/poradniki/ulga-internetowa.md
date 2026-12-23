@@ -132,7 +132,7 @@ Nie odliczysz wydatków, które ktoś ci zwrócił – np. pracodawca zwracając
 
 ## Jakie dokumenty są potrzebne?
 
-Ulgi nie wykazuje się dokumentami w zeznaniu, ale trzeba je przechowywać przez 5 lat od końca roku, w którym minął termin złożenia zeznania – urząd może o nie zapytać. Według art. 26 ust. 7 pkt 4 dokument musi zawierać:
+Ulgi nie wykazuje się dokumentami w zeznaniu, ale trzeba je przechowywać przez 5 lat od końca roku, w którym minął [termin złożenia zeznania](/terminarz/pit/) – urząd może o nie zapytać. Według art. 26 ust. 7 pkt 4 dokument musi zawierać:
 
 - dane identyfikujące **kupującego** (odbiorcę usługi),
 - dane **sprzedawcy** (operatora),

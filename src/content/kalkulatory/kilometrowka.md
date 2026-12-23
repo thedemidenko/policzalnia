@@ -87,6 +87,8 @@ Ryczałt wypłaca się po złożeniu **pisemnego oświadczenia** o używaniu poj
 
 W podróży służbowej poza miejscowość pracy zwrot za przejazd prywatnym autem (za zgodą pracodawcy) to **przejechane kilometry × stawka** ustalona przez pracodawcę, nie wyższa niż w rozporządzeniu. Przykład: 400 km samochodem powyżej 900 cm³ to 460 zł. Dietę, noclegi i pozostałe koszty podróży rozliczysz w [kalkulatorze delegacji](/praca/delegacja/).
 
+Czy stawka pokryje samo paliwo, sprawdzisz w [kalkulatorze kosztów paliwa](/oszczedzanie/koszt-paliwa/). Pamiętaj, że zwrot za kilometr ma wystarczyć także na zużycie auta, serwis i ubezpieczenie.
+
 ## Czy kilometrówka jest opodatkowana?
 
 Do wysokości wynikającej ze stawek i limitów z rozporządzenia zwrot kosztów:

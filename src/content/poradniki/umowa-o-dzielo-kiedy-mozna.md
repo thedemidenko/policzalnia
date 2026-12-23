@@ -204,7 +204,7 @@ Umowa o dzieło daje mniej ochrony niż zlecenie i znacznie mniej niż etat. Naj
 - przy **ryczałcie** nie można żądać podwyżki, chyba że grozi rażąca strata – wtedy decyduje sąd (art. 632),
 - roszczenia **przedawniają się po 2 latach** od oddania dzieła (art. 646).
 
-Dzieło nie daje prawa do L4, urlopu, ubezpieczenia wypadkowego ani składek na emeryturę. **Nie liczy się też do stażu pracy** – od 2026 r. wlicza się do niego zlecenie i działalność gospodarczą, ale przepis o umowie o dzieło milczy (art. 302¹ Kodeksu pracy).
+Dzieło nie daje prawa do L4, urlopu, ubezpieczenia wypadkowego ani składek na emeryturę. **Nie liczy się też do stażu pracy** – od 2026 r. wlicza się do niego zlecenie i działalność gospodarczą, ale przepis o umowie o dzieło milczy (art. 302¹ Kodeksu pracy). Z samego dzieła nie ma też zasiłku macierzyńskiego. Po narodzinach dziecka zostaje wtedy [kosiniakowe](/poradniki/kosiniakowe/) – 1000 zł miesięcznie przez rok.
 
 ## Dzieło, zlecenie czy B2B – co wybrać?
 

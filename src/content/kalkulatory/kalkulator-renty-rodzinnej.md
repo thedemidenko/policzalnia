@@ -106,7 +106,7 @@ Każda część jest opodatkowana osobno, jak emerytura: 9% składki zdrowotnej 
 Do tego dochodzą dodatki wolne od podatku i składki:
 
 - **dodatek dla sierot zupełnych – 689,17&nbsp;zł** na każde dziecko, gdy nie żyje żadne z rodziców,
-- **dodatek pielęgnacyjny – 366,68&nbsp;zł** dla osoby, która skończyła 75 lat albo jest całkowicie niezdolna do pracy i samodzielnej egzystencji.
+- **[dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/) – 366,68&nbsp;zł** dla osoby, która skończyła 75 lat albo jest całkowicie niezdolna do pracy i samodzielnej egzystencji.
 
 Obie kwoty obowiązują do lutego 2027 r. Od marca wzrosną razem z rentą. Osobom z rentą rodzinną przysługuje też [13. emerytura](/poradniki/13-emerytura/).
 

@@ -195,7 +195,7 @@ Bez zmian zostają też:
 - **nadgodziny** – praca ponad normę na polecenie przełożonego to nadgodziny z dodatkiem 50% lub 100% (policzysz je w [kalkulatorze nadgodzin](/praca/nadgodziny/)),
 - **urlop**, w tym [urlop na żądanie](/poradniki/urlop-na-zadanie/), i zwolnienia lekarskie.
 
-Wnioski, które według przepisów wymagają formy pisemnej (np. o urlop wychowawczy), pracownik zdalny może złożyć e-mailem (art. 67³²).
+Wnioski, które według przepisów wymagają formy pisemnej (np. o [urlop wychowawczy](/poradniki/urlop-wychowawczy/)), pracownik zdalny może złożyć e-mailem (art. 67³²).
 
 ## Jak napisać wniosek o pracę zdalną?
 

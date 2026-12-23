@@ -91,7 +91,7 @@ Limit dotyczy tylko miesięcy z jednym dzieckiem. Gdy drugie dziecko urodzi się
 Pełnoletnie dziecko daje ulgę, gdy:
 
 - **uczy się** (szkoła, studia – także za granicą) i **nie skończyło 25 lat**, a jego dochód za 2026 r. nie przekroczył **23&nbsp;741,88&nbsp;zł** – renty rodzinnej się nie wlicza,
-- albo pobiera **zasiłek pielęgnacyjny lub rentę socjalną** – bez względu na wiek i dochód.
+- albo pobiera **[zasiłek pielęgnacyjny](/poradniki/zasilek-pielegnacyjny/) lub [rentę socjalną](/poradniki/renta-socjalna/)** – bez względu na wiek i dochód.
 
 Przekroczenie limitu choćby o złotówkę oznacza utratę ulgi na to dziecko za cały rok. Ulga nie przysługuje też od miesiąca, w którym dziecko zawarło małżeństwo.
 

@@ -111,7 +111,7 @@ Uwaga na **bony i karty podarunkowe** z funduszu socjalnego. Ustawa wprost mówi
 
 Pracodawca rozlicza to sam: zwolnionych kwot nie wykaże w PIT-11, a nadwyżkę ponad limit doliczy do przychodu. Ty przepisujesz tylko to, co jest w PIT-11.
 
-Wolne od podatku są też m.in. **diety i zwrot kosztów** podróży służbowej (do limitów z rozporządzenia), **ekwiwalent** za własne narzędzia pracownika oraz **szkolenia** opłacone przez pracodawcę w związku z pracą.
+Wolne od podatku są też m.in. **diety i zwrot kosztów** podróży służbowej (do limitów z rozporządzenia, także przy [delegacji zagranicznej](/poradniki/delegacja-zagraniczna/)), **ekwiwalent** za własne narzędzia pracownika oraz **szkolenia** opłacone przez pracodawcę w związku z pracą.
 
 ## Czy stypendium jest zwolnione z podatku?
 
@@ -167,8 +167,8 @@ Kilka świadczeń mylnie uchodzi za wolne od podatku:
 
 - **zasiłek chorobowy i macierzyński z ZUS** – opodatkowane, wykazane w PIT-11 albo PIT-11A. Zwolniony jest tylko zasiłek macierzyński z KRUS,
 - **13. i 14. emerytura** – opodatkowane jak emerytura, ZUS pobiera zaliczkę. Więcej w poradniku [13. emerytura](/poradniki/13-emerytura/),
-- **świadczenie urlopowe i nagroda jubileuszowa** – to wynagrodzenie, więc płacisz podatek,
-- **renta socjalna** – opodatkowana jak inne renty,
+- **[świadczenie urlopowe](/poradniki/swiadczenie-urlopowe/) i nagroda jubileuszowa** – to wynagrodzenie, więc płacisz podatek,
+- **[renta socjalna](/poradniki/renta-socjalna/)** – opodatkowana jak inne renty,
 - **bony z ZFŚS** – opodatkowane w całości,
 - **odprawa przy zwolnieniu z pracy** – zwolnione są tylko odszkodowania przewidziane w ustawach, a odprawy z Kodeksu pracy ustawa wprost z tego wyłącza.
 

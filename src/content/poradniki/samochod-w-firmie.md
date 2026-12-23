@@ -133,7 +133,7 @@ Wyższy limit dla aut elektrycznych daje realną różnicę przy droższych auta
 | w tym kosztem | 20 000 zł | 40 140 zł |
 | mniej podatku i składki rocznie (z samej amortyzacji) | ok. 4594 zł | ok. 9220 zł |
 
-Przez 5 lat elektryk obniża podatek i składkę zdrowotną o ok. 23 000 zł więcej – przy tej samej cenie. Tańsze są też zwykle „paliwo” i serwis, choć wydatki na ładowanie podlegają tym samym zasadom (75% i 50% VAT przy użytku mieszanym).
+Przez 5 lat elektryk obniża podatek i składkę zdrowotną o ok. 23 000 zł więcej – przy tej samej cenie. Tańsze są też zwykle „paliwo” i serwis, choć wydatki na ładowanie podlegają tym samym zasadom (75% i 50% VAT przy użytku mieszanym). Roczny koszt jazdy na prądzie, benzynie, dieslu i LPG porównasz w [kalkulatorze kosztów paliwa](/oszczedzanie/koszt-paliwa/).
 
 ![Przedsiębiorca ładuje samochód elektryczny na stacji](../../assets/poradniki/samochod-w-firmie/elektryk.jpg)
 

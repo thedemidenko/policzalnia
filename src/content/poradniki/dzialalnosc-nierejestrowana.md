@@ -126,6 +126,8 @@ Osoba bez innych dochodów korzysta z kwoty wolnej 30 000 zł. Przy etacie kwota
 
 ![Korepetytorka uczy ucznia w domu – korepetycje jako działalność nierejestrowana](../../assets/poradniki/dzialalnosc-nierejestrowana/korepetycje.jpg)
 
+Podatek płacisz od dochodu, więc przed ustaleniem cennika sprawdź, ile zostaje Ci na sztuce po kosztach materiałów i prowizji platformy – pomoże [kalkulator marży](/firma/marza-i-narzut/).
+
 ## Czy od działalności nierejestrowanej płaci się ZUS?
 
 Nie. Działalność nierejestrowana nie jest tytułem do ubezpieczeń społecznych ani zdrowotnego – **nie płaci się składek emerytalnej, rentowej, chorobowej ani zdrowotnej**.
