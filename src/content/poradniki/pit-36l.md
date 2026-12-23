@@ -45,7 +45,7 @@ zrodla:
     url: https://www.podatki.biz/artykuly/zwrot-skladki-zdrowotnej-w-pit-36l-oraz-pit-28-mf-wyjasnia_61_55310.htm
 autor: redakcja
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-23
 draft: false
 ---
 
@@ -223,7 +223,7 @@ Pozycje 139–144 dotyczą rzadkich sytuacji – np. zryczałtowanego podatku od
 
 PIT-36L z zerami składa się najczęściej w trzech sytuacjach:
 
-1. **Firma zawieszona przez cały 2026 r.** – przepisy nie zwalniają z zeznania na czas zawieszenia. Wpisujesz zera w poz. 28–32, a w części F tylko ewentualnie odliczasz stratę z lat ubiegłych (zwykle nic).
+1. **[Firma zawieszona](/poradniki/zawieszenie-dzialalnosci/) przez cały 2026 r.** – przepisy nie zwalniają z zeznania na czas zawieszenia. Wpisujesz zera w poz. 28–32, a w części F tylko ewentualnie odliczasz stratę z lat ubiegłych (zwykle nic).
 2. **Koszty wyższe od przychodu** – wpisujesz przychód i koszty, a różnicę w poz. 31 jako stratę. Odliczenia w części F nie są wtedy możliwe, a podatek wynosi 0. Stratę odliczysz w kolejnych 5 latach.
 3. **Zaliczki równe podatkowi** – w poz. 145 i 146 wychodzi zero. Zeznanie i tak trzeba złożyć.
 

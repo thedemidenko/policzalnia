@@ -2729,6 +2729,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zawieszenie działalności: składki, które odpadają; zdrowotna tylko za pełne miesiące; VAT od 6 miesięcy
+  'zawieszenie-dzialalnosci': async () => {
+    const { obliczZawieszenie } = await import('./zawieszenie');
+    return (el) => {
+      el.innerHTML = `<h3>Ile ZUS odpadnie w czasie zawieszenia?</h3>
+        <label>Pierwszy dzień zawieszenia<input type="date" value="2027-02-01" min="2026-02-01" max="2027-12-01" data-i="od"></label>
+        <label>Dzień wznowienia firmy<input type="date" value="2027-05-01" min="2026-03-01" max="2028-01-01" data-i="do"></label>
+        <label>Twój ZUS<select data-i="e"><option value="pelny">pełny</option><option value="pref">preferencyjny (30% płacy minimalnej)</option><option value="start">ulga na start</option><option value="etat">mam też etat z pensją co najmniej minimalną</option></select></label>
+        <label class="przelacznik"><input type="checkbox" checked data-i="c"> Opłacam dobrowolną chorobową</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const od = i('od').value, wz = i('do').value;
+        const r = obliczZawieszenie({ od, wznowienie: wz, etap: i('e').value as 'pelny', chorobowe: i('c').checked });
+        if (!r || od < '2026-02-01' || wz > '2028-01-01') { o('s').innerHTML = ''; o('werdykt').textContent = 'Sprawdź daty'; o('opis').textContent = 'Wznowienie musi być po zawieszeniu. Liczymy przerwy od lutego 2026 r. do końca 2027 r.'; return; }
+        if (r.zaKrotko) { o('s').innerHTML = ''; o('werdykt').textContent = 'Za krótka przerwa'; o('opis').textContent = `Wychodzi ${r.dni} dni, a zawieszenie musi trwać co najmniej 30 (wyjątek: cały luty).`; return; }
+        const rows: [string, number, number][] = [['społeczne i FP', r.spoleczne, 1], ['zdrowotna', r.zdrowotna, 2]];
+        o('s').innerHTML = rows.map(([n, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${n}</span><span class="ws-pasek"><i style="--w:${r.razem ? ((v / r.razem) * 100).toFixed(1) : 0}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Nie zapłacisz ${zl(r.razem)}`;
+        const czesc = r.miesiace.filter((m) => m.dniZaw < m.dniMies).length;
+        o('opis').textContent = `Przerwa trwa ${r.dni} dni. Miesiące bez zdrowotnej: ${r.pelne}.${czesc ? ` W ${czesc === 1 ? 'jednym miesiącu' : 'dwóch miesiącach'} firma działa choć jeden dzień, więc zdrowotną płacisz w całości. Lepiej zawiesić i wznowić firmę 1. dnia miesiąca.` : ''}${r.vat ? ' Przy przerwie od 6 miesięcy urząd wykreśli cię z VAT i przywróci w dniu wznowienia.' : ''} Zdrowotna minimalna, dla skali i podatku liniowego.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // dodatek mieszkaniowy: kryterium dochodu, normatywna powierzchnia, udział własny, limit 70%
   'dodatek-mieszkaniowy': async () => {
     const { obliczDodatek } = await import('./dodatek-mieszkaniowy');

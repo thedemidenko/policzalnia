@@ -82,7 +82,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki dla firm: z etatu na B2B, ryczałt czy liniowy, ulga na start, wakacje składkowe, zwolnienie z VAT, KSeF, PIT-28 i PIT-36.',
     sekcja: 'firma',
     poradniki: [
-      'z-etatu-na-b2b', 'ryczalt-czy-liniowy', 'dzialalnosc-nierejestrowana', 'ulga-na-start', 'wakacje-skladkowe', 'zwolnienie-z-vat',
+      'z-etatu-na-b2b', 'ryczalt-czy-liniowy', 'dzialalnosc-nierejestrowana', 'ulga-na-start', 'wakacje-skladkowe', 'zawieszenie-dzialalnosci', 'zwolnienie-z-vat',
       'ksef-2027', 'kasa-fiskalna', 'pit-28', 'pit-36', 'pit-36l', 'zaleglosci-w-zus', 'ip-box-korekta-wstecz', 'wyplata-ze-spolki-estonski-cit',
     ],
   },

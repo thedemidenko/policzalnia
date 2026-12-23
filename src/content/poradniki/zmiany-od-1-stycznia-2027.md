@@ -49,7 +49,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-12-22
+updated: 2026-12-23
 draft: false
 ---
 
@@ -130,6 +130,7 @@ Globalne ETF-y i zagraniczne akcje zwolnienia nie mają. OKI może założyć ka
 
 ## Co się zmienia dla firm od 2027 roku?
 
+- **Koniec VAT-Z przy zamykaniu firmy.** Kto wykreśla działalność z CEIDG i nie prowadzi innej sprzedaży z VAT, nie składa już tego druku (Dz.U. 2026 poz. 1270). Jak zamknąć lub [zawiesić działalność](/poradniki/zawieszenie-dzialalnosci/), opisujemy osobno.
 - **KSeF dla wszystkich.** Do końca 2026 r. firmy ze sprzedażą na fakturach do 10 000 zł brutto miesięcznie mogły wystawiać je poza Krajowym Systemem e-Faktur. Od 1 stycznia 2027 r. ten wyjątek znika – faktury dla firm wystawia się wyłącznie w KSeF, także przy zwolnieniu z VAT. Jak się przygotować i jakie kary grożą, opisujemy w poradniku [KSeF od 2027](/poradniki/ksef-2027/).
 - **Amortyzacja jednorazowa de minimis** – limit 50 000 euro to w 2027 r. 219 000 zł (2026 r. – 213 000 zł). Plan odpisów policzysz w [kalkulatorze amortyzacji](/firma/amortyzacja/).
 - **Koniec ulgi prosprzedażowej.** Od 2027 r. nie można odliczać kosztów zwiększenia sprzedaży własnych produktów (art. 26gb ustawy o PIT) – do kosztów poniesionych do 31 grudnia 2026 r. stosuje się dotychczasowe zasady.

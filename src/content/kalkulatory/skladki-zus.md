@@ -35,7 +35,7 @@ poradniki:
   - ulga-na-start
   - wakacje-skladkowe
   - zaleglosci-w-zus
-  - dzialalnosc-nierejestrowana
+  - zawieszenie-dzialalnosci
 zrodla:
   - nazwa: Ustawa o systemie ubezpieczeń społecznych – art. 18 ust. 8, art. 18a, 18c, 47 (tekst jednolity Dz.U. 2026 poz. 1474)
     url: https://eli.gov.pl/eli/DU/2026/1474/ogl
