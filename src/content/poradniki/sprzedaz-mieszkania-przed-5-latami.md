@@ -12,7 +12,7 @@ w_skrocie:
   - "Do ulgi liczy się m.in. <b>spłata kredytu na sprzedawane mieszkanie</b>, zakup nowego mieszkania lub działki, budowa i remont własnego mieszkania."
   - "Liczą się tylko wydatki poniesione <b>od dnia sprzedaży</b> – mieszkanie kupione wcześniej się nie liczy (wyjątek – spłata kredytu zaciągniętego przed sprzedażą). PIT-39 – do 30 kwietnia."
 kalkulatory: [podatek-od-sprzedazy-mieszkania, kredyt-hipoteczny, nadplata-kredytu]
-czytaj_tez: [darowizna-mieszkania, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
+czytaj_tez: [ulga-mieszkaniowa, darowizna-mieszkania, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/sprzedaz-mieszkania-przed-5-latami/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -23,7 +23,7 @@ faq:
   - pytanie: Od kiedy liczy się 5 lat przy sprzedaży mieszkania?
     odpowiedz: Od końca roku kalendarzowego, w którym mieszkanie kupiono. Przy zakupie w dowolnym dniu 2022 r. 5 lat mija 31 grudnia 2027 r., więc sprzedaż bez podatku jest możliwa od 1 stycznia 2028 r. Przy spadku liczy się rok nabycia przez spadkodawcę, przy darowiźnie – rok darowizny.
   - pytanie: Czy zakup mieszkania przed sprzedażą starego wlicza się do ulgi?
-    odpowiedz: Nie. Ulga obejmuje wydatki poniesione od dnia sprzedaży. Mieszkanie kupione wcześniej (nawet tydzień przed sprzedażą) się nie liczy – wyjątkiem jest spłata po sprzedaży kredytu zaciągniętego wcześniej na jego zakup.
+    odpowiedz: Nie. Ulga obejmuje wydatki poniesione od dnia sprzedaży. Mieszkanie kupione wcześniej (nawet tydzień przed sprzedażą) się nie liczy – wyjątkami są spłata po sprzedaży kredytu zaciągniętego wcześniej na jego zakup oraz wydanie na nowe mieszkanie zadatku lub zaliczki od kupującego (uchwała NSA II FPS 4/19).
   - pytanie: Czy można kupić mieszkanie na wynajem w ramach ulgi mieszkaniowej?
     odpowiedz: To sporne. Urzędy skarbowe uważają, że mieszkanie kupione na wynajem nie służy własnym celom mieszkaniowym, a część sądów administracyjnych ocenia to łagodniej. Bezpieczniej, gdy nowe mieszkanie służy zaspokojeniu własnych potrzeb mieszkaniowych.
   - pytanie: Co jeśli nie wydam pieniędzy w ciągu 3 lat?
@@ -33,7 +33,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-23
 draft: false
 ---
 
@@ -109,11 +109,11 @@ Według art. 21 ust. 25 ustawy o PIT:
 
 **Nie liczą się**: wydatki na nieruchomości **rekreacyjne** (domek letniskowy, działka rekreacyjna – art. 21 ust. 28), spłata kredytu zaciągniętego **po** sprzedaży, a także wydatki odliczone już w innej uldze (np. dawnej uldze odsetkowej – art. 21 ust. 30).
 
-Wszystkie wydatki trzeba **udokumentować** – faktury, akty notarialne, potwierdzenia spłaty kredytu. Wydatki liczy się do wysokości przychodu ze sprzedaży.
+Wszystkie wydatki trzeba **udokumentować** – faktury, akty notarialne, potwierdzenia spłaty kredytu. Wydatki liczy się do wysokości przychodu ze sprzedaży. Pełną listę z AGD, meblami, garażem i wspólnym kredytem znajdziesz w poradniku o [uldze mieszkaniowej](/poradniki/ulga-mieszkaniowa/).
 
 ## Na co uważać przy uldze mieszkaniowej?
 
-- **Kolejność transakcji.** Ulga obejmuje wydatki poniesione **od dnia sprzedaży**. Kto najpierw kupi nowe mieszkanie za gotówkę, a dopiero potem sprzeda stare, nie odliczy tego zakupu. Bezpieczniej: najpierw sprzedaż, potem zakup – albo zakup na kredyt, który spłaci się pieniędzmi ze sprzedaży.
+- **Kolejność transakcji.** Ulga obejmuje wydatki poniesione **od dnia sprzedaży**. Kto najpierw kupi nowe mieszkanie za gotówkę, a dopiero potem sprzeda stare, nie odliczy tego zakupu. Bezpieczniej: najpierw sprzedaż, potem zakup – albo zakup na kredyt, który spłaci się pieniędzmi ze sprzedaży. Wyjątek: zadatek lub zaliczka od kupującego wydane na nowe mieszkanie jeszcze przed aktem też dają ulgę, jeśli sprzedaż dojdzie do skutku (uchwała NSA II FPS 4/19).
 - **Mieszkanie na wynajem.** Urzędy skarbowe uważają, że zakup mieszkania na wynajem nie służy **własnym** celom mieszkaniowym. Część sądów administracyjnych ocenia to łagodniej, ale to droga przez spór. Bezpieczniej, gdy nowe mieszkanie służy zaspokojeniu własnych potrzeb mieszkaniowych.
 - **Termin 3 lat** – jeśli pieniędzy nie wydasz w terminie, trzeba złożyć [korektę](/poradniki/korekta-pit/) PIT-39 i zapłacić podatek od niewydanej części z **odsetkami za zwłokę**.
 

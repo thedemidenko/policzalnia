@@ -4317,6 +4317,41 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
     };
   },
   // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
+  // ulga mieszkaniowa: co się liczy, ile brakuje do zera, termin i odsetki po terminie
+  'ulga-wydatki': async () => {
+    const { obliczUlge, odsetkiPoTerminie } = await import('./ulga-mieszkaniowa');
+    return (el) => {
+      const lata = [2023, 2024, 2025, 2026, 2027];
+      const pole = (n: string, k: string, v: number) => `<label>${n}<input type="number" min="0" step="1000" value="${v}" data-i="${k}"></label>`;
+      el.innerHTML = `<h3>Ile jeszcze wydać, żeby nie płacić podatku?</h3>
+        <label>Rok sprzedaży<select data-s="rok">${lata.map((r) => `<option value="${r}"${r === 2026 ? ' selected' : ''}>${r}</option>`).join('')}</select></label>
+        ${pole('Cena sprzedaży po kosztach pośrednika', 'c', 500000)}
+        ${pole('Cena zakupu z kosztami i remontami', 'k', 380000)}
+        ${pole('Nowe mieszkanie, dom lub działka budowlana', 'z', 200000)}
+        ${pole('Spłata kredytu zaciągniętego przed sprzedażą', 'kr', 0)}
+        ${pole('Budowa, remont, zabudowa kuchenna i duże AGD', 'r', 50000)}
+        ${pole('Meble wolnostojące, telewizor, małe AGD', 'n', 0)}
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const rok = +el.querySelector<HTMLSelectElement>('[data-s="rok"]')!.value;
+        const r = obliczUlge({ przychod: v('c'), koszty: v('k'), zakup: v('z'), kredyt: v('kr'), remont: v('r'), nieuznane: v('n') });
+        const max = Math.max(r.podatekBezUlgi, 1);
+        o('w').innerHTML = ([['bez ulgi', r.podatekBezUlgi, 1], ['po Twoich wydatkach', r.podatek, 0]] as [string, number, number][]).map(([t, x, q]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((x / max) * 100).toFixed(1)}%;--k:var(--w${q})"></i></span><b>${zl(x)}</b></div>`).join('');
+        const nie = r.nieuznane ? ` Kwota ${zl(r.nieuznane)} na wyposażenie wolnostojące się nie liczy.` : '';
+        if (!r.dochod) { o('werdykt').textContent = 'Brak zysku - podatek 0 zł'; o('opis').textContent = 'Ulga nie jest potrzebna, ale PIT-39 trzeba złożyć.'; return; }
+        if (!r.brak) { o('werdykt').textContent = 'Podatek: 0 zł'; o('opis').textContent = `Cała cena sprzedaży poszła na cele mieszkaniowe.${nie}`; return; }
+        const po = odsetkiPoTerminie(r.podatek, rok, `${rok + 4}-01-31`);
+        o('werdykt').textContent = `Do zera brakuje ${zl(r.brak)}`;
+        o('opis').textContent = `Tyle wydaj na cele mieszkaniowe do 31 grudnia ${rok + 3} r. Bez tego podatek wyniesie ${zl(r.podatek)}.${nie} Jeśli wpiszesz pełne zwolnienie i nie zdążysz, przy zapłacie 31 stycznia ${rok + 4} r. dojdzie około ${zl(po)} odsetek (przy obecnej stawce).`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // darowizna mieszkania – pełny koszt zależnie od obdarowanego i PIT przy sprzedaży
   'darowizna-mieszkania': async () => {
     const { kosztDarowizny, pitPrzySprzedazy } = await import('./darowizna-mieszkania');

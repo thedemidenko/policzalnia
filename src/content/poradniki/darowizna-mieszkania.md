@@ -184,7 +184,7 @@ Poza najbliższą rodziną kredyt obniża podatek od darowizny, bo liczy się cz
 
 Po **5 latach od końca roku darowizny**. Mieszkanie darowane w 2027 r. sprzedasz bez PIT od 1 stycznia 2033 r. Nie ma znaczenia, że darczyńca miał je od 30 lat.
 
-Wcześniejsza sprzedaż to 19% od dochodu. Kosztem nie jest cena, którą zapłacił darczyńca, tylko faktury za nakłady i zapłacony podatek od darowizny. Przy cenie 500 000 zł i braku nakładów wychodzi **95 000 zł**. Podatku nie będzie, jeśli przeznaczysz całą kwotę na własne cele mieszkaniowe w 3 lata od końca roku sprzedaży. Zasady i wyjątki opisuje poradnik o [sprzedaży mieszkania przed upływem 5 lat](/poradniki/sprzedaz-mieszkania-przed-5-latami/), a kwotę policzy [kalkulator podatku od sprzedaży](/firma/podatek-od-sprzedazy-mieszkania/).
+Wcześniejsza sprzedaż to 19% od dochodu. Kosztem nie jest cena, którą zapłacił darczyńca, tylko faktury za nakłady i zapłacony podatek od darowizny. Przy cenie 500 000 zł i braku nakładów wychodzi **95 000 zł**. Podatku nie będzie, jeśli przeznaczysz całą kwotę na własne cele mieszkaniowe w 3 lata od końca roku sprzedaży - co się do nich zalicza, pokazuje lista w poradniku o [uldze mieszkaniowej](/poradniki/ulga-mieszkaniowa/). Zasady i wyjątki opisuje poradnik o [sprzedaży mieszkania przed upływem 5 lat](/poradniki/sprzedaz-mieszkania-przed-5-latami/), a kwotę policzy [kalkulator podatku od sprzedaży](/firma/podatek-od-sprzedazy-mieszkania/).
 
 **Wyjątek dla małżonków.** Gdy żona daruje mężowi swoją część mieszkania z majątku wspólnego, 5 lat nie biegnie od nowa. Liczy się data pierwotnego zakupu. Potwierdzają to uchwała NSA (II FPS 2/17) i interpretacja skarbówki z 11 grudnia 2025 r.
 
