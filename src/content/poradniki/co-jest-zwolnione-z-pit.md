@@ -80,7 +80,7 @@ Prawie wszystkie wypłaty z ZUS, MOPS i gminy związane z dziećmi i opieką są
 | [800 plus](/poradniki/800-plus/) | całość |
 | [zasiłek rodzinny](/poradniki/zasilek-rodzinny/) z dodatkami | całość |
 | [becikowe](/poradniki/becikowe/) | całość |
-| zasiłek pielęgnacyjny | całość |
+| [zasiłek pielęgnacyjny](/poradniki/zasilek-pielegnacyjny/) | całość |
 | [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/) | całość |
 | [aktywny rodzic](/poradniki/aktywny-rodzic/) (babciowe) | całość |
 | [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/) | całość |

@@ -2799,6 +2799,49 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zasiłek pielęgnacyjny: komu przysługuje i wyrównanie przy wniosku w 3 miesiące od orzeczenia
+  'zasilek-pielegnacyjny': async () => {
+    const { przeszkoda, odKiedy, ZASILEK } = await import('./zasilek-pielegnacyjny');
+    return (el) => {
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      const teraz = new Date();
+      const iso = (mies: number, d: number) => new Date(Date.UTC(teraz.getFullYear(), teraz.getMonth() - mies, d)).toISOString().slice(0, 10);
+      const dzien = (s: string) => new Date(s + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+      const miesiac = (s: string) => new Date(s + '-15T12:00:00Z').toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
+      el.innerHTML = `<h3>Sprawdź zasiłek pielęgnacyjny</h3>
+        <label>Dla kogo?<select data-i="s"><option value="znaczny">znaczny stopień niepełnosprawności</option><option value="dziecko">dziecko do 16 lat z orzeczeniem</option><option value="umiarkowany21">umiarkowany stopień, powstał przed 21. urodzinami</option><option value="umiarkowany">umiarkowany stopień, powstał później</option><option value="lekki">lekki stopień</option><option value="75">75 lat lub więcej, bez orzeczenia</option></select></label>
+        <label>Gdzie mieszka ta osoba?<select data-i="m"><option value="dom">w domu</option><option value="dps-platny">w DPS i płaci choć część kosztów</option><option value="dps-darmowy">w DPS całkowicie bezpłatnie</option><option value="zol">w zakładzie opiekuńczo-leczniczym</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="d"> Ma prawo do dodatku pielęgnacyjnego z ZUS lub KRUS</label>
+        <div data-o="daty">
+          <label>Wniosek o orzeczenie złożony<input type="date" value="${iso(4, 10)}" data-i="wo"></label>
+          <label>Orzeczenie wydane<input type="date" value="${iso(1, 15)}" data-i="o"></label>
+          <label>Wniosek w gminie<input type="date" value="${iso(0, teraz.getDate())}" data-i="wg"></label>
+        </div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const s = i('s').value as 'znaczny', m = i('m').value as 'dom', wiek = i('s').value === '75';
+        const p = przeszkoda(s, i('d').checked, m);
+        o('daty').style.display = p || wiek ? 'none' : '';
+        const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+        if (p === 'orzeczenie') return pokaz('Zasiłek nie przysługuje', i('s').value === 'lekki' ? 'Lekki stopień niepełnosprawności nie daje prawa do zasiłku pielęgnacyjnego. Wyjątkiem jest wiek od 75 lat.' : 'Przy umiarkowanym stopniu niepełnosprawność musi powstać przed ukończeniem 21 lat. Wyjątkiem jest wiek od 75 lat.');
+        if (p === 'dodatek') return pokaz('Zasiłek nie przysługuje – jest wyższy dodatek', 'Dodatek pielęgnacyjny wynosi 366,68 zł, a od marca 2027 r. wzrośnie. Obu świadczeń nie można pobierać razem.');
+        if (p === 'placowka') return pokaz('Zasiłek nie przysługuje', 'Placówka zapewnia pełne utrzymanie nieodpłatnie. Gdyby mieszkaniec płacił choć część kosztów, zasiłek by przysługiwał.');
+        const zol = m === ('zol' as string) ? ' ZOL nie jest na ustawowej liście placówek, które odbierają zasiłek, ale urząd może mieć inne zdanie. Dołącz dowód opłat za pobyt.' : '';
+        if (wiek) return pokaz(`${f2(ZASILEK)} miesięcznie`, `Zasiłek przysługuje od miesiąca, w którym złożysz wniosek w gminie, bez wyrównania. Emeryt lub rencista po 75. roku życia dostaje zamiast niego wyższy dodatek z ZUS.${zol}`);
+        const [wo, orz, wg] = [i('wo').value, i('o').value, i('wg').value];
+        if (!wo || !orz || !wg || wo > orz || orz > wg) return pokaz('Sprawdź daty', 'Najpierw składa się wniosek o orzeczenie, potem zapada orzeczenie, a na końcu składa się wniosek w gminie.');
+        const r = odKiedy(wo, orz, wg);
+        pokaz(`${f2(ZASILEK)} miesięcznie, od: ${miesiac(r.od)}`, (r.wTerminie
+          ? `Wniosek mieści się w 3 miesiącach od orzeczenia (do ${dzien(r.termin)}). ${r.miesiace ? `Wyrównanie za wcześniejsze miesiące: ${f2(r.wyrownanie)}.` : 'Wszystko w jednym miesiącu, więc nie ma czego wyrównywać.'}`
+          : `Termin 3 miesięcy minął ${dzien(r.termin)}. Zasiłek przysługuje dopiero od miesiąca wniosku w gminie${r.utracone ? `, a ${f2(r.utracone)} za wcześniejsze miesiące przepada` : ''}.`) + zol);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // PCC przy kupnie auta: 2% od wartości rynkowej, wyłączenia (firma, zagranica, do 3000 zł), termin PCC-3
   'pcc-auto': async () => {
     const { pccAuto, progZwolnienia } = await import('./pcc-auto');

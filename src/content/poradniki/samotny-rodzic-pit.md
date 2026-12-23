@@ -130,7 +130,7 @@ Limit dotyczy tylko **pełnoletniego dziecka uczącego się do 25 lat** (art. 6 
 
 **Nie wlicza się** renty rodzinnej ani dochodów zwolnionych z innych powodów, np. stypendiów. Ulga dla młodych jest tu pułapką: student pracujący na zleceniu nie płaci podatku, ale jego przychód i tak liczy się do limitu – przy pensji ok. 2000 zł miesięcznie przez cały rok limit jest już przekroczony.
 
-Dla dziecka **małoletniego** i dla dziecka z zasiłkiem pielęgnacyjnym lub rentą socjalną limitu nie ma.
+Dla dziecka **małoletniego** i dla dziecka z [zasiłkiem pielęgnacyjnym](/poradniki/zasilek-pielegnacyjny/) lub rentą socjalną limitu nie ma.
 
 ## Kiedy prawo do rozliczenia z dzieckiem przepada?
 
