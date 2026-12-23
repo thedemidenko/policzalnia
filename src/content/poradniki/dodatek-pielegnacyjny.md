@@ -107,13 +107,13 @@ Nazwy są podobne, ale to dwa świadczenia i nie można pobierać obu naraz:
 | Dla kogo? | emeryt i rencista po 75. roku życia albo niezdolny do samodzielnej egzystencji | dziecko z niepełnosprawnością, osoba ze znacznym stopniem niepełnosprawności, osoba po 75. roku życia bez prawa do dodatku |
 | Czy rośnie co roku? | tak, od 1 marca | nie, kwotę sprawdza się co 3 lata |
 
-Zasiłek dostanie też osoba z umiarkowanym stopniem niepełnosprawności, jeśli niepełnosprawność powstała przed 21. urodzinami (art. 16 ustawy o świadczeniach rodzinnych). Kwota 215,84 zł obowiązuje od 1 listopada 2024 r. Kolejna weryfikacja przypada w 2027 r., ale nie musi oznaczać podwyżki.
+Zasiłek dostanie też osoba z umiarkowanym stopniem niepełnosprawności, jeśli niepełnosprawność powstała przed 21. urodzinami (art. 16 ustawy o świadczeniach rodzinnych). Kwota 215,84 zł obowiązuje od 1 listopada 2024 r. Kolejna weryfikacja przypada w 2027 r., ale nie musi oznaczać podwyżki. Kto dostanie zasiłek i jak nie stracić wyrównania, wyjaśnia poradnik [zasiłek pielęgnacyjny 2027](/poradniki/zasilek-pielegnacyjny/).
 
 Gdy ZUS przyzna dodatek za miesiące, w których gmina wypłacała zasiłek, sam rozlicza się z gminą. Potrąca z emerytury lub renty kwotę wypłaconego zasiłku i przekazuje ją gminie (art. 16 ust. 7). Dlatego pierwsza wypłata z dodatkiem może być niższa, niż się spodziewasz.
 
 ## Kiedy dodatek pielęgnacyjny nie przysługuje?
 
-- **Zakład opiekuńczo-leczniczy (ZOL) i pielęgnacyjno-opiekuńczy (ZPO)** – w czasie pobytu w takiej placówce dodatek nie przysługuje, chyba że osoba przebywa poza nią **dłużej niż 2 tygodnie w miesiącu** (art. 75 ust. 4). Przepis nie wymienia domów pomocy społecznej.
+- **Zakład opiekuńczo-leczniczy (ZOL) i pielęgnacyjno-opiekuńczy (ZPO)** – w czasie pobytu w takiej placówce dodatek nie przysługuje, chyba że osoba przebywa poza nią **dłużej niż 2 tygodnie w miesiącu** (art. 75 ust. 4). Przepis nie wymienia domów pomocy społecznej. Pacjent, który traci dodatek przez pobyt w ZOL, może sprawdzić [prawo do zasiłku z gminy](/poradniki/zasilek-pielegnacyjny/#czy-zasiłek-pielęgnacyjny-przysługuje-w-dps-lub-zol).
 - **Brak prawa do emerytury lub renty** – dodatek jest dodatkiem do świadczenia, więc nie dostanie go osoba bez emerytury lub renty.
 - **Zasiłek pielęgnacyjny z gminy** – zasiłku pielęgnacyjnego (świadczenia rodzinnego) nie wypłaca się osobie uprawnionej do dodatku pielęgnacyjnego. Emeryt, który pobierał zasiłek pielęgnacyjny, po 75. urodzinach dostaje zamiast niego dodatek z ZUS. Czym innym jest [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/) – 3488 zł dla rodzica dziecka z orzeczeniem.
 

@@ -129,4 +129,4 @@ Wniosek składa się w **ZUS** – w placówce, pocztą albo przez eZUS – z za
 
 ![Lekarka rozmawia z pacjentką – orzeczenie o niezdolności do pracy](../../assets/poradniki/renta-socjalna/orzeczenie.jpg)
 
-Rodzice dzieci z orzeczeniem mogą otrzymywać [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/) – do 18. urodzin dziecka. Później dziecko może samo ubiegać się o rentę socjalną. Seniorzy po 75. roku życia zamiast zasiłku pielęgnacyjnego dostają z ZUS [dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/).
+Rodzice dzieci z orzeczeniem mogą otrzymywać [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/) – do 18. urodzin dziecka. Później dziecko może samo ubiegać się o rentę socjalną. Do renty socjalnej można dostać z gminy także [zasiłek pielęgnacyjny](/poradniki/zasilek-pielegnacyjny/) – 215,84 zł miesięcznie. Seniorzy po 75. roku życia zamiast zasiłku pielęgnacyjnego dostają z ZUS [dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/).
