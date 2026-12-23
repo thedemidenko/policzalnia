@@ -4,6 +4,8 @@ import { obliczWypowiedzenie, type Probny, type Rodzaj } from './wypowiedzenie';
 import { obliczOdsetki, rekompensataEur } from './odsetki';
 import { zwrotLiniowy } from './zwrot-prowizji';
 import { r2, zl } from './format';
+import { dodajDni } from './kalendarz';
+import { pracaNaRodzicielskim, sprawdzWniosek } from './urlop-rodzicielski';
 
 export type Dane = Record<string, string>;
 export interface Pole { k: string; e: string; typ?: 'text' | 'date' | 'number' | 'textarea' | 'select' | 'checkbox'; opcje?: [string, string][]; p?: string; wart?: string; gdy?: (d: Dane) => boolean; pomoc?: string }
@@ -298,7 +300,64 @@ const restr: Pismo = {
   },
 };
 
+/** Wniosek o urlop rodzicielski: rozporządzenie z 11.03.2025 (Dz.U. 2025 poz. 322) § 15 i 16, art. 182¹d–182¹f Kodeksu pracy */
+const tyg = (n: number) => `${n} ${n === 1 ? 'tydzień' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'tygodnie' : 'tygodni'}`;
+const ETATY: [string, string][] = [['1/2', '1/2 etatu'], ['1/4', '1/4 etatu'], ['1/8', '1/8 etatu']];
+const rodzicielski: Pismo = {
+  slug: 'wniosek-o-urlop-rodzicielski', nazwa: 'Wniosek o urlop rodzicielski', plik: 'wniosek-o-urlop-rodzicielski',
+  grupy: [
+    ['Ty i pracodawca', [...osoba(), { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy', p: 'ul. Długa 5, 30-002 Kraków' }, ...GDZIE]],
+    ['Dziecko i urlop', [
+      { k: 'dziecko', e: 'Imię i nazwisko dziecka', p: 'Zofia Kowalska' },
+      { k: 'ur', e: 'Data urodzenia dziecka', typ: 'date' },
+      { k: 'wiel', e: 'Bliźnięta lub więcej dzieci z jednego porodu', typ: 'checkbox' },
+      { k: 'od', e: 'Pierwszy dzień urlopu', typ: 'date' },
+      { k: 'tyg', e: 'Liczba tygodni', typ: 'number', p: '9' },
+    ]],
+    ['Dotychczasowy urlop na to dziecko', [
+      { k: 'czesci', e: 'Ile części wykorzystaliście już razem?', typ: 'select', opcje: [['0', 'żadnej'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']] },
+      { k: 'wyk', e: 'Kto i w jakim okresie?', typ: 'textarea', p: 'matka od 1 marca do 30 maja 2027 r.', gdy: (d) => (d.czesci || '0') !== '0' },
+      { k: 'drugi', e: 'Czy drugi rodzic weźmie rodzicielski w tym samym czasie?', typ: 'select', opcje: [['nie', 'nie'], ['tak', 'tak']] },
+      { k: 'drugiokres', e: 'W jakim okresie?', p: 'od 1 do 28 marca 2027 r.', gdy: (d) => d.drugi === 'tak' },
+    ]],
+    ['Praca w czasie urlopu', [
+      { k: 'praca', e: 'Chcę łączyć urlop z pracą na część etatu', typ: 'checkbox' },
+      { k: 'etat', e: 'Wymiar pracy', typ: 'select', opcje: ETATY, gdy: (d) => !!d.praca },
+      { k: 'dalej', e: 'Chcę pracować także w czasie, o który urlop się wydłuży', typ: 'checkbox', gdy: (d) => !!d.praca },
+    ]],
+  ],
+  tresc: (d) => {
+    const n = Math.floor(liczba(d.tyg)), jest = jestData(d.od) && n > 0;
+    const okres = `od ${dataSlownie(d.od)} do ${jest ? dataSlownie(sprawdzWniosek({ data: d.od, od: d.od, tygodnie: n, urodzenie: d.od }).koniec) : KROPKI}`;
+    const cz = d.czesci || '0';
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}`, s: 'tekst' }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: 'Wniosek o urlop rodzicielski', s: 'tytul' }];
+    l.push({ t: `Na podstawie art. 182¹d § 1 Kodeksu pracy proszę o udzielenie mi urlopu rodzicielskiego w wymiarze ${n ? tyg(n) : `${KROPKI} tygodni`}, ${okres}`.replace(/\.$/, '') + `, na dziecko: ${v(d, 'dziecko')}, ur. ${dataSlownie(d.ur)}` });
+    l.push({ t: 'Oświadczenia', s: 'sekcja' });
+    l.push({ t: cz === '0' ? 'Na to dziecko nie wykorzystano dotychczas urlopu rodzicielskiego ani zasiłku macierzyńskiego za okres odpowiadający temu urlopowi.' : `Na to dziecko wykorzystano dotychczas ${cz} ${cz === '1' ? 'część' : 'części'} urlopu rodzicielskiego lub zasiłku macierzyńskiego za ten okres: ${bez(v(d, 'wyk'))}.` });
+    l.push({ t: d.drugi === 'tak' ? `W okresie objętym wnioskiem drugi rodzic dziecka zamierza korzystać z urlopu rodzicielskiego lub zasiłku macierzyńskiego za okres odpowiadający temu urlopowi: ${bez(v(d, 'drugiokres'))}.` : 'W okresie objętym wnioskiem drugi rodzic dziecka nie zamierza korzystać z urlopu rodzicielskiego ani z zasiłku macierzyńskiego za okres odpowiadający temu urlopowi.' });
+    if (d.praca) l.push({ t: 'Łączenie urlopu z pracą', s: 'sekcja' }, { t: `Na podstawie art. 182¹e Kodeksu pracy proszę o umożliwienie mi pracy w wymiarze ${d.etat || '1/2'} etatu w okresie ${okres}`.replace(/\.$/, '') + `. W części urlopu, o którą zostanie on proporcjonalnie wydłużony, ${d.dalej ? `zamierzam także pracować w wymiarze ${d.etat || '1/2'} etatu` : 'nie zamierzam pracować'}.` });
+    l.push({ t: 'Załącznik: skrócony odpis aktu urodzenia dziecka lub jego kopia.' }, podpis('podpis pracownika'));
+    l.push({ t: `Potwierdzam otrzymanie wniosku.\n\n${KROPKI}\ndata i podpis pracodawcy` });
+    return l;
+  },
+  uwagi: (d) => {
+    const u: string[] = [], n = Math.floor(liczba(d.tyg)), maks = d.wiel ? 34 : 32;
+    if (n > maks) u.push(`Jeden rodzic może wziąć najwyżej ${maks} tygodnie. Kolejne 9 tygodni należy się tylko drugiemu rodzicowi. Wyjątek: dziecko z zaświadczeniem „Za życiem”.`);
+    if (jestData(d.od) && n) {
+      const s = sprawdzWniosek({ data: jestData(d.data) ? d.data : d.od, od: d.od, tygodnie: n, urodzenie: jestData(d.ur) ? d.ur : d.od });
+      const [l, m] = (d.etat || '1/2').split('/').map(Number);
+      const koniec = d.praca ? dodajDni(s.koniec, pracaNaRodzicielskim({ brutto: 0, procent: 70, tygodnie: n, etat: l / m, dalej: !!d.dalej }).wydluzenie) : s.koniec;
+      u.push(`Ostatni dzień urlopu${d.praca ? ' razem z wydłużeniem za pracę' : ''}: ${dataSlownie(koniec)}`);
+      if (jestData(d.data) && !s.wTerminie) u.push(`Do urlopu zostało mniej niż 21 dni. Przy tej dacie wniosku urlop może się zacząć najwcześniej ${dataSlownie(s.najwczesniej)}, chyba że pracodawca zgodzi się na wcześniejszy termin.`);
+      if (jestData(d.ur) && d.od < d.ur) u.push('Urlop nie może zacząć się przed urodzeniem dziecka. Sprawdź daty.');
+      else if (jestData(d.ur) && koniec > s.ostatni) u.push(`Urlop na to dziecko trzeba skończyć do ${dataSlownie(s.ostatni)}`);
+    }
+    if (d.praca) u.push('Pracodawca może odmówić pracy w czasie urlopu, jeśli nie pozwala na to jej organizacja lub rodzaj. Samego urlopu odmówić nie może.');
+    return u;
+  },
+};
+
 /** Przywraca kropkę w „2026 r” uciętą przez bez() w środku zdania i skleja rok z „r.” twardą spacją. */
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

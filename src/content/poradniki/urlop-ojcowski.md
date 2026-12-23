@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2014/1632/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-23
 draft: false
 ---
 
@@ -71,8 +71,8 @@ Szczegóły, które warto znać:
 
 - urlop rodzicielski można wziąć w **maksymalnie 5 częściach**, najpóźniej do końca roku, w którym dziecko kończy 6 lat (art. 182¹c),
 - rodzice mogą korzystać z niego **jednocześnie** – wtedy łączny wymiar się nie zmienia, ale szybciej się wyczerpuje,
-- tata może **łączyć urlop z pracą** u tego samego pracodawcy w wymiarze do połowy etatu – zasiłek maleje wtedy proporcjonalnie (art. 182¹e),
-- wniosek o urlop rodzicielski składa się **co najmniej 21 dni** przed jego rozpoczęciem (art. 182¹d).
+- tata może **łączyć urlop z pracą** u tego samego pracodawcy w wymiarze do połowy etatu – zasiłek maleje wtedy proporcjonalnie, ale [urlop się wydłuża](/poradniki/urlop-rodzicielski/#czy-opłaca-się-pracować-na-pół-etatu-w-czasie-urlopu-rodzicielskiego) (art. 182¹e i 182¹f),
+- wniosek o urlop rodzicielski składa się **co najmniej 21 dni** przed jego rozpoczęciem (art. 182¹d) – gotowe pismo także na 9 tygodni taty znajdziesz tutaj: [wniosek o urlop rodzicielski](/wzory/wniosek-o-urlop-rodzicielski/).
 
 Cały plan urlopu macierzyńskiego, rodzicielskiego i ojcowskiego z datami dla mamy i taty rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/).
 

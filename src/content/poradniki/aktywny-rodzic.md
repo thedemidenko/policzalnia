@@ -47,7 +47,7 @@ zrodla:
     url: https://www.zus.pl/aktywnyrodzic
 autor: redakcja
 date: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-23
 draft: false
 ---
 
@@ -222,4 +222,4 @@ Przy opiece naprzemiennej, orzeczonej przez sąd po rozwodzie lub w separacji, k
 - **Za drogi żłobek.** Opłata o 100 zł wyższa niż limit odbiera całą dopłatę – warto zapytać żłobek, ile wynosi opłata bez wyżywienia.
 - **Rezygnacja z 500 zł.** Rodziny, które nie spełniają progu, często w ogóle nie składają wniosku, a „aktywnie w domu” należy się bez warunków.
 
-Jeśli planujesz powrót do pracy po urlopie rodzicielskim, sprawdź w [kalkulatorze wynagrodzeń](/praca/kalkulator-wynagrodzen/), ile zostanie na rękę przy niepełnym etacie, a w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/) – ile wyniesie zasiłek do pierwszych urodzin dziecka.
+Jeśli planujesz powrót do pracy po [urlopie rodzicielskim](/poradniki/urlop-rodzicielski/), sprawdź w [kalkulatorze wynagrodzeń](/praca/kalkulator-wynagrodzen/), ile zostanie na rękę przy niepełnym etacie, a w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/) – ile wyniesie zasiłek do pierwszych urodzin dziecka.
