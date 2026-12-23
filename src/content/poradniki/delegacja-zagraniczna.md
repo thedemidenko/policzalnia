@@ -77,7 +77,7 @@ Są jednak wyjątki. **Bez zgody pracownika nie można wysłać w podróż słu�
 - pracownicy w ciąży,
 - pracownika wychowującego dziecko do ukończenia **8. roku życia** – z tego uprawnienia może korzystać tylko jeden z rodziców.
 
-Wysłanie takiej osoby w delegację bez zgody jest wykroczeniem przeciwko prawom pracownika – grozi za nie grzywna od 1000 do 30 000 zł (art. 281 Kodeksu pracy). Jeśli wyjazd za granicę ma trwać **ponad 4 kolejne tygodnie**, pracodawca musi przed wyjazdem poinformować na piśmie m.in. o państwie, czasie pracy za granicą, walucie wynagrodzenia i warunkach powrotu (art. 29¹ Kodeksu pracy).
+Wysłanie takiej osoby w delegację bez zgody jest wykroczeniem przeciwko prawom pracownika – grozi za nie grzywna od 2000 do 60 000 zł (art. 281 Kodeksu pracy). Jeśli wyjazd za granicę ma trwać **ponad 4 kolejne tygodnie**, pracodawca musi przed wyjazdem poinformować na piśmie m.in. o państwie, czasie pracy za granicą, walucie wynagrodzenia i warunkach powrotu (art. 29¹ Kodeksu pracy).
 
 ## Co załatwić przed wyjazdem za granicę?
 

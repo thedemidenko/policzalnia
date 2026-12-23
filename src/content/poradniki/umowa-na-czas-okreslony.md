@@ -26,7 +26,7 @@ faq:
   - pytanie: Czy po zakończeniu umowy na czas określony należy się odprawa?
     odpowiedz: Nie, jeśli umowa po prostu wygasła. Odprawa z ustawy o zwolnieniach grupowych przysługuje przy rozwiązaniu umowy z przyczyn niedotyczących pracownika – wypowiedzeniu albo porozumieniu – w firmie zatrudniającej co najmniej 20 osób. Wynosi 1, 2 albo 3 pensje, zależnie od stażu u pracodawcy.
   - pytanie: Czy po końcu umowy na czas określony dostanę zasiłek dla bezrobotnych?
-    odpowiedz: Tak, jeśli w ciągu 18 miesięcy przed rejestracją przepracowano co najmniej 365 dni z wynagrodzeniem nie niższym niż płaca minimalna. Gdy umowa wygasła albo wypowiedział ją pracodawca, zasiłek przysługuje od 8. dnia po rejestracji. Od 1 czerwca 2026 r. wynosi 1783,90 zł brutto przez pierwsze 90 dni.
+    odpowiedz: Tak, jeśli w ciągu 18 miesięcy przed rejestracją przepracowano co najmniej 365 dni z wynagrodzeniem nie niższym niż płaca minimalna. Gdy umowa wygasła albo wypowiedział ją pracodawca, zasiłek przysługuje od dnia rejestracji. Od 1 czerwca 2026 r. wynosi 1783,90 zł brutto przez pierwsze 90 dni.
   - pytanie: Co lepsze – umowa na czas określony czy nieokreślony?
     odpowiedz: Dla pracownika zwykle umowa na czas nieokreślony, bo nie kończy się sama i daje pełną ochronę przedemerytalną. W trakcie trwania obie umowy dają jednak prawie te same prawa – urlop, okres wypowiedzenia, uzasadnienie wypowiedzenia i odwołanie do sądu.
 zrodla:
@@ -180,11 +180,11 @@ pensja: 7000
 
 Niezależnie od sposobu zakończenia pracodawca musi:
 
-- wydać **świadectwo pracy** w dniu, w którym kończy się umowa,
+- wydać [świadectwo pracy](/poradniki/swiadectwo-pracy/) w dniu, w którym kończy się umowa,
 - wypłacić **ekwiwalent** za niewykorzystany urlop,
 - rozliczyć ostatnie wynagrodzenie, nadgodziny i premie.
 
-Jeśli zostajesz bez pracy, zarejestruj się w urzędzie pracy. **Zasiłek dla bezrobotnych** od 1 czerwca 2026 r. wynosi 1783,90 zł brutto przez pierwsze 90 dni i 1400,90 zł brutto później (80% tej kwoty przy stażu poniżej 5 lat, 120% przy ponad 20 latach). Gdy umowa wygasła albo wypowiedział ją pracodawca, zasiłek przysługuje od 8. dnia po rejestracji. Gdy to ty wypowiadasz umowę albo kończy ją porozumienie stron z innych przyczyn niż po stronie firmy – dopiero po 90 dniach.
+Jeśli zostajesz bez pracy, zarejestruj się w urzędzie pracy. **Zasiłek dla bezrobotnych** od 1 czerwca 2026 r. wynosi 1783,90 zł brutto przez pierwsze 90 dni i 1400,90 zł brutto później (120% tych kwot przy co najmniej 20 latach stażu). Gdy umowa wygasła albo wypowiedział ją pracodawca, zasiłek przysługuje od dnia rejestracji. Po porozumieniu stron z innych przyczyn niż po stronie firmy – dopiero po 90 dniach. Gdy to ty wypowiadasz umowę, zasiłek nie przysługuje, chyba że powodem jest przeprowadzka.
 
 ![Pracownica wychodzi z biura z kartonem po zakończeniu umowy](../../assets/poradniki/umowa-na-czas-okreslony/koniec.jpg)
 

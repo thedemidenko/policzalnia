@@ -63,7 +63,7 @@ Wypłata to wyjątek: nie można jej odłożyć za weekend. Liczbę dni pracy w 
 - **Zgłoszenie do ZUS** – 7 dni od rozpoczęcia pracy.
 - **Umowa na piśmie** – przed dopuszczeniem do pracy.
 - **Informacja o warunkach zatrudnienia** – 7 dni od dopuszczenia do pracy.
-- **Świadectwo pracy** – w dniu ustania stosunku pracy, a gdy to niemożliwe, w ciągu 7 dni.
+- **[Świadectwo pracy](/poradniki/swiadectwo-pracy/)** – w dniu ustania stosunku pracy, a gdy to niemożliwe, w ciągu 7 dni.
 - **Zaległy urlop** – do 30 września następnego roku; ekwiwalent przy odejściu policzy [kalkulator ekwiwalentu](/praca/ekwiwalent-za-urlop/).
 
 ## Co pracodawca musi zmienić od 1 stycznia 2027 roku?

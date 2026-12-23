@@ -32,7 +32,7 @@ faq:
   - pytanie: Czy za niewykorzystany urlop na żądanie należy się ekwiwalent?
     odpowiedz: Tak. Urlop na żądanie to część zwykłego urlopu wypoczynkowego, a nie osobna pula. Niewykorzystane dni na żądanie zostają w puli urlopu i przy odejściu z pracy wchodzą do ekwiwalentu tak samo jak pozostałe dni.
   - pytanie: Czy ekwiwalent za urlop wpisuje się do świadectwa pracy?
-    odpowiedz: W świadectwie pracy pracodawca wpisuje liczbę dni urlopu wykorzystanego w roku odejścia, a nie kwotę ekwiwalentu. Na tej podstawie nowy pracodawca ustala, ile urlopu przysługuje ci u niego do końca roku.
+    odpowiedz: W świadectwie pracy pracodawca wpisuje łączną liczbę dni urlopu z roku odejścia - wykorzystanych i wypłaconych jako ekwiwalent - ale nie kwotę. Na tej podstawie nowy pracodawca ustala, ile urlopu przysługuje ci u niego do końca roku.
 zrodla:
   - nazwa: Kodeks pracy – art. 37, 63¹, 152, 154, 155¹–155³, 161, 167¹–167², 168, 171, 291 (Dz.U. 2025 poz. 277 z późn. zm.)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
@@ -164,7 +164,7 @@ Od 2026 r. lata na zleceniu i w działalności liczą się jednak do **stażu pr
 
 ## Kiedy pracodawca musi wypłacić ekwiwalent?
 
-Ekwiwalent jest **wymagalny w dniu, w którym kończy się umowa**. W praktyce pracodawca wypłaca go razem z ostatnim wynagrodzeniem. Wraz ze świadectwem pracy dostajesz informację o liczbie dni wykorzystanego urlopu – nowy pracodawca liczy na tej podstawie twój urlop w roku zmiany pracy.
+Ekwiwalent jest **wymagalny w dniu, w którym kończy się umowa**. W praktyce pracodawca wypłaca go razem z ostatnim wynagrodzeniem. W [świadectwie pracy](/poradniki/swiadectwo-pracy/) jest liczba dni urlopu wykorzystanych i wypłaconych jako ekwiwalent – nowy pracodawca liczy na tej podstawie twój urlop w roku zmiany pracy.
 
 Jeśli pracodawca nie wypłaci ekwiwalentu:
 

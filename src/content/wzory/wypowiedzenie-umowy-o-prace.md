@@ -60,4 +60,4 @@ Wypowiedzenie nie wymaga zgody pracodawcy. Porozumienie pozwala odejść w dowol
 
 ## Co należy się po odejściu z pracy?
 
-Pensja za przepracowany czas, świadectwo pracy i pieniądze za niewykorzystany urlop. Kwotę poda [kalkulator ekwiwalentu](/praca/ekwiwalent-za-urlop/). Gdy to firma zwalnia, sprawdź też poradnik [zwolnienie z pracy](/poradniki/zwolnienie-z-pracy/).
+Pensja za przepracowany czas, [świadectwo pracy](/poradniki/swiadectwo-pracy/) i pieniądze za niewykorzystany urlop. Kwotę poda [kalkulator ekwiwalentu](/praca/ekwiwalent-za-urlop/). Gdy to firma zwalnia, sprawdź też poradnik [zwolnienie z pracy](/poradniki/zwolnienie-z-pracy/).

@@ -191,7 +191,7 @@ Osobom, które ze względu na zdrowie nie mogą dalej pracować, zamiast wcześn
 
 ## Jak złożyć wniosek o wcześniejszą emeryturę?
 
-1. **Zbierz dokumenty o stażu** – świadectwa pracy, a przy pracy w szczególnych warunkach także zaświadczenia pracodawcy o jej charakterze. Przy emeryturze pomostowej pracodawcy zgłaszają takie okresy do ZUS za lata od 2009 r.
+1. **Zbierz dokumenty o stażu** – świadectwa pracy ([jak odzyskać zgubione](/poradniki/swiadectwo-pracy/)), a przy pracy w szczególnych warunkach także zaświadczenia pracodawcy o jej charakterze. Przy emeryturze pomostowej pracodawcy zgłaszają takie okresy do ZUS za lata od 2009 r.
 2. **Rozwiąż stosunek pracy**, jeśli wymaga tego przepis – przy emeryturze pomostowej, nauczycielskiej i świadczeniu kompensacyjnym bez tego prawo jest zawieszone albo nie powstaje.
 3. **Złóż wniosek w ZUS** – osobiście, przez pocztę albo na PUE/eZUS. Przy nowej emeryturze nauczycielskiej ZUS zaleca wniosek EMP i dokumenty potwierdzające pracę nauczyciela.
 4. **Sprawdź decyzję** – ZUS wydaje ją zwykle w ciągu 30 dni od wyjaśnienia ostatniej okoliczności. Odwołanie składa się do sądu za pośrednictwem ZUS w ciągu miesiąca.

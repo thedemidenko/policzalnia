@@ -104,7 +104,7 @@ Wiek i staż trzeba mieć **w dniu rozwiązania umowy** (lub ogłoszenia upadło
 
 ## Jak dostać świadczenie przedemerytalne krok po kroku?
 
-1. **Rozwiązanie umowy z właściwą przyczyną.** Sprawdź, czy w wypowiedzeniu lub porozumieniu i w świadectwie pracy jest wpisana przyczyna leżąca po stronie pracodawcy.
+1. **Rozwiązanie umowy z właściwą przyczyną.** Sprawdź, czy w wypowiedzeniu lub porozumieniu i w [świadectwie pracy](/poradniki/swiadectwo-pracy/) jest wpisana przyczyna leżąca po stronie pracodawcy.
 2. **Rejestracja w urzędzie pracy** jako osoba bezrobotna. Przy rencie i świadczeniach opiekuńczych obowiązują terminy 30 i 60 dni.
 3. **180 dni zasiłku dla bezrobotnych** (art. 2 ust. 3). Do tego okresu wlicza się też dni, w których zasiłek nie przysługiwał z powodu karencji, np. po porozumieniu stron, oraz krótką pracę podjętą w międzyczasie (art. 2 ust. 5).
 4. **Zaświadczenie z urzędu pracy** o 180 dniach pobierania zasiłku.
