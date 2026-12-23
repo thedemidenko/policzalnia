@@ -71,7 +71,7 @@ draft: false
 | Próg podatkowy | 120 000 zł | 120 000 zł |
 | Podatek przy dochodzie 120 000 zł | 10 800 zł | 10 800 zł |
 
-Kwota wolna dotyczy **dochodu**, a nie pensji brutto. Dochód to przychód po odjęciu kosztów uzyskania przychodu (na etacie 250 zł miesięcznie) i składek na ubezpieczenia społeczne. Składki zdrowotnej od 2022 r. nie odlicza się od podatku – płaci się ją także od dochodu w granicach kwoty wolnej.
+Kwota wolna dotyczy **dochodu**, a nie pensji brutto. Dochód to przychód po odjęciu [kosztów uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/) (na etacie 250 zł miesięcznie) i składek na ubezpieczenia społeczne. Składki zdrowotnej od 2022 r. nie odlicza się od podatku – płaci się ją także od dochodu w granicach kwoty wolnej.
 
 ## Dlaczego kwota wolna to w praktyce 3600 zł?
 

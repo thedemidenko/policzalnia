@@ -219,6 +219,6 @@ Dopłaty nie da się zapłacić od razu? Opcje opisuje poradnik [dopłata podatk
 - **Fundusz Pracy** dodany do składek społecznych,
 - **jedna stawka dla wszystkiego**, mimo różnych usług,
 - **kurs waluty** – przy fakturach w euro stosuje się średni kurs NBP z ostatniego dnia roboczego przed przychodem,
-- **brak PIT-28** po zawieszeniu firmy.
+- **brak PIT-28** po [zawieszeniu firmy](/poradniki/zawieszenie-dzialalnosci/).
 
 Na koniec porównaj PIT-28 z ewidencją, przelewami i JPK_V7. Te trzy źródła urząd zestawia najłatwiej, więc różnice warto wyjaśnić jeszcze przed wysłaniem.

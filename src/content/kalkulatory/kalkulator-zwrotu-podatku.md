@@ -50,7 +50,7 @@ draft: false
 
 ## Jak działa kalkulator zwrotu podatku?
 
-1. Przepisz kwoty z **PIT-11** od pracodawcy (albo z PIT-40A / PIT-11A, jeśli masz emeryturę lub rentę): przychód, koszty uzyskania przychodu, składki społeczne, składkę zdrowotną i pobrane zaliczki.
+1. Przepisz kwoty z **PIT-11** od pracodawcy (albo z PIT-40A / PIT-11A, jeśli masz emeryturę lub rentę): przychód, [koszty uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/), składki społeczne, składkę zdrowotną i pobrane zaliczki.
 2. Masz kilka PIT-11 (dwa etaty, etat i zlecenie)? Kliknij **„dodaj kolejny PIT-11”** – kalkulator zsumuje je tak jak zeznanie PIT-37. Do których pozycji zeznania trafiają te kwoty, pokazujemy w poradniku [PIT-37 pole po polu](/poradniki/pit-37/).
 3. Dodaj **ulgi**: internet, wpłaty na IKZE, darowizny, ulgę rehabilitacyjną lub termomodernizacyjną oraz liczbę dzieci.
 4. Wybierz datę i formę złożenia zeznania – kalkulator pokaże, najpóźniej kiedy przyjdzie zwrot.

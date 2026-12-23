@@ -80,7 +80,7 @@ Przy rencie rodzinnej pobieranej przez kilka osób wpisz swoją część renty i
 | renta rodzinna | progi 70% i 130%, przy kilku osobach osobno dla każdej |
 | renta socjalna | progi 70% i 130% |
 
-Emeryt po osiągnięciu wieku emerytalnego nie zgłasza zarobków do ZUS. Jedyny wyjątek to praca u tego samego pracodawcy bez rozwiązania umowy o pracę – wtedy ZUS zawiesza emeryturę bez względu na zarobki (art. 103a). Te same progi dotyczą [renty socjalnej](/poradniki/renta-socjalna/) – zmniejsza się wtedy także dodatek dopełniający. Emerytury mundurowe i świadczenia przedemerytalne mają odrębne przepisy – kalkulator ich nie obejmuje. Więcej o pracy na emeryturze – składkach, podatku i doliczaniu nowych składek – piszemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/).
+Emeryt po osiągnięciu wieku emerytalnego nie zgłasza zarobków do ZUS. Jedyny wyjątek to praca u tego samego pracodawcy bez rozwiązania umowy o pracę – wtedy ZUS zawiesza emeryturę bez względu na zarobki (art. 103a). Te same progi dotyczą [renty socjalnej](/poradniki/renta-socjalna/) – zmniejsza się wtedy także dodatek dopełniający. Emerytury mundurowe i [świadczenia przedemerytalne](/poradniki/swiadczenie-przedemerytalne/) mają odrębne przepisy – kalkulator ich nie obejmuje. Więcej o pracy na emeryturze – składkach, podatku i doliczaniu nowych składek – piszemy w poradniku [praca na emeryturze](/poradniki/praca-na-emeryturze/).
 
 ## Ile można dorobić do emerytury i renty w poszczególnych okresach?
 

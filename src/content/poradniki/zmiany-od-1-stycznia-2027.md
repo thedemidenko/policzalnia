@@ -137,7 +137,7 @@ Globalne ETF-y i zagraniczne akcje zwolnienia nie mają. OKI może założyć ka
 - **Ulga na robotyzację przedłużona** – zamiast do końca 2026 r. obowiązuje w latach 2022–2036.
 - **Wyższy limit zdrowotnej na liniowym** – w 2027 r. od dochodu można odliczyć do 15 100 zł składki (w 2026 r. – 14 100 zł).
 - **Ryczałt od najmu podmiotowi powiązanemu** – 15% zamiast 12,5% od nadwyżki ponad 100 000 zł.
-- **Stawki amortyzacji** – obniżenie lub podwyższenie za dany rok najpóźniej do terminu złożenia zeznania.
+- **Stawki amortyzacji** – obniżenie lub podwyższenie za dany rok najpóźniej do [terminu złożenia zeznania](/terminarz/pit/).
 - **Estoński CIT** – zmieniony warunek zatrudnienia: do limitu 3 przeciętnych wynagrodzeń liczą się też umowy o pracę. Zaległe sprawozdanie przy wejściu w ryczałt w trakcie roku można uzupełnić do 31 stycznia 2027 r. – szczegóły przy [kalkulatorze estońskiego CIT](/firma/estonski-cit/).
 - **Wyższy ZUS** – patrz wyżej.
 

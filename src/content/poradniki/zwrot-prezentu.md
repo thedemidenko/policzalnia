@@ -76,6 +76,8 @@ Trzy rzeczy, które warto wiedzieć o terminie:
 
 Wiele sklepów internetowych przed świętami wydłuża termin w regulaminie – np. dla zamówień złożonych od połowy listopada zwrot jest możliwy do połowy stycznia. Dłuższy termin z regulaminu wiąże sklep, ale zasady takiego zwrotu (kto płaci za przesyłkę, w jakiej formie wracają pieniądze) mogą różnić się od ustawowych. Warto zajrzeć do regulaminu przed wysłaniem paczki.
 
+Czternasty dzień od odebrania paczki wskaże [kalkulator dat](/praca/kalkulator-dat/). Odznacz w nim opcję „Termin prawny”, żeby nie doliczać przesunięcia za weekend i święta.
+
 ## Kto może oddać prezent – kupujący czy osoba obdarowana?
 
 Formalnie kupujący. To on zawarł umowę ze sklepem, więc to on od niej odstępuje, a sklep zwraca pieniądze tym samym sposobem płatności, jakiego użył klient (art. 32 ust. 2). Inny sposób zwrotu jest możliwy tylko za zgodą kupującego i bez kosztów dla niego.

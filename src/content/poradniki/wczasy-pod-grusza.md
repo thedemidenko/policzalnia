@@ -77,7 +77,7 @@ Najpierw w firmie musi działać fundusz socjalny. Według art. 3 ustawy o ZFŚS
 
 Duży pracodawca może jednak zapisać w układzie zbiorowym albo regulaminie wynagradzania, że funduszu nie tworzy (art. 4). Od 27 stycznia 2026 r., jeśli w firmie nie ma związków, takie postanowienie trzeba uzgodnić z **pracownikami wybranymi przez załogę** – wcześniej ustawa mówiła o jednym przedstawicielu.
 
-Z funduszu korzystają **osoby uprawnione** z art. 2 pkt 5: pracownicy i ich rodziny, emeryci i renciści – byli pracownicy – i ich rodziny oraz inne osoby wskazane w regulaminie. To regulamin decyduje, czy wczasy pod gruszą dostaną np. osoby na urlopie wychowawczym, zleceniobiorcy albo współpracownicy na B2B. Sama umowa zlecenia nie daje prawa do funduszu – chyba że regulamin je przyzna.
+Z funduszu korzystają **osoby uprawnione** z art. 2 pkt 5: pracownicy i ich rodziny, emeryci i renciści – byli pracownicy – i ich rodziny oraz inne osoby wskazane w regulaminie. To regulamin decyduje, czy wczasy pod gruszą dostaną np. osoby na [urlopie wychowawczym](/poradniki/urlop-wychowawczy/), zleceniobiorcy albo współpracownicy na B2B. Sama umowa zlecenia nie daje prawa do funduszu – chyba że regulamin je przyzna.
 
 ![Odpoczynek w hamaku w ogrodzie – wczasy pod gruszą](../../assets/poradniki/wczasy-pod-grusza/hamak.jpg)
 
@@ -113,7 +113,7 @@ Ustawa wymaga, by przyznawanie świadczeń i wysokość dopłat zależały od **
 | 5000,01–7000 zł | 900 zł |
 | powyżej 7000 zł | 600 zł |
 
-Do przyznania dopłaty składa się **oświadczenie** o sytuacji – zwykle o dochodach i liczbie osób w gospodarstwie domowym (art. 8 ust. 1a). Pracodawca może zażądać dokumentów w niezbędnym zakresie, np. zaświadczenia o dochodach, ale tylko po to, by ustalić świadczenie. Dane trzeba przeglądać co najmniej raz w roku i usuwać zbędne (art. 8 ust. 1c–1d). Kto nie złoży oświadczenia, zwykle trafia do najwyższego progu albo nie dostaje dopłaty – zależnie od regulaminu.
+Do przyznania dopłaty składa się **oświadczenie** o sytuacji – zwykle o dochodach i liczbie osób w gospodarstwie domowym (art. 8 ust. 1a). Pracodawca może zażądać dokumentów w niezbędnym zakresie, np. [zaświadczenia o dochodach](/poradniki/zaswiadczenie-o-dochodach/), ale tylko po to, by ustalić świadczenie. Dane trzeba przeglądać co najmniej raz w roku i usuwać zbędne (art. 8 ust. 1c–1d). Kto nie złoży oświadczenia, zwykle trafia do najwyższego progu albo nie dostaje dopłaty – zależnie od regulaminu.
 
 Wypłata **wszystkim po równo**, bez badania sytuacji socjalnej, jest niezgodna z ustawą. To ryzyko głównie dla pracodawcy: ZUS może wtedy uznać, że świadczenie nie pochodzi z funduszu na zasadach ustawy, i naliczyć składki jak od wynagrodzenia.
 

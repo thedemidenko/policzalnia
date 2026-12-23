@@ -60,6 +60,8 @@ PCC płacisz, gdy:
 
 Przy **zamianie** aut płaci się 2% od wartości droższego z nich (płacą obie strony solidarnie), a przy kupnie **udziału** w samochodzie (np. połowy od współwłaściciela) – 2% od wartości udziału.
 
+Sama wpłata za rezerwację auta nie oznacza jeszcze PCC, bo podatek jest od umowy sprzedaży. Co stanie się z tą kwotą, gdy ktoś się rozmyśli, zależy od tego, czy to [zadatek, czy zaliczka](/poradniki/zadatek-a-zaliczka/).
+
 ## Ile wynosi PCC przy kupnie auta?
 
 **2% wartości rynkowej** samochodu (art. 7 ust. 1 pkt 1 lit. a). Podstawę i podatek zaokrągla się do pełnych złotych. Jeśli kupujesz auto na kredyt, PCC i ratę razem policzysz w [kalkulatorze kredytu samochodowego](/kredyty/kredyt-samochodowy/). Sprzedający płaci PIT tylko wtedy, gdy sprzedaje auto z zyskiem przed upływem pół roku od zakupu – zob. kalkulator [podatku od sprzedaży samochodu](/firma/podatek-od-sprzedazy-samochodu/).

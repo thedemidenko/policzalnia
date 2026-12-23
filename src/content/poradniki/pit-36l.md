@@ -109,7 +109,7 @@ Trzy ulgi zwalniają z podatku także przychody z firmy na liniowym (art. 21 ust
 - **ulga dla rodzin 4+** – poz. 24 i 25, do tego załącznik PIT/O z częścią E i danymi co najmniej czworga dzieci,
 - **ulga dla pracujących seniorów** – poz. 26 i 27, dla kobiet od 60. i mężczyzn od 65. roku życia, którzy nie pobierają emerytury.
 
-Limit to **85 528 zł** przychodu rocznie łącznie dla wszystkich tych ulg i ulgi dla młodych – także z etatu czy zlecenia. **Ulga dla młodych nie obejmuje działalności**, dlatego w PIT-36L nie ma jej w ogóle. Szczegóły warunków dla seniorów opisujemy w poradniku [ulga dla seniora](/poradniki/ulga-dla-seniora/).
+Limit to **85 528 zł** przychodu rocznie łącznie dla wszystkich tych ulg i [ulgi dla młodych](/poradniki/ulga-dla-mlodych/) – także z etatu czy zlecenia. **Ulga dla młodych nie obejmuje działalności**, dlatego w PIT-36L nie ma jej w ogóle. Szczegóły warunków dla seniorów opisujemy w poradniku [ulga dla seniora](/poradniki/ulga-dla-seniora/).
 
 ## Jak przepisać księgę do części E?
 

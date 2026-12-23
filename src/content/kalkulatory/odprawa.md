@@ -119,7 +119,7 @@ Odprawy emerytalną, pośmiertną i przy zwolnieniu liczy się **według zasad e
 - **składniki stałe** (pensja zasadnicza, dodatek stażowy, funkcyjny) – w wysokości należnej w miesiącu wypłaty odprawy,
 - **składniki zmienne** (premie, prowizje, wynagrodzenie za nadgodziny) – średnio z 3 miesięcy przed wypłatą, a przy znacznych wahaniach – z 12 miesięcy.
 
-Nie wlicza się m.in. nagród jubileuszowych, jednorazowych nagród, wynagrodzenia za urlop i chorobowe. Jak liczy się ekwiwalent, wyjaśniamy przy [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/).
+Nie wlicza się m.in. nagród jubileuszowych, jednorazowych nagród, [wynagrodzenia za urlop](/praca/wynagrodzenie-urlopowe/) i chorobowe. Jak liczy się ekwiwalent, wyjaśniamy przy [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/).
 
 ## Czy od odprawy płaci się podatek i ZUS?
 

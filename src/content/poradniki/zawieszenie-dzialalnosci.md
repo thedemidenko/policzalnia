@@ -143,7 +143,7 @@ Nadal trzeba wypełniać obowiązki z przepisów, a firma może zostać skontrol
 
 ## Czy podczas zawieszenia masz ubezpieczenie zdrowotne?
 
-Tylko przez **30 dni**. Potem prawo do leczenia na NFZ wygasa, jeśli nie masz innego tytułu. Zanim ten czas minie, wybierz jedno z rozwiązań:
+Tylko przez **30 dni** (ostatni dzień wskaże [kalkulator dat](/praca/kalkulator-dat/) po odznaczeniu opcji „Termin prawny”, bo weekend go nie przesuwa). Potem prawo do leczenia na NFZ wygasa, jeśli nie masz innego tytułu. Zanim ten czas minie, wybierz jedno z rozwiązań:
 
 - **zgłoszenie przez małżonka** lub innego członka rodziny – bezpłatne,
 - **rejestracja w urzędzie pracy** – z zawieszoną firmą można być osobą bezrobotną, a składkę płaci urząd,

@@ -177,7 +177,7 @@ Koniec okresu stałej stopy to dobry moment. Bank przedstawia nową propozycję,
 
 Jeśli od wzięcia kredytu zmieniły się dochody, urodziły się dzieci albo doszły raty, zdolność mogła spaść. Jak ją poprawić, opisuje poradnik [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/).
 
-Spłata kapitału i wzrost cen mieszkań działają na plus: dług poniżej 80% wartości otwiera więcej ofert.
+Spłata kapitału i wzrost cen mieszkań działają na plus: dług poniżej 80% wartości otwiera więcej ofert. Historię spłat zobaczysz wcześniej w [raporcie BIK](/poradniki/raport-bik/).
 
 ![Podpisywanie umowy kredytu](../../assets/poradniki/refinansowanie-kredytu-hipotecznego/umowa.jpg)
 

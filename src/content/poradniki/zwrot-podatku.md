@@ -95,6 +95,8 @@ Wyliczenia dla umowy o pracę przez cały 2026 r., z kosztami 250 zł. Przy doch
 nazwa: zwrot-podatku
 ```
 
+Ten zwrot dotyczy tylko polskiego podatku. Po pracy za granicą rozliczasz się też z tamtejszym urzędem – np. [zwrot podatku z Holandii](/poradniki/zwrot-podatku-z-holandii/) można dostać do 5 lat wstecz.
+
 ## Jak zwiększyć zwrot podatku za 2026 rok?
 
 Część ulg trzeba było „przygotować” jeszcze w 2026 r. (wpłaty na IKZE, darowizny), ale wiele decyzji podejmujesz dopiero przy wypełnianiu zeznania.

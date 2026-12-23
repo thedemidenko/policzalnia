@@ -171,7 +171,7 @@ Bon nie przysługuje, gdy senior korzysta już z innej formy opieki finansowanej
 | 13. i 14. emerytura, Mama 4 plus | nie wyklucza (liczą się do dochodu) |
 | orzeczenie o niepełnosprawności | nie wymagane, nie wyklucza |
 
-Świadczenie wspierające dla osób z niepełnosprawnością wynosi od 40% do 220% renty socjalnej i jest wypłacane w gotówce. Przy wysokim poziomie potrzeby wsparcia zwykle daje więcej niż bon - ile, policzysz w [kalkulatorze świadczenia wspierającego](/praca/swiadczenie-wspierajace/). Zwykłe usługi opiekuńcze z ośrodka pomocy społecznej nie są na liście wyłączeń, ale gmina sprawdzi, czy potrzeby nie są już nimi zaspokojone.
+Świadczenie wspierające dla osób z niepełnosprawnością wynosi od 40% do 220% [renty socjalnej](/poradniki/renta-socjalna/) i jest wypłacane w gotówce. Przy wysokim poziomie potrzeby wsparcia zwykle daje więcej niż bon - ile, policzysz w [kalkulatorze świadczenia wspierającego](/praca/swiadczenie-wspierajace/). Zwykłe usługi opiekuńcze z ośrodka pomocy społecznej nie są na liście wyłączeń, ale gmina sprawdzi, czy potrzeby nie są już nimi zaspokojone.
 
 ## Czy bon senioralny działa w każdej gminie?
 

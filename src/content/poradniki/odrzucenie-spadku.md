@@ -89,6 +89,8 @@ Trzy rzeczy, które warto wiedzieć o terminie:
 - **Termin się zawiesza**, gdy potrzebna jest zgoda sądu, np. przy odrzucaniu spadku w imieniu dziecka (art. 1015 § 1²). Zawieszenie trwa przez cały czas postępowania o zgodę.
 - **Brak decyzji też jest decyzją.** Po 6 miesiącach spadek uważa się za przyjęty z dobrodziejstwem inwentarza (art. 1015 § 2). To bezpieczniejsze niż przyjęcie proste, ale długi i tak trafią do ciebie – do wartości spadku.
 
+Ostatni dzień terminu – także gdy wypada w weekend lub święto – ustalisz w [kalkulatorze dat i terminów](/praca/kalkulator-dat/).
+
 ## Jak odrzucić spadek u notariusza albo w sądzie?
 
 Oświadczenie składa się przed notariuszem albo przed sądem, ustnie albo na piśmie z urzędowo poświadczonym podpisem (art. 1018 § 3). W sądzie właściwy jest sąd rejonowy miejsca zamieszkania osoby, która składa oświadczenie (art. 640 § 1 KPC). Notariusz albo ten sąd przesyła je do sądu spadku. Koszt u notariusza – przy kilku osobach w jednym akcie taksa liczona od każdej – pokaże [kalkulator taksy notarialnej](/firma/taksa-notarialna/).

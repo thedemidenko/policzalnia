@@ -89,7 +89,7 @@ Daty zmiany metody według Ministerstwa Finansów:
 | 2024 | Bułgaria, Chiny, Rumunia, Meksyk |
 | 2025 | Tunezja |
 
-> **Uwaga.** Umowa może przewidywać inną metodę dla innego rodzaju dochodu, np. emerytury, dywidendy czy pracy na statku. Publiczna [emerytura z Niemiec](/poradniki/emerytura-z-niemiec/) jest opodatkowana tylko w Niemczech. Przed wysłaniem zeznania sprawdź tekst syntetyczny umowy w wykazie na podatki.gov.pl – lista powyżej dotyczy pracy najemnej i nie obejmuje wszystkich państw.
+> **Uwaga.** Umowa może przewidywać inną metodę dla innego rodzaju dochodu, np. emerytury, [dywidendy](/firma/dywidenda/) czy pracy na statku. Publiczna [emerytura z Niemiec](/poradniki/emerytura-z-niemiec/) jest opodatkowana tylko w Niemczech. Przed wysłaniem zeznania sprawdź tekst syntetyczny umowy w wykazie na podatki.gov.pl – lista powyżej dotyczy pracy najemnej i nie obejmuje wszystkich państw.
 
 ## Jak działa wyłączenie z progresją?
 
@@ -170,7 +170,7 @@ Kolejność jest taka sama dla każdego państwa i metody:
 | Wielka Brytania | 45 GBP | 13,50 GBP |
 | Norwegia | 496 NOK | 148,80 NOK |
 
-Przez 200 dni w Holandii odejmie się więc 3000 euro przychodu. Zwolnienia nie stosuje się do podróży służbowych i do kierowców w międzynarodowym transporcie na podstawie umowy o pracę lub zlecenia (art. 21 ust. 15 i 15c). Stawki dla innych krajów są w [kalkulatorze diety zagranicznej](/praca/dieta-zagraniczna/).
+Przez 200 dni w Holandii odejmie się więc 3000 euro przychodu. Zwolnienia nie stosuje się do [zagranicznych podróży służbowych](/poradniki/delegacja-zagraniczna/) i do kierowców w międzynarodowym transporcie na podstawie umowy o pracę lub zlecenia (art. 21 ust. 15 i 15c). Stawki dla innych krajów są w [kalkulatorze diety zagranicznej](/praca/dieta-zagraniczna/).
 
 ## Czy w trakcie roku płaci się zaliczki?
 

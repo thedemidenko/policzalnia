@@ -73,7 +73,7 @@ W transakcjach handlowych liczy się stopa z 1 stycznia albo 1 lipca, więc te o
 
 ## Co stopy oznaczają dla oszczędności?
 
-Oprocentowanie lokat i kont banki ustalają same, ale zwykle podąża ono za stopą referencyjną. Wprost zależą od niej roczne i dwuletnie obligacje skarbowe o zmiennym oprocentowaniu. Realny zysk zależy też od [inflacji](/wskazniki/inflacja/) – policz go w [kalkulatorze lokat](/oszczedzanie/lokaty/).
+Oprocentowanie lokat i kont banki ustalają same, ale zwykle podąża ono za stopą referencyjną. Wprost zależą od niej roczne i dwuletnie [obligacje skarbowe](/poradniki/obligacje-czy-lokata/) o zmiennym oprocentowaniu. Realny zysk zależy też od [inflacji](/wskazniki/inflacja/) – policz go w [kalkulatorze lokat](/oszczedzanie/lokaty/).
 
 ## Jak zmieniały się stopy procentowe od 1998 roku?
 

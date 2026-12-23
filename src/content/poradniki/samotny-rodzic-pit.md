@@ -122,7 +122,7 @@ Wystarczy **jedno** takie dziecko. Liczba dzieci nie zmienia wysokości korzyśc
 
 ## Ile może zarobić dziecko, które się uczy?
 
-Limit dotyczy tylko **pełnoletniego dziecka uczącego się do 25 lat** (art. 6 ust. 4e). Za 2026 r. wynosi on 12-krotność renty socjalnej z grudnia, czyli **23 741,88 zł**. Do limitu wlicza się:
+Limit dotyczy tylko **pełnoletniego dziecka uczącego się do 25 lat** (art. 6 ust. 4e). Za 2026 r. wynosi on 12-krotność [renty socjalnej](/poradniki/renta-socjalna/) z grudnia, czyli **23 741,88 zł**. Do limitu wlicza się:
 
 - dochody na skali – z umowy o pracę, zlecenia, dzieła, praktyk,
 - dochody z kapitałów (PIT-38), np. ze sprzedaży akcji,
@@ -134,7 +134,7 @@ Dla dziecka **małoletniego** i dla dziecka z [zasiłkiem pielęgnacyjnym](/pora
 
 ## Kiedy prawo do rozliczenia z dzieckiem przepada?
 
-1. **Wspólne wychowywanie z drugim rodzicem** – także gdy rodzice nie są małżeństwem, ale mieszkają razem. Ustawa wymienia też **opiekę naprzemienną**, przy której 800 plus jest dzielone na pół (art. 6 ust. 4f).
+1. **Wspólne wychowywanie z drugim rodzicem** – także gdy rodzice nie są małżeństwem, ale mieszkają razem. Ustawa wymienia też **opiekę naprzemienną**, przy której [800 plus](/poradniki/800-plus/) jest dzielone na pół (art. 6 ust. 4f).
 2. **Podatek liniowy lub ryczałt od działalności** – u rodzica albo u dziecka (art. 6 ust. 8). Ryczałt od prywatnego najmu nie przeszkadza.
 3. **Małżeństwo** bez orzeczonej separacji – chyba że małżonek jest w więzieniu albo pozbawiony praw rodzicielskich.
 4. **Dziecko uczące się z dochodem ponad limit.**

@@ -109,7 +109,7 @@ Oferty pracy często podają kwotę netto, a w umowie wpisuje się brutto. Tyle 
 | [12 000 zł](/praca/kalkulator-wynagrodzen/12000-netto-ile-to-brutto/) | **17 119,62 zł** | 15 281,97 zł | 20 625,72 zł |
 | [15 000 zł](/praca/kalkulator-wynagrodzen/15000-netto-ile-to-brutto/) | **21 519,56 zł** | 19 102,47 zł | 25 926,77 zł |
 
-Kolumna „do 26 lat” dotyczy miesięcy, w których działa ulga dla młodych – przy wyższych pensjach limit 85 528 zł wyczerpie się przed końcem roku. Pełne wyliczenia – także na zleceniu, dziele i fakturze – znajdziesz dla kwot: [4200 zł](/praca/kalkulator-wynagrodzen/4200-netto-ile-to-brutto/), [4500 zł](/praca/kalkulator-wynagrodzen/4500-netto-ile-to-brutto/), [5500 zł](/praca/kalkulator-wynagrodzen/5500-netto-ile-to-brutto/), [6500 zł](/praca/kalkulator-wynagrodzen/6500-netto-ile-to-brutto/), [7500 zł](/praca/kalkulator-wynagrodzen/7500-netto-ile-to-brutto/) i [9000 zł](/praca/kalkulator-wynagrodzen/9000-netto-ile-to-brutto/) oraz kwot z tabeli.
+Kolumna „do 26 lat” dotyczy miesięcy, w których działa [ulga dla młodych](/poradniki/ulga-dla-mlodych/) – przy wyższych pensjach limit 85 528 zł wyczerpie się przed końcem roku. Pełne wyliczenia – także na zleceniu, dziele i fakturze – znajdziesz dla kwot: [4200 zł](/praca/kalkulator-wynagrodzen/4200-netto-ile-to-brutto/), [4500 zł](/praca/kalkulator-wynagrodzen/4500-netto-ile-to-brutto/), [5500 zł](/praca/kalkulator-wynagrodzen/5500-netto-ile-to-brutto/), [6500 zł](/praca/kalkulator-wynagrodzen/6500-netto-ile-to-brutto/), [7500 zł](/praca/kalkulator-wynagrodzen/7500-netto-ile-to-brutto/) i [9000 zł](/praca/kalkulator-wynagrodzen/9000-netto-ile-to-brutto/) oraz kwot z tabeli.
 
 ## Jak obliczyć wynagrodzenie netto – krok po kroku?
 

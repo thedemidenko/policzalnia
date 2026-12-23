@@ -181,7 +181,7 @@ Roszczenia o wynagrodzenie osób, które zawodowo trudnią się danym rodzajem c
 
 ## Czy zlecenie może trwać latami?
 
-Może. Dla umów cywilnych nie ma limitu 33 miesięcy ani trzech umów, który obowiązuje przy umowach o pracę na czas określony. Zlecenie można zawrzeć na czas nieokreślony albo przedłużać aneksami bez końca.
+Może. Dla umów cywilnych nie ma [limitu 33 miesięcy](/praca/umowy-na-czas-okreslony/) ani trzech umów, który obowiązuje przy umowach o pracę na czas określony. Zlecenie można zawrzeć na czas nieokreślony albo przedłużać aneksami bez końca.
 
 Długie zlecenie na stałym stanowisku, z grafikiem i przełożonym, to jednak klasyczny sygnał dla inspektora pracy. Im bardziej twoja praca przypomina pracę kolegów na etacie – te same godziny, to samo miejsce, polecenia szefa zmiany – tym większa szansa, że kontrola zakończy się poleceniem albo decyzją o zawarciu umowy o pracę.
 

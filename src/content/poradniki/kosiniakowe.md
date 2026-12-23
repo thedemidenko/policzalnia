@@ -98,7 +98,7 @@ W firmie ubezpieczenie chorobowe jest dobrowolne, więc wybór zależy od Ciebie
 
 Przy preferencyjnym ZUS obie drogi dają 1000 zł na rękę, a chorobowe tylko kosztuje. Przy pełnym ZUS zasiłek daje prawie 3000 zł miesięcznie więcej, czyli ponad 35 000 zł przez rok. Zasiłek liczy się ze średniej podstawy z ostatnich 12 miesięcy, a gdy chorobowe trwało krócej, za brakujące miesiące ZUS przyjmuje najniższą podstawę (art. 48a ustawy zasiłkowej). Podwyższenie podstawy tuż przed porodem niewiele więc zmienia. ZUS dokładnie sprawdza też przypadki, gdy podstawa rośnie gwałtownie na kilka miesięcy przed porodem. Swoje kwoty policzysz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/), a składki – w [kalkulatorze składek ZUS](/firma/skladki-zus/).
 
-Kosiniakowe ma za to dwie zalety: nie wymaga płacenia składek i nie wymaga zamknięcia ani zawieszenia firmy. Można prowadzić działalność dalej, o ile nie przeszkadza to w osobistej opiece nad dzieckiem.
+Kosiniakowe ma za to dwie zalety: nie wymaga płacenia składek i nie wymaga zamknięcia ani [zawieszenia firmy](/poradniki/zawieszenie-dzialalnosci/). Można prowadzić działalność dalej, o ile nie przeszkadza to w osobistej opiece nad dzieckiem.
 
 ## Kiedy kosiniakowe nie przysługuje?
 
@@ -107,7 +107,7 @@ Ustawa wymienia pięć sytuacji (art. 17c ust. 9):
 1. **Któreś z rodziców pobiera zasiłek macierzyński** albo uposażenie za urlop macierzyński czy rodzicielski. Dotyczy to też taty – jeśli pracuje na etacie i weźmie urlop rodzicielski, na ten czas kosiniakowe mamy nie przysługuje.
 2. **Dziecko trafiło do pieczy zastępczej** – dotyczy rodziców i osób, które je przysposobiły.
 3. **Nie sprawujesz osobistej opieki** nad dzieckiem, także z powodu pracy, która ją uniemożliwia.
-4. **Na to samo dziecko ktoś już ma** świadczenie rodzicielskie, świadczenie pielęgnacyjne, specjalny zasiłek opiekuńczy, zasiłek dla opiekuna albo dodatek z tytułu opieki nad dzieckiem w okresie urlopu wychowawczego.
+4. **Na to samo dziecko ktoś już ma** świadczenie rodzicielskie, [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/), specjalny zasiłek opiekuńczy, zasiłek dla opiekuna albo dodatek z tytułu opieki nad dzieckiem w okresie [urlopu wychowawczego](/poradniki/urlop-wychowawczy/).
 5. **Za granicą przysługuje podobne świadczenie**, chyba że przepisy o koordynacji (np. unijne) stanowią inaczej.
 
 Świadczenie przysługuje też tylko jedno – bez względu na liczbę wychowywanych dzieci (art. 17c ust. 8). Jeśli już pobierasz kosiniakowe na starsze dziecko i urodzi się kolejne, nie dostaniesz drugiego świadczenia za ten sam czas.

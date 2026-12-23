@@ -84,7 +84,7 @@ nazwa: nagroda-jubileuszowa
 - **członkom korpusu służby cywilnej** – m.in. w ministerstwach i urzędach wojewódzkich,
 - **nauczycielom** – według Karty Nauczyciela.
 
-Własne zasady mają też m.in. służby mundurowe. **Kodeks pracy nie przewiduje nagrody jubileuszowej** – w firmie prywatnej, a także w części jednostek publicznych, przysługuje tylko wtedy, gdy przewiduje ją **regulamin wynagradzania**, **układ zbiorowy pracy** albo umowa. Progi i kwoty ustala wtedy pracodawca – mogą być inne niż w budżetówce.
+Własne zasady mają też m.in. służby mundurowe. **Kodeks pracy nie przewiduje nagrody jubileuszowej** – w firmie prywatnej, a także w części jednostek publicznych, przysługuje tylko wtedy, gdy przewiduje ją **regulamin wynagradzania**, **układ zbiorowy pracy** albo umowa. Progi i kwoty ustala wtedy pracodawca – mogą być inne niż w budżetówce. To coś innego niż [premia świąteczna](/poradniki/premia-swiateczna/), którą pracodawca może wypłacić bez względu na staż.
 
 ![Nauczycielka w klasie z uczniami – nagroda jubileuszowa z Karty Nauczyciela](../../assets/poradniki/nagroda-jubileuszowa/nauczycielka.jpg)
 

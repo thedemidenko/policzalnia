@@ -161,7 +161,7 @@ Przy kredycie bez żadnych kosztów te przepisy nie działają, bo ustawa nie ma
 
 Każdy kredyt ratalny – także darmowy – to zobowiązanie widoczne w BIK. Banki, licząc zdolność kredytową, odejmują od dochodu wszystkie raty, jakie spłacasz. Trzy telefony i laptop na raty po 150 zł to 600 zł miesięcznie mniej na ratę kredytu hipotecznego, czyli – przy obecnych stopach – nawet o ok. 80 tys. zł niższa możliwa kwota kredytu.
 
-Z drugiej strony terminowo spłacane raty budują historię kredytową. Osoba bez żadnej historii w BIK bywa oceniana gorzej niż ktoś, kto spłacił kilka kredytów ratalnych bez opóźnień.
+Z drugiej strony terminowo spłacane raty budują [historię kredytową](/poradniki/raport-bik/). Osoba bez żadnej historii w BIK bywa oceniana gorzej niż ktoś, kto spłacił kilka kredytów ratalnych bez opóźnień.
 
 Praktyczna rada: jeśli w ciągu roku planujesz wniosek o kredyt hipoteczny, spłać lub nie bierz nowych rat 0% na kilka miesięcy przed złożeniem wniosku. Wcześniejsza spłata jest zawsze możliwa i przy darmowym kredycie nic nie kosztuje. Ile kredytu dostaniesz przy obecnych zobowiązaniach, sprawdzisz w [kalkulatorze zdolności kredytowej](/kredyty/zdolnosc-kredytowa/), a co jeszcze pomaga – w poradniku [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/).
 

@@ -105,7 +105,7 @@ Przykład: praca od 10 czerwca 2026 r., wypowiedzenie doręczone 30 listopada 20
 - **Odpowiedzialność materialna** – przy pracy z powierzonym mieniem strony mogą ustalić w umowie, że zamiast 2 tygodni okres wynosi 1 miesiąc, a zamiast 1 miesiąca – 3 miesiące (art. 36 § 5 KP).
 - **Porozumienie stron** – po wypowiedzeniu strony mogą ustalić wcześniejszy termin rozwiązania umowy; nie zmienia to trybu rozwiązania (art. 36 § 6 KP).
 - **Skrócenie przez pracodawcę** – przy upadłości, likwidacji albo z innych przyczyn niedotyczących pracowników pracodawca może skrócić 3-miesięczne wypowiedzenie do 1 miesiąca. Za pozostały czas wypłaca odszkodowanie w wysokości wynagrodzenia, a ten okres wlicza się do stażu pracy (art. 36¹ KP).
-- **Umowa terminowa** – jeśli umowa na czas określony albo na okres próbny kończy się przed upływem wypowiedzenia, rozwiązuje się z upływem czasu, na jaki ją zawarto.
+- **Umowa terminowa** – jeśli umowa na czas określony albo na okres próbny kończy się przed upływem wypowiedzenia, rozwiązuje się z upływem czasu, na jaki ją zawarto. Kiedy taka umowa sama zmienia się w stałą, sprawdzi [kalkulator umów na czas określony](/praca/umowy-na-czas-okreslony/).
 
 ## Jakie prawa ma pracownik w okresie wypowiedzenia?
 

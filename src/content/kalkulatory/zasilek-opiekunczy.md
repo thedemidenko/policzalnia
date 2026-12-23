@@ -144,4 +144,4 @@ Za dzieci uważa się dzieci własne, małżonka, przysposobione i przyjęte na 
 | urlop opiekuńczy (art. 173¹ KP) | 5 dni w roku | bezpłatny |
 | zasiłek opiekuńczy | do 60 dni w roku | 80% podstawy (z ZUS) |
 
-Przy krótkiej chorobie dziecka do 14 lat najkorzystniej najpierw wykorzystać **2 dni z art. 188** – dają pełną pensję i nie zużywają limitu zasiłku. Dłuższą opiekę po urodzeniu dziecka zapewniają urlopy rodzicielskie – policzysz je w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/), a urlop wychowawczy opisujemy w [osobnym poradniku](/poradniki/urlop-wychowawczy/).
+Przy krótkiej chorobie dziecka do 14 lat najkorzystniej najpierw wykorzystać **2 dni z art. 188** – dają pełną pensję i nie zużywają limitu zasiłku. Dłuższą opiekę po urodzeniu dziecka zapewniają [urlopy rodzicielskie](/poradniki/urlop-rodzicielski/) – policzysz je w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/), a urlop wychowawczy opisujemy w [osobnym poradniku](/poradniki/urlop-wychowawczy/).

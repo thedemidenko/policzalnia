@@ -97,7 +97,7 @@ Limit dotyczy **tylko rodziców jednego dziecka**:
 
 Samotny rodzic, któremu drugi rodzic nie płaci zasądzonych alimentów, może dodatkowo dostać świadczenie z [funduszu alimentacyjnego](/poradniki/fundusz-alimentacyjny/) – do 1000 zł miesięcznie na dziecko, wolne od podatku.
 
-Dochód to przychód po odjęciu kosztów uzyskania przychodu i składek ZUS – ze skali, podatku liniowego i zysków kapitałowych (np. z giełdy). Limit nie obowiązuje, jeśli dziecko ma orzeczenie o niepełnosprawności, ani przy dwojgu i więcej dzieciach – wtedy ulga przysługuje na każde dziecko bez względu na dochód.
+Dochód to przychód po odjęciu [kosztów uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/) i składek ZUS – ze skali, podatku liniowego i zysków kapitałowych (np. z giełdy). Limit nie obowiązuje, jeśli dziecko ma orzeczenie o niepełnosprawności, ani przy dwojgu i więcej dzieciach – wtedy ulga przysługuje na każde dziecko bez względu na dochód.
 
 Przykład: małżeństwo z jednym dzieckiem, które zarabia 8000 zł i 6000 zł brutto miesięcznie, ma łącznie ok. 138 967 zł dochodu – więcej niż 112 000 zł, więc ulgi nie dostanie. Para zarabiająca 5000 zł i 4000 zł (ok. 87 193 zł dochodu) dostanie całe 1112,04 zł. Jeden pracujący rodzic zmieści się w limicie przy pensji do ok. 11 100 zł brutto miesięcznie.
 
@@ -125,7 +125,7 @@ Ulga w PIT nie wyklucza [800 plus](/poradniki/800-plus/) ani [becikowego](/porad
 
 ## Jak podzielić ulgę między rodziców?
 
-Małżonkowie mogą podzielić ulgę **w dowolnej proporcji** – także gdy jedno z nich jest na urlopie rodzicielskim (zasiłek macierzyński jest opodatkowany; o urlopie taty piszemy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/)). Najkorzystniej jest odliczyć ją w całości od podatku tego, kto płaci go więcej – a jeśli podatek obojga nie wystarczy, wykazać resztę jako zwrot. Ulgę można też rozliczyć we wspólnym zeznaniu małżonków. Czy wspólne rozliczenie da Wam dodatkowo coś więcej, sprawdzisz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/), który uwzględnia ulgę na dzieci i zwrot.
+Małżonkowie mogą podzielić ulgę **w dowolnej proporcji** – także gdy jedno z nich jest na [urlopie rodzicielskim](/poradniki/urlop-rodzicielski/) (zasiłek macierzyński jest opodatkowany; o urlopie taty piszemy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/)). Najkorzystniej jest odliczyć ją w całości od podatku tego, kto płaci go więcej – a jeśli podatek obojga nie wystarczy, wykazać resztę jako zwrot. Ulgę można też rozliczyć we wspólnym zeznaniu małżonków. Czy wspólne rozliczenie da Wam dodatkowo coś więcej, sprawdzisz w [kalkulatorze wspólnego rozliczenia](/firma/wspolne-rozliczenie/), który uwzględnia ulgę na dzieci i zwrot.
 
 Po rozwodzie lub przy separacji zasady są takie:
 

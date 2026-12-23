@@ -85,7 +85,7 @@ Tym samym wskaźnikiem waloryzuje się renty z tytułu niezdolności do pracy i 
 
 ## Ile wyniesie 13. emerytura w 2027 roku?
 
-13\. emerytura to **kwota najniższej emerytury obowiązującej od 1 marca** – w 2027 r. ok. 2047–2057 zł brutto, zależnie od wskaźnika. Przysługuje każdemu, kto 31 marca ma prawo do emerytury lub renty (także renty rodzinnej, socjalnej, świadczenia przedemerytalnego). ZUS wypłaca ją **z urzędu w kwietniu**, razem z emeryturą. Przy wielu świadczeniach przysługuje jedna 13. emerytura. Wszystko o 13. emeryturze – kto dostanie, renta rodzinna, podatek – w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
+13\. emerytura to **kwota najniższej emerytury obowiązującej od 1 marca** – w 2027 r. ok. 2047–2057 zł brutto, zależnie od wskaźnika. Przysługuje każdemu, kto 31 marca ma prawo do emerytury lub renty (także renty rodzinnej, socjalnej, [świadczenia przedemerytalnego](/poradniki/swiadczenie-przedemerytalne/)). ZUS wypłaca ją **z urzędu w kwietniu**, razem z emeryturą. Przy wielu świadczeniach przysługuje jedna 13. emerytura. Wszystko o 13. emeryturze – kto dostanie, renta rodzinna, podatek – w poradniku [13. emerytura 2027](/poradniki/13-emerytura/).
 
 Od 13. emerytury pobiera się składkę zdrowotną i podatek – na rękę zostaje zwykle ok. 1617 zł (przy wskaźniku 103,48%). Z 13. emerytury nie można dokonywać potrąceń ani egzekucji.
 

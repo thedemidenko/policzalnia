@@ -50,7 +50,7 @@ draft: false
 
 ## Komu przysługuje renta rodzinna?
 
-Rentę rodzinną dostaje rodzina osoby, która w chwili śmierci **miała prawo do emerytury lub renty z tytułu niezdolności do pracy albo spełniała warunki do ich otrzymania** – także osoby pobierającej zasiłek lub świadczenie przedemerytalne (art. 65–66 ustawy o emeryturach i rentach z FUS). Do renty uprawnieni są (art. 67):
+Rentę rodzinną dostaje rodzina osoby, która w chwili śmierci **miała prawo do emerytury lub renty z tytułu niezdolności do pracy albo spełniała warunki do ich otrzymania** – także osoby pobierającej zasiłek lub [świadczenie przedemerytalne](/poradniki/swiadczenie-przedemerytalne/) (art. 65–66 ustawy o emeryturach i rentach z FUS). Do renty uprawnieni są (art. 67):
 
 - **dzieci** – własne, przysposobione i dzieci drugiego małżonka,
 - **wnuki, rodzeństwo i inne dzieci** przyjęte na wychowanie przed pełnoletnością – jeśli zostały przyjęte na wychowanie i utrzymanie co najmniej rok przed śmiercią (chyba że śmierć była skutkiem wypadku) i nie mają renty po swoich rodzicach,

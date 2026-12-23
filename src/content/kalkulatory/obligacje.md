@@ -102,7 +102,7 @@ Z obligacjami rodzinnymi (800+) najwięcej od 2 lat dają **ROD**: 15 506 zł po
 
 Według listów emisyjnych:
 
-- **EDO, ROS, ROD, TOS** (kapitalizacja roczna): **W = 100 × (1 + r₁) × (1 + r₂) × … × (1 + rₙ)**, zaokrąglone do grosza – odsetki od odsetek.
+- **EDO, ROS, ROD, TOS** (kapitalizacja roczna): **W = 100 × (1 + r₁) × (1 + r₂) × … × (1 + rₙ)**, zaokrąglone do grosza – [odsetki od odsetek](/oszczedzanie/procent-skladany/).
 - **COI**: co roku **O = 100 × r** – odsetki wypłacane, bez kapitalizacji.
 - **ROR, DOR**: co miesiąc **O = 100 × r / 12**.
 - Od drugiego okresu: **r = inflacja + marża** (COI, EDO, ROS, ROD) albo **stopa NBP + marża** (ROR, DOR). Inflacja to wskaźnik ogłoszony przez GUS w miesiącu przed początkiem okresu; ujemną traktuje się jak 0.

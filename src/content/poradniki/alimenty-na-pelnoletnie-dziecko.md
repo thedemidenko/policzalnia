@@ -183,7 +183,7 @@ Więcej szczegółów:
 
 Gdy dziecko z powodu choroby lub niepełnosprawności **nigdy nie będzie w stanie utrzymać się samodzielnie**, obowiązek rodziców może trwać przez całe życie – art. 133 § 1 KRO nie zna granicy wieku. Sąd bierze wtedy pod uwagę wyższe potrzeby: leczenie, rehabilitację, leki, opiekę, dojazdy na terapię.
 
-Świadczenia, które dostaje dziecko – renta socjalna, [zasiłek pielęgnacyjny](/poradniki/zasilek-pielegnacyjny/), renta rodzinna – sąd uwzględnia przy ocenie, ile dziecko może pokryć samo. Inaczej jest ze świadczeniami rodzinnymi, 800 plus i świadczeniami z pomocy społecznej: art. 135 § 3 KRO wprost mówi, że nie wpływają na zakres alimentów.
+Świadczenia, które dostaje dziecko – renta socjalna, [zasiłek pielęgnacyjny](/poradniki/zasilek-pielegnacyjny/), renta rodzinna – sąd uwzględnia przy ocenie, ile dziecko może pokryć samo. Inaczej jest ze świadczeniami rodzinnymi, [800 plus](/poradniki/800-plus/) i świadczeniami z pomocy społecznej: art. 135 § 3 KRO wprost mówi, że nie wpływają na zakres alimentów.
 
 Rodzic, który na co dzień opiekuje się dorosłym niepełnosprawnym dzieckiem, wykonuje obowiązek alimentacyjny osobistymi staraniami (art. 135 § 2 KRO obejmuje wprost osoby niepełnosprawne). Drugi rodzic powinien wtedy pokrywać większą część kosztów finansowych. Jeśli dorosłe dziecko jest ubezwłasnowolnione, pozew w jego imieniu składa opiekun prawny. Jeśli nie – dziecko samo albo przez pełnomocnika.
 

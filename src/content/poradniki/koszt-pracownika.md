@@ -127,7 +127,7 @@ Koszt zlecenia zależy od tego, kogo zatrudniasz:
 | Uczeń lub student do 26 lat | brak | 8000,00 zł |
 | Ma etat u tego samego pracodawcy | jak przy etacie | 9638,40 zł |
 
-Przy zleceniu jako jedynej umowie koszt jest prawie taki sam jak przy etacie. Zleceniobiorca dostaje jednak na rękę nieco więcej (20% kosztów uzyskania przychodu zamiast 250 zł), a pracodawca nie płaci za urlop ani chorobowe – zasiłek chorobowy wypłaca ZUS, jeśli zleceniobiorca opłaca dobrowolną składkę chorobową (po 90 dniach jej opłacania). Obowiązuje za to [minimalna stawka godzinowa](/poradniki/placa-minimalna/) – 32,30 zł brutto w 2027 r.
+Przy zleceniu jako jedynej umowie koszt jest prawie taki sam jak przy etacie. Zleceniobiorca dostaje jednak na rękę nieco więcej (20% [kosztów uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/) zamiast 250 zł), a pracodawca nie płaci za urlop ani chorobowe – zasiłek chorobowy wypłaca ZUS, jeśli zleceniobiorca opłaca dobrowolną składkę chorobową (po 90 dniach jej opłacania). Obowiązuje za to [minimalna stawka godzinowa](/poradniki/placa-minimalna/) – 32,30 zł brutto w 2027 r.
 
 Zlecenia z osobą, która ma etat gdzie indziej, albo ze studentem do 26 lat wychodzą najtaniej – pracodawca nie płaci żadnych składek. Zleceniobiorca dostaje na rękę odpowiednio 6512 zł i 8000 zł z 8000 zł brutto (student – bez podatku do 85 528 zł przychodu w roku dzięki uldze dla młodych). Szczegóły dla każdej sytuacji policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/).
 

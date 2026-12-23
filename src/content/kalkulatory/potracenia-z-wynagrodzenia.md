@@ -172,7 +172,7 @@ Przykłady – inne długi niż alimenty (kwota na rękę szacunkowo, z PIT po k
 | 3000&nbsp;zł | 2670&nbsp;zł | 750&nbsp;zł | 1800&nbsp;zł |
 | 4000&nbsp;zł | 3460&nbsp;zł | 1000&nbsp;zł | 2400&nbsp;zł |
 
-Kwoty wolne ogłasza Prezes ZUS i **od 1 marca co roku podnosi je o wskaźnik waloryzacji** – o ile wzrosną w 2027 r., sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/). **Trzynastej i czternastej emerytury nie zajmuje się wcale** – ustawy o tych świadczeniach wprost wyłączają potrącenia i egzekucję. Wolny od egzekucji jest też dodatek pielęgnacyjny.
+Kwoty wolne ogłasza Prezes ZUS i **od 1 marca co roku podnosi je o wskaźnik waloryzacji** – o ile wzrosną w 2027 r., sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/). **Trzynastej i czternastej emerytury nie zajmuje się wcale** – ustawy o tych świadczeniach wprost wyłączają potrącenia i egzekucję. Wolny od egzekucji jest też [dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/).
 
 ## Czy komornik może zająć zasiłek chorobowy?
 
@@ -191,7 +191,7 @@ Zajęcie konta **nie obejmuje** pieniędzy z 800 plus, świadczeń rodzinnych, a
 Egzekucji nie podlegają m.in. (art. 833 § 6 KPC i ustawy szczególne):
 
 - [800 plus](/poradniki/800-plus/) (świadczenie wychowawcze) i świadczenie dobry start,
-- świadczenia rodzinne – zasiłek rodzinny z dodatkami, becikowe, zasiłek pielęgnacyjny,
+- świadczenia rodzinne – [zasiłek rodzinny](/poradniki/zasilek-rodzinny/) z dodatkami, [becikowe](/poradniki/becikowe/), zasiłek pielęgnacyjny,
 - alimenty i świadczenia z funduszu alimentacyjnego, które się **otrzymuje**,
 - świadczenia z pomocy społecznej, świadczenie wspierające, „aktywny rodzic”, dodatek osłonowy, bon energetyczny i ciepłowniczy,
 - [trzynasta](/poradniki/13-emerytura/) i czternasta emerytura.

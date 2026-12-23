@@ -183,7 +183,7 @@ Wtedy pomostem do emerytury może być **świadczenie przedemerytalne** – od 1
 - zwolnienie **z przyczyn dotyczących zakładu pracy** po co najmniej 6 miesiącach zatrudnienia – w wieku co najmniej **55 lat (kobieta) / 60 lat (mężczyzna)** i ze stażem **30/35 lat**,
 - takie samo zwolnienie bez względu na wiek, jeśli staż wynosi **35 lat (kobieta) / 40 lat (mężczyzna)**,
 - likwidacja lub niewypłacalność pracodawcy – od **56/61 lat** przy stażu 20/25 lat,
-- koniec renty z tytułu niezdolności do pracy pobieranej co najmniej 5 lat albo świadczenia pielęgnacyjnego pobieranego co najmniej rok – od 55/60 lat.
+- koniec renty z tytułu niezdolności do pracy pobieranej co najmniej 5 lat albo [świadczenia pielęgnacyjnego](/poradniki/swiadczenie-pielegnacyjne/) pobieranego co najmniej rok – od 55/60 lat.
 
 Do tego trzeba najpierw pobierać przez **180 dni zasiłek dla bezrobotnych** i w ciągu 30 dni od zaświadczenia z urzędu pracy złożyć wniosek do ZUS. Świadczenie wypłaca się do dnia nabycia prawa do emerytury, najdłużej do 60/65 lat. Przy dorabianiu ponad 25% przeciętnego wynagrodzenia jest zmniejszane, a ponad 70% – zawieszane. Wszystkie ścieżki, kwoty na rękę i limity dorabiania z kalkulatorem zebraliśmy w poradniku [świadczenie przedemerytalne](/poradniki/swiadczenie-przedemerytalne/). Jak wygląda rejestracja i ile wynosi sam zasiłek, opisujemy w poradniku o [utracie pracy i urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/), a jego kwotę policzysz w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/).
 

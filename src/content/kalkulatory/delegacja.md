@@ -75,6 +75,8 @@ Dodaj posiłki zapewnione za darmo, nocleg (ryczałt albo hotel z rachunkiem), p
 
 **Czy będzie 60 zł?** Ministerstwo Rodziny, Pracy i Polityki Społecznej przygotowało projekt podwyżki diety do 60 zł (ryczałt za nocleg 90 zł, limit hotelu 1200 zł, komunikacja miejska 12 zł) z datą 1 stycznia 2027 r. Do czasu ogłoszenia rozporządzenia w Dzienniku Ustaw obowiązują stawki z tabeli – zaktualizujemy kalkulator w dniu publikacji.
 
+To stawki na wyjazdy w Polsce. Za granicą dieta zależy od państwa – policzy ją [kalkulator diety zagranicznej](/praca/dieta-zagraniczna/), a zaliczkę, zaświadczenie A1 i rozliczenie po powrocie wyjaśnia poradnik [delegacja zagraniczna](/poradniki/delegacja-zagraniczna/).
+
 ## Jak obliczyć dietę w delegacji krajowej?
 
 Dietę liczy się za czas od wyjazdu do powrotu (miejscowość startu i końca ustala pracodawca – może to być dom pracownika):

@@ -63,7 +63,7 @@ Skala podatkowa w 2027 r. jest taka sama jak w 2026 r.:
 
 Najważniejsze zasady:
 
-- **Próg liczy się od dochodu, a nie od pensji brutto.** Dochód to przychód po odjęciu kosztów uzyskania przychodu i składek ZUS, a także odliczeń (np. wpłat na IKZE).
+- **Próg liczy się od dochodu, a nie od pensji brutto.** Dochód to przychód po odjęciu [kosztów uzyskania przychodu](/poradniki/koszty-uzyskania-przychodu/) i składek ZUS, a także odliczeń (np. wpłat na IKZE).
 - **32% płacisz tylko od nadwyżki.** Przy dochodzie 130 000 zł podatek to 10 800 zł + 32% z 10 000 zł, czyli 14 000 zł – a nie 32% od całości.
 - **Próg dotyczy tylko skali podatkowej.** Nie ma go przy podatku liniowym (19%) ani ryczałcie. Osoby z dochodem ponad 1 mln zł płacą dodatkowo 4% daniny solidarnościowej od nadwyżki.
 
@@ -150,7 +150,7 @@ Warunki: małżeństwo przez cały rok (albo od ślubu do końca roku) i wspóln
 
 ### Czy samotny rodzic może rozliczyć się podobnie?
 
-Tak. Osoba samotnie wychowująca dziecko małoletnie, uczące się do 25. roku życia (o ile nie ma ono dochodów ponad roczny limit) albo pobierające zasiłek pielęgnacyjny lub rentę socjalną może rozliczyć się tak jak małżonkowie – podatek od połowy dochodu razy dwa. Przy dochodzie 152 322 zł daje to 10 065 zł mniej podatku. Warunki opisujemy w poradniku [samotny rodzic w PIT](/poradniki/samotny-rodzic-pit/).
+Tak. Osoba samotnie wychowująca dziecko małoletnie, uczące się do 25. roku życia (o ile nie ma ono dochodów ponad roczny limit) albo pobierające [zasiłek pielęgnacyjny](/poradniki/zasilek-pielegnacyjny/) lub rentę socjalną może rozliczyć się tak jak małżonkowie – podatek od połowy dochodu razy dwa. Przy dochodzie 152 322 zł daje to 10 065 zł mniej podatku. Warunki opisujemy w poradniku [samotny rodzic w PIT](/poradniki/samotny-rodzic-pit/).
 
 ### Ile daje wpłata na IKZE?
 

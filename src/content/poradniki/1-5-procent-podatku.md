@@ -64,7 +64,7 @@ Pieniądze pochodzą z podatku, który i tak trzeba zapłacić – podatnik **ni
 | emerytura 3500 zł brutto | 1440 zł | 21,50 zł |
 | emerytura 5000 zł brutto | 3600 zł | 54,00 zł |
 
-Przy **zerowym podatku** – np. z ulgą dla młodych, przy dochodzie w kwocie wolnej albo emeryturze do 2500 zł – nie ma z czego przekazać 1,5%. Sprawdź swoją kwotę:
+Przy **zerowym podatku** – np. z [ulgą dla młodych](/poradniki/ulga-dla-mlodych/), przy dochodzie w kwocie wolnej albo emeryturze do 2500 zł – nie ma z czego przekazać 1,5%. Sprawdź swoją kwotę:
 
 ```widzet
 nazwa: 1-5-procent

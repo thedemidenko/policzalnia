@@ -84,7 +84,7 @@ Dla porównania: zasiłek dla bezrobotnych od 1 czerwca 2026 r. to 1783,90 zł p
 
 ## Komu przysługuje świadczenie przedemerytalne?
 
-Art. 2 ust. 1 ustawy przewiduje kilka dróg. Każda ma inne progi wieku i stażu. Staż to okresy składkowe i nieskładkowe liczone jak do emerytury - praca, działalność, zasiłki, urlop wychowawczy, studia w ograniczonym zakresie.
+Art. 2 ust. 1 ustawy przewiduje kilka dróg. Każda ma inne progi wieku i stażu. Staż to okresy składkowe i nieskładkowe liczone jak do emerytury - praca, działalność, zasiłki, [urlop wychowawczy](/poradniki/urlop-wychowawczy/), studia w ograniczonym zakresie.
 
 | Ścieżka (art. 2 ust. 1) | Wiek K / M | Staż K / M | Dodatkowo |
 | --- | --- | --- | --- |

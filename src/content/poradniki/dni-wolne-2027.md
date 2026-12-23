@@ -69,6 +69,8 @@ draft: false
 
 Wigilia jest dniem ustawowo wolnym od 2025 r. Dniami wolnymi są też wszystkie niedziele. W 2027 r. aż cztery święta wypadają w niedzielę – za nie nie przysługuje żaden dodatkowy dzień wolny.
 
+Przed świętami wiele firm wypłaca dodatki albo rozdaje bony. Kiedy płaci się od nich podatek i ZUS, wyjaśnia poradnik o [premii świątecznej](/poradniki/premia-swiateczna/).
+
 ## Kiedy przysługuje dzień wolny za święto w sobotę?
 
 Każde święto przypadające **w innym dniu niż niedziela** obniża wymiar czasu pracy o 8 godzin (art. 130 § 2 Kodeksu pracy). Gdy święto wypada w sobotę – która w podstawowym systemie i tak jest wolna – pracodawca musi wyznaczyć **inny dzień wolny** w tym samym okresie rozliczeniowym.

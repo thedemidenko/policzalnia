@@ -117,7 +117,7 @@ Najnowszy odczyt i wykres znajdziesz na stronie [inflacja w Polsce](/wskazniki/i
 
 **Przykład.** Pensja w styczniu 2020 r.: 6000 zł, w październiku 2026 r. – 8000 zł. Podwyżka nominalnie: 33,3%. Ceny w tym czasie wzrosły o 51,2%, więc żeby kupić tyle samo, potrzeba by **9069 zł**. Realnie zarabiasz o **11,8% mniej** niż w 2020 r. – brakuje 1069 zł.
 
-Wzór: **zmiana realna = (pensja teraz ÷ pensja wtedy) ÷ (1 + inflacja) − 1**. Tak samo sprawdzisz realną zmianę emerytury, czynszu, ceny mieszkania czy wartości oszczędności.
+Wzór: **zmiana realna = (pensja teraz ÷ pensja wtedy) ÷ (1 + inflacja) − 1**. Tak samo sprawdzisz realną zmianę emerytury, czynszu, ceny mieszkania czy wartości oszczędności. Samą podwyżkę w procentach obliczysz w [kalkulatorze procentowym](/oszczedzanie/kalkulator-procentowy/).
 
 ## Ile pieniądze stracą w przyszłości?
 

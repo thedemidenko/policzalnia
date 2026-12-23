@@ -92,7 +92,7 @@ Słabe lub nieskuteczne argumenty:
 - **nowy kredyt**, droższe mieszkanie, samochód – raty nie mają pierwszeństwa przed alimentami,
 - **niechęć do drugiego rodzica** albo zarzuty, że „wydaje pieniądze na siebie” – bez dowodów, że potrzeby dziecka są mniejsze,
 - **ograniczone kontakty z dzieckiem** – to osobna sprawa, nie wpływa na wysokość alimentów,
-- **800 plus i inne świadczenia** na dziecko – nie zmniejszają alimentów (art. 135 § 3 KRO).
+- **[800 plus](/poradniki/800-plus/) i inne świadczenia** na dziecko – nie zmniejszają alimentów (art. 135 § 3 KRO).
 
 ## Czy nowe dziecko obniża alimenty na pierwsze?
 

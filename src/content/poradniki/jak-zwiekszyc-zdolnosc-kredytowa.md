@@ -136,7 +136,7 @@ Tak duży skok to skutek naszego prostego modelu. Banki łagodzą go własnymi z
 
 ## Które raty wybrać?
 
-**Równe.** Przy malejących decyduje wysoka pierwsza rata, więc zdolność spada z 556 do ok. 432 tys. zł. Odsetki możesz potem obniżyć nadpłatami – porównanie jest w poradniku [raty równe czy malejące](/poradniki/raty-rowne-czy-malejace/).
+**Równe.** Przy malejących decyduje wysoka pierwsza rata, więc zdolność spada z 556 do ok. 432 tys. zł. Odsetki możesz potem obniżyć [nadpłatami](/kredyty/nadplata-kredytu/) – porównanie jest w poradniku [raty równe czy malejące](/poradniki/raty-rowne-czy-malejace/).
 
 ## Jak wpływa rodzaj oprocentowania?
 

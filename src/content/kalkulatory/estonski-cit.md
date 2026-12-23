@@ -55,7 +55,7 @@ Wpisz:
 - **jaką część zysku wypłacasz** – reszta zostaje w spółce bez podatku,
 - **dodatkowe koszty spółki** w porównaniu z JDG – pełna księgowość, ZUS jedynego wspólnika sp. z o.o.
 
-Kalkulator pokaże ryczałt, PIT od dywidendy, kwotę na rękę i łączne obciążenie, a w tabeli porówna estoński CIT z klasycznym CIT oraz JDG na podatku liniowym i skali (z pełnym ZUS w 2027 r.). Wyniki JDG dla innych form i z kosztami policzysz w [kalkulatorze B2B](/firma/kalkulator-b2b/).
+Kalkulator pokaże ryczałt, PIT od [dywidendy](/firma/dywidenda/), kwotę na rękę i łączne obciążenie, a w tabeli porówna estoński CIT z klasycznym CIT oraz JDG na podatku liniowym i skali (z pełnym ZUS w 2027 r.). Wyniki JDG dla innych form i z kosztami policzysz w [kalkulatorze B2B](/firma/kalkulator-b2b/).
 
 ```liczby
 10% | ryczałt – mały podatnik i start

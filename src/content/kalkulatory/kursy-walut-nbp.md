@@ -95,6 +95,8 @@ Ustawa o PIT ma jedną zasadę dla wszystkich kwot w walutach – **kurs średni
 
 Tak samo przelicza się wynagrodzenie z pracy za granicą, dywidendy i odsetki od zagranicznych papierów. Kurs z dnia zapłaty czy przelewu nie ma znaczenia dla przychodu – może za to stworzyć różnicę kursową. Zagraniczne dochody w zeznaniu opisujemy w poradniku o [dochodach z zagranicy](/poradniki/dochody-z-zagranicy/).
 
+Podatek pobrany przez zagranicznego pracodawcę odzyskuje się osobno, w tamtejszym urzędzie. Na czym to polega, pokazujemy na przykładzie [zwrotu podatku z Holandii](/poradniki/zwrot-podatku-z-holandii/).
+
 ## Kiedy powstają różnice kursowe i jak je policzyć?
 
 Różnica kursowa powstaje, gdy faktura w walucie zostanie zapłacona po innym kursie niż ten, po którym zaksięgowano przychód lub koszt (art. 24c ustawy o PIT). Dotyczy firm i działów specjalnych produkcji rolnej, także na ryczałcie.

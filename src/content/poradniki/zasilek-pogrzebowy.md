@@ -119,7 +119,7 @@ Zasiłek celowy przyznaje się **niezależnie od dochodu**, ale trzeba go zwróc
 ## Co jeszcze przysługuje rodzinie po śmierci bliskiej osoby?
 
 - **Odprawa pośmiertna od pracodawcy** – gdy zmarły pracował na etacie: 1, 3 albo 6 pensji zależnie od stażu, zwolniona z podatku. Policzysz ją w [kalkulatorze odprawy](/praca/odprawa/).
-- **Renta rodzinna** – dla małżonka, dzieci i innych członków rodziny; jak ją dostać i ile wynosi, wyjaśniamy w poradniku [renta rodzinna 2027](/poradniki/renta-rodzinna/).
+- **[Renta rodzinna](/praca/kalkulator-renty-rodzinnej/)** – dla małżonka, dzieci i innych członków rodziny; jak ją dostać i ile wynosi, wyjaśniamy w poradniku [renta rodzinna 2027](/poradniki/renta-rodzinna/).
 - **Renta wdowia** – wdowa lub wdowiec z własną emeryturą może łączyć ją z częścią renty rodzinnej; sprawdzisz to w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).
 
 Zasiłek pogrzebowy i odprawa pośmiertna są **zwolnione z podatku** (art. 21 ust. 1 pkt 7 ustawy o PIT) – nie wykazuje się ich w zeznaniu.

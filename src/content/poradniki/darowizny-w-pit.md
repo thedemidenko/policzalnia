@@ -171,7 +171,7 @@ Dokumenty określa art. 26 ust. 7 ustawy o PIT:
 
 Darowizny przez **pracodawcę** (potrącane z pensji) wymagają upoważnienia do potrąceń, zaświadczenia od pracodawcy i potwierdzeń przelewów. Przy wpłacie przez **bramkę płatniczą** Ministerstwo Finansów wskazuje potwierdzenie od operatora płatności oraz dokument od organizacji potwierdzający wpłatę.
 
-Dokumenty trzeba przechowywać do końca okresu przedawnienia – zwykle 5 lat od końca roku, w którym minął termin złożenia zeznania. Do zeznania się ich nie dołącza.
+Dokumenty trzeba przechowywać do końca okresu przedawnienia – zwykle 5 lat od końca roku, w którym minął [termin złożenia zeznania](/terminarz/pit/). Do zeznania się ich nie dołącza.
 
 ![Kobieta z kartą i telefonem robi przelew – dowód wpłaty darowizny](../../assets/poradniki/darowizny-w-pit/przelew.jpg)
 

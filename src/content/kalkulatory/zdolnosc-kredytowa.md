@@ -97,7 +97,7 @@ Przy wyższych kwotach parze potrzeba więcej niż singlowi, bo do limitu 50% ka
 4. **Sprawdza limit raty (DStI)** – Rekomendacja S zaleca szczególną ostrożność, gdy wszystkie raty przekraczają **40% dochodu** u osób zarabiających do przeciętnego wynagrodzenia w regionie i **50%** u pozostałych.
 5. **Liczy ratę przy wyższym oprocentowaniu** – z buforem na wzrost stóp.
 
-Do tego dochodzą ocena w BIK, forma i staż zatrudnienia oraz wiek – kredyt powinien zostać spłacony w rozsądnym wieku. Okres spłaty Rekomendacja S zaleca do 25 lat, a maksymalny to 35 lat.
+Do tego dochodzą [ocena w BIK](/poradniki/raport-bik/), forma i staż zatrudnienia oraz wiek – kredyt powinien zostać spłacony w rozsądnym wieku. Okres spłaty Rekomendacja S zaleca do 25 lat, a maksymalny to 35 lat.
 
 ## Dlaczego bank liczy ratę przy wyższym oprocentowaniu?
 

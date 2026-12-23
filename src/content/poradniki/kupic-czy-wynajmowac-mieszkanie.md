@@ -233,7 +233,7 @@ Kto kupuje mieszkanie z myślą o wynajmie na doby, musi doliczyć prowizje plat
 - rata mieści się w budżecie także przy wyższych stopach,
 - cenisz stabilność i swobodę remontu.
 
-Ile gotówki przygotować, opisuje poradnik [wkład własny](/poradniki/wklad-wlasny/).
+Ile gotówki przygotować, opisuje poradnik [wkład własny](/poradniki/wklad-wlasny/). Przed podpisaniem umowy przedwstępnej sprawdź też, czy wpłacasz [zadatek czy zaliczkę](/poradniki/zadatek-a-zaliczka/) – od tego zależy, czy odzyskasz pieniądze, gdy zakup się nie uda.
 
 ## Czy warto kupić małe mieszkanie na początek?
 
