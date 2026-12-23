@@ -4317,6 +4317,46 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
     };
   },
   // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
+  // darowizna mieszkania – pełny koszt zależnie od obdarowanego i PIT przy sprzedaży
+  'darowizna-mieszkania': async () => {
+    const { kosztDarowizny, pitPrzySprzedazy } = await import('./darowizna-mieszkania');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const rok = Math.max(2027, new Date().getFullYear());
+      el.innerHTML = `<h3>Ile będzie kosztować darowizna mieszkania?</h3>
+        <label>Wartość rynkowa mieszkania<input type="number" min="0" step="10000" value="500000" data-i="w"></label>
+        <label>Kto dostaje mieszkanie<select data-s="kto">
+          <option value="najblizsi">dziecko, wnuk, rodzic, rodzeństwo, małżonek</option><option value="para">dziecko z małżonkiem po połowie</option>
+          <option value="ziec">zięć, synowa, teściowie</option><option value="dalsza">siostrzeniec, bratanek, ciotka (II grupa)</option><option value="obcy">partner bez ślubu, osoba obca</option>
+        </select></label>
+        <label>Kto daruje<select data-s="n"><option value="1">jedna osoba</option><option value="2">dwoje współwłaścicieli, np. oboje rodzice</option></select></label>
+        <label data-p="ulga">Obdarowani spełniają warunki ulgi do 110 m²<select data-s="ulga"><option value="nie">nie lub nie wiem</option><option value="tak">tak</option></select></label>
+        <label data-p="m2">Powierzchnia użytkowa (m²)<input type="number" min="1" max="1000" step="1" value="60" data-i="m2"></label>
+        <label>Kredyt przejmowany przez obdarowanego<input type="number" min="0" step="10000" value="0" data-i="d"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const p = (k: string) => el.querySelector<HTMLElement>(`[data-p="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        const kto = s('kto') as 'najblizsi' | 'para' | 'ziec' | 'dalsza' | 'obcy';
+        const grupaI = kto !== 'dalsza' && kto !== 'obcy', ulga = grupaI && s('ulga') === 'tak';
+        p('ulga').style.display = grupaI ? '' : 'none';
+        p('m2').style.display = ulga && kto !== 'najblizsi' ? '' : 'none';
+        const w = v('w'), r = kosztDarowizny({ wartosc: w, kto, darczyncy: +s('n'), ulga, powierzchnia: v('m2'), dlug: v('d') });
+        const wiersze: [string, string][] = [[`Notariusz z VAT${r.polowaTaksy ? ' (połowa taksy)' : ''}`, zc(r.notariusz)], ['Wpis do księgi wieczystej', zc(r.sad)], ['Podatek od darowizny', kto === 'najblizsi' ? '0 zł – zwolnienie' : zc(r.podatek)]];
+        if (r.pcc) wiersze.push(['PCC 2% od przejętego kredytu', zc(r.pcc)]);
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Razem najwyżej ${zc(r.razem)}`;
+        const pit = pitPrzySprzedazy(w, rok, rok + 2, r.podatek);
+        o('opis').textContent = `Maksymalna taksa, 3 wypisy i wniosek do księgi wieczystej. Sprzedaż za tę samą kwotę przed 1 stycznia ${pit.rokBezPodatku} r. (darowizna w ${rok} r.) to do ${zc(pit.podatek)} PIT, jeśli nie skorzystasz z ulgi mieszkaniowej.${ulga ? ' Ulga do 110 m² wymaga mieszkania w lokalu z meldunkiem i niesprzedawania go przez 5 lat.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // i zachowek dla pozostałych dzieci (src/lib/dozywocie.ts)
   'dozywocie': async () => {
     const { porownaj } = await import('./dozywocie');

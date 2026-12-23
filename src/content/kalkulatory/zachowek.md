@@ -28,6 +28,7 @@ powiazane:
   - oplata-sadowa
   - kalkulator-odsetek
 poradniki:
+  - darowizna-mieszkania
   - dozywocie-czy-darowizna
   - darowizna-od-rodzicow
   - renta-rodzinna
@@ -104,7 +105,7 @@ Do podstawy zachowku **dolicza się darowizny** zmarłego i zapisy windykacyjne 
 - darowizn sprzed **ponad 10 lat** na rzecz osób, które nie są spadkobiercami ani uprawnionymi do zachowku,
 - przy zachowku dziecka – darowizn z czasu, gdy zmarły nie miał dzieci; przy zachowku małżonka – darowizn sprzed ślubu.
 
-Wartość darowizny liczy się według **stanu z chwili darowizny i cen z chwili ustalania zachowku** (art. 995). Darowizna otrzymana przez samego uprawnionego **zmniejsza jego zachowek** (art. 996). Przykład: spadek 600 000 zł, małżonek i dwoje dzieci, a jedno dziecko dostało wcześniej mieszkanie warte 120 000 zł. Podstawa to 720 000 zł, zachowek – po 120 000 zł. Dziecko z mieszkaniem ma już zachowek pokryty; drugie, pominięte w testamencie, może żądać 120 000 zł.
+Wartość darowizny liczy się według **stanu z chwili darowizny i cen z chwili ustalania zachowku** (art. 995). Darowizna otrzymana przez samego uprawnionego **zmniejsza jego zachowek** (art. 996). Przykład: spadek 600 000 zł, małżonek i dwoje dzieci, a jedno dziecko dostało wcześniej mieszkanie warte 120 000 zł. Podstawa to 720 000 zł, zachowek – po 120 000 zł. Dziecko z mieszkaniem ma już zachowek pokryty; drugie, pominięte w testamencie, może żądać 120 000 zł. Jak przepisać mieszkanie i co ustalić z rodzeństwem, wyjaśnia poradnik o [darowiźnie mieszkania](/poradniki/darowizna-mieszkania/).
 
 ## Od kogo i do kiedy żądać zachowku?
 

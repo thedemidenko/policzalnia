@@ -28,6 +28,7 @@ powiazane:
   - odsetki-podatkowe
   - wspolne-rozliczenie
 poradniki:
+  - darowizna-mieszkania
   - darowizna-od-rodzicow
   - dozywocie-czy-darowizna
   - sprzedaz-mieszkania-przed-5-latami
@@ -89,6 +90,8 @@ Przykładowe kwoty podatku:
 | 100 000 zł | 3855 zł | 7927 zł | 17 620 zł |
 | 300 000 zł | 17 855 zł | 31 927 zł | 57 620 zł |
 | 500 000 zł | 31 855 zł | 55 927 zł | 97 620 zł |
+
+Mieszkanie dla zięcia, synowej lub teściów może być wolne od podatku dzięki uldze do 110 m² - warunki i cały koszt aktu są w poradniku [darowizna mieszkania](/poradniki/darowizna-mieszkania/).
 
 Wygrana w grze lub konkursie nie jest darowizną – od niej pobiera się 10% podatku dochodowego, co policzysz w [kalkulatorze podatku od wygranej](/oszczedzanie/podatek-od-wygranej/). Darowiznę z wygranych pieniędzy rozlicza się już według zasad z tej strony.
 

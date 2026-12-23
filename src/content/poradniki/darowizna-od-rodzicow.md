@@ -12,7 +12,7 @@ w_skrocie:
   - "<b>Zięć i synowa</b> są w I grupie – płacą podatek od nadwyżki ponad 36 120 zł. Darowizna dla samego dziecka trafia do jego majątku osobistego i jest w całości zwolniona."
   - "Mieszkanie od rodziców wymaga aktu notarialnego – wtedy SD-Z2 nie jest potrzebne. Sprzedaż przed upływem 5 lat (licząc od końca roku darowizny) oznacza 19% podatku praktycznie od całej ceny."
 kalkulatory: [taksa-notarialna, podatek-od-spadku-i-darowizny, podatek-od-sprzedazy-mieszkania, kredyt-hipoteczny]
-czytaj_tez: [sprzedaz-mieszkania-przed-5-latami, ryczalt-od-najmu, nadplacac-kredyt-czy-inwestowac]
+czytaj_tez: [darowizna-mieszkania, sprzedaz-mieszkania-przed-5-latami, nadplacac-kredyt-czy-inwestowac]
 okladka: ../../assets/poradniki/darowizna-od-rodzicow/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -149,7 +149,7 @@ Ma to znaczenie, gdy rodzice dają pieniądze **parze**. Jeśli darowizna jest d
 
 ## Jak przekazać mieszkanie dziecku?
 
-Darowizna mieszkania lub domu wymaga **aktu notarialnego** (art. 158 Kodeksu cywilnego). Zgłoszenie SD-Z2 nie jest wtedy potrzebne, a dziecko nie płaci podatku od darowizny – bez względu na wartość mieszkania.
+[Darowizna mieszkania](/poradniki/darowizna-mieszkania/) lub domu wymaga **aktu notarialnego** (art. 158 Kodeksu cywilnego). Zgłoszenie SD-Z2 nie jest wtedy potrzebne, a dziecko nie płaci podatku od darowizny – bez względu na wartość mieszkania.
 
 ![Para z kluczami do mieszkania otrzymanego w darowiźnie](../../assets/poradniki/darowizna-od-rodzicow/mieszkanie.jpg)
 
