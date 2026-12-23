@@ -44,6 +44,7 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
     { t: 'Okres wypowiedzenia', h: '/praca/okres-wypowiedzenia/' },
     { t: 'Urlop czy ekwiwalent', h: '/poradniki/urlop-czy-ekwiwalent/', typ: 'poradnik' },
     { t: 'Wzór wypowiedzenia', h: '/wzory/wypowiedzenie-umowy-o-prace/', typ: 'wzor' },
+    { t: 'Świadectwo pracy', h: '/poradniki/swiadectwo-pracy/', typ: 'poradnik' },
   ] },
   { tytul: 'Rozliczam PIT', opis: 'Zwrot, ulgi, wspólne rozliczenie – do 30 kwietnia.', ikona: 'dokument', sekcja: 'praca', linki: [
     { t: 'Kalkulator zwrotu podatku', h: '/praca/kalkulator-zwrotu-podatku/' },

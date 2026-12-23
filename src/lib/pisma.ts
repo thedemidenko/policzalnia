@@ -6,6 +6,7 @@ import { zwrotLiniowy } from './zwrot-prowizji';
 import { r2, zl } from './format';
 import { dodajDni } from './kalendarz';
 import { pracaNaRodzicielskim, sprawdzWniosek } from './urlop-rodzicielski';
+import { terminSprostowania, terminWysylki } from './swiadectwo-pracy';
 
 export type Dane = Record<string, string>;
 export interface Pole { k: string; e: string; typ?: 'text' | 'date' | 'number' | 'textarea' | 'select' | 'checkbox'; opcje?: [string, string][]; p?: string; wart?: string; gdy?: (d: Dane) => boolean; pomoc?: string }
@@ -357,7 +358,56 @@ const rodzicielski: Pismo = {
   },
 };
 
+const swiadectwo: Pismo = {
+  slug: 'wniosek-o-sprostowanie-swiadectwa-pracy', nazwa: 'Wniosek w sprawie świadectwa pracy', plik: 'wniosek-swiadectwo-pracy',
+  grupy: [
+    ['Rodzaj pisma', [
+      { k: 'cel', e: 'O co wnioskujesz?', typ: 'select', opcje: [['sprost', 'o sprostowanie błędu'], ['wydanie', 'o wydanie świadectwa, którego nie ma'], ['kopia', 'o kopię zgubionego świadectwa']] },
+    ]],
+    ['Ty i pracodawca', [...osoba(), { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy', p: 'ul. Długa 5, 30-002 Kraków' }]],
+    ['Daty', [
+      ...GDZIE,
+      { k: 'start', e: 'Początek zatrudnienia', typ: 'date' },
+      { k: 'koniec', e: 'Ostatni dzień umowy', typ: 'date' },
+      { k: 'otrz', e: 'Dzień otrzymania świadectwa', typ: 'date', gdy: (d) => d.cel === 'sprost' },
+    ]],
+    ['Co poprawić?', [
+      { k: 'jest', e: 'Błędny zapis', typ: 'textarea', p: 'ust. 6 pkt 2: urlop wypoczynkowy 20 dni', gdy: (d) => d.cel === 'sprost' },
+      { k: 'ma', e: 'Jak powinno być?', typ: 'textarea', p: 'urlop wypoczynkowy 12 dni', gdy: (d) => d.cel === 'sprost' },
+      { k: 'dowod', e: 'Dowód (jeśli masz)', p: 'wnioski urlopowe z 2026 r.', gdy: (d) => d.cel === 'sprost' },
+    ]],
+  ],
+  tresc: (d) => {
+    const cel = d.cel || 'sprost', okres = `od ${dataSlownie(d.start)} do ${dataSlownie(d.koniec)}`;
+    const tytul = { sprost: 'Wniosek o sprostowanie świadectwa pracy', wydanie: 'Wezwanie do wydania świadectwa pracy', kopia: 'Wniosek o wydanie kopii świadectwa pracy' }[cel]!;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}`, s: 'tekst' }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: tytul, s: 'tytul' }];
+    if (cel === 'sprost') {
+      l.push({ t: `Na podstawie art. 97 § 2¹ Kodeksu pracy wnoszę o sprostowanie świadectwa pracy, które dotyczy zatrudnienia ${okres} i które otrzymałem(-am) dnia ${dataSlownie(d.otrz)}` });
+      l.push({ t: `W świadectwie wpisano: ${bez(v(d, 'jest'))}.` }, { t: `Prawidłowa treść: ${bez(v(d, 'ma'))}.` });
+      if ((d.dowod ?? '').trim()) l.push({ t: `Potwierdza to: ${bez(d.dowod)}.` });
+      l.push({ t: 'Proszę o wydanie nowego świadectwa pracy albo pisemną odpowiedź w ciągu 7 dni od otrzymania tego wniosku (§ 7 ust. 1 rozporządzenia w sprawie świadectwa pracy).' });
+    } else if (cel === 'wydanie') {
+      l.push({ t: `Byłem(-am) zatrudniony(-a) ${okres}` }, { t: 'Świadectwa pracy do dziś nie otrzymałem(-am), mimo że art. 97 § 1 Kodeksu pracy nakazuje je wydać w dniu ustania stosunku pracy.' });
+      l.push({ t: 'Wzywam do niezwłocznego wydania świadectwa pracy lub wysłania go na mój adres.' });
+      l.push({ t: 'Za szkodę spowodowaną brakiem świadectwa przysługuje mi odszkodowanie (art. 99 Kodeksu pracy), a niewydanie go w terminie jest wykroczeniem (art. 282 § 1 pkt 3 Kodeksu pracy).' });
+    } else {
+      l.push({ t: `Byłem(-am) zatrudniony(-a) ${okres}` }, { t: 'Na podstawie art. 94¹² Kodeksu pracy proszę o wydanie kopii świadectwa pracy znajdującej się w mojej dokumentacji pracowniczej, z potwierdzeniem zgodności z dokumentacją.' });
+      l.push({ t: 'Proszę o wysłanie kopii na mój adres.' });
+    }
+    l.push(podpis('podpis'));
+    l.push({ t: `Potwierdzam otrzymanie pisma.\n\n${KROPKI}\ndata i podpis pracodawcy` });
+    return l;
+  },
+  uwagi: (d) => {
+    if (d.cel === 'wydanie') return jestData(d.koniec) ? [`Świadectwo należało się ${dataSlownie(d.koniec)} Jeśli wręczenie było obiektywnie niemożliwe, pracodawca miał czas na wysyłkę do ${dataSlownie(terminWysylki(d.koniec))}`] : [];
+    if (d.cel === 'kopia') return ['Firma już nie istnieje? Skieruj wniosek do archiwum lub przechowawcy, który przejął jej akta.'];
+    if (!jestData(d.otrz)) return [];
+    const t = terminSprostowania(d.otrz);
+    return [jestData(d.data) && d.data > t ? `Termin na wniosek minął ${dataSlownie(t)} Pracodawca może nadal poprawić błąd z własnej woli, więc wniosek warto wysłać.` : `Wniosek złóż najpóźniej ${dataSlownie(t)}`];
+  },
+};
+
 /** Przywraca kropkę w „2026 r” uciętą przez bez() w środku zdania i skleja rok z „r.” twardą spacją. */
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

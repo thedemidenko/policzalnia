@@ -103,7 +103,7 @@ Ekwiwalent należy się, gdy **umowa o pracę się kończy**, a pracownik nie wy
 
 Ekwiwalentu **nie ma**, gdy od razu podpisujesz kolejną umowę z tym samym pracodawcą i uzgodnicie, że wykorzystasz urlop w jej trakcie. Pracodawca może też wysłać cię na urlop w okresie wypowiedzenia – wtedy ekwiwalent przysługuje tylko za dni, których nie udało się wykorzystać.
 
-Liczbę dni wykorzystanego urlopu pracodawca wpisuje do **świadectwa pracy**. Nowy pracodawca liczy na tej podstawie twój urlop w roku zmiany pracy.
+Liczbę dni wykorzystanego urlopu pracodawca wpisuje do [świadectwa pracy](/poradniki/swiadectwo-pracy/), razem z dniami wypłaconymi jako ekwiwalent. Nowy pracodawca liczy na tej podstawie twój urlop w roku zmiany pracy.
 
 Czy lepiej wykorzystać urlop w okresie wypowiedzenia, czy wziąć ekwiwalent – i kiedy pracodawca może wysłać cię na urlop bez twojej zgody – wyjaśniamy w poradniku [Urlop czy ekwiwalent przy odejściu z pracy](/poradniki/urlop-czy-ekwiwalent/).
 

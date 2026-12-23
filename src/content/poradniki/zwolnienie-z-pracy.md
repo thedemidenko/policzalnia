@@ -113,7 +113,7 @@ Od odprawy pobiera się podatek, ale nie składki ZUS. Kwotę dla siebie policzy
 
 W świadectwie są m.in. okres zatrudnienia, wymiar etatu, tryb i podstawa prawna rozwiązania umowy, wykorzystany urlop i okresy nieskładkowe. Na żądanie pracownika pracodawca dopisuje też wysokość i składniki wynagrodzenia.
 
-**Błąd w świadectwie?** W ciągu **14 dni** od otrzymania można złożyć wniosek o sprostowanie. Jeśli pracodawca odmówi – w ciągu kolejnych 14 dni można wystąpić do sądu pracy (art. 97 § 2¹). To ważne zwłaszcza przy trybie rozwiązania umowy – od niego zależy prawo do zasiłku dla bezrobotnych.
+**Błąd w świadectwie?** W ciągu **14 dni** od otrzymania można złożyć wniosek o sprostowanie. Jeśli pracodawca odmówi – w ciągu kolejnych 14 dni można wystąpić do sądu pracy (art. 97 § 2¹). To ważne zwłaszcza przy trybie rozwiązania umowy – od niego zależy prawo do zasiłku dla bezrobotnych. Co sprawdzić w dokumencie i co zrobić, gdy firma go nie wydaje, wyjaśnia poradnik o [świadectwie pracy](/poradniki/swiadectwo-pracy/).
 
 ![Przełożona przekazuje pracownicy dokumenty przy zakończeniu pracy](../../assets/poradniki/zwolnienie-z-pracy/swiadectwo.jpg)
 

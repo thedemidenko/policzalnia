@@ -1425,7 +1425,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
     };
   },
   // koniec umowy o pracę: okres wypowiedzenia (art. 36 KP), odprawa (art. 8 ustawy o zwolnieniach grupowych),
-  // zasiłek dla bezrobotnych (ustawa o rynku pracy – kwoty od 1.06.2026, 90 dni karencji przy własnym wypowiedzeniu/porozumieniu)
+  // zasiłek dla bezrobotnych (ustawa o rynku pracy – kwoty od 1.06.2026, po własnym wypowiedzeniu brak – art. 219, po porozumieniu 90 dni – art. 220)
   'koniec-umowy': async () => {
     const { placaMinimalna } = await import('./ppk');
     return (el) => {
@@ -1435,7 +1435,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
         <label>Staż u tego pracodawcy <output data-o="u"></output><input type="range" min="1" max="180" step="1" value="${el.dataset.staz ?? 30}" data-i="u"></label>
         <label>Pensja brutto <output data-o="p"></output><input type="range" min="4800" max="20000" step="100" value="${el.dataset.pensja ?? 7000}" data-i="p"></label>
         <label>Firma zatrudnia co najmniej 20 osób<select data-i="f"><option value="1">tak</option><option value="0">nie</option></select></label>
-        <label>Twój staż pracy łącznie<select data-i="z"><option value="0.8">poniżej 5 lat</option><option value="1" selected>5–20 lat</option><option value="1.2">ponad 20 lat</option></select></label>
+        <label>Twój staż pracy łącznie<select data-i="z"><option value="1" selected>poniżej 20 lat</option><option value="1.2">co najmniej 20 lat</option></select></label>
         <div class="wz-slupki" data-o="lista"></div>
         <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
       const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
@@ -1449,13 +1449,13 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
         const pm = placaMinimalna(new Date().getFullYear());
         const odprawa = zFirmy && duza ? Math.min(p * (m < 24 ? 1 : m <= 96 ? 2 : 3), 15 * pm) : 0;
         const zas1 = Math.round(1783.9 * z * 100) / 100, zas2 = Math.round(1400.9 * z * 100) / 100;
-        const karencja = s === 'pracownik' || s === 'porozumienie';
+        const karencja = s === 'porozumienie';
         const wiersze: [string, string, number][] = [
           ['Okres wypowiedzenia', s === 'wygasa' ? 'brak – koniec w terminie' : s.startsWith('porozumienie') ? 'brak – data z porozumienia' : wyp, 0],
           ['Odprawa', odprawa ? zl(odprawa) : '0 zł', 2],
-          ['Zasiłek dla bezrobotnych', karencja ? 'po 90 dniach od rejestracji' : 'od 8. dnia po rejestracji', 1],
-          ['Zasiłek – pierwsze 90 dni', `${zas1.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł brutto/mies.`, 1],
-          ['Zasiłek – później', `${zas2.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł brutto/mies.`, 1],
+          ['Zasiłek dla bezrobotnych', s === 'pracownik' ? 'nie przysługuje' : karencja ? 'po 90 dniach od rejestracji' : 'od dnia rejestracji', 1],
+          ...(s === 'pracownik' ? [] : [['Zasiłek – pierwsze 90 dni', `${zas1.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł brutto/mies.`, 1],
+          ['Zasiłek – później', `${zas2.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł brutto/mies.`, 1]] as [string, string, number][]),
         ];
         o('lista').innerHTML = wiersze.map(([n, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${v}</b></div>`).join('');
         o('werdykt').textContent = odprawa ? `Odprawa: ${zl(odprawa)}` : zFirmy && !duza ? 'Bez odprawy – firma poniżej 20 osób' : 'Bez odprawy';
@@ -4317,6 +4317,36 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
     };
   },
   // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
+  // świadectwo pracy – terminy wydania i sprostowania oraz górna granica odszkodowania (art. 97 i 99 KP)
+  'swiadectwo-pracy': async () => {
+    const { odszkodowanie, terminSprostowania, terminWysylki } = await import('./swiadectwo-pracy');
+    return (el) => {
+      el.innerHTML = `<h3>Do kiedy świadectwo, sprostowanie i ile odszkodowania?</h3>
+        <label>Ostatni dzień umowy<input type="date" value="2026-12-31" data-i="k"></label>
+        <label>Dzień otrzymania świadectwa<input type="date" value="2027-01-04" data-i="o"></label>
+        <label>Pensja brutto<input type="number" min="0" step="100" value="7000" data-i="p"></label>
+        <label>Tygodnie bez pracy przez brak lub błąd świadectwa<input type="number" min="0" max="52" step="1" value="0" data-i="t"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const d = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const ok = (s: string) => /^20\d\d-\d\d-\d\d$/.test(s);
+      const licz = () => {
+        const k = i('k'), od = i('o');
+        if (!ok(k)) { o('lista').innerHTML = ''; o('werdykt').textContent = 'Podaj ostatni dzień umowy'; o('opis').textContent = ''; return; }
+        const wys = terminWysylki(k), zle = ok(od) && od < k;
+        const w: [string, string][] = [['Pracodawca wydaje świadectwo', d(k)], ['Wysyłka, gdy wręczyć się nie da', `do ${d(wys)}`]];
+        if (ok(od) && !zle) w.push(['Wniosek o sprostowanie', `do ${d(terminSprostowania(od))}`]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const t = Math.max(0, +i('t') || 0), r = odszkodowanie(+i('p') || 0, t, +k.slice(0, 4));
+        o('werdykt').textContent = zle ? 'Sprawdź daty: świadectwo jest wcześniejsze niż koniec umowy' : t ? `Odszkodowanie: do ${zl(r.kwota)} brutto` : ok(od) ? `Na wniosek o sprostowanie masz czas do ${d(terminSprostowania(od))}` : 'Świadectwa nadal nie ma? Wyślij wezwanie';
+        o('opis').textContent = t ? `Liczymy ${r.uznane} tyg. po ${r.zaDzien.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} zł za dzień roboczy, przy stałej pensji na pełny etat.${t > 6 ? ' Limit to 6 tygodni.' : ''} Musisz wykazać, że brak pracy wynikał ze świadectwa.` : 'Koniec terminu w sobotę, niedzielę lub święto przesuwa się na najbliższy dzień roboczy.';
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // ulga mieszkaniowa: co się liczy, ile brakuje do zera, termin i odsetki po terminie
   'ulga-wydatki': async () => {
     const { obliczUlge, odsetkiPoTerminie } = await import('./ulga-mieszkaniowa');

@@ -73,7 +73,7 @@ Te dni nie trafiają do planu urlopów (art. 163 § 1). Możesz je wziąć jedne
 
 Nie, i to najczęstsze nieporozumienie. Przy stażu krótszym niż 10 lat masz 20 dni urlopu, z czego 4 możesz wziąć na żądanie. Razem nadal 20, a nie 24. Wymiar swojego urlopu, także po zmianie pracy, sprawdzisz w [kalkulatorze urlopu](/praca/kalkulator-urlopu/).
 
-Konsekwencja: jeśli w październiku wykorzystasz już cały urlop, w grudniu nie weźmiesz urlopu na żądanie, nawet jeśli żadnego z 4 dni nie było jeszcze w użyciu. Limit dotyczy też **wszystkich pracodawców łącznie** (art. 167³). Kto w marcu zmienił pracę i u poprzedniego szefa wziął 2 dni na żądanie, u nowego ma już tylko 2. Dlatego w świadectwie pracy podaje się także liczbę dni urlopu wykorzystanych na żądanie.
+Konsekwencja: jeśli w październiku wykorzystasz już cały urlop, w grudniu nie weźmiesz urlopu na żądanie, nawet jeśli żadnego z 4 dni nie było jeszcze w użyciu. Limit dotyczy też **wszystkich pracodawców łącznie** (art. 167³). Kto w marcu zmienił pracę i u poprzedniego szefa wziął 2 dni na żądanie, u nowego ma już tylko 2. Dlatego w [świadectwie pracy](/poradniki/swiadectwo-pracy/) podaje się także liczbę dni urlopu wykorzystanych na żądanie.
 
 ## Czy urlop na żądanie jest płatny?
 

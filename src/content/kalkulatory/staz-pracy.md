@@ -34,6 +34,7 @@ powiazane:
   - ekwiwalent-za-urlop
   - umowy-na-czas-okreslony
 poradniki:
+  - swiadectwo-pracy
   - urlop-czy-ekwiwalent
   - wypowiedzenie-czy-porozumienie
 zrodla:
@@ -132,4 +133,4 @@ Gdy w trakcie roku przekroczysz próg 10 lat, a urlop w wymiarze 20 dni jest ju�
 3. Wyślij wniosek. Zaświadczenie o okresach zlecenia, działalności czy ulgi na start trafi na twój profil w eZUS.
 4. Przekaż zaświadczenie pracodawcy. Do każdego okresu sprawdź, czy daty zgadzają się z tym, co wpisano w kalkulatorze.
 
-Okresów zatrudnienia na etacie nie potwierdza ZUS – do tego służą **świadectwa pracy**.
+Okresów zatrudnienia na etacie nie potwierdza ZUS – do tego służą [świadectwa pracy](/poradniki/swiadectwo-pracy/). Brakujące można odzyskać z akt firmy albo z archiwum.

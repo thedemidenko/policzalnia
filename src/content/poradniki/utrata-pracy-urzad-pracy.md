@@ -49,7 +49,7 @@ Utrata pracy to nie tylko koniec pensji. Kończy się też ubezpieczenie zdrowot
 
 Kolejność w pierwszych dniach:
 
-1. **Odbierz dokumenty od pracodawcy** – świadectwo pracy (pracodawca wydaje je niezwłocznie, zwykle w ostatnim dniu pracy), ostatnią wypłatę, ekwiwalent za niewykorzystany urlop i ewentualną odprawę. Co należy się przy rozstaniu, opisujemy w poradniku o [zwolnieniu z pracy](/poradniki/zwolnienie-z-pracy/).
+1. **Odbierz dokumenty od pracodawcy** – [świadectwo pracy](/poradniki/swiadectwo-pracy/) (należy się w ostatnim dniu umowy; z rejestracją nie czekaj, nawet gdy firma się spóźnia), ostatnią wypłatę, ekwiwalent za niewykorzystany urlop i ewentualną odprawę. Co należy się przy rozstaniu, opisujemy w poradniku o [zwolnieniu z pracy](/poradniki/zwolnienie-z-pracy/).
 2. **Zarejestruj się w urzędzie pracy** – najlepiej następnego dnia po ostatnim dniu pracy. Zasiłek przysługuje od dnia rejestracji, nie od dnia utraty pracy (art. 218).
 3. **Sprawdź ubezpieczenie zdrowotne** – z pracy wygasa 30 dni po ustaniu zatrudnienia. Rejestracja jako bezrobotny daje ubezpieczenie od dnia rejestracji, także bez zasiłku, i możliwość zgłoszenia do ubezpieczenia członków rodziny.
 4. **Zaplanuj budżet** – zasiłek to ok. 1620 zł na rękę przez pierwsze 3 miesiące. Odprawa i ekwiwalent za urlop nie odbierają prawa do zasiłku, ale odszkodowanie za skrócony okres wypowiedzenia przesuwa jego początek o okres, za który je wypłacono (art. 220).
