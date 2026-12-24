@@ -156,6 +156,8 @@ Gdy nagle musisz zostać w domu, masz kilka możliwości. Każda ma inny limit i
 | urlop na żądanie | 4 dni z puli urlopu | 100% | bez powodu |
 | zwolnienie od pracy na dziecko do 14 lat | 2 dni albo 16 h | 100% | dowolna sprawa dziecka |
 | siła wyższa w sprawach rodzinnych | 2 dni albo 16 h | 50% | nagła choroba lub wypadek bliskiej osoby |
+| [urlop okolicznościowy](/poradniki/urlop-okolicznosciowy/) | 1 lub 2 dni na zdarzenie | 100% | ślub, narodziny dziecka, pogrzeb |
+| [urlop bezpłatny](/poradniki/urlop-bezplatny/) | bez limitu, za zgodą firmy | 0% | dowolny powód |
 | zwolnienie lekarskie (L4) | bez limitu dni | zwykle 80% | twoja choroba |
 
 Wolne na dziecko (art. 188 KP) i z powodu siły wyższej (art. 148¹) nie zabierają dni urlopu. Jeśli masz dziecko do 14 lat, a sprawa go dotyczy, zacznij od nich, a urlop na żądanie zostaw na później. O tym, kiedy L4 jest płatne w 100%, piszemy w poradniku [L4 80% czy 100%](/poradniki/l4-80-czy-100/). Gdy nie jesteś chory, a tylko musisz być w domu (kurier, fachowiec), sprawdź też [okazjonalną pracę zdalną](/poradniki/praca-zdalna/) – do 24 dni w roku bez brania urlopu.

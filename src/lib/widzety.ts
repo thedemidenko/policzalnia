@@ -4022,6 +4022,84 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Urlop bezpłatny: utracona pensja, urlop wypoczynkowy po powrocie, prawo do leczenia (src/lib/urlop-bezplatny.ts)
+  'urlop-bezplatny': async () => {
+    const { utraconaPensja, wypoczynkowyPoPowrocie, koniecPrawaDoLeczenia } = await import('./urlop-bezplatny');
+    return (el) => {
+      const f = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      el.innerHTML = `<h3>Ile kosztuje Twój urlop bezpłatny?</h3>
+        <label>Pensja brutto miesięcznie (zł)<input type="number" min="0" step="100" value="6000" data-i="br"></label>
+        <label>Pierwszy dzień urlopu<input type="date" value="2027-06-07" data-i="od"></label>
+        <label>Ostatni dzień urlopu<input type="date" value="2027-07-31" data-i="do"></label>
+        <label>Roczny urlop wypoczynkowy<select data-s="wy"><option value="26">26 dni</option><option value="20">20 dni</option></select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const od = i('od'), doD = i('do');
+        const zly = !/^20\d\d-\d\d-\d\d$/.test(od) || !/^20\d\d-\d\d-\d\d$/.test(doD) || doD < od || +doD.slice(0, 4) - +od.slice(0, 4) > 5;
+        if (zly) {
+          o('lista').innerHTML = '';
+          o('werdykt').textContent = 'Popraw daty urlopu';
+          o('opis').textContent = 'Ostatni dzień nie może być przed pierwszym, a urlop może trwać tu najwyżej 5 lat.';
+          return;
+        }
+        const wymiar = +el.querySelector<HTMLSelectElement>('[data-s="wy"]')!.value;
+        const p = utraconaPensja(Math.max(0, +i('br') || 0), od, doD);
+        const w = wypoczynkowyPoPowrocie(od, doD, wymiar);
+        const k = koniecPrawaDoLeczenia(od, doD);
+        const r: [string, string][] = [
+          ['Dni robocze bez pensji', String(p.dniRobocze)],
+          [`Urlop wypoczynkowy za ${w.rok} r.`, w.minus ? `${w.dni} zamiast ${wymiar} dni` : `${wymiar} dni, bez zmian`],
+          ['Leczenie na NFZ z tej pracy', k ? `do ${dt(k)}` : 'przez cały urlop'],
+        ];
+        o('lista').innerHTML = r.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Mniej pensji: ${f(p.kwota)} brutto`;
+        o('opis').textContent = 'Liczymy pełny etat od poniedziałku do piątku i stałą pensję miesięczną. ' + (w.minus ? 'Jeśli przed wyjazdem wykorzystasz cały roczny urlop, firma go nie obniży, gdy wrócisz w tym samym roku.' : 'Urlop bezpłatny krótszy niż miesiąc nie zmniejsza wypoczynkowego.');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Urlop okolicznościowy: ile dni i na co (§ 15 rozporządzenia – src/lib/urlop-okolicznosciowy.ts)
+  'urlop-okolicznosciowy': async () => {
+    const { dniOkolicznosciowe } = await import('./urlop-okolicznosciowy');
+    return (el) => {
+      const OSOBY: Record<string, [string, string][]> = {
+        slub: [['ja', 'mój własny'], ['dziecko', 'mojego dziecka'], ['rodzenstwo', 'siostry lub brata'], ['rodzic', 'rodzica'], ['wnuk', 'wnuczki lub wnuka'], ['wujek', 'kogoś innego']],
+        dziecko: [['ja', 'moje dziecko']],
+        pogrzeb: [['rodzic', 'mama lub tata'], ['malzonek', 'żona lub mąż'], ['dziecko', 'dziecko'], ['ojczym', 'macocha lub ojczym'], ['rodzenstwo', 'siostra lub brat'], ['tesciowie', 'teściowa lub teść'], ['dziadkowie', 'babcia lub dziadek'], ['dziadkowie-malzonka', 'babcia lub dziadek żony albo męża'], ['wnuk', 'wnuczka lub wnuk'], ['szwagier', 'szwagierka lub szwagier'], ['wujek', 'ciocia, wujek, kuzynostwo'], ['partner', 'partnerka lub partner bez ślubu']],
+      };
+      el.innerHTML = `<h3>Ile dni wolnego Ci przysługuje?</h3>
+        <label>Co się wydarzyło<select data-s="zd"><option value="pogrzeb">śmierć i pogrzeb</option><option value="slub">ślub</option><option value="dziecko">narodziny dziecka</option></select></label>
+        <label>Kogo dotyczy<select data-s="os"></select></label>
+        <label data-o="opl">Utrzymujesz tę osobę lub stale się nią opiekujesz<select data-s="op"><option value="nie">nie</option><option value="tak">tak</option></select></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!;
+      let bylo = '';
+      const licz = () => {
+        const zd = s('zd').value as 'slub' | 'dziecko' | 'pogrzeb';
+        if (zd !== bylo) {
+          s('os').innerHTML = OSOBY[zd].map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+          bylo = zd;
+        }
+        const os = s('os').value as never;
+        o('opl').style.display = zd === 'pogrzeb' && dniOkolicznosciowe(zd, os) === 0 ? '' : 'none';
+        const d = dniOkolicznosciowe(zd, os, s('op').value === 'tak');
+        o('werdykt').textContent = d === 2 ? '2 dni wolne, płatne 100%' : d === 1 ? '1 dzień wolny, płatny 100%' : 'Urlop okolicznościowy nie przysługuje';
+        o('opis').textContent = d
+          ? 'To dni robocze poza pulą urlopu wypoczynkowego. Dotyczy umowy o pracę, na każdą część etatu.'
+          : 'Zostaje urlop na żądanie (4 dni w roku), zwykły urlop albo bezpłatny. Sprawdź też regulamin pracy, bo firma może dać więcej niż przepisy.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');

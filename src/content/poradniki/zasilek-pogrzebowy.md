@@ -118,6 +118,7 @@ Zasiłek celowy przyznaje się **niezależnie od dochodu**, ale trzeba go zwróc
 
 ## Co jeszcze przysługuje rodzinie po śmierci bliskiej osoby?
 
+- **[Urlop okolicznościowy na pogrzeb](/poradniki/urlop-okolicznosciowy/)** – 2 dni wolnego po śmierci małżonka, dziecka lub rodzica, 1 dzień po śmierci rodzeństwa, dziadków lub teściów. Płatne 100%.
 - **Odprawa pośmiertna od pracodawcy** – gdy zmarły pracował na etacie: 1, 3 albo 6 pensji zależnie od stażu, zwolniona z podatku. Policzysz ją w [kalkulatorze odprawy](/praca/odprawa/).
 - **[Renta rodzinna](/praca/kalkulator-renty-rodzinnej/)** – dla małżonka, dzieci i innych członków rodziny; jak ją dostać i ile wynosi, wyjaśniamy w poradniku [renta rodzinna 2027](/poradniki/renta-rodzinna/).
 - **Renta wdowia** – wdowa lub wdowiec z własną emeryturą może łączyć ją z częścią renty rodzinnej; sprawdzisz to w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).

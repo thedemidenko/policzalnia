@@ -57,7 +57,7 @@ Urlop ojcowski to **2 tygodnie** (art. 182³ Kodeksu pracy) – niezależnie od 
 
 Urlop można wziąć **w całości albo w dwóch częściach**, z których żadna nie jest krótsza niż tydzień. Wniosek składa się **co najmniej 7 dni** przed rozpoczęciem urlopu – pracodawca musi go uwzględnić. Za czas urlopu ojcowskiego przysługuje **zasiłek macierzyński w wysokości 100%** podstawy (art. 31 ust. 1 ustawy zasiłkowej).
 
-Niezależnie od urlopu ojcowskiego tacie przysługują **2 dni urlopu okolicznościowego** z powodu urodzenia dziecka – płatne jak urlop wypoczynkowy.
+Niezależnie od urlopu ojcowskiego tacie przysługują **2 dni [urlopu okolicznościowego](/poradniki/urlop-okolicznosciowy/)** z powodu urodzenia dziecka – płatne jak urlop wypoczynkowy.
 
 ## Ile tygodni urlopu rodzicielskiego przysługuje tacie?
 
