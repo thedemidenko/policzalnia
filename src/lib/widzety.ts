@@ -4317,6 +4317,41 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
     };
   },
   // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
+  // emerytura rolnicza z KRUS: kwota z lat składek, dodatek w ZUS poniżej 25 lat i projekt z druku 3497
+  'emerytura-krus': async () => {
+    const { obliczKrus, projekt3497, zwiekszenieZus } = await import('./emerytura-krus');
+    const { nettoEmerytury, MINIMALNA } = await import('./emerytura');
+    return (el) => {
+      const zc = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const lat = (n: number) => { const c = Math.floor(n); return `${n.toLocaleString('pl-PL')} ${n % 1 ? 'roku' : c === 1 ? 'rok' : c % 10 >= 2 && c % 10 <= 4 && (c % 100 < 12 || c % 100 > 14) ? 'lata' : 'lat'}`; };
+      el.innerHTML = `<h3>Ile dostaniesz z KRUS?</h3>
+        <label>Lata z opłaconymi składkami rolniczymi<input type="number" min="0" max="55" step="1" value="25" data-i="s"></label>
+        <label>Praca w gospodarstwie przed 1983 r. bez składek (lata)<input type="number" min="0" max="20" step="1" value="0" data-i="b"></label>
+        <label>Emerytura z ZUS brutto (0, jeśli jej nie masz)<input type="number" min="0" step="100" value="0" data-i="z"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const v = (k: string, m: number) => Math.min(m, Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0));
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const s = v('s', 55), b = v('b', 20), z = v('z', 1e6), r = obliczKrus(s, b, z), w: [string, string][] = [];
+        w.push(['Staż do emerytury z KRUS', `${lat(r.staz)} z 25`]);
+        if (r.prawo) w.push(['Emerytura z KRUS brutto', zc(r.krus)]); else w.push(['Dodatek w ZUS za lata w KRUS', zc(zwiekszenieZus(s))]);
+        if (z) w.push(['Emerytura z ZUS brutto', zc(z)], ['Razem brutto', zc(r.razem)]);
+        const p = r.prawo ? 0 : projekt3497(s);
+        if (p) w.push(['Emerytura z KRUS według projektu', zc(p)]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (r.prawo) {
+          o('werdykt').textContent = z ? `Dwie emerytury: razem ${zc(r.razem)} brutto` : `${zc(r.krus)} brutto, ok. ${zl(Math.round(nettoEmerytury(r.krus)))} na rękę`;
+          o('opis').textContent = `${r.podwyzszona ? 'KRUS podnosi kwotę do najniższej emerytury. ' : ''}${r.rokDluzej ? `Kolejny rok składek podniesie emeryturę o ${zc(r.rokDluzej)} miesięcznie.` : 'Kolejny rok składek nie podniesie tej kwoty.'} Warunek: 60 lat (kobieta) lub 65 lat (mężczyzna) i rocznik 1949 lub młodszy.`;
+        } else {
+          o('werdykt').textContent = `Do emerytury z KRUS brakuje: ${lat(r.brakuje)}`;
+          o('opis').textContent = `${z && r.razem < MINIMALNA ? `Przy stażu 20 lat (kobieta) lub 25 lat (mężczyzna) ZUS podniesie sumę do ${zc(MINIMALNA)}. ` : ''}Zanim złożysz wniosek w ZUS, sprawdź, czy da się uzupełnić brakujące lata. Przyznana emerytura z ZUS kończy ubezpieczenie emerytalne w KRUS.${p ? ' Projekt to druk sejmowy nr 3497, jeszcze nieuchwalony.' : ''}`;
+        }
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // świadectwo pracy – terminy wydania i sprostowania oraz górna granica odszkodowania (art. 97 i 99 KP)
   'swiadectwo-pracy': async () => {
     const { odszkodowanie, terminSprostowania, terminWysylki } = await import('./swiadectwo-pracy');

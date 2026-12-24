@@ -102,7 +102,7 @@ Stała pensja 7000 zł brutto, przejście na emeryturę w wieku 65 lat, bez real
 | 30 lat | 2209 zł | 2010 zł |
 | 40 lat | 2945 zł | 2627 zł |
 
-Po 25 latach (mężczyzna) albo 20 latach (kobieta) ZUS podwyższa emeryturę do najniższej. Bez wymaganego stażu wypłaca tyle, ile wynika z kapitału – nawet kilkaset złotych.
+Po 25 latach (mężczyzna) albo 20 latach (kobieta) ZUS podwyższa emeryturę do najniższej. Bez wymaganego stażu wypłaca tyle, ile wynika z kapitału – nawet kilkaset złotych. Do stażu wliczają się też lata składek rolniczych, a od 25 takich lat przysługuje dodatkowo [emerytura z KRUS](/poradniki/emerytura-krus/).
 
 ## Dlaczego warto pracować dłużej?
 

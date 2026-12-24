@@ -70,6 +70,8 @@ Emerytury i renty waloryzuje się co roku 1 marca – mnoży się je przez wska�
 | 103,68% | szacunek po danych GUS z listopada 2026 r. | 2051,30 zł |
 | 103,96% | prognoza MRPiPS z projektu budżetu | 2056,84 zł |
 
+Tak samo rosną świadczenia rolnicze. Kwoty po waloryzacji dla 25, 30 i 40 lat składek podaje poradnik [emerytura z KRUS](/poradniki/emerytura-krus/).
+
 Przykładowe emerytury przy wskaźniku 103,48%:
 
 | Emerytura przed | Od 1 marca 2027 r. | Podwyżka brutto | Na rękę od marca |

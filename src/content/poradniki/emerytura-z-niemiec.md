@@ -189,7 +189,7 @@ Wniosek składa się w zeznaniu. Potrzebne są formularz główny, załącznik R
 
 ## Kiedy bank potrąca składkę zdrowotną od niemieckiej emerytury?
 
-Gdy masz **dwie emerytury: z Polski i z Niemiec**. Ubezpiecza Cię wtedy NFZ i od każdej z nich należy się 9%. Od polskiej potrąca ją ZUS, a od niemieckiej bank, do którego przychodzi przelew. Zanim bank zacznie, musi zapytać NFZ, czy pobierasz polskie świadczenie.
+Gdy masz **dwie emerytury: z Polski i z Niemiec**. Ubezpiecza Cię wtedy NFZ i od każdej z nich należy się 9%. Od polskiej potrąca ją ZUS (od [emerytury rolniczej](/poradniki/emerytura-krus/) KRUS), a od niemieckiej bank, do którego przychodzi przelew. Zanim bank zacznie, musi zapytać NFZ, czy pobierasz polskie świadczenie.
 
 Gdy masz **tylko emeryturę z Niemiec**, bank nie pobiera polskiej składki. Leczenie w Polsce zapewnia zwykle niemiecka kasa chorych: wydaje formularz **S1**, który rejestruje się w NFZ. Z emerytury mogą być wtedy potrącane składki niemieckie.
 

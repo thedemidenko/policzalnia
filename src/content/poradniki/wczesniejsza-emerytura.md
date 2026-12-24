@@ -144,6 +144,8 @@ W wielu poradnikach wciąż można przeczytać o „wcześniejszej emeryturze za
 
 Żeby mieć 25 lat stażu w 1999 r., mężczyzna musiał zacząć pracę najpóźniej w 1974 r. – czyli urodzić się zwykle w latach 50. Kobieta z 20 latami stażu w 1999 r. urodziła się przeważnie przed 1962 r. W 2027 r. takie osoby mają już powszechny wiek emerytalny, więc art. 184 niczego nie przyspiesza. Podobnie jest z emeryturą kolejową i wcześniejszą emeryturą z art. 46 – ich warunki trzeba było spełnić do końca 2008 r.
 
+Podobnie jest u rolników. Wcześniejsza emerytura rolnicza była tylko dla osób, które spełniły warunki do końca 2017 r. Dziś [emerytura z KRUS](/poradniki/emerytura-krus/) przysługuje dopiero od 60 lub 65 lat.
+
 ## Czy osoba z niepełnosprawnością może przejść na emeryturę wcześniej?
 
 Nie – samo orzeczenie o niepełnosprawności nie obniża wieku emerytalnego. Art. 24 ust. 1 ustawy emerytalnej wymienia zamkniętą listę wyjątków od 60/65 lat: emerytury górnicze, kolejowe, z art. 46 i 184 oraz nauczycielskie z Karty Nauczyciela. Dawna wcześniejsza emerytura dla osób całkowicie niezdolnych do pracy (od 55/60 lat przy stażu 20/25 lat) albo dla kobiet z 30-letnim i mężczyzn z 35-letnim stażem (art. 29) dotyczy tylko urodzonych przed 1949 r.
