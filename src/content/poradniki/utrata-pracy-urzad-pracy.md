@@ -95,7 +95,7 @@ Zasiłek przysługuje, jeśli w ciągu 18 miesięcy przed rejestracją co najmni
 
 Jeśli pracodawca proponuje porozumienie stron, a planujesz korzystać z zasiłku, porównaj skutki w poradniku [wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/). Przy 180 dniach zasiłku różnica to ok. 3800 zł na rękę.
 
-**Ile wynosi zasiłek?** Od 1 czerwca 2026 r. **1783,90 zł brutto** przez pierwsze 90 dni i **1400,90 zł** później – na rękę ok. 1623 zł i 1275 zł. Przy co najmniej 20 latach pracy – 120% tych kwot (art. 224). Zasiłek wypłaca się przez **180 dni**, a przez **365 dni** m.in. osobom z niepełnosprawnością, rodzinom z Kartą Dużej Rodziny, osobom po 50. roku życia z co najmniej 20 latami pracy i samotnym rodzicom (art. 225). Dokładne kwoty i sumę za cały okres pokaże [kalkulator zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/). Kwoty rosną co roku 1 czerwca.
+**Ile wynosi zasiłek?** Od 1 czerwca 2026 r. **1783,90 zł brutto** przez pierwsze 90 dni i **1400,90 zł** później – na rękę ok. 1623 zł i 1275 zł. Przy co najmniej 20 latach pracy – 120% tych kwot (art. 224). Zasiłek wypłaca się przez **180 dni**, a przez **365 dni** m.in. osobom z niepełnosprawnością, rodzinom z [Kartą Dużej Rodziny](/poradniki/karta-duzej-rodziny/), osobom po 50. roku życia z co najmniej 20 latami pracy i samotnym rodzicom (art. 225). Dokładne kwoty i sumę za cały okres pokaże [kalkulator zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/). Kwoty rosną co roku 1 czerwca.
 
 ## Co po zleceniu, działalności albo chorobie?
 

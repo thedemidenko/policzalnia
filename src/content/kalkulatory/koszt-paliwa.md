@@ -84,6 +84,8 @@ Przykład: trzy tankowania – 612 km i 41,3 l, 548 km i 38,9 l, 701 km i 45,2 l
 
 Komputer pokładowy często pokazuje spalanie niższe niż wynika z tankowań. Spalanie rośnie zimą, w mieście, przy dużej prędkości, z bagażnikiem dachowym i przy zbyt niskim ciśnieniu w oponach.
 
+Koszt litra obniżają też stałe rabaty. Rodzice co najmniej trojga dzieci, także dorosłych, dostają na wielu stacjach ok. 8 gr zniżki na litrze za okazaniem [Karty Dużej Rodziny](/poradniki/karta-duzej-rodziny/).
+
 ## Czy jazda na LPG się opłaca?
 
 Auto na gazie spala więcej litrów niż na benzynie – zwykle o 15–25%, bo litr LPG ma mniej energii. Mimo to gaz jest o połowę tańszy, więc kilometr kosztuje mniej:

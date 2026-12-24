@@ -56,6 +56,8 @@ draft: false
 
 To nie jest emerytura – nie zależy od składek ani stażu pracy. Świadczenie ma jednak podobne zasady wypłaty: waloryzację w marcu, 13. i 14. emeryturę, potrącenia na tych samych zasadach co z emerytury (art. 7 i 9 ustawy).
 
+Od emerytury i dochodu nie zależy za to [Karta Dużej Rodziny](/poradniki/karta-duzej-rodziny/). Rodzice co najmniej trojga dzieci mogą ją dostać także na emeryturze i mieć ją do końca życia.
+
 ## Komu przysługuje Mama 4 plus?
 
 Wszystkie warunki muszą być spełnione jednocześnie (art. 3 ustawy):

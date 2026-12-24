@@ -56,7 +56,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o świadczeniach: 800 plus, babciowe, becikowe, zasiłek rodzinny, fundusz alimentacyjny, świadczenie pielęgnacyjne, urlop ojcowski.',
     sekcja: 'praca',
     poradniki: [
-      '800-plus', 'kindergeld', 'aktywny-rodzic', 'becikowe', 'zasilek-rodzinny', 'urlop-rodzicielski', 'urlop-ojcowski', 'urlop-wychowawczy', 'fundusz-alimentacyjny', 'podwyzszenie-alimentow', 'obnizenie-alimentow', 'alimenty-na-pelnoletnie-dziecko', 'podzial-majatku-po-rozwodzie', 'rozwod-krok-po-kroku', 'intercyza', 'kosiniakowe', 'alimenty-w-pit',
+      '800-plus', 'karta-duzej-rodziny', 'kindergeld', 'aktywny-rodzic', 'becikowe', 'zasilek-rodzinny', 'urlop-rodzicielski', 'urlop-ojcowski', 'urlop-wychowawczy', 'fundusz-alimentacyjny', 'podwyzszenie-alimentow', 'obnizenie-alimentow', 'alimenty-na-pelnoletnie-dziecko', 'podzial-majatku-po-rozwodzie', 'rozwod-krok-po-kroku', 'intercyza', 'kosiniakowe', 'alimenty-w-pit',
       'swiadczenie-pielegnacyjne', 'zasilek-pielegnacyjny', 'swiadczenie-wspierajace-wniosek', 'dodatek-mieszkaniowy', 'zasilek-pogrzebowy',
     ],
   },

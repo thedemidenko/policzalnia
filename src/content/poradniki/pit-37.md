@@ -192,7 +192,7 @@ Limity dochodu i kwoty ulgi na kolejne dzieci zebraliśmy w poradniku [ulga na d
 
 **Część N – rachunek do zwrotu (poz. 162–165).** Rachunek musi należeć do Ciebie albo do małżonka przy wspólnym rozliczeniu. **Nie może to być rachunek firmowy.** Jeśli rachunek zgłoszony wcześniej jest aktualny, można go nie wpisywać. Nowy numer zastąpi poprzedni.
 
-**Części O–Q.** Karta Dużej Rodziny (poz. 166) i dane kontaktowe (poz. 167–168) są dobrowolne. Na końcu jest podpis. Przy wspólnym rozliczeniu podpis jednej osoby oznacza oświadczenie, że małżonek upoważnił ją do złożenia wniosku o łączne opodatkowanie.
+**Części O–Q.** [Karta Dużej Rodziny](/poradniki/karta-duzej-rodziny/) (poz. 166) i dane kontaktowe (poz. 167–168) są dobrowolne. Na końcu jest podpis. Przy wspólnym rozliczeniu podpis jednej osoby oznacza oświadczenie, że małżonek upoważnił ją do złożenia wniosku o łączne opodatkowanie.
 
 ## Jak sprawdzić PIT-37 w Twoim e-PIT?
 
