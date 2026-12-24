@@ -4317,6 +4317,35 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
     };
   },
   // Dożywocie czy darowizna ze służebnością: koszty notarialne, sądowe, PCC/podatek od darowizny
+  // Karta Dużej Rodziny: kto w rodzinie ją dostanie i ile można zaoszczędzić w rok
+  'karta-duzej-rodziny': async () => {
+    const { ktoDostanie, oszczednosci } = await import('./karta-duzej-rodziny');
+    return (el) => {
+      const pole = (n: string, k: string, val: number, max: number, step = 1) => `<label>${n}<input type="number" min="0" max="${max}" step="${step}" value="${val}" data-i="${k}"></label>`;
+      el.innerHTML = `<h3>Kto dostanie kartę i ile zaoszczędzicie?</h3>
+        ${pole('Dzieci do 18 lat', 'm', 2, 15)}
+        ${pole('Dzieci 18–24 lata w szkole lub na studiach oraz dorosłe z orzeczeniem (stopień umiarkowany lub znaczny)', 'u', 1, 15)}
+        ${pole('Pozostałe dorosłe dzieci', 'd', 0, 15)}
+        ${pole('Bilety kolejowe rodziców w roku, cena bez zniżek (zł)', 'k', 1000, 100000, 100)}
+        ${pole('Paliwo na miesiąc (litry)', 'p', 120, 5000, 10)}
+        ${pole('Zakupy na miesiąc w sklepie z rabatem 5% (zł)', 'z', 600, 20000, 50)}
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const r = ktoDostanie({ do18: Math.floor(v('m')), uczaceLubOrzeczenie: Math.floor(v('u')), pozostale: Math.floor(v('d')) }), s = oszczednosci(v('k'), v('p'), v('z'));
+        const w: [string, string][] = [['Karta dla rodziców', r.rodzice ? 'tak, na stałe' : 'nie'], ['Karta dla dzieci', r.dzieci ? `tak, liczba kart: ${r.dzieci}` : 'nie']];
+        if (r.rodzice) w.push(['Pociągi', `${zl(Math.round(s.kolej))} rocznie`], ['Paliwo', `${zl(Math.round(s.paliwo))} rocznie`], ['Zakupy', `${zl(Math.round(s.sklep))} rocznie`]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = r.rodzice ? `Oszczędność: ok. ${zl(Math.round(s.razem))} rocznie` : 'Karta nie przysługuje: potrzebne jest łącznie troje dzieci';
+        o('opis').textContent = !r.rodzice ? 'Liczą się także dzieci małżonka oraz dzieci w pieczy zastępczej.'
+          : `${r.dzieci ? '' : 'Dzieci nie dostaną karty, bo warunki spełnia mniej niż troje z nich. Karta przysługuje wam, rodzicom. '}Liczymy 37% na bilety, 8 gr na litrze i 5% w sklepie. Warunek: sąd nie pozbawił rodzica władzy rodzicielskiej.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // emerytura rolnicza z KRUS: kwota z lat składek, dodatek w ZUS poniżej 25 lat i projekt z druku 3497
   'emerytura-krus': async () => {
     const { obliczKrus, projekt3497, zwiekszenieZus } = await import('./emerytura-krus');

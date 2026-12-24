@@ -143,6 +143,7 @@ Dokumenty na wezwanie urzędu: akty urodzenia dzieci, postanowienie sądu o opie
 
 - **Ulga na dzieci** – tak, w całości. Za 2026 r. przy czworgu dzieciach to 6924,12 zł; przy zerowym podatku urząd zwraca ją do wysokości składek społecznych i zdrowotnej zapłaconych od przychodów objętych ulgą (art. 27f ust. 9). Zasady opisujemy w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/).
 - **800 plus** – ulga go nie zmienia; [800 plus](/poradniki/800-plus/) nie zależy od dochodu rodziców.
+- **Karta Dużej Rodziny** – to osobne zniżki, na które ulga nie wpływa. Rodzice zachowują ją także wtedy, gdy dzieci dorosną; zob. [komu przysługuje karta](/poradniki/karta-duzej-rodziny/).
 - **Wspólne rozliczenie z małżonkiem** – możliwe, a przy dochodzie ponad limit może jeszcze obniżyć podatek; szczegóły w poradniku [wspólne rozliczenie](/poradniki/wspolne-rozliczenie-z-malzonkiem/).
 - **IKZE, darowizny, ulga termomodernizacyjna** – odlicza się je od opodatkowanej części dochodu, więc przy zerowym podatku nic nie dają.
 

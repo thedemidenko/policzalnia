@@ -63,7 +63,7 @@ Zeznanie złożysz od 15 lutego – jak to zrobić krok po kroku w Twoim e-PIT, 
 | korekta przez internet, do 30 kwietnia | 45 dni od korekty |
 | korekta po 30 kwietnia | 2 miesiące od korekty |
 
-Zeznanie złożone przed 15 lutego 2027 r. uznaje się za złożone 15 lutego. Najwcześniejszy ustawowy termin zwrotu przy rozliczeniu przez internet to więc **1 kwietnia 2027 r.** W praktyce urzędy często zwracają pieniądze szybciej – nawet w kilka dni.
+Zeznanie złożone przed 15 lutego 2027 r. uznaje się za złożone 15 lutego. Najwcześniejszy ustawowy termin zwrotu przy rozliczeniu przez internet to więc **1 kwietnia 2027 r.** W praktyce urzędy często zwracają pieniądze szybciej – nawet w kilka dni. Zaznaczenie w zeznaniu [Karty Dużej Rodziny](/poradniki/karta-duzej-rodziny/) może skrócić czekanie do 30 dni.
 
 Od 1 października 2026 r. do korekty z nadpłatą nie trzeba dołączać wniosku – wyjaśniamy to w poradniku [korekta PIT](/poradniki/korekta-pit/). Jeśli urząd się spóźni, nadpłata jest **oprocentowana jak zaległość podatkowa** – od dnia jej powstania. Nie trzeba o to wnioskować.
 

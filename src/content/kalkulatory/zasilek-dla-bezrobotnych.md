@@ -105,7 +105,7 @@ Odprawa z [Kodeksu pracy albo ustawy o zwolnieniach grupowych](/praca/odprawa/) 
 Zasiłek wypłaca się przez **180 dni**. Okres **365 dni** przysługuje bezrobotnym:
 
 - z niepełnosprawnością,
-- członkom rodzin wielodzietnych z Kartą Dużej Rodziny,
+- członkom rodzin wielodzietnych z [Kartą Dużej Rodziny](/poradniki/karta-duzej-rodziny/),
 - po 50. roku życia, z co najmniej 20-letnim stażem,
 - samotnie wychowującym co najmniej jedno dziecko do 18 lat (dziecko z niepełnosprawnością – do 24 lat, jeśli się uczy),
 - mającym na utrzymaniu dziecko do 18 lat, jeśli małżonek też jest bezrobotny i utracił już prawo do zasiłku.
