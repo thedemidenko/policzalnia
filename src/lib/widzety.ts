@@ -3913,6 +3913,45 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Elterngeld: Basis, Plus i dopłata różnicy do polskiego świadczenia (src/lib/elterngeld.ts)
+  'elterngeld': async () => {
+    const { elterngeld } = await import('./elterngeld');
+    return (el) => {
+      const f = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions);
+      el.innerHTML = `<h3>Ile wyniesie Twój Elterngeld?</h3>
+        <label>Średnie zarobki netto przed porodem (€/mies.)<input type="number" min="0" step="50" value="2000" data-i="ne"></label>
+        <label>Zarobki netto w czasie Elterngeld (€/mies.)<input type="number" min="0" step="50" value="0" data-i="po"></label>
+        <label>Starsze rodzeństwo<select data-s="ro"><option value="0">nie</option><option value="1">jedno do 3 lat albo dwoje do 6 lat</option></select></label>
+        <label>Świadczenie z Polski za ten sam miesiąc, np. zasiłek macierzyński (zł)<input type="number" min="0" step="100" value="0" data-i="pl"></label>
+        <label>Kurs euro (zł)<input type="number" min="1" step="0.01" value="4.45" data-i="ku"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const kurs = v('ku') || 4.45;
+        const pl = v('pl');
+        const r = elterngeld({ netto: v('ne'), nettoPo: v('po'), rodzenstwo: el.querySelector<HTMLSelectElement>('[data-s="ro"]')!.value === '1', polskieZl: pl, kurs });
+        const w: [string, string][] = [
+          ['Procent zarobków', `${f(r.stawka)}%`],
+          ['Basiselterngeld', `${f(r.basis)} € miesięcznie`],
+          ['Elterngeld Plus (dwa razy dłużej)', `${f(r.plus)} € miesięcznie`],
+        ];
+        if (pl) w.push(['Świadczenie z Polski', `ok. ${f(r.polskieEur)} €`], ['Dopłata z Niemiec (Basis)', `${f(r.doplataBasis)} €`]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const k = pl ? r.doplataBasis : r.basis;
+        o('werdykt').textContent = `${pl ? 'Dopłata z Niemiec' : 'Basiselterngeld'}: ok. ${f(k)} € (ok. ${f(Math.round(k * kurs))} zł) miesięcznie`;
+        const uw: string[] = [];
+        if (v('po')) uw.push('W czasie pobierania wolno pracować średnio do 32 godzin tygodniowo.');
+        if (pl) uw.push('Zakładamy, że Polska płaci pierwsza, a polskie świadczenie jest porównywalne z Elterngeld – ostatecznie ocenia to Elterngeldstelle.');
+        uw.push('Szacunek. Urząd liczy zarobki netto ryczałtowo, bez premii i trzynastki, więc kwota w decyzji może się trochę różnić.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');

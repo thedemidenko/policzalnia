@@ -108,7 +108,7 @@ Ustawa wymienia pięć sytuacji (art. 17c ust. 9):
 2. **Dziecko trafiło do pieczy zastępczej** – dotyczy rodziców i osób, które je przysposobiły.
 3. **Nie sprawujesz osobistej opieki** nad dzieckiem, także z powodu pracy, która ją uniemożliwia.
 4. **Na to samo dziecko ktoś już ma** świadczenie rodzicielskie, [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/), specjalny zasiłek opiekuńczy, zasiłek dla opiekuna albo dodatek z tytułu opieki nad dzieckiem w okresie [urlopu wychowawczego](/poradniki/urlop-wychowawczy/).
-5. **Za granicą przysługuje podobne świadczenie**, chyba że przepisy o koordynacji (np. unijne) stanowią inaczej.
+5. **Za granicą przysługuje podobne świadczenie**, chyba że przepisy o koordynacji (np. unijne) stanowią inaczej. Gdy drugi rodzic pracuje w Niemczech, zwykle bardziej opłaca się [Elterngeld](/poradniki/elterngeld/), czyli co najmniej 300 € miesięcznie.
 
 Świadczenie przysługuje też tylko jedno – bez względu na liczbę wychowywanych dzieci (art. 17c ust. 8). Jeśli już pobierasz kosiniakowe na starsze dziecko i urodzi się kolejne, nie dostaniesz drugiego świadczenia za ten sam czas.
 

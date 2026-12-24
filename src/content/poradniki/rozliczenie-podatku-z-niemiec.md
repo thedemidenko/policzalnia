@@ -88,7 +88,7 @@ Terminy zależą od tego, czy zeznanie jest obowiązkowe (Pflichtveranlagung), c
 
 - mają **klasę III** wpisaną dlatego, że małżonek mieszka w Polsce (wspólne rozliczenie na podstawie § 1 ust. 3 i § 1a EStG),
 - pracowały u **kilku pracodawców jednocześnie** (druga praca w klasie VI),
-- dostały ponad **410 €** świadczeń objętych progresją, np. Kurzarbeitergeld, Krankengeld czy Elterngeld,
+- dostały ponad **410 €** świadczeń objętych progresją, np. Kurzarbeitergeld, Krankengeld czy [Elterngeld](/poradniki/elterngeld/),
 - miały wpisaną kwotę wolną do potrąceń (Freibetrag) przy pensji powyżej limitu.
 
 Pozostali składają zeznanie dobrowolnie – i właśnie wtedy zwykle wychodzi zwrot. Na dobrowolne zeznanie są **4 lata** od końca roku podatkowego.
