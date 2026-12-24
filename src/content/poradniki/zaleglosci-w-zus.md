@@ -172,7 +172,7 @@ Składki zabezpieczone **hipoteką lub zastawem** w ogóle się nie przedawniaj�
 
 ## Czy z zaległościami w ZUS dostaniesz zasiłek?
 
-Dla przedsiębiorców to najbardziej dotkliwy skutek. Jeśli w dniu, w którym powstaje prawo do zasiłku (chorobowego, macierzyńskiego, opiekuńczego, świadczenia rehabilitacyjnego), masz dług w składkach na ubezpieczenia społeczne **większy niż 1% płacy minimalnej** – w 2026 r. 48,06 zł – zasiłku nie dostaniesz do czasu spłaty **całego** długu (art. 2a ustawy zasiłkowej).
+Dla przedsiębiorców to najbardziej dotkliwy skutek. Jeśli w dniu, w którym powstaje prawo do zasiłku (chorobowego, macierzyńskiego, opiekuńczego, [świadczenia rehabilitacyjnego](/poradniki/swiadczenie-rehabilitacyjne/)), masz dług w składkach na ubezpieczenia społeczne **większy niż 1% płacy minimalnej** – w 2026 r. 48,06 zł – zasiłku nie dostaniesz do czasu spłaty **całego** długu (art. 2a ustawy zasiłkowej).
 
 Jeśli spłacisz go w ciągu **6 miesięcy**, ZUS wypłaci zasiłek najpóźniej w 60 dni od spłaty. Jeśli nie – prawo do zasiłku przedawnia się. Przy ciąży albo długim L4 warto więc spłacić nawet drobne zaległości od razu albo zawrzeć układ ratalny, przy którym ZUS uznaje, że nie masz zadłużenia.
 

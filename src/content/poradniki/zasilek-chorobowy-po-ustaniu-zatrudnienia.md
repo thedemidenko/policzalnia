@@ -106,7 +106,7 @@ Jednocześnie obowiązuje zwykły **okres zasiłkowy 182 dni**. Wlicza się do n
 
 > **Przykład.** Umowa kończy się 31 grudnia 2026 r., zwolnienie trwa od 15 grudnia do 30 czerwca 2027 r. Za grudzień płaci jeszcze pracodawca (albo ZUS przy małym pracodawcy). Od 1 stycznia 2027 r. zasiłek wypłaca ZUS – przez 91 dni, czyli **do 1 kwietnia 2027 r.** Za kwiecień, maj i czerwiec zasiłku już nie ma, mimo trwającego zwolnienia.
 
-Gdy po 91 dniach choroba nadal trwa, a leczenie rokuje powrót do zdrowia, warto zapytać lekarza o **świadczenie rehabilitacyjne**. Przysługuje ono jednak dopiero po wyczerpaniu całego okresu zasiłkowego (182 dni), a o prawie do niego orzeka lekarz orzecznik ZUS. Przy trwałej niezdolności do pracy zostaje wniosek o [rentę z tytułu niezdolności do pracy](/praca/renta-z-tytulu-niezdolnosci/).
+Gdy po 91 dniach choroba nadal trwa, a leczenie rokuje powrót do zdrowia, warto zapytać lekarza o [świadczenie rehabilitacyjne](/poradniki/swiadczenie-rehabilitacyjne/). Przysługuje ono jednak dopiero po wyczerpaniu całego okresu zasiłkowego (182 dni), a o prawie do niego orzeka lekarz orzecznik ZUS. Przy trwałej niezdolności do pracy zostaje wniosek o [rentę z tytułu niezdolności do pracy](/praca/renta-z-tytulu-niezdolnosci/).
 
 ## Ile wynosi zasiłek po ustaniu zatrudnienia?
 

@@ -3952,6 +3952,47 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Świadczenie rehabilitacyjne: kwota i daty (src/lib/swiadczenie-rehabilitacyjne.ts)
+  'swiadczenie-rehabilitacyjne': async () => {
+    const { swiadczenieRehabilitacyjne } = await import('./swiadczenie-rehabilitacyjne');
+    return (el) => {
+      const f = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const t = new Date(); t.setUTCDate(t.getUTCDate() - 120);
+      el.innerHTML = `<h3>Ile dostaniesz i kiedy złożyć wniosek?</h3>
+        <label>Średnia pensja brutto przed chorobą (zł)<input type="number" min="0" step="100" value="6000" data-i="br"></label>
+        <label>Pierwszy dzień choroby (bez dłuższej przerwy)<input type="date" value="${t.toISOString().slice(0, 10)}" data-i="l4"></label>
+        <label>Powód<select data-s="po"><option value="choroba">choroba albo uraz po pracy</option><option value="ciaza">niezdolność w ciąży</option><option value="wypadek">wypadek przy pracy, choroba zawodowa</option><option value="droga">wypadek w drodze do pracy lub z pracy</option><option value="gruzlica">gruźlica</option></select></label>
+        <label>Na ile miesięcy<input type="number" min="1" max="12" step="1" value="6" data-i="mi"></label>
+        <label>Czy umowa już się skończyła?<select data-s="um"><option value="0">nie</option><option value="1">tak</option></select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const licz = () => {
+        if (!q('l4')) { o('lista').innerHTML = ''; o('werdykt').textContent = 'Podaj pierwszy dzień choroby'; o('opis').textContent = ''; return; }
+        const r = swiadczenieRehabilitacyjne({ brutto: Math.max(0, +q('br') || 0), poczatekL4: q('l4'), przyczyna: s('po') as never, miesiace: +q('mi') || 1, poUmowie: s('um') === '1' });
+        const w: [string, string][] = [['Złóż wniosek najpóźniej', data(r.wniosekDo)], [`Koniec zasiłku (${r.okresZasilkowy} dni)`, data(r.koniecZasilku)], ['Świadczenie', `${data(r.start)} – ${data(r.koniec)}`]];
+        if (r.stawka1 === r.stawka2) w.push(['Za 30 dni (100%)', `${f(r.mies1)}, na rękę ok. ${f(r.netto1)}`]);
+        else {
+          w.push(['Pierwsze 3 miesiące (90%), za 30 dni', `${f(r.mies1)}, na rękę ok. ${f(r.netto1)}`]);
+          if (r.dni2) w.push(['Kolejne miesiące (75%), za 30 dni', `${f(r.mies2)}, na rękę ok. ${f(r.netto2)}`]);
+        }
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Razem przed podatkiem: ${f(r.razem)}`;
+        const uw: string[] = [];
+        if (r.obcieta) uw.push('Po końcu umowy podstawa jest ograniczona do przeciętnego wynagrodzenia.');
+        if (s('po') === 'droga') uw.push('Zasiłek po wypadku w drodze to 100%, ale świadczenie rehabilitacyjne liczy się już jak przy zwykłej chorobie.');
+        if (!r.waloryzacjaZnana) uw.push('Nie znamy wskaźnika waloryzacji dla tego kwartału, więc liczymy bez podwyżki podstawy.');
+        uw.push('Liczymy jedną nieprzerwaną chorobę. Wcześniejsze zwolnienia mogą skrócić okres zasiłku. O prawie i długości decyduje ZUS.');
+        o('opis').textContent = uw.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');

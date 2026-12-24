@@ -27,6 +27,7 @@ powiazane:
   - renta-wdowia
   - potracenia-z-wynagrodzenia
 poradniki:
+  - swiadczenie-rehabilitacyjne
   - renta-socjalna
   - renta-rodzinna
   - dodatek-pielegnacyjny
