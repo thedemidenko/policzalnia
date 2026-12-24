@@ -181,7 +181,7 @@ Pracodawca nie musi urządzać stanowiska w domu – organizuje je pracownik, z 
 
 Pracy zdalnej **nie wolno** zlecać przy pracach szczególnie niebezpiecznych, z substancjami chemicznymi i biologicznymi, powodujących intensywne brudzenie albo przekraczających normy dla mieszkań (art. 67³¹ § 4).
 
-Wypadek w domu może być **wypadkiem przy pracy**, jeśli ma związek z pracą. Oględziny miejsca odbywają się w terminie uzgodnionym z pracownikiem, a zespół może z nich zrezygnować, gdy okoliczności nie budzą wątpliwości (art. 67³¹ § 9–10).
+Wypadek w domu może być [wypadkiem przy pracy](/poradniki/wypadek-przy-pracy/), jeśli ma związek z pracą. Oględziny miejsca odbywają się w terminie uzgodnionym z pracownikiem, a zespół może z nich zrezygnować, gdy okoliczności nie budzą wątpliwości (art. 67³¹ § 9–10).
 
 ![Mężczyzna z zestawem słuchawkowym prowadzi rozmowę przez laptopa – kontakt z firmą w pracy zdalnej](../../assets/poradniki/praca-zdalna/rozmowa.jpg)
 
