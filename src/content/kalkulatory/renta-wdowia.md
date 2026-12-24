@@ -89,7 +89,7 @@ Prawo do renty wdowiej ma wdowa lub wdowiec, który spełnia wszystkie warunki:
 - osiągnął **wiek emerytalny** – 60 lat (kobieta) albo 65 lat (mężczyzna),
 - był we **wspólności małżeńskiej** ze zmarłym małżonkiem do dnia jego śmierci,
 - nabył prawo do renty rodzinnej **nie wcześniej niż 5 lat przed wiekiem emerytalnym** – czyli po 55. urodzinach (kobieta) albo 60. urodzinach (mężczyzna),
-- ma prawo do własnego świadczenia – emerytury, renty z tytułu niezdolności do pracy, emerytury rolniczej czy mundurowej, [świadczenia przedemerytalnego](/poradniki/swiadczenie-przedemerytalne/).
+- ma prawo do własnego świadczenia – emerytury, renty z tytułu niezdolności do pracy, [emerytury rolniczej](/poradniki/emerytura-krus/) czy mundurowej, [świadczenia przedemerytalnego](/poradniki/swiadczenie-przedemerytalne/).
 
 Wypłata w ramach renty wdowiej ustaje z dniem poprzedzającym zawarcie nowego małżeństwa. Łączyć można tylko rentę rodzinną po ostatnim zmarłym małżonku.
 

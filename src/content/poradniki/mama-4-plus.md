@@ -139,7 +139,7 @@ Ustawa mówi o dochodzie wnioskodawcy, a nie rodziny. We wniosku trzeba jednak o
 
 ![Starsza kobieta wypełnia wniosek przy biurku](../../assets/poradniki/mama-4-plus/wniosek.jpg)
 
-Wniosek **ERSU** składa się w dowolnej placówce ZUS, pocztą albo przez PUE/eZUS. Jeśli masz okresy ubezpieczenia rolniczego, wniosek składa się w **KRUS**, chyba że emeryturę lub rentę wypłaca Ci wyłącznie ZUS (art. 5 ust. 2).
+Wniosek **ERSU** składa się w dowolnej placówce ZUS, pocztą albo przez PUE/eZUS. Jeśli masz okresy ubezpieczenia rolniczego, wniosek składa się w **KRUS**, chyba że emeryturę lub rentę wypłaca Ci wyłącznie ZUS (art. 5 ust. 2). Po 25 latach takiego ubezpieczenia należy się osobna [emerytura z KRUS](/poradniki/emerytura-krus/).
 
 Do wniosku dołącz (art. 4):
 

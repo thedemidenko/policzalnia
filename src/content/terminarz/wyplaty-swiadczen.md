@@ -89,7 +89,7 @@ W 2027 r. ostatnie dni robocze to 29 stycznia, 26 lutego, 31 marca, 30 kwietnia,
 | --- | --- | --- |
 | [Trzynasta emerytura](/poradniki/13-emerytura/) | w kwietniu, razem z emeryturą | ZUS, KRUS |
 | [Świadczenie wspierające](/praca/swiadczenie-wspierajace/) | według mediów w tych samych dziesięciu dniach co 800 plus | ZUS |
-| Emerytura i renta rolnicza | 10., 15., 20. lub 25. dnia; renty wdowie 7. dnia | KRUS |
+| [Emerytura](/poradniki/emerytura-krus/) i renta rolnicza | 10., 15., 20. lub 25. dnia; renty wdowie 7. dnia | KRUS |
 | [Zasiłek rodzinny](/poradniki/zasilek-rodzinny/) i [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/) | dzień ustala gmina, nie ma jednej daty w kraju | gmina |
 
 ## W których miesiącach przyjdą dwa przelewy albo żaden?
