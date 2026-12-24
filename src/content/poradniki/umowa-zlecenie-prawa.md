@@ -153,7 +153,7 @@ Pójść można – zwolnienie lekarskie usprawiedliwia nieobecność. Pieniądz
 
 Wtedy zasiłek wynosi zwykle 80% podstawy, a w ciąży i niektórych innych sytuacjach 100% – szczegóły opisujemy w poradniku [L4 – 80% czy 100%](/poradniki/l4-80-czy-100/). Ta sama składka chorobowa daje prawo do zasiłku macierzyńskiego.
 
-Ubezpieczenie **wypadkowe** jest obowiązkowe dla każdego, kto podlega na zleceniu składkom emerytalnej i rentowej (art. 12). Wypadek przy wykonywaniu zlecenia daje więc prawo do świadczeń z ZUS także bez chorobowego.
+Ubezpieczenie **wypadkowe** jest obowiązkowe dla każdego, kto podlega na zleceniu składkom emerytalnej i rentowej (art. 12). Wypadek przy wykonywaniu zlecenia daje więc prawo do świadczeń z ZUS także bez chorobowego. Ile wynosi [odszkodowanie za wypadek przy pracy](/poradniki/wypadek-przy-pracy/) i kto sporządza kartę wypadku, opisujemy osobno.
 
 ![Kobieta pracuje przy laptopie w domowej kuchni](../../assets/poradniki/umowa-zlecenie-prawa/dom.jpg)
 

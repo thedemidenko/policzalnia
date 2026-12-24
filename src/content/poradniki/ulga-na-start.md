@@ -150,7 +150,7 @@ Ile wynosi zdrowotna przy Twoim dochodzie miesiąc po miesiącu, pokazuje [kalku
 Ulga to nie tylko niższe koszty. Przez 6 miesięcy nie podlegasz ubezpieczeniom społecznym, więc:
 
 - **nie ma zasiłków** – chorobowego, macierzyńskiego, opiekuńczego, świadczenia rehabilitacyjnego,
-- **nie ma ochrony wypadkowej** – ani zasiłku, ani renty po wypadku przy pracy w firmie,
+- **nie ma ochrony wypadkowej** – ani zasiłku, ani renty po [wypadku przy pracy](/poradniki/wypadek-przy-pracy/) w firmie,
 - **nie rośnie emerytura** – okres ulgi nie jest składkowy i nie zwiększa kapitału w ZUS,
 - **nie można opłacać dobrowolnej chorobowej** – da się ją opłacać tylko razem z emerytalną i rentowymi,
 - **nie ma [wakacji składkowych](/poradniki/wakacje-skladkowe/)** – wniosek wymaga ubezpieczeń społecznych w poprzednim miesiącu.

@@ -71,7 +71,7 @@ To zależy od Twojej pensji sprzed choroby i od jej przyczyny:
 | niezdolność w czasie ciąży | 100% | 100% |
 | wypadek przy pracy, choroba zawodowa | 100% | 100% |
 
-Procent liczy się od **podstawy**, a nie od pensji brutto. Podstawa to średnia pensja z 12 miesięcy przed chorobą pomniejszona o 13,71% składek. To ta sama kwota, od której liczono zasiłek chorobowy.
+Procent liczy się od **podstawy**, a nie od pensji brutto. Podstawa to średnia pensja z 12 miesięcy przed chorobą pomniejszona o 13,71% składek. To ta sama kwota, od której liczono zasiłek chorobowy. Czym różni się [wypadek przy pracy od wypadku w drodze](/poradniki/wypadek-przy-pracy/), wyjaśniamy osobno.
 
 ```widzet
 nazwa: swiadczenie-rehabilitacyjne

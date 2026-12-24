@@ -3993,6 +3993,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Wypadek przy pracy: odszkodowanie i zasiłek (src/lib/wypadek-przy-pracy.ts)
+  'wypadek-przy-pracy': async () => {
+    const { odszkodowanieZaUszczerbek, zasilekPoWypadku } = await import('./wypadek-przy-pracy');
+    return (el) => {
+      const f = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      el.innerHTML = `<h3>Ile dostaniesz po wypadku?</h3>
+        <label>Gdzie był wypadek<select data-s="gd"><option value="praca">w pracy lub w delegacji</option><option value="droga">w drodze do pracy lub z pracy</option></select></label>
+        <label>Średnia pensja brutto z 12 miesięcy (zł)<input type="number" min="0" step="100" value="6000" data-i="br"></label>
+        <label>Dni zwolnienia lekarskiego<input type="number" min="0" max="182" step="1" value="60" data-i="dn"></label>
+        <label>Uszczerbek na zdrowiu (%)<input type="number" min="0" max="100" step="1" value="5" data-i="pr"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const droga = el.querySelector<HTMLSelectElement>('[data-s="gd"]')!.value === 'droga';
+        const z = zasilekPoWypadku(v('br'), v('dn'));
+        const od = droga ? 0 : odszkodowanieZaUszczerbek(v('pr'));
+        const w: [string, string][] = [[`Zwolnienie płatne 100% (${z.dni} dni)`, f(z.wypadek)], ['To samo przy zwykłym L4 (80%)', f(z.choroba)], ['Jednorazowe odszkodowanie', droga ? 'nie ma' : f(od)]];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `Razem: ${f(Math.round((z.wypadek + od) * 100) / 100)}`;
+        o('opis').textContent = (droga ? 'Po wypadku w drodze ZUS nie wypłaca jednorazowego odszkodowania. Sprawdź własną polisę i OC sprawcy. ' : 'Procent uszczerbku ustala lekarz orzecznik ZUS po leczeniu. Odszkodowanie jest bez podatku. ')
+          + 'Kwota za zwolnienie jest przed podatkiem. Stawki odszkodowań obowiązują do 31 marca 2027 r.';
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');
