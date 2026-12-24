@@ -133,7 +133,7 @@ Osoba, która ma prawo do innego świadczenia zastępującego pensję:
 - świadczenia „Mama 4 plus” albo nauczycielskiego świadczenia kompensacyjnego,
 - urlopu dla poratowania zdrowia.
 
-Świadczenia nie ma też za czas **urlopu bezpłatnego, wychowawczego** i pobytu w areszcie. Nie dostanie go ktoś, kto po zasiłku wrócił do pracy z ubezpieczeniem chorobowym – wtedy przy kolejnej chorobie bierze się zwykłe L4.
+Świadczenia nie ma też za czas **[urlopu bezpłatnego](/poradniki/urlop-bezplatny/), wychowawczego** i pobytu w areszcie. Nie dostanie go ktoś, kto po zasiłku wrócił do pracy z ubezpieczeniem chorobowym – wtedy przy kolejnej chorobie bierze się zwykłe L4.
 
 > **Prowadzisz firmę?** Zaległość w składkach większa niż 1% płacy minimalnej blokuje wypłatę do czasu spłaty całego długu. Masz na to 6 miesięcy, potem prawo przepada. Szczegóły są w poradniku o [zaległościach w ZUS](/poradniki/zaleglosci-w-zus/).
 

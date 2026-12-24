@@ -35,6 +35,8 @@ poradniki:
   - urlop-czy-ekwiwalent
   - dni-wolne-2027
   - zwolnienie-z-pracy
+  - urlop-bezplatny
+  - urlop-okolicznosciowy
   - wczasy-pod-grusza
 zrodla:
   - nazwa: Kodeks pracy, art. 152–155³, 158, 167², 168, 171 (Dz.U. 2025 poz. 277)
@@ -89,7 +91,7 @@ Gdy zmieniasz pracę w trakcie roku, każdy pracodawca daje urlop tylko za swoj�
 
 **Przykład 3 – pół etatu.** Pracownica na pół etatu ze stażem ponad 10 lat (roczny wymiar 13 dni) zaczyna pracę 3 sierpnia: 13 × 5/12 = 5,42, czyli **6 dni**.
 
-Ta sama zasada działa, gdy wracasz do pracy po co najmniej miesięcznym urlopie bezpłatnym, urlopie wychowawczym, służbie wojskowej albo areszcie – dostajesz urlop proporcjonalny do części roku po powrocie (art. 155² Kodeksu pracy).
+Ta sama zasada działa, gdy wracasz do pracy po co najmniej miesięcznym [urlopie bezpłatnym](/poradniki/urlop-bezplatny/), urlopie wychowawczym, służbie wojskowej albo areszcie – dostajesz urlop proporcjonalny do części roku po powrocie (art. 155² Kodeksu pracy).
 
 ## Ile urlopu przysługuje w pierwszej pracy?
 

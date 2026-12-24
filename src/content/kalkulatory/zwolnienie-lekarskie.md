@@ -97,7 +97,7 @@ Limit 14 dni dotyczy pracownika od roku następującego po roku, w którym skoń
 - **Po wyczerpaniu okresu zasiłkowego** – 182 dni (270 w ciąży i przy gruźlicy). Potem można ubiegać się o [świadczenie rehabilitacyjne](/poradniki/swiadczenie-rehabilitacyjne/) (90%, a po 3 miesiącach 75% podstawy) albo [rentę z tytułu niezdolności do pracy](/praca/renta-z-tytulu-niezdolnosci/).
 - **Za pracę zarobkową albo aktywność niezgodną z celem zwolnienia** – traci się zasiłek za całe zwolnienie. Od 13 kwietnia 2026 r. przepisy wprost dopuszczają zwykłe czynności dnia codziennego i incydentalne sprawy wymagane ważnymi okolicznościami (polecenie szefa się do nich nie zalicza).
 - **W JDG przy zaległościach w ZUS** powyżej 1% płacy minimalnej – do czasu spłaty (prawo przedawnia się po 6 miesiącach).
-- **Za czas urlopu bezpłatnego i wychowawczego.**
+- **Za czas [urlopu bezpłatnego](/poradniki/urlop-bezplatny/) i wychowawczego.**
 
 Kiedy dokładnie przysługuje 100%, ile to na rękę przy 80% i 100% oraz jak jest z L4 w szpitalu, od psychiatry i na dziecko – wyjaśniamy w poradniku [L4 – 80% czy 100%?](/poradniki/l4-80-czy-100/). Zwolnienie na opiekę nad chorym dzieckiem lub członkiem rodziny policzysz w [kalkulatorze zasiłku opiekuńczego](/praca/zasilek-opiekunczy/).
 
