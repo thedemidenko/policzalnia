@@ -196,4 +196,4 @@ Kto nie ma ubezpieczenia chorobowego, może dostać 1000 zł miesięcznie z gmin
 
 ## Ilu ojców bierze urlop rodzicielski?
 
-Coraz więcej. Według ZUS w 2025 r. ojcowie stanowili **16,7%** osób pobierających zasiłek za urlop rodzicielski, a rok wcześniej 12,3%. Tata może wziąć urlop także wtedy, gdy mama nie pracuje. Kwoty, terminy i ochronę taty opisujemy w poradniku [urlop ojcowski i rodzicielski dla taty](/poradniki/urlop-ojcowski/).
+Coraz więcej. Według ZUS w 2025 r. ojcowie stanowili **16,7%** osób pobierających zasiłek za urlop rodzicielski, a rok wcześniej 12,3%. Tata może wziąć urlop także wtedy, gdy mama nie pracuje. Jeśli jedno z rodziców pracuje w Niemczech, zamiast polskiego zasiłku lub obok niego może przysługiwać [Elterngeld](/poradniki/elterngeld/). Kwoty, terminy i ochronę taty opisujemy w poradniku [urlop ojcowski i rodzicielski dla taty](/poradniki/urlop-ojcowski/).

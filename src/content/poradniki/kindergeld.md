@@ -158,6 +158,8 @@ nazwa: kindergeld-800
 
 > **Przykład.** Mama pracuje w Polsce, tata w Niemczech, dwoje dzieci w wieku 7 i 10 lat mieszka w Polsce, a rodzina dostaje też zasiłek rodzinny 124 zł na dziecko. Pierwsza płaci Polska: 800 zł + 124 zł na dziecko. Familienkasse dopłaca 259 € minus równowartość 924 zł, czyli ok. **51 €** na dziecko (przy kursie 4,45 zł). Razem na dwoje dzieci: 1848 zł z Polski i ok. 103 € z Niemiec.
 
+Po narodzinach dziecka rodzicom należy się też osobne świadczenie za przerwę w pracy – [Elterngeld](/poradniki/elterngeld/), od 300 do 1800 € miesięcznie. Nie odejmuje się go od Kindergeld.
+
 W praktyce rodzina w obu wariantach z pracą dostaje tyle samo, ok. 1153 zł na dziecko. Różnica polega na tym, kto płaci i ile spraw trzeba prowadzić. Gdy pierwsza jest Polska, potrzebne są dwa wnioski: o 800 plus w ZUS i o dopłatę w Familienkasse. Gdy pierwsze są Niemcy, wniosek o 800 plus i tak trzeba złożyć w ZUS, wskazując pracę za granicą – ZUS sprawdzi, czy należy się dopłata. Zasady samego 800 plus opisujemy w poradniku [800 plus](/poradniki/800-plus/), a polski zasiłek rodzinny, który też wlicza się do porównania – w tekście o [zasiłku rodzinnym](/poradniki/zasilek-rodzinny/).
 
 ![Tata z córką machają do kamery laptopa podczas rozmowy wideo](../../assets/poradniki/kindergeld/rodzic.jpg)

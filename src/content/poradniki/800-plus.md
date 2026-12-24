@@ -128,7 +128,7 @@ Do wniosku dołącza się dokumenty tylko w szczególnych sytuacjach, np.:
 
 - **orzeczenie o rozwodzie lub separacji**, orzeczenie sądu o opiece naprzemiennej,
 - dokumenty z postępowania o **przysposobienie** albo ustanowienie opiekuna,
-- dokumenty dotyczące **pracy za granicą** rodzica (wtedy świadczenie może być koordynowane z innym państwem UE). Ile wtedy płaci Polska, a ile Niemcy, pokazujemy w poradniku [Kindergeld a 800 plus](/poradniki/kindergeld/).
+- dokumenty dotyczące **pracy za granicą** rodzica (wtedy świadczenie może być koordynowane z innym państwem UE). Ile wtedy płaci Polska, a ile Niemcy, pokazujemy w poradniku [Kindergeld a 800 plus](/poradniki/kindergeld/). Przy niemowlęciu warto sprawdzić też [niemiecki Elterngeld](/poradniki/elterngeld/).
 
 ZUS przelewa świadczenie co miesiąc na wskazany rachunek. Informacje o przyznaniu i wypłatach są w eZUS.
 
