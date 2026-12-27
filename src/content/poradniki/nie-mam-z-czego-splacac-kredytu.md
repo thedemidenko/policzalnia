@@ -177,6 +177,8 @@ Fundusz ich nie obejmuje. Zostają:
 
 Karty i limity spłacaj w kolejności od najdroższych, ale najpierw wpłać minimum wszędzie, gdzie grozi wypowiedzenie. Ile dłużej potrwa spłata karty samym minimum i ile to kosztuje, policzysz w [kalkulatorze karty kredytowej](/kredyty/karta-kredytowa/).
 
+Jeśli brakuje Ci tylko na jedną ratę, zapytaj w pracy o [zaliczkę na poczet pensji](/poradniki/zaliczka-na-wynagrodzenie/). Nie ma odsetek, ale kolejna wypłata będzie niższa.
+
 ## Ile może zabrać komornik?
 
 Wynagrodzenie jest częściowo chronione. Ile zostanie, policzy [kalkulator potrąceń](/praca/potracenia-z-wynagrodzenia/). Bank nie wysyła komornika od razu: potrzebuje tytułu wykonawczego, więc **odbieraj pisma z sądu** i pilnuj terminów sprzeciwu. Gdy zajęcie już nastąpiło, przeczytaj poradnik [komornik zajął konto lub pensję](/poradniki/komornik-zajal-konto/).

@@ -188,6 +188,7 @@ Zanim zrezygnujesz z pensji, sprawdź, czy nie przysługuje Ci coś lepszego:
 | nagła sprawa | [urlop na żądanie](/poradniki/urlop-na-zadanie/), 4 dni w roku | 100% |
 | ślub, narodziny, pogrzeb | [urlop okolicznościowy](/poradniki/urlop-okolicznosciowy/), 1–2 dni | 100% |
 | nagły wypadek lub choroba bliskiej osoby | siła wyższa, 2 dni albo 16 godzin | 50% |
+| obrona, matura, egzamin zawodowy | [urlop szkoleniowy](/poradniki/urlop-szkoleniowy/), 6 lub 21 dni | 100% |
 | chore dziecko lub rodzic | [zasiłek opiekuńczy](/praca/zasilek-opiekunczy/) | 80% |
 | opieka nad bliską osobą | urlop opiekuńczy, 5 dni w roku | 0%, ale liczy się do stażu |
 | dłuższa opieka nad dzieckiem | [urlop wychowawczy](/poradniki/urlop-wychowawczy/) | 0%, składki płaci budżet |

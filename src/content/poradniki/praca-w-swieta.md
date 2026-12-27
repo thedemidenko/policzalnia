@@ -102,7 +102,7 @@ Przy niedzieli kolejność jest taka sama, ale terminy krótsze (art. 151¹¹ §
 - jeśli to niemożliwe – **dzień wolny do końca okresu rozliczeniowego**,
 - dopiero gdy i to się nie uda – **dodatek 100%** za każdą godzinę pracy w niedzielę.
 
-Pracownik pracujący w niedziele powinien mieć **wolną co najmniej jedną niedzielę na 4 tygodnie** (art. 151¹²) – nie dotyczy to systemu weekendowego.
+Pracownik pracujący w niedziele powinien mieć **wolną co najmniej jedną niedzielę na 4 tygodnie** (art. 151¹²) – nie dotyczy to systemu weekendowego. Kwotę za konkretną datę, odmowę i pracę w sklepie opisujemy w poradniku o [pracy w niedzielę](/poradniki/praca-w-niedziele/).
 
 ![Pracownik ochrony monitoruje kamery podczas świątecznej zmiany](../../assets/poradniki/praca-w-swieta/ochrona.jpg)
 

@@ -141,6 +141,8 @@ Przykład: 10 000 zł na rok przy 6%. Zwrot jednego dnia oznacza 600 zł odsetek
 
 Odsetki za spóźnioną ratę policzysz w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/).
 
+Potrzebujesz niewielkiej kwoty tylko do wypłaty? Sprawdź, czy pracodawca da Ci [zaliczkę na wynagrodzenie](/poradniki/zaliczka-na-wynagrodzenie/). To Twoja pensja, więc nie płacisz odsetek.
+
 ## Pożyczka czy darowizna od rodziców?
 
 | | Pożyczka | Darowizna |
