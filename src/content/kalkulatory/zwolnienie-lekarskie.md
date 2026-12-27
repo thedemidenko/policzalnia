@@ -34,6 +34,7 @@ poradniki:
   - zasilek-chorobowy-po-ustaniu-zatrudnienia
   - l4-80-czy-100
   - l4-w-ciazy
+  - badania-lekarskie-do-pracy
   - swiadczenie-rehabilitacyjne
   - zwolnienie-z-pracy
 zrodla:

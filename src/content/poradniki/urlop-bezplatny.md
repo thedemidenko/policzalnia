@@ -159,7 +159,7 @@ Masz trzy możliwości:
 - **Inna praca lub zlecenie** ze składką zdrowotną.
 - **Dobrowolna umowa z NFZ.** Składka to 9% przeciętnej płacy w firmach, czyli ponad 800 zł miesięcznie.
 
-Załatw to przed upływem 30 dni. Przy wyjeździe za granicę pamiętaj, że karta EKUZ działa tylko wtedy, gdy masz ubezpieczenie w Polsce.
+Załatw to przed upływem 30 dni. Przy wyjeździe za granicę pamiętaj, że [karta EKUZ](/poradniki/karta-ekuz/) działa tylko wtedy, gdy masz ubezpieczenie w Polsce.
 
 ### Co z zasiłkiem macierzyńskim?
 

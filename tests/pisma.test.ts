@@ -50,6 +50,11 @@ describe('wzory pism', () => {
     expect(u({ kwota: '50000', rel: 'inni' })[0]).toContain('0,5%');
     expect(u({ kwota: '30000', rel: 'najblizsza' })[0]).toContain('nie trzeba');
   });
+  it('wniosek o separację: podstawa, opłata i małoletnie dzieci', () => {
+    const t = tekst('wniosek-o-separacje', { slub: '2010-06-12', data: '2027-01-04', opis: 'Oddaliliśmy się od siebie.', razem: 'tak', rozklad: 'od marca 2025 r.' });
+    expect(t).toContain('nie istnieją od marca 2025'); expect(t).toContain('art. 61¹ § 3'); expect(t).toContain('12 czerwca 2010 r.'); expect(t).toContain('100 zł'); expect(t).toContain('osobne gospodarstwa'); expect(t).not.toMatch(/\w\.\.(?!\.)/);
+    expect(PISMA['wniosek-o-separacje'].uwagi!({ mal: 'tak' })[0]).toContain('pozew');
+  });
   it('puste wzory tworzą plik docx', () => {
     for (const p of Object.values(PISMA)) { const b = docx(p.nazwa, p.tresc(domyslne(p))); expect(String.fromCharCode(b[0], b[1])).toBe('PK'); expect(p.tresc(domyslne(p)).map((a) => a.t).join()).not.toMatch(/undefined|NaN/); }
   });

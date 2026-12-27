@@ -130,7 +130,7 @@ Ustawa stawia bezrobotnym kilka twardych warunków. Ich złamanie oznacza utrat�
 | zgłoszenie zmian danych (adres, praca, dzieci, małżonek) | 7 dni | zwrot nienależnego zasiłku |
 | oświadczenie o przychodach | 7 dni od ich uzyskania | zwrot zasiłku, odpowiedzialność karna |
 | zawiadomienie o zwolnieniu lekarskim i dostarczenie zaświadczenia | 2 dni od wystawienia | bez zaświadczenia – utrata statusu od pierwszego dnia choroby |
-| zawiadomienie o wyjeździe za granicę | przed wyjazdem, do 30 dni w roku | utrata statusu na 90 dni |
+| zawiadomienie o wyjeździe za granicę ([karta EKUZ](/poradniki/karta-ekuz/) jest wtedy ważna 2 miesiące) | przed wyjazdem, do 30 dni w roku | utrata statusu na 90 dni |
 | udział w IPD i skierowaniach urzędu | wg wezwania | utrata statusu na 90 dni |
 
 **Kontakt co 90 dni** to nowość, na której łatwo się potknąć (art. 65 ust. 1 pkt 11). Urząd sam wzywa na spotkania z doradcą, ale jeśli przez 90 dni nie było żadnego kontaktu, status przepada. Bezpiecznie jest ustawić przypomnienie w kalendarzu i odzywać się regularnie – przez konto na praca.gov.pl, telefonicznie lub osobiście, zgodnie z tym, co wskaże urząd.

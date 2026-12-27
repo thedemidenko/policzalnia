@@ -188,7 +188,7 @@ Sąd ustanowi rozdzielność tylko z **ważnych powodów**. W orzecznictwie to p
 
 Inaczej niż umowa, wyrok może działać **wstecz** – w wyjątkowych wypadkach, zwłaszcza gdy małżonkowie żyli w rozłączeniu, sąd ustala rozdzielność od dnia wcześniejszego niż dzień złożenia pozwu (art. 52 § 2 KRO). Rozdzielności może żądać też **wierzyciel** jednego z małżonków, jeśli bez podziału majątku wspólnego nie odzyska długu stwierdzonego tytułem wykonawczym (art. 52 § 1a).
 
-Rozdzielność powstaje też **z mocy prawa** – z chwilą ubezwłasnowolnienia, ogłoszenia upadłości (art. 53 KRO) i orzeczenia separacji (art. 54 KRO).
+Rozdzielność powstaje też **z mocy prawa** – z chwilą ubezwłasnowolnienia, ogłoszenia upadłości (art. 53 KRO) i [orzeczenia separacji](/poradniki/separacja/) (art. 54 KRO).
 
 ## Jakie błędy najczęściej popełnia się przy intercyzie?
 

@@ -33,6 +33,7 @@ powiazane:
   - kalkulator-wynagrodzen
 poradniki:
   - delegacja-zagraniczna
+  - karta-ekuz
   - auto-prywatne-czy-sluzbowe
   - samochod-w-firmie
 zrodla:

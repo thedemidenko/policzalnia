@@ -4216,6 +4216,113 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Badania do pracy: termin okresowych, nowa praca, po chorobie (src/lib/badania-do-pracy.ts)
+  'badania-lekarskie-do-pracy': async () => {
+    const { nastepneBadanie, czyWstepne, czyKontrolne } = await import('./badania-do-pracy');
+    return (el) => {
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      const tn = (k: string, e: string, t: string, n: string, g: string) => `<label data-g="${g}">${e}<select data-s="${k}"><option value="tak">${t}</option><option value="nie">${n}</option></select></label>`;
+      el.innerHTML = `<h3>Kiedy musisz zrobić badania?</h3>
+        <label>Co chcesz sprawdzić<select data-s="co"><option value="okresowe">termin następnych badań</option><option value="nowa">zmieniam pracę</option><option value="choroba">wracam po chorobie</option></select></label>
+        <label data-g="okresowe">Rodzaj pracy<select data-s="st"><option value="komputer">przy komputerze</option><option value="fizyczna">ciężka fizyczna</option><option value="nocna">na zmiany lub w nocy</option><option value="wysokosc">na wysokości</option><option value="maszyny">wózki widłowe, maszyny</option><option value="kierowca">kierowanie pojazdami</option><option value="psychoruchowa">wymaga szybkiej reakcji</option><option value="glos">głosem, np. nauczanie</option></select></label>
+        <label data-g="okresowe">Twój wiek<input type="number" min="16" max="80" step="1" value="35" data-i="wiek"></label>
+        <label data-g="okresowe">Dzień ostatniego badania<input type="date" value="${dzis}" data-i="ost"></label>
+        <label data-g="nowa">Dni od końca poprzedniej umowy<input type="number" min="0" step="1" value="10" data-i="prz"></label>
+        ${tn('ten', 'Pracodawca', 'inny niż poprzednio', 'ten sam', 'nowa')}
+        ${tn('war', 'Stanowisko i warunki', 'takie same', 'inne', 'nowa')}
+        ${tn('orz', 'Ważne orzeczenie i skierowanie', 'mam', 'nie mam', 'nowa')}
+        ${tn('nieb', 'Praca szczególnie niebezpieczna', 'tak', 'nie', 'nowa')}
+        <label data-g="choroba">Ile dni trwała choroba<input type="number" min="0" step="1" value="31" data-i="chor"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      el.querySelector<HTMLSelectElement>('[data-s="nieb"]')!.value = 'nie';
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const lat = (m: number) => (m === 12 ? 'rok' : m === 30 ? '2,5 roku' : `${m / 12} ${m === 60 ? 'lat' : 'lata'}`);
+      const licz = () => {
+        const co = s('co');
+        el.querySelectorAll<HTMLElement>('[data-g]').forEach((x) => { x.style.display = x.dataset.g === co ? '' : 'none'; });
+        if (co === 'choroba') return czyKontrolne(+i('chor')) ? pokaz('Badania są potrzebne', 'Choroba trwała ponad 30 dni. Poproś w kadrach o skierowanie na badania kontrolne.') : pokaz('Badania nie są potrzebne', 'Wymaga ich dopiero choroba dłuższa niż 30 dni.');
+        if (co === 'nowa') {
+          const sam = s('ten') === 'nie', b = czyWstepne({ tenSamPracodawca: sam, przerwaDni: Math.max(0, +i('prz') || 0), aktualneOrzeczenie: s('orz') === 'tak', teSameWarunki: s('war') === 'tak', niebezpieczna: s('nieb') === 'tak' });
+          return b ? pokaz('Potrzebne nowe badania wstępne', 'Skierowanie wystawia i badania opłaca nowy pracodawca.') : pokaz('Nowe badania nie są potrzebne', sam ? 'Wracasz w ciągu 30 dni do tej samej pracy.' : 'Pokaż stare orzeczenie i skierowanie. Nowa firma musi potwierdzić, że warunki są takie same.');
+        }
+        if (!/^20\d\d-\d\d-\d\d$/.test(i('ost')) || !(+i('wiek') >= 16)) return pokaz('Uzupełnij wiek i datę', 'Datę ostatniego badania znajdziesz na orzeczeniu.');
+        const r = nastepneBadanie(s('st') as never, +i('wiek'), i('ost'));
+        pokaz(`Najpóźniej ${dt(r.najpozniej)}`, `${r.od === r.do ? `Odstęp z rozporządzenia: ${lat(r.do)}.` : `Odstęp z rozporządzenia: od ${r.od === 12 ? 'roku' : r.od === 30 ? '2,5 roku' : `${r.od / 12} lat`} do ${r.do / 12} lat, czyli najwcześniej ${dt(r.najwczesniej)}.`} Wiążąca jest data z Twojego orzeczenia.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // EKUZ: ważność karty i termin złożenia wniosku (src/lib/ekuz.ts)
+  'karta-ekuz': async () => {
+    const { waznoscEkuz, zlozDo, dniNaWydanie } = await import('./ekuz');
+    const { dodajDni } = await import('./kalendarz');
+    return (el) => {
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Do kiedy będzie ważna Twoja karta?</h3>
+        <label>Skąd masz ubezpieczenie<select data-s="gr"><option value="praca">umowa o pracę lub firma</option><option value="zlecenie">umowa zlecenia</option><option value="emeryt">emerytura (K 60+, M 65+)</option><option value="emeryt-wczesniej">wcześniejsza emerytura</option><option value="rencista">renta</option><option value="student">student, uczeń po 18. urodzinach</option><option value="dziecko">dziecko do 18 lat</option><option value="bezrobotny">urząd pracy</option><option value="ciaza">ciąża, bez ubezpieczenia</option><option value="inny">inne ubezpieczenie</option></select></label>
+        <label data-o="lur">Data urodzenia dziecka<input type="date" value="2018-06-01" data-i="ur"></label>
+        <label>Początek wyjazdu<input type="date" value="${dodajDni(dzis, 45)}" data-i="od"></label>
+        <label>Koniec wyjazdu<input type="date" value="${dodajDni(dzis, 55)}" data-i="do"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const licz = () => {
+        const g = s('gr') as Parameters<typeof waznoscEkuz>[0], ok = (x: string) => /^20\d\d-\d\d-\d\d$/.test(x);
+        o('lur').style.display = g === 'dziecko' ? '' : 'none';
+        o('lista').innerHTML = '';
+        if (!ok(i('od')) || !ok(i('do')) || i('do') < i('od') || (g === 'dziecko' && !ok(i('ur')))) return pokaz('Sprawdź daty', 'Koniec wyjazdu nie może być przed początkiem.');
+        const zl = zlozDo(i('od')), start = zl < dzis ? dzis : zl, w = waznoscEkuz(g, dzis, i('ur'));
+        if (w <= dzis) return pokaz('Wybierz inną grupę', 'Po 18. urodzinach karta zależy od własnego ubezpieczenia lub nauki.');
+        const wiersze: [string, string][] = [['Karta z wniosku złożonego dziś, ważna mniej więcej do', dt(w)], ['Złóż wniosek najpóźniej', zl < dzis ? 'od razu' : dt(zl)], ['Czas wysyłki z NFZ', `${dniNaWydanie(start)} dni roboczych`]];
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        if (w < i('do')) return pokaz('Karta wygaśnie przed końcem wyjazdu', 'Złóż wniosek bliżej wyjazdu. Jeśli to nie pomoże, zapytaj w oddziale NFZ.');
+        pokaz(zl < dzis ? 'Może nie dojść na czas' : 'Karta obejmie cały wyjazd', zl < dzis ? 'Zapytaj w oddziale NFZ o odbiór osobisty.' : 'Na pocztę doliczyliśmy tydzień. Datę ważności ustala NFZ.');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Separacja: wniosek czy pozew i koszt (src/lib/separacja.ts)
+  separacja: async () => {
+    const { separacja } = await import('./separacja');
+    return (el) => {
+      const tn = (k: string, e: string, tak: string, nie: string) => `<label data-g="${k}">${e}<select data-s="${k}"><option value="tak">${tak}</option><option value="nie">${nie}</option></select></label>`;
+      el.innerHTML = `<h3>Jakie pismo złożyć i ile zapłacisz?</h3>
+        ${tn('zg', 'Czy oboje chcecie separacji', 'tak', 'nie')}
+        ${tn('dz', 'Wspólne dzieci poniżej 18 lat', 'mamy', 'nie mamy')}
+        ${tn('wi', 'Czy sąd ma ustalić winę', 'tak', 'nie')}
+        ${tn('ro', 'Rozwód w przyszłości', 'prawdopodobny', 'nie planujemy')}
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      ['dz', 'wi', 'ro'].forEach((k) => { el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value = 'nie'; });
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const licz = () => {
+        const r = separacja({ zgoda: s('zg') === 'tak', dzieci: s('dz') === 'tak', wina: s('wi') === 'tak', potemRozwod: s('ro') === 'tak' });
+        el.querySelector<HTMLElement>('[data-g="wi"]')!.style.display = r.pismo === 'wniosek' ? 'none' : '';
+        const w: [string, string][] = [['Opłata na start', `${r.oplata} zł`]];
+        if (r.zwrot) w.push(['Zwrot po wyroku', `${r.zwrot} zł`]);
+        if (r.rozwod) w.push(['Późniejszy pozew o rozwód', `${r.rozwod} zł`], ['Razem', `${r.razem} zł`]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        pokaz(r.pismo === 'wniosek' ? 'Wspólny wniosek, 100 zł' : `Pozew jednej osoby, ${r.koszt} zł`, r.pismo === 'wniosek' ? 'Podpisujecie go oboje, a sąd nie ustala winy.' : r.zwrot ? 'Kwota po zwrocie połowy opłaty. Zwrot jest wtedy, gdy oboje nie chcecie ustalania winy.' : 'Przy sporze sąd nie oddaje połowy opłaty. Kosztami może obciążyć osobę winną.');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');
