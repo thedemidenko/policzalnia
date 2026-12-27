@@ -13,7 +13,7 @@ faq:
   - pytanie: Jak obliczyć inflację skumulowaną?
     odpowiedz: Pomnóż przez siebie wskaźniki z kolejnych lat (np. 1,051 × 1,144 × 1,114 dla lat 2021–2023) i odejmij 1. Wyjdzie 33,9%, a nie suma 30,9% – inflacja składa się jak procent składany. Kalkulator robi to na oficjalnych wskaźnikach GUS.
   - pytanie: Jaka była inflacja w Polsce w 2025 roku?
-    odpowiedz: Średnioroczna inflacja w 2025 r. wyniosła 3,6% (tyle samo co w 2024 r.), a w grudniu 2025 r. ceny były o 2,4% wyższe niż rok wcześniej. W październiku 2026 r. inflacja rok do roku wyniosła 3,5%.
+    odpowiedz: Średnioroczna inflacja w 2025 r. wyniosła 3,6% (tyle samo co w 2024 r.), a w grudniu 2025 r. ceny były o 2,4% wyższe niż rok wcześniej. W listopadzie 2026 r. inflacja rok do roku wyniosła 3,1%.
   - pytanie: Czym różni się inflacja średnioroczna od inflacji rok do roku?
     odpowiedz: Średnioroczna porównuje średni poziom cen z całego roku ze średnim z roku poprzedniego. Rok do roku (r/r) porównuje jeden miesiąc z tym samym miesiącem rok wcześniej – np. październik 2026 z październikiem 2025. Kalkulator używa średniorocznej, gdy wybierzesz „średnio w roku”, i miesięcznej, gdy wskażesz miesiące.
   - pytanie: Jak sprawdzić, czy moja pensja realnie wzrosła?
@@ -44,7 +44,7 @@ zrodla:
   - nazwa: Ustawa o denominacji złotego (Dz.U. 1994 nr 84 poz. 386)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19940840386
 autor: redakcja
-updated: 2026-11-25
+updated: 2026-12-28
 draft: false
 ---
 

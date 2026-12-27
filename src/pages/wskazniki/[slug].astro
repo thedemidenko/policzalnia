@@ -53,7 +53,7 @@ const w = WYKRESY[d.slug];
     <div class="wsk-zakresy" role="group" aria-label="Zakres wykresu">{w.zakresy.map(([n, l]) => <button type="button" data-lata={l} aria-pressed="false">{n}</button>)}</div>
     <div class="wsk-plotno"></div>
     <div class="wl-legenda"></div>
-    <p class="wykres-zrodlo">{w.zrodlo}. <a href={`/wskazniki/${d.slug}.csv`} download>Pobierz dane (CSV)</a></p>
+    <p class="wykres-zrodlo">{w.zrodlo}. <a href={`/wskazniki/${d.slug}.csv`} download>Pobierz dane (CSV)</a> <button type="button" class="wsk-png" data-png>Pobierz wykres (PNG)</button></p>
   </figure>
 
   {spis.length > 2 && (

@@ -593,6 +593,7 @@ mark, .zakresl {
 .wsk-dymek { position: absolute; top: 4px; pointer-events: none; display: grid; gap: 3px; padding: 8px 11px; border: 1.5px solid var(--tusz); border-radius: 10px; background: var(--kartka); font-size: .82rem; line-height: 1.35; max-width: 70%; box-shadow: var(--cien); }
 .wsk-dymek[hidden] { display: none; }
 .wsk-dymek i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--k); margin-right: 5px; }
+.wsk-png { font: inherit; padding: 0; margin-left: 10px; border: 0; background: none; color: var(--dlugopis); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; }
 .wsk-wiecej { margin: -4px 0 1.2em; }
 .wsk-wiecej summary { cursor: pointer; font-weight: 600; color: var(--dlugopis); padding: 8px 0; }
 .wsk-szukaj { display: grid; gap: 6px; margin: 1em 0 .4em; }

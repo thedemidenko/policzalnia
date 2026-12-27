@@ -9,7 +9,7 @@ kalkulator: waloryzacja-czynszu
 lead: Wpisz obecny czynsz i wybierz, jak umowa określa waloryzację – o średnioroczną inflację GUS, o wskaźnik za wybrany miesiąc albo narastająco od dnia podpisania umowy. Kalkulator poda nowy czynsz, kwotę podwyżki i rozpisze kolejne waloryzacje rok po roku.
 faq:
   - pytanie: O ile można podnieść czynsz w 2027 roku?
-    odpowiedz: O średnioroczną inflację za 2026 r. – taka podwyżka czynszu za mieszkanie jest z mocy prawa uzasadniona (art. 8a ust. 4e ustawy o ochronie praw lokatorów). GUS ogłosi wskaźnik w połowie stycznia 2027 r. Z danych do października 2026 r. wychodzi ok. 2,8%, czyli przy czynszu 3000 zł podwyżka o ok. 84 zł.
+    odpowiedz: O średnioroczną inflację za 2026 r. – taka podwyżka czynszu za mieszkanie jest z mocy prawa uzasadniona (art. 8a ust. 4e ustawy o ochronie praw lokatorów). GUS ogłosi wskaźnik w połowie stycznia 2027 r. Z danych do listopada 2026 r. wychodzi ok. 3%, czyli przy czynszu 3000 zł podwyżka o ok. 90 zł.
   - pytanie: Ile wyniosła inflacja do waloryzacji czynszu w 2026 roku?
     odpowiedz: Średnioroczna inflacja za 2025 r. wyniosła 3,6% – o tyle można było zwaloryzować czynsz w 2026 r. Czynsz 3000 zł rósł wtedy do 3108 zł.
   - pytanie: Czy waloryzacja czynszu wymaga aneksu do umowy?
@@ -19,7 +19,7 @@ faq:
   - pytanie: Jak często można podnosić czynsz za mieszkanie?
     odpowiedz: Nie częściej niż co 6 miesięcy, licząc od dnia, w którym zaczęła obowiązywać poprzednia podwyżka (art. 9 ust. 1b ustawy o ochronie praw lokatorów). Limit nie dotyczy opłat niezależnych od właściciela, np. za media.
   - pytanie: Czy przy waloryzacji czynszu trzeba podnieść kaucję?
-    odpowiedz: Najemca nie dopłaca kaucji, ale przy zwrocie liczy się ją od aktualnego czynszu – zwrot to czynsz z dnia zwrotu razy krotność przyjęta przy wpłacie, nie mniej niż kaucja wpłacona (art. 6 ust. 3 ustawy o ochronie praw lokatorów, także przy najmie okazjonalnym i instytucjonalnym). Kaucja 2 × 3000 zł po waloryzacji czynszu do 3084 zł oznacza zwrot 6168 zł.
+    odpowiedz: Najemca nie dopłaca kaucji, ale przy zwrocie liczy się ją od aktualnego czynszu – zwrot to czynsz z dnia zwrotu razy krotność przyjęta przy wpłacie, nie mniej niż kaucja wpłacona (art. 6 ust. 3 ustawy o ochronie praw lokatorów, także przy najmie okazjonalnym i instytucjonalnym). Kaucja 2 × 3000 zł po waloryzacji czynszu do 3090 zł oznacza zwrot 6180 zł.
 powiazane:
   - podatek-od-najmu
   - inflacja
@@ -41,7 +41,7 @@ zrodla:
   - nazwa: GUS – wskaźniki cen towarów i usług konsumpcyjnych (roczne i miesięczne)
     url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/
 autor: redakcja
-updated: 2026-12-08
+updated: 2026-12-28
 draft: false
 ---
 
@@ -57,23 +57,23 @@ Opcja „bez obniżki przy deflacji” sprawia, że przy ujemnym wskaźniku czyn
 
 ```liczby
 3,6% | inflacja za 2025 – waloryzacja w 2026
-ok. 2,8% | szacunek za 2026 – waloryzacja w 2027
+ok. 3% | szacunek za 2026 – waloryzacja w 2027
 3 miesiące | wypowiedzenie wysokości czynszu
 co 6 miesięcy | najczęściej można podnosić czynsz
 ```
 
 ## O ile wzrośnie czynsz w 2027 roku?
 
-O średnioroczną inflację za 2026 r., którą Prezes GUS ogłosi w połowie stycznia 2027 r. w Monitorze Polskim. Z cen z miesięcy, które już znamy (do października 2026 r.), wychodzi **ok. 2,8%**. Po komunikacie GUS wpiszemy wskaźnik oficjalny.
+O średnioroczną inflację za 2026 r., którą Prezes GUS ogłosi w połowie stycznia 2027 r. w Monitorze Polskim. Z cen z miesięcy, które już znamy (do listopada 2026 r.), wychodzi **ok. 3%**. Po komunikacie GUS wpiszemy wskaźnik oficjalny.
 
-| Czynsz dziś | Podwyżka o 2,8% | Nowy czynsz | Rocznie więcej |
+| Czynsz dziś | Podwyżka o 3% | Nowy czynsz | Rocznie więcej |
 | --- | --- | --- | --- |
-| 2000&nbsp;zł | 56&nbsp;zł | 2056&nbsp;zł | 672&nbsp;zł |
-| 2500&nbsp;zł | 70&nbsp;zł | 2570&nbsp;zł | 840&nbsp;zł |
-| 3000&nbsp;zł | 84&nbsp;zł | 3084&nbsp;zł | 1008&nbsp;zł |
-| 4000&nbsp;zł | 112&nbsp;zł | 4112&nbsp;zł | 1344&nbsp;zł |
+| 2000&nbsp;zł | 60&nbsp;zł | 2060&nbsp;zł | 720&nbsp;zł |
+| 2500&nbsp;zł | 75&nbsp;zł | 2575&nbsp;zł | 900&nbsp;zł |
+| 3000&nbsp;zł | 90&nbsp;zł | 3090&nbsp;zł | 1080&nbsp;zł |
+| 4000&nbsp;zł | 120&nbsp;zł | 4120&nbsp;zł | 1440&nbsp;zł |
 
-Masz już pismo z nową kwotą? O ile procent rośnie czynsz, pokaże [kalkulator procentowy](/oszczedzanie/kalkulator-procentowy/) – np. zmiana z 2500 na 2570 zł to 2,8%.
+Masz już pismo z nową kwotą? O ile procent rośnie czynsz, pokaże [kalkulator procentowy](/oszczedzanie/kalkulator-procentowy/) – np. zmiana z 2500 na 2575 zł to 3%.
 
 ## Jakie były wskaźniki waloryzacji czynszu w poprzednich latach?
 
@@ -86,7 +86,7 @@ Masz już pismo z nową kwotą? O ile procent rośnie czynsz, pokaże [kalkulato
 | 2023 | 11,4% | 2024 | 2785,00&nbsp;zł |
 | 2024 | 3,6% | 2025 | 2590,00&nbsp;zł |
 | 2025 | 3,6% | 2026 | 2590,00&nbsp;zł |
-| 2026 | ok. 2,8% (szacunek) | 2027 | 2570,00&nbsp;zł |
+| 2026 | ok. 3% (szacunek) | 2027 | 2575,00&nbsp;zł |
 
 Ostatnia kolumna pokazuje jedną waloryzację czynszu 2500 zł. Gdyby czynsz 2500 zł ustalony w 2021 r. waloryzować co roku aż do 2027 r., urósłby do **ok. 3695 zł** – o 48%. Najwięcej dały lata 2023 i 2024, gdy inflacja przekraczała 10%.
 

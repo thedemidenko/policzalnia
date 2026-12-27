@@ -97,7 +97,7 @@ Dodatek nie jest zwolniony z podatku. ZUS pobiera od niego zaliczkę (art. 34 us
 | od marca – szacunek ostrożny | 4833,19&nbsp;zł | **4118,20&nbsp;zł** |
 | od marca – szacunek wyższy | 4848,10&nbsp;zł | **4129,77&nbsp;zł** |
 
-W szacunkach na 2027 r. renta rośnie o 3,48% albo 3,96%, a dodatek o średnią inflację za 2026 r. – przyjęliśmy 3% i 3,2% (średnia odczytów od stycznia do października 2026 r. to 3,0%). Dokładny wskaźnik GUS poda w styczniu, a ZUS ogłosi kwotę dodatku przed marcem.
+W szacunkach na 2027 r. renta rośnie o 3,48% albo 3,96%, a dodatek o średnią inflację za 2026 r. – przyjęliśmy 3% i 3,2% (średnia odczytów od stycznia do listopada 2026 r. to 3,0%). Dokładny wskaźnik GUS poda w styczniu, a ZUS ogłosi kwotę dodatku przed marcem.
 
 Dodatek przyznaje ZUS **na wniosek** – z zaświadczeniem o stanie zdrowia wystawionym nie wcześniej niż miesiąc przed złożeniem wniosku. Niezdolność do samodzielnej egzystencji ustala lekarz orzecznik. Dodatek wypłaca się razem z rentą.
 

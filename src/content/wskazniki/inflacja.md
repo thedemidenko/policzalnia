@@ -22,7 +22,7 @@ faq:
   - pytanie: "Ile wyniosła inflacja w {{inf_sr_rok}} roku?"
     odpowiedz: "Średnioroczna inflacja w {{inf_sr_rok}} r. wyniosła {{inf_sr}}, a rok wcześniej {{inf_sr_pop}}. Wskaźnik za {{inf_od_rok}} r. GUS ogłosi w styczniu."
   - pytanie: "Kiedy GUS poda następne dane o inflacji?"
-    odpowiedz: "Pełny odczyt za listopad 2026 r. zaplanowano na {{inf_pelne}} Szybki szacunek pojawia się pod koniec miesiąca, a pełne dane około 15. dnia następnego miesiąca."
+    odpowiedz: "Pełny odczyt za grudzień 2026 r. pojawi się w połowie stycznia 2027 r. Szybki szacunek pojawia się pod koniec miesiąca, a pełne dane około 15. dnia następnego miesiąca."
   - pytanie: "Czym jest szybki szacunek inflacji?"
     odpowiedz: "To wstępny wskaźnik GUS publikowany pod koniec miesiąca. Pełne dane z podziałem na grupy towarów mogą się od niego nieznacznie różnić."
   - pytanie: "Czy niższa inflacja oznacza, że ceny spadają?"
@@ -30,14 +30,14 @@ faq:
   - pytanie: "Kiedy inflacja była najwyższa?"
     odpowiedz: "W XXI wieku najwyższa była w {{inf_szczyt_okres}} – {{inf_szczyt}} rok do roku. W 1990 r. ceny wzrosły średnio o 585,8%."
 zrodla:
-  - nazwa: "GUS – szybki szacunek inflacji w listopadzie 2026 r."
-    url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/szybki-szacunek-wskaznika-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,21,47.html
+  - nazwa: "GUS – inflacja w listopadzie 2026 r. (15.12.2026)"
+    url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,2,181.html
   - nazwa: "GUS – wskaźniki cen towarów i usług konsumpcyjnych (miesięczne i roczne)"
     url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/
   - nazwa: "NBP – polityka pieniężna i cel inflacyjny"
     url: https://nbp.pl/polityka-pieniezna/
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 

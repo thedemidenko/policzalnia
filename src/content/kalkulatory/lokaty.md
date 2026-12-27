@@ -50,7 +50,7 @@ zrodla:
   - nazwa: GUS – wskaźniki cen towarów i usług konsumpcyjnych
     url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -149,7 +149,7 @@ Przy kwotach powyżej 100 000 euro (ok. 448 000 zł) pamiętaj o limicie gwaranc
 
 ## Lokata a inflacja – czy lokata się opłaca?
 
-Zysk z lokaty trzeba porównać z inflacją. W październiku 2026 r. ceny rosły o **3,5% rok do roku** (GUS). Lokata 10 000 zł na 5% daje po roku 405 zł na czysto, czyli 4,05% – po uwzględnieniu [inflacji](/wskazniki/inflacja/) realny zysk to tylko **53 zł**. Lokata na 4% (3,24% netto) przy takiej inflacji już traci na wartości. Kalkulator pokazuje realny zysk – inflację zmienisz w „Więcej opcji”.
+Zysk z lokaty trzeba porównać z inflacją. W listopadzie 2026 r. ceny rosły o **3,1% rok do roku** (GUS). Lokata 10 000 zł na 5% daje po roku 405 zł na czysto, czyli 4,05% – po uwzględnieniu [inflacji](/wskazniki/inflacja/) realny zysk to tylko **92 zł**. Lokata na 4% (3,24% netto) wychodzi przy takiej inflacji prawie na zero, a na 3,8% i mniej już traci na wartości. Kalkulator pokazuje realny zysk – inflację zmienisz w „Więcej opcji”.
 
 ## Lokata odnawialna, promocyjna i na nowe środki
 

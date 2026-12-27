@@ -3,7 +3,7 @@
 //   art. 8a ust. 4e ustawy o ochronie praw lokatorów – podwyżka do tego wskaźnika jest uzasadniona),
 // – miesięczna: o wskaźnik r/r za wybrany miesiąc,
 // – narastająco: o inflację od miesiąca ustalenia czynszu do ostatniego dostępnego miesiąca.
-import { inflacjaRoczna, inflacjaRr, OST_MIES, OST_ROK, poziom, przelicz } from './inflacja';
+import { inflacjaRoczna, inflacjaRr, OST_MIES, OST_ROK, przelicz } from './inflacja';
 
 const gr = (x: number) => Math.round(x * 100) / 100;
 
@@ -12,9 +12,10 @@ export function wskaznikRoczny(rok: number): { proc: number; szacunek: boolean }
   const v = inflacjaRoczna(rok);
   if (v != null) return { proc: Math.round(v * 10) / 10, szacunek: false };
   if (rok !== OST_ROK) return null;
-  const a = poziom({ rok }), b = poziom({ rok: rok - 1 });
-  if (a == null || b == null) return null;
-  return { proc: Math.round((a / b - 1) * 1000) / 10, szacunek: true }; // GUS podaje z dokładnością do 0,1
+  // średnia odczytów rok do roku – daje to samo co wskaźnik narastający GUS (I–XI 2026: 3,0%); porównanie z całym poprzednim rokiem zaniżałoby wynik
+  const rr = Array.from({ length: OST_MIES }, (_, i) => inflacjaRr(rok, i + 1)).filter((x): x is number => x != null);
+  if (!rr.length) return null;
+  return { proc: Math.round((rr.reduce((s, x) => s + x, 0) / rr.length) * 10) / 10, szacunek: true }; // GUS podaje z dokładnością do 0,1
 }
 
 export interface KrokWaloryzacji { rok: number; zaRok: number; proc: number; szacunek: boolean; przed: number; po: number }
