@@ -29,6 +29,7 @@ powiazane:
   - kredyt-gotowkowy
 poradniki:
   - pcc-kupno-samochodu
+  - umowa-pozyczki
   - darowizna-od-rodzicow
   - dozywocie-czy-darowizna
   - samochod-w-firmie
@@ -109,7 +110,7 @@ Pokrewieństwo nie zwalnia z PCC przy **sprzedaży** – syn kupujący auto od o
 | zięć, synowa, teściowie (reszta I grupy) | zwolniona | 0,5% od nadwyżki |
 | pozostali | 0,5% (do 1000&nbsp;zł zwolniona) | 0,5% |
 
-Limit 36 120 zł to kwota wolna dla I grupy z ustawy o podatku od spadków i darowizn – **pożyczki od tej samej osoby z 5 lat sumuje się**. Przy pożyczce od najbliższej rodziny ponad limit trzeba spełnić **dwa warunki**: złożyć PCC-3 w ciągu 14 dni od umowy i udokumentować otrzymanie pieniędzy przelewem na konto bankowe (lub w SKOK-u albo przekazem pocztowym). Bez nich zwolnienie przepada, a jeśli pożyczka wyjdzie na jaw dopiero w kontroli, stawka wyniesie **20%** (art. 7 ust. 5).
+Limit 36 120 zł to kwota wolna dla I grupy z ustawy o podatku od spadków i darowizn – **pożyczki od tej samej osoby z 5 lat sumuje się**. Przy pożyczce od najbliższej rodziny ponad limit trzeba spełnić **dwa warunki**: złożyć PCC-3 w ciągu 14 dni od umowy i udokumentować otrzymanie pieniędzy przelewem na konto bankowe (lub w SKOK-u albo przekazem pocztowym). Bez nich zwolnienie przepada, a jeśli pożyczka wyjdzie na jaw dopiero w kontroli, stawka wyniesie **20%** (art. 7 ust. 5). Krok po kroku opisuje to poradnik [umowa pożyczki od rodziny](/poradniki/umowa-pozyczki/), a gotowy dokument ma [wzór umowy pożyczki](/wzory/umowa-pozyczki/).
 
 ## Jak i do kiedy złożyć PCC-3?
 

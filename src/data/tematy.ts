@@ -41,7 +41,7 @@ export const TEMATY: Temat[] = [
     sekcja: 'praca',
     poradniki: [
       'placa-minimalna', 'umowa-zlecenie-prawa', 'umowa-o-dzielo-kiedy-mozna', 'umowa-na-czas-okreslony', 'czas-pracy',
-      'dni-wolne-2027', 'praca-w-swieta', 'praca-zdalna', 'urlop-na-zadanie', 'urlop-okolicznosciowy', 'urlop-bezplatny', 'urlop-czy-ekwiwalent', 'l4-80-czy-100',
+      'dni-wolne-2027', 'praca-w-swieta', 'praca-zdalna', 'urlop-na-zadanie', 'urlop-okolicznosciowy', 'urlop-bezplatny', 'urlop-czy-ekwiwalent', 'l4-80-czy-100', 'l4-w-ciazy',
       'zasilek-chorobowy-po-ustaniu-zatrudnienia', 'swiadczenie-rehabilitacyjne', 'wypadek-przy-pracy', 'wypowiedzenie-czy-porozumienie', 'zwolnienie-z-pracy', 'swiadectwo-pracy', 'utrata-pracy-urzad-pracy',
       'delegacja-zagraniczna', 'premia-swiateczna', 'swiadczenie-urlopowe', 'wczasy-pod-grusza', 'nagroda-jubileuszowa',
       'trzynastka', 'koszt-pracownika',
@@ -95,7 +95,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o mieszkaniu: zakup krok po kroku, wkład własny, kupić czy wynajmować, ryczałt od najmu, podwyżka czynszu, sprzedaż przed 5 latami.',
     sekcja: 'kredyty',
     poradniki: [
-      'zakup-mieszkania-krok-po-kroku', 'zadatek-a-zaliczka', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-okazjonalny', 'najem-krotkoterminowy',
+      'zakup-mieszkania-krok-po-kroku', 'zadatek-a-zaliczka', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-okazjonalny', 'wypowiedzenie-umowy-najmu', 'najem-krotkoterminowy',
       'podwyzka-czynszu', 'sprzedaz-mieszkania-przed-5-latami', 'ulga-mieszkaniowa', 'podatek-od-nieruchomosci', 'ulga-termomodernizacyjna',
     ],
   },
@@ -110,7 +110,7 @@ export const TEMATY: Temat[] = [
     poradniki: [
       'jak-zwiekszyc-zdolnosc-kredytowa', 'raty-rowne-czy-malejace', 'stala-czy-zmienna-stopa', 'skrocic-okres-czy-obnizyc-rate',
       'nadplacac-kredyt-czy-inwestowac', 'refinansowanie-kredytu-hipotecznego', 'konsolidacja-kredytow', 'raport-bik', 'upadlosc-konsumencka', 'zwrot-prowizji',
-      'wakacje-kredytowe', 'raty-zero-procent', 'nie-mam-z-czego-splacac-kredytu', 'komornik-zajal-konto', 'jak-odzyskac-dlug',
+      'wakacje-kredytowe', 'raty-zero-procent', 'nie-mam-z-czego-splacac-kredytu', 'komornik-zajal-konto', 'umowa-pozyczki', 'jak-odzyskac-dlug',
     ],
   },
   {

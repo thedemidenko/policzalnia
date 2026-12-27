@@ -28,6 +28,7 @@ powiazane:
   - kredyt-hipoteczny
   - kalkulator-procentowy
 poradniki:
+  - wypowiedzenie-umowy-najmu
   - ryczalt-od-najmu
   - najem-okazjonalny
   - kupic-czy-wynajmowac-mieszkanie
@@ -96,7 +97,7 @@ Zasady dla najmu mieszkań ustala ustawa o ochronie praw lokatorów:
 - **wypowiedzenie na piśmie** – właściciel wypowiada dotychczasową wysokość czynszu pod rygorem nieważności na piśmie, z 3-miesięcznym wyprzedzeniem (umowa może przewidzieć dłuższy termin), na koniec miesiąca kalendarzowego (art. 8a ust. 1–3),
 - **nie częściej niż co 6 miesięcy** – licząc od dnia, w którym zaczęła obowiązywać poprzednia podwyżka (art. 9 ust. 1b),
 - **podwyżka o inflację jest uzasadniona** – podwyżka do wysokości średniorocznej inflacji za poprzedni rok jest z mocy prawa uzasadniona (art. 8a ust. 4e). Wyższą podwyżkę, przy czynszu powyżej 3% wartości odtworzeniowej lokalu rocznie, właściciel musi umieć uzasadnić kosztami utrzymania, zwrotem kapitału i godziwym zyskiem,
-- **prawa najemcy** – w ciągu 2 miesięcy od wypowiedzenia najemca może odmówić przyjęcia podwyżki (umowa rozwiązuje się z końcem okresu wypowiedzenia) albo zakwestionować ją w sądzie – wtedy to właściciel musi udowodnić, że jest zasadna (art. 8a ust. 5).
+- **prawa najemcy** – w ciągu 2 miesięcy od wypowiedzenia najemca może odmówić przyjęcia podwyżki (umowa rozwiązuje się tak jak przy [wypowiedzeniu najmu](/poradniki/wypowiedzenie-umowy-najmu/), z końcem miesiąca) albo zakwestionować ją w sądzie – wtedy to właściciel musi udowodnić, że jest zasadna (art. 8a ust. 5).
 
 Te zasady nie dotyczą **najmu okazjonalnego i instytucjonalnego** – tam art. 8a i 9 nie stosuje się (art. 19e i 19j), więc o podwyżce decyduje wyłącznie umowa. Dlatego w takich umowach klauzula waloryzacyjna jest szczególnie ważna.
 

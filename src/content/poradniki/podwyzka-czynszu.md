@@ -106,7 +106,7 @@ Pismo trzeba **doręczyć** – osobiście za pokwitowaniem albo listem polecony
 Lokator ma **2 miesiące od wypowiedzenia** na reakcję (art. 8a ust. 5):
 
 - **przyjąć podwyżkę** – nic nie robi i od końca okresu wypowiedzenia płaci nowy czynsz,
-- **odmówić na piśmie** – umowa rozwiązuje się z końcem okresu wypowiedzenia, a do tego dnia obowiązuje dotychczasowy czynsz,
+- **odmówić na piśmie** – umowa rozwiązuje się z końcem okresu wypowiedzenia, a do tego dnia obowiązuje dotychczasowy czynsz. Możesz też z własnej inicjatywy [wypowiedzieć umowę najmu](/poradniki/wypowiedzenie-umowy-najmu/) z terminem z umowy,
 - **pozwać właściciela** – o ustalenie, że podwyżka jest niezasadna albo zasadna w innej wysokości. W czasie procesu płaci dotychczasowy czynsz, a **zasadność podwyżki musi udowodnić właściciel**.
 
 Jeśli sąd uzna podwyżkę za zasadną – w całości lub w części – lokator dopłaca różnicę od końca okresu wypowiedzenia (art. 8a ust. 6b). Pozew ma sens głównie przy podwyżkach ponad inflację: podwyżkę o wskaźnik GUS ustawa z góry uznaje za uzasadnioną.

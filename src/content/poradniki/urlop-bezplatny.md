@@ -163,7 +163,7 @@ Załatw to przed upływem 30 dni. Przy wyjeździe za granicę pamiętaj, że kar
 
 ### Co z zasiłkiem macierzyńskim?
 
-Jeśli dziecko urodzi się w trakcie urlopu bezpłatnego, zasiłek macierzyński za ten czas **nie przysługuje**. Dostaniesz go dopiero za okres po zakończeniu urlopu. W ciąży lepiej więc nie planować długiego urlopu bezpłatnego, a już udzielony spróbować skrócić za zgodą firmy.
+Jeśli dziecko urodzi się w trakcie urlopu bezpłatnego, zasiłek macierzyński za ten czas **nie przysługuje**. Dostaniesz go dopiero za okres po zakończeniu urlopu. W ciąży lepiej więc nie planować długiego urlopu bezpłatnego, a już udzielony spróbować skrócić za zgodą firmy. Gdy powodem jest zdrowie, właściwą drogą jest [płatne zwolnienie w ciąży](/poradniki/l4-w-ciazy/).
 
 ## Czy urlop bezpłatny wlicza się do stażu pracy?
 

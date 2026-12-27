@@ -98,7 +98,7 @@ Do osób po ustaniu ubezpieczenia stosuje się też art. 17. **Praca zarobkowa w
 
 Za dni po końcu umowy zasiłek przysługuje **najwyżej przez 91 dni** (art. 8 ust. 2). Limit nie dotyczy niezdolności do pracy:
 
-- **w czasie ciąży** – okres zasiłkowy to wtedy 270 dni,
+- **w czasie ciąży** – okres zasiłkowy to wtedy 270 dni (więcej: [L4 w ciąży](/poradniki/l4-w-ciazy/)),
 - spowodowanej **gruźlicą** – również 270 dni,
 - związanej z **badaniami kandydatów na dawców** komórek, tkanek i narządów – do 182 dni.
 

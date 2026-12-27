@@ -32,6 +32,7 @@ powiazane:
 poradniki:
   - ryczalt-od-najmu
   - najem-okazjonalny
+  - wypowiedzenie-umowy-najmu
   - najem-krotkoterminowy
   - kupic-czy-wynajmowac-mieszkanie
 zrodla:

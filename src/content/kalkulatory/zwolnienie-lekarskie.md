@@ -33,6 +33,7 @@ powiazane:
 poradniki:
   - zasilek-chorobowy-po-ustaniu-zatrudnienia
   - l4-80-czy-100
+  - l4-w-ciazy
   - swiadczenie-rehabilitacyjne
   - zwolnienie-z-pracy
 zrodla:
@@ -64,7 +65,7 @@ Jeśli w tym roku było już zwolnienie, wpisz liczbę tamtych dni – od nich z
 | Sytuacja | Stawka |
 | --- | --- |
 | Choroba, także pobyt w szpitalu | **80%** |
-| Choroba w czasie ciąży | **100%** |
+| Choroba w czasie ciąży ([zasady L4 w ciąży](/poradniki/l4-w-ciazy/)) | **100%** |
 | Wypadek w drodze do pracy lub z pracy | **100%** |
 | Badania i zabieg dawcy komórek, tkanek, narządów | **100%** |
 | Wypadek przy pracy, choroba zawodowa | 100% (zasiłek z ubezpieczenia wypadkowego) |

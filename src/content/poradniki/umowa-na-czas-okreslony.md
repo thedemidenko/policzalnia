@@ -147,7 +147,7 @@ Umowa na czas określony albo na okres próbny dłuższy niż miesiąc, która r
 
 Wyjątek: umowa **na zastępstwo** nieobecnego pracownika kończy się normalnie, także w ciąży.
 
-W czasie ciąży pracodawca nie może wypowiedzieć umowy ani rozwiązać jej bez wypowiedzenia – chyba że z twojej winy i za zgodą związku zawodowego albo przy upadłości lub likwidacji firmy. Umowa, która skończy się w dniu porodu, nie przedłuża się już do końca urlopu macierzyńskiego – zasiłek macierzyński wypłaca wtedy bezpośrednio ZUS.
+W czasie ciąży pracodawca nie może wypowiedzieć umowy ani rozwiązać jej bez wypowiedzenia – chyba że z twojej winy i za zgodą związku zawodowego albo przy upadłości lub likwidacji firmy. Umowa, która skończy się w dniu porodu, nie przedłuża się już do końca urlopu macierzyńskiego – zasiłek macierzyński wypłaca wtedy bezpośrednio ZUS. Ile dostaniesz do porodu na zwolnieniu, policzysz w poradniku [L4 w ciąży](/poradniki/l4-w-ciazy/).
 
 ![Pracownica w ciąży pracuje przy laptopie w biurze](../../assets/poradniki/umowa-na-czas-okreslony/ciaza.jpg)
 
