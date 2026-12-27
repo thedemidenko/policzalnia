@@ -32,6 +32,24 @@ describe('wzory pism', () => {
     const t = tekst('rezygnacja-z-ppk', { imie: 'Łucja', nazw: 'Żak', pesel: '90010112345', prac: 'Firma' });
     for (const x of ['ŁUCJA', 'ŻAK', '90010112345', 'FIRMA', '250 zł', '240 zł', '1,5%']) expect(t).toContain(x);
   });
+  it('najem: najemca, właściciel i wady', () => {
+    const b = { dor: '2027-01-15', umowa: '2024-05-01' };
+    const t = tekst('wypowiedzenie-umowy-najmu', b);
+    expect(t).toContain('art. 688'); expect(t).toContain('30 kwietnia 2027 r.'); expect(t).not.toMatch(/r\.\./);
+    expect(tekst('wypowiedzenie-umowy-najmu', { ...b, mies: '1' })).toContain('28 lutego 2027 r.');
+    const w = tekst('wypowiedzenie-umowy-najmu', { ...b, strona: 'wlasciciel', powod: 'zaleglosc', upo: '2026-11-20', opis: 'brak czynszu.' });
+    expect(w).toContain('art. 11 ust. 2 pkt 2'); expect(w).toContain('28 lutego 2027 r.'); expect(w).toContain('20 listopada 2026 r.');
+    expect(tekst('wypowiedzenie-umowy-najmu', { ...b, umowaTyp: 'okreslona', podstawa: 'wady', wady: 'grzyb' })).toContain('art. 682');
+  });
+  it('umowa pożyczki: raty, odsetki i uwaga o podatku', () => {
+    const t = tekst('umowa-pozyczki', { kwota: '10000', zwrot: 'raty', n: '3', od: '2027-02-01', ods: 'tak', proc: '5', data: '2027-01-04' });
+    expect(t).toContain('Liczba rat: 3'); expect(t).toContain('1 kwietnia 2027 r.'); expect(t).toContain('5% w stosunku rocznym');
+    expect(tekst('umowa-pozyczki', { zwrot: 'bez' })).toContain('6 tygodni');
+    const u = PISMA['umowa-pozyczki'].uwagi!;
+    expect(u({ kwota: '50000', rel: 'najblizsza', data: '2027-01-04' })[0]).toContain('18 stycznia 2027 r.');
+    expect(u({ kwota: '50000', rel: 'inni' })[0]).toContain('0,5%');
+    expect(u({ kwota: '30000', rel: 'najblizsza' })[0]).toContain('nie trzeba');
+  });
   it('puste wzory tworzą plik docx', () => {
     for (const p of Object.values(PISMA)) { const b = docx(p.nazwa, p.tresc(domyslne(p))); expect(String.fromCharCode(b[0], b[1])).toBe('PK'); expect(p.tresc(domyslne(p)).map((a) => a.t).join()).not.toMatch(/undefined|NaN/); }
   });

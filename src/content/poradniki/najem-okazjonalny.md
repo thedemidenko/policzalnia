@@ -231,7 +231,7 @@ Umowę na czas oznaczony obie strony mogą wypowiedzieć tylko w przypadkach wsk
 - z **miesięcznym wyprzedzeniem, na koniec miesiąca**, gdy najemca zalega z czynszem lub opłatami za **3 pełne okresy** i nie zapłacił w dodatkowym miesięcznym terminie po pisemnym uprzedzeniu, niszczy lokal mimo upomnienia albo podnajął go bez zgody (art. 11 ust. 2 pkt 1–3),
 - z **7-dniowym wyprzedzeniem**, gdy najemca w 21 dni nie wskazał nowego lokalu zastępczego (art. 19d ust. 5).
 
-Najemca może wypowiedzieć umowę przed terminem w przypadkach przewidzianych w umowie albo natychmiast, gdy lokal ma wady zagrażające zdrowiu (art. 682 KC). Bez takiej klauzuli zostaje porozumienie z właścicielem.
+Najemca może wypowiedzieć umowę przed terminem w przypadkach przewidzianych w umowie albo natychmiast, gdy lokal ma wady zagrażające zdrowiu (art. 682 KC). Bez takiej klauzuli zostaje porozumienie z właścicielem. Terminy przy zwykłej umowie porównujemy w poradniku [wypowiedzenie umowy najmu](/poradniki/wypowiedzenie-umowy-najmu/).
 
 ## Jaki podatek płaci się od najmu okazjonalnego?
 

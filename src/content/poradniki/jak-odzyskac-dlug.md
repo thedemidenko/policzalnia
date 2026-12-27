@@ -95,7 +95,7 @@ Najmocniejsze dowody:
 
 > **Przykład.** Pożyczasz bratu 8000 zł przelewem bez tytułu. Rok później brat twierdzi, że to był prezent. Jeśli masz jego SMS „dzięki, oddam do wakacji”, sąd dopuści też świadków. Bez wiadomości sprawa jest trudna.
 
-Na przyszłość: wpisuj w tytule przelewu „pożyczka do [data]” i proś o potwierdzenie w wiadomości. Pożyczki w rodzinie mogą wymagać zgłoszenia do urzędu skarbowego – zasady przy darowiznach i pożyczkach od bliskich opisujemy w poradniku [darowizna od rodziców](/poradniki/darowizna-od-rodzicow/).
+Na przyszłość: wpisuj w tytule przelewu „pożyczka do [data]” i proś o potwierdzenie w wiadomości. Najbezpieczniej jest spisać [umowę pożyczki](/poradniki/umowa-pozyczki/) – wyjaśniamy tam też, kiedy trzeba zgłosić ją do urzędu skarbowego. Gdy pieniądze nie mają wrócić, przeczytaj o [darowiźnie od rodziców](/poradniki/darowizna-od-rodzicow/).
 
 ## Jak napisać wezwanie do zapłaty?
 

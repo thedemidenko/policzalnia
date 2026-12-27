@@ -4100,6 +4100,122 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Wypowiedzenie najmu mieszkania: ostatni dzień umowy (src/lib/wypowiedzenie-najmu.ts)
+  'wypowiedzenie-umowy-najmu': async () => {
+    const { koniecNajemca, koniecWlasciciel, TERMINY_WLASCICIELA } = await import('./wypowiedzenie-najmu');
+    return (el) => {
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Kiedy skończy się umowa najmu?</h3>
+        <label>Kto wypowiada<select data-s="kto"><option value="najemca">najemca</option><option value="wlasciciel">właściciel mieszkania</option></select></label>
+        <label data-o="lum">Umowa<select data-s="um"><option value="nie">na czas nieokreślony</option><option value="tak">na czas określony, pozwala na wypowiedzenie</option><option value="brak">na czas określony, bez takiego zapisu</option></select></label>
+        <label data-o="lmi">Okres wypowiedzenia w umowie<select data-s="mi"><option value="0">nie ma go w umowie</option><option value="1">1 miesiąc</option><option value="2">2 miesiące</option><option value="3">3 miesiące</option></select></label>
+        <label data-o="lpo">Powód<select data-s="po"><option value="zaleglosc">3 miesiące zaległości</option><option value="niszczenie">niszczenie lub uciążliwość</option><option value="podnajem">podnajem bez zgody</option><option value="nie-mieszka">najemca nie mieszka ponad rok</option><option value="zamieszkam-zamienny">chcę tam zamieszkać, daję lokal zamienny</option><option value="zamieszkam">chcę tam zamieszkać, bez lokalu zamiennego</option><option value="inny">inny, np. sprzedaż mieszkania</option></select></label>
+        <label>Dzień doręczenia pisma<input type="date" value="${dzis}" data-i="da"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const naj = s('kto') === 'najemca', um = s('um'), po = s('po'), da = i('da');
+        o('lum').style.display = naj ? '' : 'none';
+        o('lmi').style.display = naj && um !== 'brak' ? '' : 'none';
+        o('lpo').style.display = naj ? 'none' : '';
+        const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+        if (!/^20\d\d-\d\d-\d\d$/.test(da)) return pokaz('Podaj dzień doręczenia', 'Liczy się dzień, w którym pismo dotarło do drugiej strony.');
+        if (naj && um === 'brak') return pokaz('Potrzebna zgoda właściciela', 'Bez zapisu w umowie wcześniej skończysz ją tylko za porozumieniem albo gdy mieszkanie ma poważne wady.');
+        if (naj && um === 'tak' && s('mi') === '0') return pokaz('Sprawdź termin w umowie', 'Przy czasie określonym termin i powody wypowiedzenia powinna podawać umowa.');
+        if (naj) return pokaz(`Ostatni dzień: ${dt(koniecNajemca(da, +s('mi') || undefined))}`, `Termin: ${s('mi') === '0' ? '3 miesiące z Kodeksu cywilnego' : 'z umowy'}, na koniec miesiąca. Czynsz płacisz do tego dnia.`);
+        if (po === 'inny') return pokaz('Tak nie można', 'Tego powodu nie ma w ustawie o ochronie praw lokatorów. Zostaje porozumienie z najemcą albo koniec umowy terminowej.');
+        const n = TERMINY_WLASCICIELA[po as keyof typeof TERMINY_WLASCICIELA];
+        pokaz(`Ostatni dzień: ${dt(koniecWlasciciel(da, po as never))}`, `Termin: ${n === 1 ? 'miesiąc, na koniec miesiąca' : n === 36 ? '3 lata, na koniec miesiąca' : po === 'nie-mieszka' ? '6 miesięcy' : 'pół roku, na koniec miesiąca'}. ${po === 'zaleglosc' ? 'Najpierw pisemne uprzedzenie i dodatkowy miesiąc na zapłatę. ' : po === 'niszczenie' ? 'Najpierw pisemne upomnienie. ' : ''}Pismo musi podawać przyczynę.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Pożyczka prywatna: PCC, odsetki, podatek pożyczkodawcy (src/lib/pozyczka.ts)
+  'umowa-pozyczki': async () => {
+    const { obliczPozyczke, pozyczkaPcc3, odsetkiMaksymalne } = await import('./pozyczka');
+    return (el) => {
+      const f = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const data = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Ile podatku i odsetek od pożyczki?</h3>
+        <label>Kto Ci pożycza<select data-s="re"><option value="najblizsza">rodzice, dziadkowie, dzieci, rodzeństwo, małżonek</option><option value="grupaI">teściowie, zięć, synowa</option><option value="inni">ktoś inny</option></select></label>
+        <label>Kwota pożyczki (zł)<input type="number" min="0" step="1000" value="50000" data-i="kw"></label>
+        <label data-o="lwc">Wcześniejsze pożyczki od tej osoby z 5 lat (zł)<input type="number" min="0" step="1000" value="0" data-i="wc"></label>
+        <label data-o="lzg">Przelew na konto i PCC-3 w 14 dni<select data-s="zg"><option value="tak">tak</option><option value="nie">nie</option></select></label>
+        <label>Odsetki w skali roku (%)<input type="number" min="0" step="0.5" value="0" data-i="od"></label>
+        <label>Na ile miesięcy<input type="number" min="1" max="360" step="1" value="24" data-i="mi"></label>
+        <label>Zwrot<select data-s="sp"><option value="raty">w równych ratach</option><option value="raz">jednorazowo</option></select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const v = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const licz = () => {
+        const relacja = s('re') as 'najblizsza' | 'grupaI' | 'inni', kwota = v('kw'), wczesniej = relacja === 'inni' ? 0 : v('wc');
+        const pcc3 = pozyczkaPcc3({ kwota, relacja, wczesniej, data });
+        o('lwc').style.display = relacja === 'inni' ? 'none' : '';
+        o('lzg').style.display = relacja === 'najblizsza' && pcc3 ? '' : 'none';
+        const r = obliczPozyczke({ kwota, relacja, wczesniej, zgloszenie: s('zg') === 'tak', oprocentowanie: v('od'), miesiace: Math.min(360, v('mi') || 1), splata: s('sp') as 'raz' | 'raty', data });
+        const w: [string, string][] = [['Zgłoszenie PCC-3', pcc3 ? 'tak, w 14 dni' : 'nie trzeba']];
+        if (s('sp') === 'raty') w.push(['Miesięczna rata', f(r.rata)]);
+        w.push(['Odsetki razem', f(r.odsetki)]);
+        if (r.pit) w.push(['Podatek pożyczkodawcy od odsetek', f(r.pit)]);
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = r.pcc ? `Podatek od pożyczki: ${f(r.pcc)}` : 'Podatek od pożyczki: 0 zł';
+        o('opis').textContent = (r.pcc ? 'Płaci go osoba, która dostaje pieniądze. ' : pcc3 ? 'Warunek: przelew i deklaracja w terminie. ' : 'Limit zwolnienia nie jest przekroczony. ')
+          + (r.ograniczona ? `Odsetki obcięliśmy do dozwolonego maksimum: ${String(odsetkiMaksymalne(data)).replace('.', ',')}%.` : '');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // L4 w ciąży: kwota, dzień przejęcia przez ZUS, limit 270 dni, przedłużenie umowy (src/lib/l4-ciaza.ts)
+  'l4-w-ciazy': async () => {
+    const { l4Ciaza } = await import('./l4-ciaza');
+    const { dodajDni } = await import('./kalendarz');
+    return (el) => {
+      const f = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Ile dostaniesz na L4 w ciąży?</h3>
+        <label>Średnia pensja brutto z 12 miesięcy (zł)<input type="number" min="0" step="100" value="7000" data-i="br"></label>
+        <label>Pierwszy dzień zwolnienia<input type="date" value="${dzis}" data-i="st"></label>
+        <label>Termin porodu<input type="date" value="${dodajDni(dzis, 190)}" data-i="te"></label>
+        <label>Dni L4 wcześniej w tym roku<input type="number" min="0" max="365" step="1" value="0" data-i="wc"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const licz = () => {
+        const st = i('st'), te = i('te'), d = /^20\d\d-\d\d-\d\d$/;
+        if (!d.test(st) || !d.test(te) || te <= st || dodajDni(te, -280) > st || !(+i('br') > 0)) {
+          o('lista').innerHTML = '';
+          o('werdykt').textContent = 'Sprawdź dane';
+          o('opis').textContent = 'Zwolnienie musi zaczynać się w czasie ciąży, przed terminem porodu, a pensja musi być większa od zera.';
+          return;
+        }
+        const r = l4Ciaza({ brutto: +i('br'), start: st, termin: te, wczesniej: Math.max(0, +i('wc') || 0) });
+        const w: [string, string][] = [
+          ['Za jeden dzień (100%)', f(r.dzien)],
+          ['Początek zwolnienia', `${r.tydzien}. tydzień ciąży`],
+          ['Płaci pracodawca', `${r.dniPracodawcy} dni`],
+          ['Płaci ZUS', r.dniPracodawcy < r.doPorodu ? `od ${dt(r.odZus)}` : 'nie zdąży przed porodem'],
+          ['Umowa terminowa trwa do porodu, gdy kończy się po', dt(r.koniec3mies)],
+        ];
+        o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = `${f(r.miesiac)} brutto za 30 dni`;
+        o('opis').textContent = `Na rękę co najmniej ${f(Math.floor(r.netto))}, a z PIT-2 więcej. ` + (r.wystarczy ? `Do porodu zostało ${r.doPorodu} dni, więc limit 270 dni wystarczy.` : `Limit 270 dni minie ${dt(r.limit)}, przed terminem porodu.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');

@@ -151,7 +151,7 @@ Pójść można – zwolnienie lekarskie usprawiedliwia nieobecność. Pieniądz
 1. podlegasz ubezpieczeniu chorobowemu – na zleceniu jest ono **dobrowolne** (art. 11 ust. 2), trzeba zgłosić chęć jego opłacania, a składka to 2,45% z twojego wynagrodzenia,
 2. minęło **90 dni nieprzerwanego ubezpieczenia** – to okres wyczekiwania przy ubezpieczeniu dobrowolnym.
 
-Wtedy zasiłek wynosi zwykle 80% podstawy, a w ciąży i niektórych innych sytuacjach 100% – szczegóły opisujemy w poradniku [L4 – 80% czy 100%](/poradniki/l4-80-czy-100/). Ta sama składka chorobowa daje prawo do zasiłku macierzyńskiego.
+Wtedy zasiłek wynosi zwykle 80% podstawy, a na [L4 w ciąży](/poradniki/l4-w-ciazy/) i w niektórych innych sytuacjach 100% – szczegóły opisujemy w poradniku [L4 – 80% czy 100%](/poradniki/l4-80-czy-100/). Ta sama składka chorobowa daje prawo do zasiłku macierzyńskiego.
 
 Ubezpieczenie **wypadkowe** jest obowiązkowe dla każdego, kto podlega na zleceniu składkom emerytalnej i rentowej (art. 12). Wypadek przy wykonywaniu zlecenia daje więc prawo do świadczeń z ZUS także bez chorobowego. Ile wynosi [odszkodowanie za wypadek przy pracy](/poradniki/wypadek-przy-pracy/) i kto sporządza kartę wypadku, opisujemy osobno.
 

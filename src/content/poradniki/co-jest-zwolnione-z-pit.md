@@ -192,7 +192,7 @@ Niektóre wpływy nie podlegają PIT albo są rozliczane poza zeznaniem rocznym:
 | odsetki z lokaty, obligacji | 19% pobiera bank |
 | sprzedaż rzeczy po pół roku | nie jest przychodem |
 | zwrot podatku z urzędu | to twoje pieniądze |
-| pożyczka od rodziny | trzeba ją oddać |
+| [pożyczka od rodziny](/poradniki/umowa-pozyczki/) | trzeba ją oddać |
 
 **Darowizny** od najbliższej rodziny są wolne od podatku od spadków i darowizn, jeśli kwota ponad 36 120 zł zostanie zgłoszona na SD-Z2 w ciągu 6 miesięcy – opisujemy to w poradniku [darowizna od rodziców](/poradniki/darowizna-od-rodzicow/). Ile wyniesie podatek, gdy limit przekroczy ktoś spoza rodziny, pokaże [kalkulator podatku od spadku i darowizny](/firma/podatek-od-spadku-i-darowizny/).
 

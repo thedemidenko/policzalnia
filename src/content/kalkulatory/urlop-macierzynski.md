@@ -34,6 +34,7 @@ powiazane:
   - ekwiwalent-za-urlop
 poradniki:
   - urlop-rodzicielski
+  - l4-w-ciazy
   - kosiniakowe
   - urlop-ojcowski
   - aktywny-rodzic

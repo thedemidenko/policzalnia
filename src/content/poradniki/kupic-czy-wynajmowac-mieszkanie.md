@@ -213,7 +213,7 @@ Wstępne dane NBP o cenach transakcyjnych w III kwartale 2026 r.:
 - pośrednik przy zakupie i sprzedaży,
 - podatek, gdy sprzedasz [przed upływem 5 lat](/poradniki/sprzedaz-mieszkania-przed-5-latami/) i nie skorzystasz z ulgi.
 
-U najemcy zapomina się o kaucji, prowizji agencji, przeprowadzkach i przerwach między umowami.
+U najemcy zapomina się o kaucji, prowizji agencji, przeprowadzkach i przerwach między umowami. Dolicz też czynsz za [okres wypowiedzenia najmu](/poradniki/wypowiedzenie-umowy-najmu/), zwykle 3 miesiące.
 
 Kto kupuje mieszkanie z myślą o wynajmie na doby, musi doliczyć prowizje platform, sprzątanie, media i obowiązkowy wpis do ewidencji gminy. Porównanie z najmem długim pokazuje kalkulator w poradniku o [najmie krótkoterminowym](/poradniki/najem-krotkoterminowy/).
 

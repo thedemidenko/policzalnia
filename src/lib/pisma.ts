@@ -7,6 +7,9 @@ import { r2, zl } from './format';
 import { dodajDni } from './kalendarz';
 import { pracaNaRodzicielskim, sprawdzWniosek } from './urlop-rodzicielski';
 import { terminSprostowania, terminWysylki } from './swiadectwo-pracy';
+import { koniecNajemca, koniecWlasciciel, type PowodWlasciciela } from './wypowiedzenie-najmu';
+import { odsetkiMaksymalne, pozyczkaPcc3 } from './pozyczka';
+import type { Relacja } from './pcc';
 
 export type Dane = Record<string, string>;
 export interface Pole { k: string; e: string; typ?: 'text' | 'date' | 'number' | 'textarea' | 'select' | 'checkbox'; opcje?: [string, string][]; p?: string; wart?: string; gdy?: (d: Dane) => boolean; pomoc?: string }
@@ -408,6 +411,133 @@ const swiadectwo: Pismo = {
 };
 
 /** Przywraca kropkę w „2026 r” uciętą przez bez() w środku zdania i skleja rok z „r.” twardą spacją. */
+const POWODY_NAJMU: Record<string, [string, string]> = {
+  zaleglosc: ['najemca nie płaci', 'art. 11 ust. 2 pkt 2'],
+  niszczenie: ['niszczy lokal, zakłóca spokój lub łamie umowę', 'art. 11 ust. 2 pkt 1'],
+  podnajem: ['podnajął mieszkanie bez zgody', 'art. 11 ust. 2 pkt 3'],
+  'nie-mieszka': ['nie mieszka tam ponad 12 miesięcy', 'art. 11 ust. 3 pkt 1'],
+  'zamieszkam-zamienny': ['właściciel chce tam zamieszkać, jest lokal zamienny', 'art. 11 ust. 4'],
+  zamieszkam: ['właściciel chce tam zamieszkać, bez lokalu zamiennego', 'art. 11 ust. 5'],
+};
+/** Ostatni dzień najmu według danych z formularza. */
+export function koniecNajmu(d: Dane): string | null {
+  if (d.strona === 'wlasciciel') return jestData(d.dor) ? koniecWlasciciel(d.dor, d.powod as PowodWlasciciela) : null;
+  if (d.umowaTyp === 'okreslona') return d.podstawa === 'wady' ? (jestData(d.dor) ? d.dor : null) : jestData(d.dor) ? koniecNajemca(d.dor, Math.floor(liczba(d.mies)) || 1) : null;
+  return jestData(d.dor) ? koniecNajemca(d.dor, Math.floor(liczba(d.mies)) || undefined) : null;
+}
+const najemNajemca = (d: Dane) => d.strona !== 'wlasciciel';
+const najem: Pismo = {
+  slug: 'wypowiedzenie-umowy-najmu', nazwa: 'Wypowiedzenie umowy najmu', plik: 'wypowiedzenie-umowy-najmu',
+  grupy: [
+    ['Kto wypowiada?', [
+      { k: 'strona', e: 'Piszę jako', typ: 'select', opcje: [['najemca', 'najemca'], ['wlasciciel', 'właściciel mieszkania']] },
+      { k: 'umowaTyp', e: 'Umowa', typ: 'select', opcje: [['nieokreslona', 'na czas nieokreślony'], ['okreslona', 'na czas określony']], gdy: najemNajemca },
+      { k: 'podstawa', e: 'Dlaczego można ją skończyć wcześniej?', typ: 'select', opcje: [['umowa', 'pozwala na to umowa'], ['wady', 'mieszkanie zagraża zdrowiu']], gdy: (d) => najemNajemca(d) && d.umowaTyp === 'okreslona' },
+      { k: 'par', e: 'Paragraf lub punkt umowy', p: '§ 8 ust. 2', gdy: (d) => najemNajemca(d) && d.umowaTyp === 'okreslona' && d.podstawa !== 'wady' },
+      { k: 'wady', e: 'Na czym polega zagrożenie?', typ: 'textarea', p: 'grzyb na ścianach sypialni', gdy: (d) => najemNajemca(d) && d.umowaTyp === 'okreslona' && d.podstawa === 'wady' },
+      { k: 'powod', e: 'Przyczyna', typ: 'select', opcje: Object.entries(POWODY_NAJMU).map(([k, [n]]) => [k, n] as [string, string]), gdy: (d) => !najemNajemca(d) },
+      { k: 'upo', e: 'Data pisemnego upomnienia lub uprzedzenia', typ: 'date', gdy: (d) => !najemNajemca(d) && ['zaleglosc', 'niszczenie'].includes(d.powod) },
+      { k: 'opis', e: 'Opisz przyczynę', typ: 'textarea', p: 'brak czynszu za październik, listopad i grudzień 2026 r., razem 7500 zł', gdy: (d) => !najemNajemca(d) },
+    ]],
+    ['Strony i mieszkanie', [...osoba('Twoje imię i nazwisko'), { k: 'druga', e: 'Druga strona umowy', p: 'Anna Nowak' }, { k: 'drugadr', e: 'Adres drugiej strony' }, { k: 'lokal', e: 'Adres wynajmowanego mieszkania', p: 'ul. Długa 5/12, 30-002 Kraków' }]],
+    ['Daty', [
+      ...GDZIE,
+      { k: 'umowa', e: 'Data zawarcia umowy', typ: 'date' },
+      { k: 'dor', e: 'Dzień doręczenia pisma', typ: 'date' },
+      { k: 'mies', e: 'Okres wypowiedzenia z umowy (miesiące)', typ: 'number', pomoc: 'Zostaw puste, jeśli umowa go nie podaje. Wtedy przy czasie nieokreślonym obowiązują 3 miesiące.', gdy: (d) => najemNajemca(d) && !(d.umowaTyp === 'okreslona' && d.podstawa === 'wady') },
+    ]],
+    ['Zwrot mieszkania', [{ k: 'konto', e: 'Rachunek do zwrotu kaucji', gdy: najemNajemca }]],
+  ],
+  tresc: (d) => {
+    const n = najemNajemca(d), k = koniecNajmu(d), wady = n && d.umowaTyp === 'okreslona' && d.podstawa === 'wady';
+    const umowa = `umowę najmu mieszkania przy ${v(d, 'lokal')}, zawartą dnia ${dataSlownie(d.umowa)}`;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'druga')}\n${v(d, 'drugadr')}`, s: 'adresat', b: true }, { t: 'Wypowiedzenie umowy najmu', s: 'tytul' }];
+    if (wady) l.push({ t: `Na podstawie art. 682 Kodeksu cywilnego wypowiadam bez zachowania terminu wypowiedzenia ${umowa}` }, { t: `Mieszkanie ma wady, które zagrażają zdrowiu mieszkających w nim osób: ${bez(v(d, 'wady'))}.` });
+    else if (n) {
+      const m = Math.floor(liczba(d.mies)), okr = d.umowaTyp === 'okreslona';
+      l.push({ t: `Na podstawie ${okr ? `${v(d, 'par')} umowy oraz art. 673 § 3` : m ? 'postanowień umowy oraz art. 673 § 1' : 'art. 688'} Kodeksu cywilnego wypowiadam ${umowa}` });
+      l.push({ t: `Zachowuję ${m || !okr ? `${m || 3}-miesięczny ` : ''}okres wypowiedzenia ze skutkiem na koniec miesiąca kalendarzowego. Umowa rozwiąże się z dniem ${k ? dataSlownie(k) : KROPKI}` });
+    } else {
+      const [, art] = POWODY_NAJMU[d.powod] ?? POWODY_NAJMU.zaleglosc;
+      l.push({ t: `Na podstawie ${art} ustawy z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego wypowiadam ${umowa}` });
+      l.push({ t: `Przyczyna wypowiedzenia: ${bez(v(d, 'opis'))}.` });
+      if (d.powod === 'zaleglosc') l.push({ t: `Pismem z dnia ${dataSlownie(d.upo)} uprzedzono o zamiarze wypowiedzenia umowy i wyznaczono dodatkowy, miesięczny termin do zapłaty zaległych i bieżących należności. Termin ten upłynął bezskutecznie.` });
+      if (d.powod === 'niszczenie') l.push({ t: `Mimo pisemnego upomnienia z dnia ${dataSlownie(d.upo)} naruszenia nie ustały.` });
+      l.push({ t: `Umowa rozwiąże się z dniem ${k ? dataSlownie(k) : KROPKI}` });
+    }
+    l.push({ t: n ? `Proszę o ustalenie terminu przekazania mieszkania, spisania protokołu i odczytu liczników. Kaucję proszę zwrócić w ciągu miesiąca od opróżnienia lokalu na rachunek: ${v(d, 'konto')}.` : 'Wzywam do opróżnienia mieszkania i wydania kluczy najpóźniej w tym dniu. Przekazanie nastąpi na podstawie protokołu ze stanem liczników.' });
+    l.push(podpis(n ? 'podpis najemcy' : 'podpis właściciela'), { t: `Potwierdzam otrzymanie pisma.\n\n${KROPKI}\ndata i podpis drugiej strony` });
+    return l;
+  },
+  uwagi: (d) => {
+    const k = koniecNajmu(d), u: string[] = [];
+    if (k) u.push(`Ostatni dzień najmu: ${dataSlownie(k)}`);
+    if (najemNajemca(d) && d.umowaTyp === 'okreslona' && d.podstawa !== 'wady') u.push('Umowę na czas określony wypowiesz tylko w przypadkach, które są w niej opisane. Gdy ich nie ma, zostaje porozumienie z właścicielem.');
+    if (!najemNajemca(d) && d.powod === 'zaleglosc') u.push('Zaległość musi obejmować co najmniej 3 pełne okresy płatności, a przed wypowiedzeniem potrzebne jest pisemne uprzedzenie z dodatkowym miesiącem na zapłatę.');
+    if (!najemNajemca(d)) u.push('Wypowiedzenie właściciela bez formy pisemnej albo bez przyczyny jest nieważne.');
+    return u;
+  },
+};
+
+const RELACJE: [string, string][] = [['najblizsza', 'rodzic, dziecko, małżonek, rodzeństwo, dziadkowie, wnuk'], ['grupaI', 'teść, teściowa, zięć, synowa'], ['inni', 'ktoś inny']];
+const pozyczka: Pismo = {
+  slug: 'umowa-pozyczki', nazwa: 'Umowa pożyczki', plik: 'umowa-pozyczki',
+  grupy: [
+    ['Strony', [
+      { k: 'kto', e: 'Pożyczkodawca (daje pieniądze)', p: 'Jan Kowalski' }, { k: 'adres', e: 'Adres pożyczkodawcy' }, { k: 'dow', e: 'PESEL lub numer dowodu pożyczkodawcy' },
+      { k: 'dl', e: 'Pożyczkobiorca (dostaje pieniądze)', p: 'Anna Nowak' }, { k: 'dladr', e: 'Adres pożyczkobiorcy' }, { k: 'dldow', e: 'PESEL lub numer dowodu pożyczkobiorcy' },
+      { k: 'rel', e: 'Kim jest pożyczkodawca dla pożyczkobiorcy?', typ: 'select', opcje: RELACJE, pomoc: 'Od tego zależy podatek. Tej informacji nie wpisujemy do umowy.' },
+    ]],
+    ['Pożyczka', [
+      ...GDZIE,
+      { k: 'kwota', e: 'Kwota (zł)', typ: 'number' },
+      { k: 'slownie', e: 'Kwota słownie', p: 'dziesięć tysięcy złotych' },
+      { k: 'jak', e: 'Jak przekazujesz pieniądze?', typ: 'select', opcje: [['przelew', 'przelewem'], ['gotowka', 'gotówką przy podpisaniu umowy']] },
+      { k: 'konto', e: 'Rachunek pożyczkobiorcy', gdy: (d) => d.jak !== 'gotowka' },
+      { k: 'wyplata', e: 'Pieniądze trafią do pożyczkobiorcy do', typ: 'date', gdy: (d) => d.jak !== 'gotowka' },
+    ]],
+    ['Zwrot', [
+      { k: 'zwrot', e: 'Sposób zwrotu', typ: 'select', opcje: [['raz', 'cała kwota jednego dnia'], ['raty', 'w miesięcznych ratach'], ['bez', 'bez ustalonego terminu']] },
+      { k: 'termin', e: 'Termin zwrotu', typ: 'date', gdy: (d) => (d.zwrot || 'raz') === 'raz' },
+      { k: 'n', e: 'Liczba rat', typ: 'number', wart: '12', gdy: (d) => d.zwrot === 'raty' },
+      { k: 'od', e: 'Termin pierwszej raty', typ: 'date', gdy: (d) => d.zwrot === 'raty' },
+      { k: 'kontoz', e: 'Rachunek do zwrotu pożyczki' },
+      { k: 'ods', e: 'Oprocentowanie', typ: 'select', opcje: [['nie', 'bez odsetek'], ['tak', 'z odsetkami']] },
+      { k: 'proc', e: 'Odsetki w skali roku (%)', typ: 'number', gdy: (d) => d.ods === 'tak' },
+    ]],
+  ],
+  tresc: (d) => {
+    const K = liczba(d.kwota), n = Math.min(120, Math.floor(liczba(d.n)));
+    const l: Akapit[] = [{ t: 'Umowa pożyczki', s: 'tytul' }, { t: `zawarta dnia ${dataSlownie(d.data)} w miejscowości ${v(d, 'miejsc')} pomiędzy:` },
+      { t: `1. ${v(d, 'kto')}, adres: ${v(d, 'adres')}, PESEL lub nr dowodu: ${v(d, 'dow')}, dalej „Pożyczkodawca”,`, s: 'punkt' }, { t: `2. ${v(d, 'dl')}, adres: ${v(d, 'dladr')}, PESEL lub nr dowodu: ${v(d, 'dldow')}, dalej „Pożyczkobiorca”.`, s: 'punkt' }];
+    l.push({ t: '§ 1. Kwota pożyczki', b: true }, { t: `Pożyczkodawca udziela Pożyczkobiorcy pożyczki w kwocie ${kw(K)} (słownie: ${v(d, 'slownie')}), a Pożyczkobiorca zobowiązuje się ją zwrócić na zasadach tej umowy.` });
+    l.push({ t: '§ 2. Przekazanie pieniędzy', b: true }, { t: d.jak === 'gotowka' ? 'Pieniądze zostały przekazane gotówką przy podpisaniu umowy. Pożyczkobiorca potwierdza ich otrzymanie.' : `Pożyczkodawca przeleje pieniądze do dnia ${dataSlownie(d.wyplata)} na rachunek Pożyczkobiorcy: ${v(d, 'konto')}.` });
+    l.push({ t: '§ 3. Zwrot pożyczki', b: true });
+    if (d.zwrot === 'raty') {
+      const h = K && n >= 1 && jestData(d.od) ? harmonogram(K, n, d.od) : [];
+      l.push({ t: h.length ? `Pożyczka zostanie zwrócona w miesięcznych ratach. Liczba rat: ${n}. Terminy i kwoty:` : `Pożyczka zostanie zwrócona w ${KROPKI} miesięcznych ratach, od dnia ${dataSlownie(d.od)}` });
+      h.forEach((x, i) => l.push({ t: `${i + 1}. ${dataSlownie(x.data)} – ${zl(x.kwota)}`, s: 'punkt' }));
+    } else l.push({ t: d.zwrot === 'bez' ? 'Pożyczkobiorca zwróci pożyczkę w ciągu 6 tygodni od otrzymania wypowiedzenia umowy (art. 723 Kodeksu cywilnego).' : `Pożyczkobiorca zwróci całą kwotę do dnia ${dataSlownie(d.termin)}` });
+    l.push({ t: `Zwrot nastąpi na rachunek Pożyczkodawcy: ${v(d, 'kontoz')}. Pożyczkobiorca może zwrócić całość lub część pożyczki wcześniej, bez dodatkowych kosztów.` });
+    l.push({ t: '§ 4. Odsetki', b: true }, { t: d.ods === 'tak' ? `Pożyczka jest oprocentowana. Odsetki wynoszą ${liczba(d.proc) ? String(liczba(d.proc)).replace('.', ',') : KROPKI}% w stosunku rocznym od kwoty pozostałej do zwrotu i są płatne razem z ${d.zwrot === 'raty' ? 'każdą ratą' : 'zwrotem pożyczki'}. Jeżeli przekroczą odsetki maksymalne, należą się odsetki maksymalne.` : 'Pożyczka jest nieoprocentowana.' }, { t: 'W razie opóźnienia w zwrocie Pożyczkodawcy należą się odsetki ustawowe za opóźnienie.' });
+    l.push({ t: '§ 5. Postanowienia końcowe', b: true }, { t: 'Podatek od czynności cywilnoprawnych, jeżeli jest należny, płaci Pożyczkobiorca. Zmiana umowy wymaga formy pisemnej. W sprawach nieuregulowanych stosuje się Kodeks cywilny. Umowę sporządzono w dwóch jednakowych egzemplarzach, po jednym dla każdej strony.' });
+    l.push(podpis('podpis Pożyczkodawcy'), podpis('podpis Pożyczkobiorcy'));
+    return l;
+  },
+  uwagi: (d) => {
+    const K = liczba(d.kwota), u: string[] = [], rel = (d.rel || 'najblizsza') as Relacja, dzis = jestData(d.data) ? d.data : '2026-12-27';
+    if (K) {
+      const zgl = pozyczkaPcc3({ kwota: K, relacja: rel, data: dzis });
+      if (!zgl) u.push('Tej pożyczki nie trzeba zgłaszać do urzędu skarbowego, jeśli z wcześniejszymi od tej samej osoby mieści się w limicie zwolnienia.');
+      else if (rel === 'najblizsza') u.push(`Bez podatku tylko wtedy, gdy pieniądze przyjdą przelewem, a PCC-3 złożysz w 14 dni${jestData(d.data) ? ` (do ${dataSlownie(dodajDni(d.data, 14))})` : ''}.${d.jak === 'gotowka' ? ' Gotówka odbiera zwolnienie.' : ''}`);
+      else u.push(`Pożyczkobiorca składa PCC-3 i płaci 0,5% podatku w 14 dni od umowy${jestData(d.data) ? ` (do ${dataSlownie(dodajDni(d.data, 14))})` : ''}.`);
+    }
+    if (d.ods === 'tak' && liczba(d.proc) > odsetkiMaksymalne(dzis)) u.push(`Najwyższe dozwolone odsetki to teraz ${String(odsetkiMaksymalne(dzis)).replace('.', ',')}% rocznie. Nadwyżka się nie należy.`);
+    if (d.ods === 'tak') u.push('Od otrzymanych odsetek pożyczkodawca płaci 19% podatku.');
+    return u;
+  },
+};
+
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

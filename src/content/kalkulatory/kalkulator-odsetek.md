@@ -34,6 +34,7 @@ powiazane:
   - lokaty
   - procent-skladany
 poradniki:
+  - umowa-pozyczki
   - zaleglosci-w-zus
 zrodla:
   - nazwa: Kodeks cywilny, art. 359 i 481–482 (ISAP)
