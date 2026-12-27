@@ -71,6 +71,7 @@ Najważniejsze różnice w praktyce:
 | minimalne wynagrodzenie | 32,30 zł za godzinę | 4950 zł za miesiąc |
 | urlop | tylko gdy wynika z umowy | 20 lub 26 dni |
 | płatne L4 | z dobrowolną składką | zawsze |
+| [praca w niedzielę](/poradniki/praca-w-niedziele/) | stawka z umowy | dzień wolny lub dodatek 100% |
 | wypowiedzenie | w każdej chwili | ustawowe okresy |
 | staż pracy | liczy się od 2026 r. | liczy się |
 | spory | sąd cywilny | sąd pracy |

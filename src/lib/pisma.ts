@@ -654,6 +654,66 @@ const kaucjaWezwanie: Pismo = {
   },
 };
 
+const CEL_NAUKI: Record<string, [string, string, number]> = {
+  studia: ['na przygotowanie pracy dyplomowej oraz przygotowanie się i przystąpienie do egzaminu dyplomowego', 'pkt 4', 21],
+  matura: ['w związku z przystąpieniem do egzaminu maturalnego', 'pkt 2', 6],
+  zawodowy: ['w związku z przystąpieniem do egzaminu potwierdzającego kwalifikacje w zawodzie lub egzaminu zawodowego', 'pkt 3', 6],
+  ekst: ['w związku z przystąpieniem do egzaminów eksternistycznych', 'pkt 1', 6],
+};
+const szkoleniowy: Pismo = {
+  slug: 'wniosek-o-urlop-szkoleniowy', nazwa: 'Wniosek o urlop szkoleniowy', plik: 'wniosek-o-urlop-szkoleniowy',
+  grupy: [
+    ['Ty i pracodawca', [...osoba(), { k: 'stan', e: 'Stanowisko' }, { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy' }, ...GDZIE]],
+    ['Nauka', [
+      { k: 'cel', e: 'Na co bierzesz wolne?', typ: 'select', opcje: [['studia', 'praca dyplomowa i obrona'], ['matura', 'matura'], ['zawodowy', 'egzamin zawodowy'], ['ekst', 'egzaminy eksternistyczne']] },
+      { k: 'szkola', e: 'Uczelnia lub szkoła i kierunek' },
+      { k: 'egz', e: 'Planowany dzień egzaminu', typ: 'date' },
+      { k: 'zgoda', e: 'Zgoda pracodawcy na naukę', typ: 'select', opcje: [['jest', 'już ją mam'], ['prosze', 'proszę o nią w tym piśmie']] },
+      { k: 'zdata', e: 'Data zgody lub umowy szkoleniowej', typ: 'date', gdy: (d) => d.zgoda !== 'prosze' },
+    ]],
+    ['Termin wolnego', [{ k: 'od', e: 'Od', typ: 'date' }, { k: 'do', e: 'Do', typ: 'date' }, { k: 'dni', e: 'Liczba dni pracy', typ: 'number' }]],
+  ],
+  tresc: (d) => {
+    const [opis, pkt] = CEL_NAUKI[d.cel || 'studia'], n = Math.floor(liczba(d.dni));
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}\nstanowisko: ${v(d, 'stan')}` }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: 'Wniosek o urlop szkoleniowy', s: 'tytul' }];
+    if (d.zgoda === 'prosze') l.push({ t: `Proszę o wyrażenie zgody na podnoszenie przeze mnie kwalifikacji zawodowych (art. 103¹ § 1 Kodeksu pracy): ${bez(v(d, 'szkola'))}.` });
+    l.push({ t: `Na podstawie art. 103¹ § 2 pkt 1 i art. 103² § 1 ${pkt} Kodeksu pracy proszę o udzielenie płatnego urlopu szkoleniowego w wymiarze ${n || KROPKI} ${n === 1 ? 'dnia' : 'dni'} pracy, od ${dataSlownie(d.od)} do ${dataSlownie(d.do)}, ${opis}.` });
+    if (d.zgoda !== 'prosze') l.push({ t: `Naukę podejmuję za zgodą pracodawcy z dnia ${dataSlownie(d.zdata)}: ${bez(v(d, 'szkola'))}.` });
+    l.push({ t: `Planowany termin egzaminu: ${jestData(d.egz) ? dataSlownie(d.egz) : `${KROPKI}.`} Na prośbę pracodawcy przedstawię zaświadczenie z uczelni lub szkoły.` }, podpis('podpis pracownika'));
+    return l;
+  },
+  uwagi: (d) => {
+    const u: string[] = [], [, , max] = CEL_NAUKI[d.cel || 'studia'];
+    if (liczba(d.dni) > max) u.push(`Na ten cel przysługuje najwyżej ${max} dni.`);
+    if (jestData(d.do) && jestData(d.egz) && d.do > d.egz) u.push('Wolne kończy się po egzaminie. Pracodawca może nie zgodzić się na dni po nim.');
+    if (d.zgoda === 'prosze') u.push('Bez zgody pracodawcy na naukę urlop szkoleniowy nie przysługuje.');
+    return u;
+  },
+};
+
+const zaliczkaWniosek: Pismo = {
+  slug: 'wniosek-o-zaliczke-na-wynagrodzenie', nazwa: 'Wniosek o zaliczkę na wynagrodzenie', plik: 'wniosek-o-zaliczke-na-wynagrodzenie',
+  grupy: [
+    ['Ty i pracodawca', [...osoba(), { k: 'stan', e: 'Stanowisko' }, { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy' }, ...GDZIE]],
+    ['Zaliczka', [
+      { k: 'kwota', e: 'Kwota (zł)', typ: 'number' }, { k: 'bn', e: 'To kwota', typ: 'select', opcje: [['brutto', 'brutto'], ['netto', 'na rękę']] },
+      { k: 'mies', e: 'Na poczet pensji za', p: 'styczeń 2027 r.' }, { k: 'do', e: 'Potrzebuję jej do dnia', typ: 'date' },
+      { k: 'forma', e: 'Wypłata', typ: 'select', opcje: [['konto', 'na konto, na które wpływa pensja'], ['inne', 'na inne konto'], ['kasa', 'w gotówce']] },
+      { k: 'nr', e: 'Numer konta', gdy: (d) => d.forma === 'inne' }, { k: 'powod', e: 'Powód (nieobowiązkowo)', p: 'pilna naprawa samochodu' },
+    ]],
+  ],
+  tresc: (d) => {
+    const f = d.forma === 'inne' ? `przelewem na rachunek: ${v(d, 'nr')}` : d.forma === 'kasa' ? 'w gotówce' : 'przelewem na rachunek, na który otrzymuję pensję';
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}\nstanowisko: ${v(d, 'stan')}` }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: 'Wniosek o zaliczkę na poczet wynagrodzenia', s: 'tytul' }];
+    l.push({ t: `Proszę o wypłatę zaliczki na poczet wynagrodzenia za ${v(d, 'mies')} w kwocie ${kw(liczba(d.kwota))} ${d.bn === 'netto' ? 'netto (na rękę)' : 'brutto'}, najpóźniej ${dataSlownie(d.do)}` });
+    l.push({ t: `Zaliczkę proszę wypłacić ${f}.` });
+    if ((d.powod ?? '').trim()) l.push({ t: `Uzasadnienie: ${bez(v(d, 'powod'))}.` });
+    l.push({ t: 'Proszę o rozliczenie zaliczki przy wypłacie wynagrodzenia za wskazany miesiąc. Otrzymam wtedy pozostałą część pensji.' }, podpis('podpis pracownika'));
+    return l;
+  },
+  uwagi: () => ['Pracodawca nie musi się zgodzić, więc podaj realną kwotę i termin.'],
+};
+
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

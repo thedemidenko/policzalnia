@@ -150,5 +150,5 @@ Ważne szczegóły:
 
 - w **Wielką Sobotę (27 marca)** sklepy są otwarte do 14:00, a pracownicy zachowują wynagrodzenie za skrócony dzień (art. 8–9),
 - **Wigilia** jest świętem, więc sklepy są zamknięte przez cały dzień,
-- w grudniu pracownik handlu może pracować najwyżej w **dwie** z trzech niedziel handlowych (art. 7 ust. 1b),
+- w grudniu pracownik handlu może pracować najwyżej w **dwie** z trzech niedziel handlowych (art. 7 ust. 1b); co należy się w zamian, wyjaśnia poradnik o [pracy w niedzielę](/poradniki/praca-w-niedziele/),
 - zakaz nie dotyczy m.in. stacji paliw, aptek, kwiaciarni, piekarni i sklepów, w których handluje sam właściciel.

@@ -67,7 +67,7 @@ Wybierz, **z czego** komornik ściąga dług, i wpisz:
 - **alimenty** – miesięczną kwotę z tytułu wykonawczego,
 - **inne długi** – łączną kwotę, którą egzekwuje komornik (kredyty, pożyczki, rachunki, zaległe podatki).
 
-Przy pensji możesz dodać potrącenia, których dokonuje sam pracodawca: **zaliczkę**, **karę pieniężną** i potrącenia **za Twoją zgodą** (np. ratę pożyczki z firmy). W opcjach kwoty wolnej zaznacz PIT-2, PPK albo ulgę dla młodych – od nich zależy, ile wynosi płaca minimalna na rękę. Kalkulator stosuje kolejność potrąceń z Kodeksu pracy, pokazuje, co ograniczyło każde potrącenie, i szacuje, ile miesięcy potrwa spłata.
+Przy pensji możesz dodać potrącenia, których dokonuje sam pracodawca: **zaliczkę** na wydatki służbowe, **karę pieniężną** i potrącenia **za Twoją zgodą** (np. ratę pożyczki z firmy). W opcjach kwoty wolnej zaznacz PIT-2, PPK albo ulgę dla młodych – od nich zależy, ile wynosi płaca minimalna na rękę. Wcześniejsza wypłata części pensji to co innego i opisuje ją poradnik o [zaliczce na wynagrodzenie](/poradniki/zaliczka-na-wynagrodzenie/). Kalkulator stosuje kolejność potrąceń z Kodeksu pracy, pokazuje, co ograniczyło każde potrącenie, i szacuje, ile miesięcy potrwa spłata.
 
 ```liczby
 3703,93 zł | kwota wolna z pensji w 2027 r.

@@ -71,6 +71,20 @@ describe('wzory pism', () => {
     expect(tekst('wezwanie-do-zwrotu-kaucji', { ...b, typ: 'okazjonalny' })).toContain('art. 19a ust. 5');
     expect(PISMA['wezwanie-do-zwrotu-kaucji'].uwagi!({ ...b, data: '2026-11-10' })[0]).toContain('ma czas do 30 listopada');
   });
+  it('wniosek o urlop szkoleniowy: podstawa, zgoda i limity', () => {
+    const b = { cel: 'studia', szkola: 'UJ, prawo.', egz: '2027-06-30', zdata: '2026-10-01', od: '2027-06-02', do: '2027-06-30', dni: '21', data: '2027-05-10' };
+    const t = tekst('wniosek-o-urlop-szkoleniowy', b);
+    expect(t).toContain('art. 103² § 1 pkt 4'); expect(t).toContain('21 dni pracy, od 2 czerwca 2027 r. do 30 czerwca 2027 r., na przygotowanie'); expect(t).toContain('1 października 2026 r.: UJ, prawo.'); expect(t).not.toMatch(/\w\.\.(?!\.)|undefined/);
+    expect(tekst('wniosek-o-urlop-szkoleniowy', { ...b, cel: 'matura', zgoda: 'prosze', dni: '6' })).toMatch(/wyrażenie zgody[\s\S]*pkt 2 Kodeksu/);
+    const u = PISMA['wniosek-o-urlop-szkoleniowy'].uwagi!;
+    expect(u(b)).toEqual([]); expect(u({ ...b, cel: 'matura' })[0]).toContain('6 dni'); expect(u({ ...b, do: '2027-07-02' })[0]).toContain('po egzaminie');
+  });
+  it('wniosek o zaliczkę: kwota, miesiąc i forma wypłaty', () => {
+    const b = { kwota: '2000', mies: 'styczeń 2027 r.', do: '2027-01-15', data: '2027-01-11' };
+    const t = tekst('wniosek-o-zaliczke-na-wynagrodzenie', b);
+    expect(t).toMatch(/za styczeń 2027 r\. w kwocie 2\s?000/); expect(t).toContain('brutto, najpóźniej 15 stycznia 2027 r.'); expect(t).not.toMatch(/\w\.\.(?!\.)|undefined|Uzasadnienie/);
+    expect(tekst('wniosek-o-zaliczke-na-wynagrodzenie', { ...b, mies: 'luty 2027', bn: 'netto', powod: 'naprawa auta' })).toMatch(/za luty 2027 w kwocie[\s\S]*netto[\s\S]*Uzasadnienie: naprawa auta\./);
+  });
   it('puste wzory tworzą plik docx', () => {
     for (const p of Object.values(PISMA)) { const b = docx(p.nazwa, p.tresc(domyslne(p))); expect(String.fromCharCode(b[0], b[1])).toBe('PK'); expect(p.tresc(domyslne(p)).map((a) => a.t).join()).not.toMatch(/undefined|NaN/); }
   });

@@ -242,3 +242,5 @@ Wybierz w kalkulatorze rok 2027, żeby zobaczyć pensję od stycznia. Ile dostan
 ## Czy twoja pensja jest wysoka na tle innych?
 
 Porównaj kwotę brutto z [medianą zarobków](/wskazniki/mediana-zarobkow/) – według wieku, województwa i powiatu. Średnią krajową, używaną w przepisach, znajdziesz na stronie [przeciętne wynagrodzenie](/wskazniki/przecietne-wynagrodzenie/).
+
+Potrzebujesz części pensji przed terminem? Zobacz, [ile zaliczki dostaniesz na rękę](/poradniki/zaliczka-na-wynagrodzenie/).

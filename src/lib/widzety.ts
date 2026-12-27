@@ -4419,6 +4419,105 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Urlop szkoleniowy: od kiedy wolne i ile kosztów oddać (src/lib/urlop-szkoleniowy.ts)
+  'urlop-szkoleniowy': async () => {
+    const { DNI_SZKOLENIOWE, poczatekUrlopu, zwrotKosztow } = await import('./urlop-szkoleniowy');
+    const { zl } = await import('./format');
+    return (el) => {
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const rok = new Date().getFullYear(), dom = new Date().toLocaleDateString('sv-SE') < `${rok}-06-30` ? `${rok}-06-30` : `${rok + 1}-06-30`;
+      el.innerHTML = `<h3>Zaplanuj wolne na naukę</h3>
+        <label>Co chcesz policzyć<select data-s="co"><option value="termin">od kiedy wziąć wolne</option><option value="zwrot">ile oddać po odejściu z pracy</option></select></label>
+        <label data-g="termin">Do czego się przygotowujesz<select data-s="cel"><option value="studia">obrona na studiach</option><option value="matura">matura</option><option value="zawodowy">egzamin zawodowy</option><option value="eksternistyczny">egzamin eksternistyczny</option></select></label>
+        <label data-g="termin">Dzień egzaminu<input type="date" value="${dom}" data-i="eg"></label>
+        <label data-g="termin">Dni wykorzystane wcześniej<input type="number" min="0" max="21" step="1" value="0" data-i="juz"></label>
+        <label data-g="zwrot">Ile zapłacił pracodawca (zł)<input type="number" min="0" step="100" value="9000" data-i="ko"></label>
+        <label data-g="zwrot">Ile miesięcy po nauce masz przepracować<input type="number" min="0" max="36" step="1" value="24" data-i="mu"></label>
+        <label data-g="zwrot">Ile miesięcy już minęło<input type="number" min="0" step="1" value="6" data-i="mp"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const licz = () => {
+        const co = s('co');
+        el.querySelectorAll<HTMLElement>('[data-g]').forEach((x) => { x.style.display = x.dataset.g === co ? '' : 'none'; });
+        if (co === 'zwrot') {
+          const k = Math.max(0, +i('ko') || 0), w = zwrotKosztow(k, +i('mu') || 0, +i('mp') || 0);
+          return w ? pokaz(`Do oddania ${zl(w)}`, `Z ${zl(k)} odpada część za przepracowane miesiące. Pensji za urlop szkoleniowy nie oddajesz.`) : pokaz('Nic nie oddajesz', 'Okres z umowy minął albo umowa do niczego Cię nie zobowiązuje.');
+        }
+        const pula = DNI_SZKOLENIOWE[s('cel') as keyof typeof DNI_SZKOLENIOWE], dni = pula - Math.max(0, Math.floor(+i('juz') || 0)), eg = i('eg');
+        if (!/^20\d\d-\d\d-\d\d$/.test(eg)) return pokaz('Podaj dzień egzaminu', 'Policzymy, kiedy zacząć wolne.');
+        if (dni <= 0) return pokaz('Pula jest wykorzystana', `Na ten cel przysługuje ${pula} dni.`);
+        pokaz(`Zacznij ${dt(poczatekUrlopu(eg, dni))}`, `Wykorzystasz ${dni} dni, licząc z dniem egzaminu. Zakładamy pracę od poniedziałku do piątku. Możesz też podzielić wolne na części.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Zaliczka na pensję: ile teraz, ile w dniu wypłaty (src/lib/zaliczka-pensja.ts)
+  'zaliczka-na-wynagrodzenie': async () => {
+    const { podzialPensji, wypracowane } = await import('./zaliczka-pensja');
+    const { zl } = await import('./format');
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Ile dostaniesz teraz, a ile w dniu wypłaty?</h3>
+        <label>Pensja brutto (zł)<input type="number" min="0" step="100" value="6000" data-i="pe"></label>
+        <label>Zaliczka brutto (zł)<input type="number" min="0" step="100" value="2000" data-i="za"></label>
+        <label>Dzień wypłaty zaliczki<input type="date" value="${dzis}" data-i="dz"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const lista = (w: [string, string][]) => { o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join(''); };
+      const licz = () => {
+        const pe = +i('pe'), za = +i('za'), dz = i('dz');
+        if (!(pe > 0) || !(za > 0) || !/^20\d\d-\d\d-\d\d$/.test(dz)) { lista([]); return pokaz('Uzupełnij kwoty i datę', 'Wpisz kwoty brutto, przed podatkiem i składkami.'); }
+        if (za > pe) { lista([]); return pokaz('Zaliczka jest wyższa niż pensja', 'Taka wypłata oznacza dług wobec firmy na kolejne miesiące.'); }
+        const x = podzialPensji(Math.min(2027, Math.max(2026, +dz.slice(0, 4))), pe, za), w = wypracowane(pe, dz);
+        lista([['Zaliczka na rękę', zl(x.naReke)], ['Reszta w dniu wypłaty', zl(x.reszta)], ['Razem na rękę', zl(x.razem)], ['Pensja za dni od początku miesiąca', `${zl(w)} brutto`]]);
+        pokaz(za <= w ? 'Mieścisz się w tym, co już wypracowane' : 'Prosisz o więcej, niż już wypracowane', za <= w ? 'Przy odejściu z pracy zaliczka zwykle zmieści się w tym, co Ci się należy.' : `Różnica to ${zl(za - w)} brutto. Przy długiej nieobecności lub odejściu może powstać nadpłata.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Praca w niedzielę: termin dnia wolnego i dodatek (src/lib/praca-w-niedziele.ts)
+  'praca-w-niedziele': async () => {
+    const { zaNiedziele, czyNiedziela, czyHandlowa, terminWolnego } = await import('./praca-w-niedziele');
+    const { zl } = await import('./format');
+    return (el) => {
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      el.innerHTML = `<h3>Co należy Ci się za tę niedzielę?</h3>
+        <label>Niedziela<input type="date" min="2026-01-01" max="2027-12-31" value="2027-01-31" data-i="ni"></label>
+        <label>Pensja zasadnicza brutto (zł)<input type="number" min="0" step="100" value="6000" data-i="pe"></label>
+        <label>Liczba godzin<input type="number" min="1" max="24" step="1" value="8" data-i="go"></label>
+        <label>Dzień wolny w zamian<select data-s="wo"><option value="nie">nie dostanę</option><option value="tak">dostanę</option></select></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const lista = (w: [string, string][]) => { o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join(''); };
+      const licz = () => {
+        const ni = i('ni'), pe = +i('pe'), go = +i('go');
+        if (!/^202[67]-\d\d-\d\d$/.test(ni) || !czyNiedziela(ni)) { lista([]); return pokaz('To nie jest niedziela', 'Wybierz niedzielę z 2026 lub 2027 roku.'); }
+        if (!(pe > 0) || !(go > 0 && go <= 24)) { lista([]); return pokaz('Uzupełnij pensję i godziny', 'Pensję wpisz bez premii.'); }
+        const t = terminWolnego(ni), sklep: [string, string] = ['Sklepy w ten dzień', czyHandlowa(ni) ? 'otwarte' : 'zakaz handlu'];
+        if (s('wo') === 'tak') { lista([['Najwcześniej', dt(t.od)], ['Najpóźniej', dt(t.do)], sklep]); return pokaz('Cały dzień wolny, pensja bez zmian', 'Jeśli ten termin jest niemożliwy, firma ma czas do końca okresu rozliczeniowego.'); }
+        const x = zaNiedziele(pe, ni, go);
+        lista([[`Zapłata za ${go} godz.`, zl(x.godziny)], ['Dodatek 100%', zl(x.dodatek)], ['Z drugim dodatkiem (sporny)', zl(x.dwa)], sklep]);
+        pokaz(`Ekstra ${zl(x.jeden)} brutto`, `Stawka to ${zl(x.stawka)} za godzinę: pensja podzielona przez ${x.wymiar} godzin w tym miesiącu.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');

@@ -95,6 +95,7 @@ Do podstawy wchodzi wynagrodzenie, które **pracownik otrzymał** w 2026 r. – 
 | wynagrodzenie za nadgodziny | odprawy |
 | wynagrodzenie za urlop wypoczynkowy | ekwiwalent za niewykorzystany urlop |
 | dodatek za pracę w nocy | trzynastka za 2025 r. |
+| wynagrodzenie za przepracowane dni | wynagrodzenie za [urlop szkoleniowy](/poradniki/urlop-szkoleniowy/) |
 
 Dlatego **zwolnienie lekarskie obniża trzynastkę** – za miesiąc na L4 pracownik dostaje wynagrodzenie chorobowe lub zasiłek, które do podstawy nie wchodzą. Dwa miesiące na L4 przy pensji 6000 zł to ok. 1020 zł brutto mniej trzynastki. Ile wynosi samo chorobowe, wyjaśniamy w poradniku [L4 – 80 czy 100%](/poradniki/l4-80-czy-100/).
 

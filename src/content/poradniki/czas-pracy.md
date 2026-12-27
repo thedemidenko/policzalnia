@@ -216,6 +216,8 @@ Nadgodziny są dozwolone tylko przy akcji ratowniczej lub awarii albo przy **szc
 - **100%** – w nocy, w niedziele i święta wolne według rozkładu, w dniu wolnym za niedzielę lub święto oraz za przekroczenie normy średniotygodniowej,
 - **50%** – w pozostałe dni.
 
+Gdy niedziela jest w Twoim grafiku, najpierw należy się dzień wolny. Termin i kwotę sprawdzisz w poradniku o [pracy w niedzielę](/poradniki/praca-w-niedziele/).
+
 Zamiast dodatku możesz dostać czas wolny: na twój wniosek godzina za godzinę, a z inicjatywy pracodawcy półtorej godziny za godzinę. Kwoty dla swojej pensji policzysz w [kalkulatorze nadgodzin](/praca/nadgodziny/), a za pracę w nocy – w [kalkulatorze dodatku nocnego](/praca/dodatek-nocny/).
 
 Za nadgodziny nie uznaje się **odpracowania wyjścia prywatnego**, o które prosi sam pracownik (art. 151 § 2¹).
