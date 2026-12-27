@@ -165,7 +165,7 @@ Najniższa grzywna wzrosła w tym samym czasie z 1000 do 2000 zł. Pieniądze tr
 
 ### Czy bez świadectwa pracy można dostać nową pracę i zasiłek?
 
-**Nowa praca:** tak. Żaden przepis nie zabrania zatrudnić osoby bez świadectwa. Dokument przydaje się do ustalenia stażu, urlopu i limitu dni chorobowych, więc doniesiesz go później.
+**Nowa praca:** tak. Żaden przepis nie zabrania zatrudnić osoby bez świadectwa. Dokument przydaje się do ustalenia stażu, urlopu i limitu dni chorobowych, więc doniesiesz go później. Zabierz za to orzeczenie i skierowanie lekarskie, bo stare [badania do pracy](/poradniki/badania-lekarskie-do-pracy/) mogą wystarczyć nowej firmie.
 
 **Urząd pracy:** nie czekaj z rejestracją, bo zasiłek liczy się najwcześniej od jej dnia. Świadectwo jest na liście załączników, ale starosta może zarejestrować osobę bez kompletu dokumentów, gdy przeszkoda jest obiektywna (art. 61 ust. 3 ustawy o rynku pracy). Pokaż wezwanie wysłane do pracodawcy. Resztę formalności opisuje poradnik o [rejestracji w urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
 

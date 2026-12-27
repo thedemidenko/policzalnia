@@ -86,7 +86,7 @@ Lista rzeczy, które warto mieć gotowe przed delegacją:
 1. **Polecenie wyjazdu służbowego** – cel, miejsce, termin, środek transportu. To pracodawca decyduje, czym jedziesz i jaką klasą (§ 3 rozporządzenia). Na samochód prywatny potrzebna jest jego zgoda na twój wniosek.
 2. **Zaliczka** – pracodawca wypłaca ją w walucie obcej, w wysokości wstępnej kalkulacji kosztów. Za twoją zgodą może ją wypłacić w złotych po średnim kursie NBP z dnia wypłaty (§ 20).
 3. **Zaświadczenie A1** – przy wyjeździe do innego państwa UE, EFTA, Szwajcarii lub Wielkiej Brytanii potwierdza, że dalej podlegasz polskiemu ZUS. Wniosek składa pracodawca przez PUE eZUS. Przepisy nie przewidują wyjątku dla krótkich wyjazdów, a część państw sprawdza A1 przy kontrolach.
-4. **Leczenie za granicą** – w UE weź kartę EKUZ. Pracodawca zwraca udokumentowane, niezbędne koszty leczenia, z wyjątkiem świadczeń pokrywanych w ramach koordynacji w UE (§ 19), dlatego wiele firm wykupuje też polisę podróżną.
+4. **Leczenie za granicą** – w UE weź [kartę EKUZ](/poradniki/karta-ekuz/). Pracodawca zwraca udokumentowane, niezbędne koszty leczenia, z wyjątkiem świadczeń pokrywanych w ramach koordynacji w UE (§ 19), dlatego wiele firm wykupuje też polisę podróżną.
 5. **Wiza, rezerwacje, kto płaci hotel** – warto ustalić z góry, czy hotel opłaca firma (wtedy nie przysługuje ani zwrot, ani ryczałt za nocleg).
 
 ## Od kiedy liczy się czas delegacji zagranicznej?

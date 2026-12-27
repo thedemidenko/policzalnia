@@ -179,7 +179,7 @@ Jak podzielić mieszkanie, auto i oszczędności, co z kredytem i czy podział j
 
 Nie. Sejm uchwalił ustawę o rozwodzie pozasądowym przed kierownikiem urzędu stanu cywilnego – dla małżonków bez wspólnych małoletnich dzieci, zgodnych co do rozwodu i bez roszczeń wobec siebie (druk nr 2121). Prezydent zawetował ją 30 kwietnia 2026 r. i ustawa nie weszła w życie. Rozwód orzeka więc wyłącznie sąd okręgowy.
 
-Alternatywą dla rozwodu jest **separacja** – nie rozwiązuje małżeństwa (nie można zawrzeć nowego), ale kończy wspólność majątkową i pozwala uregulować sprawy dzieci i alimentów. Małżonkowie bez wspólnych małoletnich dzieci mogą uzyskać separację na zgodne żądanie za 100 zł opłaty, zwykle na jednym posiedzeniu.
+Alternatywą dla rozwodu jest **[separacja](/poradniki/separacja/)** – nie rozwiązuje małżeństwa (nie można zawrzeć nowego), ale kończy wspólność majątkową i pozwala uregulować sprawy dzieci i alimentów. Małżonkowie bez wspólnych małoletnich dzieci mogą uzyskać separację na zgodne żądanie za 100 zł opłaty, zwykle na jednym posiedzeniu.
 
 ## Jakie błędy najczęściej przedłużają rozwód?
 

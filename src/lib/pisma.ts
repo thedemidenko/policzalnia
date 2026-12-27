@@ -538,6 +538,43 @@ const pozyczka: Pismo = {
   },
 };
 
+const separacjaWniosek: Pismo = {
+  slug: 'wniosek-o-separacje', nazwa: 'Wniosek o separację', plik: 'wniosek-o-separacje',
+  grupy: [
+    ['Małżonkowie', [
+      { k: 'kto', e: 'Pierwszy małżonek', p: 'Anna Kowalska' }, { k: 'adres', e: 'Adres', p: 'ul. Polna 1, 30-001 Kraków' }, { k: 'pesel', e: 'PESEL' },
+      { k: 'dl', e: 'Drugi małżonek', p: 'Jan Kowalski' }, { k: 'dladr', e: 'Adres drugiego małżonka' }, { k: 'dlpesel', e: 'PESEL drugiego małżonka' },
+      { k: 'mal', e: 'Czy macie wspólne dzieci poniżej 18 lat?', typ: 'select', opcje: [['nie', 'nie'], ['tak', 'tak']], pomoc: 'Ten wzór działa tylko bez wspólnych małoletnich dzieci.' },
+    ]],
+    ['Sąd i daty', [...GDZIE, { k: 'sad', e: 'Sąd okręgowy', p: 'Sąd Okręgowy w Krakowie' }, { k: 'sadadr', e: 'Adres sądu' }]],
+    ['Małżeństwo', [
+      { k: 'slub', e: 'Data ślubu', typ: 'date' }, { k: 'usc', e: 'Urząd stanu cywilnego', p: 'USC w Krakowie' },
+      { k: 'akt', e: 'Numer aktu małżeństwa', p: 'z odpisu aktu' },
+      { k: 'rozklad', e: 'Od kiedy nie tworzycie związku?', p: 'od marca 2025 r.' },
+      { k: 'opis', e: 'Dlaczego się rozstajecie? (2–3 zdania)', typ: 'textarea' },
+      { k: 'razem', e: 'Czy nadal mieszkacie razem?', typ: 'select', opcje: [['nie', 'nie, osobno'], ['tak', 'tak, ale prowadzimy osobne gospodarstwa']] },
+    ]],
+  ],
+  tresc: (d) => [
+    miejsce(d), { t: `${v(d, 'sad')}\n${v(d, 'sadadr')}`, s: 'adresat', b: true },
+    { t: `Wnioskodawcy:\n1. ${v(d, 'kto')}, ${v(d, 'adres')}, PESEL ${v(d, 'pesel')}\n2. ${v(d, 'dl')}, ${v(d, 'dladr')}, PESEL ${v(d, 'dlpesel')}` },
+    { t: 'Zgodny wniosek małżonków o separację', s: 'tytul' },
+    { t: `Na podstawie art. 61¹ § 3 Kodeksu rodzinnego i opiekuńczego zgodnie wnosimy o orzeczenie separacji małżeństwa zawartego dnia ${dataSlownie(d.slub)} w urzędzie: ${v(d, 'usc')}, numer aktu małżeństwa: ${v(d, 'akt')}.` },
+    { t: 'Wnosimy o orzeczenie separacji bez orzekania o winie.' },
+    { t: 'Uzasadnienie', b: true },
+    { t: `Nie mamy wspólnych małoletnich dzieci. Więzi uczuciowa, fizyczna i gospodarcza między nami nie istnieją ${bez(v(d, 'rozklad'))}. ${d.razem === 'tak' ? 'Mieszkamy pod jednym adresem, ale prowadzimy osobne gospodarstwa domowe.' : 'Mieszkamy osobno.'}` },
+    { t: `${bez(v(d, 'opis'))}${(d.opis ?? '').trim() ? '.' : ''}` },
+    { t: 'Oboje zgadzamy się na separację. Nie toczy się między nami inna sprawa o rozwód lub separację.' },
+    { t: 'Załączniki:', b: true }, { t: '1. odpis aktu małżeństwa,', s: 'punkt' }, { t: '2. potwierdzenie opłaty 100 zł.', s: 'punkt' },
+    podpis('podpis pierwszego małżonka'), podpis('podpis drugiego małżonka'),
+  ],
+  uwagi: (d) => [
+    ...(d.mal === 'tak' ? ['Przy wspólnych małoletnich dzieciach ten wniosek nie zadziała. Jedno z Was musi złożyć pozew o separację (600 zł).'] : []),
+    'Wniosek podpisują oboje małżonkowie. Opłata wynosi 100 zł.',
+    'Złóż go w sądzie okręgowym właściwym dla Waszego wspólnego miejsca zamieszkania, a gdy mieszkacie osobno – dla jednego z Was.',
+  ],
+};
+
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

@@ -214,7 +214,7 @@ Zwolnienie z pracy **nie odbiera świadczenia**. ZUS wypłaca je dalej, do końc
 
 Jeśli zgłosisz się do dawnej firmy zaraz po zakończeniu świadczenia, pracodawca powinien w miarę możliwości zatrudnić Cię ponownie. Przy zwykłej chorobie termin to 6 miesięcy od rozwiązania umowy, ale osób na świadczeniu rehabilitacyjnym ten limit nie dotyczy (art. 20 ustawy zasiłkowej). Więcej o tym, kiedy szef może rozwiązać umowę, piszemy w poradniku o [zwolnieniu z pracy](/poradniki/zwolnienie-z-pracy/).
 
-**Urlop wypoczynkowy** w czasie świadczenia narasta normalnie, dopóki trwa umowa. Przed powrotem do pracy trzeba przejść badania kontrolne u lekarza medycyny pracy – kieruje na nie pracodawca.
+**Urlop wypoczynkowy** w czasie świadczenia narasta normalnie, dopóki trwa umowa. Przed powrotem do pracy trzeba przejść [badania kontrolne](/poradniki/badania-lekarskie-do-pracy/) u lekarza medycyny pracy – kieruje na nie pracodawca.
 
 ## Czy świadczenie przysługuje po ustaniu zatrudnienia?
 

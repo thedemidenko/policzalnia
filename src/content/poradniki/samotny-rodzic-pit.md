@@ -103,7 +103,7 @@ Trzeba spełnić **dwa warunki** naraz: mieć odpowiedni stan cywilny i samotnie
 
 - panna lub kawaler,
 - wdowa lub wdowiec,
-- osoba rozwiedziona albo w separacji orzeczonej przez sąd,
+- osoba rozwiedziona albo w [separacji orzeczonej przez sąd](/poradniki/separacja/),
 - osoba w małżeństwie, której małżonek **odbywa karę pozbawienia wolności** albo został **pozbawiony praw rodzicielskich**.
 
 Osoba po ślubie, która po prostu mieszka osobno z małżonkiem (bez rozwodu i bez orzeczonej separacji), z tej formy nie skorzysta. Może za to rozważyć zwykłe [wspólne rozliczenie z małżonkiem](/firma/wspolne-rozliczenie/), jeśli ma wspólność majątkową.

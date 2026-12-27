@@ -82,7 +82,7 @@ Przykłady przy spadku 600 000 zł:
 | dziecko i 2 wnuków po zmarłym dziecku | 1/2, 1/4, 1/4 | 300&nbsp;000, 150&nbsp;000, 150&nbsp;000&nbsp;zł |
 | małżonek i oboje rodzice | 1/2, 1/4, 1/4 | 300&nbsp;000, 150&nbsp;000, 150&nbsp;000&nbsp;zł |
 
-Gdy nie ma małżonka, zstępnych, rodziców ani rodzeństwa, dziedziczą dziadkowie, ich potomkowie, pasierbowie, a na końcu gmina – tych przypadków kalkulator nie liczy. Małżonek w separacji nie dziedziczy. Podatek od spadku w najbliższej rodzinie po zgłoszeniu wynosi 0 zł – policzysz go w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/). Kto dziedziczy, potwierdza sąd albo notariusz – zobacz, jak przebiega [stwierdzenie nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/).
+Gdy nie ma małżonka, zstępnych, rodziców ani rodzeństwa, dziedziczą dziadkowie, ich potomkowie, pasierbowie, a na końcu gmina – tych przypadków kalkulator nie liczy. Małżonek w [separacji](/poradniki/separacja/) nie dziedziczy. Podatek od spadku w najbliższej rodzinie po zgłoszeniu wynosi 0 zł – policzysz go w [kalkulatorze podatku od spadków i darowizn](/firma/podatek-od-spadku-i-darowizny/). Kto dziedziczy, potwierdza sąd albo notariusz – zobacz, jak przebiega [stwierdzenie nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/).
 
 ## Ile wynosi zachowek?
 
