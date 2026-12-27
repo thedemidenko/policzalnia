@@ -205,7 +205,7 @@ Samo opóźnienie nie wystarczy. Trzeba pokazać, że **to przez świadectwo** n
 - daty zatrudnienia i każdą zmianę etatu,
 - kto rozwiązał umowę i na jakiej podstawie,
 - urlop wykorzystany razem z dniami wypłaconymi jako ekwiwalent,
-- dni choroby, opieki nad dzieckiem i siły wyższej tylko z roku odejścia,
+- dni choroby, [opieki nad dzieckiem](/poradniki/opieka-nad-dzieckiem-2-dni/) i siły wyższej tylko z roku odejścia,
 - pracę w szczególnych warunkach, jeśli była,
 - podpis i datę wystawienia.
 

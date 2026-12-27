@@ -166,7 +166,7 @@ W ciągu **miesiąca od opróżnienia mieszkania**. Może potrącić tylko:
 
 Wytarta podłoga po kilku latach to zwykłe zużycie. Wypalona dziura w blacie już nie. Najlepszym dowodem jest **protokół ze zdjęciami** z dnia wprowadzenia i wyprowadzki.
 
-Kaucja liczona jako wielokrotność czynszu rośnie razem z nim. Jeśli była równa 2 czynszom po 2500 zł, a teraz czynsz wynosi 2800 zł, właściciel oddaje 5600 zł. Nie może oddać mniej, niż dostał.
+Kaucja liczona jako wielokrotność czynszu rośnie razem z nim. Jeśli była równa 2 czynszom po 2500 zł, a teraz czynsz wynosi 2800 zł, właściciel oddaje 5600 zł. Nie może oddać mniej, niż dostał. Swoją kwotę i odsetki policzysz w poradniku o [kaucji za mieszkanie](/poradniki/kaucja-za-mieszkanie/).
 
 ![Przekazanie kluczy do mieszkania](../../assets/poradniki/wypowiedzenie-umowy-najmu/klucze.jpg)
 

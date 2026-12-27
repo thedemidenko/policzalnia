@@ -187,7 +187,7 @@ Czynsze w ogłoszeniach spadają – w Warszawie mediana zeszła z 4400 zł w pa
 
 W ciągu **miesiąca od dnia opróżnienia lokalu**, po potrąceniu należności – zaległego czynszu, opłat, kosztów naprawy szkód ponad zwykłe zużycie i kosztów egzekucji (art. 19a ust. 5). Kaucja nie jest „ostatnim czynszem” – najemca nie może sam jej zaliczyć na ostatnie miesiące, chyba że umowa na to pozwala.
 
-Kaucja podlega też **waloryzacji**. Art. 19e każe stosować do najmu okazjonalnego art. 6 ust. 3. Zwrot to czynsz z dnia zwrotu razy krotność przyjęta przy wpłacie, ale nie mniej niż wpłacona kwota. Kaucja 2 × 3000 zł po podwyżce czynszu do 3200 zł daje 6400 zł do zwrotu. Jak liczyć podwyżki, pokazuje [kalkulator waloryzacji czynszu](/kredyty/waloryzacja-czynszu/).
+Kaucja podlega też **waloryzacji**. Art. 19e każe stosować do najmu okazjonalnego art. 6 ust. 3. Zwrot to czynsz z dnia zwrotu razy krotność przyjęta przy wpłacie, ale nie mniej niż wpłacona kwota. Kaucja 2 × 3000 zł po podwyżce czynszu do 3200 zł daje 6400 zł do zwrotu. Co wolno potrącić i jak odzyskać pieniądze, wyjaśnia poradnik o [zwrocie kaucji za mieszkanie](/poradniki/kaucja-za-mieszkanie/). Jak liczyć podwyżki, pokazuje [kalkulator waloryzacji czynszu](/kredyty/waloryzacja-czynszu/).
 
 Dla właściciela kaucja nie jest przychodem, dopóki jest zwrotna. Staje się nim kwota zatrzymana na poczet zaległego czynszu lub szkód – od niej płaci się ryczałt jak od czynszu.
 

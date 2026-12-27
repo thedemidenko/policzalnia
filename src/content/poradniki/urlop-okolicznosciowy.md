@@ -141,7 +141,7 @@ Te uprawnienia się nie wykluczają. Dobry plan to 2 dni okolicznościowego na p
 | --- | --- | --- | --- |
 | [urlop na żądanie](/poradniki/urlop-na-zadanie/) | 4 dni w roku | 100% | tylko wyjątkowo |
 | zwykły urlop wypoczynkowy | z rocznej puli | 100% | tak |
-| wolne na dziecko do 14 lat | 2 dni albo 16 godzin w roku | 100% | nie |
+| [wolne na dziecko do 14 lat](/poradniki/opieka-nad-dzieckiem-2-dni/) | 2 dni albo 16 godzin w roku | 100% | nie |
 | siła wyższa: nagła choroba lub wypadek w rodzinie | 2 dni albo 16 godzin w roku | 50% | nie |
 | [urlop bezpłatny](/poradniki/urlop-bezplatny/) | bez limitu | 0% | tak |
 

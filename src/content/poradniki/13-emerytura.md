@@ -119,3 +119,5 @@ Od 13. emerytury ZUS pobiera **składkę zdrowotną 9%** i **zaliczkę na podate
 | próg | brak | nie przysługuje, gdy wyszłaby niższa niż 50 zł |
 
 14\. emerytura maleje „złotówka za złotówkę” o nadwyżkę emerytury ponad 2900 zł – przy wskaźniku 103,48% nie dostanie jej osoba z emeryturą powyżej ok. 4897 zł brutto. Ile wzrośnie Twoja emerytura od marca, sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/).
+
+Oprócz dodatkowych wypłat masz też zniżki, na przykład na pociąg i paszport. Sprawdź, [co daje legitymacja emeryta](/poradniki/legitymacja-emeryta/).

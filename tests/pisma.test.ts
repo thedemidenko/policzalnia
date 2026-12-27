@@ -55,6 +55,22 @@ describe('wzory pism', () => {
     expect(t).toContain('nie istnieją od marca 2025'); expect(t).toContain('art. 61¹ § 3'); expect(t).toContain('12 czerwca 2010 r.'); expect(t).toContain('100 zł'); expect(t).toContain('osobne gospodarstwa'); expect(t).not.toMatch(/\w\.\.(?!\.)/);
     expect(PISMA['wniosek-o-separacje'].uwagi!({ mal: 'tak' })[0]).toContain('pozew');
   });
+  it('wniosek o opiekę: dni, godziny i dziecko po 14. urodzinach', () => {
+    const b = { od: '2027-02-05', ur: '2018-06-01', data: '2027-01-20' };
+    const t = tekst('wniosek-o-opieke-nad-dzieckiem', b);
+    expect(t).toContain('art. 188'); expect(t).toContain('w wymiarze 1 dnia: 5 lutego 2027 r.'); expect(t).toContain('nie będzie korzystać'); expect(t).not.toMatch(/\w\.\.(?!\.)|undefined/);
+    expect(tekst('wniosek-o-opieke-nad-dzieckiem', { ...b, drugi: '2027-02-08' })).toContain('2 dni: 5 lutego 2027 r. i 8 lutego 2027 r.');
+    expect(tekst('wniosek-o-opieke-nad-dzieckiem', { ...b, spos: 'godz', g: '4', pora: 'od 12:00 do 16:00' })).toContain('4 godz. w dniu 5 lutego 2027 r., od 12:00 do 16:00.');
+    const u = PISMA['wniosek-o-opieke-nad-dzieckiem'].uwagi!;
+    expect(u({ ...b, ur: '2013-02-05' })[0]).toContain('14 lat'); expect(u({ ...b, ur: '2013-02-06' })[0]).toContain('Wybór');
+  });
+  it('wezwanie do zwrotu kaucji: waloryzacja, podstawa i odsetki', () => {
+    const b = { wp: '5000', st: '2500', no: '2800', wy: '2026-10-31', data: '2026-12-27', umowa: '2024-05-01' };
+    const t = tekst('wezwanie-do-zwrotu-kaucji', b);
+    expect(t).toMatch(/5\s?600,00/); expect(t).toContain('art. 6 ust. 4'); expect(t).toContain('30 listopada 2026 r.'); expect(t).toContain('odsetki ustawowe'); expect(t).not.toMatch(/\w\.\.(?!\.)|undefined/);
+    expect(tekst('wezwanie-do-zwrotu-kaucji', { ...b, typ: 'okazjonalny' })).toContain('art. 19a ust. 5');
+    expect(PISMA['wezwanie-do-zwrotu-kaucji'].uwagi!({ ...b, data: '2026-11-10' })[0]).toContain('ma czas do 30 listopada');
+  });
   it('puste wzory tworzą plik docx', () => {
     for (const p of Object.values(PISMA)) { const b = docx(p.nazwa, p.tresc(domyslne(p))); expect(String.fromCharCode(b[0], b[1])).toBe('PK'); expect(p.tresc(domyslne(p)).map((a) => a.t).join()).not.toMatch(/undefined|NaN/); }
   });

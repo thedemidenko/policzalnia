@@ -5,11 +5,13 @@ import { obliczOdsetki, rekompensataEur } from './odsetki';
 import { zwrotLiniowy } from './zwrot-prowizji';
 import { r2, zl } from './format';
 import { dodajDni } from './kalendarz';
+import { dodajMiesiace } from './okresy-miesiace';
 import { pracaNaRodzicielskim, sprawdzWniosek } from './urlop-rodzicielski';
 import { terminSprostowania, terminWysylki } from './swiadectwo-pracy';
 import { koniecNajemca, koniecWlasciciel, type PowodWlasciciela } from './wypowiedzenie-najmu';
 import { odsetkiMaksymalne, pozyczkaPcc3 } from './pozyczka';
 import type { Relacja } from './pcc';
+import { zwrotKaucji, type RodzajNajmu } from './kaucja';
 
 export type Dane = Record<string, string>;
 export interface Pole { k: string; e: string; typ?: 'text' | 'date' | 'number' | 'textarea' | 'select' | 'checkbox'; opcje?: [string, string][]; p?: string; wart?: string; gdy?: (d: Dane) => boolean; pomoc?: string }
@@ -575,6 +577,83 @@ const separacjaWniosek: Pismo = {
   ],
 };
 
+const opiekaWniosek: Pismo = {
+  slug: 'wniosek-o-opieke-nad-dzieckiem', nazwa: 'Wniosek o opiekę nad dzieckiem', plik: 'wniosek-o-opieke-nad-dzieckiem',
+  grupy: [
+    ['Ty i pracodawca', [...osoba(), { k: 'stan', e: 'Stanowisko' }, { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy' }, ...GDZIE]],
+    ['Wolne', [
+      { k: 'spos', e: 'Jak korzystasz w tym roku?', typ: 'select', opcje: [['dni', 'w dniach (2 dni)'], ['godz', 'w godzinach']], pomoc: 'Wybór z pierwszego wniosku obowiązuje do końca roku.' },
+      { k: 'od', e: 'Dzień wolnego', typ: 'date' },
+      { k: 'drugi', e: 'Drugi dzień (jeśli bierzesz oba)', typ: 'date', gdy: (d) => d.spos !== 'godz' },
+      { k: 'g', e: 'Liczba godzin', typ: 'number', gdy: (d) => d.spos === 'godz' },
+      { k: 'pora', e: 'O której?', p: 'od 12:00 do 16:00', gdy: (d) => d.spos === 'godz' },
+    ]],
+    ['Dziecko i drugi rodzic', [
+      { k: 'ur', e: 'Data urodzenia dziecka', typ: 'date' },
+      { k: 'rodz', e: 'Drugi rodzic lub opiekun', typ: 'select', opcje: [['nie', 'nie korzysta z tej puli w tym roku'], ['czesc', 'wykorzysta część puli'], ['brak', 'nie pracuje na etacie'], ['sam', 'wychowuję dziecko bez drugiego rodzica']] },
+      { k: 'ile', e: 'Ile wykorzysta drugi rodzic?', p: '1 dzień', gdy: (d) => d.rodz === 'czesc' },
+    ]],
+  ],
+  tresc: (d) => {
+    const godz = d.spos === 'godz', dwa = !godz && jestData(d.drugi), n = liczba(d.g);
+    const kiedy = godz ? `w wymiarze ${n || KROPKI} godz. w dniu ${dataSlownie(d.od)}, ${v(d, 'pora', 'w godzinach ………………')}` : dwa ? `w wymiarze 2 dni: ${dataSlownie(d.od)} i ${dataSlownie(d.drugi)}` : `w wymiarze 1 dnia: ${dataSlownie(d.od)}`;
+    const osw = d.rodz === 'czesc' ? `drugi rodzic lub opiekun dziecka wykorzystuje w tym roku kalendarzowym część tego zwolnienia: ${bez(v(d, 'ile'))}. Łącznie nie przekroczymy 2 dni lub 16 godzin` : d.rodz === 'brak' ? 'drugi rodzic lub opiekun dziecka nie jest zatrudniony na podstawie stosunku pracy' : d.rodz === 'sam' ? 'wychowuję dziecko bez udziału drugiego rodzica lub opiekuna' : 'drugi rodzic lub opiekun dziecka nie korzysta i nie będzie korzystać z tego zwolnienia w tym roku kalendarzowym';
+    return [
+      miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}\nstanowisko: ${v(d, 'stan')}` }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true },
+      { t: 'Wniosek o zwolnienie od pracy na opiekę nad dzieckiem', s: 'tytul' },
+      { t: `Na podstawie art. 188 Kodeksu pracy proszę o udzielenie zwolnienia od pracy z zachowaniem prawa do wynagrodzenia ${kiedy}${godz ? '.' : ''}` },
+      { t: `W tym roku kalendarzowym korzystam ze zwolnienia w ${godz ? 'godzinach' : 'dniach'}.` },
+      { t: `Oświadczam, że wychowuję dziecko w wieku do 14 lat, urodzone ${dataSlownie(d.ur)}` },
+      { t: `Oświadczam też, że ${osw}.` },
+      podpis('podpis pracownika'),
+    ];
+  },
+  uwagi: (d) => {
+    const u = ['Wybór dni albo godzin obowiązuje do końca roku kalendarzowego.'];
+    if (jestData(d.ur) && jestData(d.od) && dodajMiesiace(d.ur, 168) <= d.od) u.unshift('W dniu wolnego dziecko ma już 14 lat, więc to zwolnienie nie przysługuje.');
+    if (d.spos === 'godz' && liczba(d.g) > 16) u.unshift('Pula godzinowa to najwyżej 16 godzin w roku.');
+    return u;
+  },
+};
+
+const NAJEM_KAUCJA: Record<RodzajNajmu, [string, string]> = { zwykly: ['art. 6 ust. 4', 'art. 6 ust. 3'], okazjonalny: ['art. 19a ust. 5', 'art. 6 ust. 3 w związku z art. 19e'], instytucjonalny: ['art. 19f ust. 6', 'art. 6 ust. 3 w związku z art. 19j'] };
+const kaucjaZ = (d: Dane) => zwrotKaucji({ wplacona: liczba(d.wp), czynszPoczatek: liczba(d.st), czynszTeraz: liczba(d.no), potracenia: liczba(d.po), wyprowadzka: jestData(d.wy) ? d.wy : undefined, dzien: jestData(d.data) ? d.data : undefined });
+const kaucjaWezwanie: Pismo = {
+  slug: 'wezwanie-do-zwrotu-kaucji', nazwa: 'Wezwanie do zwrotu kaucji', plik: 'wezwanie-do-zwrotu-kaucji',
+  grupy: [
+    ['Kto kogo wzywa?', [...osoba('Najemca (Ty)'), { k: 'dl', e: 'Właściciel mieszkania', p: 'Anna Nowak' }, { k: 'dladr', e: 'Adres właściciela' }, ...GDZIE]],
+    ['Najem', [
+      { k: 'typ', e: 'Rodzaj najmu', typ: 'select', opcje: [['zwykly', 'zwykły'], ['okazjonalny', 'okazjonalny'], ['instytucjonalny', 'instytucjonalny']] },
+      { k: 'lokal', e: 'Adres mieszkania' }, { k: 'umowa', e: 'Data umowy', typ: 'date' }, { k: 'wy', e: 'Dzień wyprowadzki', typ: 'date' },
+    ]],
+    ['Kaucja', [
+      { k: 'wp', e: 'Wpłacona kaucja (zł)', typ: 'number' }, { k: 'st', e: 'Czynsz przy podpisaniu umowy (zł)', typ: 'number', pomoc: 'Bez opłat za media.' }, { k: 'no', e: 'Czynsz na koniec najmu (zł)', typ: 'number' },
+      { k: 'po', e: 'Potrącenia, z którymi się zgadzasz (zł)', typ: 'number' }, { k: 'dni', e: 'Dni na zapłatę', typ: 'number', wart: '7' }, { k: 'konto', e: 'Numer Twojego rachunku' },
+    ]],
+  ],
+  tresc: (d) => {
+    const r = kaucjaZ(d), [p, w] = NAJEM_KAUCJA[(d.typ as RodzajNajmu) || 'zwykly'], wp = liczba(d.wp), po = liczba(d.po);
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'dl')}\n${v(d, 'dladr')}`, s: 'adresat', b: true }, { t: 'Wezwanie do zwrotu kaucji', s: 'tytul' }];
+    l.push({ t: `Wzywam do zwrotu kaucji wpłaconej na podstawie umowy najmu z dnia ${dataSlownie(d.umowa)}, dotyczącej mieszkania: ${v(d, 'lokal')}. Kwotę ${kw(r.razem)} proszę przelać w terminie ${Math.floor(liczba(d.dni)) || 7} dni od otrzymania tego pisma na rachunek: ${v(d, 'konto')}.` });
+    l.push({ t: 'Wyliczenie', s: 'sekcja' }, { t: `– wpłacona kaucja: ${kw(wp)},`, s: 'punkt' });
+    if (r.pelna > wp) l.push({ t: `– kaucja po waloryzacji według czynszu z końca najmu (${zl(liczba(d.st))} → ${zl(liczba(d.no))}): ${zl(r.pelna)},`, s: 'punkt' });
+    if (po) l.push({ t: `– uznane potrącenia: ${zl(po)},`, s: 'punkt' });
+    if (r.odsetki) l.push({ t: `– odsetki ustawowe za opóźnienie do dnia pisma: ${zl(r.odsetki)}.`, s: 'punkt' });
+    l.push({ t: 'Uzasadnienie', s: 'sekcja' }, { t: `Mieszkanie zostało opróżnione dnia ${jestData(d.wy) ? dataSlownie(d.wy) : `${KROPKI}.`} Zgodnie z ${p} ustawy o ochronie praw lokatorów kaucja podlega zwrotowi w ciągu miesiąca od opróżnienia lokalu.${r.termin ? ` Termin upłynął ${dataSlownie(r.termin)}` : ''}` });
+    if (r.pelna > wp) l.push({ t: `Zwrot następuje w kwocie zwaloryzowanej (${w} tej ustawy).` });
+    l.push({ t: 'Jeżeli Pani lub Pana zdaniem należą się inne potrącenia, proszę podać w tym samym terminie ich kwoty i podstawę oraz przesłać dowody. Zgodnie z art. 675 § 1 Kodeksu cywilnego najemca nie odpowiada za zużycie będące następstwem prawidłowego używania.' });
+    l.push({ t: 'Od następnego dnia do dnia zapłaty należą się dalsze odsetki ustawowe za opóźnienie (art. 481 Kodeksu cywilnego). Po bezskutecznym upływie terminu skieruję sprawę do sądu. Pismo jest próbą pozasądowego rozwiązania sporu (art. 187 § 1 pkt 3 Kodeksu postępowania cywilnego).' }, podpis('podpis najemcy'));
+    return l;
+  },
+  uwagi: (d) => {
+    const r = kaucjaZ(d), u: string[] = [];
+    if (!r.pelna) return u;
+    if (r.termin && !r.poTerminie) u.push(`Właściciel ma czas do ${dataSlownie(r.termin)} Wyślij wezwanie po tym dniu.`);
+    u.push(`Do zwrotu: ${zl(r.razem)}${r.odsetki ? `, w tym odsetki ${zl(r.odsetki)}` : ''}.`);
+    return u;
+  },
+};
+
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

@@ -185,7 +185,7 @@ Przy zakupie auta warto też pamiętać o podatku – opisujemy go w poradniku o
 | po co | zabezpieczenie wykonania | „wykup” z umowy | rekompensata bez dowodu szkody | zabezpieczenie należności, np. przy najmie |
 | czy zalicza się na cenę | tak | nie | nie | nie, wraca po zakończeniu |
 
-Kaucję przy najmie mieszkania opisujemy w poradniku o [najmie okazjonalnym](/poradniki/najem-okazjonalny/).
+Ile może wynosić i kiedy wraca [kaucja za mieszkanie](/poradniki/kaucja-za-mieszkanie/), opisujemy osobno.
 
 ## Czy zadatek i zaliczka podlegają podatkom?
 

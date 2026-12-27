@@ -4323,6 +4323,102 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // Opieka z art. 188: dni czy godziny (src/lib/opieka-188.ts)
+  'opieka-nad-dzieckiem-2-dni': async () => {
+    const { dniCzyGodziny } = await import('./opieka-188');
+    return (el) => {
+      el.innerHTML = `<h3>Dni czy godziny?</h3>
+        <label>Etat<select data-s="et"><option value="1">pełny</option><option value="0.75">3/4</option><option value="0.5">1/2</option><option value="0.25">1/4</option></select></label>
+        <label>Ile godzin masz w dniu pracy<input type="number" min="1" max="24" step="0.5" value="12" data-i="dn"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const lista = (w: [string, string][]) => { o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join(''); };
+      const h = (n: number) => `${String(n).replace('.', ',')} godz.`;
+      const licz = () => {
+        const dn = +i('dn');
+        if (!(dn > 0 && dn <= 24)) { lista([]); return pokaz('Wpisz długość dnia pracy', 'Od 1 do 24 godzin, zgodnie z grafikiem.'); }
+        const r = dniCzyGodziny(+s('et'), dn);
+        lista([['Wolne w dniach (2 dni)', h(r.zDni)], ['Wolne w godzinach', h(r.godziny)]]);
+        const roz = h(Math.abs(r.zDni - r.godziny));
+        if (r.lepiej === 'rowno') return pokaz('Wychodzi tyle samo', 'Godziny wybierz, jeśli wolisz krótkie wyjścia. Wybór obowiązuje do końca roku.');
+        pokaz(r.lepiej === 'dni' ? 'Lepiej wybrać dni' : 'Lepiej wybrać godziny', `Zyskujesz ${roz} wolnego. Wybór obowiązuje do końca roku.`);
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Zwrot kaucji: waloryzacja, termin i odsetki (src/lib/kaucja.ts)
+  'kaucja-za-mieszkanie': async () => {
+    const { zwrotKaucji } = await import('./kaucja');
+    const { dodajDni } = await import('./kalendarz');
+    const { zl } = await import('./format');
+    return (el) => {
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      const kw = (k: string, e: string, w: number) => `<label>${e}<input type="number" min="0" step="50" value="${w}" data-i="${k}"></label>`;
+      el.innerHTML = `<h3>Ile powinno wrócić na Twoje konto?</h3>
+        ${kw('wp', 'Wpłacona kaucja (zł)', 5000)}
+        ${kw('st', 'Czynsz przy podpisaniu umowy (zł)', 2500)}
+        ${kw('no', 'Czynsz na koniec najmu (zł)', 2800)}
+        ${kw('po', 'Uzasadnione potrącenia (zł)', 0)}
+        <label>Dzień wyprowadzki<input type="date" value="${dodajDni(dzis, -60)}" data-i="wy"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const lista = (w: [string, string][]) => { o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join(''); };
+      const licz = () => {
+        const wp = +i('wp'), st = +i('st'), no = +i('no'), po = Math.max(0, +i('po') || 0), wy = i('wy');
+        if (!(wp > 0) || !(st > 0) || !(no > 0) || !/^20\d\d-\d\d-\d\d$/.test(wy)) { lista([]); return pokaz('Uzupełnij kwoty i datę', 'Czynsz wpisz bez opłat za media.'); }
+        const r = zwrotKaucji({ wplacona: wp, czynszPoczatek: st, czynszTeraz: no, potracenia: po, wyprowadzka: wy, dzien: dzis });
+        const w: [string, string][] = [['Kaucja po zmianie czynszu', zl(r.pelna)]];
+        if (po) w.push(['Potrącenia', `−${zl(po)}`]);
+        w.push(['Termin zwrotu', dt(r.termin)]);
+        if (r.odsetki) w.push(['Odsetki do dziś', zl(r.odsetki)]);
+        lista(w);
+        pokaz(r.doZwrotu ? `Do zwrotu ${zl(r.razem)}` : 'Nic nie wraca', !r.doZwrotu ? 'Potrącenia są równe kaucji albo wyższe. Poproś o rachunki.' : r.poTerminie ? 'Termin minął. Wyślij wezwanie do zwrotu kaucji.' : 'Właściciel ma jeszcze czas na przelew.');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // Legitymacja emeryta: ulgi według wieku i emerytury (src/lib/legitymacja-emeryta.ts)
+  'legitymacja-emeryta': async () => {
+    const { ulgiEmeryta } = await import('./legitymacja-emeryta');
+    const { zl } = await import('./format');
+    return (el) => {
+      el.innerHTML = `<h3>Które ulgi Cię obejmują?</h3>
+        <label>Wiek<input type="number" min="18" max="110" step="1" value="67" data-i="wi"></label>
+        <label>Emerytura brutto (zł miesięcznie)<input type="number" min="0" step="100" value="3500" data-i="em"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pokaz = (a: string, b: string) => { o('werdykt').textContent = a; o('opis').textContent = b; };
+      const lista = (w: [string, string][]) => { o('lista').innerHTML = w.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join(''); };
+      const licz = () => {
+        const wi = +i('wi'), em = +i('em');
+        if (!(wi >= 18 && wi <= 110)) { lista([]); return pokaz('Wpisz wiek', 'Część ulg zależy od ukończonych lat.'); }
+        const u = ulgiEmeryta(wi, em);
+        lista([
+          ['Pociąg, 2 przejazdy w roku', '37% taniej'], ['Bilet Seniora PKP Intercity', u.biletSeniora ? '30% taniej' : 'od 60 lat'],
+          ['Paszport', u.paszport ? `${u.paszport} zł` : 'za darmo'], ['Leki z listy 65+', u.leki ? 'za darmo' : 'od 65 lat'],
+          ['Abonament RTV', u.rtv === 'nie' ? 'trzeba płacić' : u.rtv === 'wniosek' ? 'zwolnienie na poczcie' : 'zwolnienie bez wniosku'],
+        ]);
+        pokaz(u.rtv === 'nie' ? 'Pociąg i paszport masz taniej' : `Na abonamencie oszczędzasz ${zl(u.rtvRocznie)} rocznie`, u.rtv === 'nie' ? `Z abonamentu zwalnia 75 lat albo 60 lat i emerytura do ${zl(u.progRtv)} brutto.` : u.rtv === 'wniosek' ? `Zgłoś się na pocztę z dowodem i decyzją z ZUS. Próg emerytury za 2026 r. to ${zl(u.progRtv)} brutto.` : 'Od 75. urodzin zwolnienie działa samo.');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // Kindergeld a 800 plus: kto płaci i ile (art. 68 rozporządzenia 883/2004 – src/lib/kindergeld.ts)
   'kindergeld-800': async () => {
     const { kindergeld800, KINDERGELD_PEWNY } = await import('./kindergeld');
