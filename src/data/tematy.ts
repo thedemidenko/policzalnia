@@ -56,7 +56,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o świadczeniach: 800 plus, babciowe, becikowe, zasiłek rodzinny, fundusz alimentacyjny, świadczenie pielęgnacyjne, urlop ojcowski.',
     sekcja: 'praca',
     poradniki: [
-      '800-plus', 'karta-duzej-rodziny', 'kindergeld', 'elterngeld', 'aktywny-rodzic', 'becikowe', 'zasilek-rodzinny', 'urlop-rodzicielski', 'urlop-ojcowski', 'urlop-wychowawczy', 'fundusz-alimentacyjny', 'podwyzszenie-alimentow', 'obnizenie-alimentow', 'alimenty-na-pelnoletnie-dziecko', 'podzial-majatku-po-rozwodzie', 'rozwod-krok-po-kroku', 'separacja', 'intercyza', 'kosiniakowe', 'alimenty-w-pit',
+      '800-plus', 'karta-duzej-rodziny', 'kindergeld', 'elterngeld', 'aktywny-rodzic', 'becikowe', 'zasilek-rodzinny', 'urlop-rodzicielski', 'urlop-ojcowski', 'urlop-wychowawczy', 'opieka-nad-dzieckiem-2-dni', 'fundusz-alimentacyjny', 'podwyzszenie-alimentow', 'obnizenie-alimentow', 'alimenty-na-pelnoletnie-dziecko', 'podzial-majatku-po-rozwodzie', 'rozwod-krok-po-kroku', 'separacja', 'intercyza', 'kosiniakowe', 'alimenty-w-pit',
       'swiadczenie-pielegnacyjne', 'zasilek-pielegnacyjny', 'swiadczenie-wspierajace-wniosek', 'dodatek-mieszkaniowy', 'zasilek-pogrzebowy',
     ],
   },
@@ -69,7 +69,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki dla seniorów: kiedy przejść na emeryturę, wcześniejsza emerytura, praca na emeryturze, 13. emerytura, renta rodzinna i socjalna.',
     sekcja: 'praca',
     poradniki: [
-      'kiedy-przejsc-na-emeryture', 'wczesniejsza-emerytura', 'swiadczenie-przedemerytalne', 'praca-na-emeryturze', '13-emerytura', 'odprawa-emerytalna',
+      'kiedy-przejsc-na-emeryture', 'wczesniejsza-emerytura', 'swiadczenie-przedemerytalne', 'praca-na-emeryturze', 'legitymacja-emeryta', '13-emerytura', 'odprawa-emerytalna',
       'pit-dla-emeryta', 'emerytura-krus', 'emerytura-z-niemiec', 'renta-rodzinna', 'renta-socjalna', 'mama-4-plus', 'bon-senioralny', 'dodatek-pielegnacyjny',
     ],
   },
@@ -95,7 +95,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki o mieszkaniu: zakup krok po kroku, wkład własny, kupić czy wynajmować, ryczałt od najmu, podwyżka czynszu, sprzedaż przed 5 latami.',
     sekcja: 'kredyty',
     poradniki: [
-      'zakup-mieszkania-krok-po-kroku', 'zadatek-a-zaliczka', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-okazjonalny', 'wypowiedzenie-umowy-najmu', 'najem-krotkoterminowy',
+      'zakup-mieszkania-krok-po-kroku', 'zadatek-a-zaliczka', 'wklad-wlasny', 'kupic-czy-wynajmowac-mieszkanie', 'ryczalt-od-najmu', 'najem-okazjonalny', 'wypowiedzenie-umowy-najmu', 'kaucja-za-mieszkanie', 'najem-krotkoterminowy',
       'podwyzka-czynszu', 'sprzedaz-mieszkania-przed-5-latami', 'ulga-mieszkaniowa', 'podatek-od-nieruchomosci', 'ulga-termomodernizacyjna',
     ],
   },

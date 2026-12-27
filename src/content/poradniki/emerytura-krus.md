@@ -208,4 +208,5 @@ Nowa emerytura zastąpiłaby dzisiejszy dodatek. Objęłaby także osoby, które
 - **[Dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/)**: 366,68 zł po 75. urodzinach lub przy niezdolności do samodzielnej egzystencji.
 - **[Trzynasta emerytura](/poradniki/13-emerytura/)** w kwietniu i czternasta jesienią.
 - **[Renta wdowia](/praca/renta-wdowia/)**: do własnej emerytury dochodzi część renty rodzinnej po małżonku.
+- **[Legitymacja emeryta](/poradniki/legitymacja-emeryta/)**: zniżki na pociąg, paszport i w muzeach. KRUS wydaje ją bez wniosku.
 - **[Mama 4 plus](/poradniki/mama-4-plus/)**: dopłata do najniższej emerytury po wychowaniu co najmniej czworga dzieci.

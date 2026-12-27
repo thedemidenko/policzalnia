@@ -136,3 +136,5 @@ Składki emerytalne opłacone po przyznaniu emerytury nie przepadają. Na **wnio
 Dla porównania: odłożenie przejścia na emeryturę o rok podnosi ją znacznie bardziej, bo do kapitału dochodzą składki i waloryzacja, a dzielnik maleje dla całego kapitału. Ile wynosiłaby Twoja emerytura w różnym wieku, sprawdzisz w [kalkulatorze emerytury](/praca/emerytura/).
 
 ![Para seniorów czyta dokumenty z ZUS – przeliczenie emerytury](../../assets/poradniki/praca-na-emeryturze/para.jpg)
+
+Dorabianie nie odbiera zniżek. [Legitymacja emeryta-rencisty](/poradniki/legitymacja-emeryta/) działa tak samo, gdy nadal pracujesz.

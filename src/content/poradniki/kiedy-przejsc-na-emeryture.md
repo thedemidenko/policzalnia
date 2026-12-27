@@ -179,3 +179,5 @@ Kilka sytuacji, w których warto się zastanowić:
 - **Kończysz pracę i tak** – nie ma powodu czekać miesiącami bez dochodu. Wystarczy wybrać korzystny miesiąc w ramach kilku tygodni, np. lipiec zamiast maja.
 
 Niezależnie od decyzji emerytura brutto to nie to samo co kwota na koncie. Od emerytury pobiera się 9% składki zdrowotnej i zaliczkę na podatek, a co roku w kwietniu dochodzi [13. emerytura](/poradniki/13-emerytura/).
+
+Razem z decyzją ZUS udostępni Ci w mObywatelu [legitymację emeryta](/poradniki/legitymacja-emeryta/). Plastikową kartę trzeba zamówić osobno.
