@@ -78,6 +78,7 @@ Prawie wszystkie wypłaty z ZUS, MOPS i gminy związane z dziećmi i opieką są
 | Świadczenie | Zwolnienie |
 | --- | --- |
 | [800 plus](/poradniki/800-plus/) | całość |
+| [Dobry start (300 plus)](/poradniki/dobry-start-300-plus/) | całość |
 | [zasiłek rodzinny](/poradniki/zasilek-rodzinny/) z dodatkami | całość |
 | [becikowe](/poradniki/becikowe/) | całość |
 | [zasiłek pielęgnacyjny](/poradniki/zasilek-pielegnacyjny/) | całość |

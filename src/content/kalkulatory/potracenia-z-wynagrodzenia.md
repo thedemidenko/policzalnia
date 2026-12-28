@@ -190,7 +190,7 @@ Zajęcie konta **nie obejmuje** pieniędzy z 800 plus, świadczeń rodzinnych, a
 
 Egzekucji nie podlegają m.in. (art. 833 § 6 KPC i ustawy szczególne):
 
-- [800 plus](/poradniki/800-plus/) (świadczenie wychowawcze) i świadczenie dobry start,
+- [800 plus](/poradniki/800-plus/) (świadczenie wychowawcze) i świadczenie [dobry start](/poradniki/dobry-start-300-plus/),
 - świadczenia rodzinne – [zasiłek rodzinny](/poradniki/zasilek-rodzinny/) z dodatkami, [becikowe](/poradniki/becikowe/), zasiłek pielęgnacyjny,
 - alimenty i świadczenia z funduszu alimentacyjnego, które się **otrzymuje**,
 - świadczenia z pomocy społecznej, świadczenie wspierające, „aktywny rodzic”, dodatek osłonowy, bon energetyczny i ciepłowniczy,
