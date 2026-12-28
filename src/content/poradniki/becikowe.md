@@ -141,6 +141,6 @@ Becikowe jest **wolne od podatku** (art. 21 ust. 1 pkt 8 ustawy o PIT).
 ## Co jeszcze przysługuje po narodzinach dziecka?
 
 - **800 plus** – 800 zł miesięcznie bez kryterium dochodowego; wniosek złożony w ciągu 3 miesięcy od narodzin daje świadczenie od miesiąca urodzenia – więcej w poradniku [800 plus](/poradniki/800-plus/).
-- **Urlop macierzyński, rodzicielski i ojcowski** z zasiłkiem – plan z kwotami rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/); o uprawnieniach taty piszemy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/).
+- **[Urlop macierzyński](/poradniki/urlop-macierzynski/), rodzicielski i ojcowski** z zasiłkiem – plan z kwotami rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/); o uprawnieniach taty piszemy w poradniku [urlop ojcowski](/poradniki/urlop-ojcowski/).
 - **Ulga na dzieci w PIT** – 1112,04 zł rocznie na pierwsze i drugie dziecko; szczegóły w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/).
 - **Kosiniakowe** – 1000 zł miesięcznie przez 52 tygodnie dla rodzica bez prawa do zasiłku macierzyńskiego; kto je dostanie, wyjaśnia poradnik o [kosiniakowym](/poradniki/kosiniakowe/).

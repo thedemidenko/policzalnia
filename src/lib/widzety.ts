@@ -2729,6 +2729,34 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // urlop macierzyński: daty wniosków, koniec 14 tygodni i całego urlopu
+  'macierzynski-terminy': async () => {
+    const [{ terminyMacierzynskiego }, { dodajDni }] = await Promise.all([import('./macierzynski-terminy'), import('./kalendarz')]);
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      const pl = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      el.innerHTML = `<h3>Kiedy złożyć wnioski i kiedy skończy się urlop?</h3>
+        <label>Data porodu (może być przewidywana)<input type="date" value="${dodajDni(dzis, 60)}" data-i="p"></label>
+        <label>Liczba dzieci<select data-i="n"><option value="1">jedno</option><option value="2">bliźnięta</option><option value="3">trojaczki</option><option value="4">czworaczki</option><option value="5">pięcioro lub więcej</option></select></label>
+        <label>Tygodnie urlopu przed porodem <output data-o="t"></output><input type="range" min="0" max="6" step="1" value="0" data-i="t"></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>
+        <div class="wz-daty"><ol data-o="lista"></ol></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const porod = i('p').value, przed = +i('t').value;
+        o('t').textContent = przed ? `${przed} tyg.` : 'bez';
+        if (!/^20\d\d-\d\d-\d\d$/.test(porod)) { o('werdykt').textContent = 'Podaj datę porodu'; o('opis').textContent = ''; o('lista').innerHTML = ''; return; }
+        const r = terminyMacierzynskiego({ porod, przed, dzieci: +i('n').value as 1 });
+        o('werdykt').textContent = `Urlop macierzyński: od ${pl(r.start)} do ${pl(r.koniec)}`;
+        o('opis').textContent = `To ${r.tygodnie} tygodni, z czego ${r.poPorodzie} po porodzie. Od ${pl(r.rodzicielski)} może ruszyć urlop rodzicielski. Jeśli do 21 dni po porodzie złożysz wniosek o cały urlop, osobny wniosek o rodzicielski nie jest potrzebny.`;
+        o('lista').innerHTML = r.terminy.map((x) => `<li${x.data < dzis ? ' class="minal"' : ''}><b>${pl(x.data)}</b><br><span>${x.nazwa}</span></li>`).join('');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zawieszenie działalności: składki, które odpadają; zdrowotna tylko za pełne miesiące; VAT od 6 miesięcy
   'zawieszenie-dzialalnosci': async () => {
     const { obliczZawieszenie } = await import('./zawieszenie');

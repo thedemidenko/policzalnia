@@ -74,7 +74,7 @@ Szczegóły, które warto znać:
 - tata może **łączyć urlop z pracą** u tego samego pracodawcy w wymiarze do połowy etatu – zasiłek maleje wtedy proporcjonalnie, ale [urlop się wydłuża](/poradniki/urlop-rodzicielski/#czy-opłaca-się-pracować-na-pół-etatu-w-czasie-urlopu-rodzicielskiego) (art. 182¹e i 182¹f),
 - wniosek o urlop rodzicielski składa się **co najmniej 21 dni** przed jego rozpoczęciem (art. 182¹d) – gotowe pismo także na 9 tygodni taty znajdziesz tutaj: [wniosek o urlop rodzicielski](/wzory/wniosek-o-urlop-rodzicielski/).
 
-Cały plan urlopu macierzyńskiego, rodzicielskiego i ojcowskiego z datami dla mamy i taty rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/).
+Cały plan urlopu macierzyńskiego, rodzicielskiego i ojcowskiego z datami dla mamy i taty rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/). Tata może też przejąć [część urlopu macierzyńskiego](/poradniki/urlop-macierzynski/) po 14 tygodniach od porodu.
 
 ![Tata na spacerze z dzieckiem w wózku w parku](../../assets/poradniki/urlop-ojcowski/spacer.jpg)
 
