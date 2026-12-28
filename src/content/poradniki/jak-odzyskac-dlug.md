@@ -32,8 +32,8 @@ faq:
   - pytanie: Kto płaci komornikowi?
     odpowiedz: Opłatę egzekucyjną – 10% ściągniętej kwoty, a 3%, gdy dłużnik zapłaci w miesiąc – ponosi dłużnik. Wierzyciel wpłaca zaliczki na wydatki, np. na ustalenie majątku. Jeśli egzekucja okaże się bezskuteczna, część kosztów może zostać po stronie wierzyciela.
 zrodla:
-  - nazwa: Kodeks cywilny – art. 74, 117–125, 455, 481, 720–723 (tekst jednolity Dz.U. 2025 poz. 1071)
-    url: https://eli.gov.pl/eli/DU/2025/1071/ogl
+  - nazwa: Kodeks cywilny – art. 74, 117–125, 455, 481, 720–723 (tekst jednolity Dz.U. 2026 poz. 795)
+    url: https://eli.gov.pl/eli/DU/2026/795/ogl
   - nazwa: Kodeks postępowania cywilnego – art. 101, 187, 480¹–505³⁷ (tekst jednolity Dz.U. 2026 poz. 468)
     url: https://eli.gov.pl/eli/DU/2026/468/ogl
   - nazwa: Ustawa o kosztach sądowych w sprawach cywilnych – art. 13, 19 (tekst jednolity Dz.U. 2025 poz. 1228)

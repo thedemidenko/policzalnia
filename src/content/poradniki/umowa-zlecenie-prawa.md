@@ -173,7 +173,7 @@ Obie strony mogą wypowiedzieć zlecenie **w każdym czasie** (art. 746 KC) – 
 - **zleceniobiorca wypowiada** – jeśli zlecenie było płatne i zrobił to bez ważnego powodu, odpowiada za szkodę zleceniodawcy,
 - prawa do wypowiedzenia **z ważnych powodów** nie można wyłączyć umową – taki zapis jest nieważny.
 
-Zlecenie nie daje ochrony przed wypowiedzeniem, także w ciąży. Spory o wynagrodzenie trafiają do sądu cywilnego, a nie do sądu pracy. Jeśli zleceniodawca nie płaci, możesz postąpić jak przy każdym długu – od [wezwania do zapłaty po e-sąd](/poradniki/jak-odzyskac-dlug/).
+Zlecenie nie daje ochrony przed wypowiedzeniem, także w ciąży. Kiedy zlecenie liczy się do zasiłku z urzędu pracy, wyjaśnia poradnik [komu przysługuje zasiłek dla bezrobotnych](/poradniki/zasilek-dla-bezrobotnych-komu-przysluguje/). Spory o wynagrodzenie trafiają do sądu cywilnego, a nie do sądu pracy. Jeśli zleceniodawca nie płaci, możesz postąpić jak przy każdym długu – od [wezwania do zapłaty po e-sąd](/poradniki/jak-odzyskac-dlug/).
 
 ## Kiedy zleceniodawca musi zapłacić?
 

@@ -73,7 +73,7 @@ Od 1 czerwca 2025 r. zasiłek reguluje ustawa o rynku pracy i służbach zatrudn
 - **własne wypowiedzenie** – zasiłek **nie przysługuje wcale** (art. 219 ust. 1 pkt 1), chyba że powodem była przeprowadzka albo pracownik rozwiązał umowę bez wypowiedzenia z winy pracodawcy (art. 55 Kodeksu pracy),
 - **dyscyplinarka** (zwolnienie z winy pracownika) – zasiłek też nie przysługuje (art. 219 ust. 1 pkt 2).
 
-Zasiłek przysługuje osobie, która w ciągu 18 miesięcy przed rejestracją przepracowała łącznie co najmniej 365 dni z pensją co najmniej minimalną. Od 1 czerwca 2026 r. wynosi 1783,90 zł brutto przez pierwsze 3 miesiące i 1400,90 zł później – sprawdź w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/).
+Zasiłek przysługuje osobie, która w ciągu 18 miesięcy przed rejestracją przepracowała łącznie co najmniej 365 dni z pensją co najmniej minimalną. Co się do nich wlicza i kiedy własne wypowiedzenie nie szkodzi, sprawdzisz w poradniku [komu przysługuje zasiłek dla bezrobotnych](/poradniki/zasilek-dla-bezrobotnych-komu-przysluguje/). Od 1 czerwca 2026 r. wynosi 1783,90 zł brutto przez pierwsze 3 miesiące i 1400,90 zł później – sprawdź w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/).
 
 ## Kiedy przy rozstaniu przysługuje odprawa?
 

@@ -173,7 +173,7 @@ Wynagrodzenie chorobowe od pracodawcy kończy się razem z umową – po jej ust
 
 **Urząd pracy.** W czasie zasiłku chorobowego **nie można zarejestrować się jako bezrobotny**. Ustawa o rynku pracy uznaje taki zasiłek za stałe źródło dochodu, a bezrobotny musi być zdolny i gotowy do pracy. Rejestruj się dzień po zakończeniu zwolnienia – zasiłek dla bezrobotnych liczy się od dnia rejestracji.
 
-Jest też dobra wiadomość: okres zasiłku chorobowego po ustaniu umowy **wlicza się do 365 dni**, których urząd wymaga do przyznania zasiłku dla bezrobotnych (art. 218 ust. 2 pkt 3) – jeśli podstawa zasiłku, licząc ze składkami, wynosiła co najmniej płacę minimalną. Ile wyniesie zasiłek dla bezrobotnych, policzysz w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/), a całą procedurę opisuje poradnik [utrata pracy i urząd pracy](/poradniki/utrata-pracy-urzad-pracy/).
+Jest też dobra wiadomość: okres zasiłku chorobowego po ustaniu umowy **wlicza się do [365 dni](/poradniki/zasilek-dla-bezrobotnych-komu-przysluguje/)**, których urząd wymaga do przyznania zasiłku dla bezrobotnych (art. 218 ust. 2 pkt 3) – jeśli podstawa zasiłku, licząc ze składkami, wynosiła co najmniej płacę minimalną. Ile wyniesie zasiłek dla bezrobotnych, policzysz w [kalkulatorze zasiłku dla bezrobotnych](/praca/zasilek-dla-bezrobotnych/), a całą procedurę opisuje poradnik [utrata pracy i urząd pracy](/poradniki/utrata-pracy-urzad-pracy/).
 
 ![Kobieta przegląda dokumenty i rachunki przy kuchennym stole](../../assets/poradniki/zasilek-chorobowy-po-ustaniu-zatrudnienia/dokumenty.jpg)
 

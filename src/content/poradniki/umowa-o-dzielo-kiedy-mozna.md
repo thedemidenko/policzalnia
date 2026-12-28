@@ -33,8 +33,8 @@ faq:
   - pytanie: Jak długo ZUS może sprawdzać umowę o dzieło?
     odpowiedz: Należności ze składek przedawniają się po 5 latach od dnia, w którym stały się wymagalne. ZUS może więc zakwestionować umowy z ostatnich 5 lat.
 zrodla:
-  - nazwa: Kodeks cywilny – art. 627–646, 734, 750 (tekst jednolity Dz.U. 2025 poz. 1071)
-    url: https://eli.gov.pl/eli/DU/2025/1071/ogl
+  - nazwa: Kodeks cywilny – art. 627–646, 734, 750 (tekst jednolity Dz.U. 2026 poz. 795)
+    url: https://eli.gov.pl/eli/DU/2026/795/ogl
   - nazwa: Ustawa o systemie ubezpieczeń społecznych – art. 8 ust. 2a, art. 24 ust. 1a i 4, art. 36 ust. 17 (tekst jednolity Dz.U. 2026 poz. 1474)
     url: https://eli.gov.pl/eli/DU/2026/1474/ogl
   - nazwa: "ZUS – umowy cywilnoprawne w ubezpieczeniach społecznych (wyjaśnienia i orzecznictwo)"

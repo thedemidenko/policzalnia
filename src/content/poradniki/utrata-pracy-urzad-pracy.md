@@ -82,7 +82,7 @@ Kto nie spełnia tych warunków, może zarejestrować się jako **poszukujący p
 
 ## Kto dostanie zasiłek i od kiedy?
 
-Zasiłek przysługuje, jeśli w ciągu 18 miesięcy przed rejestracją co najmniej **365 dni** przepracowano na etacie, zleceniu lub w działalności – z wynagrodzeniem albo podstawą składek co najmniej równą płacy minimalnej (art. 218). Od kiedy, zależy od sposobu rozstania:
+Zasiłek przysługuje, jeśli w ciągu 18 miesięcy przed rejestracją co najmniej **365 dni** przepracowano na etacie, zleceniu lub w działalności – z wynagrodzeniem albo podstawą składek co najmniej równą płacy minimalnej (art. 218). Swoje dni policzysz w poradniku [komu przysługuje zasiłek dla bezrobotnych](/poradniki/zasilek-dla-bezrobotnych-komu-przysluguje/). Od kiedy, zależy od sposobu rozstania:
 
 | Jak skończyła się praca | Zasiłek | Podstawa |
 | --- | --- | --- |

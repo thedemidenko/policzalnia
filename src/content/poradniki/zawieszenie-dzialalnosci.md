@@ -170,7 +170,7 @@ Firma zamknięta – 180 dni zasiłku | 9554
 Firma zawieszona – 90 dni zasiłku | 5352
 ```
 
-Najpierw sprawdź jednak, czy zasiłek w ogóle ci się należy. W ciągu 18 miesięcy przed rejestracją trzeba mieć co najmniej **365 dni składek** społecznych i na Fundusz Pracy od podstawy nie niższej niż płaca minimalna. **Preferencyjny ZUS i ulga na start tego warunku nie spełniają.** Własną kwotę policzysz w [kalkulatorze zasiłku](/praca/zasilek-dla-bezrobotnych/), a rejestrację opisujemy w poradniku o [urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
+Najpierw sprawdź jednak, czy zasiłek w ogóle ci się należy. W ciągu 18 miesięcy przed rejestracją trzeba mieć co najmniej **365 dni składek** społecznych i na Fundusz Pracy od podstawy nie niższej niż płaca minimalna. **Preferencyjny ZUS i ulga na start tego warunku nie spełniają.** Swoje dni policzysz [licznikiem 365 dni](/poradniki/zasilek-dla-bezrobotnych-komu-przysluguje/). Własną kwotę policzysz w [kalkulatorze zasiłku](/praca/zasilek-dla-bezrobotnych/), a rejestrację opisujemy w poradniku o [urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
 
 ## Kiedy lepiej zawiesić, a kiedy zamknąć działalność?
 

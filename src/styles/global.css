@@ -552,6 +552,11 @@ a:hover > .hk-ikona { background: var(--zakreslacz); color: #17192b; }
 .widzet .wz-wynik b { font: 700 1.5rem var(--mono); }
 .widzet .wz-wynik small { color: var(--olowek); }
 .widzet label[hidden] { display: none; }
+.widzet .wz-okres { border: 0; margin: 12px 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.widzet .wz-okres ~ label { margin-top: 12px; }
+.widzet .wz-okres legend { padding: 0; margin-bottom: 4px; font-weight: 700; }
+.widzet .wz-okres label:first-of-type { grid-column: 1 / -1; }
+.widzet .wz-okres input, .widzet .wz-okres select { width: 100%; min-width: 0; }
 .widzet .wz-daty { margin-top: 12px; }
 .widzet .wz-daty summary { cursor: pointer; font-weight: 600; }
 .widzet .wz-daty ol { margin: 8px 0 0; padding: 0; list-style: none; }

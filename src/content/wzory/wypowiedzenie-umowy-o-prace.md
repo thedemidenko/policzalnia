@@ -93,7 +93,7 @@ Nie przestawaj przychodzić do pracy bez pisma. Pracodawca może wtedy zwolnić 
 
 ## Wypowiedzenie czy porozumienie stron?
 
-Wypowiedzenie nie wymaga zgody pracodawcy. Porozumienie pozwala odejść w dowolnym dniu, ale obie strony muszą je podpisać. Wybór wpływa na zasiłek dla bezrobotnych – porównuje to poradnik [wypowiedzenie czy porozumienie](/poradniki/wypowiedzenie-czy-porozumienie/).
+Wypowiedzenie nie wymaga zgody pracodawcy. Porozumienie pozwala odejść w dowolnym dniu, ale obie strony muszą je podpisać. Wybór wpływa na [zasiłek dla bezrobotnych](/poradniki/zasilek-dla-bezrobotnych-komu-przysluguje/) – porównuje to poradnik [wypowiedzenie czy porozumienie](/poradniki/wypowiedzenie-czy-porozumienie/).
 
 ## Co należy się po odejściu z pracy?
 
