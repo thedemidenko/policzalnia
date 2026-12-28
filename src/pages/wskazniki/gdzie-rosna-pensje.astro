@@ -48,7 +48,7 @@ const kalkW = await getCollection('kalkulatory', (e) => !e.data.draft);
 const kalk = ['kalkulator-wynagrodzen', 'inflacja', 'stawka-godzinowa'].map((s) => kalkW.find((e) => e.data.slug === s)).filter((e) => !!e);
 const kod = `<iframe src="https://policzalnia.pl/embed/mapa-pensje/" width="100%" height="800" style="border:0" loading="lazy" title="Mapa: gdzie pensje rosną najszybciej"></iframe>\n<p>Źródło: <a href="${abs(url)}">Policzalnia.pl</a></p>`;
 ---
-<Base title={M.meta_title} description={opis} schema={schema} sprawdzone={updated} sidebar obraz={M.og}>
+<Base title={M.meta_title} description={opis} schema={schema} aktualizacja={updated} sidebar obraz={M.og}>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja="praca"><a class="pm-dzial" href="/wskazniki/">Wskaźniki</a><span>aktualizacja <time datetime={M.updated}>{dataPl}</time></span></div>
   <h1>Gdzie pensje rosną najszybciej?</h1>

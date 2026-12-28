@@ -55,7 +55,7 @@ const porW = await getCollection('poradniki', (e) => !e.data.draft);
 const por = ['kupic-czy-wynajmowac-mieszkanie', 'wklad-wlasny', 'jak-zwiekszyc-zdolnosc-kredytowa'].map((s) => porW.find((e) => e.data.slug === s)).filter((e) => !!e);
 const kod = `<iframe src="https://policzalnia.pl/embed/mapa-mieszkanie/" width="100%" height="800" style="border:0" loading="lazy" title="Mapa: ile lat pracy na mieszkanie"></iframe>\n<p>Źródło: <a href="${abs(url)}">Policzalnia.pl</a></p>`;
 ---
-<Base title={M.meta_title} description={opis} schema={schema} sprawdzone={updated} sidebar obraz={M.og}>
+<Base title={M.meta_title} description={opis} schema={schema} aktualizacja={updated} sidebar obraz={M.og}>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja="kredyty"><a class="pm-dzial" href="/wskazniki/">Wskaźniki</a><span>aktualizacja <time datetime={M.updated}>{dataPl}</time></span></div>
   <h1>Ile lat pracy na mieszkanie w Twoim powiecie?</h1>

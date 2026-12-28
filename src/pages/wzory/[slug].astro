@@ -26,7 +26,7 @@ const zmiana = d.updated.toISOString().slice(0, 10);
 const p = PISMA[d.slug];
 const pusty = p.tresc(domyslne(p));
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} sprawdzone={d.updated} obraz={`/media/og/wzor-${d.slug}.png`}>
+<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} aktualizacja={d.updated} sprawdzono={d.sprawdzono} obraz={`/media/og/wzor-${d.slug}.png`}>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/wzory/">Wzory pism</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
   <h1>{d.title}</h1>
@@ -60,7 +60,7 @@ const pusty = p.tresc(domyslne(p));
   {kalk.length > 0 && <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>}
   {por.length > 0 && <section class="powiazane"><h2>Przeczytaj też</h2><ul class="fiszki">{por.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} sekcja="poradniki" strzalka="Czytaj →" />)}</ul></section>}
   <section class="powiazane"><h2>Inne wzory pism</h2><ul class="fiszki">{inne.map((i) => <Fiszka href={`/wzory/${i.data.slug}/`} tytul={i.data.nazwa_krotka} opis={i.data.opis} sekcja={i.data.sekcja} strzalka="Wypełnij →" />)}</ul></section>
-  <Autor autor={d.autor} updated={d.updated} zrodla={d.zrodla} />
+  <Autor autor={d.autor} updated={d.updated} sprawdzono={d.sprawdzono} zrodla={d.zrodla} />
 </Base>
 <script>
   import { uruchomPismo } from '../../lib/pisma-klient';

@@ -1,4 +1,4 @@
-// Ekspertka sprawdzająca treści (site.json → recenzent). Używane w Autor.astro i Base.astro (JSON-LD reviewedBy).
+// Ekspertka sprawdzająca treści (site.json → recenzent). Podpis i JSON-LD reviewedBy (Autor.astro, Base.astro) tylko przy tekstach z polem `sprawdzono`.
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import site from '../site.json';

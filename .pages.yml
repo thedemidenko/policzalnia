@@ -143,6 +143,7 @@ content:
       - { name: zrodla, component: zrodla }
       - { name: autor, label: Autor / recenzent, type: reference, options: { collection: autorzy, value: "{slug}", label: "{imie}" }, required: true }
       - { name: updated, label: Data aktualizacji, type: date, required: true }
+      - { name: sprawdzono, label: Data sprawdzenia przez ekspertkę, type: date, description: 'Wpisz dopiero wtedy, gdy ekspertka naprawdę przeczytała ten tekst. Po wpisaniu daty na stronie pojawi się jej nazwisko. Puste pole = brak podpisu.' }
       - { name: draft, label: Szkic (niepublikowany), type: boolean, default: true }
 
   - name: poradniki
@@ -174,6 +175,7 @@ content:
       - { name: autor, label: Autor, type: reference, options: { collection: autorzy, value: "{slug}", label: "{imie}" }, required: true }
       - { name: date, label: Data publikacji, type: date, required: true }
       - { name: updated, label: Data aktualizacji, type: date }
+      - { name: sprawdzono, label: Data sprawdzenia przez ekspertkę, type: date, description: 'Wpisz dopiero wtedy, gdy ekspertka naprawdę przeczytała ten tekst. Po wpisaniu daty na stronie pojawi się jej nazwisko. Puste pole = brak podpisu.' }
       - { name: draft, label: Szkic, type: boolean, default: true }
 
   - name: wzory
@@ -198,6 +200,7 @@ content:
       - { name: zrodla, label: Źródła, type: object, list: true, fields: [{ name: nazwa, label: Nazwa, type: string }, { name: url, label: Adres, type: string }] }
       - { name: autor, label: Autor, type: string }
       - { name: updated, label: Aktualizacja, type: date }
+      - { name: sprawdzono, label: Data sprawdzenia przez ekspertkę, type: date, description: 'Wpisz dopiero wtedy, gdy ekspertka naprawdę przeczytała ten tekst. Po wpisaniu daty na stronie pojawi się jej nazwisko. Puste pole = brak podpisu.' }
       - { name: draft, label: Szkic, type: boolean }
       - { name: body, label: Treść, type: rich-text }
   - name: terminarz
@@ -223,6 +226,7 @@ content:
       - { name: zrodla, label: Źródła, type: object, list: true, fields: [{ name: nazwa, label: Nazwa, type: string }, { name: url, label: Adres, type: string }] }
       - { name: autor, label: Autor, type: string }
       - { name: updated, label: Aktualizacja, type: date }
+      - { name: sprawdzono, label: Data sprawdzenia przez ekspertkę, type: date, description: 'Wpisz dopiero wtedy, gdy ekspertka naprawdę przeczytała ten tekst. Po wpisaniu daty na stronie pojawi się jej nazwisko. Puste pole = brak podpisu.' }
       - { name: draft, label: Szkic, type: boolean }
       - { name: body, label: Treść, type: rich-text }
   - name: wskazniki
@@ -250,6 +254,7 @@ content:
       - { name: zrodla, component: zrodla }
       - { name: autor, label: Autor, type: reference, options: { collection: autorzy, value: "{slug}", label: "{imie}" }, required: true }
       - { name: updated, label: Data aktualizacji, type: date, required: true }
+      - { name: sprawdzono, label: Data sprawdzenia przez ekspertkę, type: date, description: 'Wpisz dopiero wtedy, gdy ekspertka naprawdę przeczytała ten tekst. Po wpisaniu daty na stronie pojawi się jej nazwisko. Puste pole = brak podpisu.' }
       - { name: draft, label: Szkic, type: boolean, default: true }
 
   - name: dzialy

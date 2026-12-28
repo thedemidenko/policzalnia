@@ -4,19 +4,22 @@ import { recenzent } from '../lib/recenzent';
 interface Props {
   autor: CollectionEntry<'kalkulatory'>['data']['autor'];
   updated?: Date;
+  /** data kontroli przez ekspertkę – bez niej nie ma podpisu */
+  sprawdzono?: Date;
   zrodla: { nazwa: string; url: string }[];
 }
-const { autor, updated, zrodla } = Astro.props;
+const { autor, updated, sprawdzono, zrodla } = Astro.props;
 const a = await getEntry(autor);
-const r = await recenzent();
-const dataPl = updated?.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const r = sprawdzono ? await recenzent() : null;
+const pl = (d?: Date) => d?.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dataPl = pl(updated);
 ---
 <aside class="autor" id="zrodla">
   {r && (
     <div class="autor-ekspert">
       {r.foto && <img src={r.foto} alt={r.wpis.data.imie} width="48" height="48" loading="lazy" decoding="async" />}
       <p>
-        <small>Sprawdziła merytorycznie{dataPl ? `, ${dataPl}` : ''}</small>
+        <small>Sprawdziła merytorycznie, {pl(sprawdzono)}</small>
         <span><a href={r.wpis.data.url}>{r.wpis.data.imie}</a>, {r.wpis.data.rola}</span>
         {r.wpis.data.krotko && <em>{r.wpis.data.krotko}</em>}
       </p>

@@ -36,7 +36,7 @@ Szczegóły opisujemy na stronie [Metodologia](/metodologia/).
 
 Kalkulatory i poradniki przygotowuje **Redakcja Policzalni**. Każdy tekst przed publikacją sprawdzamy z aktualnymi przepisami, a przy zmianach prawa wracamy do opublikowanych już stron.
 
-Merytorycznie treści sprawdza [Anastasiia Moskaliuk](/autorzy/anastasiia-moskaliuk/) – ekspertka z 10-letnim doświadczeniem w finansach, która prowadzi własne firmy. Na co dzień rozlicza się z fiskusem i ZUS tak jak nasi czytelnicy, więc patrzy na teksty również od strony praktyki: czy wyliczenie zgadza się z tym, co trafia na konto i do deklaracji.
+Współpracuje z nami [Anastasiia Moskaliuk](/autorzy/anastasiia-moskaliuk/) – ekspertka z 10-letnim doświadczeniem w finansach, która prowadzi własne firmy. Na co dzień rozlicza się z fiskusem i ZUS, więc zna te tematy także od strony praktyki. Pod tekstami, które sprawdziła, podajemy jej nazwisko i datę kontroli.
 
 ## Z czego utrzymuje się serwis?
 
