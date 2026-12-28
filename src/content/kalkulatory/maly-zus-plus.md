@@ -47,7 +47,7 @@ zrodla:
   - nazwa: ZUS – Kalkulator MDG (podstawa wymiaru składek)
     url: https://www.zus.pl/firmy/przedsiebiorco-przeczytaj-wazne/maly-zus-mdg-/kalkulator-mdg
 autor: redakcja
-updated: 2026-11-26
+updated: 2026-12-28
 draft: false
 ---
 
@@ -112,7 +112,7 @@ Ryczałtowiec nie liczy kosztów – dochodem do Małego ZUS Plus jest **50% prz
 - firma działała w poprzednim roku **krócej niż 60 dni**,
 - trwa okres **preferencyjnych składek** (pierwsze 24 miesiące),
 - działalność na rzecz **byłego pracodawcy** w zakresie czynności wykonywanych na etacie w tym lub poprzednim roku,
-- **karta podatkowa ze zwolnieniem z VAT**,
+- **[karta podatkowa](/poradniki/karta-podatkowa/) ze zwolnieniem z VAT**,
 - w poprzednim roku także **inna działalność pozarolnicza** – np. jako wspólnik spółki jawnej, komandytowej lub partnerskiej, twórca albo artysta.
 
 Warunki sprawdza się co roku – jeśli w jednym roku przekroczysz limit przychodu, w kolejnym płacisz pełny ZUS, a potem możesz wrócić do ulgi.

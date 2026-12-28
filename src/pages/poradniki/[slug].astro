@@ -98,7 +98,7 @@ const schema = graf(
 
   {glowny && (
     <div class="kalk-cta-dol" data-sekcja={glowny.data.sekcja}>
-      <p><b>Sprawdź, ile wychodzi w twoim przypadku.</b> {glowny.data.lead.split('. ')[0]}.</p>
+      <p><b>Sprawdź, ile wychodzi w twoim przypadku.</b> {glowny.data.lead.split('. ')[0].replace(/\.$/, '')}.</p>
       <a class="przycisk glowny" href={href(glowny)}>Otwórz kalkulator →</a>
     </div>
   )}

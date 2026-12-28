@@ -18,7 +18,8 @@ const r2 = (n: number) => Math.round(n * 100 + (n >= 0 ? 1e-7 : -1e-7)) / 100;
 export type Etap = 'start' | 'pref' | 'mzp' | 'pelny' | 'wlasna';
 export type FormaZdr = 'skala' | 'liniowy' | 'ryczalt' | 'karta';
 /** firma – tylko działalność; etat – także umowa o pracę z pensją co najmniej minimalną (społeczne z firmy dobrowolne);
- *  emeryt – emeryt lub rencista prowadzący firmę (społeczne obowiązkowe, bez Funduszu Pracy ze względu na wiek) */
+ *  emeryt – osoba z ustalonym prawem do emerytury (społeczne z firmy dobrowolne, art. 9 ust. 5 ustawy systemowej;
+ *  przy rencie z tytułu niezdolności do pracy są obowiązkowe – art. 9 ust. 4c – więc wtedy „firma”) */
 export type Sytuacja = 'firma' | 'etat' | 'emeryt';
 
 export interface DaneZus {
@@ -72,7 +73,7 @@ export function zdrowotnaParametry(rs: number): { minPodstawa: number; ryczaltPo
 /** Najniższa obowiązująca podstawa składek społecznych na danym etapie. */
 function podstawyEtapu(x: DaneZus): { podstawa: number; najnizsza: number } | null {
   const p = parametry(x.rok);
-  if (!p || x.etap === 'start' || x.sytuacja === 'etat') return null;
+  if (!p || x.etap === 'start' || x.sytuacja === 'etat' || x.sytuacja === 'emeryt') return null;
   if (x.etap === 'pref') return { podstawa: p.min, najnizsza: p.min };
   if (x.etap === 'mzp') { const b = r2(Math.min(p.max, Math.max(p.min, x.podstawa ?? p.min))); return { podstawa: b, najnizsza: b }; }
   if (x.etap === 'wlasna') return { podstawa: r2(Math.max(p.max, x.podstawa ?? p.max)), najnizsza: p.max };
@@ -100,7 +101,7 @@ export function obliczZus(x: DaneZus): WynikZus {
   const placa = p?.placa ?? 4806;
   const pods = podstawyEtapu(x);
   const chor = x.chorobowe !== false;
-  const bezFp = !!x.bezFp || x.sytuacja === 'emeryt';
+  const bezFp = !!x.bezFp;
   const wyp = x.wypadkowa ?? 1.67;
   const uwagi: string[] = [];
   const miesiace: MiesiacZus[] = [];
@@ -157,7 +158,8 @@ export function obliczZus(x: DaneZus): WynikZus {
 
   if (x.etap === 'start') uwagi.push('Ulga na start: przez 6 pełnych miesięcy od rozpoczęcia działalności płacisz tylko składkę zdrowotną – bez prawa do zasiłków z ZUS i bez okresu składkowego do emerytury.');
   if (x.sytuacja === 'etat' && x.etap !== 'start') uwagi.push(`Przy umowie o pracę z pensją co najmniej ${placa.toLocaleString('pl-PL')} zł brutto składki społeczne z firmy są dobrowolne – obowiązkowa jest tylko zdrowotna.`);
-  if (x.sytuacja === 'emeryt') uwagi.push('Emeryt prowadzący firmę płaci składki społeczne jak inni przedsiębiorcy (chorobowa dobrowolna), ale bez Funduszu Pracy – nie płacą go kobiety po 55. i mężczyźni po 60. roku życia.');
+  if (x.sytuacja === 'emeryt') uwagi.push('Na emeryturze składki społeczne z firmy są dobrowolne – obowiązkowa jest tylko zdrowotna. Przy rencie z tytułu niezdolności do pracy składki społeczne trzeba płacić: wybierz wtedy „tylko firma”.');
+  if (x.sytuacja === 'emeryt' && x.forma === 'karta') uwagi.push(`Na karcie podatkowej nie płacisz też zdrowotnej, jeśli emerytura nie przekracza ${placa.toLocaleString('pl-PL')} zł miesięcznie.`);
   if (pods && !chor) uwagi.push('Bez dobrowolnej składki chorobowej nie dostaniesz zasiłku chorobowego ani macierzyńskiego z ZUS.');
   if (pods && pods.podstawa < placa && !bezFp) uwagi.push(`Fundusz Pracy płaci się dopiero od podstawy równej płacy minimalnej (${placa.toLocaleString('pl-PL')} zł) – przy tej podstawie go nie ma.`);
   if (x.wakacje !== undefined && x.wakacje >= 0 && pods) uwagi.push('W miesiącu wakacji składkowych składki społeczne i FP od najniższej podstawy opłaca budżet państwa – wliczają się do emerytury. Zdrowotną płacisz normalnie. Wniosek RWS trzeba złożyć w eZUS w miesiącu poprzedzającym.');

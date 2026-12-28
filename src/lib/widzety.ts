@@ -2928,6 +2928,52 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // karta podatkowa 2027 – stawka z tabeli, obniżki, odliczenie 19% zdrowotnej, porównanie z 2026 r. i ze skalą
+  'karta-podatkowa': async () => {
+    const { karta, usluga, jestTaxi, progSkala, USLUGI, TAXI, POPULARNE } = await import('./karta-podatkowa');
+    return (el) => {
+      const op = (u: { id: string; n: string }) => `<option value="${u.id}">${u.n}</option>`;
+      const pop = POPULARNE.map((id) => usluga(id)!);
+      const reszta = [...USLUGI, ...TAXI].filter((u) => !POPULARNE.includes(u.id)).sort((a, b) => a.n.localeCompare(b.n, 'pl'));
+      el.innerHTML = `<h3>Ile wyniesie Twoja karta podatkowa?</h3>
+        <label>Usługa<select data-i="u"><optgroup label="Najczęstsze">${pop.map(op).join('')}</optgroup><optgroup label="Pozostałe">${reszta.map(op).join('')}</optgroup></select></label>
+        <label>Liczba mieszkańców miejscowości<select data-i="m"></select></label>
+        <label data-p>Pracownicy na umowie o pracę<select data-i="p"></select></label>
+        <label data-ul>Obniżka<select data-i="r"><option value="brak">żadna</option><option value="wiek">60+ lub niepełnosprawność (20%)</option><option value="etat">mam też pełny etat (80%)</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="z"> nie płacę zdrowotnej z firmy (np. emerytura do 4950 zł)</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      let taxiByl: boolean | null = null;
+      const pola = () => {
+        const u = usluga(q('u').value)!, taxi = jestTaxi(u.id), prac = q('p').value;
+        if (taxi !== taxiByl) {
+          const m = taxi ? ['do 25 000', '25 000–100 000', '100 000–500 000', 'ponad 500 000'] : ['do 5000', '5000–50 000', 'ponad 50 000'];
+          q('m').innerHTML = m.map((t, i) => `<option value="${i}"${i === 1 ? ' selected' : ''}>${t}</option>`).join('');
+          taxiByl = taxi;
+        }
+        q('p').innerHTML = u.s27.map((_, i) => `<option value="${i}">${i === 0 ? 'bez pracowników' : i}</option>`).join('');
+        q('p').value = +prac < u.s27.length ? prac || '0' : '0';
+        el.querySelector<HTMLElement>('[data-p]')!.hidden = u.s27.length < 2;
+        q('r').querySelector<HTMLOptionElement>('[value="etat"]')!.disabled = taxi;
+        if (taxi && q('r').value === 'etat') q('r').value = 'brak';
+      };
+      const licz = () => {
+        const d = { id: q('u').value, miejsce: +q('m').value, pracownicy: +q('p').value, ulga: (+q('p').value ? 'brak' : q('r').value) as 'brak' | 'wiek' | 'etat', zdrowotna: !q('z').checked };
+        el.querySelector<HTMLElement>('[data-ul]')!.hidden = d.pracownicy > 0;
+        const a = karta(d, 2027)!, b = karta(d, 2026)!;
+        o('werdykt').textContent = `${zl(a.razem)} miesięcznie, ${zl(a.rok)} rocznie`;
+        const ob = a.obnizka ? `, po obniżce ${zl(a.poObnizce)}` : '';
+        const zd = a.zdrowotna ? `Podatek po odliczeniu składki: ${zl(a.podatek)}. Zdrowotna: 445,50 zł.` : 'Bez zdrowotnej z firmy nie ma też odliczenia od podatku.';
+        const prog = d.zdrowotna && d.ulga === 'brak' ? ` Karta jest tańsza niż skala od ok. ${zl(Math.round(progSkala(a) / 100) * 100)} dochodu rocznie.` : '';
+        o('opis').textContent = `Stawka z tabeli: ${zl(a.stawka)}${ob}. ${zd} W 2026 r. było to razem ${zl(b.razem)} miesięcznie.${prog}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', (e) => { if ((e.target as HTMLElement).dataset.i === 'u') pola(); licz(); });
+      pola();
+      licz();
+    };
+  },
   // podwyżki w budżetówce 2027 – +3% brutto i na rękę, wyrównanie, zastrzeżenia dla samorządów
   'podwyzka-budzetowka': async () => {
     const { podwyzka } = await import('./budzetowka');

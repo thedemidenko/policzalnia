@@ -42,7 +42,7 @@ zrodla:
     url: https://pro.rp.pl/podatki/art45379451-dobre-dla-podatnikow-zmiany-w-skali-pit-zle-w-ryczalcie-sejm-uchwalil-nowelizacje
 autor: redakcja
 date: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-28
 draft: false
 ---
 
@@ -195,7 +195,7 @@ Nawet przy niskich kosztach ryczałt nie jest dla każdego. Nie wybierzesz go m.
 - przychody z poprzedniego roku przekroczyły **limit** (dziś 2 mln euro, po ewentualnej zmianie 250 tys. euro),
 - świadczysz usługi dla **byłego pracodawcy** – takie same jak na etacie w tym lub poprzednim roku,
 - prowadzisz **aptekę**, kantor, lombard, handel częściami do pojazdów albo wyrobami akcyzowymi,
-- rozliczasz się kartą podatkową albo prowadzisz działalność objętą innymi wyłączeniami z art. 8 ustawy o ryczałcie.
+- rozliczasz się [kartą podatkową](/poradniki/karta-podatkowa/) i z niej nie zrezygnujesz albo prowadzisz działalność objętą innymi wyłączeniami z art. 8 ustawy o ryczałcie.
 
 Ta sama zasada „byłego pracodawcy” dotyczy podatku liniowego – przy usługach dla firmy, w której wcześniej była praca na etacie, liniowy też nie przysługuje.
 

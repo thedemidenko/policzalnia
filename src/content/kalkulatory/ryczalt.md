@@ -49,7 +49,7 @@ zrodla:
   - nazwa: Ustawa z 5 listopada 2026 r. o zmianie ustaw o PIT, CIT i ryczałcie (Dz.U. 2026 poz. 1585)
     url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -138,6 +138,6 @@ Progi kosztów dla każdej stawki, przykłady zawodów, terminy zmiany formy na 
 
 - przedsiębiorca, którego przychód w poprzednim roku przekroczył **2 000 000 euro**,
 - przy świadczeniu usług na rzecz **byłego lub obecnego pracodawcy** w zakresie czynności z etatu (w tym i poprzednim roku),
-- przy niektórych działalnościach wymienionych w art. 8 ustawy – m.in. aptekach, handlu częściami do pojazdów, kantorach i działalności opodatkowanej kartą podatkową.
+- przy niektórych działalnościach wymienionych w art. 8 ustawy – m.in. aptekach, handlu częściami do pojazdów, kantorach i działalności opodatkowanej [kartą podatkową](/poradniki/karta-podatkowa/).
 
 Wybór ryczałtu zgłaszasz do 20. dnia miesiąca po miesiącu, w którym osiągniesz pierwszy przychód w roku, a nowa firma – przy rejestracji w CEIDG.

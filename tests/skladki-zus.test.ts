@@ -19,8 +19,9 @@ describe('składki ZUS przedsiębiorcy – kwoty 2026 (zgodne z e-pity, Fakturow
     expect(obliczZus({ ...b, etap: 'start' }).typowy.spoleczne).toBe(0);
     expect(obliczZus({ ...b, etap: 'pelny', sytuacja: 'etat' }).typowy.razem).toBe(432.54);
   });
-  it('emeryt: bez Funduszu Pracy', () => {
-    expect(obliczZus({ ...b, etap: 'pelny', sytuacja: 'emeryt' }).typowy.fp).toBe(0);
+  it('emeryt: społeczne dobrowolne (art. 9 ust. 5 ustawy systemowej), zostaje zdrowotna', () => {
+    const t = obliczZus({ ...b, etap: 'pelny', sytuacja: 'emeryt' }).typowy;
+    expect([t.spoleczne, t.fp, t.razem]).toEqual([0, 0, 432.54]);
   });
 });
 
