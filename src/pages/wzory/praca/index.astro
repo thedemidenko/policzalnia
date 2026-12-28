@@ -13,7 +13,7 @@ const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wzory pism', url:
 const faq = [
   { pytanie: 'Czy pracodawca musi przyjąć pismo?', odpowiedz: 'Nie może zablokować doręczenia, odmawiając podpisu. Wystarczy, że miał możliwość przeczytać pismo. Dlatego przy odmowie wyślij list polecony za potwierdzeniem odbioru albo wręcz pismo przy świadku.' },
   { pytanie: 'Czy pracodawca musi zgodzić się na wniosek?', odpowiedz: 'Na urlop macierzyński, rodzicielski i opiekę nad dzieckiem tak, jeśli spełniasz warunki i zachowasz termin. Zaliczka na pensję i porozumienie stron zależą od jego decyzji. Urlop szkoleniowy wymaga wcześniejszej zgody na naukę.' },
-  { pytanie: 'Czy pismo do pracodawcy można podpisać profilem zaufanym?', odpowiedz: 'Wypowiedzenia i deklaracji PPK nie. Wymagają podpisu odręcznego albo kwalifikowanego podpisu elektronicznego. Wnioski o urlop można złożyć elektronicznie bez takiego podpisu, na przykład mailem lub w systemie kadrowym.' },
+  { pytanie: 'Czy pismo do pracodawcy można podpisać profilem zaufanym?', odpowiedz: 'Wypowiedzenia umowy o pracę i deklaracji PPK nie. Wymagają podpisu odręcznego albo kwalifikowanego podpisu elektronicznego. Wnioski o urlop można złożyć elektronicznie bez takiego podpisu, na przykład mailem lub w systemie kadrowym.' },
   { pytanie: 'Ile egzemplarzy wydrukować?', odpowiedz: 'Dwa. Jeden zostaje w firmie, a na drugim poproś o datę i podpis osoby, która go przyjęła. To najprostszy dowód, że zachowany został termin.' },
 ];
 ---
@@ -27,6 +27,9 @@ const faq = [
     <div class="tabela-tresc"><table><thead><tr><th>Pismo</th><th>Kiedy złożyć?</th><th>Czy firma może odmówić?</th></tr></thead><tbody>
       <tr><td><a href="/wzory/wypowiedzenie-umowy-o-prace/">Wypowiedzenie umowy</a></td><td>przed końcem miesiąca, bo okres miesięczny liczy się od następnego</td><td>nie, zgoda nie jest potrzebna</td></tr>
       <tr><td><a href="/wzory/wypowiedzenie-umowy-o-prace/">Porozumienie stron</a></td><td>w dowolnym dniu</td><td>tak</td></tr>
+      <tr><td><a href="/wzory/wypowiedzenie-umowy-zlecenia/">Wypowiedzenie zlecenia</a></td><td>w dowolnym dniu, chyba że umowa podaje okres</td><td>nie, zgoda nie jest potrzebna</td></tr>
+      <tr><td><a href="/wzory/wniosek-o-urlop/">Urlop wypoczynkowy</a></td><td>przepisy nie podają terminu, sprawdź regulamin</td><td>tak, termin trzeba uzgodnić</td></tr>
+      <tr><td><a href="/wzory/wniosek-o-urlop/">Urlop na żądanie</a></td><td>najpóźniej w dniu wolnego</td><td>tylko wyjątkowo</td></tr>
       <tr><td><a href="/wzory/wniosek-o-urlop-macierzynski/">Urlop macierzyński</a></td><td>do 21 dni po porodzie, jeśli wybierasz 81,5%</td><td>nie</td></tr>
       <tr><td><a href="/wzory/wniosek-o-urlop-rodzicielski/">Urlop rodzicielski</a></td><td>21 dni przed startem</td><td>nie, tylko na pracę w jego trakcie</td></tr>
       <tr><td><a href="/wzory/wniosek-o-opieke-nad-dzieckiem/">Opieka nad dzieckiem do 14 lat</a></td><td>gdy znasz datę, przepisy nie podają terminu</td><td>nie</td></tr>
@@ -38,9 +41,10 @@ const faq = [
     </tbody></table></div>
     <h2>Które pismo wymaga podpisu, a które można wysłać mailem?</h2>
     <div class="tabela-tresc"><table><thead><tr><th>Forma</th><th>Pisma</th></tr></thead><tbody>
-      <tr><td><b>Podpis odręczny lub kwalifikowany</b></td><td>wypowiedzenie umowy, rezygnacja z PPK</td></tr>
-      <tr><td><b>Papier lub forma elektroniczna</b></td><td>wnioski o urlop macierzyński, rodzicielski i opiekę nad dzieckiem</td></tr>
-      <tr><td><b>Przepisy nie narzucają formy</b></td><td>zaliczka, sprostowanie świadectwa, zgłoszenie wypadku</td></tr>
+      <tr><td><b>Podpis odręczny lub kwalifikowany</b></td><td>wypowiedzenie umowy o pracę, rezygnacja z PPK</td></tr>
+      <tr><td><b>Papier lub forma elektroniczna</b></td><td>wnioski o urlop macierzyński, rodzicielski, bezpłatny i opiekę nad dzieckiem</td></tr>
+      <tr><td><b>Przepisy nie narzucają formy</b></td><td>urlop wypoczynkowy i na żądanie, zaliczka, sprostowanie świadectwa, zgłoszenie wypadku</td></tr>
+      <tr><td><b>Zależy od umowy</b></td><td>wypowiedzenie zlecenia, zwykle wystarczy mail</td></tr>
     </tbody></table></div>
     <p>Nawet gdy forma jest dowolna, wybierz taką, po której zostaje dowód: mail, system kadrowy albo kopię z podpisem.</p>
     <h2>Jak doręczyć pismo pracodawcy?</h2>

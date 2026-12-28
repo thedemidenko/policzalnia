@@ -99,7 +99,7 @@ Inaczej jest w kilku szczególnych sytuacjach. Pracodawca musi udzielić urlopu 
 
 ## Jak napisać wniosek o urlop bezpłatny?
 
-Wystarczy krótkie pismo albo e-mail. Potrzebne są:
+Wystarczy krótkie pismo albo e-mail. Najszybciej wypełnisz [wzór wniosku o urlop](/wzory/wniosek-o-urlop/) z wybranym wariantem „urlop bezpłatny”. Potrzebne są:
 
 1. data, Twoje dane i nazwa firmy,
 2. zdanie „Proszę o udzielenie urlopu bezpłatnego od … do … na podstawie art. 174 Kodeksu pracy”,

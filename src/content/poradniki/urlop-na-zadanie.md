@@ -8,7 +8,7 @@ sekcja: praca
 w_skrocie:
   - "Przysługują <b>4 dni w roku kalendarzowym</b> – w ramach urlopu wypoczynkowego, nie ponad niego (art. 167² KP)."
   - "Płatne jak urlop – <b>100% wynagrodzenia</b>. Powodu nie trzeba podawać."
-  - "Żądanie zgłaszasz <b>najpóźniej w dniu urlopu</b>, najbezpieczniej przed godziną rozpoczęcia pracy. Forma jest dowolna, także SMS."
+  - "Żądanie zgłaszasz <b>najpóźniej w dniu urlopu</b>, najbezpieczniej przed godziną rozpoczęcia pracy. Forma jest dowolna, także SMS. Gotowe pismo: <a href=\"/wzory/wniosek-o-urlop/\">wzór wniosku o urlop</a>."
   - "Przy zmianach 12-godzinnych 4 dni na żądanie zabierają z puli <b>48 godzin</b>, czyli tyle co 6 zwykłych dni."
   - "Limit 4 dni obejmuje <b>wszystkich pracodawców</b> w danym roku. Niewykorzystane dni nie przechodzą jako „na żądanie”."
 kalkulatory: [kalkulator-urlopu, ekwiwalent-za-urlop, staz-pracy]
