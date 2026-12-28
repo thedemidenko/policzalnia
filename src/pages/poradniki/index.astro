@@ -25,6 +25,20 @@ const schema = graf(breadcrumbs(sciezka), {
   <p class="lead">Aktualne stawki, przykłady krok po kroku i porównania – a przy każdym poradniku kalkulator, w którym policzysz to na swoich liczbach. {lista.length} poradników w {grupy.length} tematach.</p>
   {lista.length === 0 ? <p class="wkrotce">Pierwsze poradniki już wkrótce.</p> : (
     <>
+      <form class="por-szukaj" role="search" id="por-szukaj" action="/poradniki/">
+        <label>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Szukaj w poradnikach</span>
+          <input type="search" name="q" id="por-pole" placeholder="Np. zwrot podatku, alimenty" autocomplete="off" enterkeyhint="search" />
+        </label>
+        <p class="por-ile" id="por-ile" role="status"></p>
+      </form>
+      <ul class="por-wyniki" id="por-wyniki" aria-label="Znalezione poradniki" hidden></ul>
+      <button type="button" class="przycisk por-wiecej" id="por-wiecej" hidden></button>
+      <p class="por-brak" id="por-brak" hidden>Nie mamy jeszcze poradnika na ten temat. Spróbuj krótszego hasła.</p>
+      <p class="por-serwis" id="por-serwis" hidden>Szukasz kalkulatora albo wzoru pisma? <button type="button" id="por-caly">Szukaj tego w całym serwisie</button></p>
+
+      <div id="por-lista">
       <TematyNav tytul="Wybierz temat" klasa="na-gorze" />
 
       <section class="por-temat" aria-labelledby="h-nowe">
@@ -44,6 +58,57 @@ const schema = graf(breadcrumbs(sciezka), {
           <ul class="por-temat-lista">{l.map((p) => <li><a href={`/poradniki/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul>
         </section>
       ))}
+      </div>
     </>
   )}
 </Base>
+<script>
+  import { ilePoradnikow, przygotuj, szukajPoradnikow, tokeny, type Trafienie, type WpisPoradnika } from '../../lib/szukaj-poradnik';
+  const el = (id: string) => document.getElementById(id)!;
+  const pole = document.getElementById('por-pole') as HTMLInputElement | null;
+  if (pole) {
+    let indeks: Promise<ReturnType<typeof przygotuj>> | null = null;
+    const zaladuj = () => (indeks ??= fetch('/poradniki/szukaj.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((l: WpisPoradnika[]) => przygotuj(l)).catch((e) => { indeks = null; throw e; }));
+    const wynik = (href: string, sekcja: string, wiersze: [string, string][]) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      li.dataset.sekcja = sekcja; a.href = href;
+      for (const [znacznik, tekst] of wiersze) { const [tag, klasa] = znacznik.split('.'); const x = document.createElement(tag); if (klasa) x.className = klasa; x.textContent = tekst; a.append(x); }
+      li.append(a); return li;
+    };
+    const NA_START = 12;
+    let wszystko = false;
+    const rysuj = async () => {
+      const q = pole.value.trim();
+      const szuka = tokeny(q).length > 0; // samo „ile” albo „kiedy” jeszcze nic nie mówi – zostaje pełna lista
+      let lista: Trafienie[] = [], wszystkie = true;
+      if (szuka) {
+        try { ({ trafienia: lista, wszystkie } = szukajPoradnikow(await zaladuj(), q)); }
+        catch { el('por-ile').textContent = 'Nie udało się wczytać wyszukiwarki. Sprawdź połączenie i spróbuj jeszcze raz.'; return; }
+        if (q !== pole.value.trim()) return;
+      }
+      el('por-lista').hidden = szuka;
+      el('por-serwis').hidden = !szuka;
+      el('por-wyniki').hidden = !lista.length;
+      el('por-brak').hidden = !szuka || lista.length > 0;
+      el('por-ile').textContent = !lista.length ? '' : wszystkie ? `Znaleziono ${ilePoradnikow(lista.length)}` : 'Nie ma dokładnie takiego poradnika. Najbliższe tematy:';
+      const ile = !wszystkie ? 6 : wszystko ? lista.length : NA_START;
+      el('por-wiecej').hidden = !wszystkie || lista.length <= ile;
+      el('por-wiecej').textContent = `Pokaż pozostałe (${lista.length - ile})`;
+      el('por-wyniki').replaceChildren(...lista.slice(0, ile).map(({ w, naglowek }) => wynik(w.h, w.s, [['span.pw-temat', `${w.g} · ${w.m} min`], ['b', w.t], naglowek ? ['small.pw-pytanie', `W środku: ${naglowek}`] : ['small', w.d]])));
+    };
+    // „wstecz” z poradnika wraca do tych samych wyników
+    el('por-wyniki').addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) history.replaceState(history.state, '', `?q=${encodeURIComponent(pole.value.trim())}`); });
+    pole.addEventListener('focus', () => { zaladuj().catch(() => {}); }, { once: true });
+    pole.addEventListener('input', () => { wszystko = false; rysuj(); });
+    el('por-wiecej').addEventListener('click', async () => { wszystko = true; await rysuj(); el('por-wyniki').querySelectorAll('a')[NA_START]?.focus(); });
+    el('por-caly').addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>('header [data-otworz-szukajke]')?.click();
+      const p = document.getElementById('szukajka-input') as HTMLInputElement;
+      p.value = pole.value; p.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    el('por-szukaj').addEventListener('submit', (e) => { e.preventDefault(); pole.blur(); rysuj(); }); // na telefonie „szukaj” chowa klawiaturę
+    const start = new URLSearchParams(location.search).get('q');
+    if (start) pole.value = start;
+    if (pole.value) rysuj();
+  }
+</script>
