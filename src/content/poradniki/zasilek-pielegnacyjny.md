@@ -190,7 +190,7 @@ To zależy, o co się starasz:
 
 - **Podatek** – nie. Zasiłek jest zwolniony z PIT i nie wpisuje się go do zeznania.
 - **Zasiłek rodzinny, [becikowe](/poradniki/becikowe/) i dodatek mieszkaniowy** – nie.
-- **Pomoc społeczna, np. zasiłek stały lub okresowy z MOPS** – tak. Ustawa nie wymienia go wśród kwot, których się nie wlicza (art. 8 ust. 4).
+- **Pomoc społeczna, np. zasiłek okresowy lub [celowy z MOPS](/poradniki/zasilek-celowy/)** – tak. Ustawa nie wymienia go wśród kwot, których się nie wlicza (art. 8 ust. 4).
 
 ## Jakie ulgi w PIT daje zasiłek pielęgnacyjny dziecka?
 

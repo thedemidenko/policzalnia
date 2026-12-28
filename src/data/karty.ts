@@ -148,7 +148,7 @@ export const IKONY_STRON: Record<string, string> = {
   '/wzory/wniosek-o-raty-podatku/': 'kalendarz', '/wzory/wezwanie-do-zaplaty/': 'monety', '/wzory/wniosek-o-zwrot-prowizji/': 'bank', '/wzory/wniosek-o-restrukturyzacje-kredytu/': 'kotwica',
   '/wzory/wniosek-o-urlop-rodzicielski/': 'wozek', '/wzory/wypowiedzenie-umowy-najmu/': 'budynek', '/wzory/umowa-pozyczki/': 'waluty', '/wzory/wniosek-o-separacje/': 'rozstaje',
   '/wzory/wniosek-o-opieke-nad-dzieckiem/': 'rodzina', '/wzory/wezwanie-do-zwrotu-kaucji/': 'klucz', '/wzory/wniosek-o-urlop-szkoleniowy/': 'dyplom', '/wzory/wniosek-o-zaliczke-na-wynagrodzenie/': 'portfel',
-  '/wzory/zawiadomienie-o-wypadku-w-drodze-do-pracy/': 'apteczka',
+  '/wzory/zawiadomienie-o-wypadku-w-drodze-do-pracy/': 'apteczka', '/wzory/wniosek-o-zasilek-celowy/': 'serce',
   '/poradniki/temat/podatki-pit/': 'paragon', '/poradniki/temat/praca-i-umowy/': 'teczka', '/poradniki/temat/rodzina-i-swiadczenia/': 'rodzina', '/poradniki/temat/emerytura-i-renta/': 'lezak',
   '/poradniki/temat/wlasna-firma/': 'laptop', '/poradniki/temat/mieszkanie-i-najem/': 'dom', '/poradniki/temat/kredyty-i-dlugi/': 'bank', '/poradniki/temat/samochod/': 'auto',
   '/poradniki/temat/spadki-i-darowizny/': 'prezent', '/poradniki/temat/oszczedzanie/': 'swinka',

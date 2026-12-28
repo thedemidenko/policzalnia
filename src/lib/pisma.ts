@@ -12,6 +12,7 @@ import { koniecNajemca, koniecWlasciciel, type PowodWlasciciela } from './wypowi
 import { odsetkiMaksymalne, pozyczkaPcc3 } from './pozyczka';
 import type { Relacja } from './pcc';
 import { zwrotKaucji, type RodzajNajmu } from './kaucja';
+import { zasilekCelowy } from './zasilek-celowy';
 
 export type Dane = Record<string, string>;
 export interface Pole { k: string; e: string; typ?: 'text' | 'date' | 'number' | 'textarea' | 'select' | 'checkbox'; opcje?: [string, string][]; p?: string; wart?: string; gdy?: (d: Dane) => boolean; pomoc?: string }
@@ -759,5 +760,58 @@ const wypadekDroga: Pismo = {
   },
 };
 
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek, wypadekDroga].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+const TRYB_ZC: Record<string, string> = { zwykly: 'art. 39 ust. 1 i 2', spec: 'art. 41 pkt 1', los: 'art. 40 ust. 1', kleska: 'art. 40 ust. 2' };
+const ZAL_ZC: [string, string, string][] = [['zdoch', 'dokumenty o dochodach', 'dokumenty potwierdzające dochód'], ['zrach', 'rachunki, recepty lub kosztorys', 'rachunki, recepty lub kosztorys'], ['zmed', 'zaświadczenie lekarskie lub orzeczenie', 'dokumentację medyczną'], ['zszk', 'zdjęcia lub protokół szkody', 'dokumentację szkody']];
+const osobSlownie = (n: number) => `${n} ${n === 1 ? 'osoba' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'osoby' : 'osób'}`;
+const zasilekCelowyWniosek: Pismo = {
+  slug: 'wniosek-o-zasilek-celowy', nazwa: 'Wniosek o zasiłek celowy', plik: 'wniosek-o-zasilek-celowy',
+  grupy: [
+    ['Kto składa wniosek', [
+      ...osoba(), { k: 'tel', e: 'Telefon (ułatwi umówienie wywiadu)' },
+      { k: 'wimieniu', e: 'Dla kogo jest pomoc?', typ: 'select', opcje: [['nie', 'dla mnie lub mojej rodziny'], ['tak', 'dla innej osoby, za jej zgodą']] },
+      { k: 'dla', e: 'Imię, nazwisko i adres tej osoby', gdy: (d) => d.wimieniu === 'tak' },
+      { k: 'ops', e: 'Ośrodek pomocy społecznej', p: 'Miejski Ośrodek Pomocy Społecznej w Radomiu' }, { k: 'opsadr', e: 'Adres ośrodka' }, ...GDZIE,
+    ]],
+    ['Potrzeba', [
+      { k: 'tryb', e: 'Sytuacja', typ: 'select', opcje: [['zwykly', 'dochód mieści się w progu'], ['spec', 'dochód jest ponad progiem'], ['los', 'strata po pożarze, zalaniu, kradzieży itp.'], ['kleska', 'strata po powodzi lub innej klęsce żywiołowej']] },
+      { k: 'cel', e: 'Na co potrzebujesz pieniędzy?', p: 'zakup 1 tony opału' }, { k: 'kwota', e: 'Kwota (zł)', typ: 'number' },
+      { k: 'opis', e: 'Dlaczego nie pokryjesz tego bez pomocy?', typ: 'textarea', p: 'Od listopada jestem na zasiłku dla bezrobotnych, a leki kosztują 300 zł miesięcznie' },
+      { k: 'pilne', e: 'Sprawa jest pilna', typ: 'checkbox' }, { k: 'pilneopis', e: 'Co się stanie bez szybkiej pomocy?', p: 'brak ogrzewania w mieszkaniu z małym dzieckiem', gdy: (d) => !!d.pilne },
+    ]],
+    ['Dochód i wypłata', [
+      { k: 'osoby', e: 'Liczba osób w gospodarstwie', typ: 'number' }, { k: 'dochod', e: 'Dochód netto wszystkich osób w ostatnim miesiącu (zł)', typ: 'number' },
+      { k: 'zrodlo', e: 'Z czego pochodzi?', p: 'emerytura, zasiłek pielęgnacyjny' },
+      { k: 'nr', e: 'Numer konta (puste = wypłata w kasie)' }, ...ZAL_ZC.map(([k, e]): Pole => ({ k, e, typ: 'checkbox' })),
+    ]],
+  ],
+  tresc: (d) => {
+    const n = Math.floor(liczba(d.osoby)), tryb = d.tryb || 'zwykly', zal = ZAL_ZC.filter(([k]) => d[k]).map(([, , t]) => t);
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}\ntel. ${v(d, 'tel')}` }, { t: `${v(d, 'ops')}\n${v(d, 'opsadr')}`, s: 'adresat', b: true }, { t: tryb === 'spec' ? 'Wniosek o specjalny zasiłek celowy' : 'Wniosek o zasiłek celowy', s: 'tytul' }];
+    l.push({ t: `Na podstawie ${TRYB_ZC[tryb]} ustawy z dnia 12 marca 2004 r. o pomocy społecznej proszę o przyznanie ${tryb === 'spec' ? 'specjalnego zasiłku celowego' : 'zasiłku celowego'} w kwocie ${kw(liczba(d.kwota))} na: ${bez(v(d, 'cel'))}.` });
+    if (d.wimieniu === 'tak') l.push({ t: `Wniosek składam dla: ${bez(v(d, 'dla'))}, za zgodą tej osoby (art. 102 ust. 1 ustawy).` });
+    l.push({ t: `Uzasadnienie: ${bez(v(d, 'opis'))}.` });
+    l.push({ t: `Gospodarstwo domowe: ${n ? osobSlownie(n) : KROPKI}. Łączny dochód netto z miesiąca przed złożeniem wniosku: ${kw(liczba(d.dochod))}. Źródła dochodu: ${bez(v(d, 'zrodlo'))}.` });
+    if (d.pilne) l.push({ t: `Sprawa nie cierpi zwłoki: ${bez(v(d, 'pilneopis'))}. Proszę o przeprowadzenie wywiadu środowiskowego w terminie do 2 dni roboczych (§ 3 ust. 3 rozporządzenia z dnia 8 kwietnia 2021 r. w sprawie rodzinnego wywiadu środowiskowego).` });
+    if (tryb === 'los' || tryb === 'kleska') l.push({ t: 'Proszę o przyznanie pomocy niezależnie od dochodu i bez obowiązku zwrotu (art. 40 ust. 3 ustawy).' });
+    l.push({ t: 'Jeżeli ośrodek uzna, że w tej sytuacji właściwa jest inna forma pomocy, proszę o rozpatrzenie wniosku także w tym zakresie. Zgadzam się na przeprowadzenie wywiadu środowiskowego.' });
+    l.push({ t: (d.nr ?? '').trim() ? `Zasiłek proszę wypłacić na rachunek: ${v(d, 'nr')}.` : 'Zasiłek proszę wypłacić w kasie lub w inny sposób ustalony z ośrodkiem.' });
+    if (zal.length) l.push({ t: `Załączam: ${zal.join(', ')}.` });
+    l.push(podpis('podpis osoby składającej wniosek'));
+    return l;
+  },
+  uwagi: (d) => {
+    const u: string[] = [], n = Math.floor(liczba(d.osoby)), doch = liczba(d.dochod), tryb = d.tryb || 'zwykly';
+    if (n && (d.dochod ?? '').trim()) {
+      const r = zasilekCelowy(n, doch);
+      if (tryb === 'zwykly' && doch > r.prog) u.push(`Dochód przekracza próg ${zl(r.prog)}. Wybierz „dochód jest ponad progiem”, a powstanie wniosek o specjalny zasiłek celowy.${r.sciezka === 'zywnosc' ? ` Na samą żywność obowiązuje wyższy próg: ${zl(r.progZywnosc)}.` : ''}`);
+      if (tryb === 'spec' && doch <= r.prog) u.push(`Dochód mieści się w progu ${zl(r.prog)}. Wystarczy zwykły zasiłek celowy.`);
+      if (tryb === 'spec' && liczba(d.kwota) > r.specjalnyMax) u.push(`Specjalny zasiłek celowy może wynieść najwyżej ${zl(r.specjalnyMax)}.`);
+      if (tryb === 'zwykly' && r.okresowy) u.push('Przy takim dochodzie poproś też o zasiłek okresowy. Należy się po spełnieniu warunków, a celowy zależy od decyzji ośrodka.');
+    }
+    if (d.wimieniu === 'tak') u.push('Dołącz pisemną zgodę osoby, dla której prosisz o pomoc.');
+    return u;
+  },
+};
+
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek, wypadekDroga, zasilekCelowyWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

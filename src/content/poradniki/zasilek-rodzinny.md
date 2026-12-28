@@ -133,5 +133,6 @@ Prawo do zasiłku ustala się **od miesiąca złożenia wniosku** do końca okre
 - **Dobry start (300 plus)** – 300 zł raz w roku na ucznia, wypłacane przez ZUS niezależnie od 100 zł dodatku z gminy. Terminy i limity wieku są w poradniku [300 plus](/poradniki/dobry-start-300-plus/).
 - **Karta Dużej Rodziny** – zniżki na pociągi, paszport i zakupy dla rodzin z co najmniej trojgiem dzieci, też bez kryterium dochodowego. Kto ją dostanie, wyjaśnia poradnik [Karta Dużej Rodziny](/poradniki/karta-duzej-rodziny/).
 - **Świadczenie pielęgnacyjne** – 3488 zł miesięcznie w 2027 r. dla rodzica dziecka z orzeczeniem, bez kryterium dochodowego – zob. [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/).
+- **Pomoc z MOPS** – przy dochodzie do 823 zł na osobę można dostać pieniądze na konkretny wydatek, np. opał, leki lub buty dla dziecka. Zasady i wzór wniosku są w poradniku [zasiłek celowy](/poradniki/zasilek-celowy/).
 - **Ulga na dzieci w PIT** – do 1112,04 zł rocznie na pierwsze i drugie dziecko; rodzinom z niskim podatkiem urząd zwraca niewykorzystaną część – policzysz to w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/).
 - **Zasiłek macierzyński i rodzicielski** – dla rodziców ubezpieczonych w ZUS; plan urlopów policzysz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/).
