@@ -82,7 +82,7 @@ W czasie zawieszenia nie płacisz ani składek społecznych, ani zdrowotnej i ni
 | Preferencyjny | 469,85 zł | 445,50 zł | **915,35 zł** |
 | Etat z pensją co najmniej minimalną i firma | 0 zł | 445,50 zł | **445,50 zł** |
 
-Kwoty społeczne obejmują dobrowolną chorobową. Zdrowotna dotyczy skali i podatku liniowego. Na ryczałcie zależy od przychodu, a stawki na 2027 r. będą znane w drugiej połowie stycznia.
+Kwoty społeczne obejmują dobrowolną chorobową. Zdrowotna dotyczy skali i podatku liniowego. Na ryczałcie zależy od przychodu, a stawki na 2027 r. będą znane w drugiej połowie stycznia. Na [karcie podatkowej](/poradniki/karta-podatkowa/) za każdy dzień zawieszenia nie płacisz też 1/30 podatku.
 
 ```widzet
 nazwa: zawieszenie-dzialalnosci

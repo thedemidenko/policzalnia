@@ -37,7 +37,7 @@ poradniki:
   - zaleglosci-w-zus
   - zawieszenie-dzialalnosci
 zrodla:
-  - nazwa: Ustawa o systemie ubezpieczeń społecznych – art. 18 ust. 8, art. 18a, 18c, 47 (tekst jednolity Dz.U. 2026 poz. 1474)
+  - nazwa: Ustawa o systemie ubezpieczeń społecznych – art. 9 ust. 4c i 5, art. 18 ust. 8, art. 18a, 18c, 47 (tekst jednolity Dz.U. 2026 poz. 1474)
     url: https://eli.gov.pl/eli/DU/2026/1474/ogl
   - nazwa: Ustawa o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych – art. 79, 79a, 81 (tekst jednolity Dz.U. 2025 poz. 1461)
     url: https://eli.gov.pl/eli/DU/2025/1461/ogl
@@ -95,7 +95,7 @@ Do składek społecznych zawsze dochodzi **składka zdrowotna** – w styczniu 2
 
 Na skali i liniowym zdrowotną liczy się od **dochodu z poprzedniego miesiąca** pomniejszonego o składki społeczne. Przy dochodzie 10 000 zł i pełnym ZUS na skali to 739,05 zł, a na liniowym przy 20 000 zł – 892,37 zł.
 
-> **Uwaga.** Na skali i liniowym minimum zmienia się w lutym, a nie w styczniu – rok składkowy trwa od lutego do stycznia. Za styczeń 2026 r. minimum wynosiło 314,96 zł (9% od 75% płacy minimalnej z 2025 r.), a od lutego – 432,54 zł. Na ryczałcie i karcie stawki obowiązują od stycznia do grudnia.
+> **Uwaga.** Na skali i liniowym minimum zmienia się w lutym, a nie w styczniu – rok składkowy trwa od lutego do stycznia. Za styczeń 2026 r. minimum wynosiło 314,96 zł (9% od 75% płacy minimalnej z 2025 r.), a od lutego – 432,54 zł. Na ryczałcie i karcie stawki obowiązują od stycznia do grudnia. Na karcie od stycznia 2027 r. to 445,50 zł, a część emerytów i rencistów nie płaci jej wcale. Zasady wyjaśnia poradnik [karta podatkowa](/poradniki/karta-podatkowa/).
 
 **Na ryczałcie** liczy się przychód **od początku roku** pomniejszony o składki społeczne. Gdy przekroczy 60 000 zł, zdrowotna rośnie już od miesiąca przekroczenia. Za wcześniejsze miesiące różnicę dopłaca się w rozliczeniu rocznym – np. przy przychodzie ok. 11 800 zł miesięcznie próg mija w lipcu i w maju następnego roku dopłacisz ok. 1993 zł.
 
@@ -120,7 +120,9 @@ Przy niższej pensji (np. na części etatu) płacisz składki z firmy w całoś
 
 ## Ile płaci emeryt prowadzący firmę?
 
-Emeryt i rencista z działalnością płaci **składki społeczne jak inni przedsiębiorcy** – emerytalną, rentową i wypadkową (chorobowa jest dobrowolna). Nie płaci Funduszu Pracy, bo nie dotyczy on kobiet po 55. i mężczyzn po 60. roku życia. Przy pełnym ZUS składki społeczne wynoszą więc 1788,29 zł z chorobową, do tego zdrowotna według formy opodatkowania.
+Na emeryturze obowiązkowa jest tylko **składka zdrowotna**, według formy opodatkowania. Składki społeczne z firmy są **dobrowolne** (art. 9 ust. 5 ustawy o systemie ubezpieczeń społecznych). Kto chce powiększyć emeryturę, może opłacać emerytalną, rentową i wypadkową, ale bez chorobowej. Przy pełnym ZUS w 2027 r. to 1757,17 zł miesięcznie.
+
+Inaczej jest przy **rencie z tytułu niezdolności do pracy**. Wtedy składki społeczne z firmy są obowiązkowe aż do przejścia na emeryturę. Wybierz w kalkulatorze „tylko firma”.
 
 ## Czy warto płacić dobrowolną składkę chorobową?
 

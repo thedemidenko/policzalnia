@@ -30,7 +30,7 @@ zrodla:
   - nazwa: Ordynacja podatkowa – art. 12 § 5 (Dz.U. 2026 poz. 622)
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -59,7 +59,7 @@ Do 20. dnia po miesiącu albo kwartale. W 2027 r. dzień 20. wypada w weekend w 
 | w marcu | 20 kwietnia |
 | w grudniu | 31 grudnia |
 
-Kto nic nie zgłosi, zostaje przy dotychczasowej formie. Co się opłaca, pokazuje poradnik [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
+Kto nic nie zgłosi, zostaje przy dotychczasowej formie. Z [karty podatkowej](/poradniki/karta-podatkowa/) rezygnuje się wcześniej, do 20 stycznia. Co się opłaca, pokazuje poradnik [ryczałt czy liniowy](/poradniki/ryczalt-czy-liniowy/).
 
 ## Co zrobić po terminie zeznania?
 

@@ -135,6 +135,7 @@ Globalne ETF-y i zagraniczne akcje zwolnienia nie mają. OKI może założyć ka
 - **Amortyzacja jednorazowa de minimis** – limit 50 000 euro to w 2027 r. 219 000 zł (2026 r. – 213 000 zł). Plan odpisów policzysz w [kalkulatorze amortyzacji](/firma/amortyzacja/).
 - **Koniec ulgi prosprzedażowej.** Od 2027 r. nie można odliczać kosztów zwiększenia sprzedaży własnych produktów (art. 26gb ustawy o PIT) – do kosztów poniesionych do 31 grudnia 2026 r. stosuje się dotychczasowe zasady.
 - **Ulga na robotyzację przedłużona** – zamiast do końca 2026 r. obowiązuje w latach 2022–2036.
+- **Wyższa karta podatkowa** – stawki rosną średnio o 2,8%, a składka zdrowotna do 445,50 zł miesięcznie. Kwoty dla każdej usługi są w poradniku [karta podatkowa](/poradniki/karta-podatkowa/).
 - **Wyższy limit zdrowotnej na liniowym** – w 2027 r. od dochodu można odliczyć do 15 100 zł składki (w 2026 r. – 14 100 zł).
 - **Ryczałt od najmu podmiotowi powiązanemu** – 15% zamiast 12,5% od nadwyżki ponad 100 000 zł.
 - **Stawki amortyzacji** – obniżenie lub podwyższenie za dany rok najpóźniej do [terminu złożenia zeznania](/terminarz/pit/).

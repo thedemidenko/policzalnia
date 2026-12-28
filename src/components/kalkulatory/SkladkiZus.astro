@@ -42,7 +42,7 @@ const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lip
     <summary>Więcej opcji</summary>
     <div class="pole">
       <label for="z-syt">Twoja sytuacja</label>
-      <select id="z-syt" name="sytuacja"><option value="firma">tylko firma</option><option value="etat">mam też etat (min. płaca minimalna)</option><option value="emeryt">emeryt lub rencista</option></select>
+      <select id="z-syt" name="sytuacja"><option value="firma">tylko firma</option><option value="etat">mam też etat (min. płaca minimalna)</option><option value="emeryt">jestem na emeryturze</option></select>
     </div>
     <div class="pole-para">
       <div class="pole">
@@ -121,7 +121,7 @@ const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lip
     form.querySelector<HTMLElement>('[data-dochod]')!.hidden = forma === 'karta';
     $('z-kwota-et').textContent = forma === 'ryczalt' ? 'Przychód miesięcznie' : 'Dochód miesięcznie';
     $('z-kwota-pod').textContent = forma === 'ryczalt' ? 'Od przychodu od początku roku zależy próg składki zdrowotnej.' : 'Przychód minus koszty, przed odjęciem składek ZUS.';
-    form.querySelector<HTMLElement>('[data-chor]')!.hidden = etap === 'start' || sytuacja === 'etat';
+    form.querySelector<HTMLElement>('[data-chor]')!.hidden = etap === 'start' || sytuacja !== 'firma';
 
     const kwota = liczba(val('kwota'));
     const dane = (e: Etap) => ({

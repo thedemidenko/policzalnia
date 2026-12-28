@@ -41,7 +41,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-12-07
+updated: 2026-12-28
 draft: false
 ---
 
@@ -90,14 +90,14 @@ nazwa: praca-na-emeryturze
 
 ## Jakie składki płaci pracujący emeryt?
 
-Pracujący emeryt płaci składki tak jak każdy inny pracownik – emerytura nie zwalnia ze składek:
+Na etacie i zleceniu składki płaci się tak samo jak przed emeryturą. We własnej firmie obowiązkowa zostaje tylko zdrowotna:
 
 | Umowa | Składki emeryta | Uwagi |
 | --- | --- | --- |
 | umowa o pracę | emerytalna, rentowa, chorobowa, zdrowotna | pełne składki jak u innych pracowników |
 | zlecenie | emerytalna, rentowa (obowiązkowo), chorobowa (dobrowolnie), zdrowotna | emerytura nie jest tytułem do ubezpieczeń, więc zlecenie jest oskładkowane |
 | umowa o dzieło | brak składek | chyba że z własnym pracodawcą |
-| działalność | składki społeczne (chorobowa dobrowolna) i zdrowotna | emeryt nie płaci Funduszu Pracy |
+| działalność | tylko zdrowotna; społeczne są dobrowolne | na [karcie podatkowej](/poradniki/karta-podatkowa/) przy emeryturze do 4950 zł nie ma nawet zdrowotnej |
 
 Dla pracodawcy pracownik w wieku 55+ (kobieta) albo 60+ (mężczyzna) jest tańszy – pracodawca **nie płaci za niego Funduszu Pracy ani FGŚP**. Etat za 6000 zł brutto kosztuje wtedy 7075,80 zł zamiast 7228,80 zł.
 
