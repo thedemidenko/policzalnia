@@ -3,7 +3,7 @@ slug: kupic-czy-wynajmowac-mieszkanie
 title: Kupić czy wynajmować mieszkanie? Liczymy, po ilu latach zakup wygrywa
 meta_title: "Kupić czy wynajmować mieszkanie? Wyliczenia 2027 | Policzalnia"
 meta_description: "Kupić mieszkanie na kredyt czy wynajmować? Sprawdź majątek po 5, 10 i 20 latach, próg opłacalności czynszu i policz własny wariant z cenami i stopami."
-lead: Samo porównanie raty z czynszem nie wystarcza. Właściciel płaci też za remonty i transakcję, a najemca może inwestować wkład własny. Policzyliśmy majątek obu osób po latach – w kilku scenariuszach, także takich, w których wygrywa najem.
+lead: "W naszym scenariuszu bazowym zakup mieszkania wygrywa z najmem po 5 latach. Przy przeprowadzce wcześniej lepszy jest najem, bo koszty transakcji nie zdążą się zwrócić. Samo porównanie raty z czynszem nie wystarcza, dlatego policzyliśmy majątek obu osób po latach – także w scenariuszach, w których wygrywa najem."
 sekcja: kredyty
 w_skrocie:
   - "W scenariuszu bazowym zakup wygrywa po <b>5 latach</b>, a po 10 daje 64 700 zł więcej."

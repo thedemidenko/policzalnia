@@ -3,7 +3,7 @@ slug: zakup-mieszkania-krok-po-kroku
 title: Zakup mieszkania krok po kroku - od księgi wieczystej do kluczy
 meta_title: "Zakup mieszkania krok po kroku - jak to zrobić? | Policzalnia"
 meta_description: "Zakup mieszkania krok po kroku - księga wieczysta, umowa przedwstępna, zadatek czy zaliczka, kredyt, akt notarialny, deweloper, odbiór i formalności po zakupie."
-lead: Zakup mieszkania to kilka umów, kilka wizyt w banku i u notariusza oraz kilka momentów, w których trzeba mieć gotówkę. Przeprowadzamy przez cały proces na rynku wtórnym i u dewelopera – od sprawdzenia księgi wieczystej, przez umowę przedwstępną i zadatek, po akt notarialny, odbiór kluczy i formalności, o których łatwo zapomnieć po przeprowadzce.
+lead: "Zakup mieszkania zaczyna się od sprawdzenia księgi wieczystej, a potem są umowa przedwstępna z zadatkiem, kredyt, akt notarialny i odbiór kluczy. Przy cenie 600 000 zł i kredycie na 80% potrzeba ok. 136 tys. zł własnych pieniędzy. Przeprowadzamy przez cały proces na rynku wtórnym i u dewelopera, razem z formalnościami po przeprowadzce."
 sekcja: kredyty
 w_skrocie:
   - "Zacznij od <b>księgi wieczystej</b> – sprawdzisz ją za darmo online. Dział III i IV pokażą roszczenia, służebności, egzekucję i hipoteki."

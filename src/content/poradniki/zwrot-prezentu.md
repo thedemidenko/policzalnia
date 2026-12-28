@@ -3,7 +3,7 @@ slug: zwrot-prezentu
 title: Zwrot prezentu po świętach - ile jest czasu i co z reklamacją?
 meta_title: "Zwrot prezentu po świętach - ile masz czasu? | Policzalnia"
 meta_description: "Czy można oddać prezent? 14 dni na zwrot z internetu, sklep stacjonarny tylko z regulaminu, reklamacja przez 2 lata. Kto zwraca, czego nie oddasz, terminy."
-lead: Nietrafiony rozmiar, drugi taki sam ekspres do kawy albo słuchawki, które przestały działać w Sylwestra. Po świętach sklepy dostają najwięcej zwrotów w roku, a zasady różnią się w zależności od tego, gdzie kupiono prezent i co jest z nim nie tak. Wyjaśniamy, ile czasu jest na zwrot z internetu, kiedy sklep stacjonarny nie musi przyjąć prezentu, kto może go oddać – kupujący czy osoba obdarowana – i jak reklamować wadliwy prezent.
+lead: "Na zwrot prezentu kupionego przez internet jest 14 dni od odbioru paczki. Sklep stacjonarny nie musi przyjąć zwrotu towaru bez wad, chyba że pozwala na to jego regulamin. Wadliwy prezent można reklamować wszędzie, przez 2 lata od wydania. Wyjaśniamy, kto może oddać prezent – kupujący czy osoba obdarowana – i jak napisać reklamację."
 sekcja: oszczedzanie
 w_skrocie:
   - "<b>Internet:</b> 14 dni na odstąpienie od umowy bez podania przyczyny, liczone od dnia odbioru paczki. Wystarczy wysłać oświadczenie przed upływem terminu."

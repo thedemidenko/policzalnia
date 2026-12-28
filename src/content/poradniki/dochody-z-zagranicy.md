@@ -3,7 +3,7 @@ slug: dochody-z-zagranicy
 title: Dochody z zagranicy w PIT za 2026 rok - kiedy PIT-36 i PIT/ZG, jak liczyć i co daje ulga abolicyjna?
 meta_title: "Dochody z zagranicy w PIT - jak rozliczyć? | Policzalnia"
 meta_description: "Dochody z zagranicy w PIT za 2026 - PIT-36 i PIT/ZG, lista państw i metod, 30% diety, kurs NBP, zaliczki i ulga abolicyjna 1360 zł z przykładami."
-lead: Praca w Niemczech może nie zmienić Twojego podatku w Polsce ani o złotówkę, a podobna pensja z Holandii – wymagać zeznania i dopłaty. Decyduje umowa z danym państwem. Wyjaśniamy, kiedy dochody z zagranicy trzeba wykazać, którą metodą je liczyć, jak przeliczyć walutę i ile daje ulga abolicyjna.
+lead: "Przy pensji z Holandii, Wielkiej Brytanii czy Norwegii zeznanie w Polsce składa się zawsze. Pensja z Niemiec, Francji czy Czech jest w Polsce zwolniona, choć może podnieść stawkę od polskich dochodów. Decyduje umowa z danym państwem. Wyjaśniamy, kiedy złożyć PIT-36 z PIT/ZG, jak przeliczyć walutę i kiedy ulga abolicyjna obniży podatek, najwyżej o 1360 zł."
 sekcja: praca
 w_skrocie:
   - "Polski rezydent podatkowy rozlicza w Polsce <b>wszystkie dochody</b>, ale umowy z innymi państwami chronią przed podwójnym podatkiem."

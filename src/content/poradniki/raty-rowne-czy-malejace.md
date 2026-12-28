@@ -3,7 +3,7 @@ slug: raty-rowne-czy-malejace
 title: Raty równe czy malejące - które wybrać i ile można oszczędzić?
 meta_title: "Raty równe czy malejące? Co się bardziej opłaca | Policzalnia"
 meta_description: "Raty równe czy malejące? Różnica w odsetkach, pierwsza rata, zdolność kredytowa i nadpłaty na liczbach. Sprawdź, kiedy raty malejące nic nie dają."
-lead: Raty malejące dają niższe odsetki, ale nie dlatego, że bank pożycza taniej. Po prostu szybciej oddajesz kapitał. Pokazujemy, ile to kosztuje co miesiąc, jak obniża zdolność i kiedy raty równe z nadpłatą dają dokładnie ten sam wynik.
+lead: "Raty malejące są tańsze: przy kredycie 400 000 zł na 25 lat i 6% to 72 159 zł mniej odsetek. Pierwsza rata jest za to wyższa o 756 zł, a zdolność kredytowa niższa. Raty równe z nadpłatą mogą dać dokładnie ten sam wynik. Pokazujemy, kiedy wybrać które."
 sekcja: kredyty
 w_skrocie:
   - "Kredyt 400 000 zł, 6%, 25 lat: raty malejące to <b>72 159 zł mniej odsetek</b>."

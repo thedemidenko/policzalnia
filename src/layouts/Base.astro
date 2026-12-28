@@ -43,7 +43,8 @@ import { TEMATY, urlTematu } from '../data/tematy';
     {/* font nagłówków (H1 to zwykle LCP) – pobierany od razu, nie dopiero po CSS; latin-ext = polskie znaki */}
     <link rel="preload" as="font" type="font/woff2" href={fontNaglowkow} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontNaglowkowExt} crossorigin />
-    {(site.noindex || noindex) && <meta name="robots" content="noindex" />}
+    {/* max-image-preview:large – duże zdjęcia w wynikach Google i w Discover */}
+    <meta name="robots" content={site.noindex || noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta property="og:type" content={artykul ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />

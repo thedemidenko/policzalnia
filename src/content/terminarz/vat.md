@@ -42,6 +42,8 @@ draft: false
 | Deklaracja | co miesiąc | po kwartale |
 | Zapłata VAT | co miesiąc | po kwartale |
 
+Termin płatności VAT jest taki sam jak termin wysłania deklaracji: do 25. dnia miesiąca po miesiącu albo kwartale, którego dotyczy podatek (art. 103 ustawy o VAT). Dawne deklaracje VAT-7 i VAT-7K zastąpiły pliki JPK_V7M i JPK_V7K, a dzień zapłaty został ten sam.
+
 Kwartalnie mogą rozliczać się mali podatnicy po upływie roku od rejestracji. Wybór zgłasza się na VAT-R do 25. dnia drugiego miesiąca pierwszego takiego kwartału (art. 99 ust. 3). Dla I kwartału 2027 r. to 25 lutego.
 
 ## Kiedy wysłać księgi w JPK za 2026 rok?

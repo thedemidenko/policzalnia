@@ -38,7 +38,7 @@ const schema = graf(
     '@type': 'Dataset', name: `Ile lat pracy na mieszkanie – ranking powiatów ${ROK}`, description: opis, url: abs(url), inLanguage: 'pl-PL', dateModified: M.updated, isAccessibleForFree: true,
     temporalCoverage: String(ROK), spatialCoverage: 'Polska', keywords: ['ceny mieszkań', 'mediana zarobków', 'dostępność mieszkań', 'powiaty'],
     variableMeasured: ['liczba lat pracy na mieszkanie 50 m²', 'mediana ceny m²', 'mediana pensji na rękę'],
-    creator: { '@type': 'Organization', name: 'Policzalnia', url: abs('/') }, isBasedOn: M.zrodla.map((z) => z.url), image: abs(M.png),
+    creator: { '@type': 'Organization', '@id': abs('/#organizacja'), name: 'Policzalnia', url: abs('/') }, isBasedOn: M.zrodla.map((z) => z.url), image: abs(M.png),
     distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs(M.csv) }],
   },
   faqPage(faq),

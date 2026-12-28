@@ -3,7 +3,7 @@ slug: obnizenie-alimentow
 title: Obniżenie alimentów - kiedy sąd się zgodzi, ile kosztuje pozew, gdzie go złożyć i od kiedy płaci się mniej?
 meta_title: "Obniżenie alimentów - kiedy sąd się zgodzi? | Policzalnia"
 meta_description: "Kiedy można obniżyć alimenty, jakie argumenty działają, a jakich sąd nie uwzględni, ile kosztuje pozew (opłata od różnicy × 12) i od kiedy płaci się mniej."
-lead: Utrata pracy, choroba, nowe dziecko albo dorosłe dziecko, które już zarabia – to najczęstsze powody, dla których rodzic chce płacić niższe alimenty. Sąd zgodzi się jednak tylko wtedy, gdy od ostatniego wyroku istotnie zmieniła się sytuacja, a pogorszenie nie jest na życzenie. Wyjaśniamy, jakie argumenty działają, jak napisać pozew, ile kosztuje sprawa i dlaczego do wyroku trzeba płacić pełną kwotę. W kalkulatorze policzysz opłatę sądową i oszczędność.
+lead: "Sąd obniży alimenty tylko wtedy, gdy od ostatniego wyroku istotnie i trwale zmieniła się sytuacja – na przykład po utracie pracy bez własnej winy, ciężkiej chorobie albo gdy dziecko już się utrzymuje. Pozew przy obniżce o 400 zł kosztuje 400 zł. Do wyroku trzeba płacić starą kwotę. W kalkulatorze policzysz opłatę sądową i oszczędność."
 sekcja: praca
 w_skrocie:
   - "Obniżenia można żądać tylko przy <b>istotnej i trwałej zmianie stosunków</b> od ostatniego wyroku lub ugody (art. 138 KRO) – np. utracie pracy bez własnej winy, ciężkiej chorobie, usamodzielnieniu się dziecka."

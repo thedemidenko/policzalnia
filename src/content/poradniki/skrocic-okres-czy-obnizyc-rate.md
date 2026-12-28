@@ -3,7 +3,7 @@ slug: skrocic-okres-czy-obnizyc-rate
 title: Nadpłata kredytu - skrócić okres czy obniżyć ratę?
 meta_title: "Nadpłata - skrócić okres czy obniżyć ratę? | Policzalnia"
 meta_description: "Nadpłata kredytu: skrócić okres czy zmniejszyć ratę? Przy 50 000 zł różnica to nawet 88 700 zł odsetek. Wyliczenia, strategia mix i kalkulator."
-lead: Skrócenie okresu oszczędza więcej odsetek, niższa rata daje więcej swobody. Da się też połączyć oba rozwiązania. Policzyliśmy warianty dla różnych kwot i pokazujemy, kiedy który wybrać.
+lead: "Krótszy okres daje większą oszczędność: przy kredycie 400 000 zł i nadpłacie 50 000 zł to 135 168 zł odsetek mniej, a przy niższej racie 46 461 zł. Niższa rata jest bezpieczniejsza przy niepewnym dochodzie. Oba rozwiązania da się połączyć. Pokazujemy, kiedy które wybrać."
 sekcja: kredyty
 w_skrocie:
   - "Nadpłata 50 000 zł przy kredycie 400 000 zł: krótszy okres oszczędza <b>135 168 zł</b>, niższa rata <b>46 461 zł</b>."

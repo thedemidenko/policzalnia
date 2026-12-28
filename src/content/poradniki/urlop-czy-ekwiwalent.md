@@ -3,7 +3,7 @@ slug: urlop-czy-ekwiwalent
 title: Urlop czy ekwiwalent przy odejściu z pracy? Co ci przysługuje i co się bardziej opłaca
 meta_title: "Urlop w okresie wypowiedzenia czy ekwiwalent | Policzalnia"
 meta_description: "Urlop w okresie wypowiedzenia czy ekwiwalent? Kiedy pracodawca może cię wysłać na urlop, ile dni zostaje w roku odejścia i ile ekwiwalentu na rękę."
-lead: Odchodzisz z pracy i zostało ci kilkanaście dni urlopu? Możesz je wykorzystać w okresie wypowiedzenia albo dostać za nie pieniądze. Czasem decyduje pracodawca, czasem ty – a różnica bywa warta kilka tysięcy złotych. Wyjaśniamy zasady, liczymy przykłady i podpowiadamy, co wybrać.
+lead: "Za każdy niewykorzystany dzień urlopu należy się ekwiwalent, wypłacany w dniu, w którym kończy się umowa. Pracodawca może jednak wysłać cię na urlop w okresie wypowiedzenia, nawet bez twojej zgody. Przy pensji 8000 zł brutto 1 dzień to w 2026 r. 382,40 zł brutto. Wyjaśniamy zasady i liczymy, co się bardziej opłaca."
 sekcja: praca
 w_skrocie:
   - "Ekwiwalent należy się za każdy niewykorzystany dzień urlopu – proporcjonalny za rok odejścia i zaległy – <b>w dniu, w którym kończy się umowa</b>."
