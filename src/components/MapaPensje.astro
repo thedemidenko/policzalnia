@@ -1,0 +1,5 @@
+---
+import MapaPowiatow from './MapaPowiatow.astro';
+import { KLASY, RANKING, ROK, klasa } from '../lib/wzrost-pensji';
+---
+<MapaPowiatow tytul={`O ile wzrosła mediana pensji przez rok (styczeń–czerwiec ${ROK} r. do tych samych miesięcy ${ROK - 1} r.)`} aria="Mapa powiatów według wzrostu mediany pensji. Te same dane są w tabeli powiatów pod mapą." klasy={KLASY.map(([, n]) => n)} powiaty={RANKING.map((p) => ({ t: p.t, miasto: p.miasto, k: klasa(p.proc) }))}><slot /></MapaPowiatow>

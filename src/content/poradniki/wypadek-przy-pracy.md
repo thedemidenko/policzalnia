@@ -33,6 +33,8 @@ faq:
 zrodla:
   - nazwa: Ustawa o ubezpieczeniu społecznym z tytułu wypadków przy pracy i chorób zawodowych – art. 3, 5, 6, 8–16, 21, 22 (t.j. Dz.U. 2025 poz. 1644)
     url: https://eli.gov.pl/eli/DU/2025/1644/ogl
+  - nazwa: Ustawa zasiłkowa – art. 4 ust. 3 i art. 11 ust. 2, zasiłek 100% po wypadku w drodze (t.j. Dz.U. 2026 poz. 854)
+    url: https://eli.gov.pl/eli/DU/2026/854/ogl
   - nazwa: Obwieszczenie Ministra Rodziny, Pracy i Polityki Społecznej – kwoty jednorazowych odszkodowań od 1 kwietnia 2026 do 31 marca 2027 r. (M.P. 2026 poz. 292)
     url: https://eli.gov.pl/eli/MP/2026/292/ogl
   - nazwa: Kodeks pracy – art. 67³¹, 92, 231, 234, 237¹, 283 (t.j. Dz.U. 2026 poz. 1245)
@@ -55,7 +57,7 @@ zrodla:
     url: https://stat.gov.pl/obszary-tematyczne/rynek-pracy/warunki-pracy-wypadki-przy-pracy/wypadki-przy-pracy-w-2026-r-dane-wstepne-1-3-kwartal,3,65.html
 autor: redakcja
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 draft: false
 ---
 
@@ -200,7 +202,38 @@ Droga musi być **najkrótsza i nieprzerwana**. Są jednak wyjątki:
 
 Droga zaczyna się za progiem domu. Upadek na schodach we własnym mieszkaniu to jeszcze nie wypadek w drodze, a o wspólnej klatce schodowej w bloku rozstrzygają okoliczności.
 
-Zgłoś zdarzenie pracodawcy od razu po ustaniu przeszkód. Podstawą karty jest Twoje oświadczenie, dlatego dołącz wszystko, co je potwierdza: notatkę policji, kartę ze szpitala, bilet, dane świadków.
+### Które sytuacje w drodze do pracy są uznawane?
+
+Przepis nie wymienia środków transportu. Liczy się trasa, a nie to, czy idziesz pieszo, jedziesz autem, rowerem czy hulajnogą.
+
+| Sytuacja | Czy to wypadek w drodze? |
+| --- | --- |
+| Upadek na lodzie między domem a przystankiem | tak |
+| Kolizja po odwiezieniu dziecka do przedszkola | zwykle tak, bo to życiowa potrzeba |
+| Krótkie zakupy w sklepie po drodze | zwykle tak, jeśli postój był krótki |
+| Kilkugodzinne spotkanie ze znajomymi po pracy | nie, droga została przerwana na długo |
+| Dojazd do biura w dniu pracy hybrydowej | tak, jak każda droga do pracy |
+| Potknięcie w domu podczas pracy zdalnej | nie, bo nie ma drogi; może to być [wypadek przy pracy](#co-uznaje-się-za-wypadek-przy-pracy) |
+
+O wyniku zawsze decydują okoliczności, czyli czas i powód przerwy oraz trasa.
+
+### Jak zgłosić wypadek w drodze do pracy?
+
+1. **Zawiadom pracodawcę** od razu albo gdy tylko minie przeszkoda, np. pobyt w szpitalu. Na zleceniu zgłoś się do zleceniodawcy, a z własną firmą do ZUS.
+2. **Napisz, co się stało.** Podaj miejsce, godzinę, trasę i świadków. Najprościej wypełnić [zawiadomienie o wypadku w drodze do pracy](/wzory/zawiadomienie-o-wypadku-w-drodze-do-pracy/).
+3. **Dołącz dowody**, jeśli je masz: notatkę policji, kartę ze szpitala, zdjęcia, bilet. Oświadczenie poszkodowanego też jest dowodem.
+4. **Odbierz kartę wypadku.** Pracodawca ma na nią 14 dni od zgłoszenia. Jeden egzemplarz jest dla Ciebie.
+5. **Sprawdź wypłatę.** Za zwolnienie należy się 100%, także gdy wypadek zdarzył się w pierwszym dniu pracy. Na zleceniu i we własnej firmie dotyczy to tylko osób z **dobrowolną składką chorobową**. Bez niej zasiłku nie ma.
+
+### Co, jeśli pracodawca nie uzna wypadku w drodze?
+
+W karcie musi podać **uzasadnienie**. Dostaniesz wtedy 80% zamiast 100%. Przy pensji 6000 zł brutto i 30 dniach zwolnienia to ok. 1035 zł różnicy przed podatkiem. Możesz:
+
+- przekazać pracodawcy nowe dowody i poprosić o zmianę karty,
+- poprosić ZUS o decyzję w sprawie zasiłku i **odwołać się od niej do sądu w ciągu miesiąca**,
+- złożyć pozew do sądu pracy o ustalenie, że był to wypadek w drodze (art. 189 Kodeksu postępowania cywilnego).
+
+### Skąd dostać pieniądze za uraz?
 
 Skoro ZUS nie wypłaci odszkodowania, sprawdź inne źródła:
 

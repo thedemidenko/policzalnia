@@ -125,6 +125,8 @@ Tablice rejestracyjne zostają w aucie – od 2020 r. kupujący nie musi ich wym
 
 Jeśli auto było kupione na kredyt z zastawem albo przewłaszczeniem na rzecz banku, przed sprzedażą trzeba spłacić kredyt albo uzgodnić z bankiem zwolnienie zabezpieczenia. Raty i koszt takiego kredytu sprawdzisz w [kalkulatorze kredytu samochodowego](/kredyty/kredyt-samochodowy/).
 
+![Przekazanie kluczyków do samochodu z ręki do ręki](../../assets/poradniki/sprzedaz-samochodu/kluczyki.jpg)
+
 ## Kiedy od sprzedaży samochodu trzeba zapłacić podatek?
 
 **PIT** zapłacisz tylko wtedy, gdy sprzedajesz auto **przed upływem pół roku, licząc od końca miesiąca zakupu** (art. 10 ust. 1 pkt 8 lit. d ustawy o PIT). Auto kupione w lipcu można sprzedać bez podatku od 1 lutego następnego roku. Podatek liczy się od zysku:

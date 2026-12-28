@@ -13,6 +13,7 @@ Najszybciej skontaktujesz się z nami mailowo: **[kontakt@policzalnia.pl](mailto
 - **Zmiana przepisów lub stawek.** Daj znać, jeśli zauważysz nową stawkę, próg albo zmianę w ustawie, której jeszcze nie uwzględniliśmy.
 - **Pomysł na kalkulator.** Napisz, czego brakuje Ci w pracy albo w firmie – najczęściej zgłaszane tematy trafiają do planu.
 - **Współpraca i reklama.** Propozycje partnerskie również przyjmujemy pod tym adresem – co możemy zrobić razem, opisujemy na stronie [Współpraca](/wspolpraca/).
+- **Media.** Dane, wykresy i zdania do cytowania zebraliśmy na stronie [dla mediów](/dla-mediow/). Policzymy też coś specjalnie do Twojego materiału.
 
 ## Czego nie robimy?
 

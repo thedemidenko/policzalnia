@@ -32,7 +32,7 @@ zrodla:
     url: https://www.obligacjeskarbowe.pl/
   - nazwa: Bankowy Fundusz Gwarancyjny – gwarantowanie depozytów
     url: https://www.bfg.pl/
-  - nazwa: GUS – wskaźniki cen towarów i usług konsumpcyjnych (październik 2026)
+  - nazwa: GUS – wskaźniki cen towarów i usług konsumpcyjnych (listopad 2026)
     url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/
   - nazwa: Ustawa z 3 lipca 2026 r. o osobistych kontach inwestycyjnych (Dz.U. 2026 poz. 1098)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001098
@@ -42,7 +42,7 @@ zrodla:
     url: https://direct.money.pl/artykuly/porady/nbp-pokazal-dane-o-lokatach-90-mld-zl-wplat-i-wyhamowanie-spadku-stawek
 autor: redakcja
 date: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-28
 draft: false
 ---
 
@@ -50,7 +50,7 @@ draft: false
 5,35% | obligacje EDO w 1. roku (oferta grudniowa)
 4,15% | średnia najlepszych lokat bez warunków (XI 2026)
 2,94% | średnie oprocentowanie nowych lokat wg NBP (VIII 2026)
-3,5% | inflacja w październiku 2026 r.
+3,1% | inflacja w listopadzie 2026 r.
 ```
 
 ## Czym się różni lokata od obligacji skarbowych?
@@ -248,7 +248,7 @@ Co roku możesz dokupować kolejną serię obligacji – wtedy co roku część 
 1. **Patrzenie tylko na oprocentowanie promocyjne.** Lokata na 6% przez 3 miesiące do 10 000 zł daje tylko ok. 120 zł zysku na czysto. Licz zysk w złotych, nie w procentach.
 2. **Automatyczne odnawianie lokaty.** Po końcu promocji bank odnawia lokatę często na standardowych warunkach – nawet o połowę niższych. Ustaw przypomnienie przed końcem okresu.
 3. **Kupno EDO na krótko.** Przy wykupie po roku opłata 3 zł od obligacji zabiera ponad połowę odsetek. EDO kupuj na co najmniej 3–4 lata.
-4. **Pomijanie inflacji.** Lokata na 2,9% przy inflacji 3,5% to realna strata – mimo że na koncie przybywa złotówek.
+4. **Pomijanie inflacji.** Lokata na 2,9% przy inflacji 3,1% to realna strata – mimo że na koncie przybywa złotówek.
 5. **Wszystko w jednym banku.** Gwarancja BFG obejmuje do 100 000 euro na osobę w jednym banku – większe kwoty warto rozdzielić.
 6. **Brak poduszki finansowej.** Gdy wszystkie oszczędności są w obligacjach długoterminowych, nagły wydatek oznacza opłaty za wcześniejszy wykup.
 

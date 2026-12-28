@@ -107,6 +107,8 @@ Przyjęliśmy pełne składki społeczne zapłacone w 2026 r. (21 318 zł) i sk�
 
 Przy małych przychodach odliczenia potrafią zdjąć połowę podstawy, a przy dużych – tylko kilka procent. Przy zbiegu z etatem składek społecznych z firmy zwykle się nie płaci, więc podstawa będzie wyższa.
 
+![Kobieta sprawdza dokumenty i liczy podatek na kalkulatorze](../../assets/poradniki/pit-28/obliczenia.jpg)
+
 ## Skąd bierze się dopłata albo zwrot w PIT-28?
 
 Jeśli odliczenia były uwzględniane na bieżąco przy wpłatach, wynik jest bliski zera. **Zwrot** pojawia się, gdy składki albo ulgi odliczasz dopiero w zeznaniu. **Dopłata** – gdy użyto za niskiej stawki, pominięto przychód, odliczono składkę jeszcze niezapłaconą lub brakuje wpłaty za któryś miesiąc.

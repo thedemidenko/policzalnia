@@ -32,7 +32,7 @@ const schema = graf(breadcrumbs(sciezka), {
   mainEntity: { '@type': 'ItemList', itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/poradniki/${p.data.slug}/`), name: p.data.title })) },
 });
 ---
-<Base title={t.meta_title} description={t.meta_description} schema={schema}>
+<Base title={t.meta_title} description={t.meta_description} schema={schema} obraz={`/media/og/temat-${t.slug}.png`}>
   <Okruszki sciezka={sciezka} />
   <div class="hub temat" data-sekcja={t.sekcja}>
     <header class="hub-gora">

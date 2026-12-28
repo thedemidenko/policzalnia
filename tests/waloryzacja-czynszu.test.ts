@@ -6,6 +6,9 @@ describe('waloryzacja czynszu', () => {
     expect(wskaznikRoczny(2022)).toEqual({ proc: 14.4, szacunek: false });
     expect(wskaznikRoczny(2025)).toEqual({ proc: 3.6, szacunek: false });
   });
+  test('szacunek za 2026 zgodny ze wskaźnikiem narastającym GUS (I–XI: 103,0)', () => {
+    expect(wskaznikRoczny(2026)).toEqual({ proc: 3, szacunek: true });
+  });
   test('jedna waloryzacja – 3000 zł o inflację za 2025', () => {
     const w = waloryzacjaRoczna(3000, 2025, 2026)!;
     expect(w.po).toBe(3108);

@@ -34,12 +34,12 @@ zrodla:
     url: https://stat.gov.pl/sygnalne/komunikaty-i-obwieszczenia/lista-komunikatow-i-obwieszczen/komunikat-w-sprawie-przecietnego-wynagrodzenia-w-trzecim-kwartale-2026-r-,271,54.html
   - nazwa: "GUS – przeciętne miesięczne wynagrodzenie w latach 1950–2025"
     url: https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-miesieczne-wynagrodzenie-w-gospodarce-narodowej-w-latach-1950-2025,2,1.html
-  - nazwa: "GUS – wynagrodzenia w sektorze przedsiębiorstw w październiku 2026 r."
-    url: https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-zatrudnienie-i-wynagrodzenie-w-sektorze-przedsiebiorstw-w-pazdzierniku-2026-r-,3,179.html
+  - nazwa: "GUS – wynagrodzenia w sektorze przedsiębiorstw w listopadzie 2026 r. (21.12.2026)"
+    url: https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-zatrudnienie-i-wynagrodzenie-w-sektorze-przedsiebiorstw-w-listopadzie-2026-r-,3,180.html
   - nazwa: "ZUS – przeciętne wynagrodzenie od 1950 r."
     url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/wskazniki/przecietne-wynagrodzenie-w-latach
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -59,7 +59,7 @@ Ta kwota nie obejmuje m.in. małych firm oraz większości szkół, szpitali pub
 
 ## Czy średnia pensja pokazuje, ile zarabia typowa osoba?
 
-Nie. Średnią podnoszą najwyższe zarobki, dlatego większość zatrudnionych dostaje mniej. Typową pensję lepiej pokazuje [mediana zarobków](/wskazniki/mediana-zarobkow/): w {{med_okres}} wyniosła {{med}}, podczas gdy średnia w tym samym miesiącu – {{med_sr}}.
+Nie. Średnią podnoszą najwyższe zarobki, dlatego większość zatrudnionych dostaje mniej. Typową pensję lepiej pokazuje [mediana zarobków](/wskazniki/mediana-zarobkow/): w {{med_okres}} wyniosła {{med}}, podczas gdy średnia w tym samym miesiącu – {{med_sr}}. Mediana nie rośnie wszędzie tak samo – [wzrost pensji w powiatach](/wskazniki/gdzie-rosna-pensje/) pokazujemy na mapie.
 
 ```widzet
 nazwa: pensja-na-tle

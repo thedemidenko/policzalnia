@@ -1,6 +1,8 @@
 import { getCollection } from 'astro:content';
 import { KWOTY_STRON, adresKwoty } from '../lib/wynagrodzenie';
 import { KWOTY_NETTO, adresNetto } from '../lib/netto-brutto';
+import { RANKING_PENSJE } from '../data/ranking-pensje';
+import { RANKING_MIESZKANIE } from '../data/ranking-mieszkanie';
 import { TEMATY, urlTematu } from '../data/tematy';
 
 const SITE = 'https://policzalnia.pl';
@@ -29,10 +31,13 @@ export async function GET() {
     ...por.map((p) => [`/poradniki/${p.data.slug}/`, p.data.updated ?? p.data.date]),
     ['/wskazniki/', max(wsk.map((w) => w.data.updated))],
     ...wsk.map((w) => [`/wskazniki/${w.data.slug}/`, w.data.updated]),
+    [RANKING_PENSJE.url, new Date(RANKING_PENSJE.updated)],
+    [RANKING_MIESZKANIE.url, new Date(RANKING_MIESZKANIE.updated)],
     ['/terminarz/', max(ter.map((t) => t.data.updated))],
     ...ter.map((t) => [`/terminarz/${t.data.slug}/`, t.data.updated]),
     ['/wzory/', max(wz.map((t) => t.data.updated))],
     ...wz.map((t) => [`/wzory/${t.data.slug}/`, t.data.updated]),
+    ['/dla-mediow/', undefined],
     ...strony.map((s) => [`/${s.data.slug}/`, undefined]),
     ...autorzy.map((a) => [a.data.url!, undefined]),
   ] as [string, Date | undefined][];

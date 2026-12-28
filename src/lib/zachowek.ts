@@ -75,5 +75,5 @@ export function zachowek(x: DaneZachowku) {
 
 export const ulamekTekst = (u: number) => {
   for (let m = 1; m <= 48; m++) { const l = Math.round(u * m); if (Math.abs(l / m - u) < 1e-9) return `${l}/${m}`; }
-  return `${(u * 100).toFixed(2)}%`;
+  return `${(u * 100).toFixed(2).replace(".", ",")}%`;
 };

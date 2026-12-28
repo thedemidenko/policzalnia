@@ -7,6 +7,7 @@ import Reklama from '../../components/Reklama.astro';
 import Faq from '../../components/Faq.astro';
 import Autor from '../../components/Autor.astro';
 import CoDalej, { type Karta } from '../../components/CoDalej.astro';
+import { KARTY } from '../../data/karty';
 import '../../styles/strona.css';
 import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
 
@@ -39,7 +40,7 @@ const autoP = wszystkiePor.filter((p) => !reczneP.includes(p) && p.data.kalkulat
 const poradniki = [...reczneP, ...autoP].slice(0, 4);
 const wzory = (await getCollection('wzory', (w) => !w.data.draft && w.data.kalkulatory.includes(d.slug)));
 const kartaPor = (p: (typeof poradniki)[number]): Karta => ({ typ: 'Poradnik', tytul: p.data.title, href: `/poradniki/${p.data.slug}/`, sekcja: p.data.sekcja });
-const kartaKalk = (e: (typeof powiazane)[number]): Karta => ({ typ: 'Kalkulator', tytul: e.data.nazwa_krotka ?? e.data.title, opis: e.data.lead, href: `/${e.data.sekcja}/${e.data.slug}/`, sekcja: e.data.sekcja });
+const kartaKalk = (e: (typeof powiazane)[number]): Karta => ({ typ: 'Kalkulator', tytul: e.data.nazwa_krotka ?? e.data.title, opis: KARTY[e.data.slug]?.opis ?? e.data.lead, href: `/${e.data.sekcja}/${e.data.slug}/`, sekcja: e.data.sekcja });
 // „Co dalej?” tuż pod wynikiem: 2 poradniki, wzór pisma, 1 kalkulator – razem do 4
 const coDalej: Karta[] = [
   ...poradniki.slice(0, 2).map(kartaPor),
@@ -64,7 +65,7 @@ const schema = graf(
   faqPage(d.faq),
 );
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={schema} sprawdzone={d.updated} sidebar>
+<Base title={d.meta_title} description={d.meta_description} schema={schema} sprawdzone={d.updated} sidebar obraz={`/media/og/${d.slug}.png`}>
   <Okruszki sciezka={sciezka} />
   <header class="kalk-glowa" data-sekcja={d.sekcja}>
     <a class="kg-dzial" href={`/${d.sekcja}/`}>{dzial?.data.title}</a>

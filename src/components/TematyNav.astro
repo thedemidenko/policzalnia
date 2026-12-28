@@ -1,6 +1,7 @@
 ---
 // Lista tematów poradników (kafelki z liczbą tekstów). Na /poradniki/, stronach tematów i w działach.
 import { TEMATY, urlTematu } from '../data/tematy';
+import { ikona, ikonaAdresu } from '../data/karty';
 interface Props { aktywny?: string; tytul?: string; sekcja?: string; klasa?: string }
 const { aktywny, tytul = 'Tematy', sekcja, klasa } = Astro.props;
 const lista = TEMATY.filter((t) => t.slug !== aktywny && (!sekcja || t.sekcja === sekcja));
@@ -10,7 +11,7 @@ const lista = TEMATY.filter((t) => t.slug !== aktywny && (!sekcja || t.sekcja ==
     <h2 class="hub-h2">{tytul}</h2>
     <ul>
       {lista.map((t) => (
-        <li data-sekcja={t.sekcja}><a href={urlTematu(t)}><b>{t.nazwa}</b><small>{t.opis}</small><span class="tn-ile">{t.poradniki.length}</span></a></li>
+        <li data-sekcja={t.sekcja}><a href={urlTematu(t)}><i class="hk-ikona" set:html={ikona(ikonaAdresu(urlTematu(t)), 22)} /><span><b>{t.nazwa}</b><small>{t.opis}</small></span><span class="tn-ile">{t.poradniki.length}</span></a></li>
       ))}
     </ul>
   </nav>

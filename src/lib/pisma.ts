@@ -715,5 +715,49 @@ const zaliczkaWniosek: Pismo = {
 };
 
 const typo = (t: string) => t.replace(/(\d{4}) r(?=[,\s]|$)/g, '$1 r.').replace(/(\d{4}) r\./g, '$1\u00a0r.');
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+const TRASA: Record<string, string> = { dopracy: 'w drodze z domu do pracy', zpracy: 'w drodze z pracy do domu', inna: 'w drodze między dwoma miejscami pracy', nauka: 'w drodze między pracą a szkołą lub uczelnią', posilek: 'w drodze na posiłek lub z posiłku' };
+const DOWODY: [string, string, string][] = [['dpol', 'notatka policji lub straży miejskiej', 'notatkę policji lub straży miejskiej'], ['dmed', 'karta ze szpitala, SOR lub pogotowia', 'dokumentację medyczną z udzielonej pomocy'], ['dfot', 'zdjęcia miejsca', 'zdjęcia miejsca zdarzenia'], ['dbil', 'bilet lub historia trasy w telefonie', 'bilet lub zapis trasy']];
+const wypadekDroga: Pismo = {
+  slug: 'zawiadomienie-o-wypadku-w-drodze-do-pracy', nazwa: 'Zawiadomienie o wypadku w drodze do pracy', plik: 'zawiadomienie-o-wypadku-w-drodze',
+  grupy: [
+    ['Ty i pracodawca', [...osoba(), { k: 'stan', e: 'Stanowisko' }, { k: 'prac', e: 'Nazwa pracodawcy lub zleceniodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy' }, ...GDZIE]],
+    ['Wypadek', [
+      { k: 'wdata', e: 'Dzień wypadku', typ: 'date' }, { k: 'wgodz', e: 'Godzina', p: '7:20' },
+      { k: 'trasa', e: 'Dokąd zmierzasz?', typ: 'select', opcje: [['dopracy', 'z domu do pracy'], ['zpracy', 'z pracy do domu'], ['inna', 'do drugiej pracy lub z niej'], ['nauka', 'na uczelnię lub do szkoły, albo z niej'], ['posilek', 'na posiłek lub z posiłku']] },
+      { k: 'pgodz', e: 'O której zaczynasz lub kończysz pracę?', p: '8:00' },
+      { k: 'wmiejsce', e: 'Miejsce wypadku', p: 'chodnik przy ul. Długiej 5 w Radomiu' },
+      { k: 'opis', e: 'Co się stało?', typ: 'textarea', p: 'Poślizgnięcie na oblodzonym chodniku i upadek na prawą rękę' },
+      { k: 'uraz', e: 'Uraz', p: 'złamanie nadgarstka' },
+      { k: 'przerwa', e: 'Droga z przerwą lub inna niż najkrótsza?', typ: 'select', opcje: [['nie', 'nie'], ['tak', 'tak']] },
+      { k: 'pwod', e: 'Powód przerwy lub innej trasy', p: 'odprowadzenie dziecka do przedszkola, ok. 5 minut', gdy: (d) => d.przerwa === 'tak' },
+    ]],
+    ['Dowody', [
+      { k: 'swiad', e: 'Świadkowie: imię, nazwisko, telefon lub adres', typ: 'textarea' },
+      ...DOWODY.map(([k, e]): Pole => ({ k, e, typ: 'checkbox' })),
+      { k: 'pozno', e: 'Dlaczego zgłaszasz później? (jeśli dotyczy)', p: 'pobyt w szpitalu do 14 stycznia' },
+    ]],
+  ],
+  tresc: (d) => {
+    const zal = DOWODY.filter(([k]) => d[k]).map(([, , t]) => t);
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}\nstanowisko: ${v(d, 'stan')}` }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: 'Zawiadomienie o wypadku w drodze do pracy lub z pracy', s: 'tytul' }];
+    l.push({ t: `Zawiadamiam, że w dniu ${dataSlownie(d.wdata)} o godz. ${v(d, 'wgodz')} zdarzył się mój wypadek ${TRASA[d.trasa || 'dopracy']}. Godzina rozpoczęcia lub zakończenia pracy w tym dniu: ${v(d, 'pgodz')}.` });
+    l.push({ t: `Miejsce: ${bez(v(d, 'wmiejsce'))}.` }, { t: `Okoliczności: ${bez(v(d, 'opis'))}. Uraz: ${bez(v(d, 'uraz'))}.` });
+    l.push({ t: d.przerwa === 'tak' ? `Przerwa w drodze lub wybór innej trasy: ${bez(v(d, 'pwod'))}. Była to życiowo uzasadniona potrzeba albo trasa najdogodniejsza ze względów komunikacyjnych.` : 'Droga była najkrótsza i nie została przerwana.' });
+    if ((d.swiad ?? '').trim()) l.push({ t: `Świadkowie: ${bez(v(d, 'swiad'))}.` });
+    if ((d.pozno ?? '').trim()) l.push({ t: `Przyczyna późniejszego zgłoszenia: ${bez(v(d, 'pozno'))}.` });
+    l.push({ t: 'Na podstawie art. 57b ust. 3 ustawy o emeryturach i rentach z FUS oraz § 4 rozporządzenia z dnia 24 grudnia 2002 r. (t.j. Dz.U. 2013 poz. 924) proszę o sporządzenie karty wypadku w drodze do pracy lub z pracy w ciągu 14 dni i o wydanie mi jednego egzemplarza.' });
+    if (zal.length) l.push({ t: `Załączam: ${zal.join(', ')}.` });
+    l.push(podpis('podpis osoby poszkodowanej'));
+    return l;
+  },
+  uwagi: (d) => {
+    const u: string[] = [];
+    if (!DOWODY.some(([k]) => d[k]) && !(d.swiad ?? '').trim()) u.push('Nie masz świadków ani dokumentów? Pismo i tak złóż – oświadczenie poszkodowanego też jest dowodem.');
+    if (jestData(d.wdata) && jestData(d.data) && d.wdata > d.data) u.push('Data wypadku jest późniejsza niż data pisma.');
+    if (jestData(d.wdata) && jestData(d.data) && (Date.parse(d.data) - Date.parse(d.wdata)) / 864e5 > 3 && !(d.pozno ?? '').trim()) u.push('Od wypadku minęło kilka dni. Wpisz, dlaczego nie udało się zgłosić go wcześniej.');
+    return u;
+  },
+};
+
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek, wypadekDroga].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));

@@ -3,7 +3,7 @@ import { inflacjaRoczna, inflacjaRr, OSTATNI, poziom, przelicz, przyszlosc, real
 
 describe('inflacja – dane GUS', () => {
   it('ostatni miesiąc i inflacja r/r', () => {
-    expect(OSTATNI).toBe('2026-10');
+    expect(OSTATNI).toBe('2026-11');
     expect(inflacjaRr(2026, 10)).toBeCloseTo(3.5, 9);
   });
   it('inflacja średnioroczna', () => {

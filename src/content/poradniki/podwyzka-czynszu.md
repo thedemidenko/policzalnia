@@ -17,7 +17,7 @@ okladka: ../../assets/poradniki/podwyzka-czynszu/okladka.jpg
 zdjecia: Freepik
 faq:
   - pytanie: O ile można podnieść czynsz za mieszkanie?
-    odpowiedz: Podwyżka do wysokości średniorocznej inflacji GUS za poprzedni rok jest z mocy prawa uzasadniona – w 2027 r. to ok. 2,8% (szacunek do czasu komunikatu GUS w styczniu). Wyższa podwyżka też jest możliwa, ale gdy czynsz przekracza 3% wartości odtworzeniowej lokalu rocznie, właściciel musi ją uzasadnić kosztami utrzymania, zwrotem kapitału i godziwym zyskiem.
+    odpowiedz: Podwyżka do wysokości średniorocznej inflacji GUS za poprzedni rok jest z mocy prawa uzasadniona – w 2027 r. to ok. 3% (szacunek do czasu komunikatu GUS w styczniu). Wyższa podwyżka też jest możliwa, ale gdy czynsz przekracza 3% wartości odtworzeniowej lokalu rocznie, właściciel musi ją uzasadnić kosztami utrzymania, zwrotem kapitału i godziwym zyskiem.
   - pytanie: Jak często można podnosić czynsz?
     odpowiedz: Nie częściej niż co 6 miesięcy, licząc od dnia, w którym zaczęła obowiązywać poprzednia podwyżka (art. 9 ust. 1b ustawy o ochronie praw lokatorów). Ograniczenie nie dotyczy opłat niezależnych od właściciela, np. za wodę czy wywóz śmieci.
   - pytanie: Z jakim wyprzedzeniem trzeba zapowiedzieć podwyżkę czynszu?
@@ -39,14 +39,14 @@ zrodla:
     url: https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/roczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych/
 autor: redakcja
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-28
 draft: false
 ---
 
 ```liczby
 3 mies. | wypowiedzenia wysokości czynszu
 6 mies. | minimalny odstęp między podwyżkami
-2,8% | szacunek inflacji – podwyżka uzasadniona w 2027 r.
+3% | szacunek inflacji – podwyżka uzasadniona w 2027 r.
 2 mies. | na odmowę lub pozew lokatora
 ```
 
@@ -72,14 +72,14 @@ Ustawa nie podaje jednego limitu, ale rozróżnia dwie sytuacje:
 | do średniorocznej inflacji GUS z poprzedniego roku | nic – podwyżka jest z mocy prawa uzasadniona (art. 8a ust. 4e) |
 | powyżej inflacji, gdy czynsz przekracza 3% wartości odtworzeniowej rocznie | na żądanie lokatora w 14 dni przedstawić na piśmie przyczynę i kalkulację (art. 8a ust. 4) |
 
-**Podwyżka o inflację** to najbezpieczniejsza droga. Średnioroczny wskaźnik GUS ogłasza w styczniu w komunikacie w Monitorze Polskim. Za 2025 r. wyniósł 3,6%, za 2026 r. szacujemy go na ok. 2,8% (do komunikatu GUS w połowie stycznia 2027 r.).
+**Podwyżka o inflację** to najbezpieczniejsza droga. Średnioroczny wskaźnik GUS ogłasza w styczniu w komunikacie w Monitorze Polskim. Za 2025 r. wyniósł 3,6%, za 2026 r. szacujemy go na ok. 3% (do komunikatu GUS w połowie stycznia 2027 r.).
 
-| Czynsz | Po podwyżce o 2,8% | Różnica w roku |
+| Czynsz | Po podwyżce o 3% | Różnica w roku |
 | --- | --- | --- |
-| 2000&nbsp;zł | 2056&nbsp;zł | 672&nbsp;zł |
-| 2500&nbsp;zł | 2570&nbsp;zł | 840&nbsp;zł |
-| 3000&nbsp;zł | 3084&nbsp;zł | 1008&nbsp;zł |
-| 4000&nbsp;zł | 4112&nbsp;zł | 1344&nbsp;zł |
+| 2000&nbsp;zł | 2060&nbsp;zł | 720&nbsp;zł |
+| 2500&nbsp;zł | 2575&nbsp;zł | 900&nbsp;zł |
+| 3000&nbsp;zł | 3090&nbsp;zł | 1080&nbsp;zł |
+| 4000&nbsp;zł | 4120&nbsp;zł | 1440&nbsp;zł |
 
 Gdy czynsz nie był podnoszony od kilku lat, kwoty z kolejnych lat się nawarstwiają – rok po roku rozpisze je [kalkulator waloryzacji czynszu](/kredyty/waloryzacja-czynszu/).
 
@@ -93,7 +93,7 @@ Pismo powinno zawierać dane stron i umowy, dotychczasową i nową kwotę, datę
 
 > **Wypowiedzenie wysokości czynszu**
 >
-> Na podstawie art. 8a ust. 1 ustawy o ochronie praw lokatorów wypowiadam dotychczasową wysokość czynszu za lokal przy ul. … w …, wynajmowany na podstawie umowy najmu z dnia … . Czynsz wynoszący 3000 zł miesięcznie zostaje podwyższony do 3084 zł miesięcznie, z zachowaniem 3-miesięcznego terminu wypowiedzenia – od dnia 1 … 2027 r.
+> Na podstawie art. 8a ust. 1 ustawy o ochronie praw lokatorów wypowiadam dotychczasową wysokość czynszu za lokal przy ul. … w …, wynajmowany na podstawie umowy najmu z dnia … . Czynsz wynoszący 3000 zł miesięcznie zostaje podwyższony do 3090 zł miesięcznie, z zachowaniem 3-miesięcznego terminu wypowiedzenia – od dnia 1 … 2027 r.
 >
 > Podwyżka odpowiada średniorocznemu wskaźnikowi cen towarów i usług konsumpcyjnych ogółem za 2026 r. ogłoszonemu przez Prezesa GUS (…%), więc jest uzasadniona zgodnie z art. 8a ust. 4e ustawy.
 >
@@ -120,8 +120,10 @@ Przy wyższej podwyżce warto najpierw złożyć **pisemne żądanie uzasadnieni
 - **Lokal użytkowy** – biuro czy sklep wynajmowany na działalność; tu decydują umowa i Kodeks cywilny (art. 685¹).
 - **Czynsz w spółdzielni i wspólnocie** – to opłaty eksploatacyjne i zaliczki na koszty zarządu, o których decyduje zarząd lub uchwała właścicieli, a nie umowa najmu.
 
+![Balkony w nowym bloku mieszkalnym](../../assets/poradniki/podwyzka-czynszu/blok.jpg)
+
 ## Co z kaucją i podatkiem po podwyżce czynszu?
 
-**Kaucji nie trzeba dopłacać**, ale jej zwrot liczy się od czynszu z dnia zwrotu: tyle samo krotności, ile przy wpłacie, nie mniej niż wpłacona kwota (art. 6 ust. 3). Kaucja 2 × 3000 zł po podwyżce do 3084 zł oznacza zwrot 6168 zł. Zasada dotyczy także najmu okazjonalnego i instytucjonalnego.
+**Kaucji nie trzeba dopłacać**, ale jej zwrot liczy się od czynszu z dnia zwrotu: tyle samo krotności, ile przy wpłacie, nie mniej niż wpłacona kwota (art. 6 ust. 3). Kaucja 2 × 3000 zł po podwyżce do 3090 zł oznacza zwrot 6180 zł. Zasada dotyczy także najmu okazjonalnego i instytucjonalnego.
 
-**Wyższy czynsz to wyższy podatek** właściciela – ryczałt 8,5% od przychodu do 100 000 zł rocznie i 12,5% od nadwyżki. Podwyżka o 84 zł miesięcznie to ok. 86 zł podatku więcej w roku. Ile zapłacisz i do kiedy, policzysz w [kalkulatorze podatku od najmu](/firma/podatek-od-najmu/), a zasady opisujemy w poradniku [ryczałt od najmu](/poradniki/ryczalt-od-najmu/). Najemca, który zastanawia się nad kupnem mieszkania zamiast wynajmu, znajdzie porównanie w poradniku [kupić czy wynajmować mieszkanie](/poradniki/kupic-czy-wynajmowac-mieszkanie/).
+**Wyższy czynsz to wyższy podatek** właściciela – ryczałt 8,5% od przychodu do 100 000 zł rocznie i 12,5% od nadwyżki. Podwyżka o 90 zł miesięcznie to ok. 92 zł podatku więcej w roku. Ile zapłacisz i do kiedy, policzysz w [kalkulatorze podatku od najmu](/firma/podatek-od-najmu/), a zasady opisujemy w poradniku [ryczałt od najmu](/poradniki/ryczalt-od-najmu/). Najemca, który zastanawia się nad kupnem mieszkania zamiast wynajmu, znajdzie porównanie w poradniku [kupić czy wynajmować mieszkanie](/poradniki/kupic-czy-wynajmowac-mieszkanie/).

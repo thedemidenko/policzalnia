@@ -78,4 +78,33 @@ export function rysujWykres(el: HTMLElement) {
   };
   el.querySelectorAll<HTMLButtonElement>('[data-lata]').forEach((b) => b.addEventListener('click', () => rysuj(+b.dataset.lata!)));
   rysuj(w.zakresy.length > 2 ? w.zakresy[1][1] : w.zakresy[w.zakresy.length - 1][1]);
+  el.querySelector('[data-png]')?.addEventListener('click', () => void pobierzPng(el, w, serie.map((x) => `${x.nazwa}: ${fm(x.p[x.p.length - 1][1])}`)));
+}
+
+/** Zapisuje widoczny wykres jako obraz PNG z tytułem, legendą i podpisem źródła – zawsze w jasnych kolorach, do użycia w artykule. */
+async function pobierzPng(el: HTMLElement, w: Wykres, opisy: string[]) {
+  const K = ['#2a3bd1', '#c2410c', '#0e7a56'], SZ = 1440, M = 60;
+  const svg = el.querySelector('.wsk-plotno svg')!.cloneNode(true) as SVGElement;
+  svg.querySelector('.wsk-kursor')?.remove();
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  svg.setAttribute('width', String(SZ - 2 * M)); svg.setAttribute('height', String(((SZ - 2 * M) * H) / W));
+  const styl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+  styl.textContent = `:root{${K.map((k, i) => `--w${i}:${k}`).join(';')}}.wl-siatka{stroke:#dcd7c9;stroke-width:1}.wl-os{font:12px system-ui,sans-serif;fill:#5d6072}.wsk-linia{fill:none;stroke:var(--k);stroke-width:2.6;stroke-linejoin:round}`;
+  svg.prepend(styl);
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  await img.decode();
+  const c = document.createElement('canvas'), x = c.getContext('2d')!, font = getComputedStyle(document.body).fontFamily;
+  const lamane = (t: string, f: string) => { x.font = f; const o: string[] = []; let l = ''; for (const s of t.split(' ')) { if (l && x.measureText(`${l} ${s}`).width > SZ - 2 * M) { o.push(l); l = s; } else l = l ? `${l} ${s}` : s; } return [...o, l]; };
+  const fT = `700 46px ${font}`, fL = `600 27px ${font}`, fZ = `400 23px ${font}`;
+  const tytul = lamane(w.tytul, fT), zr = lamane(`Policzalnia.pl na podstawie danych: ${w.zrodlo}. Stan na ${new Date().toLocaleDateString('pl-PL')}`, fZ);
+  const wysW = ((SZ - 2 * M) * H) / W, yW = M + tytul.length * 56 + 10, yL = yW + wysW + 46, yZ = yL + opisy.length * 40 + 22;
+  c.width = SZ; c.height = yZ + zr.length * 32 + M - 20;
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = '#17192b'; x.font = fT; tytul.forEach((t, i) => x.fillText(t, M, M + 38 + i * 56));
+  x.drawImage(img, M, yW, SZ - 2 * M, wysW);
+  x.font = fL; opisy.forEach((t, i) => { x.fillStyle = K[i]; x.fillRect(M, yL + i * 40 - 11, 34, 6); x.fillStyle = '#17192b'; x.fillText(t, M + 48, yL + i * 40); });
+  x.font = fZ; x.fillStyle = '#5d6072'; zr.forEach((t, i) => x.fillText(t, M, yZ + i * 32));
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png'); a.download = `policzalnia-${location.pathname.split('/').filter(Boolean).pop()}.png`; a.click();
 }

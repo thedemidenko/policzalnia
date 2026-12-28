@@ -19,7 +19,7 @@ const schema = graf(breadcrumbs(sciezka), {
   hasPart: TEMATY.map((t) => ({ '@type': 'CollectionPage', name: t.nazwa, url: abs(urlTematu(t)) })),
 });
 ---
-<Base title="Poradniki - stawki, wyliczenia i porównania | Policzalnia" description="Poradniki o pensji, podatkach, ZUS, kredytach i oszczędzaniu – aktualne stawki, przykłady krok po kroku i porównania. Każdy z kalkulatorem do własnych wyliczeń." schema={schema}>
+<Base obraz="/media/og/poradniki.png" title="Poradniki - stawki, wyliczenia i porównania | Policzalnia" description="Poradniki o pensji, podatkach, ZUS, kredytach i oszczędzaniu – aktualne stawki, przykłady krok po kroku i porównania. Każdy z kalkulatorem do własnych wyliczeń." schema={schema}>
   <Okruszki sciezka={sciezka} />
   <h1>Poradniki</h1>
   <p class="lead">Aktualne stawki, przykłady krok po kroku i porównania – a przy każdym poradniku kalkulator, w którym policzysz to na swoich liczbach. {lista.length} poradników w {grupy.length} tematach.</p>

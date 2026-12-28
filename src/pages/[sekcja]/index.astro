@@ -8,6 +8,7 @@ import TematyNav from '../../components/TematyNav.astro';
 import { tematPoradnika } from '../../data/tematy';
 import { DZIALY, czasCzytania } from '../../lib/poradniki';
 import { GRUPY, NAZWY_KATALOG, TOP_DZIALU } from '../../data/glowna';
+import { ikona, KARTY } from '../../data/karty';
 import '../../styles/dzial.css';
 import { breadcrumbs, graf } from '../../lib/schema';
 
@@ -42,7 +43,7 @@ const inneDzialy = jestDzial ? (await getCollection('dzialy')).filter((x) => x.d
 const nazwa = (e: (typeof kalkulatory)[number]) => NAZWY_KATALOG[e.data.slug] ?? e.data.nazwa_krotka ?? e.data.title;
 const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)} ${e.data.lead}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka))}>
+<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka))} obraz={jestDzial ? `/media/og/dzial-${d.slug}.png` : undefined}>
   <Okruszki sciezka={sciezka} />
   {jestDzial ? (
     <div class="hub" data-sekcja={d.slug}>
@@ -53,13 +54,13 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
           <ul class="hub-liczby">
             <li><b>{kalkulatory.length}</b> kalkulatorów</li>
             {poradniki.length > 0 && <li><b>{poradniki.length}</b> poradników</li>}
-            {wzory.length > 0 && <li><b>{wzory.length}</b> {wzory.length === 1 ? 'wzór pisma' : 'wzory pism'}</li>}
+            {wzory.length > 0 && <li><b>{wzory.length}</b> {wzory.length === 1 ? 'wzór pisma' : wzory.length % 10 >= 2 && wzory.length % 10 <= 4 && ![12, 13, 14].includes(wzory.length % 100) ? 'wzory pism' : 'wzorów pism'}</li>}
           </ul>
         </div>
         <label class="hub-filtr">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="sr-only">Filtruj kalkulatory w dziale</span>
-          <input type="search" id="hub-filtr" placeholder={`Szukaj w dziale ${d.title.toLowerCase()}…`} autocomplete="off" />
+          <input type="search" id="hub-filtr" placeholder="Szukaj w tym dziale…" autocomplete="off" />
         </label>
       </header>
 
@@ -67,7 +68,7 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
         <h2 id="h-top" class="hub-h2">Najczęściej liczone</h2>
         <ul class="hub-top-lista">
           {top.map((e) => (
-            <li data-szukaj={szukaj(e)}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><b>{nazwa(e)}</b><small>{e.data.lead}</small><span aria-hidden="true">→</span></a></li>
+            <li data-szukaj={szukaj(e)}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><i class="hk-ikona" set:html={ikona(KARTY[e.data.slug]?.ikona ?? 'dokument')} /><b>{nazwa(e)}</b><small>{KARTY[e.data.slug]?.opis ?? e.data.lead}</small><span aria-hidden="true">→</span></a></li>
           ))}
         </ul>
       </section>
@@ -81,7 +82,7 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
           <h2 class="hub-h2" id={`h-g-${i}`}>{g.nazwa}</h2>
           <ul class="hub-karty">
             {g.lista.map((e) => (
-              <li data-szukaj={szukaj(e)}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><b>{nazwa(e)}</b><small>{e.data.lead}</small><span class="hk-policz">Policz →</span></a></li>
+              <li data-szukaj={szukaj(e)}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><i class="hk-ikona" set:html={ikona(KARTY[e.data.slug]?.ikona ?? 'dokument', 22)} /><span class="hk-tekst"><b>{nazwa(e)}</b><small>{KARTY[e.data.slug]?.opis ?? e.data.lead}</small></span></a></li>
             ))}
           </ul>
         </section>

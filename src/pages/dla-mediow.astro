@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Okruszki from '../components/Okruszki.astro';
+import { RANKING_MIESZKANIE as M } from '../data/ranking-mieszkanie';
+import { RANKING_PENSJE as RP } from '../data/ranking-pensje';
+import { POLSKA, RANKING as WZROST, ROK as ROK_W, pr } from '../lib/wzrost-pensji';
+import { MEDIANA_LAT, RANKING, ROK_DANYCH, lat, powiat } from '../lib/mieszkanie-lata';
+import { breadcrumbs, graf } from '../lib/schema';
+import { podstaw } from '../lib/wskazniki';
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Dla mediów', url: '/dla-mediow/' }];
+const wsk = (await getCollection('wskazniki', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const ZRODLO: Record<string, string> = { inflacja: 'GUS', 'limity-zus': 'ZUS i Monitora Polskiego', 'mediana-zarobkow': 'GUS', 'przecietne-wynagrodzenie': 'GUS', 'stopy-procentowe-nbp': 'NBP' };
+const czysty = (h: string) => h.replace(/ Na posiedzeniu.*$/, '').replace(/ To najnowsze dane.*$/, '').replace(/<[^>]+>/g, '');
+const zdania = [
+  { nazwa: M.nazwa, url: M.url, tekst: `W ${ROK_DANYCH} r. na mieszkanie 50 m² w Warszawie trzeba było odkładać całą medianę pensji na rękę przez ${lat(powiat('1465').lata)}, w Krakowie przez ${lat(powiat('1261').lata)}, a w powiecie tatrzańskim przez ${lat(RANKING[0].lata)}. W połowie powiatów wystarczało ${lat(MEDIANA_LAT)} lub mniej.`, zr: 'GUS' },
+  { nazwa: RP.nazwa, url: RP.url, tekst: `W pierwszej połowie ${ROK_W} r. mediana pensji w Polsce była o ${pr(POLSKA.proc)} wyższa niż rok wcześniej. Najszybciej rosła w powiecie włoszczowskim (o ${pr(WZROST[0].proc)}), a najwolniej w Jastrzębiu-Zdroju (o ${pr(WZROST[379].proc)}).`, zr: 'GUS' },
+  ...wsk.map((w) => ({ nazwa: w.data.nazwa_krotka, url: `/wskazniki/${w.data.slug}/`, tekst: czysty(podstaw(w.data.odpowiedz)), zr: ZRODLO[w.data.slug] ?? 'publicznych' })),
+];
+const opis = 'Gotowe liczby i zdania do cytowania, mapa i wykresy do pobrania oraz dane w CSV: zarobki, inflacja, stopy NBP, ZUS i ceny mieszkań w powiatach.';
+---
+<Base title="Dla mediów - dane, mapy i wykresy do cytowania | Policzalnia" description={opis} schema={graf(breadcrumbs(sciezka))}>
+  <Okruszki sciezka={sciezka} />
+  <h1>Dla mediów</h1>
+  <p class="lead">Piszesz o zarobkach, podatkach, kredytach albo cenach mieszkań? Weź stąd gotowe liczby, wykresy i mapę. Wszystko możesz wykorzystać bezpłatnie, jeśli podasz źródło.</p>
+  <article class="tresc">
+    <h2>Które liczby możesz zacytować od razu?</h2>
+    <p>Zdania zmieniają się razem z danymi, więc kopiuj je tuż przed publikacją.</p>
+    <ul class="dm-zdania">
+      {zdania.map((z) => <li><a href={z.url}>{z.nazwa}</a><p>{z.tekst}</p><button type="button" class="przycisk" data-kopiuj={`${z.tekst.replace(/\u00a0/g, ' ')} Źródło: Policzalnia.pl na podstawie danych ${z.zr}.`} aria-label={`Kopiuj zdanie: ${z.nazwa}`}>Kopiuj ze źródłem</button></li>)}
+    </ul>
+
+    <h2>Co możesz pobrać?</h2>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Temat</th><th>Dane</th><th>Grafika</th></tr></thead>
+      <tbody>
+        <tr><td><a href={M.url}>Ile lat pracy na mieszkanie w powiecie</a></td><td><a href={M.csv} download>CSV, 380 powiatów</a></td><td><a href={M.png} download>mapa PNG</a>, <a href={`${M.url}#cytowanie`}>mapa do wstawienia</a></td></tr>
+        <tr><td><a href={RP.url}>Wzrost pensji w powiatach</a></td><td><a href={RP.csv} download>CSV, 380 powiatów</a></td><td><a href={RP.png} download>mapa PNG</a>, <a href={`${RP.url}#cytowanie`}>mapa do wstawienia</a></td></tr>
+        {wsk.map((w) => <tr><td><a href={`/wskazniki/${w.data.slug}/`}>{w.data.nazwa_krotka}</a></td><td><a href={`/wskazniki/${w.data.slug}.csv`} download>CSV</a></td><td>wykres PNG – przycisk pod wykresem na stronie wskaźnika</td></tr>)}
+      </tbody>
+    </table></div>
+    <p>Wykres zapisuje się w takim zakresie lat, jaki ustawisz. Tytuł, legenda i źródło są już na obrazie.</p>
+
+    <h2>Jak podać źródło?</h2>
+    <p>Wystarczy: <b>Policzalnia.pl na podstawie danych GUS</b> (albo NBP czy ZUS, zależnie od tematu). W internecie dodaj link do strony, z której pochodzi liczba – czytelnik sprawdzi tam metodę i aktualną wartość.</p>
+
+    <h2>Czy policzycie coś na potrzeby artykułu?</h2>
+    <p>Tak. Napisz na <a href="mailto:kontakt@policzalnia.pl">kontakt@policzalnia.pl</a>, w temacie wpisz „Media”. Podaj, co mamy policzyć i na kiedy. Przykłady:</p>
+    <ul>
+      <li>ile zostanie na rękę z konkretnej pensji po zmianie przepisów,</li>
+      <li>jak zmieni się rata kredytu po decyzji Rady Polityki Pieniężnej,</li>
+      <li>ranking powiatów z jednego województwa albo dla innego metrażu,</li>
+      <li>ile podatku zapłaci osoba, która sprzedała mieszkanie albo dostała darowiznę.</li>
+    </ul>
+    <p>Razem z wynikiem wyślemy sposób liczenia i podstawę prawną.</p>
+
+    <h2>Skąd wiadomo, że liczby są poprawne?</h2>
+    <p>Dane bierzemy z GUS, NBP, ZUS i ustaw. Przy każdym wskaźniku są źródła i data aktualizacji, a wzory opisuje <a href="/metodologia/">metodologia</a>. Treści sprawdza <a href="/autorzy/anastasiia-moskaliuk/">Anastasiia Moskaliuk</a>, ekspertka finansowa. Jeśli zauważysz błąd, napisz – poprawimy go i damy Ci znać.</p>
+    <p>Inne formy współpracy, także komentarze ekspertów i materiały partnerskie, opisuje strona <a href="/wspolpraca/">współpraca</a>.</p>
+  </article>
+</Base>
+<style>
+  .dm-zdania { list-style: none; margin: 1.2em 0; padding: 0; display: grid; gap: 14px; }
+  .dm-zdania li { margin: 0; padding: 16px 18px; border: 1.5px solid var(--tusz); border-radius: var(--r); background: var(--kartka); }
+  .dm-zdania li > a { font-weight: 650; }
+  .dm-zdania p { margin: 6px 0 12px; line-height: 1.5; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-kopiuj]').forEach((b) => b.addEventListener('click', async () => {
+    const stary = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.kopiuj!); b.textContent = 'Skopiowano'; } catch { b.textContent = 'Zaznacz i skopiuj ręcznie'; }
+    setTimeout(() => (b.textContent = stary), 2000);
+  }));
+</script>

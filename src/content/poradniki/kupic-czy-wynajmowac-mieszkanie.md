@@ -121,7 +121,7 @@ Przy cenach **bez zmian** najem wygrywa po 10 latach o 36 600 zł, a przy spadku
 | 2400 zł | zakup o 7900 zł | zakup o 64 700 zł |
 | 2800 zł | zakup o 35 700 zł | zakup o 129 900 zł |
 
-Remis przy 10 latach wypada przy czynszu ok. **2020 zł**, czyli 4,8% ceny rocznie. Przy 5 latach – ok. **2300 zł**, czyli 5,5%. Policz ten wskaźnik dla swojego mieszkania: roczny czynsz podziel przez cenę.
+Remis przy 10 latach wypada przy czynszu ok. **2020 zł**, czyli 4,8% ceny rocznie. Przy 5 latach – ok. **2300 zł**, czyli 5,5%. Policz ten wskaźnik dla swojego mieszkania: roczny czynsz podziel przez cenę. Jak drogie są mieszkania w stosunku do pensji w Twojej okolicy, pokazuje [mapa lat pracy na mieszkanie](/wskazniki/ile-lat-pracy-na-mieszkanie/).
 
 ![Przekazanie kluczy do mieszkania](../../assets/poradniki/kupic-czy-wynajmowac-mieszkanie/klucze.jpg)
 

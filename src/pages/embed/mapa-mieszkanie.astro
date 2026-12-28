@@ -1,0 +1,33 @@
+---
+// Mapa do osadzenia w innych serwisach (iframe). Poza indeksem i sitemapą; zawsze jasna.
+import MapaLat from '../../components/MapaLat.astro';
+const adres = 'https://policzalnia.pl/wskazniki/ile-lat-pracy-na-mieszkanie/';
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mapa: ile lat pracy na mieszkanie w powiecie | Policzalnia</title>
+    <meta name="description" content="Mapa 380 powiatów do osadzenia: ile lat trzeba odkładać całą pensję na rękę, żeby kupić mieszkanie o powierzchni 50 m²." />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://policzalnia.pl/embed/mapa-mieszkanie/" />
+    <style is:global>
+      :root { --tusz: #17192b; --olowek: #5d6072; --dlugopis: #2a3bd1; --kartka: #fff; --firma: #c2410c; --r: 0; color-scheme: light; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 400 16px/1.5 system-ui, sans-serif; color: var(--tusz); background: #fff; }
+      body .ml { margin: 0; border: 0; }
+      a { color: var(--dlugopis); }
+      h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Mapa: ile lat pracy na mieszkanie</h1>
+    <MapaLat><p class="ml-zrodlo">Źródło: <a href={adres} target="_blank" rel="noopener">Policzalnia.pl</a> na podstawie danych GUS</p></MapaLat>
+    <script>
+      import { ozywMape } from '../../lib/mapa-lat-klient';
+      import { dymek } from '../../lib/mieszkanie-lata';
+      document.querySelectorAll<HTMLElement>('[data-mapa-lat]').forEach((f) => ozywMape(f, dymek));
+    </script>
+  </body>
+</html>

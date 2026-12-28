@@ -59,7 +59,7 @@ W grudniu i w pierwszych miesiącach roku mediana rośnie przez premie i nagrody
 
 ## Ile wynosi mediana w twoim mieście lub powiecie?
 
-Dane dotyczą miejsca **zamieszkania**, a nie siedziby firmy. Najwyższa mediana: {{pow_max}} ({{pow_max_kw}}), najniższa: {{pow_min}} ({{pow_min_kw}}).
+Dane dotyczą miejsca **zamieszkania**, a nie siedziby firmy. Najwyższa mediana: {{pow_max}} ({{pow_max_kw}}), najniższa: {{pow_min}} ({{pow_min_kw}}). O ile wzrosły przez rok, sprawdzisz na mapie [gdzie pensje rosną najszybciej](/wskazniki/gdzie-rosna-pensje/). Jak te pensje mają się do cen mieszkań, pokazuje ranking [ile lat pracy na mieszkanie w powiatach](/wskazniki/ile-lat-pracy-na-mieszkanie/).
 
 {{blok:powiaty}}
 

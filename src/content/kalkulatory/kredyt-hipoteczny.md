@@ -140,7 +140,7 @@ Banki stosują Rekomendację S nadzoru finansowego: standardem jest **wkład 20%
 
 > **Przykład.** Mieszkanie za 600 000 zł, wkład 60 000 zł (10%), kredyt 540 000 zł na 25 lat. Marża wyższa o 0,25 punktu podnosi ratę z 3245,50 do 3325,75 zł. Saldo spada poniżej 80% ceny po ok. 5 latach, a ubezpieczenie kosztuje łącznie ok. 6700 zł.
 
-Kredyt bez wkładu własnego jest możliwy tylko z gwarancją wkładu – udziela jej Bank Gospodarstwa Krajowego w programie dla rodzin kupujących pierwsze mieszkanie. Warunki i limity sprawdź w banku, który współpracuje z BGK.
+Kredyt bez wkładu własnego jest możliwy tylko z gwarancją wkładu – udziela jej Bank Gospodarstwa Krajowego w programie dla rodzin kupujących pierwsze mieszkanie. Warunki i limity sprawdź w banku, który współpracuje z BGK. Mediany cen mieszkań dla wszystkich powiatów zebraliśmy w rankingu [ile lat pracy na mieszkanie](/wskazniki/ile-lat-pracy-na-mieszkanie/).
 
 Źródła pieniędzy i pełny rachunek na start opisuje poradnik [wkład własny](/poradniki/wklad-wlasny/).
 

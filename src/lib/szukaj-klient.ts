@@ -3,6 +3,13 @@ export interface Wpis { t: string; d: string; h: string; k: string; s: string; a
 interface Przygotowany extends Wpis { nt: string; na: string; nd: string }
 
 export const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').trim();
+/** Rdzenie słowa, żeby „wypadek” znalazł też „wypadku”, a „wnioski” – „wniosek”. Tylko słowa od 5 liter. */
+export const rdzenie = (t: string): string[] => {
+  if (t.length < 5) return [];
+  const r = t.replace(/ek$/, 'k').replace(/(owie|ami|ach|ych|ich|ego|emu|ej|ow|om|em|[aeiouy]+)$/, '');
+  if (r.length < 4) return [];
+  return /[^aeiouy]k$/.test(r) ? [r, r.slice(0, -1) + 'ek'] : [r];
+};
 
 let indeks: Promise<Przygotowany[]> | null = null;
 export const zaladuj = () => (indeks ??= fetch('/szukaj.json').then((r) => r.json()).then((l: Wpis[]) =>
@@ -18,10 +25,14 @@ export function szukaj(lista: Przygotowany[], q: string, ile = 8): Wpis[] {
     .map((w) => {
       let pkt = 0;
       for (const t of tokeny) {
-        const slowo = (x: string) => x.split(/[^a-z0-9]+/).some((s) => s.startsWith(t));
+        const poczatek = (x: string, y: string) => x.split(/[^a-z0-9]+/).some((s) => s.startsWith(y));
+        const slowo = (x: string) => poczatek(x, t);
+        const rdz = rdzenie(t);
         if (` ${w.nt} ${w.na} `.replace(/[^a-z0-9]+/g, ' ').includes(` ${t} `)) pkt += 10;
         if (slowo(w.nt)) pkt += 30;
         else if (slowo(w.na)) pkt += 26;
+        else if (rdz.some((r) => poczatek(w.nt, r))) pkt += 20;
+        else if (rdz.some((r) => poczatek(w.na, r))) pkt += 19;
         else if (w.nt.includes(t)) pkt += 18;
         else if (w.na.includes(t)) pkt += 14;
         else if (w.nd.includes(t)) pkt += 5;
