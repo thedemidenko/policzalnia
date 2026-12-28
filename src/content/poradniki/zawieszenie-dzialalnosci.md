@@ -148,7 +148,7 @@ Tylko przez **30 dni** (ostatni dzień wskaże [kalkulator dat](/praca/kalkulato
 - **zgłoszenie przez małżonka** lub innego członka rodziny – bezpłatne,
 - **rejestracja w urzędzie pracy** – z zawieszoną firmą można być osobą bezrobotną, a składkę płaci urząd,
 - **etat lub zlecenie** ze składką zdrowotną,
-- **dobrowolna umowa z NFZ** – płatna co miesiąc.
+- **dobrowolna umowa z NFZ** – płatna co miesiąc, a po dłuższej przerwie z dodatkową opłatą ([ile to kosztuje](/poradniki/dobrowolna-skladka-zdrowotna/)).
 
 ## Zawiesić czy zamknąć firmę, gdy chcesz dostać zasiłek dla bezrobotnych?
 

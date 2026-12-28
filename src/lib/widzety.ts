@@ -2928,6 +2928,31 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // dobrowolne ubezpieczenie w NFZ – składka, opłata za przerwę, data kolejnego progu
+  'skladka-dobrowolna': async () => {
+    const { dobrowolne } = await import('./skladka-dobrowolna');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10), przed = new Date(Date.now() - 150 * 864e5).toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Ile zapłacisz za ubezpieczenie w NFZ?</h3>
+        <label>Ostatni dzień ubezpieczenia<input type="date" value="${przed}" data-i="o"></label>
+        <label>Początek nowej umowy<input type="date" value="${dzis}" data-i="s"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const gr = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: n >= 10000 }) + ' zł';
+      const licz = () => {
+        const a = i('o').value, b = i('s').value;
+        if (!/^(19|20)\d\d-/.test(a) || !/^20\d\d-/.test(b) || b <= a) { o('werdykt').textContent = 'Wybierz obie daty'; o('opis').textContent = 'Początek umowy musi być późniejszy niż koniec ubezpieczenia.'; return; }
+        const x = dobrowolne(a, b);
+        o('werdykt').textContent = x.oplata ? `${gr(x.skladka)} miesięcznie i ${gr(x.oplata)} na start` : `${gr(x.skladka)} miesięcznie, bez opłaty na start`;
+        o('opis').textContent = `Pierwszy rok to ok. ${zl(x.pierwszyRok)}.${x.raty > 1 ? ` Opłatę NFZ może rozłożyć na ${x.raty} rat.` : ''}${x.prog ? ` Przy umowie po ${data(x.prog.dzien)} opłata wyniesie ${gr(x.prog.oplata)}.` : ''} Liczone od stawki za IV kwartał 2026 r.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // mandat – do kiedy zapłacić, ile z kosztami egzekucji, kiedy mijają 3 lata
   'mandat': async () => {
     const { mandatTerminy } = await import('./mandat');

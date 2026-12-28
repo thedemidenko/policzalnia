@@ -39,7 +39,7 @@ zrodla:
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20042101135
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-23
+updated: 2026-12-28
 draft: false
 ---
 
@@ -110,7 +110,7 @@ Do 365 dni wlicza się nie tylko etat. Kilka sytuacji, w których łatwo się po
 
 Rejestracja opłaca się także bez zasiłku – np. po własnym wypowiedzeniu albo przy zbyt krótkim stażu:
 
-- **ubezpieczenie zdrowotne** – składkę płaci urząd pracy; można zgłosić do niego małżonka i dzieci,
+- **ubezpieczenie zdrowotne** – składkę płaci urząd pracy; można zgłosić do niego małżonka i dzieci. Samodzielnie płacona [dobrowolna składka](/poradniki/dobrowolna-skladka-zdrowotna/) to ponad 800 zł miesięcznie,
 - **szkolenia i studia podyplomowe** finansowane przez urząd, ze stypendium,
 - **staż** u pracodawcy – od 3 do 6 miesięcy (w niektórych przypadkach do 12), także zdalnie, ze stypendium,
 - **dofinansowanie na założenie firmy** – do 6-krotności przeciętnego wynagrodzenia, albo preferencyjna pożyczka,

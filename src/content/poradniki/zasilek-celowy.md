@@ -134,7 +134,7 @@ stały | 160.3
 
 ## Na co można dostać zasiłek celowy?
 
-Ustawa wymienia **żywność, leki i leczenie, wyroby medyczne, ogrzewanie i opał, odzież, niezbędne rzeczy do domu, drobne remonty i naprawy oraz pogrzeb** (art. 39). Lista jest otwarta. Liczy się to, czy chodzi o niezbędną potrzebę życiową.
+Ustawa wymienia **żywność, leki i leczenie, wyroby medyczne, ogrzewanie i opał, odzież, niezbędne rzeczy do domu, drobne remonty i naprawy oraz pogrzeb** (art. 39). Lista jest otwarta. Liczy się to, czy chodzi o niezbędną potrzebę życiową. Jeśli nie masz ubezpieczenia, gmina może też wydać decyzję o [bezpłatnym leczeniu przez 90 dni](/poradniki/dobrowolna-skladka-zdrowotna/).
 
 Najlepiej działa konkret:
 
