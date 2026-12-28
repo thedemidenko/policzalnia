@@ -29,14 +29,15 @@ powiazane:
   - kalkulator-wynagrodzen
   - umowa-zlecenie
 poradniki:
+  - zasilek-dla-bezrobotnych-komu-przysluguje
   - swiadczenie-przedemerytalne
   - wypowiedzenie-czy-porozumienie
   - kosiniakowe
   - zwolnienie-z-pracy
   - dzialalnosc-nierejestrowana
 zrodla:
-  - nazwa: Ustawa z 20 marca 2025 r. o rynku pracy i służbach zatrudnienia – art. 218, 220, 224, 225, 228 (Dz.U. 2025 poz. 620)
-    url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000620
+  - nazwa: Ustawa z 20 marca 2025 r. o rynku pracy i służbach zatrudnienia – art. 218–220, 224, 225, 228 (tekst jednolity Dz.U. 2026 poz. 1575)
+    url: https://eli.gov.pl/eli/DU/2026/1575/ogl
   - nazwa: Obwieszczenie MRPiPS z 2 marca 2026 r. w sprawie wysokości zasiłku dla bezrobotnych (M.P. 2026 poz. 268)
     url: https://eli.gov.pl/eli/MP/2026/268/ogl
   - nazwa: Zielona Linia – Zasiłek dla bezrobotnych. Wysokość świadczenia od czerwca 2026 r.
@@ -78,7 +79,7 @@ Zasiłek przysługuje osobie zarejestrowanej jako bezrobotna, która w ciągu **
 - wykonywała zlecenia lub inne umowy cywilnoprawne, od których opłacano składki ZUS i FP od kwoty co najmniej płacy minimalnej,
 - prowadziła działalność gospodarczą i opłacała składki (także w innych przypadkach wymienionych w art. 218 ustawy, np. praca nakładcza).
 
-Zasiłek przysługuje za każdy dzień od rejestracji w powiatowym urzędzie pracy, chyba że zachodzi jeden z wyjątków z art. 220 ustawy. Jak się zarejestrować i czego pilnować później – kontakt co 90 dni, dorabianie, wyjazdy – wyjaśniamy w poradniku o [rejestracji w urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
+Zasiłek przysługuje za każdy dzień od rejestracji w powiatowym urzędzie pracy, chyba że zachodzi jeden z wyjątków z art. 220 ustawy. Swoje 365 dni policzysz licznikiem w poradniku [komu przysługuje zasiłek dla bezrobotnych](/poradniki/zasilek-dla-bezrobotnych-komu-przysluguje/). Jak się zarejestrować i czego pilnować później – kontakt co 90 dni, dorabianie, wyjazdy – wyjaśniamy w poradniku o [rejestracji w urzędzie pracy](/poradniki/utrata-pracy-urzad-pracy/).
 
 ## Kiedy zasiłek nie przysługuje wcale?
 

@@ -33,8 +33,8 @@ faq:
   - pytanie: Co trzeba zrobić po zakupie mieszkania?
     odpowiedz: W ciągu 14 dni złożyć w gminie informację IN-1 o podatku od nieruchomości, przepisać media i zgłosić się do wspólnoty lub spółdzielni, ubezpieczyć mieszkanie (bank zwykle wymaga cesji polisy) i po kilku tygodniach sprawdzić, czy sąd wpisał cię jako właściciela w księdze wieczystej.
 zrodla:
-  - nazwa: Kodeks cywilny – art. 158, 389, 390, 394 (tekst jednolity Dz.U. 2025 poz. 1071)
-    url: https://eli.gov.pl/eli/DU/2025/1071/ogl
+  - nazwa: Kodeks cywilny – art. 158, 389, 390, 394 (tekst jednolity Dz.U. 2026 poz. 795)
+    url: https://eli.gov.pl/eli/DU/2026/795/ogl
   - nazwa: Ustawa o księgach wieczystych i hipotece – art. 2–6 (tekst jednolity Dz.U. 2026 poz. 1066)
     url: https://eli.gov.pl/eli/DU/2026/1066/ogl
   - nazwa: Ustawa o ochronie praw nabywcy lokalu mieszkalnego lub domu jednorodzinnego oraz Deweloperskim Funduszu Gwarancyjnym – art. 6–7, 26, 29–34, 40–43 (tekst jednolity Dz.U. 2026 poz. 880)

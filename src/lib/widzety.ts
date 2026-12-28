@@ -2757,6 +2757,51 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zasiłek dla bezrobotnych: 365 dni w 18 miesiącach przed rejestracją (ustawa o rynku pracy art. 218–220)
+  'zasilek-365': async () => {
+    const [{ sprawdzZasilek, TYPY }, { dodajDni }] = await Promise.all([import('./dni-zasilku'), import('./kalendarz')]);
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      const pl = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const wybor = (typ: string) => TYPY.map(([k, n]) => `<option value="${k}"${k === typ ? ' selected' : ''}>${n}</option>`).join('');
+      const okres = (n: number, nazwa: string, typ: string, od = '', kon = '') => `<fieldset class="wz-okres"><legend>${nazwa}</legend>
+        <label>Rodzaj<select data-i="t${n}">${wybor(typ)}</select></label>
+        <label>Od<input type="date" value="${od}" data-i="a${n}"></label>
+        <label>Do<input type="date" value="${kon}" data-i="b${n}"></label></fieldset>`;
+      el.innerHTML = `<h3>Czy masz 365 dni do zasiłku?</h3>
+        <label>Dzień rejestracji w urzędzie pracy<input type="date" value="${dzis}" data-i="r"></label>
+        ${okres(1, 'Ostatnia praca', 'etat', dodajDni(dzis, -300), dodajDni(dzis, -1))}
+        <details class="wz-daty"><summary>Dodaj wcześniejsze okresy</summary>${okres(2, 'Drugi okres', 'zlecenie')}${okres(3, 'Trzeci okres', 'etat')}${okres(4, 'Czwarty okres', 'etat')}</details>
+        <label>Jak skończyła się ostatnia umowa o pracę?<select data-i="k"><option value="zwykly">wygasła lub zwolniła mnie firma</option><option value="zwykly">nie było umowy o pracę</option><option value="porozumienie">za porozumieniem stron</option><option value="zwykly">porozumienie z powodu redukcji</option><option value="wlasne">moim wypowiedzeniem</option><option value="dyscyplinarka">dyscyplinarnie</option><option value="zawieszenie">mam zawieszoną firmę</option></select></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const rejestracja = i('r').value;
+        if (!/^20\d\d-\d\d-\d\d$/.test(rejestracja)) { o('werdykt').textContent = 'Podaj dzień rejestracji'; o('opis').textContent = ''; return; }
+        const okresy = [1, 2, 3, 4].map((n) => ({ typ: i(`t${n}`).value as 'etat', od: i(`a${n}`).value, do: i(`b${n}`).value }));
+        const w = sprawdzZasilek({ rejestracja, okresy, koniec: i('k').value as 'zwykly' });
+        const t = [`Liczy się czas od ${pl(w.od)} do ${pl(w.do)}.`];
+        if (okresy.some((x) => x.od && x.do && x.do < x.od)) t.push('Uwaga: w jednym z okresów data końca jest przed datą początku.');
+        if (!w.wystarczy) {
+          o('werdykt').textContent = `Masz ${w.dni} z 365 dni`;
+          t.push(`Brakuje ${w.brakuje} ${w.brakuje === 1 ? 'dnia' : 'dni'}. Dodaj wcześniejsze umowy, wychowawczy albo zasiłki z ZUS, jeśli je pominięto.`);
+          if (okresy.some((x) => x.typ === 'wojsko' && x.od && x.do)) t.push('Po zasadniczej lub okresowej służbie wojskowej wystarczy 240 dni tej służby.');
+        } else if (w.zakaz) {
+          o('werdykt').textContent = `Masz ${w.dni} dni, ale zasiłek nie przysługuje`;
+          t.push(i('k').value === 'wlasne' ? 'Odbiera go własne wypowiedzenie. Wyjątki to przeprowadzka i odejście z winy pracodawcy.' : 'Odbiera go zwolnienie dyscyplinarne.', 'Mimo to możesz się zarejestrować i mieć ubezpieczenie zdrowotne.');
+        } else {
+          o('werdykt').textContent = `Masz ${w.dni} dni. Zasiłek od ${pl(w.zasilekOd)}`;
+          if (w.zasilekOd !== rejestracja) t.push('Pierwsze 90 dni po rejestracji jest bez pieniędzy.');
+          t.push(`365 dni zachowasz przy rejestracji najpóźniej ${pl(w.najpozniej)}, ale zwłoka to dni bez zasiłku.`);
+        }
+        o('opis').textContent = t.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zawieszenie działalności: składki, które odpadają; zdrowotna tylko za pełne miesiące; VAT od 6 miesięcy
   'zawieszenie-dzialalnosci': async () => {
     const { obliczZawieszenie } = await import('./zawieszenie');
