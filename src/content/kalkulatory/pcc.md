@@ -6,7 +6,7 @@ nazwa_krotka: Kalkulator PCC
 meta_title: "Kalkulator PCC 2027 - ile podatku i do kiedy? | Policzalnia"
 meta_description: "Policz PCC - 2% od samochodu i mieszkania, 1% od udziałów, 0,5% od pożyczki. Zwolnienia dla rodziny i pierwszego mieszkania, termin PCC-3, zaokrąglenia."
 kalkulator: pcc
-lead: Wybierz czynność – kupno, pożyczkę, zamianę, zniesienie współwłasności, dożywocie albo hipotekę – wpisz wartość, a kalkulator policzy podatek od czynności cywilnoprawnych, sprawdzi zwolnienia i poda termin złożenia deklaracji PCC-3. Uwzględnia zwolnienie pożyczek w rodzinie, pierwszego mieszkania, rzeczy do 1000 zł i zakupów od firm z VAT, a podstawę i podatek zaokrągla do pełnych złotych jak urząd skarbowy.
+lead: Wybierz czynność – kupno, pożyczkę, zamianę, zniesienie współwłasności, dożywocie albo hipotekę – wpisz wartość, a kalkulator policzy podatek od czynności cywilnoprawnych, sprawdzi zwolnienia i poda termin złożenia deklaracji PCC-3. Uwzględnia zwolnienie pożyczek w rodzinie, pierwszego mieszkania, rzeczy do 3000 zł i zakupów od firm z VAT, a podstawę i podatek zaokrągla do pełnych złotych jak urząd skarbowy.
 faq:
   - pytanie: Ile wynosi PCC przy kupnie samochodu?
     odpowiedz: 2% wartości rynkowej auta, zaokrąglone do pełnych złotych – przy samochodzie wartym 30 000 zł to 600 zł. Płaci kupujący, w ciągu 14 dni od umowy, razem z deklaracją PCC-3. Nie płaci się PCC przy zakupie od firmy na fakturę ani przy aucie kupionym za granicą na umowie zawartej za granicą.
