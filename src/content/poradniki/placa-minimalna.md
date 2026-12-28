@@ -44,7 +44,7 @@ zrodla:
     url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/wskazniki/minimalne-wynagrodzenie-za-prace-od-2003-r
 autor: redakcja
 date: 2026-11-28
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -140,7 +140,7 @@ Do porównania z płacą minimalną liczy się całe wynagrodzenie (pensja zasad
 
 Jak opodatkowane są premie świąteczne, bony i paczki, wyjaśniamy w poradniku [premia i bony świąteczne](/poradniki/premia-swiateczna/).
 
-Jeśli w danym miesiącu wynagrodzenie bez tych składników jest niższe niż 4950 zł, pracodawca dopłaca **wyrównanie** razem z pensją.
+Jeśli w danym miesiącu wynagrodzenie bez tych składników jest niższe niż 4950 zł, pracodawca dopłaca **wyrównanie** razem z pensją. W samorządach dotyczy to od stycznia nawet siedmiu najniższych kategorii ([podwyżki w budżetówce 2027](/poradniki/podwyzki-w-budzetowce/)).
 
 ### Czy pracodawca musi podpisać aneks do umowy?
 

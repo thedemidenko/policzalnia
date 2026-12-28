@@ -48,7 +48,7 @@ zrodla:
   - nazwa: Ustawa o minimalnym wynagrodzeniu za pracę – art. 6 ust. 5 (tekst jednolity Dz.U. 2024 poz. 1773)
     url: https://eli.gov.pl/eli/DU/2024/1773/ogl
 autor: redakcja
-updated: 2026-12-02
+updated: 2026-12-28
 draft: false
 ---
 
@@ -81,6 +81,8 @@ Dla pracowników samorządowych (art. 38 ustawy o pracownikach samorządowych), 
 | 20 lat i więcej | 20% | 1000&nbsp;zł | 1200&nbsp;zł | 1600&nbsp;zł |
 
 W samorządzie wyższą stawkę wypłaca się **od pierwszego dnia miesiąca po nabyciu prawa**, a jeśli prawo powstało pierwszego dnia miesiąca – już za ten miesiąc. Dodatek przysługuje także za dni choroby i opieki nad dzieckiem lub chorym członkiem rodziny, za które pracownik dostaje zasiłek (§ 7 rozporządzenia w sprawie wynagradzania pracowników samorządowych). Te same ustawy przewidują też [nagrody jubileuszowe](/poradniki/nagroda-jubileuszowa/) – od 75% pensji po 20 latach.
+
+Dodatek rośnie razem z pensją zasadniczą. Kto dostanie więcej w 2027 r., sprawdzisz w poradniku [podwyżki w budżetówce 2027](/poradniki/podwyzki-w-budzetowce/).
 
 ## Ile wynosi dodatek za wysługę lat nauczyciela?
 

@@ -49,7 +49,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-28
 draft: false
 ---
 
@@ -64,7 +64,7 @@ draft: false
 
 | Obszar | Co się zmienia od 1 stycznia 2027 r.? |
 | --- | --- |
-| Pensje | płaca minimalna 4950 zł brutto, stawka godzinowa 32,30 zł |
+| Pensje | płaca minimalna 4950 zł brutto, stawka godzinowa 32,30 zł, [podwyżki w budżetówce](/poradniki/podwyzki-w-budzetowce/) o 3% |
 | Podatki | skala bez zmian (weto), koniec ulgi na internet (z okresem przejściowym), podwójna ulga dla krwiodawców |
 | ZUS | wyższe składki przedsiębiorców, limit 30-krotności 300 990 zł |
 | Emerytury | renta wdowia 25% drugiego świadczenia (waloryzacja dopiero 1 marca) |

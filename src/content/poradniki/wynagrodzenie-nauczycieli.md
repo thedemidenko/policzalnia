@@ -212,4 +212,4 @@ Od **1 września** po roku szkolnym, w którym uzyskasz nowy stopień. Przejści
 4. Policz godziny ponadwymiarowe według swojego pensum.
 5. Zajrzyj do regulaminu wynagradzania gminy lub powiatu. Tam są kwoty pozostałych dodatków.
 
-Gdy coś się nie zgadza, poproś kadry o pisemne wyliczenie. Zaległej pensji można żądać przez **3 lata**.
+Gdy coś się nie zgadza, poproś kadry o pisemne wyliczenie. Zaległej pensji można żądać przez **3 lata**. Sekretariat i obsługa szkoły mają inne zasady, opisuje je poradnik [podwyżki w budżetówce](/poradniki/podwyzki-w-budzetowce/).
