@@ -43,7 +43,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
 date: 2026-12-03
-updated: 2026-12-06
+updated: 2026-12-28
 draft: false
 ---
 
@@ -185,7 +185,7 @@ Jeden płatnik też może wystawić kilka PIT-11 za rok – np. na wniosek po od
 
 **Zlecenie i dzieło** – tak, zleceniodawca wystawia PIT-11 w tych samych terminach. Wyjątek to drobne umowy do 200 zł z osobą, która nie jest pracownikiem firmy – podatek jest wtedy ryczałtowy, więc takiej kwoty nie wykazuje się w zeznaniu. Zarobek na rękę sprawdzisz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/).
 
-**Ulga dla młodych** – PIT-11 też się należy. Przychód zwolniony jest w pozycjach 109–113 i nie ma od niego zaliczki. Jeśli w ciągu roku złożono oświadczenie o rezygnacji z ulgi, przychód trafia do wierszy „do ukończenia 26. roku życia” z pobraną zaliczką – a ta zwykle wraca w zeznaniu. Warunki i limit 85 528 zł opisujemy w poradniku [ulga dla młodych](/poradniki/ulga-dla-mlodych/).
+**Ulga dla młodych** – PIT-11 też się należy. Przychód zwolniony jest w pozycjach 109–113 i nie ma od niego zaliczki. Jeśli w ciągu roku złożono oświadczenie o rezygnacji z ulgi, przychód trafia do wierszy „do ukończenia 26. roku życia” z pobraną zaliczką – a ta zwykle wraca w zeznaniu. Warunki i limit 85 528 zł opisujemy w poradniku [ulga dla młodych](/poradniki/ulga-dla-mlodych/), a pozostałe formalności na starcie w poradniku o [pierwszej pracy](/poradniki/pierwsza-praca/).
 
 **B2B** – nie. Przedsiębiorca sam prowadzi ewidencję i nie dostaje PIT-11 od kontrahentów.
 

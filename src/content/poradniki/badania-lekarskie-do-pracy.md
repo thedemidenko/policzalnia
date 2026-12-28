@@ -43,7 +43,7 @@ zrodla:
     url: https://szpital.starachowice.pl/wp-content/uploads/2026/04/Cennik_Poradnia-Medycyny-Pracy_01.04.pdf
 autor: redakcja
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 draft: false
 ---
 
@@ -122,6 +122,8 @@ Druga zasada działa też wtedy, gdy podejmujesz **dodatkowy etat** bez rezygnac
 Lekarz może dodać inne badania i wysłać Cię do specjalisty. Za nie również płaci pracodawca.
 
 ### Co zabrać na badania do pracy?
+
+Pozostałe formalności przed startem zebraliśmy w poradniku [pierwsza praca – co trzeba załatwić](/poradniki/pierwsza-praca/). Na samo badanie weź:
 
 - skierowanie z firmy,
 - dowód osobisty,

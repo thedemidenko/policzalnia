@@ -42,7 +42,7 @@ zrodla:
     url: https://www.rp.pl/praca-emerytury-i-renty/art44405961-od-1-czerwca-2026-roku-wzrosnie-zasilek-dla-bezrobotnych-maksymalnie-wyniesie-2140-zl
 autor: redakcja
 date: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-28
 draft: false
 ---
 
@@ -195,4 +195,4 @@ Jeśli zostajesz bez pracy, zarejestruj się w urzędzie pracy. **Zasiłek dla b
 - **„Sąd przyzna mi najwyżej odszkodowanie”** – od 2023 r. sąd może też przywrócić do pracy.
 - **„W ciąży umowa przedłuża się do końca macierzyńskiego”** – nie, tylko do dnia porodu.
 - **„Przerwa między umowami zeruje limit 33 miesięcy”** – nie, okresy się sumuje bez względu na przerwy.
-- **„Okres próbny może trwać zawsze 3 miesiące”** – przy krótszych umowach terminowych tylko 1 albo 2 miesiące.
+- **„Okres próbny może trwać zawsze 3 miesiące”** – przy krótszych umowach terminowych tylko 1 albo 2 miesiące. Okresy wypowiedzenia na próbie podajemy w poradniku o [pierwszej umowie o pracę](/poradniki/pierwsza-praca/).

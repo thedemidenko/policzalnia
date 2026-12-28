@@ -43,7 +43,7 @@ zrodla:
     url: https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=1898
 autor: redakcja
 date: 2026-11-29
-updated: 2026-12-22
+updated: 2026-12-28
 draft: false
 ---
 
@@ -115,7 +115,7 @@ Ulga działa na zleceniu tak samo jak na etacie. Uwaga na dwie różne sytuacje:
 - **uczeń lub student do 26 lat** – nie płaci ani podatku (ulga), ani składek ZUS i zdrowotnej (zwolnienie z ustawy o systemie ubezpieczeń). Z 5000 zł brutto dostaje 5000 zł,
 - **osoba do 26 lat, która nie studiuje** – nie płaci podatku, ale płaci składki ZUS i zdrowotną. Z 5000 zł brutto (bez dobrowolnej chorobowej) dostaje 4037,67 zł.
 
-Ile zostaje na rękę w każdej sytuacji, policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/).
+Ile zostaje na rękę w każdej sytuacji, policzysz w [kalkulatorze umowy zlecenia](/praca/umowa-zlecenie/). Zaczynasz pracę w środku miesiąca? Poradnik [pierwsza praca](/poradniki/pierwsza-praca/) pokaże, ile wyniesie pierwsza wypłata i co trzeba załatwić.
 
 ## Kto może skorzystać z ulgi na powrót?
 
