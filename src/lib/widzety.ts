@@ -2228,7 +2228,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
     el.addEventListener('input', licz);
     licz();
   },
-  // KSeF od 2027: czy obowiązek dotyczy firmy i jaka maksymalna kara za fakturę poza KSeF (art. 106ni: 100% VAT albo 18,7% należności)
+  // KSeF od 2027: czy obowiązek dotyczy firmy i jaka maksymalna kara za fakturę poza KSeF od 1.01.2028 (Dz.U. 2026 poz. 1745; art. 106ni: 100% VAT albo 18,7% należności)
   'ksef': async () => (el) => {
     el.innerHTML = `<h3>Czy od 2027 roku musisz wystawiać faktury w KSeF?</h3>
       <label>Komu sprzedajesz<select data-i="k"><option value="firmy">firmom (B2B)</option><option value="oba">firmom i osobom prywatnym</option><option value="konsumenci">tylko osobom prywatnym</option></select></label>
@@ -2243,7 +2243,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       o('b').textContent = zl(b);
       const vat = czynny ? Math.round((b - b / 1.23) * 100) / 100 : 0;
       const kara = czynny ? vat : Math.round(b * 0.187 * 100) / 100;
-      const rows: [string, number, number][] = [['kwota faktury', b, 0], [czynny ? 'VAT na fakturze (23%)' : 'bez VAT', vat, 2], ['maksymalna kara', kara, 1]];
+      const rows: [string, number, number][] = [['kwota faktury', b, 0], [czynny ? 'VAT na fakturze (23%)' : 'bez VAT', vat, 2], ['kara od 2028 r. (do)', kara, 1]];
       const max = Math.max(b, 1);
       o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
       if (k === 'konsumenci') {
@@ -2252,7 +2252,7 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
         return;
       }
       o('werdykt').textContent = 'Tak – od 1 stycznia 2027 r.';
-      o('opis').textContent = `${czynny ? '' : 'Zwolnienie z VAT nie zwalnia z KSeF – kończy się wyjątek dla sprzedaży do 10 000 zł miesięcznie. '}Faktura dla firmy wystawiona poza KSeF to od 2027 r. kara do ${czynny ? '100% VAT z faktury' : '18,7% kwoty należności'} – tu do ${zl(kara)}.${k === 'oba' ? ' Faktury dla konsumentów możesz nadal wystawiać poza KSeF.' : ''}`;
+      o('opis').textContent = `${czynny ? '' : 'Zwolnienie z VAT nie zwalnia z KSeF – kończy się wyjątek dla sprzedaży do 10 000 zł miesięcznie. '}W 2027 r. kar jeszcze nie ma. Od 2028 r. za fakturę dla firmy poza KSeF grozi kara do ${czynny ? '100% VAT z faktury' : '18,7% kwoty należności'} – tu do ${zl(kara)}.${k === 'oba' ? ' Faktury dla konsumentów możesz nadal wystawiać poza KSeF.' : ''}`;
     };
     el.addEventListener('input', licz);
     licz();

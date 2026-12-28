@@ -56,7 +56,7 @@ Osobny termin dla ksiąg rachunkowych wprowadziła ustawa z 15 maja 2026 r. (Dz.
 
 ## Co się zmienia w VAT i KSeF od 2027 roku?
 
-Faktury dla firm w KSeF wystawiają już wszyscy, a za ich pominięcie grożą kary. Termin JPK się nie zmienia. Numer KSeF trafia do ewidencji, więc fakturę bez numeru trzeba oznaczyć odpowiednim kodem. Zasady opisuje poradnik [KSeF od 2027 roku](/poradniki/ksef-2027/).
+Faktury dla firm w KSeF wystawiają już wszyscy, ale kary za ich pominięcie przesunięto na 2028 r. Termin JPK się nie zmienia. Numer KSeF trafia do ewidencji, więc fakturę bez numeru trzeba oznaczyć odpowiednim kodem. Zasady opisuje poradnik [KSeF od 2027 roku](/poradniki/ksef-2027/).
 
 ## Kto nie musi wysyłać JPK_V7?
 
