@@ -95,6 +95,15 @@ mark, .zakresl {
 .okruszki li:last-child { min-width: 0; max-width: 100%; flex: 1 1 12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .okruszki a { display: inline-block; padding: 4px 0; margin: -4px 0; }
 .lead { font-size: 1.15rem; color: var(--olowek); max-width: 60ch; }
+/* na telefonie zamiast pełnej ścieżki jeden link „← poziom wyżej” (dane strukturalne ścieżki zostają w JSON-LD) */
+@media (max-width: 699px) {
+  .okruszki ol { margin-top: 16px; }
+  .okruszki li { display: none; }
+  .okruszki li:nth-last-child(2) { display: block; }
+  .okruszki li:nth-last-child(2)::before { content: "←"; margin-right: 6px; opacity: 1; }
+  .okruszki a { padding: 10px 0; margin: -8px 0; }
+  .poradnik-meta a.pm-okruszek { display: none; }
+}
 .etykieta { display: inline-block; margin-top: 10px; font: 600 .75rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 6px 10px; border-radius: 999px; color: #fff; background: var(--kolor, var(--tusz)); }
 
 /* ===== Kalkulator: kartka + paragon ===== */
@@ -216,7 +225,7 @@ mark, .zakresl {
 
 /* pasek wyniku na telefonie (gdy paragon poza ekranem) */
 .pasek-wyniku {
-  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--klaw, 0px)); z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 16px; border-radius: 14px; background: var(--tusz); color: var(--papier); box-shadow: 0 12px 30px -8px rgba(0,0,0,.45);
   font: 600 .85rem var(--mono); text-decoration: none;
   translate: 0 140%; transition: translate .25s cubic-bezier(.2,.8,.2,1);
@@ -484,6 +493,7 @@ a:hover > .hk-ikona { background: var(--zakreslacz); color: #17192b; }
 .kc-strzalka { font: 700 1.3rem var(--mono); color: var(--kolor, var(--dlugopis)); }
 .spis-tresci { margin: 18px 0 0; padding: 12px 18px; border: 1px dashed var(--linia); border-radius: var(--r); }
 .spis-tresci summary { font-weight: 650; cursor: pointer; }
+.spis-tresci summary small { font: .85rem var(--mono); color: var(--olowek); }
 .spis-tresci ol { margin: 10px 0 2px; padding-left: 1.4em; display: grid; gap: 5px; font-size: .95rem; }
 @media (min-width: 1100px) { .spis-tresci { display: none; } }
 .tresc blockquote > p:first-child > strong:first-child { display: block; font: 700 .78rem var(--mono); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }

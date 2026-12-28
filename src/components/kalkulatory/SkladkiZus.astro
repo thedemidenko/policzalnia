@@ -85,6 +85,7 @@ const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lip
     <tfoot id="z-mies-suma"></tfoot>
   </table></div>
 </details>
+<script is:inline>/* na telefonie tabela miesięcy zwinięta od razu, bez skoku strony */ if (matchMedia('(max-width: 699px)').matches) document.getElementById('z-rok-det').open = false;</script>
 <script>
   import { obliczZus, type Etap, type FormaZdr, type Sytuacja } from '../../lib/skladki-zus';
   import { parametry } from '../../lib/maly-zus';

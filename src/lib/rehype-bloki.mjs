@@ -81,22 +81,24 @@ function liczby({ wiersze }) {
   return `<div class="liczby-kafle" data-anim>${kafle}</div>`;
 }
 
-function widzet({ meta }) {
+// Pierwszy widżet na stronie dostaje id="narzedzie" – prowadzi do niego skrót na górze poradnika.
+function widzet({ meta }, pierwszy) {
   const attrs = Object.entries(meta).map(([k, v]) => `data-${esc(k)}="${esc(v)}"`).join(' ');
-  return `<div class="widzet" data-widzet="${esc(meta.nazwa ?? '')}" ${attrs}><noscript>Ten element działa z włączonym JavaScriptem.</noscript></div>`;
+  return `<div class="widzet"${pierwszy ? ' id="narzedzie"' : ''} data-widzet="${esc(meta.nazwa ?? '')}" ${attrs}><noscript>Ten element działa z włączonym JavaScriptem.</noscript></div>`;
 }
 
 const BLOKI = { wykres: (d) => (d.meta.typ === 'linia' ? linia(d) : slupki(d)), liczby, widzet };
 
 export default function rehypeBloki() {
   return (tree) => {
+    let widzety = 0;
     const zamien = (parent) => {
       (parent.children ?? []).forEach((n, i) => {
         if (n.type === 'element' && n.tagName === 'pre' && n.children?.[0]?.tagName === 'code') {
           const cls = n.children[0].properties?.className ?? [];
           const jez = cls.map(String).find((c) => c.startsWith('language-'))?.slice(9) ?? n.properties?.dataLanguage;
           if (jez && BLOKI[jez]) {
-            parent.children[i] = { type: 'raw', value: BLOKI[jez](parsuj(tekst(n.children[0]))) };
+            parent.children[i] = { type: 'raw', value: BLOKI[jez](parsuj(tekst(n.children[0])), jez === 'widzet' && widzety++ === 0) };
             return;
           }
         }

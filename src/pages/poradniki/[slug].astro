@@ -12,6 +12,7 @@ import KartaPoradnika from '../../components/KartaPoradnika.astro';
 import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
 import { DZIALY, czasCzytania } from '../../lib/poradniki';
 import { tematPoradnika, urlTematu } from '../../data/tematy';
+import { pierwszyWidzet } from '../../lib/widzety-tytuly';
 
 export async function getStaticPaths() {
   const items = await getCollection('poradniki', (p) => !p.data.draft);
@@ -28,6 +29,7 @@ const wszystkieKalk = await getCollection('kalkulatory', (e) => !e.data.draft);
 const kalk = d.kalkulatory.map((s) => wszystkieKalk.find((e) => e.data.slug === s)).filter((e) => !!e);
 const glowny = kalk[0];
 const href = (e: (typeof kalk)[number]) => `/${e.data.sekcja}/${e.data.slug}/`;
+const wlasne = pierwszyWidzet(entry.body); // narzędzie w treści – skrót na górze prowadzi do niego, a nie na inną stronę
 const minuty = czasCzytania(entry.body);
 const zmiana = d.updated ?? d.date;
 const dataPl = (x: Date) => x.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -59,7 +61,7 @@ const schema = graf(
   <div class="postep" aria-hidden="true" data-sekcja={d.sekcja}><span></span></div>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}>
-    {temat ? <a class="pm-dzial" href={urlTematu(temat)}>{temat.nazwa}</a> : <a class="pm-dzial" href={`/${d.sekcja}/`}>{DZIALY[d.sekcja]}</a>}
+    {temat ? <a class="pm-dzial pm-okruszek" href={urlTematu(temat)}>{temat.nazwa}</a> : <a class="pm-dzial" href={`/${d.sekcja}/`}>{DZIALY[d.sekcja]}</a>}
     <span>Poradnik · {minuty} min czytania · aktualizacja <time datetime={zmiana.toISOString().slice(0, 10)}>{dataPl(zmiana)}</time></span>
   </div>
   <h1>{d.title}</h1>
@@ -79,7 +81,13 @@ const schema = graf(
     </aside>
   )}
 
-  {glowny && (
+  {wlasne ? (
+    <a class="kalk-cta" href="#narzedzie" data-sekcja={d.sekcja}>
+      <span class="kc-ikona" aria-hidden="true">=</span>
+      <span class="kc-tekst"><small>Sprawdź w tym poradniku</small><b>{wlasne.tytul}</b></span>
+      <span class="kc-strzalka" aria-hidden="true">↓</span>
+    </a>
+  ) : glowny && (
     <a class="kalk-cta" href={href(glowny)} data-sekcja={glowny.data.sekcja}>
       <span class="kc-ikona" aria-hidden="true">=</span>
       <span class="kc-tekst"><small>Policz na swoich liczbach</small><b>{glowny.data.nazwa_krotka ?? glowny.data.title}</b></span>
@@ -88,8 +96,8 @@ const schema = graf(
   )}
 
   {spis.length > 2 && (
-    <details class="spis-tresci" open>
-      <summary>Spis treści</summary>
+    <details class="spis-tresci">
+      <summary>Spis treści <small>({spis.length})</small></summary>
       <ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
     </details>
   )}
