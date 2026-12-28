@@ -698,6 +698,26 @@ a:hover > .hk-ikona { background: var(--zakreslacz); color: #17192b; }
 .tematy-nav.na-gorze { margin-top: 24px; }
 .temat .karty-poradnikow { margin-top: 30px; }
 /* Poradniki pogrupowane według tematów (/poradniki/) */
+/* wyszukiwarka na liście poradników */
+.por-szukaj { margin-top: 24px; max-width: 640px; }
+.por-szukaj label { position: relative; display: block; }
+.por-szukaj svg { position: absolute; left: 17px; top: 50%; translate: 0 -50%; color: var(--olowek); pointer-events: none; }
+.por-szukaj input { width: 100%; height: 56px; padding: 0 16px 0 48px; font: 550 1.08rem var(--font); color: var(--tusz); border: 1.5px solid var(--tusz); border-radius: 14px; background: var(--kartka); box-shadow: 4px 4px 0 var(--tusz); text-overflow: ellipsis; }
+.por-szukaj input:focus { outline: none; border-color: var(--dlugopis); box-shadow: 4px 4px 0 var(--dlugopis); }
+.por-ile { margin: 12px 0 0; font: 500 .85rem var(--mono); color: var(--olowek); }
+.por-ile:empty { display: none; }
+.por-szukaj ~ #por-lista .tematy-nav { margin-top: 34px; }
+.por-wyniki { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.por-wyniki[hidden], .por-brak[hidden], .por-wiecej[hidden], .por-serwis[hidden] { display: none; }
+.por-wyniki a { display: grid; gap: 4px; align-content: start; height: 100%; padding: 13px 16px; border: 1.5px solid var(--tusz); border-left: 6px solid var(--kolor); border-radius: var(--r); background: var(--kartka); color: var(--tusz); text-decoration: none; transition: translate .15s, box-shadow .15s; }
+.por-wyniki a:hover { translate: -2px -2px; box-shadow: 4px 4px 0 var(--kolor); color: var(--tusz); }
+.por-wyniki b { font-size: 1.02rem; line-height: 1.3; }
+.por-wyniki small { font-size: .87rem; line-height: 1.45; color: var(--olowek); }
+.por-wyniki .pw-temat { font: 600 .75rem var(--mono); color: var(--kolor); }
+.por-brak { margin: 18px 0 0; padding: 18px; border: 1.5px dashed var(--tusz); border-radius: var(--r); max-width: 640px; }
+.por-wiecej { margin-top: 16px; }
+.por-serwis { margin: 20px 0 0; }
+.por-serwis button { border: 0; background: none; padding: 8px 0; font: inherit; color: var(--dlugopis); text-decoration: underline; cursor: pointer; }
 .por-temat { margin-top: 52px; scroll-margin-top: 80px; }
 .por-temat-lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .por-temat-lista a { display: block; padding: 9px 0; border-bottom: 1px solid var(--linia); color: var(--tusz); text-decoration: none; font-weight: 550; font-size: .94rem; line-height: 1.4; }
