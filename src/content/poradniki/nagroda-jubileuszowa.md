@@ -79,7 +79,7 @@ nazwa: nagroda-jubileuszowa
 
 **Z mocy ustawy** nagroda należy się:
 
-- **pracownikom samorządowym** – w urzędach gmin, starostwach, urzędach marszałkowskich i jednostkach samorządowych,
+- **pracownikom samorządowym** – w urzędach gmin, starostwach, urzędach marszałkowskich i jednostkach samorządowych ([stawki i zmiany w 2027 r.](/poradniki/podwyzki-w-budzetowce/)),
 - **urzędnikom państwowym**,
 - **członkom korpusu służby cywilnej** – m.in. w ministerstwach i urzędach wojewódzkich,
 - **nauczycielom** – według Karty Nauczyciela (zobacz [wynagrodzenie nauczycieli w 2027 r.](/poradniki/wynagrodzenie-nauczycieli/)).

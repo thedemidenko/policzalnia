@@ -54,7 +54,7 @@ draft: false
 
 Dodatkowe wynagrodzenie roczne, potocznie trzynastka, przysługuje **pracownikom jednostek sfery budżetowej** (art. 1 ustawy o dodatkowym wynagrodzeniu rocznym), czyli zatrudnionym w:
 
-- **państwowych jednostkach budżetowych** – np. ministerstwach i urzędach wojewódzkich,
+- **państwowych jednostkach budżetowych** – np. ministerstwach i urzędach wojewódzkich ([podwyżki w budżetówce w 2027 r.](/poradniki/podwyzki-w-budzetowce/)),
 - **urzędach organów władzy, kontroli i ochrony prawa** – sądach, NIK, kancelariach Sejmu, Senatu i Prezydenta, biurze Rzecznika Praw Obywatelskich,
 - **samorządowych jednostkach budżetowych i zakładach budżetowych** – szkołach i przedszkolach, urzędach gmin, powiatów i województw, ośrodkach pomocy społecznej,
 - **biurach poselskich i senatorskich** oraz klubach parlamentarnych.

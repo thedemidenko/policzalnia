@@ -2928,6 +2928,29 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // podwyżki w budżetówce 2027 – +3% brutto i na rękę, wyrównanie, zastrzeżenia dla samorządów
+  'podwyzka-budzetowka': async () => {
+    const { podwyzka } = await import('./budzetowka');
+    return (el) => {
+      el.innerHTML = `<h3>Ile dostaniesz po podwyżce?</h3>
+        <label>Gdzie pracujesz?<select data-i="g"><option value="cywilna">służba cywilna (urząd państwowy)</option><option value="inna">inna państwowa jednostka, sąd, prokuratura</option><option value="samorzad">samorząd: urząd gminy, szkoła, pomoc społeczna</option><option value="mundur">policja, wojsko, straż, służba więzienna</option></select></label>
+        <label>Pensja brutto na pełnym etacie, bez dodatku stażowego (zł)<input type="number" inputmode="decimal" min="0" step="100" value="6000" data-i="b"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const b = +q('b').value, grupa = q('g').value as 'cywilna' | 'inna' | 'samorzad' | 'mundur';
+        if (!(b >= 1000 && b <= 100000)) { o('werdykt').textContent = 'Wpisz pensję brutto'; o('opis').textContent = 'Podaj kwotę miesięczną od 1000 zł do 100 000 zł.'; return; }
+        const x = podwyzka(b, grupa);
+        o('werdykt').textContent = `${grupa === 'samorzad' ? 'Przy podwyżce o 3%: ' : ''}+${zl(x.nettoPo - x.nettoTeraz)} na rękę miesięcznie`;
+        const uwaga = { cywilna: '', inna: ' To średnia: o podziale pieniędzy zwykle decyduje pracodawca.', samorzad: ' W samorządzie 3% nie jest gwarantowane, decyduje pracodawca.', mundur: ' Dokładną stawkę poda rozporządzenie.' }[grupa];
+        o('opis').textContent = `Brutto: z ${zl(x.teraz)} do ${zl(x.po)}. Wyrównanie za 3 miesiące: ok. ${zl(x.wyrownanie)} brutto.${uwaga}${x.ponizejMinimalnej ? ' Na pełnym etacie od stycznia należy Ci się co najmniej 4950 zł brutto, bez czekania na podwyżki.' : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // wynagrodzenie nauczycieli – pensja teraz (stawki 2026) i prognoza po podwyżce 2027
   'pensja-nauczyciela': async () => {
     const { pensja } = await import('./nauczyciel');
