@@ -33,7 +33,7 @@ const schema = graf(
     '@type': 'Dataset', name: `Wzrost pensji w powiatach – ranking ${ROK}`, description: opis, url: abs(url), inLanguage: 'pl-PL', dateModified: M.updated, isAccessibleForFree: true,
     temporalCoverage: `${ROK - 2}-01/${ROK}-06`, spatialCoverage: 'Polska', keywords: ['mediana zarobków', 'wzrost wynagrodzeń', 'powiaty', 'podwyżki'],
     variableMeasured: ['mediana wynagrodzenia brutto', 'wzrost mediany rok do roku', 'wzrost ponad inflację'],
-    creator: { '@type': 'Organization', name: 'Policzalnia', url: abs('/') }, isBasedOn: M.zrodla.map((z) => z.url), image: abs(M.png),
+    creator: { '@type': 'Organization', '@id': abs('/#organizacja'), name: 'Policzalnia', url: abs('/') }, isBasedOn: M.zrodla.map((z) => z.url), image: abs(M.png),
     distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs(M.csv) }],
   },
   faqPage(faq),

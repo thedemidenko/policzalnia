@@ -3,7 +3,7 @@ slug: ulga-mieszkaniowa
 title: Ulga mieszkaniowa 2027 - na co wydać pieniądze ze sprzedaży mieszkania, żeby nie zapłacić podatku?
 meta_title: "Ulga mieszkaniowa 2027 - co można odliczyć w PIT? | Policzalnia"
 meta_description: "Ulga mieszkaniowa: zakup, kredyt, remont, kuchnia i AGD tak, sofa i telewizor nie. Lista wydatków, termin 3 lat, dokumenty, PIT-39 i kalkulator."
-lead: Kuchnia na wymiar i pralka dają ulgę, sofa i telewizor już nie. Zadatek wydany przed sprzedażą może się liczyć, a kredyt wzięty dzień po niej - nie. Pokazujemy, na co wydać pieniądze ze sprzedaży mieszkania, do kiedy i jak to udowodnić, a kalkulator policzy, ile jeszcze musisz wydać, żeby podatek spadł do zera.
+lead: "Podatku od sprzedaży mieszkania nie zapłacisz, jeśli całą cenę sprzedaży wydasz na własne cele mieszkaniowe. Masz na to czas do 31 grudnia trzeciego roku po roku sprzedaży. Kuchnia na wymiar i pralka dają ulgę, sofa i telewizor już nie. Kalkulator policzy, ile jeszcze musisz wydać, żeby podatek spadł do zera."
 sekcja: firma
 w_skrocie:
   - "Podatku nie ma, gdy na własne cele mieszkaniowe wydasz <b>całą cenę sprzedaży, a nie sam zysk</b>. Kto wyda część, dostanie zwolnienie w tej samej części."

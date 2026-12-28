@@ -3,7 +3,7 @@ slug: jak-odzyskac-dlug
 title: Jak odzyskać dług - od wezwania do zapłaty przez e-sąd do komornika
 meta_title: "Jak odzyskać dług od osoby prywatnej? | Policzalnia"
 meta_description: "Jak odzyskać pożyczone pieniądze - dowody bez umowy, wezwanie do zapłaty, uznanie długu, e-sąd, koszty sądu i komornika, odsetki i przedawnienie w 2027."
-lead: Termin zwrotu pożyczki minął, a pieniędzy nie ma? Większość długów da się odzyskać bez adwokata – pod warunkiem że masz dowody, nie przegapisz przedawnienia i wybierzesz właściwy sąd. Opisujemy drogę krok po kroku – od wezwania do zapłaty, przez nakaz zapłaty w e-sądzie, po komornika. Liczymy, ile kosztuje każdy etap i kto za niego płaci, oraz wyjaśniamy, co zmienia brak pisemnej umowy.
+lead: "Zacznij od wezwania do zapłaty, potem złóż pozew w e-sądzie, a z prawomocnym nakazem idź do komornika. Pozew w e-sądzie o 5000 zł kosztuje 100 zł, a koszty co do zasady zwraca dłużnik. Dług prywatny przedawnia się po 6 latach. Opisujemy każdy etap, jego koszt i to, co zmienia brak pisemnej umowy."
 sekcja: oszczedzanie
 w_skrocie:
   - "Bez terminu w umowie pożyczkę trzeba oddać w <b>6 tygodni od wypowiedzenia</b> (art. 723 KC)."

@@ -33,7 +33,7 @@ const schema = graf(
   breadcrumbs(sciezka),
   {
     '@type': 'Dataset', name: d.title.replace(/\?$/, ''), description: opis, url: abs(url), inLanguage: 'pl-PL', dateModified: zmiana, isAccessibleForFree: true,
-    creator: autor ? { '@type': 'Organization', name: 'Policzalnia', url: abs('/') } : undefined,
+    creator: autor ? { '@type': 'Organization', '@id': abs('/#organizacja'), name: 'Policzalnia', url: abs('/') } : undefined,
     isBasedOn: d.zrodla.map((z) => z.url),
     distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs(`/wskazniki/${d.slug}.csv`) }],
   },

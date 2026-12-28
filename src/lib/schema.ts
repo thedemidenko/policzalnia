@@ -23,7 +23,7 @@ export const osoba = (a: { imie: string; rola: string; url?: string; linkedin?: 
   ...(obraz ? { image: abs(obraz) } : {}),
   ...(a.linkedin ? { sameAs: [a.linkedin] } : {}),
   ...(a.tematy?.length ? { knowsAbout: a.tematy } : {}),
-  worksFor: { '@type': 'Organization', name: 'Policzalnia', url: abs('/') },
+  worksFor: { '@type': 'Organization', '@id': abs('/#organizacja'), name: 'Policzalnia', url: abs('/') },
 });
 
 /** Strona sprawdzona merytorycznie: WebPage z reviewedBy i lastReviewed. */

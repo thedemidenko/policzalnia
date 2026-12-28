@@ -51,7 +51,7 @@ const schema = graf(
     datePublished: d.date.toISOString().slice(0, 10), dateModified: zmiana.toISOString().slice(0, 10),
     // „Redakcja” to zespół, nie osoba – oznaczamy ją jako Organization
     author: autor ? { '@type': autor.id === 'redakcja' ? 'Organization' : 'Person', name: autor.data.imie, ...(autor.data.url ? { url: abs(autor.data.url) } : {}) } : undefined,
-    publisher: { '@type': 'Organization', name: 'Policzalnia', url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/logo-512.png'), width: 512, height: 512 } },
+    publisher: { '@type': 'Organization', '@id': abs('/#organizacja'), name: 'Policzalnia', url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/logo-512.png'), width: 512, height: 512 } },
     mainEntityOfPage: abs(url),
   },
   faqPage(d.faq),
