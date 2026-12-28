@@ -32,7 +32,7 @@ Jesteśmy otwarci na współpracę – i to nie jest formułka. Policzalnia pows
 
 - **Ponad 80 kalkulatorów i ponad 100 poradników** w czterech działach: [Praca i płace](/praca/), [Firma i podatki](/firma/), [Kredyty i leasing](/kredyty/) oraz [Oszczędzanie i inwestycje](/oszczedzanie/), a do tego [wzory pism](/wzory/), [terminarz](/terminarz/) i [wskaźniki](/wskazniki/).
 - **Liczby oparte na przepisach.** Każde wyliczenie ma podstawę prawną i źródła, a kalkulatory mają testy automatyczne. Jak pracujemy, opisujemy w [metodologii](/metodologia/).
-- **Kontrolę eksperta.** Treści merytorycznie sprawdza [Anastasiia Moskaliuk](/autorzy/anastasiia-moskaliuk/) – ekspertka z 10-letnim doświadczeniem w finansach.
+- **Wiedzę z praktyki.** Współpracuje z nami [Anastasiia Moskaliuk](/autorzy/anastasiia-moskaliuk/) – ekspertka z 10-letnim doświadczeniem w finansach.
 - **Prosty język.** Piszemy tak, żeby zrozumiał to ktoś, kto pierwszy raz widzi PIT-37 albo umowę kredytu – bez prawniczego żargonu i bez lania wody.
 - **Szybkość.** Nowe przepisy i stawki wprowadzamy na bieżąco, więc wspólny materiał nie zestarzeje się po miesiącu.
 

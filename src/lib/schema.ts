@@ -26,11 +26,12 @@ export const osoba = (a: { imie: string; rola: string; url?: string; linkedin?: 
   worksFor: { '@type': 'Organization', '@id': abs('/#organizacja'), name: 'Policzalnia', url: abs('/') },
 });
 
-/** Strona sprawdzona merytorycznie: WebPage z reviewedBy i lastReviewed. */
-export const sprawdzonaStrona = (url: string, recenzent: object, data: Date) => ({
+/** WebPage z datą aktualizacji; reviewedBy i lastReviewed tylko przy tekstach z polem `sprawdzono`. */
+export const strona = (url: string, aktualizacja: Date, kontrola?: { recenzent: object; data: Date }) => ({
   '@type': 'WebPage',
   '@id': abs(url),
   url: abs(url),
-  reviewedBy: recenzent,
-  lastReviewed: data.toISOString().slice(0, 10),
+  dateModified: aktualizacja.toISOString().slice(0, 10),
+  publisher: { '@id': abs('/#organizacja') },
+  ...(kontrola ? { reviewedBy: kontrola.recenzent, lastReviewed: kontrola.data.toISOString().slice(0, 10) } : {}),
 });

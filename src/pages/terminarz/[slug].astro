@@ -28,7 +28,7 @@ const zmiana = d.updated.toISOString().slice(0, 10);
 const wyplaty = d.slug === 'wyplaty-swiadczen';
 const plik = `/terminarz/${d.slug}.ics`;
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} sprawdzone={d.updated} sidebar obraz={`/media/og/ter-${d.slug}.png`}>
+<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} aktualizacja={d.updated} sprawdzono={d.sprawdzono} sidebar obraz={`/media/og/ter-${d.slug}.png`}>
   <Okruszki sciezka={sciezka} />
   <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/terminarz/">Terminarz</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
   <h1>{d.title}</h1>
@@ -46,7 +46,7 @@ const plik = `/terminarz/${d.slug}.ics`;
   {kalk.length > 0 && <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>}
   {por.length > 0 && <section class="powiazane"><h2>Przeczytaj też</h2><ul class="fiszki">{por.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} sekcja="poradniki" strzalka="Czytaj →" />)}</ul></section>}
   <section class="powiazane"><h2>Inne terminy</h2><ul class="fiszki"><Fiszka href="/terminarz/" tytul="Cały terminarz 2027" opis="Z filtrami i własnym plikiem do kalendarza." sekcja="firma" strzalka="Zobacz →" />{inne.map((i) => <Fiszka href={`/terminarz/${i.data.slug}/`} tytul={i.data.nazwa_krotka} opis={i.data.opis} sekcja={i.data.sekcja} strzalka="Zobacz →" />)}</ul></section>
-  <Autor autor={d.autor} updated={d.updated} zrodla={d.zrodla} />
+  <Autor autor={d.autor} updated={d.updated} sprawdzono={d.sprawdzono} zrodla={d.zrodla} />
   <Fragment slot="sidebar">
     {kalk[0] && <div class="sidebar-kalk" data-sekcja={kalk[0].data.sekcja}><small>Policz na swoich liczbach</small><b>{kalk[0].data.nazwa_krotka ?? kalk[0].data.title}</b><a class="przycisk glowny" href={`/${kalk[0].data.sekcja}/${kalk[0].data.slug}/`}>Policz →</a></div>}
     <nav class="sidebar-spis" aria-label="Spis treści"><small>Na tej stronie</small><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>

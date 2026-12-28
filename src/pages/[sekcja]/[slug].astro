@@ -65,7 +65,7 @@ const schema = graf(
   faqPage(d.faq),
 );
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={schema} sprawdzone={d.updated} sidebar obraz={`/media/og/${d.slug}.png`}>
+<Base title={d.meta_title} description={d.meta_description} schema={schema} aktualizacja={d.updated} sprawdzono={d.sprawdzono} sidebar obraz={`/media/og/${d.slug}.png`}>
   <Okruszki sciezka={sciezka} />
   <header class="kalk-glowa" data-sekcja={d.sekcja}>
     <a class="kg-dzial" href={`/${d.sekcja}/`}>{dzial?.data.title}</a>
@@ -86,7 +86,7 @@ const schema = graf(
   <Faq faq={d.faq} />
   <CoDalej tytul="Podobne kalkulatory" karty={powiazane.slice(1).map(kartaKalk)} />
   <CoDalej tytul="Przeczytaj też" karty={poradniki.slice(2).map(kartaPor)} />
-  <Autor autor={d.autor} updated={d.updated} zrodla={d.zrodla} />
+  <Autor autor={d.autor} updated={d.updated} sprawdzono={d.sprawdzono} zrodla={d.zrodla} />
 
   <Fragment slot="sidebar">
     {poradniki[0] && (

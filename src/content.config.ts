@@ -4,6 +4,8 @@ import { KALKULATORY } from './lib/rejestr';
 
 export const SEKCJE = ['praca', 'firma', 'kredyty', 'oszczedzanie'] as const;
 
+/** Data, w której ekspertka naprawdę sprawdziła tekst. Puste = strona nie ma podpisu „Sprawdziła merytorycznie” (null i '' z panelu CMS też znaczą „puste”). */
+const sprawdzono = z.preprocess((v) => v || undefined, z.coerce.date().optional());
 const zrodla = z.array(z.object({ nazwa: z.string(), url: z.string().url() })).default([]);
 const faq = z.array(z.object({ pytanie: z.string(), odpowiedz: z.string() })).default([]);
 
@@ -24,6 +26,7 @@ const kalkulatory = defineCollection({
     zrodla,
     autor: reference('autorzy'),
     updated: z.coerce.date(),
+    sprawdzono,
     draft: z.boolean().default(true),
   }),
 });
@@ -64,6 +67,7 @@ const poradniki = defineCollection({
     autor: reference('autorzy'),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    sprawdzono,
     draft: z.boolean().default(true),
   }),
 });
@@ -87,6 +91,7 @@ const wzory = defineCollection({
     zrodla,
     autor: reference('autorzy'),
     updated: z.coerce.date(),
+    sprawdzono,
     draft: z.boolean().default(true),
   }),
 });
@@ -111,6 +116,7 @@ const terminarz = defineCollection({
     zrodla,
     autor: reference('autorzy'),
     updated: z.coerce.date(),
+    sprawdzono,
     draft: z.boolean().default(true),
   }),
 });
@@ -137,6 +143,7 @@ const wskazniki = defineCollection({
     zrodla,
     autor: reference('autorzy'),
     updated: z.coerce.date(),
+    sprawdzono,
     draft: z.boolean().default(true),
   }),
 });
