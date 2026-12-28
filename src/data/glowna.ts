@@ -189,6 +189,7 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'Podatek Belki', h: '/oszczedzanie/podatek-belki/' },
   ] },
   8: { tytul: 'Sierpień – przed nowym rokiem szkolnym', linki: [
+    { t: 'Dobry start (300 plus)', h: '/poradniki/dobry-start-300-plus/', typ: 'poradnik' },
     { t: 'Zasiłek rodzinny', h: '/poradniki/zasilek-rodzinny/', typ: 'poradnik' },
     { t: '800 plus', h: '/poradniki/800-plus/', typ: 'poradnik' },
     { t: 'Kredyt gotówkowy', h: '/kredyty/kredyt-gotowkowy/' },

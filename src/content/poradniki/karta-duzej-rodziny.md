@@ -233,6 +233,7 @@ Stały Komitet Rady Ministrów przyjął projekt 17 grudnia 2026 r. Musi go jesz
 ## Jakie inne pieniądze przysługują dużej rodzinie?
 
 - **[800 plus](/poradniki/800-plus/)** na każde dziecko do 18 lat, bez limitu dochodu.
+- **[300 plus na wyprawkę](/poradniki/dobry-start-300-plus/)** – raz w roku na każde dziecko w szkole.
 - **[Ulga na dzieci](/poradniki/ulga-na-dzieci/)** w PIT, wyższa na trzecie i każde kolejne dziecko.
 - **[Ulga dla rodzin 4+](/poradniki/ulga-dla-rodzin-4plus/)**: przy czworgu dzieciach nie płacisz podatku od zarobków do 85 528 zł rocznie na rodzica.
 - **[Zasiłek rodzinny](/poradniki/zasilek-rodzinny/)** z dodatkiem dla rodzin wielodzietnych, zależny od dochodu.

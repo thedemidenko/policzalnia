@@ -2928,6 +2928,40 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // dobry start (300 plus) – czy przysługuje, ile i do kiedy wypłata
+  'dobry-start': async () => {
+    const { dobryStart } = await import('./dobry-start');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10), r = +dzis.slice(0, 4), md = dzis.slice(5);
+      const start = md < '07-01' ? `${r}-07-01` : md > '11-30' ? `${r + 1}-07-01` : dzis;
+      const rok = +start.slice(0, 4);
+      el.innerHTML = `<h3>Czy dostaniesz 300 plus na dziecko?</h3>
+        <label>Rok urodzenia dziecka<select data-i="u">${Array.from({ length: 21 }, (_, k) => rok - 5 - k).map((y) => `<option${y === rok - 10 ? ' selected' : ''}>${y}</option>`).join('')}</select></label>
+        <label>Od września uczy się w<select data-i="p"><option value="szkola">szkole podstawowej, liceum, technikum, branżowej</option><option value="policealna">szkole policealnej lub dla dorosłych</option><option value="zerowka">przedszkolu lub zerówce</option><option value="studia">szkole wyższej (studia)</option></select></label>
+        <label>Wniosek złożę<input type="date" value="${start}" data-i="w"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="o"> Orzeczenie: umiarkowany lub znaczny stopień albo kształcenie specjalne</label>
+        <label class="przelacznik"><input type="checkbox" data-i="n"> Opieka naprzemienna orzeczona przez sąd</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const wniosek = i('w').value || start, w = +wniosek.slice(0, 4), placowka = i('p').value as 'szkola';
+        const x = dobryStart({ rokUrodzenia: +i('u').value, placowka, orzeczenie: i('o').checked, naprzemienna: i('n').checked, wniosek });
+        o('werdykt').textContent = { ok: `${x.kwota} zł najpóźniej ${data(x.wyplata ?? wniosek)}`, placowka: '300 plus nie przysługuje', wiek: 'Nie przysługuje – przekroczony wiek', 'za-wczesnie': 'Za wcześnie na wniosek', 'po-terminie': 'Po terminie' }[x.powod];
+        o('opis').textContent = {
+          ok: `Wniosek na rok szkolny ${w}/${w + 1}. ${i('n').checked ? 'Drugie 150 zł dostanie drugi rodzic – musi złożyć własny wniosek.' : 'Kwota nie zależy od dochodu i jest bez podatku.'}`,
+          placowka: placowka === ('zerowka' as string) ? 'Zerówka nie jest nauką w szkole, nawet gdy działa w budynku szkoły. Przy zasiłku rodzinnym możesz dostać 100 zł dodatku na rozpoczęcie zerówki.' : 'Program obejmuje szkoły, także policealne, ale nie studia.',
+          wiek: `W ${w} r. najstarszy uprawniony rocznik to ${x.rocznik}${i('o').checked ? '' : `, a z orzeczeniem – ${w - 24}`}.`,
+          'za-wczesnie': `ZUS przyjmuje wnioski od 1 lipca do 30 listopada ${w} r.`,
+          'po-terminie': `Nabór kończy się 30 listopada. Późniejszy wniosek ZUS zostawia bez rozpatrzenia. Wyjątek: w czasie naboru trwało postępowanie o orzeczenie o niepełnosprawności. Kolejny nabór rusza 1 lipca ${w + 1} r.`,
+        }[x.powod];
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // 800 plus: termin wniosku na okres czerwiec 2027 – maj 2028, termin wypłaty, utracone miesiące
   '800-plus': async () => {
     const { plan800 } = await import('./800-plus');

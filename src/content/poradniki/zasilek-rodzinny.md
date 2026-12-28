@@ -130,6 +130,7 @@ Prawo do zasiłku ustala się **od miesiąca złożenia wniosku** do końca okre
 ## Jakie inne świadczenia przysługują na dzieci?
 
 - **800 plus** – 800 zł miesięcznie na każde dziecko, bez kryterium dochodowego; nie wlicza się go do dochodu przy zasiłku rodzinnym – więcej w poradniku [800 plus](/poradniki/800-plus/).
+- **Dobry start (300 plus)** – 300 zł raz w roku na ucznia, wypłacane przez ZUS niezależnie od 100 zł dodatku z gminy. Terminy i limity wieku są w poradniku [300 plus](/poradniki/dobry-start-300-plus/).
 - **Karta Dużej Rodziny** – zniżki na pociągi, paszport i zakupy dla rodzin z co najmniej trojgiem dzieci, też bez kryterium dochodowego. Kto ją dostanie, wyjaśnia poradnik [Karta Dużej Rodziny](/poradniki/karta-duzej-rodziny/).
 - **Świadczenie pielęgnacyjne** – 3488 zł miesięcznie w 2027 r. dla rodzica dziecka z orzeczeniem, bez kryterium dochodowego – zob. [świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/).
 - **Ulga na dzieci w PIT** – do 1112,04 zł rocznie na pierwsze i drugie dziecko; rodzinom z niskim podatkiem urząd zwraca niewykorzystaną część – policzysz to w [kalkulatorze zwrotu podatku](/praca/kalkulator-zwrotu-podatku/).

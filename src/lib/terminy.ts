@@ -69,7 +69,7 @@ export function terminy(rok = ROK): Termin[] {
   dodaj('zdrw', '05-30', 'Wniosek o zwrot nadpłaty zdrowotnej', 'Miesiąc od terminu zeznania. Spóźniony wniosek zostaje bez rozpoznania, a nadpłata trafia na konto płatnika.', ['jdg'], 'art. 81 ust. 2n–2qa ustawy o świadczeniach opieki zdrowotnej', { href: '/firma/skladka-zdrowotna/' });
   dodaj('zfss1', '05-31', 'ZFŚS – co najmniej 75% odpisu', 'Przelew na rachunek funduszu socjalnego.', ['pracodawca'], 'art. 6 ust. 2 ustawy o ZFŚS', { href: '/poradniki/swiadczenie-urlopowe/', sztywno: true });
   dodaj('zatw', '06-30', 'Zatwierdzenie sprawozdania finansowego', 'Najpóźniej pół roku po dniu bilansowym.', ['spolka'], 'art. 53 ust. 1 ustawy o rachunkowości');
-  dodaj('wakstart', '07-01', 'Start wniosków: Dobry Start, świadczenia rodzinne i alimentacyjne online', 'Dobry Start – do 30 listopada. Wnioski papierowe o świadczenia rodzinne – od 1 sierpnia.', ['rodzina'], 'rozporządzenie o Dobrym Starcie, ustawa o świadczeniach rodzinnych', { href: '/poradniki/zasilek-rodzinny/', sztywno: true });
+  dodaj('wakstart', '07-01', 'Start wniosków: Dobry Start, świadczenia rodzinne i alimentacyjne online', 'Dobry Start – do 30 listopada. Wnioski papierowe o świadczenia rodzinne – od 1 sierpnia.', ['rodzina'], 'rozporządzenie o Dobrym Starcie, ustawa o świadczeniach rodzinnych', { href: '/poradniki/dobry-start-300-plus/', sztywno: true });
   dodaj('krs', '07-15', 'Sprawozdanie do KRS', '15 dni od zatwierdzenia – data dla zatwierdzenia 30 czerwca.', ['spolka'], 'art. 69 ust. 1 ustawy o rachunkowości');
   dodaj('jpkkr', '07-31', 'Księgi rachunkowe w JPK', `Za ${r1} r. – podatnicy z miesięcznym JPK_V7M oraz najwięksi i grupy kapitałowe. Rok podatkowy kalendarzowy.`, ['spolka'], 'art. 9 ust. 1c ustawy o CIT, art. 24a ust. 1e ustawy o PIT (Dz.U. 2026 poz. 779)');
   dodaj('transp', '09-15', 'II rata podatku od środków transportowych', 'Rata za drugie półrocze.', ['majatek', 'jdg', 'spolka'], 'art. 11 ust. 1 ustawy o podatkach i opłatach lokalnych');
@@ -77,7 +77,7 @@ export function terminy(rok = ROK): Termin[] {
   dodaj('swr', '08-31', 'Wniosek rodzinny lub alimentacyjny bez przerwy w wypłacie', 'Fundusz alimentacyjny – wypłata do 31 października, zasiłek rodzinny – do 30 listopada.', ['rodzina'], 'ustawa o świadczeniach rodzinnych, ustawa o pomocy osobom uprawnionym do alimentów', { href: '/poradniki/fundusz-alimentacyjny/', sztywno: true });
   dodaj('tpr', '11-30', 'TPR – ceny transferowe', `Informacja za ${r1} r.`, ['spolka', 'jdg'], 'art. 11t ustawy o CIT, art. 23zf ustawy o PIT');
   dodaj('wak', '11-30', 'Wakacje składkowe – ostatni wniosek w roku', 'Złożony w listopadzie zwalnia z ZUS za grudzień.', ['jdg'], 'art. 17a ustawy systemowej', { href: '/poradniki/wakacje-skladkowe/', sztywno: true });
-  dodaj('dobry', '11-30', 'Dobry Start – koniec wniosków', '300 zł na wyprawkę szkolną.', ['rodzina'], 'rozporządzenie o Dobrym Starcie', { sztywno: true });
+  dodaj('dobry', '11-30', 'Dobry Start – koniec wniosków', '300 zł na wyprawkę szkolną.', ['rodzina'], 'rozporządzenie o Dobrym Starcie', { href: '/poradniki/dobry-start-300-plus/', sztywno: true });
   dodaj('ikze', '12-31', 'Wpłaty na IKE i IKZE', 'Liczy się wpływ na konto. Wpłatę na IKZE odliczysz w zeznaniu za ten rok.', ['osoba', 'jdg'], 'ustawa o IKE i IKZE', { href: '/oszczedzanie/ikze/', sztywno: true });
   return w.sort((a, b) => a.data.localeCompare(b.data) || a.tytul.localeCompare(b.tytul, 'pl'));
 }

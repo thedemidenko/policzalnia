@@ -17,6 +17,7 @@ export interface Pozycja {
 
 export const POZYCJE: Pozycja[] = [
   { id: '800-plus', nazwa: '800 plus', rodzaj: 'zwolnione', podstawa: 'art. 21 ust. 1 pkt 8' },
+  { id: 'dobry-start', nazwa: 'Dobry start (300 plus)', rodzaj: 'zwolnione', podstawa: 'art. 187a ust. 3 ustawy o wspieraniu rodziny' },
   { id: 'rodzinne', nazwa: 'Zasiłek rodzinny, becikowe, zasiłek pielęgnacyjny', rodzaj: 'zwolnione', podstawa: 'art. 21 ust. 1 pkt 8', uwaga: 'Dotyczy wszystkich świadczeń rodzinnych z MOPS lub urzędu gminy, także świadczenia pielęgnacyjnego.' },
   { id: 'aktywny-rodzic', nazwa: 'Aktywny rodzic (babciowe, aktywnie w żłobku)', rodzaj: 'zwolnione', podstawa: 'art. 21 ust. 1 pkt 8f' },
   { id: 'fundusz-alimentacyjny', nazwa: 'Fundusz alimentacyjny', rodzaj: 'zwolnione', podstawa: 'art. 21 ust. 1 pkt 8' },
