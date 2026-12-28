@@ -45,7 +45,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/191/ogl
 autor: redakcja
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-28
 draft: false
 ---
 
@@ -93,7 +93,7 @@ Właściciel zarejestrowanego auta musi w **30 dni** zawiadomić starostę o zby
 
 Zgłoszenie jest **bezpłatne**. W zawiadomieniu podaje się dane auta (markę, model, VIN, numer rejestracyjny), dane kupującego i datę sprzedaży. Według warszawskiego urzędu od 2026 r. e-usługa wymaga skrzynki do e-Doręczeń – jeśli jej nie masz, wybierz wizytę albo list.
 
-**Kara za brak zgłoszenia** to 250 zł – nakłada ją starosta decyzją administracyjną, także za jeden dzień spóźnienia. Brak zgłoszenia ma też praktyczne skutki: dopóki urząd nie wie o sprzedaży, mandaty z fotoradarów i wezwania mogą trafiać do Ciebie. Wtedy pomaga egzemplarz umowy z datą i godziną.
+**Kara za brak zgłoszenia** to 250 zł – nakłada ją starosta decyzją administracyjną, także za jeden dzień spóźnienia. Brak zgłoszenia ma też praktyczne skutki: dopóki urząd nie wie o sprzedaży, mandaty z fotoradarów i wezwania mogą trafiać do Ciebie. Wtedy pomaga egzemplarz umowy z datą i godziną. Jak odpowiedzieć na taki list, wyjaśnia poradnik [mandat z fotoradaru i przedawnienie](/poradniki/mandat/).
 
 Do urzędu skarbowego sprzedaży się nie zgłasza. Nie trzeba też auta wyrejestrowywać – to robi się m.in. przy kasacji, kradzieży albo wywozie pojazdu za granicę.
 

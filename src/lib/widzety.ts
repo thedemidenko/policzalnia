@@ -2928,6 +2928,56 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // mandat – do kiedy zapłacić, ile z kosztami egzekucji, kiedy mijają 3 lata
+  'mandat': async () => {
+    const { mandatTerminy } = await import('./mandat');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10);
+      el.innerHTML = `<h3>Do kiedy zapłacić i kiedy mandat się przedawni?</h3>
+        <label>Jak mandat do Ciebie trafił?<select data-i="r"><option value="kredytowany">z podpisem odbioru (kredytowany)</option><option value="zaoczny">bez podpisu, za wycieraczką lub listem (zaoczny)</option></select></label>
+        <label>Dzień odbioru<input type="date" value="${dzis}" data-i="d"></label>
+        <label>Kwota (zł)<input type="number" inputmode="decimal" min="0" step="50" value="500" data-i="k"></label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const d = i('d').value;
+        if (!/^20\d\d-/.test(d)) { o('werdykt').textContent = 'Wybierz dzień odbioru'; o('opis').textContent = ''; return; }
+        const x = mandatTerminy(i('r').value as 'kredytowany', d, Math.max(0, +i('k').value || 0)), po = x.zaplata < dzis;
+        o('werdykt').textContent = x.przedawnienie && x.przedawnienie < dzis ? 'Trzy lata już minęły' : po ? `Termin minął ${data(x.zaplata)}` : `Zapłać do ${data(x.zaplata)}`;
+        o('opis').textContent = x.przedawnienie && x.koszty
+          ? `Trzy lata na ściągnięcie grzywny kończą się ${data(x.przedawnienie)}. Bez wpłaty dług z upomnieniem i kosztami egzekucji może urosnąć do ${zl(x.koszty.razem)}.`
+          : `${po ? 'Niezapłacony' : 'Bez wpłaty'} mandat zaoczny nie staje się prawomocny. Sprawa trafia do sądu, a trzyletni termin liczy się dopiero od prawomocnego wyroku.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
+  // mandat za prędkość – kwota, punkty, zatrzymanie prawa jazdy
+  'mandat-predkosc': async () => {
+    const { mandatPredkosc } = await import('./mandat');
+    return (el) => {
+      el.innerHTML = `<h3>Jaki mandat za taką prędkość?</h3>
+        <label>Limit (km/h)<input type="number" inputmode="numeric" min="5" max="140" step="10" value="50" data-i="l"></label>
+        <label>Twoja prędkość (km/h)<input type="number" inputmode="numeric" min="0" max="300" step="1" value="82" data-i="v"></label>
+        <label>Droga<select data-i="d"><option value="zabudowany">obszar zabudowany</option><option value="jednojezdniowa">poza nim, jedna jezdnia w obie strony</option><option value="inna">autostrada, ekspresowa lub dwujezdniowa</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="r"> Mandat za ponad 30 km/h w ostatnich 2 latach</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const ponad = (+i('v').value || 0) - (+i('l').value || 0), x = mandatPredkosc(ponad, i('r').checked, i('d').value as 'inna');
+        if (!x) { o('werdykt').textContent = 'Bez mandatu za prędkość'; o('opis').textContent = 'Podana prędkość mieści się w limicie.'; return; }
+        o('werdykt').textContent = `${zl(x.kwota)} i ${x.punkty} pkt`;
+        o('opis').textContent = `Przekroczenie o ${ponad} km/h.${x.zatrzymanie ? ' Do tego utrata prawa jazdy na 3 miesiące.' : ''}${i('r').checked ? (x.podwojenie ? ' Kwota jest podwójna z powodu recydywy.' : ' Przy przekroczeniu do 30 km/h recydywa nie podnosi kwoty.') : ''}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // pierwsza praca – pierwsza i pełna wypłata na rękę, termin, urlop do końca roku, płatne L4
   'pierwsza-praca': async () => {
     const { pierwszaPraca } = await import('./pierwsza-praca');
