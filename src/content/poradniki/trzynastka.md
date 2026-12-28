@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/854/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-28
 draft: false
 ---
 
@@ -108,7 +108,7 @@ Dlatego **zwolnienie lekarskie obniża trzynastkę** – za miesiąc na L4 praco
   - urlop **macierzyński, ojcowski, rodzicielski, wychowawczy** lub opiekuńczy,
   - **likwidacja** pracodawcy albo zwolnienie z przyczyn pracodawcy, reorganizacja,
   - przeniesienie służbowe, powołanie lub wybór,
-  - zatrudnienie **nauczyciela** w trakcie roku zgodnie z organizacją pracy szkoły,
+  - zatrudnienie **nauczyciela** w trakcie roku zgodnie z organizacją pracy szkoły ([stawki i podwyżka w 2027 r.](/poradniki/wynagrodzenie-nauczycieli/)),
   - praca sezonowa trwająca co najmniej 3 miesiące,
   - śmierć pracownika.
 

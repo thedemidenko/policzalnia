@@ -40,7 +40,7 @@ export const TEMATY: Temat[] = [
     meta_description: 'Poradniki dla pracowników: umowa zlecenie i o dzieło, czas pracy, urlop na żądanie, L4, wypowiedzenie, zwolnienie z pracy, płaca minimalna.',
     sekcja: 'praca',
     poradniki: [
-      'pierwsza-praca', 'placa-minimalna', 'umowa-zlecenie-prawa', 'umowa-o-dzielo-kiedy-mozna', 'umowa-na-czas-okreslony', 'czas-pracy',
+      'pierwsza-praca', 'placa-minimalna', 'wynagrodzenie-nauczycieli', 'umowa-zlecenie-prawa', 'umowa-o-dzielo-kiedy-mozna', 'umowa-na-czas-okreslony', 'czas-pracy',
       'dni-wolne-2027', 'praca-w-swieta', 'praca-w-niedziele', 'praca-zdalna', 'urlop-na-zadanie', 'urlop-okolicznosciowy', 'urlop-bezplatny', 'urlop-szkoleniowy', 'urlop-czy-ekwiwalent', 'l4-80-czy-100', 'l4-w-ciazy',
       'zasilek-chorobowy-po-ustaniu-zatrudnienia', 'swiadczenie-rehabilitacyjne', 'wypadek-przy-pracy', 'wypowiedzenie-czy-porozumienie', 'zwolnienie-z-pracy', 'swiadectwo-pracy', 'badania-lekarskie-do-pracy', 'utrata-pracy-urzad-pracy', 'dobrowolna-skladka-zdrowotna',
       'delegacja-zagraniczna', 'karta-ekuz', 'premia-swiateczna', 'zaliczka-na-wynagrodzenie', 'swiadczenie-urlopowe', 'wczasy-pod-grusza', 'nagroda-jubileuszowa',

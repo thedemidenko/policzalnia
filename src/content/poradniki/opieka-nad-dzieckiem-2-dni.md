@@ -44,7 +44,7 @@ zrodla:
     url: https://www.prawo-pracy.pl/odmowa_udzielenia_dni_opieki_nad_dzieckiem_we_wskazanym_terminie-p-1594.html
 autor: redakcja
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 draft: false
 ---
 
@@ -168,4 +168,4 @@ Do tego czasu granicą jest 14 lat.
 
 ### Czy zmiana obejmie nauczycieli?
 
-Projekt o nich nie wspomina. Nauczyciele mają 2 dni z **Karty Nauczyciela** (art. 67e), tylko w całych dniach. Bez zmiany tej ustawy zostanie im granica 14 lat.
+Projekt o nich nie wspomina. Nauczyciele mają 2 dni z **Karty Nauczyciela** (art. 67e), tylko w całych dniach. Bez zmiany tej ustawy zostanie im granica 14 lat. O pensjach i dodatkach w szkole piszemy w poradniku [wynagrodzenie nauczycieli](/poradniki/wynagrodzenie-nauczycieli/).

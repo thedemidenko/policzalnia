@@ -2928,6 +2928,32 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // wynagrodzenie nauczycieli – pensja teraz (stawki 2026) i prognoza po podwyżce 2027
+  'pensja-nauczyciela': async () => {
+    const { pensja } = await import('./nauczyciel');
+    return (el) => {
+      el.innerHTML = `<h3>Ile wyniesie Twoja pensja po podwyżce?</h3>
+        <label>Stopień awansu<select data-i="s"><option value="poczatkujacy">początkujący</option><option value="mianowany" selected>mianowany</option><option value="dyplomowany">dyplomowany</option></select></label>
+        <label>Wykształcenie<select data-i="m"><option value="1">magister z przygotowaniem pedagogicznym</option><option value="">pozostałe</option></select></label>
+        <label>Pełne lata pracy <output data-o="l"></output><input type="range" min="0" max="40" step="1" value="8" data-i="l"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="w"> mam wychowawstwo (300 zł)</label>
+        <label class="przelacznik"><input type="checkbox" data-i="d"> uczę na wsi lub w mieście do 5000 mieszkańców</label>
+        <label class="przelacznik"><input type="checkbox" data-i="u"> mam mniej niż 26 lat</label>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const d = { stopien: q('s').value as 'poczatkujacy' | 'mianowany' | 'dyplomowany', mgr: !!q('m').value, lata: +q('l').value, wychowawca: q('w').checked, wies: q('d').checked, do26: q('u').checked };
+        const a = pensja(2026, d), b = pensja(2027, d);
+        o('l').textContent = String(d.lata);
+        o('werdykt').textContent = `${zl(b.netto)} na rękę (${zl(b.brutto)} brutto)`;
+        o('opis').textContent = `Teraz: ${zl(a.netto)} na rękę (${zl(a.brutto)} brutto). Podwyżka to ok. ${zl(b.netto - a.netto)} na rękę miesięcznie, a wyrównanie za 3 miesiące ok. ${zl(3 * (b.brutto - a.brutto))} brutto. Kwoty na 2027 r. to prognoza: stawki z 2026 r. plus 3%. Pełny etat, bez dodatku motywacyjnego i godzin ponadwymiarowych.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // dobrowolne ubezpieczenie w NFZ – składka, opłata za przerwę, data kolejnego progu
   'skladka-dobrowolna': async () => {
     const { dobrowolne } = await import('./skladka-dobrowolna');
