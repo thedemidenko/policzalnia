@@ -43,7 +43,7 @@ zrodla:
     url: https://www.nfz.gov.pl/dla-pacjenta/nasze-zdrowie-w-ue/zwrot-kosztow-leczenia-w-panstwach-ueefta-/
 autor: redakcja
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 draft: false
 ---
 
@@ -105,7 +105,7 @@ Bezrobotny z urzędu pracy | 2
 
 ### Kiedy karta przestaje działać przed terminem?
 
-Gdy stracisz ubezpieczenie, na przykład po odejściu z pracy, w czasie urlopu bezpłatnego albo zawieszenia firmy. Prawo do leczenia trwa jeszcze **30 dni**, a potem nie wolno używać karty, nawet jeśli data na niej jest późniejsza. NFZ może zażądać zwrotu kosztów. Co zrobić z ubezpieczeniem po utracie pracy, opisuje poradnik [utrata pracy i urząd pracy](/poradniki/utrata-pracy-urzad-pracy/).
+Gdy stracisz ubezpieczenie, na przykład po odejściu z pracy, w czasie urlopu bezpłatnego albo zawieszenia firmy. Prawo do leczenia trwa jeszcze **30 dni**, a potem nie wolno używać karty, nawet jeśli data na niej jest późniejsza. NFZ może zażądać zwrotu kosztów. Co zrobić z ubezpieczeniem po utracie pracy, opisuje poradnik [utrata pracy i urząd pracy](/poradniki/utrata-pracy-urzad-pracy/). Kartę daje też [dobrowolna umowa z NFZ](/poradniki/dobrowolna-skladka-zdrowotna/).
 
 ## Gdzie działa karta EKUZ?
 

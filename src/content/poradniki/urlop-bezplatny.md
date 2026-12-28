@@ -43,7 +43,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1533/ogl
 autor: redakcja
 date: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 draft: false
 ---
 
@@ -157,7 +157,7 @@ Masz trzy możliwości:
 
 - **Zgłoszenie do ubezpieczenia przez męża, żonę albo rodzica.** Jest bezpłatne. Rodzic może zgłosić dziecko do 18 lat, a uczące się do 26 lat.
 - **Inna praca lub zlecenie** ze składką zdrowotną.
-- **Dobrowolna umowa z NFZ.** Składka to 9% przeciętnej płacy w firmach, czyli ponad 800 zł miesięcznie.
+- **Dobrowolna umowa z NFZ.** Składka to 9% przeciętnej płacy w firmach, czyli ponad 800 zł miesięcznie. Aktualną kwotę i dokumenty podaje poradnik [dobrowolna składka zdrowotna](/poradniki/dobrowolna-skladka-zdrowotna/).
 
 Załatw to przed upływem 30 dni. Przy wyjeździe za granicę pamiętaj, że [karta EKUZ](/poradniki/karta-ekuz/) działa tylko wtedy, gdy masz ubezpieczenie w Polsce.
 

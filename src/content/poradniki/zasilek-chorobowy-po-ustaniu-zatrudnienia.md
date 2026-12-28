@@ -49,7 +49,7 @@ zrodla:
     url: https://www.zus.pl/documents/10182/4223950/Z-10_edytowalny.pdf/77548954-2cbf-b4d9-a9fe-2f3f8e3ad948?t=1775825287321
 autor: redakcja
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-28
 draft: false
 ---
 
@@ -169,7 +169,7 @@ Wynagrodzenie chorobowe od pracodawcy kończy się razem z umową – po jej ust
 
 ## Co z ubezpieczeniem zdrowotnym i urzędem pracy?
 
-**NFZ.** Zwykle prawo do leczenia kończy się **30 dni** po wygaśnięciu ubezpieczenia zdrowotnego (art. 67 ust. 4 ustawy o świadczeniach opieki zdrowotnej). W czasie pobierania zasiłku chorobowego po ustaniu umowy prawo do świadczeń trwa jednak **przez cały okres zasiłku** – razem z członkami rodziny zgłoszonymi wcześniej do ubezpieczenia (art. 67 ust. 6). Po jego zakończeniu warto od razu zadbać o nowy tytuł – np. rejestrację w urzędzie pracy.
+**NFZ.** Zwykle prawo do leczenia kończy się **30 dni** po wygaśnięciu ubezpieczenia zdrowotnego (art. 67 ust. 4 ustawy o świadczeniach opieki zdrowotnej). W czasie pobierania zasiłku chorobowego po ustaniu umowy prawo do świadczeń trwa jednak **przez cały okres zasiłku** – razem z członkami rodziny zgłoszonymi wcześniej do ubezpieczenia (art. 67 ust. 6). Po jego zakończeniu warto od razu zadbać o nowy tytuł – np. rejestrację w urzędzie pracy. Wszystkie możliwości, także płatne, porównuje poradnik o [dobrowolnym ubezpieczeniu w NFZ](/poradniki/dobrowolna-skladka-zdrowotna/).
 
 **Urząd pracy.** W czasie zasiłku chorobowego **nie można zarejestrować się jako bezrobotny**. Ustawa o rynku pracy uznaje taki zasiłek za stałe źródło dochodu, a bezrobotny musi być zdolny i gotowy do pracy. Rejestruj się dzień po zakończeniu zwolnienia – zasiłek dla bezrobotnych liczy się od dnia rejestracji.
 
