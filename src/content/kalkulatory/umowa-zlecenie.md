@@ -110,5 +110,5 @@ Zleceniodawca musi ewidencjonować godziny i wypłacać wynagrodzenie co najmnie
 - **Emerytura** – składki emerytalna i rentowa budują twoje konto w ZUS jak przy etacie.
 - **L4 i macierzyński** – tylko przy dobrowolnej składce chorobowej, po 90 dniach ubezpieczenia.
 - **Leczenie na NFZ** – tak, gdy od zlecenia potrącana jest składka zdrowotna. Kto jej nie ma, może kupić [dobrowolne ubezpieczenie](/poradniki/dobrowolna-skladka-zdrowotna/).
-- **Urlopu wypoczynkowego ani okresu wypowiedzenia z Kodeksu pracy zlecenie nie daje** – chyba że strony zapiszą je w umowie. Wszystkie prawa zleceniobiorcy zebraliśmy w poradniku [umowa zlecenie – jakie masz prawa](/poradniki/umowa-zlecenie-prawa/).
+- **Urlopu wypoczynkowego ani okresu wypowiedzenia z Kodeksu pracy zlecenie nie daje** – chyba że strony zapiszą je w umowie. Wszystkie prawa zleceniobiorcy zebraliśmy w poradniku [umowa zlecenie – jakie masz prawa](/poradniki/umowa-zlecenie-prawa/). Gdy chcesz odejść, użyj [wzoru wypowiedzenia umowy zlecenia](/wzory/wypowiedzenie-umowy-zlecenia/).
 - **Ochrona przed komornikiem** – stałe zlecenie, z którego się utrzymujesz, chroni się jak pensję: zostaje kwota wolna równa płacy minimalnej na rękę (art. 833 § 2¹ KPC). Policzysz to w [kalkulatorze potrąceń komorniczych](/praca/potracenia-z-wynagrodzenia/).

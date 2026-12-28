@@ -115,7 +115,7 @@ Przepisy wprost tego nie regulują, więc w praktyce liczy się urlop **osobno d
 
 ## Do kiedy trzeba wykorzystać zaległy urlop?
 
-Urlop niewykorzystany w danym roku pracodawca musi udzielić **najpóźniej do 30 września następnego roku** (art. 168 Kodeksu pracy). Jeśli tego nie zrobi, urlop nie przepada od razu – roszczenie o niego przedawnia się po 3 latach. Przy rozwiązaniu umowy za niewykorzystane dni należy ci się **ekwiwalent pieniężny**. Jak zamienić kilka dni urlopu na długie weekendy w 2027 r., pokazujemy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
+Urlop niewykorzystany w danym roku pracodawca musi udzielić **najpóźniej do 30 września następnego roku** (art. 168 Kodeksu pracy). Jeśli tego nie zrobi, urlop nie przepada od razu – roszczenie o niego przedawnia się po 3 latach. Przy rozwiązaniu umowy za niewykorzystane dni należy ci się **ekwiwalent pieniężny**. Jak zamienić kilka dni urlopu na długie weekendy w 2027 r., pokazujemy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/). O zaległe dni poprosisz gotowym pismem: [wniosek o urlop – wzór](/wzory/wniosek-o-urlop/).
 
 ## Komu przysługuje dodatkowy urlop?
 

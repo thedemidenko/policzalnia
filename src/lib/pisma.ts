@@ -4,7 +4,8 @@ import { obliczWypowiedzenie, type Probny, type Rodzaj } from './wypowiedzenie';
 import { obliczOdsetki, rekompensataEur } from './odsetki';
 import { zwrotLiniowy } from './zwrot-prowizji';
 import { r2, zl } from './format';
-import { dodajDni } from './kalendarz';
+import { dodajDni, dzienTygodnia } from './kalendarz';
+import { zakres } from './dni-robocze';
 import { dodajMiesiace } from './okresy-miesiace';
 import { pracaNaRodzicielskim, sprawdzWniosek } from './urlop-rodzicielski';
 import { MACIERZYNSKI, rodzicielskiMaks } from './macierzynski';
@@ -920,7 +921,159 @@ const zasilekCelowyWniosek: Pismo = {
   },
 };
 
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, macierzynski, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek, wypadekDroga, zasilekCelowyWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+/** Wniosek o urlop wypoczynkowy: Kodeks pracy art. 154², 161–163, 167², 168, 174, 182¹g */
+const rodzUrl = (d: Dane) => d.rodz || 'wyp';
+const URLOPY: Record<string, [string, string, string]> = {
+  wyp: ['urlop wypoczynkowy', 'urlopu wypoczynkowego', 'Wniosek o urlop wypoczynkowy'],
+  zalegly: ['zaległy urlop z poprzedniego roku', 'zaległego urlopu wypoczynkowego', 'Wniosek o zaległy urlop wypoczynkowy'],
+  zadanie: ['urlop na żądanie', 'urlopu na żądanie', 'Wniosek o urlop na żądanie'],
+  mac: ['urlop od razu po macierzyńskim lub rodzicielskim', 'urlopu wypoczynkowego', 'Wniosek o urlop wypoczynkowy'],
+  bezp: ['urlop bezpłatny', 'urlopu bezpłatnego', 'Wniosek o urlop bezpłatny'],
+};
+const PO_URLOPIE: [string, string][] = [['macierzyńskiego', 'macierzyńskim'], ['rodzicielskiego', 'rodzicielskim'], ['ojcowskiego', 'ojcowskim']];
+/** Dni pracy w zakresie (poniedziałek–piątek bez świąt); własna liczba z formularza ma pierwszeństwo. */
+export function dniUrlopu(d: Dane) {
+  const z = jestData(d.od) && jestData(d.do) && d.do >= d.od ? zakres(d.od, d.do) : null;
+  return { dni: Math.floor(liczba(d.dni)) || z?.dniRobocze || 0, kalendarzowe: z?.dniKalendarzowe ?? 0, swieta: z?.swieta.filter((s) => ![0, 6].includes(dzienTygodnia(s.data))) ?? [] };
+}
+const slDni = (n: number) => `${n} ${n === 1 ? 'dzień' : 'dni'}`;
+const urlopWniosek: Pismo = {
+  slug: 'wniosek-o-urlop', nazwa: 'Wniosek o urlop wypoczynkowy', plik: 'wniosek-o-urlop',
+  druki: [{ plik: 'wniosek-o-urlop-wzor', pola: ['imię, nazwisko i stanowisko', 'nazwa i adres pracodawcy'], nazwa: 'Wniosek o urlop wypoczynkowy – wzór do wypełnienia', podpis: 'pusty druk PDF', stopka: 'Wypełnij online i policz dni urlopu:' }],
+  grupy: [
+    ['Jaki urlop?', [
+      { k: 'rodz', e: 'Rodzaj urlopu', typ: 'select', opcje: Object.entries(URLOPY).map(([k, [n]]) => [k, n] as [string, string]) },
+      { k: 'po', e: 'Po jakim urlopie?', typ: 'select', opcje: PO_URLOPIE.map(([a, b]) => [a, `po ${b}`] as [string, string]), gdy: (d) => rodzUrl(d) === 'mac' },
+      { k: 'od', e: 'Pierwszy dzień urlopu', typ: 'date' },
+      { k: 'do', e: 'Ostatni dzień urlopu', typ: 'date' },
+      { k: 'dni', e: 'Liczba dni pracy (nieobowiązkowo)', typ: 'number', pomoc: 'Puste pole policzymy sami: od poniedziałku do piątku, bez świąt. Przy innym grafiku wpisz własną liczbę.', gdy: (d) => rodzUrl(d) !== 'bezp' },
+      { k: 'rok', e: 'Za jaki rok jest zaległy urlop?', typ: 'number', p: '2026', gdy: (d) => rodzUrl(d) === 'zalegly' },
+      { k: 'powod', e: 'Powód (nieobowiązkowo)', p: 'wyjazd zagraniczny', gdy: (d) => rodzUrl(d) === 'bezp' },
+      { k: 'powrot', e: 'Poproś o możliwość wcześniejszego powrotu', typ: 'checkbox', gdy: (d) => rodzUrl(d) === 'bezp' },
+    ]],
+    ['Ty i pracodawca', [{ k: 'kto', e: 'Imię i nazwisko', p: 'Jan Kowalski' }, { k: 'adres', e: 'Stanowisko lub dział', p: 'magazynier, dział wysyłki' }, { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy', p: 'ul. Długa 5, 30-002 Kraków' }, ...GDZIE]],
+    ['Dodatki', [
+      { k: 'zast', e: 'Kto zastąpi cię w tym czasie? (nieobowiązkowo)', p: 'Anna Nowak' },
+      { k: 'decyzja', e: 'Dodaj miejsce na decyzję pracodawcy', typ: 'checkbox', gdy: (d) => !['zadanie', 'mac'].includes(rodzUrl(d)) },
+    ]],
+  ],
+  tresc: (d) => {
+    const r = rodzUrl(d), { dni } = dniUrlopu(d), jeden = jestData(d.od) && d.od === d.do;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}`, s: 'tekst' }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: d._druk ? 'Wniosek o urlop' : URLOPY[r][2], s: 'tytul' }];
+    const okres = jeden ? `w dniu ${bez(dataSlownie(d.od))}` : `od ${dataSlownie(d.od)} do ${bez(dataSlownie(d.do))}`;
+    if (d._druk) l.push({ t: `Proszę o udzielenie mi urlopu wypoczynkowego / zaległego za rok ………… / na żądanie / bezpłatnego* od ${KROPKI} do ${KROPKI}, w liczbie ………… dni pracy.` });
+    else {
+      const ile = r === 'bezp' ? '' : `, w liczbie ${dni ? `${dni} dni pracy` : '………… dni pracy'}`.replace(/ 1 dni pracy/, ' 1 dnia pracy');
+      const podst = { wyp: 'Proszę o udzielenie mi', zalegly: 'Proszę o udzielenie mi', zadanie: 'Na podstawie art. 167² Kodeksu pracy żądam udzielenia mi', mac: `Na podstawie art. ${d.po === 'rodzicielskiego' ? '182¹g w związku z art. 163 § 3' : d.po === 'ojcowskiego' ? '182³ § 3 w związku z art. 163 § 3' : '163 § 3'} Kodeksu pracy proszę o udzielenie mi`, bezp: 'Na podstawie art. 174 § 1 Kodeksu pracy proszę o udzielenie mi' }[r]!;
+      const nazwa = r === 'zadanie' ? 'urlopu' : r === 'zalegly' ? `zaległego urlopu wypoczynkowego za rok ${v(d, 'rok', '…………')}` : r === 'mac' ? `urlopu wypoczynkowego bezpośrednio po zakończeniu urlopu ${d.po || PO_URLOPIE[0][0]},` : URLOPY[r][1];
+      l.push({ t: `${podst} ${nazwa} ${okres}${ile}.` });
+      if (r === 'bezp' && d.powod?.trim()) l.push({ t: `Powód: ${bez(d.powod)}.` });
+      if (r === 'bezp' && d.powrot) l.push({ t: 'Proszę też o możliwość wcześniejszego powrotu do pracy, w dniu uzgodnionym z pracodawcą.' });
+    }
+    if (d.zast?.trim()) l.push({ t: `W czasie urlopu zastąpi mnie: ${bez(d.zast)}.` });
+    l.push(podpis('podpis pracownika'));
+    if (d._druk || (d.decyzja && !['zadanie', 'mac'].includes(r))) l.push({ t: `Decyzja pracodawcy: wyrażam zgodę / nie wyrażam zgody*\n\n${KROPKI}\ndata i podpis pracodawcy` }, { t: '* niepotrzebne skreślić', s: 'maly' });
+    return l;
+  },
+  uwagi: (d) => {
+    const r = rodzUrl(d), { dni, kalendarzowe, swieta } = dniUrlopu(d), u: string[] = [];
+    if (jestData(d.od) && jestData(d.do) && d.do < d.od) return ['Ostatni dzień urlopu jest wcześniejszy niż pierwszy. Sprawdź daty.'];
+    if (r !== 'bezp' && dni) u.push(`Zużyjesz ${slDni(dni)} urlopu${kalendarzowe > dni ? `, a wolnego będzie ${slDni(kalendarzowe)}` : ''}.`);
+    if (r !== 'bezp' && swieta.length && !liczba(d.dni)) u.push(`Urlopu nie zabiera: ${swieta.map((s) => `${s.nazwa} (${bez(dataSlownie(s.data)).replace(/ \d{4} r$/, '')})`).join(', ')}.`);
+    if (r === 'zadanie') {
+      if (dni > 4) u.push('Na żądanie można wziąć najwyżej 4 dni w roku. Na resztę złóż zwykły wniosek.');
+      if (jestData(d.data) && jestData(d.od) && d.data > d.od) u.push('Żądanie trzeba zgłosić najpóźniej w dniu rozpoczęcia urlopu.');
+    }
+    if (r === 'zalegly' && liczba(d.rok) && jestData(d.do) && d.do > `${liczba(d.rok) + 1}-09-30`) u.push(`Zaległy urlop za ${liczba(d.rok)} r. pracodawca powinien udzielić do 30 września ${liczba(d.rok) + 1} r. Po tym dniu urlop nie przepada, ale firmie grozi kara.`);
+    if (r === 'mac') u.push('Pracodawca musi uwzględnić ten wniosek, jeśli urlop zaczyna się od razu po poprzednim.');
+    if (r === 'bezp') {
+      u.push('Urlop bezpłatny zależy od zgody pracodawcy. Nie dostaniesz za ten czas pensji.');
+      if (kalendarzowe > 30) u.push('Po 30 dniach kończy się ubezpieczenie zdrowotne z tej pracy.');
+    }
+    return u;
+  },
+};
+
+/** Okres wypowiedzenia słownie: 1 dzień, 2 tygodnie, 3 miesiące. */
+const slOkres = (n: number, j?: string) => (j === 'tyg' ? tyg(n) : j === 'mies' ? `${n} ${n === 1 ? 'miesiąc' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'miesiące' : 'miesięcy'}` : slDni(n));
+/** Wypowiedzenie umowy zlecenia: Kodeks cywilny art. 746, 750, 77 § 2, 111 i 112 */
+const stronaZl = (d: Dane) => d.strona || 'wykonawca';
+const JEDN: [string, string][] = [['dni', 'dni'], ['tyg', 'tygodnie'], ['mies', 'miesiące']];
+/** Ostatni dzień zlecenia: dzień doręczenia albo koniec okresu z umowy (art. 111 i 112 KC). */
+export function koniecZlecenia(d: Dane): string {
+  if (stronaZl(d) === 'porozumienie') return jestData(d.rozw) ? d.rozw : '';
+  if (!jestData(d.dor)) return '';
+  const n = Math.floor(liczba(d.ile));
+  if (d.okres !== 'umowa') return d.dor;
+  if (!n) return '';
+  const k = d.jedn === 'mies' ? dodajMiesiace(d.dor, n) : dodajDni(d.dor, d.jedn === 'tyg' ? n * 7 : n);
+  return d.koniecmies ? dodajDni(dodajMiesiace(`${k.slice(0, 7)}-01`, 1), -1) : k;
+}
+const zlecenieWyp: Pismo = {
+  slug: 'wypowiedzenie-umowy-zlecenia', nazwa: 'Wypowiedzenie umowy zlecenia', plik: 'wypowiedzenie-umowy-zlecenia',
+  druki: [
+    { plik: 'wypowiedzenie-umowy-zlecenia-wzor', pola: ['imię, nazwisko (nazwa) i adres wypowiadającego', 'imię, nazwisko (nazwa) i adres drugiej strony'], nazwa: 'Wypowiedzenie umowy zlecenia – wzór do wypełnienia', podpis: 'pusty druk PDF', stopka: 'Wypełnij online i policz ostatni dzień umowy:' },
+    { plik: 'rozwiazanie-umowy-zlecenia-za-porozumieniem-stron-wzor', pola: ['imię, nazwisko (nazwa) i adres', 'imię, nazwisko (nazwa) i adres drugiej strony'], nazwa: 'Rozwiązanie umowy zlecenia za porozumieniem stron – wzór do wypełnienia', podpis: 'pusty druk porozumienia stron PDF', stopka: 'Wypełnij online:', dane: { strona: 'porozumienie' } },
+  ],
+  grupy: [
+    ['Kto i jak kończy umowę?', [
+      { k: 'strona', e: 'Rodzaj pisma', typ: 'select', opcje: [['wykonawca', 'wypowiadam jako zleceniobiorca'], ['zlecajacy', 'wypowiadam jako zleceniodawca'], ['porozumienie', 'proponuję porozumienie stron']] },
+      { k: 'okres', e: 'Czy umowa podaje okres wypowiedzenia?', typ: 'select', opcje: [['nie', 'nie, kończę od razu'], ['umowa', 'tak, z umowy'], ['wazny', 'tak, ale mam ważny powód, żeby skończyć od razu']], gdy: (d) => stronaZl(d) !== 'porozumienie' },
+      { k: 'ile', e: 'Długość okresu wypowiedzenia', typ: 'number', p: '14', gdy: (d) => stronaZl(d) !== 'porozumienie' && d.okres === 'umowa' },
+      { k: 'jedn', e: 'Jednostka', typ: 'select', opcje: JEDN, gdy: (d) => stronaZl(d) !== 'porozumienie' && d.okres === 'umowa' },
+      { k: 'koniecmies', e: 'Umowa mówi: „ze skutkiem na koniec miesiąca”', typ: 'checkbox', gdy: (d) => stronaZl(d) !== 'porozumienie' && d.okres === 'umowa' },
+      { k: 'powod', e: 'Ważny powód', typ: 'textarea', p: 'brak zapłaty za październik i listopad 2026 r.', pomoc: 'Bez okresu z umowy pole możesz zostawić puste.', gdy: (d) => stronaZl(d) !== 'porozumienie' && d.okres !== 'umowa' },
+    ]],
+    ['Strony', [...osoba('Twoje imię i nazwisko lub nazwa firmy'), { k: 'druga', e: 'Druga strona umowy', p: 'Firma sp. z o.o.' }, { k: 'drugadr', e: 'Adres drugiej strony', p: 'ul. Długa 5, 30-002 Kraków' }]],
+    ['Umowa i daty', [
+      { k: 'umowa', e: 'Data zawarcia umowy', typ: 'date' },
+      { k: 'nr', e: 'Numer umowy (jeśli jest)', p: '12/2026' },
+      { k: 'przedm', e: 'Czego dotyczyło zlecenie?', p: 'obsługa klienta w sklepie' },
+      ...GDZIE,
+      { k: 'dor', e: 'Dzień doręczenia pisma', typ: 'date', pomoc: 'Od niego liczymy koniec umowy.', gdy: (d) => stronaZl(d) !== 'porozumienie' },
+      { k: 'rozw', e: 'Ostatni dzień umowy', typ: 'date', gdy: (d) => stronaZl(d) === 'porozumienie' },
+    ]],
+    ['Rozliczenie', [
+      { k: 'godz', e: 'Nierozliczone godziny (nieobowiązkowo)', typ: 'number', gdy: (d) => stronaZl(d) === 'wykonawca' },
+      { k: 'konto', e: 'Rachunek do wypłaty (nieobowiązkowo)', gdy: (d) => stronaZl(d) === 'wykonawca' },
+      { k: 'zwrot', e: 'Co druga strona ma oddać? (nieobowiązkowo)', p: 'laptop, identyfikator i klucze', gdy: (d) => stronaZl(d) === 'zlecajacy' },
+    ]],
+  ],
+  tresc: (d) => {
+    const st = stronaZl(d), k = koniecZlecenia(d), por = st === 'porozumienie', n = Math.floor(liczba(d.ile));
+    const umowa = `umowę zlecenia${d.nr?.trim() ? ` nr ${d.nr.trim()}` : ''} zawartą dnia ${bez(dataSlownie(d.umowa)).replace(/ r$/, ' r.')} (przedmiot: ${bez(v(d, 'przedm'))})`;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'druga')}\n${v(d, 'drugadr')}`, s: 'adresat', b: true }, { t: por ? 'Rozwiązanie umowy zlecenia za porozumieniem stron' : 'Wypowiedzenie umowy zlecenia', s: 'tytul' }];
+    if (por) {
+      l.push({ t: `Proponuję rozwiązać za porozumieniem stron ${umowa}. Umowa rozwiąże się z dniem ${dataSlownie(k)}` });
+      l.push({ t: 'Wynagrodzenie za czynności wykonane do tego dnia zostanie wypłacone na zasadach określonych w umowie. Strony nie mają wobec siebie innych roszczeń z powodu wcześniejszego zakończenia umowy.' });
+    } else {
+      l.push({ t: `Na podstawie art. 746 ${d._druk ? '' : st === 'zlecajacy' ? '§ 1 ' : '§ 2 '}Kodeksu cywilnego wypowiadam ${umowa}.` });
+      if (d._druk) l.push({ t: `Wypowiedzenie następuje ze skutkiem natychmiastowym / z zachowaniem okresu wypowiedzenia wynoszącego ${KROPKI}*. Umowa rozwiąże się z dniem ${KROPKI}` }, { t: `Powód (jeśli jest potrzebny):${LINIE}` });
+      else if (d.okres === 'umowa') l.push({ t: `Zachowuję okres wypowiedzenia z umowy, który wynosi ${n ? slOkres(n, d.jedn) : KROPKI}${d.koniecmies ? ', ze skutkiem na koniec miesiąca' : ''}. Umowa rozwiąże się z dniem ${dataSlownie(k)}` });
+      else {
+        l.push({ t: `Wypowiedzenie następuje ze skutkiem natychmiastowym. Umowa rozwiąże się z dniem doręczenia tego pisma${k ? `, czyli ${dataSlownie(k)}` : '.'}` });
+        if (d.okres === 'wazny' || d.powod?.trim()) l.push({ t: `Wypowiadam umowę z ważnego powodu: ${bez(v(d, 'powod'))}.` });
+      }
+      if (d._druk) l.push({ t: 'Proszę o rozliczenie czynności wykonanych do dnia rozwiązania umowy.' });
+      else if (st === 'wykonawca') l.push({ t: `Proszę o wypłatę wynagrodzenia za czynności wykonane do dnia rozwiązania umowy${liczba(d.godz) ? `, w tym za nierozliczone godziny (${String(liczba(d.godz)).replace('.', ',')} h)` : ''}${d.konto?.trim() ? `, na rachunek: ${bez(d.konto)}` : ''}.` });
+      else l.push({ t: `Wynagrodzenie za czynności wykonane do dnia rozwiązania umowy zostanie wypłacone na podstawie zestawienia godzin lub rachunku.${d.zwrot?.trim() ? ` Proszę o zwrot: ${bez(d.zwrot)}.` : ''}` });
+    }
+    l.push(podpis(por ? 'podpis' : d._druk ? 'podpis wypowiadającego' : st === 'zlecajacy' ? 'podpis zleceniodawcy' : 'podpis zleceniobiorcy'));
+    l.push({ t: `${por ? 'Wyrażam zgodę na rozwiązanie umowy na tych warunkach.' : 'Potwierdzam otrzymanie pisma.'}\n\n${KROPKI}\ndata i podpis drugiej strony` });
+    if (d._druk && !por) l.push({ t: '* niepotrzebne skreślić', s: 'maly' });
+    return l;
+  },
+  uwagi: (d) => {
+    const st = stronaZl(d), k = koniecZlecenia(d), u: string[] = [];
+    if (k) u.push(`Ostatni dzień umowy: ${dataSlownie(k)}`);
+    if (st === 'porozumienie') { u.push('Porozumienie działa dopiero po podpisie obu stron.'); return u; }
+    if (d.okres === 'wazny' && !d.powod?.trim()) u.push('Opisz ważny powód. Bez niego obowiązuje okres z umowy.');
+    if (d.okres !== 'umowa' && d.okres !== 'wazny') u.push(d.powod?.trim() ? 'Zachowaj dowody na ten powód.' : 'Przy płatnym zleceniu bez ważnego powodu druga strona może żądać naprawienia szkody.');
+    return u;
+  },
+};
+
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, macierzynski, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek, wypadekDroga, zasilekCelowyWniosek, urlopWniosek, zlecenieWyp].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));
 /** Pusty druk do wypełnienia długopisem: neutralne warianty, dłuższe wykropkowane pola i opisy pod nimi. */
 export function pustyDruk(p: Pismo, druk: Druk | undefined = p.druki?.[0]): Akapit[] {

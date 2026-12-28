@@ -10,6 +10,7 @@ w_skrocie:
   - "Przy 160 godzinach po 32,30 zł zostaje na rękę <b>3733 zł</b>, gdy zlecenie to jedyna praca, i <b>5168 zł</b> u studenta do 26 lat."
   - "Urlop nie przysługuje z mocy prawa, a <b>L4 jest płatne tylko z dobrowolną składką chorobową</b> – po 90 dniach ubezpieczenia."
   - "Od 2026 r. okresy zlecenia <b>wliczają się do stażu pracy</b> – liczą się przy urlopie, odprawach i dodatku stażowym."
+  - "Zlecenie można wypowiedzieć <b>w każdej chwili</b>, chyba że umowa podaje okres. Gotowe pismo: <a href=\"/wzory/wypowiedzenie-umowy-zlecenia/\">wzór wypowiedzenia umowy zlecenia</a>."
   - "Od 8 lipca 2026 r. <b>PIP może decyzją stwierdzić umowę o pracę</b>, jeśli zlecenie wygląda jak etat."
 kalkulatory: [umowa-zlecenie, stawka-godzinowa, staz-pracy]
 czytaj_tez: [umowa-o-dzielo-kiedy-mozna, z-etatu-na-b2b, l4-80-czy-100]
@@ -37,8 +38,8 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2024/1773/ogl
   - nazwa: Rozporządzenie Rady Ministrów w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2027 r. (Dz.U. 2026 poz. 1213)
     url: https://eli.gov.pl/eli/DU/2026/1213/ogl
-  - nazwa: Kodeks cywilny – art. 734–751 (tekst jednolity Dz.U. 2025 poz. 1071)
-    url: https://eli.gov.pl/eli/DU/2025/1071/ogl
+  - nazwa: Kodeks cywilny – art. 734–751 (tekst jednolity Dz.U. 2026 poz. 795)
+    url: https://eli.gov.pl/eli/DU/2026/795/ogl
   - nazwa: Kodeks pracy – art. 22, 302¹, 304 (tekst jednolity Dz.U. 2026 poz. 1245)
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl
   - nazwa: Ustawa o systemie ubezpieczeń społecznych – art. 6, 9, 11–13 (tekst jednolity Dz.U. 2026 poz. 1474)
@@ -166,7 +167,7 @@ Staż wpływa m.in. na wymiar urlopu (20 albo 26 dni), okres wypowiedzenia, odpr
 
 ## Jak wypowiedzieć umowę zlecenie?
 
-Obie strony mogą wypowiedzieć zlecenie **w każdym czasie** (art. 746 KC) – bez ustawowego okresu wypowiedzenia. Umowa może jednak przewidywać okres wypowiedzenia albo formę pisemną. Skutki wypowiedzenia:
+Obie strony mogą wypowiedzieć zlecenie **w każdym czasie** (art. 746 KC) – bez ustawowego okresu wypowiedzenia. Umowa może jednak przewidywać okres wypowiedzenia albo formę pisemną. Gotowe pismo z policzonym ostatnim dniem to [wypowiedzenie umowy zlecenia – wzór](/wzory/wypowiedzenie-umowy-zlecenia/). Skutki wypowiedzenia:
 
 - **zleceniodawca wypowiada** – płaci za dotychczasową pracę i zwraca wydatki, a gdy zrobił to bez ważnego powodu, musi też naprawić szkodę,
 - **zleceniobiorca wypowiada** – jeśli zlecenie było płatne i zrobił to bez ważnego powodu, odpowiada za szkodę zleceniodawcy,

@@ -5,6 +5,7 @@ import { pdf, wczytajKroj } from '../src/lib/pdf';
 import { HUBY } from '../src/data/wzory-huby';
 import { terminyMacierzynskiego } from '../src/lib/macierzynski-terminy';
 import { docx } from '../src/lib/docx';
+import { dniUrlopu, koniecZlecenia } from '../src/lib/pisma';
 import { obliczOdsetki } from '../src/lib/odsetki';
 const tekst = (s: string, d: Record<string, string>) => { const p = PISMA[s]; return p.tresc({ ...domyslne(p), ...d }).map((a) => a.t).join('\n').replace(/\u00a0r\./g, ' r.'); };
 describe('wzory pism', () => {
@@ -15,6 +16,44 @@ describe('wzory pism', () => {
     const t = tekst('wypowiedzenie-umowy-o-prace', d);
     expect(t).toContain('3 miesiące'); expect(t).toContain('31 marca 2027 r.'); expect(t).not.toMatch(/r\.\./);
     expect(tekst('wypowiedzenie-umowy-o-prace', { tryb: 'por' })).toContain('art. 30 § 1 pkt 1');
+  });
+  it('wniosek o urlop liczy dni pracy bez weekendów i świąt', () => {
+    const s = 'wniosek-o-urlop', ile = (od: string, d: string) => { const x = dniUrlopu({ od, do: d }); return [x.kalendarzowe, x.dni]; };
+    // tabela na stronie wzoru
+    expect(ile('2027-01-01', '2027-01-06')).toEqual([6, 2]);
+    expect(ile('2027-03-27', '2027-04-04')).toEqual([9, 4]);
+    expect(ile('2027-04-30', '2027-05-03')).toEqual([4, 1]);
+    expect(ile('2027-05-27', '2027-05-30')).toEqual([4, 1]);
+    expect(ile('2027-11-11', '2027-11-14')).toEqual([4, 1]);
+    expect(dniUrlopu({ od: '2027-05-04', do: '2027-05-31', dni: '12' }).dni).toBe(12);
+    expect(dniUrlopu({ od: '2027-05-04', do: '2027-05-01' }).dni).toBe(0);
+    expect(tekst(s, { od: '2027-05-04', do: '2027-05-31' })).toContain('od 4 maja 2027 r. do 31 maja 2027 r., w liczbie 19 dni pracy.');
+    expect(tekst(s, { rodz: 'zadanie', od: '2027-01-07', do: '2027-01-07' })).toContain('urlopu w dniu 7 stycznia 2027 r., w liczbie 1 dnia pracy.');
+    expect(tekst(s, { rodz: 'mac', po: 'macierzyńskiego' })).toContain('art. 163 § 3 Kodeksu pracy');
+    expect(tekst(s, { rodz: 'mac', po: 'rodzicielskiego' })).toContain('art. 182¹g w związku z art. 163 § 3');
+    expect(tekst(s, { rodz: 'bezp', powrot: '1' })).toMatch(/art\. 174 § 1[^]*wcześniejszego powrotu/);
+    const uw = (d: Record<string, string>) => PISMA[s].uwagi!(d).join(' ');
+    expect(uw({ rodz: 'zadanie', od: '2027-02-01', do: '2027-02-05' })).toContain('najwyżej 4 dni');
+    expect(uw({ rodz: 'zalegly', rok: '2026', od: '2027-10-04', do: '2027-10-08' })).toContain('30 września 2027');
+    expect(uw({ rodz: 'zalegly', rok: '2026', od: '2027-09-20', do: '2027-09-30' })).not.toContain('30 września');
+    expect(uw({ rodz: 'bezp', od: '2027-02-01', do: '2027-03-02' })).not.toContain('Po 30 dniach');
+    expect(uw({ rodz: 'bezp', od: '2027-02-01', do: '2027-03-03' })).toContain('Po 30 dniach');
+  });
+  it('wypowiedzenie zlecenia liczy ostatni dzień umowy', () => {
+    const s = 'wypowiedzenie-umowy-zlecenia', b = { dor: '2027-01-11', okres: 'umowa' };
+    expect(koniecZlecenia({ dor: '2027-01-11' })).toBe('2027-01-11');
+    expect(koniecZlecenia({ ...b, ile: '14', jedn: 'dni' })).toBe('2027-01-25');
+    expect(koniecZlecenia({ ...b, ile: '2', jedn: 'tyg', koniecmies: '1' })).toBe('2027-01-31');
+    expect(koniecZlecenia({ ...b, ile: '1', jedn: 'mies' })).toBe('2027-02-11');
+    expect(koniecZlecenia({ ...b, dor: '2026-12-31', ile: '2', jedn: 'mies' })).toBe('2027-02-28');
+    expect(koniecZlecenia({ ...b, dor: '2026-12-15', ile: '14', jedn: 'dni', koniecmies: '1' })).toBe('2026-12-31');
+    expect(koniecZlecenia(b)).toBe('');
+    expect(tekst(s, { dor: '2027-01-11' })).toContain('art. 746 § 2');
+    expect(tekst(s, { strona: 'zlecajacy' })).toContain('art. 746 § 1');
+    expect(tekst(s, { ...b, ile: '5', jedn: 'mies' })).toContain('5 miesięcy');
+    const p = tekst(s, { strona: 'porozumienie', rozw: '2027-01-31', umowa: '2026-03-02', przedm: 'obsługa klienta' });
+    expect(p).toContain('zawartą dnia 2 marca 2026 r. (przedmiot: obsługa klienta). Umowa rozwiąże się z dniem 31 stycznia 2027 r.');
+    expect(p).not.toContain('art. 746');
   });
   it('raty sumują się do kwoty i mają poprawne daty', () => {
     const h = harmonogram(1000, 3, '2027-01-31');
