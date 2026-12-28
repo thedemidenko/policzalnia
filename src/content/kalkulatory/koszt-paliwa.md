@@ -38,7 +38,7 @@ zrodla:
   - nazwa: Elektryka.edu.pl – ceny prądu 2026, pełny koszt 1 kWh w taryfie G11
     url: https://elektryka.edu.pl/ceny-pradu/
 autor: redakcja
-updated: 2026-12-07
+updated: 2026-12-28
 draft: false
 ---
 
@@ -72,6 +72,8 @@ ok. 1,10 zł | kWh prądu w domu z dystrybucją (taryfa G11)
 Ceny paliw to średnie z 2 grudnia 2026 r. według e-petrol.pl. Ceny na stacjach różnią się nawet o kilkadziesiąt groszy, a na autostradach bywają wyższe – wpisz cenę ze stacji, na której tankujesz.
 
 **Na osobę** dzieli się koszt paliwa i opłat przez liczbę jadących. Przy dojazdach do pracy wpisz liczbę przejazdów w miesiącu – 20 dojazdów po 40 km w każdą stronę przy 7 l/100 km to 20 × 32,70 zł = 654 zł miesięcznie.
+
+Szybsza jazda kosztuje więcej nie tylko na stacji. Stawki za prędkość i punkty sprawdzisz w poradniku o [mandatach](/poradniki/mandat/).
 
 ## Jak obliczyć spalanie samochodu?
 

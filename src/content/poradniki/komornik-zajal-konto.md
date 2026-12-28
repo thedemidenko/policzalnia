@@ -41,7 +41,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/1228/ogl
 autor: redakcja
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-28
 draft: false
 ---
 
@@ -112,6 +112,8 @@ Datę przedawnienia sprawdzisz w [kalkulatorze przedawnienia](/firma/przedawnien
 **Pensja.** Pracodawca potrąca najwyżej połowę wynagrodzenia na rękę, ale zawsze musi zostać płaca minimalna netto – w 2027 r. 3703,93 zł przy pełnym etacie i PIT-2. Przy alimentach granica to 3/5 pensji bez kwoty wolnej. Dokładne kwoty dla twojej pensji, emerytury czy zlecenia pokaże [kalkulator potrąceń z wynagrodzenia](/praca/potracenia-z-wynagrodzenia/). Zaległe alimenty z odsetkami ustawowymi policzysz w [kalkulatorze alimentów](/praca/kalkulator-alimentow/).
 
 Uwaga na podwójne zajęcie. Jeśli pensja po potrąceniu u pracodawcy trafia na konto, które też jest zajęte, komornik może sięgnąć po nadwyżkę ponad kwotę wolną rachunku. Pracodawca przy zmianie pracy zawiadamia komornika, a ten kieruje zajęcie do nowego pracodawcy – zmiana etatu niczego nie zatrzyma.
+
+Konto może zająć także **urząd skarbowy**, np. za niezapłacony mandat. To egzekucja administracyjna i opisane tu pisma do komornika nie zadziałają. Co wtedy zrobić, podpowiada poradnik o [niezapłaconym mandacie](/poradniki/mandat/).
 
 ## Co z kontem wspólnym z małżonkiem albo rodzicem?
 

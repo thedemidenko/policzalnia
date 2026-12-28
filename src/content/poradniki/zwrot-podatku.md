@@ -41,7 +41,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1098/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-28
 draft: false
 ---
 
@@ -74,6 +74,8 @@ Zwrot przychodzi na rachunek bankowy wskazany w zeznaniu albo w e-Urzędzie Skar
 Od 15 lutego 2027 r. w e-Urzędzie Skarbowym czeka zeznanie wypełnione danymi od pracodawców, ZUS i innych płatników. Jeśli go nie zatwierdzisz ani nie odrzucisz, zostanie **automatycznie zaakceptowane z upływem terminu – 30 kwietnia 2027 r.** Od 2027 r. zasady te wynikają z ustawy o Krajowej Administracji Skarbowej (art. 35ca).
 
 Automatyczne zeznanie nie zawiera jednak ulg, o których urząd nie wie – np. IKZE, darowizn, ulgi na internet, rehabilitacyjnej czy wspólnego rozliczenia z małżonkiem. Zwrot będzie wtedy niższy, a przy automatycznej akceptacji 30 kwietnia przyjdzie dopiero w połowie czerwca. Warto więc zeznanie przejrzeć i uzupełnić wcześniej.
+
+Zwrot może być niższy, jeśli masz zaległości. Urząd skarbowy może z niego ściągnąć np. [niezapłacony mandat](/poradniki/mandat/) razem z kosztami.
 
 ## Skąd bierze się zwrot podatku?
 

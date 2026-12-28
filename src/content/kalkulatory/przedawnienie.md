@@ -42,7 +42,7 @@ zrodla:
   - nazwa: Ordynacja podatkowa – art. 70 (tekst jednolity Dz.U. 2026 poz. 622)
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -72,6 +72,7 @@ Kalkulator poda datę przedawnienia, liczbę dni do niej i podstawę prawną. Wy
 | dług z wyroku, nakazu zapłaty, ugody sądowej | 6 lat (przyszłe raty – 3 lata) | art. 125 KC |
 | zaległa pensja i inne roszczenia ze stosunku pracy | 3 lata | art. 291 KP |
 | zaległy podatek | 5 lat od końca roku płatności | art. 70 Ordynacji |
+| [mandat karny](/poradniki/mandat/) | 3 lata od uprawomocnienia | art. 45 Kodeksu wykroczeń |
 
 Termin 3 lat dla roszczeń „związanych z prowadzeniem działalności gospodarczej” dotyczy długów wobec firm – banku, operatora, dostawcy prądu. Pożyczka od znajomego przedawnia się po 6 latach. Odsetki od długu przedawniają się osobno, po 3 latach od wymagalności każdej z nich – ich wysokość pokaże [kalkulator odsetek ustawowych](/oszczedzanie/kalkulator-odsetek/).
 

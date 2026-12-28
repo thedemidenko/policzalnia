@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1585/ogl
 autor: redakcja
 date: 2026-11-30
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -103,6 +103,8 @@ Sprawdź, ile Twój samochód obniży podatek:
 ```widzet
 nazwa: auto-w-firmie
 ```
+
+Mandatu za wykroczenie **nie zaliczysz do kosztów firmy** (art. 23 ust. 1 pkt 15 ustawy o PIT). Terminy zapłaty i sposób na raty opisuje poradnik o [mandatach](/poradniki/mandat/).
 
 ## Leasing czy zakup samochodu do firmy?
 

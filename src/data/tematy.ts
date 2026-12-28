@@ -116,12 +116,12 @@ export const TEMATY: Temat[] = [
   {
     slug: 'samochod',
     nazwa: 'Samochód',
-    opis: 'Kupno, sprzedaż, leasing i auto w firmie.',
-    lead: 'Formalności i podatki przy kupnie i sprzedaży auta oraz porównania: leasing czy kredyt, auto prywatne czy służbowe.',
+    opis: 'Kupno, sprzedaż, mandaty, leasing i auto w firmie.',
+    lead: 'Formalności i podatki przy kupnie i sprzedaży auta, mandaty i raty oraz porównania: leasing czy kredyt, auto prywatne czy służbowe.',
     meta_title: 'Samochód - poradniki o kupnie, sprzedaży i leasingu | Policzalnia',
     meta_description: 'Poradniki o samochodzie: sprzedaż krok po kroku, PCC przy kupnie, leasing czy kredyt, samochód w firmie, auto prywatne czy służbowe.',
     sekcja: 'firma',
-    poradniki: ['sprzedaz-samochodu', 'pcc-kupno-samochodu', 'leasing-czy-kredyt', 'samochod-w-firmie', 'auto-prywatne-czy-sluzbowe'],
+    poradniki: ['sprzedaz-samochodu', 'mandat', 'pcc-kupno-samochodu', 'leasing-czy-kredyt', 'samochod-w-firmie', 'auto-prywatne-czy-sluzbowe'],
   },
   {
     slug: 'spadki-i-darowizny',
