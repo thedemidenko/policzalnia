@@ -233,7 +233,7 @@ Majątek, w tym mieszkanie, może zostać sprzedany. Nie wszystkie długi znikaj
 - punkty **nieodpłatnej pomocy prawnej** w gminach i powiatach,
 - miejski lub powiatowy **rzecznik konsumentów**,
 - **Rzecznik Finansowy** – po odrzuconej reklamacji,
-- ośrodek pomocy społecznej, jeśli brakuje na życie.
+- ośrodek pomocy społecznej, jeśli brakuje na życie – może przyznać [zasiłek celowy](/poradniki/zasilek-celowy/) na żywność, leki lub opał.
 
 Uważaj na firmy „oddłużeniowe” żądające opłaty z góry. Wniosek o restrukturyzację i do Funduszu można złożyć samodzielnie.
 

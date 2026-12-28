@@ -2928,6 +2928,42 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zasiłek celowy z MOPS – próg, właściwa ścieżka, sufit specjalnego i widełki okresowego
+  'zasilek-celowy': async () => {
+    const { zasilekCelowy } = await import('./zasilek-celowy');
+    return (el) => {
+      el.innerHTML = `<h3>Czy mieścisz się w progu dochodu?</h3>
+        <label>Osoby w gospodarstwie <output data-o="n"></output><input type="range" min="1" max="8" step="1" value="1" data-i="n"></label>
+        <label>Dochód netto wszystkich osób w miesiącu (zł)<input type="number" inputmode="decimal" min="0" step="10" value="1500" data-i="d"></label>
+        <label class="przelacznik"><input type="checkbox" data-i="l"> To strata po pożarze, zalaniu, powodzi itp.</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const n = +i('n').value, d = Math.max(0, +i('d').value || 0), x = zasilekCelowy(n, d);
+        o('n').textContent = String(n);
+        const max = Math.max(d, x.progZywnosc);
+        const rows: [string, number, number][] = [['twój dochód', d, 4], ['próg zwykły', x.prog, 2], ['próg na żywność', x.progZywnosc, 1]];
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / max) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        if (i('l').checked) {
+          o('werdykt').textContent = 'Zasiłek celowy bez progu dochodowego';
+          o('opis').textContent = 'Po zdarzeniu losowym lub klęsce żywiołowej ośrodek może przyznać pomoc niezależnie od dochodu i bez obowiązku zwrotu. Dołącz zdjęcia, protokół lub kosztorys.';
+          return;
+        }
+        o('werdykt').textContent = { celowy: 'Zwykły zasiłek celowy', zywnosc: 'Zasiłek na żywność lub specjalny celowy', specjalny: 'Specjalny zasiłek celowy' }[x.sciezka];
+        const ok = x.okresowy;
+        o('opis').textContent = {
+          celowy: `Dochód mieści się w progu ${zl(x.prog)}. Kwotę ustala ośrodek, bo ustawa nie podaje ani minimum, ani maksimum.${ok ? ` Poproś też o zasiłek okresowy: ${ok[0] === ok[1] ? zl(ok[0]) : `od ${zl(ok[0])} do ${zl(ok[1])}`} miesięcznie.` : ''}`,
+          zywnosc: `Dochód przekracza próg o ${zl(-x.zapas)}. Na posiłek i żywność limit jest wyższy: ${zl(x.progZywnosc)}. Na inne potrzeby zostaje specjalny zasiłek celowy, najwyżej ${zl(x.specjalnyMax)}.`,
+          specjalny: `Dochód przekracza próg o ${zl(-x.zapas)}. Specjalny zasiłek celowy może wynieść najwyżej ${zl(x.specjalnyMax)} i nie trzeba go zwracać. We wniosku opisz wyjątkową sytuację.`,
+        }[x.sciezka];
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // dobry start (300 plus) – czy przysługuje, ile i do kiedy wypłata
   'dobry-start': async () => {
     const { dobryStart } = await import('./dobry-start');

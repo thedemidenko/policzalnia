@@ -86,7 +86,7 @@ Prawie wszystkie wypłaty z ZUS, MOPS i gminy związane z dziećmi i opieką są
 | [aktywny rodzic](/poradniki/aktywny-rodzic/) (babciowe) | całość |
 | [fundusz alimentacyjny](/poradniki/fundusz-alimentacyjny/) | całość |
 | świadczenie wspierające | całość |
-| zasiłki z pomocy społecznej | całość |
+| zasiłki z pomocy społecznej, np. [celowy](/poradniki/zasilek-celowy/) | całość |
 | [zasiłek pogrzebowy](/poradniki/zasilek-pogrzebowy/) | całość |
 
 Takich kwot nie ma w PIT-11 ani PIT-11A i nie trzeba ich nigdzie dopisywać. Nie mają też wpływu na ulgę na dzieci: limit dochodu przy jednym dziecku dotyczy wyłącznie dochodów opodatkowanych.

@@ -57,7 +57,7 @@ export const TEMATY: Temat[] = [
     sekcja: 'praca',
     poradniki: [
       '800-plus', 'dobry-start-300-plus', 'karta-duzej-rodziny', 'kindergeld', 'elterngeld', 'aktywny-rodzic', 'becikowe', 'zasilek-rodzinny', 'urlop-rodzicielski', 'urlop-ojcowski', 'urlop-wychowawczy', 'opieka-nad-dzieckiem-2-dni', 'fundusz-alimentacyjny', 'podwyzszenie-alimentow', 'obnizenie-alimentow', 'alimenty-na-pelnoletnie-dziecko', 'podzial-majatku-po-rozwodzie', 'rozwod-krok-po-kroku', 'separacja', 'intercyza', 'kosiniakowe', 'alimenty-w-pit',
-      'swiadczenie-pielegnacyjne', 'zasilek-pielegnacyjny', 'swiadczenie-wspierajace-wniosek', 'dodatek-mieszkaniowy', 'zasilek-pogrzebowy',
+      'swiadczenie-pielegnacyjne', 'zasilek-pielegnacyjny', 'swiadczenie-wspierajace-wniosek', 'zasilek-celowy', 'dodatek-mieszkaniowy', 'zasilek-pogrzebowy',
     ],
   },
   {

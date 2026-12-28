@@ -109,7 +109,7 @@ Po rolnikach ubezpieczonych w KRUS wniosek składa się w KRUS, a po funkcjonari
 
 ## Co, gdy zasiłek nie wystarcza albo nie przysługuje?
 
-Od 1 stycznia 2026 r. **ośrodek pomocy społecznej** może przyznać **zasiłek celowy** na uzasadnione i udokumentowane koszty pogrzebu (art. 40 ust. 1a–1g ustawy o pomocy społecznej), gdy:
+Od 1 stycznia 2026 r. **ośrodek pomocy społecznej** może przyznać [zasiłek celowy](/poradniki/zasilek-celowy/) na uzasadnione i udokumentowane koszty pogrzebu (art. 40 ust. 1a–1g ustawy o pomocy społecznej), gdy:
 
 - po zmarłym **nie przysługuje** zasiłek pogrzebowy z ZUS ani z innej instytucji, albo
 - koszty pogrzebu są **nadzwyczajne, trudne do przewidzenia** i nie da się ich pokryć z zasiłku – np. przy sprowadzeniu zwłok z zagranicy.

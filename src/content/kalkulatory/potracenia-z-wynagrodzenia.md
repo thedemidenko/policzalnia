@@ -193,7 +193,7 @@ Egzekucji nie podlegają m.in. (art. 833 § 6 KPC i ustawy szczególne):
 - [800 plus](/poradniki/800-plus/) (świadczenie wychowawcze) i świadczenie [dobry start](/poradniki/dobry-start-300-plus/),
 - świadczenia rodzinne – [zasiłek rodzinny](/poradniki/zasilek-rodzinny/) z dodatkami, [becikowe](/poradniki/becikowe/), zasiłek pielęgnacyjny,
 - alimenty i świadczenia z funduszu alimentacyjnego, które się **otrzymuje**,
-- świadczenia z pomocy społecznej, świadczenie wspierające, „aktywny rodzic”, dodatek osłonowy, bon energetyczny i ciepłowniczy,
+- świadczenia z pomocy społecznej, np. [zasiłek celowy](/poradniki/zasilek-celowy/), świadczenie wspierające, „aktywny rodzic”, dodatek osłonowy, bon energetyczny i ciepłowniczy,
 - [trzynasta](/poradniki/13-emerytura/) i czternasta emerytura.
 
 Komornik nie zajmuje też podstawowych przedmiotów urządzenia domowego, ubrań i pościeli w niezbędnej liczbie ani narzędzi potrzebnych do osobistej pracy (art. 829 KPC). Jeśli dług rośnie przez odsetki szybciej, niż spłaca go komornik, ich wysokość pokaże [kalkulator odsetek ustawowych](/oszczedzanie/kalkulator-odsetek/).
