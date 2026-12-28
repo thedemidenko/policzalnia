@@ -12,7 +12,7 @@ w_skrocie:
   - "Na zwolnieniu powinien być <b>kod B</b>. Bez niego firma policzy 80%."
   - "Umowa, która kończy się po 3. miesiącu ciąży, <b>przedłuża się do dnia porodu</b>."
 kalkulatory: [zwolnienie-lekarskie, urlop-macierzynski, zasilek-opiekunczy, kalkulator-wynagrodzen]
-czytaj_tez: [l4-80-czy-100, urlop-rodzicielski, becikowe]
+czytaj_tez: [urlop-macierzynski, l4-80-czy-100, urlop-rodzicielski, becikowe]
 okladka: ../../assets/poradniki/l4-w-ciazy/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -100,7 +100,7 @@ Do **270 dni**. Cała ciąża ma 280 dni, licząc od ostatniej miesiączki, wię
 
 Wcześniejsza choroba zwykle nie zabiera tych dni. Jeśli przed ciążą było zwolnienie, a potem choć krótka przerwa, limit zaczyna się od nowa.
 
-W dniu porodu zwolnienie się kończy i zaczyna się [urlop macierzyński](/praca/urlop-macierzynski/). Możesz go zacząć najwcześniej 6 tygodni przed terminem, ale skróci to czas z dzieckiem po porodzie. Na L4 do porodu nic nie tracisz.
+W dniu porodu zwolnienie się kończy i zaczyna się [urlop macierzyński](/praca/urlop-macierzynski/). Możesz go zacząć najwcześniej 6 tygodni przed terminem, ale skróci to czas z dzieckiem po porodzie. Na L4 do porodu nic nie tracisz. Kiedy i komu złożyć wniosek, wyjaśnia poradnik [urlop macierzyński](/poradniki/urlop-macierzynski/).
 
 ### Co oznacza kod B na zwolnieniu?
 

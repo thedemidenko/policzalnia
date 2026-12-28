@@ -81,7 +81,7 @@ Matce albo ojcu dziecka, opiekunowi faktycznemu, który wystąpił o przysposobi
 | umowa zlecenie bez dobrowolnego chorobowego | tak |
 | firma bez dobrowolnego ubezpieczenia chorobowego | tak |
 | urlop wychowawczy przy kolejnym dziecku | nie – przysługuje zasiłek macierzyński (art. 29 ustawy zasiłkowej) |
-| umowa o pracę | nie – przysługuje zasiłek macierzyński |
+| umowa o pracę | nie – przysługuje [urlop macierzyński](/poradniki/urlop-macierzynski/) z zasiłkiem |
 | firma albo zlecenie z chorobowym | nie – przysługuje zasiłek macierzyński, co najmniej 1000 zł |
 
 Jeśli masz prawo do zasiłku macierzyńskiego, zwykle wychodzisz na tym lepiej – zasiłek nie może być niższy niż kosiniakowe, a przy przeciętnej pensji jest kilka razy wyższy. Ile wyniesie, policzysz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/). Osoby prowadzące firmę mogą rozważyć dobrowolne chorobowe. Do zasiłku macierzyńskiego wystarczy podlegać mu w dniu porodu – okres wyczekiwania dotyczy tylko zasiłku chorobowego – ale wysokość zależy od podstawy, od której płacisz składki.

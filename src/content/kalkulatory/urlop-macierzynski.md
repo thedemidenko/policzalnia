@@ -33,6 +33,7 @@ powiazane:
   - staz-pracy
   - ekwiwalent-za-urlop
 poradniki:
+  - urlop-macierzynski
   - urlop-rodzicielski
   - l4-w-ciazy
   - kosiniakowe
@@ -106,9 +107,9 @@ Podstawą jest **przeciętne wynagrodzenie brutto z 12 miesięcy przed porodem m
 - 81,5% przez 52 tygodnie: **4922,84 zł** brutto, ok. 4332 zł na rękę miesięcznie; razem 59 730 zł,
 - 100% przez 20 tygodni (**6040,30 zł**, ok. 5315 zł na rękę), potem 70% przez 32 tygodnie (**4228,21 zł**, ok. 3721 zł na rękę); razem 59 759 zł.
 
-Różnica to zaledwie 28 zł – dlatego wybór wariantu to głównie decyzja, czy wolisz równe kwoty, czy więcej pieniędzy na początku.
+Różnica to zaledwie 28 zł – dlatego przy jednym dziecku i pełnym urlopie wybór wariantu to głównie decyzja, czy wolisz równe kwoty, czy więcej pieniędzy na początku.
 
-**Kiedy 100% i 70% wychodzi lepiej?** Gdy część rodzicielskiego weźmie tata albo mama wróci do pracy wcześniej – za krótszy rodzicielski traci się mniej, a macierzyński był płatny 100%. Jeśli mama w ogóle nie skorzysta z rodzicielskiego w pierwszym roku życia dziecka, ZUS na wniosek wyrówna jej zasiłek za macierzyński do 100%.
+**Kiedy 100% i 70% wychodzi lepiej?** Przy bliźniętach (o 2572 zł w tym przykładzie) oraz gdy mama wróci do pracy wcześniej – za krótszy rodzicielski traci się mniej, a macierzyński był płatny 100%. Odwrotnie bywa, gdy tygodnie ze wspólnej puli weźmie tata, który zarabia wyraźnie więcej – wtedy lepsze może być 81,5%. Jeśli mama w ogóle nie skorzysta z rodzicielskiego w pierwszym roku życia dziecka, ZUS na wniosek wyrówna jej zasiłek za macierzyński do 100%.
 
 ## Ile wynosi zasiłek macierzyński w działalności gospodarczej?
 
@@ -135,6 +136,8 @@ Tata dostaje zasiłek od **swojej** podstawy:
 Od zasiłku macierzyńskiego **nie płaci się składek ZUS ani zdrowotnej** – pobiera się tylko zaliczkę na podatek: 12% zasiłku, a po złożeniu PIT-2 o 300 zł mniej. Dlatego na rękę zostaje więcej niż z pensji tej samej wysokości. **Przed 26. urodzinami zasiłek jest zwolniony z PIT** ([ulga dla młodych](/poradniki/ulga-dla-mlodych/), do 85 528 zł rocznie razem z pensją i zleceniami) – wtedy na rękę dostajesz całą kwotę brutto. Kalkulator pokazuje kwotę netto szacunkowo – dokładna zależy od tego, kto wypłaca zasiłek (pracodawca czy ZUS) i od ulg w zeznaniu rocznym.
 
 ## Jakie wnioski i terminy trzeba pamiętać?
+
+Komu złożyć wniosek, co do niego wpisać i czy zaczynać urlop przed porodem, wyjaśnia poradnik [urlop macierzyński krok po kroku](/poradniki/urlop-macierzynski/).
 
 | Co | Termin |
 | --- | --- |

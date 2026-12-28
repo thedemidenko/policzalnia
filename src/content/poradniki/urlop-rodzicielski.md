@@ -12,7 +12,7 @@ w_skrocie:
   - "Wniosek składa się <b>21 dni</b> przed startem. Pracodawca <b>nie może odmówić</b> urlopu, ale może odmówić łączenia go z pracą."
   - "Praca do <b>pół etatu</b> wydłuża urlop. Zasiłek dostajesz w mniejszych ratach, ale w sumie tyle samo – i do tego pensję."
 kalkulatory: [urlop-macierzynski, kalkulator-wynagrodzen, kalkulator-urlopu]
-czytaj_tez: [urlop-ojcowski, urlop-wychowawczy, kosiniakowe]
+czytaj_tez: [urlop-macierzynski, urlop-ojcowski, urlop-wychowawczy, kosiniakowe]
 okladka: ../../assets/poradniki/urlop-rodzicielski/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -67,7 +67,7 @@ Tyle samo co w 2026 r. Pula jest **wspólna dla obojga rodziców**, ale każdy m
 
 Przy jednym dziecku zostają więc **23 tygodnie do dowolnego podziału**. Jeśli drugi rodzic nie weźmie swoich 9 tygodni, przepadają.
 
-Urlop rodzicielski to nie to samo co [urlop ojcowski](/poradniki/urlop-ojcowski/) (2 tygodnie tylko dla taty, płatne 100%) ani [urlop wychowawczy](/poradniki/urlop-wychowawczy/) (do 36 miesięcy, bezpłatny).
+Rodzicielski bierze się po [urlopie macierzyńskim](/poradniki/urlop-macierzynski/). To nie to samo co [urlop ojcowski](/poradniki/urlop-ojcowski/) (2 tygodnie tylko dla taty, płatne 100%) ani [urlop wychowawczy](/poradniki/urlop-wychowawczy/) (do 36 miesięcy, bezpłatny).
 
 ## Ile płatny jest urlop rodzicielski?
 

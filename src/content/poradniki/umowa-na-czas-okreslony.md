@@ -157,7 +157,7 @@ W czasie ciąży pracodawca nie może wypowiedzieć umowy ani rozwiązać jej be
 - **Zwolnienie lekarskie** – wynagrodzenie chorobowe od pracodawcy, a potem zasiłek z ZUS. Jeśli niezdolność do pracy zaczęła się w trakcie umowy i trwa nieprzerwanie, zasiłek chorobowy może być wypłacany także po jej końcu – najwyżej przez 91 dni (zobacz [zasiłek chorobowy po ustaniu zatrudnienia](/poradniki/zasilek-chorobowy-po-ustaniu-zatrudnienia/)).
 - **Staż pracy** – każda umowa terminowa wlicza się do stażu, od którego zależą urlop, okres wypowiedzenia i dodatki.
 - **Nadgodziny, praca w nocy, delegacje** – na tych samych zasadach co przy umowie na stałe.
-- **Urlopy dla rodziców** – macierzyński, ojcowski i [rodzicielski](/poradniki/urlop-rodzicielski/) przysługują niezależnie od rodzaju umowy, ale nie przedłużają umowy terminowej.
+- **Urlopy dla rodziców** – [macierzyński](/poradniki/urlop-macierzynski/), ojcowski i [rodzicielski](/poradniki/urlop-rodzicielski/) przysługują niezależnie od rodzaju umowy, ale nie przedłużają umowy terminowej.
 
 ## Jak przejść z umowy na czas określony na umowę na stałe?
 
