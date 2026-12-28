@@ -1,4 +1,5 @@
 // Indeks wyszukiwarki (⌘K w nagłówku i pole na głównej). Mały JSON ładowany dopiero przy pierwszym użyciu.
+import { HUBY } from '../data/wzory-huby';
 import { getCollection } from 'astro:content';
 import { RANKING_PENSJE } from '../data/ranking-pensje';
 import { RANKING_MIESZKANIE } from '../data/ranking-mieszkanie';
@@ -33,6 +34,7 @@ export async function GET() {
     ...kalk.map((e) => ({ t: e.data.nazwa_krotka ?? e.data.title, d: krotko(e.data.lead), h: `/${e.data.sekcja}/${e.data.slug}/`, k: KAT.kalkulator, s: e.data.sekcja, a: `${e.data.title} ${ALIASY[e.data.slug] ?? ''}`, p: POPULARNE.includes(`${e.data.sekcja}/${e.data.slug}`) ? 1 : undefined })),
     ...por.map((p) => ({ t: p.data.title, d: krotko(p.data.lead), h: `/poradniki/${p.data.slug}/`, k: KAT.poradnik, s: p.data.sekcja, a: '' })),
     ...TEMATY.map((x) => ({ t: `${x.nazwa} – poradniki`, d: x.opis, h: urlTematu(x), k: KAT.temat, s: x.sekcja, a: 'temat poradniki' })),
+    ...Object.values(HUBY).map((h) => ({ t: h.tytul, d: h.opis, h: h.url, k: KAT.wzor, s: h.sekcja, a: 'wzory pism wnioski do pracy' })),
     ...wz.map((w) => ({ t: w.data.nazwa_krotka, d: krotko(w.data.opis ?? w.data.title), h: `/wzory/${w.data.slug}/`, k: KAT.wzor, s: w.data.sekcja, a: `wzor pisma ${w.data.title}` })),
     ...wsk.map((w) => ({ t: w.data.nazwa_krotka, d: krotko(w.data.title), h: `/wskazniki/${w.data.slug}/`, k: KAT.wskaznik, s: w.data.sekcja, a: w.data.title })),
     { t: RANKING_PENSJE.nazwa, d: 'Ranking i mapa 380 powiatów: o ile wzrosły zarobki przez rok', h: RANKING_PENSJE.url, k: KAT.wskaznik, s: 'praca', a: 'gdzie rosna pensje podwyzki zarobki powiaty mapa' },

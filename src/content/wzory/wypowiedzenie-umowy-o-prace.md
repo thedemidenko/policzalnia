@@ -1,6 +1,6 @@
 ---
 slug: wypowiedzenie-umowy-o-prace
-title: Jak napisać wypowiedzenie umowy o pracę?
+title: Wypowiedzenie umowy o pracę – wzór do wypełnienia
 nazwa_krotka: Wypowiedzenie umowy o pracę
 meta_title: "Wypowiedzenie umowy o pracę - wzór Word i PDF | Policzalnia"
 meta_description: "Wzór wypowiedzenia umowy o pracę przez pracownika do wypełnienia online. Liczy ostatni dzień umowy. Także porozumienie stron. Pobierz Word lub PDF."
@@ -10,6 +10,13 @@ opis: Z policzonym ostatnim dniem umowy, także za porozumieniem stron.
 odpowiedz: "Wypełnij formularz, a wzór sam policzy <b>okres wypowiedzenia i ostatni dzień umowy</b>. Pismo musi mieć <b>formę pisemną</b>, a powodu odejścia podawać nie trzeba."
 kalkulatory: [okres-wypowiedzenia, ekwiwalent-za-urlop, odprawa]
 poradniki: [wypowiedzenie-czy-porozumienie, zwolnienie-z-pracy, urlop-czy-ekwiwalent]
+co_dalej:
+  - krok: Doręcz pismo tak, żeby został ślad
+    opis: 'Daj dwa egzemplarze i na swoim poproś o datę i podpis. Możesz też wysłać list polecony za potwierdzeniem odbioru. Liczy się dzień, w którym pismo dotarło do firmy.'
+  - krok: Zdąż przed końcem miesiąca
+    opis: 'Przy okresie miesięcznym jeden dzień spóźnienia przesuwa odejście o cały miesiąc. Datę sprawdzisz w <a href="/praca/okres-wypowiedzenia/">kalkulatorze okresu wypowiedzenia</a>.'
+  - krok: Po odejściu sprawdź świadectwo
+    opis: 'Jest w nim błąd? Na <a href="/wzory/wniosek-o-sprostowanie-swiadectwa-pracy/">wniosek o sprostowanie świadectwa pracy</a> masz 14 dni. Pieniądze za urlop policzy <a href="/praca/ekwiwalent-za-urlop/">kalkulator ekwiwalentu</a>.'
 faq:
   - pytanie: "Czy w wypowiedzeniu trzeba podać powód?"
     odpowiedz: "Nie. Przyczynę musi podać pracodawca, a nie pracownik (art. 30 § 4 Kodeksu pracy)."
@@ -24,10 +31,12 @@ faq:
   - pytanie: "Ile wynosi okres wypowiedzenia?"
     odpowiedz: "2 tygodnie przy stażu do 6 miesięcy, miesiąc od 6 miesięcy i 3 miesiące od 3 lat w tej samej firmie. Na okresie próbnym: 3 dni robocze, tydzień lub 2 tygodnie."
 zrodla:
-  - nazwa: Kodeks pracy – art. 30, 34, 36, 36² (Dz.U. 2026 poz. 1245)
+  - nazwa: Kodeks pracy – art. 30, 32, 34, 36, 36², 41, 52, 55, 61¹ i 61² (Dz.U. 2026 poz. 1245)
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl
+  - nazwa: Ustawa zasiłkowa – art. 13 i 46, zasiłek po ustaniu ubezpieczenia (Dz.U. 2026 poz. 854)
+    url: https://eli.gov.pl/eli/DU/2026/854/ogl
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -53,6 +62,34 @@ Bez podanego okresu wypowiedzenie też działa – obowiązuje wtedy okres z Kod
 | okres próbny | 3 miesiące | 2 tygodnie |
 
 Staż liczy się do dnia rozwiązania umowy, więc próg można przekroczyć już w trakcie wypowiedzenia. Formularz to uwzględnia, a szczegóły pokaże [kalkulator okresu wypowiedzenia](/praca/okres-wypowiedzenia/).
+
+## Czy można złożyć wypowiedzenie na zwolnieniu lekarskim?
+
+Tak. Zakaz wypowiadania umowy w czasie L4 dotyczy **pracodawcy**, a nie pracownika (art. 41 Kodeksu pracy).
+
+- Pismo wygląda tak samo. O chorobie nie musisz w nim wspominać.
+- Wyślij je listem poleconym albo przekaż przez inną osobę. Podpisać trzeba je samodzielnie.
+- Zwolnienie **nie wydłuża** okresu wypowiedzenia. Umowa kończy się w tym samym dniu.
+- Jeśli po tym dniu nadal chorujesz, zasiłek wypłaca ZUS. Nie dostaniesz go między innymi wtedy, gdy masz już nową pracę. Kwotę i warunki opisuje poradnik [zasiłek chorobowy po ustaniu zatrudnienia](/poradniki/zasilek-chorobowy-po-ustaniu-zatrudnienia/).
+
+## Jak wypowiedzieć umowę na czas określony?
+
+Tak samo jak umowę bezterminową: z tym samym okresem i **bez podawania powodu**. W formularzu wybierz „na czas określony” i wpisz datę końca umowy. Jeśli umowa skończy się wcześniej niż okres wypowiedzenia, decyduje jej data końca.
+
+Liczy się cały staż w firmie. Po dwóch rocznych umowach i roku na trzeciej okres wynosi już 3 miesiące. Więcej o takich umowach jest w poradniku [umowa na czas określony](/poradniki/umowa-na-czas-okreslony/).
+
+## Kiedy można odejść bez okresu wypowiedzenia?
+
+| Sposób | Warunek | Na co uważać? |
+| --- | --- | --- |
+| Porozumienie stron | zgoda pracodawcy | wybierz je w formularzu i wpisz datę |
+| Skrócenie okresu po wypowiedzeniu | zgoda pracodawcy | nadal jest to odejście za wypowiedzeniem |
+| Odejście z winy pracodawcy (art. 55) | ciężkie naruszenie obowiązków, np. brak pensji | pismo z przyczyną, w ciągu miesiąca od dnia, w którym wiesz o naruszeniu |
+| Odejście ze względu na zdrowie (art. 55) | orzeczenie lekarskie, że praca szkodzi, i brak innego stanowiska | pismo z przyczyną |
+
+Przy odejściu z winy pracodawcy należy się odszkodowanie w wysokości pensji za okres wypowiedzenia. Jeśli jednak sąd uzna, że powodu nie było, odszkodowanie może dostać firma. Nasz wzór nie obejmuje tego trybu, więc przed takim pismem poradź się prawnika lub inspekcji pracy.
+
+Nie przestawaj przychodzić do pracy bez pisma. Pracodawca może wtedy zwolnić dyscyplinarnie.
 
 ## Wypowiedzenie czy porozumienie stron?
 

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { PISMA, domyslne, harmonogram, sumaWezwania, wynikWyp } from '../src/lib/pisma';
+import { readFileSync } from 'node:fs';
+import { PISMA, datyMacierzynskiego, domyslne, harmonogram, pustyDruk, sumaWezwania, wynikWyp } from '../src/lib/pisma';
+import { pdf, wczytajKroj } from '../src/lib/pdf';
+import { HUBY } from '../src/data/wzory-huby';
+import { terminyMacierzynskiego } from '../src/lib/macierzynski-terminy';
 import { docx } from '../src/lib/docx';
 import { obliczOdsetki } from '../src/lib/odsetki';
 const tekst = (s: string, d: Record<string, string>) => { const p = PISMA[s]; return p.tresc({ ...domyslne(p), ...d }).map((a) => a.t).join('\n').replace(/\u00a0r\./g, ' r.'); };
@@ -88,4 +92,76 @@ describe('wzory pism', () => {
   it('puste wzory tworzą plik docx', () => {
     for (const p of Object.values(PISMA)) { const b = docx(p.nazwa, p.tresc(domyslne(p))); expect(String.fromCharCode(b[0], b[1])).toBe('PK'); expect(p.tresc(domyslne(p)).map((a) => a.t).join()).not.toMatch(/undefined|NaN/); }
   });
+});
+
+describe('wniosek o urlop macierzyński', () => {
+  const s = 'wniosek-o-urlop-macierzynski', b = { ur: '2027-02-10', dziecko: 'Zofia Kowalska', data: '2027-02-15', kto: 'Anna Kowalska' };
+  it('81,5%: 20 + 32 tygodnie z datami i oświadczeniami', () => {
+    const t = tekst(s, b);
+    expect(t).toContain('w wymiarze 20 tygodni, od 10 lutego 2027 r. do 29 czerwca 2027 r.');
+    expect(t).toContain('32 tygodni, od 30 czerwca 2027 r. do 8 lutego 2028 r. (art. 182¹d');
+    expect(t).toContain('81,5%'); expect(t).toContain('art. 30a ust. 1'); expect(t).toContain('skrócony odpis aktu urodzenia dziecka');
+    expect(PISMA[s].uwagi!(b)[0]).toContain('3 marca 2027 r.');
+    expect(PISMA[s].uwagi!({ ...b, data: '2027-03-04' })[0]).toContain('minął');
+  });
+  it('bliźnięta, start przed porodem i wariant 100%', () => {
+    const t = tekst(s, { ...b, ile: '2', cel: 'sam', startp: '2027-01-27' });
+    expect(t).toContain('31 tygodni, od 27 stycznia 2027 r. do 31 sierpnia 2027 r. Część tego urlopu przypadła przed porodem.');
+    expect(t).not.toContain('81,5%'); expect(t).not.toContain('rodzicielskiego');
+  });
+  it('przed porodem: limit 6 tygodni i 14 dni', () => {
+    const d = { cel: 'przed', termin: '2027-05-20', od: '2027-04-01', data: '2027-03-25' }, u = PISMA[s].uwagi!(d).join(' ');
+    expect(tekst(s, d)).toContain('art. 180 § 2'); expect(tekst(s, d)).toContain('zaświadczenia lekarskiego');
+    expect(u).toContain('8 kwietnia 2027 r.'); expect(u).toContain('14 dni');
+  });
+  it('szpital: uzupełniający zaczyna się dzień po macierzyńskim', () => {
+    const d = { ...b, cel: 'szpital', koniec: '2027-06-29', dodtyg: '3' };
+    expect(tekst(s, d)).toContain('3 tygodnie, od 30 czerwca 2027 r. do 20 lipca 2027 r.');
+    expect(PISMA[s].uwagi!(d)[0]).toContain('8 czerwca 2027 r.');
+  });
+  it('daty jak w poradniku o macierzyńskim', () => {
+    const x = terminyMacierzynskiego({ porod: '2027-02-10', dzieci: 1, przed: 0 }), m = datyMacierzynskiego(b);
+    expect([m.start, m.koniec, m.rodzOd]).toEqual([x.start, x.koniec, x.rodzicielski]);
+  });
+});
+
+describe('puste druki i pliki PDF', () => {
+  const kroj = (n: string) => wczytajKroj(new Uint8Array(readFileSync(`src/assets/czcionki/pismo-${n}.ttf`)));
+  const kroje: [ReturnType<typeof kroj>, ReturnType<typeof kroj>] = [kroj('regular'), kroj('bold')];
+  const lat = (d: Uint8Array) => Buffer.from(d).toString('latin1');
+  it('każdy pusty druk jest bez błędów w treści', () => {
+    for (const p of Object.values(PISMA)) for (const druk of p.druki ?? [undefined]) {
+      const t = pustyDruk(p, druk).map((a) => a.t).join('\n');
+      expect(t, p.slug).not.toMatch(/undefined|NaN|null|Invalid/);
+    }
+    expect(pustyDruk(PISMA['wypowiedzenie-umowy-o-prace']).map((a) => a.t).join('\n')).toContain('niepotrzebne skreślić');
+    expect(pustyDruk(PISMA['wypowiedzenie-umowy-najmu'], PISMA['wypowiedzenie-umowy-najmu'].druki![1]).map((a) => a.t)).toContain('imię, nazwisko i adres najemcy');
+    expect(pustyDruk(PISMA['wypowiedzenie-umowy-najmu']).map((a) => a.t).join('\n')).not.toContain('688');
+  });
+  it('nazwy plików druków są niepowtarzalne', () => {
+    const n = Object.values(PISMA).flatMap((p) => (p.druki ?? []).map((d) => d.plik));
+    expect(new Set(n).size).toBe(n.length);
+    for (const x of n) expect(x).toMatch(/^[a-z-]+-wzor$/);
+  });
+  it('czcionka ma wszystkie znaki użyte w pismach', () => {
+    for (const p of Object.values(PISMA)) for (const a of p.tresc(domyslne(p))) for (const z of a.t) if (z !== '\n') expect(kroje[0].glify.has(z.codePointAt(0)!), `${p.slug}: ${z}`).toBe(true);
+    for (const z of 'ąćęłńóśźżĄĆĘŁŃÓŚŹŻ„”–§²¹€…') for (const k of kroje) expect(k.glify.has(z.codePointAt(0)!)).toBe(true);
+  });
+  it('PDF ma tytuł, odnośnik do strony i poprawną tabelę obiektów', async () => {
+    const p = PISMA['wypowiedzenie-umowy-o-prace'];
+    const d = lat(await pdf('Żółty tytuł', pustyDruk(p), kroje, { stopka: { opis: 'Wypełnij online:', tekst: 'policzalnia.pl/wzory/x/', url: 'https://policzalnia.pl/wzory/x/' } }));
+    expect(d.startsWith('%PDF-1.7')).toBe(true); expect(d.trimEnd().endsWith('%%EOF')).toBe(true);
+    expect(d).toContain('/URI (https://policzalnia.pl/wzory/x/)'); expect(d).toContain('<feff017b00f3'); expect(d).toContain('/Count 1');
+    const xref = Number(d.match(/startxref\n(\d+)/)![1]); expect(d.slice(xref, xref + 4)).toBe('xref');
+    [...d.slice(xref).matchAll(/^(\d{10}) 00000 n/gm)].forEach((m, i) => expect(d.slice(Number(m[1])).startsWith(`${i + 1} 0 obj`)).toBe(true));
+  });
+  it('długie pismo dzieli się na strony, a wypełnione nie ma odnośnika do serwisu', async () => {
+    const d = lat(await pdf('Długie', Array.from({ length: 60 }, () => ({ t: 'Zażółć gęślą jaźń '.repeat(12).trim() })), kroje));
+    expect(Number(d.match(/\/Count (\d+)/)![1])).toBeGreaterThan(2); expect(d).not.toContain('/URI');
+  });
+  it('pusty wzór Word ma stopkę z odnośnikiem, wypełniony nie', () => {
+    const p = PISMA['wezwanie-do-zaplaty'], st = { opis: 'Wypełnij online:', tekst: 'policzalnia.pl', url: 'https://policzalnia.pl/wzory/wezwanie-do-zaplaty/' };
+    expect(lat(docx(p.nazwa, pustyDruk(p), st))).toContain('word/footer1.xml'); expect(lat(docx(p.nazwa, pustyDruk(p)))).not.toContain('footer1');
+  });
+  it('dział „Praca” zna tylko istniejące pisma', () => { for (const h of Object.values(HUBY)) for (const s of h.pisma) expect(PISMA[s], s).toBeTruthy(); });
 });

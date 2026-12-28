@@ -8,6 +8,7 @@ sekcja: oszczedzanie
 w_skrocie:
   - "Bez terminu w umowie pożyczkę trzeba oddać w <b>6 tygodni od wypowiedzenia</b> (art. 723 KC)."
   - "Pożyczka powyżej <b>1000 zł</b> wymaga formy dokumentowej – wystarczy np. SMS lub e-mail. Bez niej świadkowie są dopuszczalni tylko w wyjątkach."
+  - "Pierwszy krok to pismo: <a href=\"/wzory/wezwanie-do-zaplaty/\">wzór wezwania do zapłaty</a> sam policzy odsetki."
   - "Pozew w <b>e-sądzie</b> kosztuje 1/4 zwykłej opłaty: przy 5000 zł <b>100 zł zamiast 400 zł</b>. Ale tylko dla długów wymagalnych w ostatnich <b>3 latach</b>."
   - "Dług prywatny przedawnia się po <b>6 latach</b>, a dług wobec firmy po 3 – w obu przypadkach z końcem roku."
   - "Koszty sądu i komornika co do zasady <b>płaci dłużnik</b>, jeśli wygrasz."

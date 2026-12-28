@@ -7,6 +7,7 @@ import { r2, zl } from './format';
 import { dodajDni } from './kalendarz';
 import { dodajMiesiace } from './okresy-miesiace';
 import { pracaNaRodzicielskim, sprawdzWniosek } from './urlop-rodzicielski';
+import { MACIERZYNSKI, rodzicielskiMaks } from './macierzynski';
 import { terminSprostowania, terminWysylki } from './swiadectwo-pracy';
 import { koniecNajemca, koniecWlasciciel, type PowodWlasciciela } from './wypowiedzenie-najmu';
 import { odsetkiMaksymalne, pozyczkaPcc3 } from './pozyczka';
@@ -16,9 +17,13 @@ import { zasilekCelowy } from './zasilek-celowy';
 
 export type Dane = Record<string, string>;
 export interface Pole { k: string; e: string; typ?: 'text' | 'date' | 'number' | 'textarea' | 'select' | 'checkbox'; opcje?: [string, string][]; p?: string; wart?: string; gdy?: (d: Dane) => boolean; pomoc?: string }
-export interface Pismo { slug: string; nazwa: string; plik: string; grupy: [string, Pole[]][]; tresc: (d: Dane) => Akapit[]; uwagi?: (d: Dane) => string[] }
+/** Pusty druk w PDF pod /wzory/pdf/<plik>.pdf; `dane` ustawiają wariant, np. pismo właściciela. */
+export interface Druk { plik: string; nazwa: string; podpis: string; stopka: string; dane?: Dane; /** opisy pod polami: nadawca i adresat */ pola: [string, string] }
+export interface Pismo { slug: string; nazwa: string; plik: string; grupy: [string, Pole[]][]; tresc: (d: Dane) => Akapit[]; uwagi?: (d: Dane) => string[]; druki?: Druk[] }
 
 const KROPKI = '……………………………';
+/** Dwie pełne linie do pisania ręcznego (tylko w pustym druku). */
+const LINIE = `\n${'…'.repeat(39)}\n${'…'.repeat(39)}`;
 const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 const jestData = (s?: string) => !!s && /^\d{4}-\d\d-\d\d$/.test(s);
 export const dataSlownie = (s?: string) => (jestData(s) ? `${+s!.slice(8)} ${MIES[+s!.slice(5, 7) - 1]} ${s!.slice(0, 4)} r.` : KROPKI);
@@ -33,6 +38,7 @@ const bez = (s: string) => s.replace(/[.\s]+$/, '');
 
 const wypowiedzenie: Pismo = {
   slug: 'wypowiedzenie-umowy-o-prace', nazwa: 'Wypowiedzenie umowy o pracę', plik: 'wypowiedzenie-umowy-o-prace',
+  druki: [{ plik: 'wypowiedzenie-umowy-o-prace-wzor', pola: ['imię, nazwisko i adres pracownika', 'nazwa i adres pracodawcy'], nazwa: 'Wypowiedzenie umowy o pracę – wzór do wypełnienia', podpis: 'pusty druk PDF', stopka: 'Wypełnij online i policz ostatni dzień umowy:' }],
   grupy: [
     ['Rodzaj pisma', [
       { k: 'tryb', e: 'Jak chcesz odejść?', typ: 'select', opcje: [['wyp', 'za wypowiedzeniem'], ['por', 'za porozumieniem stron']] },
@@ -55,7 +61,7 @@ const wypowiedzenie: Pismo = {
   ],
   tresc: (d) => {
     const por = d.tryb === 'por', w = wynikWyp(d);
-    const umowa = `umowę o pracę zawartą ${dataSlownie(d.umowa) === KROPKI ? `dnia ${KROPKI}` : `dnia ${dataSlownie(d.umowa)}`} na ${d.rodzaj === 'probny' ? 'okres próbny' : d.rodzaj === 'okreslony' ? 'czas określony' : 'czas nieokreślony'}`;
+    const umowa = `umowę o pracę zawartą ${dataSlownie(d.umowa) === KROPKI ? `dnia ${KROPKI}` : `dnia ${dataSlownie(d.umowa)}`} na ${d._druk ? 'czas nieokreślony / czas określony / okres próbny*' : d.rodzaj === 'probny' ? 'okres próbny' : d.rodzaj === 'okreslony' ? 'czas określony' : 'czas nieokreślony'}`;
     const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}`, s: 'tekst' }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: por ? 'Propozycja rozwiązania umowy o pracę za porozumieniem stron' : 'Wypowiedzenie umowy o pracę', s: 'tytul' }];
     if (por) l.push({ t: `Na podstawie art. 30 § 1 pkt 1 Kodeksu pracy proponuję rozwiązać ${umowa} pomiędzy mną a ${v(d, 'prac')}, na mocy porozumienia stron, z dniem ${dataSlownie(d.rozw)}` });
     else l.push({ t: `Na podstawie art. 30 § 1 pkt 2 Kodeksu pracy wypowiadam ${umowa} pomiędzy mną a ${v(d, 'prac')}, z zachowaniem ${w ? `okresu wypowiedzenia wynoszącego ${w.nazwa}` : `okresu wypowiedzenia wynoszącego ${KROPKI}`}. Umowa rozwiąże się z dniem ${w ? dataSlownie(w.rozwiazanie) : KROPKI}` });
@@ -63,6 +69,7 @@ const wypowiedzenie: Pismo = {
     if (d.urlop) l.push({ t: `Proszę o udzielenie mi przed rozwiązaniem umowy należnego urlopu wypoczynkowego.` });
     l.push(podpis('podpis pracownika'));
     l.push({ t: por ? `Wyrażam zgodę na rozwiązanie umowy na powyższych warunkach.\n\n${KROPKI}\ndata i podpis pracodawcy` : `Potwierdzam otrzymanie pisma.\n\n${KROPKI}\ndata i podpis pracodawcy` });
+    if (d._druk) l.push({ t: '* niepotrzebne skreślić', s: 'maly' });
     return l;
   },
   uwagi: (d) => {
@@ -204,6 +211,7 @@ export function sumaWezwania(d: Dane) {
 }
 const wezwanie: Pismo = {
   slug: 'wezwanie-do-zaplaty', nazwa: 'Wezwanie do zapłaty', plik: 'wezwanie-do-zaplaty',
+  druki: [{ plik: 'wezwanie-do-zaplaty-wzor', pola: ['wierzyciel: imię, nazwisko lub nazwa i adres', 'dłużnik: imię, nazwisko lub nazwa i adres'], nazwa: 'Wezwanie do zapłaty – wzór do wypełnienia', podpis: 'pusty druk PDF', stopka: 'Wypełnij online i policz odsetki:' }],
   grupy: [
     ['Kto kogo wzywa?', [{ k: 'kto', e: 'Wierzyciel (ty)', p: 'Jan Kowalski' }, { k: 'adres', e: 'Adres wierzyciela' }, { k: 'dl', e: 'Dłużnik', p: 'Firma sp. z o.o.' }, { k: 'dladr', e: 'Adres dłużnika' }, ...GDZIE]],
     ['Dług', [
@@ -218,7 +226,7 @@ const wezwanie: Pismo = {
   tresc: (d) => {
     const s = sumaWezwania(d), hand = d.ods === 'handlowe', dni = Math.floor(liczba(d.dni)) || 7;
     const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'dl')}\n${v(d, 'dladr')}`, s: 'adresat', b: true }, { t: d.ostatnie ? 'Ostateczne przedsądowe wezwanie do zapłaty' : 'Wezwanie do zapłaty', s: 'tytul' }];
-    l.push({ t: `Wzywam do zapłaty kwoty ${kw(s.razem)} w terminie ${dni} dni od dnia otrzymania tego wezwania.` });
+    l.push({ t: `Wzywam do zapłaty kwoty ${kw(s.razem)} w terminie ${d._druk ? '…………' : dni} dni od dnia otrzymania tego wezwania.` });
     l.push({ t: 'Na kwotę składają się:' }, { t: `– należność główna: ${kw(s.k)}, z tytułu: ${bez(v(d, 'tytul'))}, wymagalna od następnego dnia po ${jestData(d.termin) ? dataSlownie(d.termin) : KROPKI}`, s: 'punkt' });
     if (d.ods !== 'nie') l.push({ t: `– odsetki ustawowe za opóźnienie${hand ? ' w transakcjach handlowych' : ''} naliczone do ${jestData(d.data) ? dataSlownie(d.data) : KROPKI}: ${s.o ? zl(s.o) : `${KROPKI} zł`}`, s: 'punkt' });
     if (d.ods !== 'nie') l.push({ t: `Od następnego dnia do dnia zapłaty należą się dalsze odsetki od należności głównej (${hand ? 'art. 7 ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych' : 'art. 481 Kodeksu cywilnego'}).` });
@@ -364,6 +372,100 @@ const rodzicielski: Pismo = {
   },
 };
 
+/** Wniosek o urlop macierzyński: art. 180 i 180² Kodeksu pracy, art. 30a ustawy zasiłkowej, rozporządzenie Dz.U. 2025 poz. 322 § 2, 14 i 15 */
+const celMac = (d: Dane) => d.cel || 'calosc';
+const poPorodzie = (d: Dane) => ['calosc', 'sam'].includes(celMac(d));
+/** Daty urlopu z formularza: macierzyński liczy się od porodu albo od wcześniejszego startu, tydzień to 7 dni. */
+export function datyMacierzynskiego(d: Dane) {
+  const ile = (Number(d.ile) || 1) as 1 | 2 | 3 | 4 | 5, tygodnie = MACIERZYNSKI[ile], rodz = rodzicielskiMaks(ile);
+  if (!jestData(d.ur)) return { ile, tygodnie, rodz, start: '', koniec: '', rodzOd: '', rodzDo: '' };
+  const start = jestData(d.startp) && d.startp < d.ur ? d.startp : d.ur, koniec = dodajDni(start, tygodnie * 7 - 1), rodzOd = dodajDni(koniec, 1);
+  return { ile, tygodnie, rodz, start, koniec, rodzOd, rodzDo: dodajDni(rodzOd, rodz * 7 - 1) };
+}
+const macierzynski: Pismo = {
+  slug: 'wniosek-o-urlop-macierzynski', nazwa: 'Wniosek o urlop macierzyński', plik: 'wniosek-o-urlop-macierzynski',
+  druki: [{ plik: 'wniosek-o-urlop-macierzynski-wzor', pola: ['imię, nazwisko i adres pracownicy', 'nazwa i adres pracodawcy'], nazwa: 'Wniosek o urlop macierzyński – wzór do wypełnienia', podpis: 'pusty druk PDF', stopka: 'Wypełnij online i policz daty urlopu:' }],
+  grupy: [
+    ['O co prosisz?', [
+      { k: 'cel', e: 'Rodzaj wniosku', typ: 'select', opcje: [['calosc', 'cały urlop po porodzie, zasiłek 81,5%'], ['sam', 'sam macierzyński po porodzie, zasiłek 100%'], ['przed', 'część urlopu przed porodem'], ['szpital', 'dodatkowe tygodnie, bo dziecko było w szpitalu']] },
+    ]],
+    ['Ty i pracodawca', [...osoba(), { k: 'prac', e: 'Nazwa pracodawcy', p: 'Firma sp. z o.o.' }, { k: 'pracadr', e: 'Adres pracodawcy', p: 'ul. Długa 5, 30-002 Kraków' }, ...GDZIE]],
+    ['Dziecko i daty', [
+      { k: 'termin', e: 'Przewidywana data porodu', typ: 'date', pomoc: 'Z zaświadczenia od lekarza.', gdy: (d) => celMac(d) === 'przed' },
+      { k: 'od', e: 'Pierwszy dzień urlopu', typ: 'date', gdy: (d) => celMac(d) === 'przed' },
+      { k: 'ile', e: 'Ile dzieci się urodziło?', typ: 'select', opcje: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5 lub więcej']], gdy: poPorodzie },
+      { k: 'dziecko', e: 'Imię i nazwisko dziecka', p: 'Zofia Kowalska', pomoc: 'Przy bliźniętach wpisz oboje po przecinku.', gdy: (d) => celMac(d) !== 'przed' },
+      { k: 'ur', e: 'Data porodu', typ: 'date', gdy: (d) => celMac(d) !== 'przed' },
+      { k: 'startp', e: 'Początek urlopu, jeśli zaczął się przed porodem', typ: 'date', pomoc: 'Zostaw puste, jeśli urlop zaczął się w dniu porodu.', gdy: poPorodzie },
+      { k: 'koniec', e: 'Ostatni dzień urlopu macierzyńskiego', typ: 'date', gdy: (d) => celMac(d) === 'szpital' },
+      { k: 'dodtyg', e: 'Ile dodatkowych tygodni?', typ: 'number', pomoc: 'Tyle, ile tygodni dziecko spędziło w szpitalu, w granicach limitu z ustawy.', gdy: (d) => celMac(d) === 'szpital' },
+    ]],
+    ['Drugi rodzic', [
+      { k: 'drugi', e: 'Czy weźmie urlop rodzicielski w tym samym czasie?', typ: 'select', opcje: [['nie', 'nie'], ['tak', 'tak']], gdy: (d) => celMac(d) === 'calosc' },
+      { k: 'drugiokres', e: 'W jakim okresie?', p: 'od 1 do 28 marca 2027 r.', gdy: (d) => celMac(d) === 'calosc' && d.drugi === 'tak' },
+    ]],
+  ],
+  tresc: (d) => {
+    const cel = celMac(d), m = datyMacierzynskiego(d), wiele = m.ile > 1;
+    const okres = (a: string, b: string) => `od ${dataSlownie(a)} do ${dataSlownie(b)}`;
+    const tyt = { calosc: 'Wniosek o urlop macierzyński i rodzicielski', sam: 'Wniosek o urlop macierzyński', przed: 'Wniosek o część urlopu macierzyńskiego przed porodem', szpital: 'Wniosek o uzupełniający urlop macierzyński' }[cel]!;
+    const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}`, s: 'tekst' }, { t: `${v(d, 'prac')}\n${v(d, 'pracadr')}`, s: 'adresat', b: true }, { t: tyt, s: 'tytul' }];
+    const zasilek = 'Proszę też o wypłatę zasiłku macierzyńskiego za ten okres.';
+    if (cel === 'przed') {
+      l.push({ t: `Na podstawie art. 180 § 2 Kodeksu pracy proszę o udzielenie mi części urlopu macierzyńskiego przed przewidywaną datą porodu, od dnia ${dataSlownie(d.od)}` });
+      l.push({ t: `Przewidywana data porodu: ${dataSlownie(d.termin)}` }, { t: zasilek }, { t: 'Załącznik: kopia zaświadczenia lekarskiego z przewidywaną datą porodu.' });
+    } else if (cel === 'szpital') {
+      const n = Math.floor(liczba(d.dodtyg)), od = jestData(d.koniec) ? dodajDni(d.koniec, 1) : '';
+      l.push({ t: `Na podstawie art. 180² Kodeksu pracy proszę o udzielenie mi uzupełniającego urlopu macierzyńskiego w wymiarze ${n ? tyg(n) : `${KROPKI} tygodni`}, ${okres(od, od && n ? dodajDni(od, n * 7 - 1) : '')}`.replace(/\.$/, '') + `, w związku z pobytem dziecka w szpitalu po porodzie. Dziecko: ${v(d, 'dziecko')}, ur. ${dataSlownie(d.ur)}` });
+      l.push({ t: `Urlop macierzyński kończy się dnia ${dataSlownie(d.koniec)}` }, { t: zasilek });
+      l.push({ t: 'Oświadczam, że drugi rodzic dziecka nie zamierza korzystać z uzupełniającego urlopu macierzyńskiego ani z zasiłku macierzyńskiego za ten okres.' });
+      l.push({ t: 'Załącznik: zaświadczenie ze szpitala o okresie pobytu dziecka i o jego urodzeniu.' });
+    } else {
+      const wczesniej = m.start && m.start < d.ur;
+      const dziecko = d._druk ? `dziecka (dzieci): ${KROPKI}, dnia ${KROPKI}` : `${wiele ? 'dzieci' : 'dziecka'}: ${v(d, 'dziecko')}, dnia ${dataSlownie(d.ur)}`;
+      l.push({ t: `W związku z urodzeniem ${bez(dziecko)}, na podstawie art. 180 § 1 Kodeksu pracy proszę o udzielenie mi urlopu macierzyńskiego w wymiarze ${d._druk ? '…………' : m.tygodnie} tygodni, ${bez(okres(m.start, m.koniec))}.${wczesniej ? ' Część tego urlopu przypadła przed porodem.' : ''}` });
+      if (cel === 'calosc') {
+        l.push({ t: `Bezpośrednio po nim proszę o urlop rodzicielski w pełnym wymiarze ${d._druk ? '…………' : m.rodz} tygodni, ${bez(okres(m.rodzOd, m.rodzDo))} (art. 182¹d Kodeksu pracy).` });
+        l.push({ t: 'Na podstawie art. 30a ust. 1 ustawy z dnia 25 czerwca 1999 r. o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa proszę o wypłatę zasiłku macierzyńskiego za cały ten okres w wysokości 81,5% podstawy wymiaru.' });
+        l.push({ t: 'Oświadczenia', s: 'sekcja' }, { t: `Na ${wiele ? 'te dzieci' : 'to dziecko'} nie wykorzystano dotychczas urlopu rodzicielskiego ani zasiłku macierzyńskiego za okres tego urlopu.` });
+        l.push({ t: d.drugi === 'tak' ? `W okresie objętym wnioskiem drugi rodzic zamierza korzystać z urlopu rodzicielskiego lub zasiłku macierzyńskiego za okres tego urlopu: ${bez(v(d, 'drugiokres'))}.` : 'W okresie objętym wnioskiem drugi rodzic nie zamierza korzystać z urlopu rodzicielskiego ani zasiłku macierzyńskiego za okres tego urlopu.' });
+      } else l.push({ t: zasilek });
+      l.push({ t: `Załącznik: skrócony odpis aktu urodzenia ${wiele ? 'dzieci' : 'dziecka'} lub jego kopia.` });
+    }
+    l.push(podpis('podpis'), { t: `Potwierdzam otrzymanie wniosku.\n\n${KROPKI}\ndata i podpis pracodawcy` });
+    return l;
+  },
+  uwagi: (d) => {
+    const cel = celMac(d), m = datyMacierzynskiego(d), u: string[] = [], dzis = jestData(d.data) ? d.data : '';
+    if (cel === 'przed') {
+      if (jestData(d.termin)) {
+        const najw = dodajDni(d.termin, -42);
+        if (jestData(d.od) && d.od < najw) u.push(`Przed porodem można wziąć najwyżej 6 tygodni. Najwcześniejszy start: ${dataSlownie(najw)}`);
+        else if (jestData(d.od) && d.od > d.termin) u.push('Ta data jest już po przewidywanym porodzie. Sprawdź daty.');
+      }
+      if (dzis && jestData(d.od) && dodajDni(d.od, -14) < dzis) u.push('Do startu urlopu zostało mniej niż 14 dni. ZUS prosi o wniosek z takim wyprzedzeniem, więc uzgodnij termin z pracodawcą.');
+      u.push('Po porodzie złóż drugi wniosek. Na wybór zasiłku 81,5% masz 21 dni od porodu.');
+      return u;
+    }
+    if (cel === 'szpital') {
+      if (jestData(d.koniec)) {
+        const ost = dodajDni(d.koniec, -21);
+        u.push(`Wniosek złóż najpóźniej ${dataSlownie(ost)}`);
+        if (dzis && dzis > ost) u.push('Ten termin już minął. Poproś pracodawcę, żeby mimo to przyjął wniosek.');
+      }
+      if (liczba(d.dodtyg) > 15) u.push('Dodatkowego urlopu może być najwyżej 15 tygodni.');
+      return u;
+    }
+    if (!m.start) return u;
+    const ost = dodajDni(d.ur, 21);
+    if (jestData(d.startp) && dodajDni(d.startp, 7 * 9) < d.ur) u.push('Sprawdź początek urlopu. Przed porodem można wziąć najwyżej 6 tygodni.');
+    if (cel === 'calosc') {
+      u.push(dzis && dzis > ost ? `Termin na wybór 81,5% minął ${dataSlownie(ost)} Wybierz „sam macierzyński”, a o rodzicielski wystąp osobno.` : `Złóż wniosek najpóźniej ${dataSlownie(ost)} Cały urlop skończy się ${dataSlownie(m.rodzDo)}`);
+    } else u.push(`Ostatni dzień macierzyńskiego: ${dataSlownie(m.koniec)} O rodzicielski poproś osobno, najpóźniej ${dataSlownie(dodajDni(m.rodzOd, -21))}`);
+    return u;
+  },
+};
+
 const swiadectwo: Pismo = {
   slug: 'wniosek-o-sprostowanie-swiadectwa-pracy', nazwa: 'Wniosek w sprawie świadectwa pracy', plik: 'wniosek-swiadectwo-pracy',
   grupy: [
@@ -431,6 +533,10 @@ export function koniecNajmu(d: Dane): string | null {
 const najemNajemca = (d: Dane) => d.strona !== 'wlasciciel';
 const najem: Pismo = {
   slug: 'wypowiedzenie-umowy-najmu', nazwa: 'Wypowiedzenie umowy najmu', plik: 'wypowiedzenie-umowy-najmu',
+  druki: [
+    { plik: 'wypowiedzenie-umowy-najmu-wzor', pola: ['imię, nazwisko i adres najemcy', 'imię, nazwisko i adres właściciela'], nazwa: 'Wypowiedzenie umowy najmu przez najemcę – wzór do wypełnienia', podpis: 'pusty druk PDF dla najemcy', stopka: 'Wypełnij online i policz ostatni dzień najmu:' },
+    { plik: 'wypowiedzenie-umowy-najmu-przez-wlasciciela-wzor', pola: ['imię, nazwisko i adres właściciela', 'imię, nazwisko i adres najemcy'], nazwa: 'Wypowiedzenie umowy najmu przez właściciela z powodu zaległości – wzór do wypełnienia', podpis: 'pusty druk PDF dla właściciela (zaległy czynsz)', stopka: 'Wypełnij online i policz ostatni dzień najmu:', dane: { strona: 'wlasciciel', powod: 'zaleglosc' } },
+  ],
   grupy: [
     ['Kto wypowiada?', [
       { k: 'strona', e: 'Piszę jako', typ: 'select', opcje: [['najemca', 'najemca'], ['wlasciciel', 'właściciel mieszkania']] },
@@ -456,6 +562,7 @@ const najem: Pismo = {
     const umowa = `umowę najmu mieszkania przy ${v(d, 'lokal')}, zawartą dnia ${dataSlownie(d.umowa)}`;
     const l: Akapit[] = [miejsce(d), { t: `${v(d, 'kto')}\n${v(d, 'adres')}` }, { t: `${v(d, 'druga')}\n${v(d, 'drugadr')}`, s: 'adresat', b: true }, { t: 'Wypowiedzenie umowy najmu', s: 'tytul' }];
     if (wady) l.push({ t: `Na podstawie art. 682 Kodeksu cywilnego wypowiadam bez zachowania terminu wypowiedzenia ${umowa}` }, { t: `Mieszkanie ma wady, które zagrażają zdrowiu mieszkających w nim osób: ${bez(v(d, 'wady'))}.` });
+    else if (n && d._druk) l.push({ t: `Wypowiadam ${umowa}` }, { t: `Zachowuję okres wypowiedzenia wynoszący ${KROPKI}, ze skutkiem na koniec miesiąca kalendarzowego. Umowa rozwiąże się z dniem ${KROPKI}` });
     else if (n) {
       const m = Math.floor(liczba(d.mies)), okr = d.umowaTyp === 'okreslona';
       l.push({ t: `Na podstawie ${okr ? `${v(d, 'par')} umowy oraz art. 673 § 3` : m ? 'postanowień umowy oraz art. 673 § 1' : 'art. 688'} Kodeksu cywilnego wypowiadam ${umowa}` });
@@ -463,7 +570,7 @@ const najem: Pismo = {
     } else {
       const [, art] = POWODY_NAJMU[d.powod] ?? POWODY_NAJMU.zaleglosc;
       l.push({ t: `Na podstawie ${art} ustawy z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego wypowiadam ${umowa}` });
-      l.push({ t: `Przyczyna wypowiedzenia: ${bez(v(d, 'opis'))}.` });
+      l.push({ t: d._druk ? `Przyczyna wypowiedzenia:${LINIE}` : `Przyczyna wypowiedzenia: ${bez(v(d, 'opis'))}.` });
       if (d.powod === 'zaleglosc') l.push({ t: `Pismem z dnia ${dataSlownie(d.upo)} uprzedzono o zamiarze wypowiedzenia umowy i wyznaczono dodatkowy, miesięczny termin do zapłaty zaległych i bieżących należności. Termin ten upłynął bezskutecznie.` });
       if (d.powod === 'niszczenie') l.push({ t: `Mimo pisemnego upomnienia z dnia ${dataSlownie(d.upo)} naruszenia nie ustały.` });
       l.push({ t: `Umowa rozwiąże się z dniem ${k ? dataSlownie(k) : KROPKI}` });
@@ -813,5 +920,14 @@ const zasilekCelowyWniosek: Pismo = {
   },
 };
 
-export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek, wypadekDroga, zasilekCelowyWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
+export const PISMA: Record<string, Pismo> = Object.fromEntries([wypowiedzenie, ppk, zal, raty, wezwanie, prowizja, restr, macierzynski, rodzicielski, swiadectwo, najem, pozyczka, separacjaWniosek, opiekaWniosek, kaucjaWezwanie, szkoleniowy, zaliczkaWniosek, wypadekDroga, zasilekCelowyWniosek].map((p) => [p.slug, { ...p, tresc: (d: Dane) => p.tresc(d).map((a) => ({ ...a, t: typo(a.t) })) }]));
 export const domyslne = (p: Pismo): Dane => Object.fromEntries(p.grupy.flatMap(([, x]) => x).map((f) => [f.k, f.wart ?? (f.typ === 'select' ? f.opcje![0][0] : '')]));
+/** Pusty druk do wypełnienia długopisem: neutralne warianty, dłuższe wykropkowane pola i opisy pod nimi. */
+export function pustyDruk(p: Pismo, druk: Druk | undefined = p.druki?.[0]): Akapit[] {
+  const l = p.tresc({ ...domyslne(p), ...druk?.dane, _druk: '1' }).map((a) => ({
+    ...a, t: a.t.split('\n').map((w) => (w === KROPKI ? '…'.repeat(a.s === 'podpis' ? 16 : 19) : /^…+$/.test(w) ? w : w.replaceAll(KROPKI, '…'.repeat(13)))).join('\n'),
+  }));
+  if (!druk) return l;
+  const opisy: Akapit[] = [{ t: 'miejscowość i data', s: 'opisP' }, { t: druk.pola[0], s: 'opisL' }, { t: druk.pola[1], s: 'opisA' }];
+  return l.flatMap((a, i) => (opisy[i] ? [{ ...a, b: false }, opisy[i]] : [a]));
+}
