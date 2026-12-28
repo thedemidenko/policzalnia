@@ -2928,6 +2928,43 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // pierwsza praca – pierwsza i pełna wypłata na rękę, termin, urlop do końca roku, płatne L4
+  'pierwsza-praca': async () => {
+    const { pierwszaPraca } = await import('./pierwsza-praca');
+    return (el) => {
+      const dzis = new Date().toISOString().slice(0, 10), min = '2026-01-01', max = '2027-11-30';
+      const start = dzis >= '2027-01-01' && dzis <= max ? dzis : '2027-01-11';
+      el.innerHTML = `<h3>Ile dostaniesz za pierwszy miesiąc?</h3>
+        <label>Pensja brutto za cały miesiąc (zł)<input type="number" inputmode="decimal" min="0" step="50" value="6000" data-i="b"></label>
+        <label>Pierwszy dzień pracy<input type="date" min="${min}" max="${max}" value="${start}" data-i="s"></label>
+        <label>Umowa<select data-i="u"><option value="etat">umowa o pracę</option><option value="zlecenie">zlecenie, bez nauki</option><option value="student">zlecenie, uczeń lub student</option></select></label>
+        <label class="przelacznik"><input type="checkbox" data-i="m" checked> Nie mam jeszcze 26 lat</label>
+        <label class="przelacznik"><input type="checkbox" data-i="p" checked> Składam PIT-2</label>
+        <label class="przelacznik"><input type="checkbox" data-i="a"> Szkoła lub dyplom w ostatnich 90 dniach</label>
+        <div class="wz-slupki" data-o="s"></div>
+        <div class="wz-wynik"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const i = (k: string) => el.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const data = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const s = i('s').value, umowa = i('u').value as 'etat', do26 = i('m').checked;
+        i('p').closest('label')!.hidden = do26;
+        i('a').closest('label')!.hidden = umowa !== 'etat';
+        if (!/^\d{4}-/.test(s) || s < min || s > max) { o('s').innerHTML = ''; o('werdykt').textContent = 'Wybierz datę'; o('opis').textContent = 'Kalkulator działa dla pracy od stycznia 2026 do listopada 2027 r.'; return; }
+        const x = pierwszaPraca({ brutto: Math.max(0, +i('b').value || 0), start: s, umowa, do26, pit2: i('p').checked, absolwent: i('a').checked });
+        const rows: [string, number, number][] = [['pierwsza wypłata', x.nettoPierwsza, 1], ['pełny miesiąc', x.nettoPelna, 2]];
+        o('s').innerHTML = rows.map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${x.nettoPelna ? ((v / x.nettoPelna) * 100).toFixed(1) : 0}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `${zl(x.nettoPierwsza)} na rękę${x.termin ? ` najpóźniej ${data(x.termin)}` : ''}`;
+        const dni = x.dniPrzepracowane === x.dniMiesiaca ? 'To pełny miesiąc.' : `Liczymy ${x.dniPrzepracowane} z ${x.dniMiesiaca} dni roboczych.`;
+        o('opis').textContent = umowa === 'etat'
+          ? `${dni} Do końca roku uzbierasz ${String(x.urlop).replace('.', ',')} dnia urlopu przy wymiarze 20 dni. Płatne L4 masz ${x.l4Od === s ? 'od pierwszego dnia pracy' : `od ${data(x.l4Od!)}`}. Jeśli to nie jest twoja pierwsza umowa o pracę, urlop liczy się inaczej.`
+          : `${dni} Dzień wypłaty wynika z umowy. ${umowa === ('student' as string) && !do26 ? 'Po 26. urodzinach student płaci od zlecenia składki ZUS i zdrowotną.' : 'Na zleceniu ustawa nie daje płatnego urlopu, a L4 jest płatne tylko z dobrowolną składką chorobową.'}`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // zasiłek celowy z MOPS – próg, właściwa ścieżka, sufit specjalnego i widełki okresowego
   'zasilek-celowy': async () => {
     const { zasilekCelowy } = await import('./zasilek-celowy');

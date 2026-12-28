@@ -49,7 +49,7 @@ zrodla:
     url: https://zielonalinia.gov.pl/umowa-zlecenie-33402/
 autor: redakcja
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-28
 draft: false
 ---
 
@@ -188,7 +188,7 @@ Długie zlecenie na stałym stanowisku, z grafikiem i przełożonym, to jednak k
 
 ## Co, jeśli zlecenie to w praktyce etat?
 
-O tym, czy to umowa o pracę, decyduje sposób pracy, a nie nazwa umowy. Jeśli pracujesz **pod kierownictwem, w miejscu i godzinach wyznaczonych przez firmę i za stałe wynagrodzenie**, to jest stosunek pracy bez względu na nazwę umowy (art. 22 § 1¹ KP), a zastąpienie etatu zleceniem jest niedopuszczalne (art. 22 § 1²).
+O tym, czy to umowa o pracę, decyduje sposób pracy, a nie nazwa umowy. Jeśli pracujesz **pod kierownictwem, w miejscu i godzinach wyznaczonych przez firmę i za stałe wynagrodzenie**, to jest stosunek pracy bez względu na nazwę umowy (art. 22 § 1¹ KP), a zastąpienie etatu zleceniem jest niedopuszczalne (art. 22 § 1²). Co tracisz, a co zyskujesz na początku kariery, porównuje poradnik o [pierwszej pracy na etacie i zleceniu](/poradniki/pierwsza-praca/).
 
 Od **8 lipca 2026 r.** Państwowa Inspekcja Pracy ma nowe uprawnienia:
 

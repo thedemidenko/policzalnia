@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/622/ogl
 autor: redakcja
 date: 2026-11-29
-updated: 2026-12-06
+updated: 2026-12-28
 draft: false
 ---
 
@@ -81,7 +81,7 @@ Ulga przysługuje na:
 - **dzieci pełnoletnie, które się uczą** – do 25. roku życia, w szkole lub na studiach (także za granicą), jeśli ich dochody w 2026 r. nie przekroczyły **23 741,88 zł**, czyli 12-krotności renty socjalnej z grudnia 2026 r. (1978,49 zł),
 - **dzieci pełnoletnie pobierające zasiłek (dodatek) pielęgnacyjny lub rentę socjalną** – bez limitu wieku.
 
-Do limitu 23 741,88 zł wlicza się dochód dziecka z pracy, zlecenia i działalności na skali, a także przychody zwolnione ulgą dla młodych – student, który dorabia na etacie bez podatku, może więc „zabrać” rodzicom ulgę. Nie wlicza się renta rodzinna.
+Do limitu 23 741,88 zł wlicza się dochód dziecka z pracy, zlecenia i działalności na skali, a także przychody zwolnione ulgą dla młodych – student, który dorabia na etacie bez podatku, może więc „zabrać” rodzicom ulgę. Nie wlicza się renta rodzinna. Co jeszcze zmienia się w domu, gdy dziecko idzie do [pierwszej pracy](/poradniki/pierwsza-praca/), opisujemy osobno.
 
 Ulga nie przysługuje od miesiąca, w którym dziecko zawarło małżeństwo albo zostało umieszczone na podstawie orzeczenia sądu w placówce zapewniającej całodobowe utrzymanie.
 

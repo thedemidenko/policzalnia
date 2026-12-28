@@ -41,7 +41,7 @@ zrodla:
     url: https://zielonalinia.gov.pl/urlop-na-zadanie-watpliwosci/
 autor: redakcja
 date: 2026-12-04
-updated: 2026-12-07
+updated: 2026-12-28
 draft: false
 ---
 
@@ -143,7 +143,7 @@ Przy odejściu z pracy za niewykorzystany urlop, także te dni, należy się ekw
 
 ## Czy można wziąć urlop na żądanie w pierwszej pracy lub na okresie próbnym?
 
-Tak, jeśli masz już **jakąkolwiek pulę urlopu**. W pierwszej pracy w życiu urlop nabywasz po każdym przepracowanym miesiącu – po 1/12 wymiaru, czyli 1,67 dnia (art. 153 § 1). Po pierwszym miesiącu masz więc ok. 13 godzin urlopu i możesz z nich wziąć jeden dzień na żądanie.
+Tak, jeśli masz już **jakąkolwiek pulę urlopu**. W pierwszej pracy w życiu urlop nabywasz po każdym przepracowanym miesiącu – po 1/12 wymiaru, czyli 1,67 dnia (art. 153 § 1). Po pierwszym miesiącu masz więc ok. 13 godzin urlopu i możesz z nich wziąć jeden dzień na żądanie. Ile dni uzbierasz do końca roku, pokazuje poradnik o [pierwszej pracy](/poradniki/pierwsza-praca/).
 
 Okres próbny nie ma znaczenia – to zwykła umowa o pracę. U kolejnego pracodawcy w tym samym roku dostajesz urlop proporcjonalny do czasu pracy, ale limit 4 dni na żądanie liczy się łącznie z poprzednią pracą. Ile dni przysługuje przy twoim stażu, pokaże [kalkulator stażu pracy](/praca/staz-pracy/).
 

@@ -44,7 +44,7 @@ zrodla:
   - nazwa: Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych, art. 19 (ISAP)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19971230776
 autor: redakcja
-updated: 2026-12-07
+updated: 2026-12-28
 draft: false
 ---
 
@@ -97,7 +97,7 @@ Ta sama zasada działa, gdy wracasz do pracy po co najmniej miesięcznym [urlopi
 
 W roku, w którym zaczynasz **pierwszą pracę w życiu**, urlop nabywasz „z dołu”: z upływem każdego miesiąca pracy 1/12 wymiaru (art. 153 § 1 Kodeksu pracy). Miesiąc liczy się od dnia rozpoczęcia pracy, a tych ułamków nie zaokrągla się w górę.
 
-**Przykład 4.** Pierwsza praca od 15 marca 2026 r., pełny etat. Pierwsze 1,67 dnia (13,33 godziny) nabywasz po 14 kwietnia, kolejne po 14 maja itd. Do końca roku zbierze się 9 miesięcy, czyli **15 dni**. Od 1 stycznia 2027 r. dostaniesz już pełne 20 dni (albo 26, jeśli masz za sobą studia i 2 lata pracy).
+**Przykład 4.** Pierwsza praca od 15 marca 2026 r., pełny etat. Pierwsze 1,67 dnia (13,33 godziny) nabywasz po 14 kwietnia, kolejne po 14 maja itd. Do końca roku zbierze się 9 miesięcy, czyli **15 dni**. Od 1 stycznia 2027 r. dostaniesz już pełne 20 dni (albo 26, jeśli masz za sobą studia i 2 lata pracy). Tabelę urlopu według miesiąca rozpoczęcia i pierwszą wypłatę znajdziesz w poradniku [pierwsza praca](/poradniki/pierwsza-praca/).
 
 ## Jak liczy się urlop przy zmianie etatu?
 

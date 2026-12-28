@@ -35,7 +35,7 @@ zrodla:
     url: https://www.podatki.gov.pl/pit/formularze-do-pobrania-pit/
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-28
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Kwota zmniejszająca podatek (3600 zł rocznie) to właśnie to, co tworzy [kwot
 
 ## Kto i kiedy składa PIT-2?
 
-- **Pracownik** – u pracodawcy, najlepiej razem z dokumentami przy zatrudnieniu.
+- **Pracownik** – u pracodawcy, najlepiej razem z [dokumentami do pierwszej pracy](/poradniki/pierwsza-praca/) lub kolejnego zatrudnienia.
 - **Zleceniobiorca** – u zleceniodawcy (art. 31b ust. 1 obejmuje też zaliczki od zleceń).
 - **Emeryt i rencista** – nie musi: ZUS **automatycznie** pomniejsza zaliczkę o 1/12, chyba że złożysz w ZUS oświadczenie o 1/24 lub 1/36 albo wniosek o rezygnację (art. 31b ust. 4).
 
