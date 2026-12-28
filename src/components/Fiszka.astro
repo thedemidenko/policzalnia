@@ -1,13 +1,17 @@
 ---
+// Karta z ikoną. Ikonę i krótki opis kalkulatora bierze z src/data/karty.ts na podstawie adresu.
+import { KARTY, ikona, ikonaAdresu } from '../data/karty';
+import { tematPoradnika } from '../data/tematy';
 interface Props { href: string; tytul: string; opis?: string; sekcja: string; nr?: string; strzalka?: string }
-const { href, tytul, opis, sekcja, nr, strzalka = 'Policz →' } = Astro.props;
-const szukaj = `${tytul} ${opis ?? ''}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
+const { href, tytul, opis: opisWlasny, sekcja } = Astro.props;
+const [, a, b] = href.split('/');
+const temat = a === 'poradniki' && b ? tematPoradnika(b) : undefined;
+const opis = (['praca', 'firma', 'kredyty', 'oszczedzanie'].includes(a) && b ? KARTY[b]?.opis : undefined) ?? opisWlasny ?? temat?.nazwa;
+const szukaj = `${tytul} ${opis ?? ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
 ---
 <li data-szukaj={szukaj}>
   <a class="fiszka" href={href} data-sekcja={sekcja}>
-    {nr && <span class="nr">{nr}</span>}
-    <b>{tytul}</b>
-    {opis && <small>{opis}</small>}
-    <span class="strzalka">{strzalka}</span>
+    <i class="hk-ikona" set:html={ikona(temat ? ikonaAdresu(`/poradniki/temat/${temat.slug}/`) : ikonaAdresu(href), 22)} />
+    <span class="fi-tekst"><b>{tytul}</b>{opis && <small>{opis}</small>}</span>
   </a>
 </li>

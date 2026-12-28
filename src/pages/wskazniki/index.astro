@@ -4,17 +4,23 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import KartaWskaznika from '../../components/KartaWskaznika.astro';
 import { breadcrumbs, graf } from '../../lib/schema';
+import { RANKING_PENSJE } from '../../data/ranking-pensje';
+import { POLSKA, pr } from '../../lib/wzrost-pensji';
+import { RANKING_MIESZKANIE } from '../../data/ranking-mieszkanie';
+import { lat, powiat } from '../../lib/mieszkanie-lata';
 import { BLOKI, TOKENY, podstaw } from '../../lib/wskazniki';
 const wsk = (await getCollection('wskazniki', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wskaźniki', url: '/wskazniki/' }];
 const inne = [
+  { href: RANKING_PENSJE.url, nazwa: RANKING_PENSJE.nazwa, wartosc: `+${pr(POLSKA.proc)}`, opis: 'w Polsce przez rok; mapa i ranking 380 powiatów', sekcja: 'praca' },
+  { href: RANKING_MIESZKANIE.url, nazwa: RANKING_MIESZKANIE.nazwa, wartosc: lat(powiat('1465').lata), opis: 'w Warszawie na 50 m²; mapa i ranking 380 powiatów', sekcja: 'kredyty' },
   { href: '/poradniki/placa-minimalna/', nazwa: 'Płaca minimalna od 1.01.2027', wartosc: '4\u00a0950\u00a0zł', opis: 'brutto, 32,30 zł za godzinę na zleceniu', sekcja: 'praca' },
   { href: '/oszczedzanie/kalkulator-odsetek/', nazwa: 'Odsetki za opóźnienie', wartosc: TOKENY.op, opis: 'ustawowe, rocznie', sekcja: 'oszczedzanie' },
   { href: '/firma/odsetki-podatkowe/', nazwa: 'Odsetki podatkowe', wartosc: TOKENY.podatkowe, opis: 'od zaległości w urzędzie skarbowym i ZUS', sekcja: 'firma' },
   { href: '/poradniki/praca-na-emeryturze/', nazwa: 'Dorabianie do emerytury', wartosc: TOKENY.dor_dolny, opis: 'miesięcznie bez zmniejszenia świadczenia', sekcja: 'praca' },
 ];
 ---
-<Base title="Wskaźniki i stawki - płace, stopy, inflacja, ZUS | Policzalnia" description={podstaw('Aktualne wskaźniki: przeciętne wynagrodzenie {{kw}}, mediana {{med}}, stopa NBP {{ref}}, inflacja {{inf}} i limity ZUS – z historią i wykresami.')} schema={graf(breadcrumbs(sciezka))}>
+<Base obraz="/media/og/wskazniki.png" title="Wskaźniki i stawki - płace, stopy, inflacja, ZUS | Policzalnia" description={podstaw('Aktualne wskaźniki: przeciętne wynagrodzenie {{kw}}, mediana {{med}}, stopa NBP {{ref}}, inflacja {{inf}} i limity ZUS – z historią i wykresami.')} schema={graf(breadcrumbs(sciezka))}>
   <Okruszki sciezka={sciezka} />
   <h1>Wskaźniki i stawki</h1>
   <p class="lead">Najważniejsze liczby o pensjach, cenach, stopach procentowych i składkach – z datą, historią, wykresem i plikiem do pobrania. Te same dane zasilają nasze kalkulatory.</p>

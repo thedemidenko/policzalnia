@@ -87,7 +87,7 @@ Dochód netto potrzebny na kredyt na 30 lat ze stopą zmienną 5,28%:
 | 600 000 zł | 8630 zł | 10 780 zł |
 | 800 000 zł | 11 500 zł | 13 250 zł |
 
-Przy wyższych kwotach parze potrzeba więcej niż singlowi, bo do limitu 50% każdy z kredytobiorców musi zarabiać więcej niż przeciętnie. Wyliczenie dla swojej sytuacji zrobisz w kalkulatorze – przełącz na „ile muszę zarabiać”.
+Przy wyższych kwotach parze potrzeba więcej niż singlowi, bo do limitu 50% każdy z kredytobiorców musi zarabiać więcej niż przeciętnie. Wyliczenie dla swojej sytuacji zrobisz w kalkulatorze – przełącz na „ile muszę zarabiać”. Ile kosztuje metr i ile się zarabia w Twoim powiecie, pokazuje [ranking dostępności mieszkań](/wskazniki/ile-lat-pracy-na-mieszkanie/).
 
 ## Jak bank liczy zdolność kredytową?
 

@@ -51,10 +51,11 @@ import { TEMATY, urlTematu } from '../data/tematy';
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:image" content={ogObraz} />
-    {!obraz && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    {(!obraz || obraz.startsWith('/media/og/')) && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
     <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     {artykul && <><meta property="article:published_time" content={artykul.opublikowano} /><meta property="article:modified_time" content={artykul.zmieniono} /></>}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -126,7 +127,7 @@ import { TEMATY, urlTematu } from '../data/tematy';
       <nav class="szuflada-reszta" aria-label="Narzędzia">
         <a href="/wskazniki/">Wskaźniki</a><a href="/terminarz/">Terminarz 2027</a><a href="/terminarz/wyplaty-swiadczen/">Terminy wypłat ZUS</a><a href="/wzory/">Wzory pism</a>
       </nav>
-      <nav class="szuflada-info" aria-label="Informacje">{strony.filter((x) => ['o-nas', 'metodologia', 'kontakt', 'wspolpraca'].includes(x.data.slug)).map((x) => <a href={`/${x.data.slug}/`}>{x.data.title}</a>)}</nav>
+      <nav class="szuflada-info" aria-label="Informacje">{strony.filter((x) => ['o-nas', 'metodologia', 'kontakt', 'wspolpraca'].includes(x.data.slug)).map((x) => <a href={`/${x.data.slug}/`}>{x.data.title}</a>)}<a href="/dla-mediow/">Dla mediów</a></nav>
     </dialog>
     <dialog class="szukajka" id="szukajka" aria-label="Szukaj w Policzalni">
       <div class="szukajka-pole">
@@ -160,7 +161,7 @@ import { TEMATY, urlTematu } from '../data/tematy';
           </nav>
         </div>
         <div class="stopka-dol">
-          <nav aria-label="Informacje">{strony.map((s) => <a href={`/${s.data.slug}/`}>{s.data.title}</a>)}<a href="#" data-ck-open>Ustawienia cookies</a></nav>
+          <nav aria-label="Informacje">{strony.map((s) => <a href={`/${s.data.slug}/`}>{s.data.title}</a>)}<a href="/dla-mediow/">Dla mediów</a><a href="#" data-ck-open>Ustawienia cookies</a></nav>
           <p>© {new Date().getFullYear()} {site.name}. Wyniki kalkulatorów mają charakter informacyjny i nie stanowią porady podatkowej.</p>
         </div>
       </div>

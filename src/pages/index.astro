@@ -5,9 +5,12 @@ import KartaPoradnika from '../components/KartaPoradnika.astro';
 import KartaWskaznika from '../components/KartaWskaznika.astro';
 import { DZIALY, czasCzytania } from '../lib/poradniki';
 import { podstaw } from '../lib/wskazniki';
+import { RANKING_MIESZKANIE } from '../data/ranking-mieszkanie';
+import { lat, powiat } from '../lib/mieszkanie-lata';
 import { obliczRok, placaMinimalna } from '../lib/wynagrodzenie';
 import { ROK, dzien, terminy } from '../lib/terminy';
 import { NARZEDZIA, NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE, TOP_DZIALU } from '../data/glowna';
+import { ikona, KARTY } from '../data/karty';
 import site from '../site.json';
 import '../styles/glowna.css';
 
@@ -36,25 +39,6 @@ const aktualizacja = [...kalk.map((e) => e.data.updated), ...wszystkiePor.map((p
   .filter((d): d is Date => !!d).sort((a, b) => +b - +a)[0];
 const dataPl = (d: Date) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-const IKONY: Record<string, string> = {
-  teczka: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
-  laptop: '<rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20M10 9.5l-2 1.5 2 1.5M14 9.5l2 1.5-2 1.5"/>',
-  dom: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
-  wozek: '<path d="M4 4h2l1 9h11a4 4 0 0 0-4-6H8"/><circle cx="9" cy="19" r="2"/><circle cx="17" cy="19" r="2"/>',
-  drzwi: '<path d="M5 21V4a1 1 0 0 1 1-1h9v18M3 21h18M15 3l4 2v16"/><circle cx="12" cy="12" r=".8"/>',
-  kotwica: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 11h8"/>',
-  klucz: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
-  lezak: '<path d="M4 20 9 9h6l-3 6h7l1 5M9 9 7 4"/><path d="M3 20h18"/>',
-  auto: '<path d="M3 16.5V13l2.2-4.5h10.3L19 12.5h1.5a.5.5 0 0 1 .5.5v3.5H3zM8 8.5v4M3 12.5h16"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
-  walizka: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V4h6v3M9 11v4M15 11v4M7 21h.01M17 21h.01"/>',
-  zarowka: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
-  metka: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
-  dokument: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
-  globus: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-  budynek: '<path d="M4 21V5l8-2v18M12 8h8v13M3 21h18M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
-  rozstaje: '<path d="M12 21v-6M12 15 6 7M12 15l6-8M3.5 8.5 6 7l.5 3M20.5 8.5 18 7l-.5 3"/>',
-};
-const ikona = (n: string) => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKONY[n] ?? ''}</svg>`;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -122,11 +106,11 @@ const schema = {
       {popularne.map((e, i) => (
         <li class:list={[{ duzy: i === 0 }]} data-sekcja={e.data.sekcja}>
           <a href={`/${e.data.sekcja}/${e.data.slug}/`}>
-            <span class="gb-dzial">{DZIALY[e.data.sekcja]}</span>
+            <span class="gb-gora"><i class="gb-ikona" set:html={ikona(KARTY[e.data.slug].ikona, 24)} /><span class="gb-dzial">{DZIALY[e.data.sekcja]}</span></span>
             <b>{NAZWY_MENU[e.data.slug] ?? nazwa(e)}</b>
             {i === 0
-              ? <><span class="gb-lead">{e.data.lead}</span><span class="gb-fakt"><small>Płaca minimalna {ROK}</small><strong>{zl(pm)} zł</strong><small>brutto = <mark>{zl(pmNetto)} zł</mark> na rękę</small></span></>
-              : <span class="gb-lead">{e.data.lead}</span>}
+              ? <><span class="gb-lead">Wpisz kwotę brutto, na rękę albo budżet pracodawcy. Zobaczysz składki, podatek i wypłaty w każdym miesiącu.</span><span class="gb-fakt"><small>Płaca minimalna {ROK}</small><strong>{zl(pm)} zł</strong><small>brutto = <mark>{zl(pmNetto)} zł</mark> na rękę</small></span></>
+              : <span class="gb-lead">{KARTY[e.data.slug].opis}</span>}
             <span class="gb-strzalka" aria-hidden="true">→</span>
           </a>
         </li>
@@ -137,7 +121,7 @@ const schema = {
   <section class="gl-sekcja" aria-labelledby="h-narzedzia">
     <div class="gl-naglowek"><h2 id="h-narzedzia">Liczenie na co dzień</h2><p>Proste liczenie na co dzień – bez wpisywania pensji i umów.</p></div>
     <ul class="gl-narzedzia">
-      {NARZEDZIA.map((n) => <li><a href={n.h}><b>{n.t}</b><span>{n.o}</span></a></li>)}
+      {NARZEDZIA.map((n) => <li><a href={n.h}><i set:html={ikona(KARTY[n.h.split('/')[2]].ikona, 22)} /><b>{n.t}</b><span>{n.o}</span></a></li>)}
     </ul>
   </section>
 
@@ -189,7 +173,7 @@ const schema = {
 
   <section class="gl-sekcja" aria-labelledby="h-wsk">
     <div class="gl-naglowek"><h2 id="h-wsk">Aktualne wskaźniki</h2><a href="/wskazniki/">Wszystkie wskaźniki →</a></div>
-    <ul class="wsk-karty">{wsk.map((w) => <KartaWskaznika href={`/wskazniki/${w.data.slug}/`} nazwa={w.data.nazwa_krotka} wartosc={podstaw(w.data.wartosc)} opis={podstaw(w.data.opis)} sekcja={w.data.sekcja} />)}</ul>
+    <ul class="wsk-karty">{wsk.map((w) => <KartaWskaznika href={`/wskazniki/${w.data.slug}/`} nazwa={w.data.nazwa_krotka} wartosc={podstaw(w.data.wartosc)} opis={podstaw(w.data.opis)} sekcja={w.data.sekcja} />)}<KartaWskaznika href={RANKING_MIESZKANIE.url} nazwa={RANKING_MIESZKANIE.nazwa} wartosc={lat(powiat('1465').lata)} opis="w Warszawie na 50 m² – mapa 380 powiatów" sekcja="kredyty" /></ul>
   </section>
 
   {poradniki.length > 0 && (

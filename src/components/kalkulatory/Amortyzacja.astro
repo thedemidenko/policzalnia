@@ -81,7 +81,7 @@ const MIES = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lip
     const n = w.harmonogram.length;
     $('am-lata').textContent = n ? `${n} ${n === 1 ? 'rok' : n < 5 ? 'lata' : 'lat'} (${w.harmonogram[0].rok}–${w.harmonogram[n - 1].rok})` : '–';
     document.querySelectorAll<HTMLElement>('.paragon [data-autoo]').forEach((x) => (x.hidden = !osobowy || w.udzialKosztow >= 1));
-    $('am-udz').textContent = `${Math.round(w.udzialKosztow * 1000) / 10}% odpisów`;
+    $('am-udz').textContent = `${(Math.round(w.udzialKosztow * 1000) / 10).toLocaleString('pl-PL')}% odpisów`;
     ustawKwote($('am-wynik'), w.sumaKosztow);
     $('am-plan').innerHTML = w.harmonogram.map((q) => `<tr><td>${q.rok}</td><td><b>${zl(q.odpis)}</b></td><td>${zl(q.koszt)}</td><td>${zl(q.umorzenie)}</td><td>${zl(q.netto)}</td></tr>`).join('');
     const uwagi: string[] = [];

@@ -22,7 +22,9 @@
 }
 .hub-top-lista a:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--tusz); color: #fff; }
 .hub-top-lista b { font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.2; padding-right: 28px; }
-.hub-top-lista small { font-size: .85rem; line-height: 1.45; opacity: .88; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hub-top-lista small { font-size: .9rem; line-height: 1.4; opacity: .92; }
+.hub-top-lista .hk-ikona { margin-bottom: 8px; background: color-mix(in srgb, currentColor 16%, transparent); color: inherit; }
+.hub-top-lista a:hover .hk-ikona { background: var(--zakreslacz); color: #17192b; }
 .hub-top-lista span { position: absolute; top: 16px; right: 16px; font-weight: 800; font-size: 1.1rem; transition: translate .15s; }
 .hub-top-lista a:hover span { translate: 3px 0; }
 @media (prefers-color-scheme: dark) { .hub-top-lista a, .hub-top-lista a:hover { color: #0f1440; } }
@@ -36,15 +38,14 @@
 
 /* Grupy kalkulatorów */
 .hub-grupa { margin-top: 34px; scroll-margin-top: 130px; }
-.hub-karty { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.hub-karty { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .hub-karty a {
-  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border-radius: var(--r); text-decoration: none; color: var(--tusz);
-  background: var(--kartka); border: 1.5px solid var(--tusz); border-left: 5px solid var(--kolor-dzialu); transition: translate .15s, box-shadow .15s;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; height: 100%; padding: 14px 16px 14px 14px; border-radius: var(--r); text-decoration: none; color: var(--tusz);
+  background: var(--kartka); border: 1.5px solid var(--tusz); transition: translate .15s, box-shadow .15s;
 }
 .hub-karty a:hover { translate: -2px -2px; box-shadow: 4px 4px 0 var(--kolor-dzialu); color: var(--tusz); }
-.hub-karty b { font-size: 1.05rem; letter-spacing: -.01em; line-height: 1.25; }
-.hub-karty small { color: var(--olowek); font-size: .85rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hk-policz { margin-top: auto; padding-top: 4px; font: 600 .8rem var(--mono); color: var(--kolor-dzialu); }
+.hub-karty b { display: block; font-size: 1.05rem; letter-spacing: -.01em; line-height: 1.25; }
+.hub-karty small { display: block; margin-top: 3px; color: var(--olowek); font-size: .86rem; line-height: 1.4; }
 .hub-brak { margin: 30px 0 0; padding: 18px; border: 1.5px dashed var(--tusz); border-radius: var(--r); }
 .hub-brak button { border: 0; background: none; padding: 0; font: inherit; color: var(--dlugopis); text-decoration: underline; cursor: pointer; }
 
@@ -79,11 +80,8 @@
   .hub-top-lista span { top: 12px; right: 12px; }
   .hub-sekcja .karty-poradnikow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 10px; padding: 4px 16px 10px 0; margin-right: -16px; }
   .hub-sekcja .karty-poradnikow > li { flex: 0 0 80%; scroll-snap-align: start; }
-  /* karty kalkulatorów: tytuł + jedna linia opisu + strzałka – lista o ~40% krótsza */
   .hub-karty { gap: 8px; }
-  .hub-karty a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 14px; }
+  .hub-karty a { padding: 11px 12px; gap: 12px; }
   .hub-karty b { font-size: 1rem; }
-  .hub-karty small { -webkit-line-clamp: 1; line-clamp: 1; font-size: .8rem; }
-  .hub-karty .hk-policz { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; font-size: 0; }
-  .hub-karty .hk-policz::after { content: "→"; font-size: 1.15rem; }
+  .hub-karty small { font-size: .82rem; margin-top: 1px; }
 }

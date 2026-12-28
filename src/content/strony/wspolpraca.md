@@ -10,7 +10,7 @@ Jesteśmy otwarci na współpracę – i to nie jest formułka. Policzalnia pows
 ## Z kim chętnie współpracujemy?
 
 - **Z księgowymi, doradcami podatkowymi, radcami prawnymi i adwokatami.** Każdy przepis ma swoje „ale”, które najlepiej zna ktoś, kto rozlicza klientów na co dzień. Chętnie dodamy Twój komentarz ekspercki do poradnika – z podpisem i linkiem do Twojej strony.
-- **Z dziennikarzami i redakcjami.** Policzymy dla Ciebie konkretny przypadek – ile ktoś dostanie na rękę po zmianie przepisów, ile zapłaci podatku, jak zmieni się rata – i wyjaśnimy, skąd bierze się wynik. Wyliczenia możesz cytować ze wskazaniem źródła.
+- **Z dziennikarzami i redakcjami.** Policzymy dla Ciebie konkretny przypadek – ile ktoś dostanie na rękę po zmianie przepisów, ile zapłaci podatku, jak zmieni się rata – i wyjaśnimy, skąd bierze się wynik. Wyliczenia możesz cytować ze wskazaniem źródła. Gotowy materiał z mapą i danymi do pobrania to ranking [ile lat pracy na mieszkanie w każdym powiecie](/wskazniki/ile-lat-pracy-na-mieszkanie/). Więcej liczb, wykresów i gotowych zdań jest na stronie [dla mediów](/dla-mediow/).
 - **Z firmami finansowymi, kadrowymi i księgowymi.** Banki, biura rachunkowe, programy do faktur czy kadr, porównywarki – jeśli Wasz produkt realnie pomaga naszym czytelnikom, porozmawiajmy o formie, która będzie uczciwa wobec obu stron.
 - **Z organizacjami społecznymi, fundacjami i instytucjami.** Pomagacie seniorom, rodzicom, osobom w długach albo bezrobotnym? Chętnie przygotujemy prosty kalkulator lub poradnik pod potrzeby Waszych podopiecznych.
 - **Z uczelniami, szkołami i edukatorami finansowymi.** Kalkulatory dobrze sprawdzają się na lekcjach przedsiębiorczości i warsztatach – możemy pomóc w przygotowaniu materiałów.

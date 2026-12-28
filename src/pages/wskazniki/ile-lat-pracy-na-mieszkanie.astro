@@ -1,0 +1,198 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import Faq from '../../components/Faq.astro';
+import Autor from '../../components/Autor.astro';
+import Reklama from '../../components/Reklama.astro';
+import Fiszka from '../../components/Fiszka.astro';
+import MapaLat from '../../components/MapaLat.astro';
+import { RANKING_MIESZKANIE as M } from '../../data/ranking-mieszkanie';
+import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
+import { KROCEJ, MEDIANA_LAT, MEDIANA_LAT_POPRZ, METRAZ, MIN_TRANSAKCJI, POWIATY, RANKING, ROK_DANYCH as ROK, WOJEWODZKIE, cytat, jedna, lat, lataPracy, pelna, powiat, zl, type Powiat } from '../../lib/mieszkanie-lata';
+
+const updated = new Date(M.updated);
+const dataPl = updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const url = M.url;
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wskaźniki', url: '/wskazniki/' }, { nazwa: M.nazwa, url }];
+const waw = powiat('1465'), krk = powiat('1261'), ldz = powiat('1061'), sopot = powiat('2264'), walb = powiat('0265'), gorz = powiat('0861');
+const p1 = RANKING[0], ost = RANKING[RANKING.length - 1];
+const poza = POWIATY.length - RANKING.length;
+const zPoprz = RANKING.filter((p) => p.lataPoprz > 0).length;
+const m2 = (x: number) => `${x.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0m²`;
+const wszystkie = [...RANKING, ...POWIATY.filter((p) => p.malo)];
+const zmiana = (p: Powiat) => { const d = Math.round(p.lata * 10) / 10 - Math.round(p.lataPoprz * 10) / 10; return Math.abs(d) < 0.05 ? 'bez zmian' : `${d > 0 ? '+' : '−'}${jedna(Math.abs(d))}`; };
+const czesc = [100, 50, 30, 20];
+const przyklady = [krk, waw, ldz, gorz, ost];
+const opis = `Na 50 m² w Warszawie trzeba odkładać całą pensję przez ${jedna(waw.lata)} roku, a w Twoim powiecie? Mapa i ranking 380 powiatów z danych GUS za ${ROK} r.`;
+const faq = [
+  { pytanie: 'Gdzie w Polsce najdłużej pracuje się na mieszkanie?', odpowiedz: `W powiecie tatrzańskim. Na 50 m² trzeba tam odkładać całą medianę pensji na rękę przez ${lat(p1.lata)}. Drugi jest Sopot (${lat(sopot.lata)}), a spośród miast wojewódzkich najwyżej jest Kraków (${lat(krk.lata)}).` },
+  { pytanie: 'Gdzie mieszkanie jest najłatwiej dostępne?', odpowiedz: `W powiecie ${ost.nazwa === 'górowski' ? 'górowskim' : ost.nazwa} na Dolnym Śląsku – ${lat(ost.lata)}. Metr mieszkania kosztował tam w ${ROK} r. ${zl(ost.cena)} (mediana), a pensja na rękę wynosiła ${zl(ost.netto)}.` },
+  { pytanie: 'Ile lat pracuje się na mieszkanie w Warszawie?', odpowiedz: `${jedna(waw.lata)} roku, jeśli odkładasz całą medianę pensji na rękę (${zl(waw.netto)}) i kupujesz 50 m² po ${zl(waw.cena)} za metr. Gdy odkładasz 30% pensji, robi się z tego ${lat(lataPracy(waw.cena, waw.netto, METRAZ, 30))}.` },
+  { pytanie: 'Czy wynik oznacza, że po tylu latach naprawdę kupię mieszkanie?', odpowiedz: 'Nie. To miara do porównywania miejsc: zakłada odkładanie całej pensji, bez kosztów życia, kredytu, odsetek i zmian cen. Dwie osoby z taką samą pensją uzbierają tę kwotę dwa razy szybciej.' },
+  { pytanie: 'Czy mogę wykorzystać mapę i dane w swoim artykule?', odpowiedz: 'Tak, bezpłatnie. Podaj źródło: Policzalnia.pl na podstawie danych GUS, najlepiej z linkiem do tej strony. Możesz pobrać plik CSV i obraz mapy albo wstawić mapę interaktywną.' },
+];
+const schema = graf(
+  breadcrumbs(sciezka),
+  {
+    '@type': 'Dataset', name: `Ile lat pracy na mieszkanie – ranking powiatów ${ROK}`, description: opis, url: abs(url), inLanguage: 'pl-PL', dateModified: M.updated, isAccessibleForFree: true,
+    temporalCoverage: String(ROK), spatialCoverage: 'Polska', keywords: ['ceny mieszkań', 'mediana zarobków', 'dostępność mieszkań', 'powiaty'],
+    variableMeasured: ['liczba lat pracy na mieszkanie 50 m²', 'mediana ceny m²', 'mediana pensji na rękę'],
+    creator: { '@type': 'Organization', name: 'Policzalnia', url: abs('/') }, isBasedOn: M.zrodla.map((z) => z.url), image: abs(M.png),
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs(M.csv) }],
+  },
+  faqPage(faq),
+);
+const spis = [
+  ['najdluzej', 'Gdzie na mieszkanie pracuje się najdłużej?'], ['najkrocej', 'Gdzie na mieszkanie pracuje się najkrócej?'], ['wojewodzkie', 'Jak wypadają miasta wojewódzkie?'],
+  ['rok-do-roku', 'Czy o mieszkanie jest łatwiej niż rok temu?'], ['czesc', 'Ile to trwa, gdy odkładasz część pensji?'], ['wszystkie', 'Jak wypada Twój powiat na tle innych?'],
+  ['metoda', 'Jak to policzyliśmy?'], ['cytowanie', 'Jak zacytować ranking i pobrać mapę?'],
+] as const;
+const T = Object.fromEntries(spis);
+const kalkW = await getCollection('kalkulatory', (e) => !e.data.draft);
+const kalk = ['kredyt-hipoteczny', 'zdolnosc-kredytowa', 'koszty-zakupu-mieszkania'].map((s) => kalkW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const porW = await getCollection('poradniki', (e) => !e.data.draft);
+const por = ['kupic-czy-wynajmowac-mieszkanie', 'wklad-wlasny', 'jak-zwiekszyc-zdolnosc-kredytowa'].map((s) => porW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const kod = `<iframe src="https://policzalnia.pl/embed/mapa-mieszkanie/" width="100%" height="800" style="border:0" loading="lazy" title="Mapa: ile lat pracy na mieszkanie"></iframe>\n<p>Źródło: <a href="${abs(url)}">Policzalnia.pl</a></p>`;
+---
+<Base title={M.meta_title} description={opis} schema={schema} sprawdzone={updated} sidebar obraz={M.og}>
+  <Okruszki sciezka={sciezka} />
+  <div class="poradnik-meta" data-sekcja="kredyty"><a class="pm-dzial" href="/wskazniki/">Wskaźniki</a><span>aktualizacja <time datetime={M.updated}>{dataPl}</time></span></div>
+  <h1>Ile lat pracy na mieszkanie w Twoim powiecie?</h1>
+  <p class="wsk-odpowiedz">Na 50 m² w Warszawie trzeba odkładać całą pensję na rękę przez <b>{lat(waw.lata)}</b>, w powiecie tatrzańskim przez <b>{lat(p1.lata)}</b>, a w górowskim przez <b>{lat(ost.lata)}</b>. Porównaliśmy ceny mieszkań i zarobki we wszystkich 380 powiatach.</p>
+
+  <section class="lat-kalk" aria-labelledby="lat-h">
+    <h2 id="lat-h">Sprawdź swój powiat</h2>
+    <div class="lat-pola">
+      <label class="lat-szer">Miasto lub powiat<input id="lat-powiat" list="lat-lista" type="text" autocomplete="off" placeholder="np. Rzeszów, krakowski" /></label>
+      <label>Mieszkanie, m²<input id="lat-m2" type="number" inputmode="decimal" min="10" max="300" value={METRAZ} /></label>
+      <label>Twoja pensja na rękę, zł<input id="lat-pensja" type="number" inputmode="decimal" min="0" placeholder="mediana" /></label>
+      <label>Jaką część odkładasz?<select id="lat-procent">{czesc.map((c) => <option value={c}>{c === 100 ? 'całą pensję' : `${c}%`}</option>)}</select></label>
+    </div>
+    <datalist id="lat-lista">{[...POWIATY].sort((a, b) => a.nazwa.localeCompare(b.nazwa, 'pl')).map((p) => <option value={`${p.nazwa}, ${p.woj}`} />)}</datalist>
+    <div class="lat-wynik" aria-live="polite">
+      <p class="lat-duze"><b id="lat-liczba">{jedna(waw.lata)} roku</b> <span id="lat-gdzie">Warszawa, woj. mazowieckie</span></p>
+      <p id="lat-szczegoly">Mediana ceny: {zl(waw.cena)} za m². Mediana pensji: {zl(waw.netto)} na rękę. Miejsce {waw.miejsce} z {RANKING.length} (1 = najdłużej).</p>
+      <p class="lat-cytat"><q id="lat-cytat">{cytat(waw, waw.lata, METRAZ)}</q></p>
+      <button type="button" class="przycisk" id="lat-kopiuj">Kopiuj zdanie</button>
+    </div>
+  </section>
+
+  <MapaLat><p class="ml-zrodlo">Kliknij powiat, żeby zobaczyć go wyżej w wyliczeniu. Źródło: obliczenia Policzalni na podstawie danych GUS. <a href={M.csv} download>Pobierz dane (CSV)</a>, <a href={M.png} download>pobierz mapę (PNG)</a></p></MapaLat>
+
+  <div class="liczby-kafle">
+    <div class="lk-kafel"><b>{lat(MEDIANA_LAT)}</b><span>tyle lub mniej wystarczy w połowie powiatów</span></div>
+    <div class="lk-kafel"><b>{Math.round(p1.lata / ost.lata)} razy</b><span>różnica między pierwszym a ostatnim powiatem</span></div>
+    <div class="lk-kafel"><b>{KROCEJ} z {zPoprz}</b><span>w tylu powiatach czas skrócił się przez rok</span></div>
+    <div class="lk-kafel"><b>{m2(waw.m2)}</b><span>tyle mieszkania kupisz za miesięczną pensję w Warszawie</span></div>
+  </div>
+
+  <details class="spis-tresci"><summary>Spis treści</summary><ol>{spis.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></details>
+
+  <article class="tresc">
+    <h2 id="najdluzej">{T.najdluzej}</h2>
+    <p>Na czele są góry i morze, a nie największe miasta. Metr mieszkania w powiecie tatrzańskim kosztował w {ROK} r. {zl(p1.cena)} – więcej niż w Warszawie ({zl(waw.cena)}). Mediana pensji na rękę to jednak {zl(p1.netto)}, o {zl(waw.netto - p1.netto)} mniej niż w stolicy.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Miejsce</th><th>Powiat</th><th>Lata pracy na 50 m²</th><th>Cena m²</th><th>Pensja na rękę</th></tr></thead>
+      <tbody>{RANKING.slice(0, 10).map((p) => <tr><td>{p.miejsce}</td><td>{pelna(p)}</td><td><b>{jedna(p.lata)}</b></td><td>{zl(p.cena)}</td><td>{zl(p.netto)}</td></tr>)}</tbody>
+    </table></div>
+    <p>W miejscowościach turystycznych mieszkania kupują też osoby z innych regionów: na wynajem albo na wakacje. Ceny są wtedy wyższe, niż wynikałoby z miejscowych pensji. To nasze wyjaśnienie, bo dane GUS nie pokazują, skąd jest kupujący.</p>
+
+    <h2 id="najkrocej">{T.najkrocej}</h2>
+    <p>W powiecie górowskim na Dolnym Śląsku wystarczy {lat(ost.lata)}. Pensje są tam zbliżone do tych z powiatów turystycznych, ale metr mieszkania kosztuje {zl(ost.cena)}.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Miejsce</th><th>Powiat</th><th>Lata pracy na 50 m²</th><th>Cena m²</th><th>Pensja na rękę</th></tr></thead>
+      <tbody>{RANKING.slice(-10).reverse().map((p) => <tr><td>{p.miejsce}</td><td>{pelna(p)}</td><td><b>{jedna(p.lata)}</b></td><td>{zl(p.cena)}</td><td>{zl(p.netto)}</td></tr>)}</tbody>
+    </table></div>
+    <p>Niska cena ma też drugą stronę: często oznacza starsze budynki, mieszkania do remontu i mniej ofert pracy w okolicy. Wśród miast na prawach powiatu krótko pracuje się na mieszkanie m.in. w Wałbrzychu ({lat(walb.lata)}).</p>
+
+    <h2 id="wojewodzkie">{T.wojewodzkie}</h2>
+    <p>Najdłużej pracuje się na mieszkanie w Krakowie, nie w Warszawie. Metr jest tam tańszy o {zl(waw.cena - krk.cena)}, ale mediana pensji na rękę niższa o {zl(waw.netto - krk.netto)}. Najkrócej – w Gorzowie Wielkopolskim.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Miasto</th><th>Lata pracy na 50 m²</th><th>Zmiana od {ROK - 1} r.</th><th>Cena m²</th><th>Pensja na rękę</th><th>Ile kupisz za jedną pensję</th></tr></thead>
+      <tbody>{WOJEWODZKIE.map((p) => <tr><td>{p.nazwa}</td><td><b>{jedna(p.lata)}</b></td><td>{zmiana(p)}</td><td>{zl(p.cena)}</td><td>{zl(p.netto)}</td><td>{m2(p.m2)}</td></tr>)}</tbody>
+    </table></div>
+    <p>Pensję w innych miastach i grupach wieku pokazuje <a href="/wskazniki/mediana-zarobkow/">mediana zarobków w powiatach</a>.</p>
+
+    <h2 id="rok-do-roku">{T['rok-do-roku']}</h2>
+    <p>W większości miejsc tak. Czas skrócił się w {KROCEJ} z {zPoprz} powiatów, bo pensje wzrosły tam mocniej niż ceny mieszkań. Środkowy wynik spadł z {jedna(MEDIANA_LAT_POPRZ)} do {lat(MEDIANA_LAT)}.</p>
+    <p>W Warszawie było {jedna(waw.lataPoprz)}, jest {jedna(waw.lata)}. W powiecie tatrzańskim {jedna(p1.lataPoprz)} i {jedna(p1.lata)}. Gdzie zarobki rosną najszybciej, pokazuje <a href="/wskazniki/gdzie-rosna-pensje/">ranking wzrostu pensji</a>. Są też wyjątki: w Szczecinie, Rzeszowie i Poznaniu pracuje się na mieszkanie trochę dłużej niż rok wcześniej.</p>
+
+    <h2 id="czesc">{T.czesc}</h2>
+    <p>Mało kto odłoży całą pensję. Przy 30% czas wydłuża się ponad trzykrotnie, dlatego większość osób kupuje mieszkanie na kredyt, a odkłada tylko <a href="/poradniki/wklad-wlasny/">wkład własny</a>.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Miejsce</th>{czesc.map((c) => <th>{c === 100 ? 'Cała pensja' : `${c}% pensji`}</th>)}</tr></thead>
+      <tbody>{przyklady.map((p) => <tr><td>{pelna(p)}</td>{czesc.map((c) => <td>{jedna(lataPracy(p.cena, p.netto, METRAZ, c))}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p>Liczby w tabeli to lata, bez odsetek od oszczędności i zmian cen. Ile pożyczy Ci bank, sprawdzisz w <a href="/kredyty/zdolnosc-kredytowa/">kalkulatorze zdolności kredytowej</a>, a czy zakup w ogóle się opłaca – w poradniku <a href="/poradniki/kupic-czy-wynajmowac-mieszkanie/">kupić czy wynajmować mieszkanie</a>.</p>
+
+    <h2 id="wszystkie">{T.wszystkie}</h2>
+    <p>Miejsce 1 oznacza najdłuższy czas. {poza} powiatów jest na końcu tabeli bez miejsca, bo sprzedano tam mniej niż {MIN_TRANSAKCJI} mieszkań w ciągu roku i mediana ceny może być przypadkowa.</p>
+    <div class="wsk-szukaj"><label for="pow-szukaj">Znajdź miasto, powiat lub województwo</label><input id="pow-szukaj" type="search" placeholder="np. śląskie" autocomplete="off" /></div>
+    <div class="tabela-przewijana wsk-powiaty" tabindex="0" role="region" aria-label="Ranking powiatów"><table>
+      <thead><tr><th>Miejsce</th><th>Powiat</th><th>Województwo</th><th>Lata pracy</th><th>Cena m²</th><th>Pensja na rękę</th><th>Transakcje</th></tr></thead>
+      <tbody>{wszystkie.map((p) => <tr><td>{p.miejsce || '–'}</td><td>{p.nazwa}</td><td>{p.woj}</td><td>{jedna(p.lata)}</td><td>{zl(p.cena)}</td><td>{zl(p.netto)}</td><td>{p.transakcje.toLocaleString('pl-PL')}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2 id="metoda">{T.metoda}</h2>
+    <p><b>Lata pracy = 50 m² × mediana ceny m² ÷ (12 × mediana pensji na rękę).</b> Dla Warszawy: 50 × {zl(waw.cena)} = {zl(50 * waw.cena)}. Roczna pensja na rękę to {zl(12 * waw.netto)}, więc wychodzi {lat(waw.lata)}.</p>
+    <ul>
+      <li><b>Ceny:</b> mediana ceny m² mieszkań sprzedanych w {ROK} r. według GUS, rynek pierwotny i wtórny razem. To ceny z aktów notarialnych, a nie z ogłoszeń.</li>
+      <li><b>Pensje:</b> mediana brutto według GUS z umów o pracę i stosunku służbowego, liczona dla mieszkańców powiatu. GUS podaje ją co miesiąc, więc bierzemy średnią z 12 miesięcy {ROK} r.</li>
+      <li><b>Na rękę:</b> umowa o pracę, złożony PIT-2, podstawowe koszty, bez PPK. Tak samo liczy <a href="/praca/kalkulator-wynagrodzen/">kalkulator wynagrodzeń</a>.</li>
+      <li><b>Mediana</b> to wartość ze środka: połowa mieszkań jest tańsza, a połowa droższa.</li>
+    </ul>
+    <h3>Czego ten ranking nie pokazuje?</h3>
+    <ul>
+      <li>Kosztów życia, odsetek od kredytu, podatku i notariusza. Te ostatnie policzy <a href="/kredyty/koszty-zakupu-mieszkania/">kalkulator kosztów zakupu mieszkania</a>.</li>
+      <li>Różnic w standardzie. Tam, gdzie powstaje dużo nowych bloków, mediana ceny jest wyższa.</li>
+      <li>Zarobków z działalności gospodarczej i samych umów zlecenia.</li>
+      <li>Różnic wewnątrz powiatu. Miasto i wieś w tym samym powiecie mają jeden wynik.</li>
+    </ul>
+    <p>W powiatach z małą liczbą transakcji wynik może mocno się zmieniać z roku na rok. Dlatego w tabeli podajemy, ile mieszkań sprzedano.</p>
+
+    <h2 id="cytowanie">{T.cytowanie}</h2>
+    <p>Ranking, mapę i plik z danymi możesz wykorzystać bezpłatnie, także w mediach. Podaj źródło: <b>Policzalnia.pl na podstawie danych GUS</b>, najlepiej z linkiem do tej strony.</p>
+    <ul>
+      <li><a href={M.csv} download>Dane wszystkich 380 powiatów (CSV)</a> – otworzysz je w Excelu.</li>
+      <li><a href={M.png} download>Mapa jako obraz (PNG)</a> – z tytułem i podpisem źródła.</li>
+      <li>Zdanie z wynikiem dla Twojego powiatu – skopiujesz je z <a href="#lat-h">wyliczenia na górze</a>.</li>
+    </ul>
+    <h3>Jak wstawić mapę interaktywną na swoją stronę?</h3>
+    <p>Skopiuj ten kod i wklej go w edytorze HTML:</p>
+    <textarea class="lat-kod" id="lat-kod" readonly rows="5" aria-label="Kod mapy do wklejenia">{kod}</textarea>
+    <p><button type="button" class="przycisk" id="lat-kopiuj-kod">Kopiuj kod</button></p>
+    <p>Potrzebujesz innego zestawienia, np. dla jednego województwa albo innego metrażu? Napisz na <a href="mailto:kontakt@policzalnia.pl">kontakt@policzalnia.pl</a>. Więcej o tym, jak pomagamy redakcjom, jest na stronie <a href="/dla-mediow/">dla mediów</a>.</p>
+  </article>
+  <Reklama slot="przed-faq" />
+  <Faq faq={faq} />
+  <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>
+  <section class="powiazane"><h2>Przeczytaj też</h2><ul class="fiszki">{por.map((p) => <Fiszka href={`/poradniki/${p.data.slug}/`} tytul={p.data.title} sekcja="poradniki" strzalka="Czytaj →" />)}</ul></section>
+  <Autor autor={{ collection: 'autorzy', id: 'redakcja' }} updated={updated} zrodla={M.zrodla} />
+  <Fragment slot="sidebar">
+    <nav class="sidebar-spis" aria-label="Spis treści"><small>Na tej stronie</small><ol>{spis.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+  </Fragment>
+</Base>
+<script>
+  import { kopiuj, ozywMape, szukajWTabeli, znajdzPowiat } from '../../lib/mapa-lat-klient';
+  import { MIN_TRANSAKCJI, POWIATY, RANKING, cytat, dymek, jedna, lataPracy, pelna, powiat, zl } from '../../lib/mieszkanie-lata';
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const pole = el<HTMLInputElement>('lat-powiat'), metraz = el<HTMLInputElement>('lat-m2'), pensja = el<HTMLInputElement>('lat-pensja'), procent = el<HTMLSelectElement>('lat-procent');
+  let p = powiat('1465');
+  const zaznacz = ozywMape(document.querySelector<HTMLElement>('[data-mapa-lat]')!, dymek, (t) => { p = powiat(t); pole.value = `${p.nazwa}, ${p.woj}`; licz(); });
+  function licz() {
+    const m = +metraz.value || 50, wlasna = +pensja.value > 0, n = wlasna ? +pensja.value : p.netto, c = +procent.value;
+    const l = lataPracy(p.cena, n, m, c);
+    el('lat-liczba').textContent = `${jedna(l)} roku`;
+    el('lat-gdzie').textContent = `${pelna(p)}, woj. ${p.woj}`;
+    el('lat-szczegoly').textContent = `Mediana ceny: ${zl(p.cena)} za m². ${wlasna ? `Twoja pensja: ${zl(n)} na rękę (mediana w powiecie: ${zl(p.netto)}).` : `Mediana pensji: ${zl(p.netto)} na rękę.`} ${c < 100 ? `Odkładasz ${zl((n * c) / 100)} miesięcznie. ` : ''}${p.malo ? `Sprzedano tu tylko ${p.transakcje} mieszkań w roku (mniej niż ${MIN_TRANSAKCJI}), więc wynik jest niepewny.` : `Miejsce ${p.miejsce} z ${RANKING.length} (1 = najdłużej).`}`;
+    el('lat-cytat').textContent = cytat(p, lataPracy(p.cena, p.netto, m), m);
+    zaznacz(p.t);
+  }
+  pole.addEventListener('input', () => { const x = znajdzPowiat(POWIATY, pole.value); if (x) { p = x; licz(); } });
+  [metraz, pensja, procent].forEach((x) => x.addEventListener('input', licz));
+  zaznacz(p.t);
+  kopiuj(el('lat-kopiuj'), () => el('lat-cytat').textContent ?? '');
+  kopiuj(el('lat-kopiuj-kod'), () => el<HTMLTextAreaElement>('lat-kod').value);
+  szukajWTabeli(el<HTMLInputElement>('pow-szukaj'), '.wsk-powiaty', 2);
+</script>

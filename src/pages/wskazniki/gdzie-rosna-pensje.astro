@@ -1,0 +1,187 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Okruszki from '../../components/Okruszki.astro';
+import Faq from '../../components/Faq.astro';
+import Autor from '../../components/Autor.astro';
+import Reklama from '../../components/Reklama.astro';
+import Fiszka from '../../components/Fiszka.astro';
+import MapaPensje from '../../components/MapaPensje.astro';
+import { RANKING_PENSJE as M } from '../../data/ranking-pensje';
+import { RANKING_MIESZKANIE } from '../../data/ranking-mieszkanie';
+import { abs, breadcrumbs, faqPage, graf } from '../../lib/schema';
+import { INFLACJA_POLROCZA, POLSKA, RANKING, ROK, WOJEWODZKIE, WOJEWODZTWA, cytat, pelna, powiat, pr, zl } from '../../lib/wzrost-pensji';
+
+const updated = new Date(M.updated);
+const dataPl = updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const url = M.url;
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wskaźniki', url: '/wskazniki/' }, { nazwa: M.nazwa, url }];
+const p1 = RANKING[0], p2 = RANKING[1], ost = RANKING[RANKING.length - 1], waw = powiat('1465'), tor = powiat('0463'), gor = powiat('0861');
+const wolniej5 = RANKING.filter((p) => Math.round(p.proc * 10) / 10 < 5);
+const w1 = WOJEWODZTWA[0], wO = WOJEWODZTWA[WOJEWODZTWA.length - 1];
+const opis = `W powiecie włoszczowskim pensje wzrosły o ${pr(p1.proc)}, w Jastrzębiu-Zdroju o ${pr(ost.proc)}. Sprawdź swój powiat na mapie i porównaj własną podwyżkę z danymi GUS.`;
+const faq = [
+  { pytanie: `Gdzie w Polsce pensje rosną najszybciej?`, odpowiedz: `W powiecie włoszczowskim (woj. świętokrzyskie). Mediana pensji była tam w pierwszej połowie ${ROK} r. o ${pr(p1.proc)} wyższa niż rok wcześniej i wyniosła ${zl(p1.teraz)} brutto. Drugi jest powiat janowski w woj. lubelskim (${pr(p2.proc)}).` },
+  { pytanie: 'Gdzie pensje rosną najwolniej?', odpowiedz: `W Jastrzębiu-Zdroju – o ${pr(ost.proc)}. Po odjęciu inflacji zostaje ${pr(ost.realnie)}. Mało wzrosły też pensje w powiatach rybnickim i wodzisławskim oraz w Żorach.` },
+  { pytanie: 'O ile wzrosły pensje w Polsce?', odpowiedz: `Mediana w pierwszej połowie ${ROK} r. była o ${pr(POLSKA.proc)} wyższa niż rok wcześniej: ${zl(POLSKA.teraz)} zamiast ${zl(POLSKA.rokTemu)} brutto. Ceny rosły w tym czasie średnio o ${pr(INFLACJA_POLROCZA)}.` },
+  { pytanie: 'Dlaczego najnowsze dane są z czerwca?', odpowiedz: 'GUS publikuje medianę w powiatach po około pięciu miesiącach. Dane za czerwiec 2026 r. ukazały się 2 grudnia 2026 r.' },
+  { pytanie: 'Czy mogę wykorzystać mapę i dane w swoim artykule?', odpowiedz: 'Tak, bezpłatnie. Podaj źródło: Policzalnia.pl na podstawie danych GUS, najlepiej z linkiem do tej strony. Możesz pobrać plik CSV i obraz mapy albo wstawić mapę interaktywną.' },
+];
+const schema = graf(
+  breadcrumbs(sciezka),
+  {
+    '@type': 'Dataset', name: `Wzrost pensji w powiatach – ranking ${ROK}`, description: opis, url: abs(url), inLanguage: 'pl-PL', dateModified: M.updated, isAccessibleForFree: true,
+    temporalCoverage: `${ROK - 2}-01/${ROK}-06`, spatialCoverage: 'Polska', keywords: ['mediana zarobków', 'wzrost wynagrodzeń', 'powiaty', 'podwyżki'],
+    variableMeasured: ['mediana wynagrodzenia brutto', 'wzrost mediany rok do roku', 'wzrost ponad inflację'],
+    creator: { '@type': 'Organization', name: 'Policzalnia', url: abs('/') }, isBasedOn: M.zrodla.map((z) => z.url), image: abs(M.png),
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs(M.csv) }],
+  },
+  faqPage(faq),
+);
+const spis = [
+  ['najszybciej', 'Gdzie pensje rosną najszybciej?'], ['najwolniej', 'Gdzie pensje rosną najwolniej?'], ['inflacja', 'Czy podwyżki były wyższe niż inflacja?'],
+  ['wojewodzkie', 'Jak rosną pensje w miastach wojewódzkich?'], ['wojewodztwa', 'Które województwa wypadają najlepiej?'], ['wszystkie', 'Jak wypada Twój powiat na tle innych?'],
+  ['metoda', 'Jak to policzyliśmy?'], ['cytowanie', 'Jak zacytować ranking i pobrać mapę?'],
+] as const;
+const T = Object.fromEntries(spis);
+const kalkW = await getCollection('kalkulatory', (e) => !e.data.draft);
+const kalk = ['kalkulator-wynagrodzen', 'inflacja', 'stawka-godzinowa'].map((s) => kalkW.find((e) => e.data.slug === s)).filter((e) => !!e);
+const kod = `<iframe src="https://policzalnia.pl/embed/mapa-pensje/" width="100%" height="800" style="border:0" loading="lazy" title="Mapa: gdzie pensje rosną najszybciej"></iframe>\n<p>Źródło: <a href="${abs(url)}">Policzalnia.pl</a></p>`;
+---
+<Base title={M.meta_title} description={opis} schema={schema} sprawdzone={updated} sidebar obraz={M.og}>
+  <Okruszki sciezka={sciezka} />
+  <div class="poradnik-meta" data-sekcja="praca"><a class="pm-dzial" href="/wskazniki/">Wskaźniki</a><span>aktualizacja <time datetime={M.updated}>{dataPl}</time></span></div>
+  <h1>Gdzie pensje rosną najszybciej?</h1>
+  <p class="wsk-odpowiedz">W powiecie włoszczowskim mediana pensji wzrosła przez rok o <b>{pr(p1.proc)}</b>, a w Jastrzębiu-Zdroju o <b>{pr(ost.proc)}</b>. W całej Polsce to <b>{pr(POLSKA.proc)}</b>. Porównaliśmy pierwszą połowę {ROK} i {ROK - 1} r. we wszystkich 380 powiatach.</p>
+
+  <section class="lat-kalk" aria-labelledby="lat-h">
+    <h2 id="lat-h">Sprawdź swój powiat i swoją podwyżkę</h2>
+    <div class="lat-pola lat-dwa">
+      <label class="lat-szer">Miasto lub powiat<input id="lat-powiat" list="lat-lista" type="text" autocomplete="off" placeholder="np. Rzeszów, krakowski" /></label>
+      <label>Pensja rok temu, zł<input id="wz-dawniej" type="number" inputmode="decimal" min="0" placeholder="np. 6000" /></label>
+      <label>Pensja teraz, zł<input id="wz-teraz" type="number" inputmode="decimal" min="0" placeholder="np. 6400" /></label>
+    </div>
+    <datalist id="lat-lista">{[...RANKING].sort((a, b) => a.nazwa.localeCompare(b.nazwa, 'pl')).map((p) => <option value={`${p.nazwa}, ${p.woj}`} />)}</datalist>
+    <div class="lat-wynik" aria-live="polite">
+      <p class="lat-duze"><b id="lat-liczba">+{pr(waw.proc)}</b> <span id="lat-gdzie">Warszawa, woj. mazowieckie</span></p>
+      <p id="lat-szczegoly">Mediana: {zl(waw.teraz)} brutto, o {zl(waw.zl)} więcej niż rok wcześniej. Ponad inflację: {pr(waw.realnie)}. Miejsce {waw.miejsce} z {RANKING.length}.</p>
+      <p id="wz-twoja" hidden></p>
+      <p class="lat-cytat"><q id="lat-cytat">{cytat(waw)}</q></p>
+      <button type="button" class="przycisk" id="lat-kopiuj">Kopiuj zdanie</button>
+    </div>
+  </section>
+
+  <MapaPensje><p class="ml-zrodlo">Kliknij powiat, żeby zobaczyć go wyżej. Źródło: obliczenia Policzalni na podstawie danych GUS. <a href={M.csv} download>Pobierz dane (CSV)</a>, <a href={M.png} download>pobierz mapę (PNG)</a></p></MapaPensje>
+
+  <div class="liczby-kafle">
+    <div class="lk-kafel"><b>+{pr(POLSKA.proc)}</b><span>mediana w Polsce: {zl(POLSKA.teraz)} brutto</span></div>
+    <div class="lk-kafel"><b>{pr(INFLACJA_POLROCZA)}</b><span>średnia inflacja w tych samych miesiącach</span></div>
+    <div class="lk-kafel"><b>+{zl(p1.zl)}</b><span>podwyżka mediany w powiecie włoszczowskim</span></div>
+    <div class="lk-kafel"><b>+{zl(ost.zl)}</b><span>podwyżka mediany w Jastrzębiu-Zdroju</span></div>
+  </div>
+
+  <details class="spis-tresci"><summary>Spis treści</summary><ol>{spis.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></details>
+
+  <article class="tresc">
+    <h2 id="najszybciej">{T.najszybciej}</h2>
+    <p>Powiat włoszczowski wyraźnie wyprzedza resztę kraju. Mediana wzrosła tam z {zl(p1.rokTemu)} do {zl(p1.teraz)} brutto. Kolejne miejsca dzielą już tylko dziesiąte części procentu.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Miejsce</th><th>Powiat</th><th>Wzrost przez rok</th><th>Mediana brutto</th><th>Więcej o</th></tr></thead>
+      <tbody>{RANKING.slice(0, 10).map((p) => <tr><td>{p.miejsce}</td><td>{pelna(p)}</td><td><b>{pr(p.proc)}</b></td><td>{zl(p.teraz)}</td><td>{zl(p.zl)}</td></tr>)}</tbody>
+    </table></div>
+    <p>W większości tych powiatów zarabia się mniej niż w środku kraju, więc podobna kwota podwyżki daje tam wyższy procent.</p>
+
+    <h2 id="najwolniej">{T.najwolniej}</h2>
+    <p>Cztery ostatnie miejsca zajmują sąsiednie powiaty z Rybnickiego Okręgu Węglowego: Jastrzębie-Zdrój, rybnicki, wodzisławski i Żory. Pensje są tam nadal wyższe niż w środku kraju – w Jastrzębiu-Zdroju mediana to {zl(ost.teraz)} brutto – ale rosną wyraźnie wolniej niż gdzie indziej.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Miejsce</th><th>Powiat</th><th>Wzrost przez rok</th><th>Mediana brutto</th><th>Więcej o</th></tr></thead>
+      <tbody>{RANKING.slice(-10).reverse().map((p) => <tr><td>{p.miejsce}</td><td>{pelna(p)}</td><td><b>{pr(p.proc)}</b></td><td>{zl(p.teraz)}</td><td>{zl(p.zl)}</td></tr>)}</tbody>
+    </table></div>
+    <p>Dane GUS nie mówią, dlaczego tak się stało. Pokazują tylko, ile zarabiają mieszkańcy powiatu, bez podziału na branże i pracodawców.</p>
+
+    <h2 id="inflacja">{T.inflacja}</h2>
+    <p>Tak, w każdym powiecie. Ceny rosły w pierwszej połowie {ROK} r. średnio o {pr(INFLACJA_POLROCZA)} rok do roku. W całej Polsce mediana wzrosła ponad inflację o {pr((1 + POLSKA.proc / 100) / (1 + INFLACJA_POLROCZA / 100) * 100 - 100)}, a w Jastrzębiu-Zdroju tylko o {pr(ost.realnie)}.</p>
+    <p>Wzrost poniżej 5% był w {wolniej5.length} powiatach. Jak zmieniały się ceny, pokazuje <a href="/wskazniki/inflacja/">wskaźnik inflacji</a>, a wartość swojej pensji sprzed lat przeliczysz w <a href="/oszczedzanie/inflacja/">kalkulatorze inflacji</a>.</p>
+
+    <h2 id="wojewodzkie">{T.wojewodzkie}</h2>
+    <p>Najszybciej rosną w Toruniu ({pr(tor.proc)}), najwolniej w Gorzowie Wielkopolskim ({pr(gor.proc)}). Warszawa ma najwyższą medianę w kraju, ale wzrost poniżej średniej dla Polski.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Miasto</th><th>Wzrost przez rok</th><th>Ponad inflację</th><th>Mediana brutto</th><th>Więcej o</th><th>Wzrost przez 2 lata</th></tr></thead>
+      <tbody>{WOJEWODZKIE.map((p) => <tr><td>{p.nazwa}</td><td><b>{pr(p.proc)}</b></td><td>{pr(p.realnie)}</td><td>{zl(p.teraz)}</td><td>{zl(p.zl)}</td><td>{pr(p.proc2)}</td></tr>)}</tbody>
+    </table></div>
+    <p>Czy przy takiej pensji stać Cię na mieszkanie, sprawdzisz w rankingu <a href={RANKING_MIESZKANIE.url}>ile lat pracy na mieszkanie w powiecie</a>.</p>
+
+    <h2 id="wojewodztwa">{T.wojewodztwa}</h2>
+    <p>Różnice między województwami są małe: od {pr(wO.proc)} do {pr(w1.proc)}. To wynik powiatu ze środka stawki w danym województwie. Więcej dzieje się wewnątrz regionów.</p>
+    <div class="tabela-przewijana"><table>
+      <thead><tr><th>Województwo</th><th>Środkowy powiat</th><th>Najszybciej</th><th>Najwolniej</th></tr></thead>
+      <tbody>{WOJEWODZTWA.map((w) => <tr><td>{w.woj}</td><td><b>{pr(w.proc)}</b></td><td>{w.naj.nazwa} ({pr(w.naj.proc)})</td><td>{w.ost.nazwa} ({pr(w.ost.proc)})</td></tr>)}</tbody>
+    </table></div>
+
+    <h2 id="wszystkie">{T.wszystkie}</h2>
+    <p>Miejsce 1 oznacza najszybszy wzrost. Różnica jednej dziesiątej procentu niewiele znaczy, więc sąsiednie miejsca traktuj jak remis.</p>
+    <div class="wsk-szukaj"><label for="pow-szukaj">Znajdź miasto, powiat lub województwo</label><input id="pow-szukaj" type="search" placeholder="np. śląskie" autocomplete="off" /></div>
+    <div class="tabela-przewijana wsk-powiaty" tabindex="0" role="region" aria-label="Ranking powiatów"><table>
+      <thead><tr><th>Miejsce</th><th>Powiat</th><th>Województwo</th><th>Wzrost</th><th>Mediana brutto</th><th>Więcej o</th><th>Ponad inflację</th></tr></thead>
+      <tbody>{RANKING.map((p) => <tr><td>{p.miejsce}</td><td>{p.nazwa}</td><td>{p.woj}</td><td>{pr(p.proc)}</td><td>{zl(p.teraz)}</td><td>{zl(p.zl)}</td><td>{pr(p.realnie)}</td></tr>)}</tbody>
+    </table></div>
+    <p>Medianę za sam czerwiec, także według wieku i wielkości firmy, znajdziesz na stronie <a href="/wskazniki/mediana-zarobkow/">mediana zarobków w Polsce</a>.</p>
+
+    <h2 id="metoda">{T.metoda}</h2>
+    <ul>
+      <li><b>Dane:</b> mediana pensji brutto w powiecie, którą GUS podaje co miesiąc. To kwota ze środka: połowa osób zarabia mniej, połowa więcej.</li>
+      <li><b>Porównanie:</b> średnia z sześciu miesięcy (styczeń–czerwiec) {ROK} r. i tych samych miesięcy {ROK - 1} r. Jeden miesiąc mógłby wprowadzić w błąd, np. przez premie.</li>
+      <li><b>Kogo dotyczy:</b> osób na umowie o pracę i w stosunku służbowym, które <b>mieszkają</b> w powiecie. Mogą pracować gdzie indziej.</li>
+      <li><b>Ponad inflację:</b> wzrost pensji podzielony przez wzrost cen. Dla Warszawy: {(1 + waw.proc / 100).toFixed(4).replace('.', ',')} ÷ {(1 + INFLACJA_POLROCZA / 100).toFixed(4).replace('.', ',')}, czyli {pr(waw.realnie)}.</li>
+      <li><b>Wyjątek:</b> dla powiatu kieleckiego GUS nie podał mediany za luty {ROK} r., więc w tym powiecie porównujemy pięć miesięcy.</li>
+    </ul>
+    <p>Ranking nie obejmuje działalności gospodarczej ani samych umów zlecenia. Nie pokazuje też, ile dostała konkretna osoba: na medianę wpływa również to, kto zaczyna i kończy pracę.</p>
+
+    <h2 id="cytowanie">{T.cytowanie}</h2>
+    <p>Ranking, mapę i plik z danymi możesz wykorzystać bezpłatnie, także w mediach. Podaj źródło: <b>Policzalnia.pl na podstawie danych GUS</b>, najlepiej z linkiem do tej strony.</p>
+    <ul>
+      <li><a href={M.csv} download>Dane wszystkich 380 powiatów (CSV)</a> – otworzysz je w Excelu.</li>
+      <li><a href={M.png} download>Mapa jako obraz (PNG)</a> – z tytułem i podpisem źródła.</li>
+      <li>Zdanie z wynikiem dla Twojego powiatu – skopiujesz je z <a href="#lat-h">wyliczenia na górze</a>.</li>
+    </ul>
+    <h3>Jak wstawić mapę interaktywną na swoją stronę?</h3>
+    <p>Skopiuj ten kod i wklej go w edytorze HTML:</p>
+    <textarea class="lat-kod" id="lat-kod" readonly rows="5" aria-label="Kod mapy do wklejenia">{kod}</textarea>
+    <p><button type="button" class="przycisk" id="lat-kopiuj-kod">Kopiuj kod</button></p>
+    <p>Więcej gotowych liczb i wykresów jest na stronie <a href="/dla-mediow/">dla mediów</a>.</p>
+  </article>
+  <Reklama slot="przed-faq" />
+  <Faq faq={faq} />
+  <section class="powiazane"><h2>Policz to sam</h2><ul class="fiszki">{kalk.map((e) => <Fiszka href={`/${e.data.sekcja}/${e.data.slug}/`} tytul={e.data.nazwa_krotka ?? e.data.title} sekcja={e.data.sekcja} />)}</ul></section>
+  <Autor autor={{ collection: 'autorzy', id: 'redakcja' }} updated={updated} zrodla={M.zrodla} />
+  <Fragment slot="sidebar">
+    <nav class="sidebar-spis" aria-label="Spis treści"><small>Na tej stronie</small><ol>{spis.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+  </Fragment>
+</Base>
+<script>
+  import { kopiuj, ozywMape, szukajWTabeli, znajdzPowiat } from '../../lib/mapa-lat-klient';
+  import { RANKING, cytat, dymek, pelna, powiat, pr, realnie, zl, zmianaProc } from '../../lib/wzrost-pensji';
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const pole = el<HTMLInputElement>('lat-powiat'), dawniej = el<HTMLInputElement>('wz-dawniej'), teraz = el<HTMLInputElement>('wz-teraz');
+  let p = powiat('1465');
+  const zaznacz = ozywMape(document.querySelector<HTMLElement>('[data-mapa-lat]')!, dymek, (t) => { p = powiat(t); pole.value = `${p.nazwa}, ${p.woj}`; licz(); });
+  function licz() {
+    el('lat-liczba').textContent = `+${pr(p.proc)}`;
+    el('lat-gdzie').textContent = `${pelna(p)}, woj. ${p.woj}`;
+    el('lat-szczegoly').textContent = `Mediana: ${zl(p.teraz)} brutto, o ${zl(p.zl)} więcej niż rok wcześniej. Ponad inflację: ${pr(p.realnie)}. Miejsce ${p.miejsce} z ${RANKING.length}.`;
+    el('lat-cytat').textContent = cytat(p);
+    const a = +dawniej.value, b = +teraz.value, tw = el('wz-twoja');
+    tw.hidden = !(a > 0 && b > 0);
+    if (!tw.hidden) {
+      const x = zmianaProc(b, a), r = realnie(x), roznica = Math.round((x - p.proc) * 10) / 10;
+      tw.textContent = `Twoja pensja zmieniła się o ${pr(x)}. To ${roznica === 0 ? 'tyle samo co' : roznica > 0 ? 'więcej niż' : 'mniej niż'} mediana w powiecie. ${r > 0.05 ? `Po odjęciu inflacji zyskujesz ${pr(r)}.` : r < -0.05 ? `Po odjęciu inflacji tracisz ${pr(-r)}.` : 'Po odjęciu inflacji wychodzisz na zero.'}`;
+    }
+    zaznacz(p.t);
+  }
+  pole.addEventListener('input', () => { const x = znajdzPowiat(RANKING, pole.value); if (x) { p = x; licz(); } });
+  [dawniej, teraz].forEach((x) => x.addEventListener('input', licz));
+  zaznacz(p.t);
+  kopiuj(el('lat-kopiuj'), () => el('lat-cytat').textContent ?? '');
+  kopiuj(el('lat-kopiuj-kod'), () => el<HTMLTextAreaElement>('lat-kod').value);
+  szukajWTabeli(el<HTMLInputElement>('pow-szukaj'), '.wsk-powiaty', 2);
+</script>

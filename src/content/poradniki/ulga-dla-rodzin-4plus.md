@@ -139,6 +139,8 @@ Ważne szczegóły:
 
 Dokumenty na wezwanie urzędu: akty urodzenia dzieci, postanowienie sądu o opiece lub pieczy zastępczej, zaświadczenie ze szkoły lub uczelni przy dorosłych dzieciach.
 
+![Mama z dziećmi wypełnia zeznanie na laptopie](../../assets/poradniki/ulga-dla-rodzin-4plus/laptop.jpg)
+
 ## Czy ulgę dla rodzin 4+ można łączyć z innymi świadczeniami?
 
 - **Ulga na dzieci** – tak, w całości. Za 2026 r. przy czworgu dzieciach to 6924,12 zł; przy zerowym podatku urząd zwraca ją do wysokości składek społecznych i zdrowotnej zapłaconych od przychodów objętych ulgą (art. 27f ust. 9). Zasady opisujemy w poradniku [ulga na dzieci](/poradniki/ulga-na-dzieci/).

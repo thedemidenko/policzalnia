@@ -1,0 +1,5 @@
+---
+import MapaPowiatow from './MapaPowiatow.astro';
+import { KLASY, MIN_TRANSAKCJI, POWIATY, ROK_DANYCH, klasa } from '../lib/mieszkanie-lata';
+---
+<MapaPowiatow tytul={`Ile lat trzeba odkładać całą pensję na rękę, żeby kupić mieszkanie 50 m² (${ROK_DANYCH} r.)`} aria="Mapa powiatów według liczby lat pracy na mieszkanie. Te same dane są w tabeli powiatów pod mapą." klasy={KLASY.map(([, n]) => n)} powiaty={POWIATY.map((p) => ({ t: p.t, miasto: p.miasto, k: p.malo ? -1 : klasa(p.lata) }))} uwaga={`mniej niż ${MIN_TRANSAKCJI} transakcji`}><slot /></MapaPowiatow>

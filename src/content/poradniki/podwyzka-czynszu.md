@@ -120,6 +120,8 @@ Przy wyższej podwyżce warto najpierw złożyć **pisemne żądanie uzasadnieni
 - **Lokal użytkowy** – biuro czy sklep wynajmowany na działalność; tu decydują umowa i Kodeks cywilny (art. 685¹).
 - **Czynsz w spółdzielni i wspólnocie** – to opłaty eksploatacyjne i zaliczki na koszty zarządu, o których decyduje zarząd lub uchwała właścicieli, a nie umowa najmu.
 
+![Balkony w nowym bloku mieszkalnym](../../assets/poradniki/podwyzka-czynszu/blok.jpg)
+
 ## Co z kaucją i podatkiem po podwyżce czynszu?
 
 **Kaucji nie trzeba dopłacać**, ale jej zwrot liczy się od czynszu z dnia zwrotu: tyle samo krotności, ile przy wpłacie, nie mniej niż wpłacona kwota (art. 6 ust. 3). Kaucja 2 × 3000 zł po podwyżce do 3090 zł oznacza zwrot 6180 zł. Zasada dotyczy także najmu okazjonalnego i instytucjonalnego.

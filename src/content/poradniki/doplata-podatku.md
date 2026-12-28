@@ -89,6 +89,8 @@ Nadwyżka 20 000 zł | 4000
 Nadwyżka 40 000 zł | 8000
 ```
 
+![Mężczyzna czyta przy biurku pismo z kwotą do zapłaty](../../assets/poradniki/doplata-podatku/pismo.jpg)
+
 ## Jak sprawdzić, czy dopłata jest prawidłowa?
 
 1. **Policz PIT-11.** W zeznaniu powinny być wszystkie, ale każdy tylko raz. Korekta PIT-11 zastępuje wcześniejszą wersję.

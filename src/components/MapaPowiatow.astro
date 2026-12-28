@@ -1,0 +1,23 @@
+---
+// Wspólna mapa 380 powiatów: kolory według klas 0–5, −1 = brak pewnych danych (kreski).
+import '../styles/mapa-lat.css';
+import mapa from '../data/mapa-powiaty.json';
+interface Props { tytul: string; aria: string; klasy: string[]; powiaty: { t: string; miasto: boolean; k: number }[]; uwaga?: string }
+const { tytul, aria, klasy, powiaty, uwaga } = Astro.props;
+// miasta na końcu – leżą wewnątrz powiatów, więc muszą być na wierzchu
+const kolej = [...powiaty].sort((a, b) => +a.miasto - +b.miasto);
+const ksztalt = mapa.pow as Record<string, string>;
+---
+<figure class="ml" data-mapa-lat>
+  <figcaption>{tytul}</figcaption>
+  <div class="ml-plotno">
+    <svg viewBox={`0 0 ${mapa.w} ${mapa.h}`} role="img" aria-label={aria}>
+      <defs><pattern id="ml-kreski" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--kartka)" /><rect width="2" height="7" fill="var(--olowek)" /></pattern></defs>
+      {kolej.map((p) => <path class={p.k < 0 ? 'kx' : `k${p.k}`} data-t={p.t} fill-rule="evenodd" d={ksztalt[p.t]} />)}
+      <path class="woj" d={mapa.woj} />
+    </svg>
+    <div class="ml-dymek" hidden></div>
+  </div>
+  <ul class="ml-legenda">{klasy.map((n, i) => <li><i class={`k${i}`} />{n}</li>)}{uwaga && <li><i class="kx" />{uwaga}</li>}</ul>
+  <slot />
+</figure>

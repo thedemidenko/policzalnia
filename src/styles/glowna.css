@@ -38,7 +38,7 @@
 .gp-rok button[aria-pressed=true] { background: var(--paragon-tusz); color: var(--paragon); }
 .gl-paragon .suma strong { font-size: clamp(1.5rem, 4vw, 1.9rem); white-space: nowrap; }
 .gp-opis { margin: 12px 0 0; font-size: .78rem; line-height: 1.45; opacity: .85; }
-.gp-opis a { font-weight: 650; }
+.gp-opis a, .gp-opis a:hover { font-weight: 650; color: #2a3bd1; }
 
 /* Sezon PIT (1.01–30.04) – pokazywany skryptem */
 .gl-pit { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 20px; border: 1.5px solid var(--tusz); border-radius: 16px; background: var(--kartka); box-shadow: 4px 4px 0 var(--tusz); }
@@ -84,16 +84,20 @@
 .gl-bento a:hover::after { opacity: .18; rotate: 35deg; }
 .gb-dzial { font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--kolor-dzialu); }
 .gl-bento b { font-size: 1.2rem; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; }
-.gb-lead { font-size: .87rem; color: var(--olowek); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.gb-strzalka { margin-top: auto; align-self: flex-end; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--tusz); font-weight: 700; transition: background .15s, translate .15s; }
+.gb-lead { font-size: .92rem; color: var(--olowek); line-height: 1.45; }
+.gb-gora { display: flex; align-items: center; gap: 10px; }
+.gb-ikona { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--kolor-dzialu); background: color-mix(in srgb, var(--kolor-dzialu) 12%, var(--kartka)); }
+.gb-strzalka { position: absolute; right: 16px; bottom: 16px; z-index: 1; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--tusz); font-weight: 700; transition: background .15s, translate .15s; }
+.gl-bento li:not(.duzy) .gb-strzalka { display: none; }
+.gl-bento li:not(.duzy) a { min-height: 132px; }
 .gl-bento a:hover .gb-strzalka { background: var(--zakreslacz); translate: 3px 0; color: #17192b; }
 .gl-bento .duzy a { padding: 26px; background: linear-gradient(160deg, var(--kartka) 55%, color-mix(in srgb, var(--kolor-dzialu) 10%, var(--kartka))); }
 .gl-bento .duzy b { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.035em; }
-.gl-bento .duzy .gb-lead { -webkit-line-clamp: 3; line-clamp: 3; font-size: .98rem; max-width: 46ch; }
+.gl-bento .duzy .gb-lead { font-size: .98rem; max-width: 46ch; }
 .gb-fakt { margin-top: 14px; display: grid; gap: 2px; padding: 14px 16px; border-radius: 12px; border: 1.5px dashed var(--linia); background: var(--papier); max-width: 360px; }
 .gb-fakt small { color: var(--olowek); font-size: .82rem; }
 .gb-fakt strong { font: 700 clamp(1.5rem, 3.2vw, 2rem)/1.1 var(--mono); letter-spacing: -.03em; }
-.gb-fakt mark { font-weight: 700; color: var(--tusz); }
+.gb-fakt mark { font-weight: 700; }
 
 /* Na czasie */
 .gl-sezon-blok { padding: 26px; border-radius: 20px; border: 1.5px solid var(--tusz); background: var(--zakreslacz); color: #17192b; box-shadow: 6px 6px 0 var(--tusz); }
@@ -175,8 +179,10 @@
 
 /* Szybkie narzędzia – fiszki w kratkę */
 .gl-narzedzia { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
-.gl-narzedzia a { height: 100%; display: flex; flex-direction: column; gap: 3px; padding: 13px 16px 13px 18px; border: 1.5px dashed var(--tusz); border-radius: 12px; background: var(--kartka); color: var(--tusz); text-decoration: none; position: relative; transition: border-style .1s, translate .15s, box-shadow .15s; }
-.gl-narzedzia a::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 3px; border-radius: 2px; background: var(--zakreslacz); }
+.gl-narzedzia a { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 13px 14px; border: 1.5px dashed var(--tusz); border-radius: 12px; background: var(--kartka); color: var(--tusz); text-decoration: none; position: relative; transition: border-style .1s, translate .15s, box-shadow .15s; }
+.gl-narzedzia i { grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--zakreslacz); color: #17192b; }
+.gl-narzedzia b { align-self: end; }
+.gl-narzedzia span { align-self: start; }
 .gl-narzedzia b { font-size: 1rem; font-weight: 720; letter-spacing: -.01em; }
 .gl-narzedzia span { font-size: .8rem; color: var(--olowek); line-height: 1.35; }
 .gl-narzedzia a:hover { border-style: solid; translate: -2px -2px; box-shadow: 3px 3px 0 var(--tusz); }
@@ -208,11 +214,11 @@
   .gl-bento li:not(.duzy) a { min-height: 0; padding: 14px; gap: 6px; }
   .gl-bento li:not(.duzy) .gb-lead { display: none; }
   .gl-bento li:not(.duzy) b { font-size: 1.02rem; }
-  .gl-bento li:not(.duzy) .gb-strzalka { width: 28px; height: 28px; font-size: .85rem; }
-  .gl-bento li:not(.duzy) .gb-dzial { font-size: .75rem; }
+  .gb-strzalka, .gl-bento li:not(.duzy) .gb-dzial { display: none; }
   .gl-bento .duzy a { padding: 20px; }
   .gl-narzedzia { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .gl-narzedzia a { padding: 11px 12px 11px 16px; }
+  .gl-narzedzia a { padding: 11px; column-gap: 9px; }
+  .gl-narzedzia i { width: 34px; height: 34px; }
   .gl-narzedzia b { font-size: .93rem; }
   .gl-narzedzia span { font-size: .75rem; }
 

@@ -61,7 +61,7 @@ draft: false
 
 **20% ceny** to standard. Rekomendacja S pozwala bankom przyjąć **10%**, jeśli brakująca część jest dodatkowo zabezpieczona. Najczęściej to wyższa marża albo ubezpieczenie niskiego wkładu.
 
-Bank liczy wkład od niższej z dwóch kwot: ceny z umowy albo wartości z wyceny. Gdy rzeczoznawca wyceni mieszkanie niżej, brakującą różnicę trzeba dołożyć.
+Bank liczy wkład od niższej z dwóch kwot: ceny z umowy albo wartości z wyceny. Gdy rzeczoznawca wyceni mieszkanie niżej, brakującą różnicę trzeba dołożyć. Medianę cen za metr w swoim powiecie sprawdzisz w rankingu [ile lat pracy na mieszkanie](/wskazniki/ile-lat-pracy-na-mieszkanie/).
 
 | Wkład | Co zwykle oznacza? |
 | --- | --- |

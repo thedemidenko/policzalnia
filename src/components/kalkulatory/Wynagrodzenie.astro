@@ -182,7 +182,7 @@ const ppkProcenty = (od: number, do_: number, krok: number) => { const t: number
     const suma = m.kosztPracodawcy || 1;
     $('w-str-koszt').textContent = zl(m.kosztPracodawcy);
     $('w-str-pasek').innerHTML = czesci.map(([, v, k]) => `<span class="s-${k}" style="flex-grow:${v}"></span>`).join('');
-    $('w-str-leg').innerHTML = czesci.map(([t, v, k]) => `<li><i class="s-${k}"></i><span>${t}</span><b>${zl(v)}</b><small>${Math.round((v / suma) * 1000) / 10}%</small></li>`).join('');
+    $('w-str-leg').innerHTML = czesci.map(([t, v, k]) => `<li><i class="s-${k}"></i><span>${t}</span><b>${zl(v)}</b><small>${(Math.round((v / suma) * 1000) / 10).toLocaleString('pl-PL', { minimumFractionDigits: 1 })}%</small></li>`).join('');
     $('w-struktura').hidden = !(m.brutto > 0);
 
     // cały rok

@@ -59,7 +59,7 @@ Ta kwota nie obejmuje m.in. małych firm oraz większości szkół, szpitali pub
 
 ## Czy średnia pensja pokazuje, ile zarabia typowa osoba?
 
-Nie. Średnią podnoszą najwyższe zarobki, dlatego większość zatrudnionych dostaje mniej. Typową pensję lepiej pokazuje [mediana zarobków](/wskazniki/mediana-zarobkow/): w {{med_okres}} wyniosła {{med}}, podczas gdy średnia w tym samym miesiącu – {{med_sr}}.
+Nie. Średnią podnoszą najwyższe zarobki, dlatego większość zatrudnionych dostaje mniej. Typową pensję lepiej pokazuje [mediana zarobków](/wskazniki/mediana-zarobkow/): w {{med_okres}} wyniosła {{med}}, podczas gdy średnia w tym samym miesiącu – {{med_sr}}. Mediana nie rośnie wszędzie tak samo – [wzrost pensji w powiatach](/wskazniki/gdzie-rosna-pensje/) pokazujemy na mapie.
 
 ```widzet
 nazwa: pensja-na-tle
