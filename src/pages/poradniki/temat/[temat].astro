@@ -8,6 +8,8 @@ import TematyNav from '../../../components/TematyNav.astro';
 import { abs, breadcrumbs, graf } from '../../../lib/schema';
 import { DZIALY, czasCzytania } from '../../../lib/poradniki';
 import { TEMATY, urlTematu, type Temat } from '../../../data/tematy';
+import { NAZWY_KATALOG } from '../../../data/glowna';
+import { ikona, KARTY } from '../../../data/karty';
 import '../../../styles/dzial.css';
 
 export function getStaticPaths() {
@@ -60,7 +62,7 @@ const schema = graf(breadcrumbs(sciezka), {
       <section class="hub-sekcja" aria-labelledby="h-kalk">
         <h2 class="hub-h2" id="h-kalk">Kalkulatory do tego tematu</h2>
         <ul class="hub-karty">
-          {kalk.map((e) => <li data-sekcja={e.data.sekcja}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><b>{e.data.nazwa_krotka ?? e.data.title}</b><small>{e.data.lead}</small><span class="hk-policz">Policz →</span></a></li>)}
+          {kalk.map((e) => <li data-sekcja={e.data.sekcja}><a href={`/${e.data.sekcja}/${e.data.slug}/`}><i class="hk-ikona" set:html={ikona(KARTY[e.data.slug]?.ikona ?? 'dokument', 22)} /><span class="hk-tekst"><b>{NAZWY_KATALOG[e.data.slug] ?? e.data.nazwa_krotka ?? e.data.title}</b><small>{KARTY[e.data.slug]?.opis ?? e.data.lead}</small></span></a></li>)}
         </ul>
       </section>
     )}
