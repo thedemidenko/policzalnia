@@ -45,7 +45,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl
 autor: redakcja
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-28
 draft: false
 ---
 
@@ -82,7 +82,7 @@ nazwa: nagroda-jubileuszowa
 - **pracownikom samorządowym** – w urzędach gmin, starostwach, urzędach marszałkowskich i jednostkach samorządowych,
 - **urzędnikom państwowym**,
 - **członkom korpusu służby cywilnej** – m.in. w ministerstwach i urzędach wojewódzkich,
-- **nauczycielom** – według Karty Nauczyciela.
+- **nauczycielom** – według Karty Nauczyciela (zobacz [wynagrodzenie nauczycieli w 2027 r.](/poradniki/wynagrodzenie-nauczycieli/)).
 
 Własne zasady mają też m.in. służby mundurowe. **Kodeks pracy nie przewiduje nagrody jubileuszowej** – w firmie prywatnej, a także w części jednostek publicznych, przysługuje tylko wtedy, gdy przewiduje ją **regulamin wynagradzania**, **układ zbiorowy pracy** albo umowa. Progi i kwoty ustala wtedy pracodawca – mogą być inne niż w budżetówce. To coś innego niż [premia świąteczna](/poradniki/premia-swiateczna/), którą pracodawca może wypłacić bez względu na staż.
 

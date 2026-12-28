@@ -45,7 +45,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/316/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-28
 draft: false
 ---
 
@@ -85,7 +85,7 @@ Ważne szczegóły:
 - u nauczycieli i pracowników samorządowych liczy się **cały staż pracy** – także u poprzednich pracodawców; urzędnikom państwowym – praca w urzędach (z okresami wliczanymi przepisami), a w służbie cywilnej 6 pensji daje dopiero **20 lat w służbie cywilnej**,
 - przy stażu **poniżej 10 lat** w szkole lub urzędzie przyjmuje się odprawę z Kodeksu pracy – jedną pensję,
 - **układ zbiorowy pracy lub regulamin wynagradzania** może przewidywać więcej – wtedy obowiązuje korzystniejsza odprawa,
-- nauczyciel zatrudniony w kilku szkołach dostaje odprawę w szkole wskazanej jako **podstawowe miejsce pracy**.
+- nauczyciel zatrudniony w kilku szkołach dostaje odprawę w szkole wskazanej jako **podstawowe miejsce pracy**; aktualne stawki podaje poradnik [wynagrodzenie nauczycieli](/poradniki/wynagrodzenie-nauczycieli/).
 
 Sprawdź, ile wyniesie Twoja odprawa:
 

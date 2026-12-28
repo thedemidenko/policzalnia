@@ -49,7 +49,7 @@ zrodla:
     url: https://pro.rp.pl/prawo-w-firmie/art14936181-studia-podyplomowe-bez-prawa-do-urlopu
 autor: redakcja
 date: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 draft: false
 ---
 
@@ -161,7 +161,7 @@ Niektóre zawody mają własne przepisy:
 | lekarz przed egzaminem specjalizacyjnym | 6 dni | przystąpienie do egzaminu |
 | aplikant radcowski lub adwokacki | 30 dni kalendarzowych, 80% pensji | raz, przed egzaminem zawodowym |
 
-Nauczyciel bez skierowania może dostać urlop, jeśli dyrektor się zgodzi i ma na to pieniądze. Gdy zachoruje w trakcie, urlop się przedłuża albo przechodzi na później.
+Nauczyciel bez skierowania może dostać urlop, jeśli dyrektor się zgodzi i ma na to pieniądze. Po studiach magisterskich rośnie też [stawka zasadnicza nauczyciela](/poradniki/wynagrodzenie-nauczycieli/). Gdy zachoruje w trakcie, urlop się przedłuża albo przechodzi na później.
 
 Aplikantowi pracodawca musi dać też wolne na obowiązkowe zajęcia. Płatne jest tylko wtedy, gdy zgodził się na aplikację.
 

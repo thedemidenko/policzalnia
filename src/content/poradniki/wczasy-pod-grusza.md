@@ -47,7 +47,7 @@ zrodla:
     url: https://bip.brpo.gov.pl/sites/default/files/2026-06/Do_MF_opodatkowanie_zfss_limit_12_06_2026.pdf
 autor: redakcja
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-28
 draft: false
 ---
 
@@ -175,7 +175,7 @@ Emeryt, który dalej pracuje u tego samego pracodawcy, dostaje świadczenia z fu
 
 ## A co z nauczycielami?
 
-Nauczyciele dostają co roku z mocy Karty Nauczyciela **świadczenie urlopowe** – w wysokości odpisu podstawowego (w 2026 r. 2943,23 zł), proporcjonalnie do wymiaru zajęć i okresu zatrudnienia w roku szkolnym, wypłacane do końca sierpnia (art. 53 ust. 1a). Pieniądze pochodzą z odpisu na szkolny fundusz socjalny, ale to osobne świadczenie, przysługujące każdemu nauczycielowi bez badania sytuacji materialnej – a nie wczasy pod gruszą. Szkolny fundusz socjalny może dodatkowo dopłacać do wypoczynku nauczycieli i innych pracowników szkoły – na ogólnych zasadach, z kryterium socjalnym i limitem 1000 zł.
+Nauczyciele dostają co roku z mocy Karty Nauczyciela **świadczenie urlopowe** – w wysokości odpisu podstawowego (w 2026 r. 2943,23 zł), proporcjonalnie do wymiaru zajęć i okresu zatrudnienia w roku szkolnym, wypłacane do końca sierpnia (art. 53 ust. 1a). Pieniądze pochodzą z odpisu na szkolny fundusz socjalny, ale to osobne świadczenie, przysługujące każdemu nauczycielowi bez badania sytuacji materialnej – a nie wczasy pod gruszą. Szkolny fundusz socjalny może dodatkowo dopłacać do wypoczynku nauczycieli i innych pracowników szkoły – na ogólnych zasadach, z kryterium socjalnym i limitem 1000 zł. Pensję, dodatki i termin podwyżki opisuje poradnik [wynagrodzenie nauczycieli](/poradniki/wynagrodzenie-nauczycieli/).
 
 ## Czy limit 1000 zł zostanie podniesiony?
 
