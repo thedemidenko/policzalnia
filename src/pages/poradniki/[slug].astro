@@ -38,7 +38,8 @@ const spis = headings.filter((h) => h.depth === 2);
 const inne = (await getCollection('poradniki', (p) => !p.data.draft && p.data.slug !== d.slug)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
 const zTematu = (temat?.poradniki ?? []).map((s) => inne.find((p) => p.data.slug === s)).filter((p) => !!p);
 const czytaj = [...new Set([...d.czytaj_tez.map((s) => inne.find((p) => p.data.slug === s)).filter((p) => !!p), ...zTematu, ...inne.filter((p) => p.data.sekcja === d.sekcja)])].slice(0, 3);
-const wzory = await getCollection('wzory', (w) => !w.data.draft && (w.data.poradniki.includes(d.slug) || w.data.kalkulatory.some((k) => d.kalkulatory.includes(k))));
+// najpierw pismo przypisane wprost do tego poradnika, dopiero potem dobrane po wspólnym kalkulatorze
+const wzory = (await getCollection('wzory', (w) => !w.data.draft && (w.data.poradniki.includes(d.slug) || w.data.kalkulatory.some((k) => d.kalkulatory.includes(k))))).sort((a, b) => +b.data.poradniki.includes(d.slug) - +a.data.poradniki.includes(d.slug));
 const narzedzia: Karta[] = [
   ...kalk.slice(0, 3).map((e): Karta => ({ typ: 'Kalkulator', tytul: e.data.nazwa_krotka ?? e.data.title, opis: e.data.lead, href: href(e), sekcja: e.data.sekcja })),
   ...wzory.slice(0, 1).map((w): Karta => ({ typ: 'Wzór pisma', tytul: w.data.nazwa_krotka, opis: w.data.opis, href: `/wzory/${w.data.slug}/`, sekcja: w.data.sekcja })),

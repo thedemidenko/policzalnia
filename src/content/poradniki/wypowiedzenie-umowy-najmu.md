@@ -9,7 +9,7 @@ w_skrocie:
   - "Najemca, czas nieokreślony: <b>3 miesiące</b> ze skutkiem na koniec miesiąca. Umowa może ten termin skrócić."
   - "Czas określony: wcześniej tylko <b>w przypadkach zapisanych w umowie</b>, przy groźnych wadach albo za porozumieniem."
   - "Właściciel mieszkania musi mieć <b>powód z ustawy</b>, na przykład 3 miesiące zaległości, i podać go na piśmie."
-  - "Najemcy zwykle wystarczy <b>e-mail</b>, chyba że umowa wymaga formy pisemnej."
+  - "Najemcy zwykle wystarczy <b>e-mail</b>, chyba że umowa wymaga formy pisemnej. Gotowe pismo: <a href=\"/wzory/wypowiedzenie-umowy-najmu/\">wzór wypowiedzenia umowy najmu</a>."
   - "Kaucja wraca w ciągu <b>miesiąca od wyprowadzki</b>."
 kalkulatory: [waloryzacja-czynszu, podatek-od-najmu, kalkulator-dat, kredyt-hipoteczny]
 czytaj_tez: [najem-okazjonalny, podwyzka-czynszu, jak-odzyskac-dlug]

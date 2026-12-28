@@ -196,6 +196,7 @@ content:
       - { name: odpowiedz, label: Krótka odpowiedź, type: text, required: true }
       - { name: kalkulatory, label: Kalkulatory, type: string, list: true }
       - { name: poradniki, label: Poradniki, type: string, list: true }
+      - { name: co_dalej, label: Co dalej (kroki pod formularzem), type: object, list: true, fields: [{ name: krok, label: Krok, type: string }, { name: opis, label: Opis, type: text }] }
       - { name: faq, label: FAQ, type: object, list: true, fields: [{ name: pytanie, label: Pytanie, type: string }, { name: odpowiedz, label: Odpowiedź, type: text }] }
       - { name: zrodla, label: Źródła, type: object, list: true, fields: [{ name: nazwa, label: Nazwa, type: string }, { name: url, label: Adres, type: string }] }
       - { name: autor, label: Autor, type: string }

@@ -1,6 +1,6 @@
 ---
 slug: wezwanie-do-zaplaty
-title: Jak napisać wezwanie do zapłaty?
+title: Wezwanie do zapłaty – wzór z odsetkami do wypełnienia
 nazwa_krotka: Wezwanie do zapłaty
 meta_title: "Wezwanie do zapłaty - wzór z odsetkami, Word, PDF | Policzalnia"
 meta_description: "Wzór wezwania do zapłaty do wypełnienia online. Sam liczy odsetki ustawowe lub handlowe i rekompensatę 40, 70, 100 euro. Pobierz Word lub PDF."
@@ -9,7 +9,14 @@ kolejnosc: 5
 opis: Sam policzy odsetki i rekompensatę.
 odpowiedz: "Wpisz dług i termin, a wzór <b>policzy odsetki do dnia pisma</b>. Wezwanie jest też dowodem, że przed pozwem była <b>próba polubownego rozwiązania sporu</b>."
 kalkulatory: [kalkulator-odsetek, oplata-sadowa, przedawnienie]
-poradniki: [zaleglosci-w-zus, doplata-podatku, z-etatu-na-b2b]
+poradniki: [jak-odzyskac-dlug, umowa-pozyczki]
+co_dalej:
+  - krok: Wyślij list polecony
+    opis: 'Najlepiej za potwierdzeniem odbioru. Zachowaj kopię wezwania i dowód nadania, bo przydadzą się w sądzie.'
+  - krok: Poczekaj na zapłatę
+    opis: 'Termin liczy się od dnia, w którym dłużnik odebrał pismo. Po częściowej wpłacie policz resztę w <a href="/oszczedzanie/kalkulator-odsetek/">kalkulatorze odsetek</a>.'
+  - krok: Brak pieniędzy? Przygotuj pozew
+    opis: 'Sprawdź <a href="/firma/przedawnienie/">termin przedawnienia</a> i <a href="/firma/oplata-sadowa/">opłatę sądową</a>. Całą drogę opisuje poradnik <a href="/poradniki/jak-odzyskac-dlug/">jak odzyskać dług</a>.'
 faq:
   - pytanie: "Czy wezwanie do zapłaty jest obowiązkowe przed pozwem?"
     odpowiedz: "Pozew musi zawierać informację o próbie pozasądowego rozwiązania sporu albo wyjaśnienie, dlaczego jej nie było (art. 187 § 1 pkt 3 KPC). Wezwanie jest najprostszym dowodem takiej próby."
@@ -33,7 +40,7 @@ zrodla:
   - nazwa: "Kodeks postępowania cywilnego – art. 187 (ISAP)"
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19640430296
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-28
 draft: false
 ---
 
@@ -55,6 +62,17 @@ draft: false
 | umowa z wyższą stopą | umowne – dopisz je w pliku Word |
 
 Formularz liczy odsetki do daty pisma, z podziałem na okresy różnych stawek. Inne warianty, w tym częściowe wpłaty, ma [kalkulator odsetek](/oszczedzanie/kalkulator-odsetek/).
+
+## Czym różni się przedsądowe wezwanie do zapłaty?
+
+Tylko tytułem i zapowiedzią pozwu. Ustawa nie zna osobnego druku ani liczby wezwań, które trzeba wysłać. **Wystarczy jedno.**
+
+| Wezwanie | Kiedy wysłać? |
+| --- | --- |
+| zwykłe | gdy liczysz na szybką zapłatę i chcesz zachować dobre relacje |
+| ostateczne przedsądowe | gdy dłużnik nie reaguje, a następnym krokiem jest pozew |
+
+W formularzu zaznacz „To ostateczne wezwanie przed sądem”, a zmieni się tytuł pisma. Zdanie o próbie ugody, którego wymaga pozew, jest w obu wersjach.
 
 ## Co zrobić, gdy dłużnik nie zapłaci?
 

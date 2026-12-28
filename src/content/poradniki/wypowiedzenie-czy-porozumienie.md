@@ -8,7 +8,7 @@ sekcja: praca
 w_skrocie:
   - "<b>Wypowiedzenie od pracodawcy</b> – pensja za cały okres wypowiedzenia (do 3 miesięcy), 2–3 dni wolne na szukanie pracy, prawo do odwołania do sądu i zasiłek od dnia rejestracji."
   - "<b>Porozumienie stron</b> – umowa kończy się w uzgodnionym terminie, ale <b>zasiłek przysługuje dopiero po 90 dniach</b> i krócej – chyba że powodem jest redukcja etatów, likwidacja, upadłość albo przeprowadzka."
-  - "<b>Własne wypowiedzenie</b> – zasiłek dla bezrobotnych nie przysługuje wcale (art. 219 ustawy o rynku pracy), poza przeprowadzką i rozwiązaniem umowy z winy pracodawcy."
+  - "<b>Własne wypowiedzenie</b> – zasiłek dla bezrobotnych nie przysługuje wcale (art. 219 ustawy o rynku pracy), poza przeprowadzką i rozwiązaniem umowy z winy pracodawcy. Pismo przygotujesz tutaj: <a href=\"/wzory/wypowiedzenie-umowy-o-prace/\">wzór wypowiedzenia umowy o pracę</a>."
   - "<b>Odprawa</b> (1–3 pensje, do 74 250 zł w 2027 r.) należy się przy zwolnieniu z przyczyn pracodawcy w firmie od 20 osób – zarówno przy wypowiedzeniu, jak i przy porozumieniu."
   - "Porozumienie opłaca się, gdy masz już nową pracę albo wynegocjujesz dopłatę co najmniej równą pensji za okres wypowiedzenia. Przy ochronie (ciąża, wiek przedemerytalny) zwykle się nie opłaca."
 kalkulatory: [okres-wypowiedzenia, odprawa, zasilek-dla-bezrobotnych]

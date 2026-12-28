@@ -8,6 +8,7 @@ import Reklama from '../../components/Reklama.astro';
 import Fiszka from '../../components/Fiszka.astro';
 import { breadcrumbs, faqPage, graf } from '../../lib/schema';
 import { PISMA, domyslne } from '../../lib/pisma';
+import { hubWzoru } from '../../data/wzory-huby';
 
 export async function getStaticPaths() {
   return (await getCollection('wzory', (t) => !t.data.draft)).map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
@@ -15,7 +16,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content, headings } = await render(entry);
-const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wzory pism', url: '/wzory/' }, { nazwa: d.nazwa_krotka, url: `/wzory/${d.slug}/` }];
+const hub = hubWzoru(d.slug);
+const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wzory pism', url: '/wzory/' }, ...(hub ? [{ nazwa: hub.nazwa, url: hub.url }] : []), { nazwa: d.nazwa_krotka, url: `/wzory/${d.slug}/` }];
 const spis = headings.filter((h) => h.depth === 2);
 const kalkW = await getCollection('kalkulatory', (e) => !e.data.draft);
 const kalk = d.kalkulatory.map((s) => kalkW.find((e) => e.data.slug === s)).filter((e) => !!e);
@@ -28,7 +30,7 @@ const pusty = p.tresc(domyslne(p));
 ---
 <Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka), faqPage(d.faq))} aktualizacja={d.updated} sprawdzono={d.sprawdzono} obraz={`/media/og/wzor-${d.slug}.png`}>
   <Okruszki sciezka={sciezka} />
-  <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href="/wzory/">Wzory pism</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
+  <div class="poradnik-meta" data-sekcja={d.sekcja}><a class="pm-dzial" href={hub?.url ?? '/wzory/'}>{hub?.tytul ?? 'Wzory pism'}</a><span>aktualizacja <time datetime={zmiana}>{d.updated.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></span></div>
   <h1>{d.title}</h1>
   <p class="wsk-odpowiedz" set:html={d.odpowiedz} />
   <div class="pi-uklad">
@@ -46,11 +48,17 @@ const pusty = p.tresc(domyslne(p));
     </form>
     <div class="pi-prawa">
       <p class="pi-uwagi" data-uwagi aria-live="polite" hidden></p>
-      <div class="ter-akcje"><button class="przycisk glowny" type="button" data-word>Pobierz Word</button><button class="przycisk" type="button" data-druk>Drukuj lub zapisz PDF</button><a class="przycisk" href={`/wzory/${d.slug}.docx`} download>Pusty wzór</a></div>
+      <div class="ter-akcje"><button class="przycisk glowny" type="button" data-word>Pobierz Word</button><button class="przycisk glowny" type="button" data-pdf>Pobierz PDF</button><button class="przycisk" type="button" data-druk>Drukuj</button></div>
+      <p class="pi-puste">Wolisz wypełnić ręcznie? Pobierz {(p.druki ?? []).map((x) => <><a href={`/wzory/pdf/${x.plik}.pdf`}>{x.podpis}</a>, </>)}<a href={`/wzory/${d.slug}.docx`} download>pusty wzór Word</a>.</p>
       <div class="pi-kartka" data-podglad>{pusty.map((a) => a.s === 'tytul' ? <h2 class={`pi-${a.s}`}>{a.t}</h2> : <p class:list={[`pi-${a.s ?? 'tekst'}`, { 'pi-b': a.b }]}>{a.t}</p>)}</div>
       <p class="pi-prywatnosc">Pismo powstaje w twojej przeglądarce. Niczego nie wysyłamy ani nie zapisujemy.</p>
     </div>
   </div>
+  {d.co_dalej.length > 0 && (
+    <section class="pi-dalej" aria-labelledby="co-dalej"><h2 id="co-dalej">Co dalej?</h2>
+      <ol>{d.co_dalej.map((k) => <li><b>{k.krok}</b><span set:html={k.opis} /></li>)}</ol>
+    </section>
+  )}
   {spis.length > 2 && <details class="spis-tresci"><summary>Spis treści</summary><ol>{spis.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
   <article class="tresc">
     <Content />

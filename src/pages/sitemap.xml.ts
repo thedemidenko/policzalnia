@@ -1,3 +1,4 @@
+import { HUBY } from '../data/wzory-huby';
 import { getCollection } from 'astro:content';
 import { KWOTY_STRON, adresKwoty } from '../lib/wynagrodzenie';
 import { KWOTY_NETTO, adresNetto } from '../lib/netto-brutto';
@@ -36,6 +37,7 @@ export async function GET() {
     ['/terminarz/', max(ter.map((t) => t.data.updated))],
     ...ter.map((t) => [`/terminarz/${t.data.slug}/`, t.data.updated]),
     ['/wzory/', max(wz.map((t) => t.data.updated))],
+    ...Object.values(HUBY).map((h) => [h.url, max(wz.filter((t) => h.pisma.includes(t.data.slug)).map((t) => t.data.updated))]),
     ...wz.map((t) => [`/wzory/${t.data.slug}/`, t.data.updated]),
     ['/dla-mediow/', undefined],
     ...strony.map((s) => [`/${s.data.slug}/`, undefined]),

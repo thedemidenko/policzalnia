@@ -1,4 +1,4 @@
-const SITE = 'https://policzalnia.pl';
+export const SITE = 'https://policzalnia.pl';
 export const abs = (p: string) => new URL(p, SITE).href;
 
 export const breadcrumbs = (sciezka: { nazwa: string; url: string }[]) => ({

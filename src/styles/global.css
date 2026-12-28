@@ -677,6 +677,14 @@ a:hover > .hk-ikona { background: var(--zakreslacz); color: #17192b; }
 .pi-kartka .pi-punkt { padding-left: 1.2em; }
 .pi-kartka .pi-podpis { margin: 2.2em 0 1em 50%; text-align: center; }
 .pi-kartka .pi-maly { font-size: .75rem; line-height: 1.35; }
+.pi-puste { margin: -6px 0 16px; font-size: .9rem; line-height: 1.5; color: var(--olowek); }
+.pi-dalej { margin: 0 0 30px; }
+.pi-dalej h2 { margin: 0 0 14px; }
+.pi-dalej ol { list-style: none; counter-reset: krok; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.pi-dalej li { counter-increment: krok; margin: 0; line-height: 1.5; position: relative; padding: 18px 18px 18px 62px; border: 1.5px solid var(--tusz); border-radius: var(--r); background: var(--kartka); }
+.pi-dalej li::before { content: counter(krok); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; display: grid; place-items: center; border: 1.5px solid var(--tusz); border-radius: 50%; background: var(--zakreslacz); color: #17192b; font-weight: 800; }
+.pi-dalej b { display: block; margin-bottom: 4px; }
+.pi-dalej span { font-size: .95rem; line-height: 1.5; }
 .pi-prywatnosc { font-size: .84rem; color: var(--olowek); margin: 12px 0 0; }
 @media (max-width: 860px) { .pi-uklad { grid-template-columns: minmax(0, 1fr); } .pi-prawa { position: static; } .pi-kartka { padding: 22px 18px; max-height: none; } }
 @media print {

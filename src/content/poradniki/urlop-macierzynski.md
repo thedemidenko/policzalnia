@@ -7,7 +7,7 @@ lead: Urlop macierzyński zaczyna się w dniu porodu i trwa 20 tygodni przy jedn
 sekcja: praca
 w_skrocie:
   - "Urlop zaczyna się <b>w dniu porodu</b>, chyba że wcześniej poprosisz o część przed porodem (najwyżej <b>6 tygodni</b>)."
-  - "Wniosek o <b>81,5%</b> za cały urlop składa się <b>do 21 dni po porodzie</b>. Bez niego dostaniesz 100% i potem 70%."
+  - "Wniosek o <b>81,5%</b> za cały urlop składa się <b>do 21 dni po porodzie</b>. Bez niego dostaniesz 100% i potem 70%. Gotowe pismo: <a href=\"/wzory/wniosek-o-urlop-macierzynski/\">wzór wniosku o urlop macierzyński</a>."
   - "<b>100% i 70%</b> prawie zawsze daje w sumie więcej, zwłaszcza przy krótszym urlopie i przy bliźniętach."
   - "Do pracy możesz wrócić po <b>14 tygodniach</b> od porodu, jeśli resztę urlopu przejmie tata."
   - "Umowa na czas określony może się skończyć, ale <b>zasiłek nie przepada</b>. Wypłaca go wtedy ZUS."
@@ -90,7 +90,7 @@ Liczbę osób sprawdza się na **30 listopada** poprzedniego roku. Na etacie nie
 
 ### Co wpisać we wniosku o urlop macierzyński?
 
-Nie ma jednego obowiązkowego druku. Wiele firm ma własny. Jeśli Twoja nie ma, wystarczy taka treść:
+Nie ma jednego obowiązkowego druku. Wiele firm ma własny. Jeśli Twoja nie ma, wypełnij nasz [wzór wniosku o urlop macierzyński](/wzory/wniosek-o-urlop-macierzynski/). Sam policzy daty, a pismo pobierzesz jako Word lub PDF. Wystarczy taka treść:
 
 > Proszę o udzielenie urlopu macierzyńskiego od [data porodu] w wymiarze 20 tygodni, a bezpośrednio po nim urlopu rodzicielskiego w wymiarze 32 tygodni, w związku z urodzeniem dziecka [imię i nazwisko] w dniu [data].
 >

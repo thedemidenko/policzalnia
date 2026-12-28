@@ -87,6 +87,8 @@ const wzory = defineCollection({
     odpowiedz: z.string(),
     kalkulatory: z.array(z.string()).default([]),
     poradniki: z.array(z.string()).default([]),
+    /** kroki pod formularzem: jak doręczyć, do kiedy, następne pismo */
+    co_dalej: z.array(z.object({ krok: z.string(), opis: z.string() })).default([]),
     faq,
     zrodla,
     autor: reference('autorzy'),

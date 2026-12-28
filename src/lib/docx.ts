@@ -1,5 +1,5 @@
 // Minimalny plik Word (.docx): ZIP bez kompresji + WordprocessingML. Działa w buildzie i w przeglądarce.
-export type Styl = 'tekst' | 'prawo' | 'srodek' | 'tytul' | 'sekcja' | 'punkt' | 'podpis' | 'maly' | 'adresat';
+export type Styl = 'tekst' | 'prawo' | 'srodek' | 'tytul' | 'sekcja' | 'punkt' | 'podpis' | 'maly' | 'adresat' | 'opisP' | 'opisL' | 'opisA';
 export interface Akapit { t: string; s?: Styl; b?: boolean }
 
 const enc = new TextEncoder();
@@ -34,20 +34,29 @@ const P: Record<Styl, [string, string]> = {
   punkt: ['<w:spacing w:after="80" w:line="290" w:lineRule="auto"/><w:ind w:left="420" w:hanging="280"/>', ''],
   podpis: ['<w:keepLines/><w:spacing w:before="560" w:after="60"/><w:ind w:left="4700"/><w:jc w:val="center"/>', ''],
   maly: ['<w:spacing w:after="60"/><w:jc w:val="both"/>', '<w:sz w:val="17"/>'],
+  // opisy pod wykropkowanymi polami, tylko w pustych drukach
+  opisP: ['<w:spacing w:after="200"/><w:jc w:val="right"/>', '<w:color w:val="595959"/><w:sz w:val="16"/>'],
+  opisL: ['<w:spacing w:after="120"/>', '<w:color w:val="595959"/><w:sz w:val="16"/>'],
+  opisA: ['<w:spacing w:after="160"/><w:ind w:left="4700"/>', '<w:color w:val="595959"/><w:sz w:val="16"/>'],
   adresat: ['<w:spacing w:before="160" w:after="160"/><w:ind w:left="4700"/>', ''],
 };
-export function docx(tytul: string, lista: Akapit[]): Uint8Array<ArrayBuffer> {
+/** `stopka` tylko w pustych wzorach – wypełnione pismo idzie do adresata bez odnośnika do serwisu. */
+export function docx(tytul: string, lista: Akapit[], stopka?: { opis: string; tekst: string; url: string }): Uint8Array<ArrayBuffer> {
   const tresc = lista.map((a) => {
     const [pp, rr] = P[a.s ?? 'tekst'], r = `<w:rPr>${a.b ? '<w:b/>' : ''}${rr}</w:rPr>`;
     return `<w:p><w:pPr>${pp}</w:pPr>${a.t.split('\n').map((l, i) => `<w:r>${r}${i ? '<w:br/>' : ''}<w:t xml:space="preserve">${esc(l)}</w:t></w:r>`).join('')}</w:p>`;
   }).join('');
   const NS = 'http://schemas.openxmlformats.org', X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   return zip([
-    ['[Content_Types].xml', `${X}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+    ['[Content_Types].xml', `${X}<Types xmlns="${NS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>${stopka ? '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' : ''}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
     ['_rels/.rels', `${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="r1" Type="${NS}/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="r2" Type="${NS}/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
     ['docProps/core.xml', `${X}<cp:coreProperties xmlns:cp="${NS}/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${esc(tytul)}</dc:title></cp:coreProperties>`],
-    ['word/_rels/document.xml.rels', `${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="r1" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['word/_rels/document.xml.rels', `${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="r1" Type="${NS}/officeDocument/2006/relationships/styles" Target="styles.xml"/>${stopka ? `<Relationship Id="r2" Type="${NS}/officeDocument/2006/relationships/footer" Target="footer1.xml"/>` : ''}</Relationships>`],
     ['word/styles.xml', `${X}<w:styles xmlns:w="${NS}/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="23"/><w:lang w:val="pl-PL"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
-    ['word/document.xml', `${X}<w:document xmlns:w="${NS}/wordprocessingml/2006/main"><w:body>${tresc}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1300" w:right="1300" w:bottom="1200" w:left="1300" w:header="600" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+    ['word/document.xml', `${X}<w:document xmlns:w="${NS}/wordprocessingml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><w:body>${tresc}<w:sectPr>${stopka ? '<w:footerReference w:type="default" r:id="r2"/>' : ''}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1300" w:right="1300" w:bottom="1200" w:left="1300" w:header="600" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+    ...(stopka ? [
+      ['word/_rels/footer1.xml.rels', `${X}<Relationships xmlns="${NS}/package/2006/relationships"><Relationship Id="r1" Type="${NS}/officeDocument/2006/relationships/hyperlink" Target="${esc(stopka.url)}" TargetMode="External"/></Relationships>`],
+      ['word/footer1.xml', `${X}<w:ftr xmlns:w="${NS}/wordprocessingml/2006/main" xmlns:r="${NS}/officeDocument/2006/relationships"><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:color w:val="595959"/><w:sz w:val="17"/></w:rPr><w:t xml:space="preserve">${esc(stopka.opis)} </w:t></w:r><w:hyperlink r:id="r1"><w:r><w:rPr><w:color w:val="2A3BD1"/><w:sz w:val="17"/><w:u w:val="single"/></w:rPr><w:t>${esc(stopka.tekst)}</w:t></w:r></w:hyperlink></w:p></w:ftr>`],
+    ] as [string, string][] : []),
   ]);
 }

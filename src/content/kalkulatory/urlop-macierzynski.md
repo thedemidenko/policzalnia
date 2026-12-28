@@ -141,7 +141,7 @@ Komu złożyć wniosek, co do niego wpisać i czy zaczynać urlop przed porodem,
 
 | Co | Termin |
 | --- | --- |
-| Wniosek o 81,5% za cały urlop macierzyński i rodzicielski | do 21 dni po porodzie |
+| [Wniosek o urlop macierzyński](/wzory/wniosek-o-urlop-macierzynski/) z zasiłkiem 81,5% za cały urlop | do 21 dni po porodzie |
 | [Wniosek o urlop rodzicielski](/wzory/wniosek-o-urlop-rodzicielski/) (albo jego część) | co najmniej 21 dni przed rozpoczęciem |
 | Wniosek o urlop ojcowski | co najmniej 7 dni przed rozpoczęciem |
 | Urlop ojcowski | do ukończenia przez dziecko 12 miesięcy |
