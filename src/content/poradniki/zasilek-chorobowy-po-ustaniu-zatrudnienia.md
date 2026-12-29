@@ -92,7 +92,7 @@ Art. 13 ustawy zasiłkowej wyłącza zasiłek za okres po ustaniu ubezpieczenia,
 - **nie nabyła prawa do zasiłku w czasie ubezpieczenia**, bo nie minął okres wyczekiwania – 30 dni ubezpieczenia przy umowie o pracę (art. 4). Do tych 30 dni wlicza się wcześniejsze umowy, jeśli przerwa nie przekroczyła 30 dni,
 - **wyczerpała okres zasiłkowy** jeszcze przed końcem umowy (art. 13 ust. 2).
 
-Do osób po ustaniu ubezpieczenia stosuje się też art. 17. **Praca zarobkowa w czasie zwolnienia** – nawet krótkie zlecenie – albo aktywność niezgodna z celem zwolnienia oznacza utratę zasiłku za całe zwolnienie. ZUS może kontrolować także osoby, którym umowa już się skończyła (art. 68).
+Do osób po ustaniu ubezpieczenia stosuje się też art. 17. **Praca zarobkowa w czasie zwolnienia** – nawet krótkie zlecenie – albo aktywność niezgodna z celem zwolnienia oznacza utratę zasiłku za całe zwolnienie. ZUS może kontrolować także osoby, którym umowa już się skończyła (art. 68) – zobacz, [jak wygląda kontrola L4](/poradniki/kontrola-l4/).
 
 ## Jak długo ZUS wypłaca zasiłek po ustaniu umowy?
 
