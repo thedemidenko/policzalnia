@@ -174,7 +174,7 @@ Bank zwykle prosi o:
 
 Decyzja przy kredycie gotówkowym zapada zwykle w kilka dni. Bank przelewa pieniądze **bezpośrednio do wierzycieli**, a ewentualną dodatkową gotówkę – na twoje konto.
 
-Po spłacie sprawdź, czy każdy stary kredyt jest zamknięty. Spłacona karta kredytowa **nadal ma limit** – jeśli jej nie wypowiesz, limit dalej obniża zdolność, a łatwy dostęp do pieniędzy kusi, żeby zadłużyć się drugi raz. Wypowiedzenie karty i zamknięcie debetu to osobne dyspozycje.
+Po spłacie sprawdź, czy każdy stary kredyt jest zamknięty. Spłacona karta kredytowa **nadal ma limit** – jeśli jej nie wypowiesz, limit dalej obniża zdolność, a łatwy dostęp do pieniędzy kusi, żeby zadłużyć się drugi raz. Wypowiedzenie karty i [zamknięcie limitu w koncie](/poradniki/jak-splacic-kredyt-odnawialny/) to osobne dyspozycje.
 
 ## Czy dołączyć długi do hipoteki?
 

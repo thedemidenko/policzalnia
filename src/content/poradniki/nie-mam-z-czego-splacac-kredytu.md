@@ -175,7 +175,7 @@ Fundusz ich nie obejmuje. Zostają:
 - [zawieszenie rat](/poradniki/wakacje-kredytowe/) według zasad banku,
 - ugoda z firmą pożyczkową.
 
-Karty i limity spłacaj w kolejności od najdroższych, ale najpierw wpłać minimum wszędzie, gdzie grozi wypowiedzenie. Ile dłużej potrwa spłata karty samym minimum i ile to kosztuje, policzysz w [kalkulatorze karty kredytowej](/kredyty/karta-kredytowa/).
+Karty i limity spłacaj w kolejności od najdroższych, ale najpierw wpłać minimum wszędzie, gdzie grozi wypowiedzenie. Plan dla konta z limitem znajdziesz w poradniku [jak spłacić kredyt odnawialny](/poradniki/jak-splacic-kredyt-odnawialny/). Ile dłużej potrwa spłata karty samym minimum i ile to kosztuje, policzysz w [kalkulatorze karty kredytowej](/kredyty/karta-kredytowa/).
 
 Jeśli brakuje Ci tylko na jedną ratę, zapytaj w pracy o [zaliczkę na poczet pensji](/poradniki/zaliczka-na-wynagrodzenie/). Nie ma odsetek, ale kolejna wypłata będzie niższa.
 

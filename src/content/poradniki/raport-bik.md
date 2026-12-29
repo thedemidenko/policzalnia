@@ -148,7 +148,7 @@ Ocena BIK to liczba od 1 do 100. Im wyższa, tym większe prawdopodobieństwo te
 | bieżące spłaty | opóźnienia ponad 15 dni od 50 zł teraz |
 | długość historii | kredyty bieżące i spłacone w ostatnich 5 latach |
 | nowe kredyty | kredyty od 400 zł z ostatnich 7 miesięcy (bez hipotecznych i płatności odroczonych) |
-| wykorzystanie limitów | jaka część limitu kart i kont była wykorzystana w poprzednim miesiącu |
+| wykorzystanie limitów | jaka część limitu kart i [kont](/poradniki/jak-splacic-kredyt-odnawialny/) była wykorzystana w poprzednim miesiącu |
 | pożyczki gotówkowe | ile kredytów gotówkowych i pożyczek spłacasz jednocześnie |
 
 Pamiętaj, że **ocena BIK to nie decyzja kredytowa**. Bank liczy własny scoring, łącząc dane z BIK z dochodem, zatrudnieniem i wydatkami. Jak podnieść szanse na kredyt, opisujemy w poradniku [jak zwiększyć zdolność kredytową](/poradniki/jak-zwiekszyc-zdolnosc-kredytowa/), a kwotę policzysz w [kalkulatorze zdolności kredytowej](/kredyty/zdolnosc-kredytowa/).
