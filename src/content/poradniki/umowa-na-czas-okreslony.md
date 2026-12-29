@@ -134,7 +134,7 @@ Przy umowie na czas określony sąd przyzna tylko odszkodowanie, jeśli umowa i 
 Oprócz wypowiedzenia i upływu terminu umowa terminowa może skończyć się na trzy sposoby:
 
 - **Porozumienie stron** – w dowolnym terminie, bez okresu wypowiedzenia i bez podawania przyczyny. Warto zadbać, by w porozumieniu było wpisane, z czyjej inicjatywy i z jakiego powodu je zawarto – od tego zależą odprawa i termin zasiłku dla bezrobotnych.
-- **Dyscyplinarka** – pracodawca może rozwiązać umowę bez wypowiedzenia z winy pracownika, np. przy ciężkim naruszeniu obowiązków, ale najpóźniej miesiąc po tym, jak się o nim dowiedział (art. 52 Kodeksu pracy).
+- **[Dyscyplinarka](/poradniki/zwolnienie-dyscyplinarne/)** – pracodawca może rozwiązać umowę bez wypowiedzenia z winy pracownika, np. przy ciężkim naruszeniu obowiązków, ale najpóźniej miesiąc po tym, jak się o nim dowiedział (art. 52 Kodeksu pracy).
 - **Rozwiązanie przez pracownika bez wypowiedzenia** – gdy pracodawca ciężko naruszył swoje obowiązki, np. nie płaci pensji. Przy umowie na czas określony należy się wtedy odszkodowanie za czas do końca umowy, ale nie więcej niż za okres wypowiedzenia (art. 55 § 1¹).
 
 ## Co, jeśli pracujesz dalej po końcu umowy?

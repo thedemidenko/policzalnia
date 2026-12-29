@@ -142,7 +142,7 @@ Trzeba też spełnić warunek 365 dni pracy w ostatnich 18 miesiącach. Kwotę p
 
 **Przykład.** Dostajesz świadectwo 4 stycznia 2027 r. Wniosek składasz najpóźniej 18 stycznia. Jeśli odmowa przyjdzie tego dnia, na pozew masz czas do 1 lutego.
 
-Nowe świadectwo **zastępuje stare**. Firma usuwa poprzednie z akt i niszczy, więc po błędzie nie zostaje w nich ślad. Po korzystnym wyroku w sprawie dyscyplinarki w nowym dokumencie jest wypowiedzenie przez pracodawcę.
+Nowe świadectwo **zastępuje stare**. Firma usuwa poprzednie z akt i niszczy, więc po błędzie nie zostaje w nich ślad. Po korzystnym wyroku w sprawie [dyscyplinarki](/poradniki/zwolnienie-dyscyplinarne/) w nowym dokumencie jest wypowiedzenie przez pracodawcę.
 
 ## Co zrobić, gdy pracodawca nie wydaje świadectwa pracy?
 

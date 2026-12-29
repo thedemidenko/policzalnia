@@ -91,7 +91,7 @@ Zasiłek przysługuje, jeśli w ciągu 18 miesięcy przed rejestracją co najmni
 | porozumienie stron z innego powodu | po 90 dniach, okres krótszy o 90 dni | art. 220 ust. 1 pkt 5 |
 | własne wypowiedzenie | nie przysługuje (wyjątek: przeprowadzka) | art. 219 ust. 1 pkt 1 |
 | rozwiązanie przez pracownika z winy pracodawcy (art. 55 KP) | od dnia rejestracji | art. 219 ust. 1 pkt 1 |
-| zwolnienie dyscyplinarne | nie przysługuje | art. 219 ust. 1 pkt 2 |
+| [zwolnienie dyscyplinarne](/poradniki/zwolnienie-dyscyplinarne/) | nie przysługuje | art. 219 ust. 1 pkt 2 |
 
 Jeśli pracodawca proponuje porozumienie stron, a planujesz korzystać z zasiłku, porównaj skutki w poradniku [wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/). Przy 180 dniach zasiłku różnica to ok. 3800 zł na rękę.
 
