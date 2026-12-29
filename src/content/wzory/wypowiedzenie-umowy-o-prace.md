@@ -89,7 +89,7 @@ Liczy się cały staż w firmie. Po dwóch rocznych umowach i roku na trzeciej o
 
 Przy odejściu z winy pracodawcy należy się odszkodowanie w wysokości pensji za okres wypowiedzenia. Jeśli jednak sąd uzna, że powodu nie było, odszkodowanie może dostać firma. Nasz wzór nie obejmuje tego trybu, więc przed takim pismem poradź się prawnika lub inspekcji pracy.
 
-Nie przestawaj przychodzić do pracy bez pisma. Pracodawca może wtedy zwolnić dyscyplinarnie.
+Nie przestawaj przychodzić do pracy bez pisma. Pracodawca może wtedy [zwolnić dyscyplinarnie](/poradniki/zwolnienie-dyscyplinarne/).
 
 ## Wypowiedzenie czy porozumienie stron?
 

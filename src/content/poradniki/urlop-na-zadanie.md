@@ -176,6 +176,6 @@ Możesz z niego skorzystać, jak w każdym innym okresie zatrudnienia. Pamiętaj
 - **Liczenie na dodatkowe dni** – to część zwykłego urlopu.
 - **Urlop na żądanie zamiast L4 przy chorobie** – tracisz dzień urlopu.
 - **Pomijanie limitu po zmianie pracy** – liczą się dni wzięte u wszystkich pracodawców w roku.
-- **Zignorowanie odmowy** – nawet jeśli uważasz ją za bezpodstawną, nieobecność może mieć skutki dyscyplinarne.
+- **Zignorowanie odmowy** – nawet jeśli uważasz ją za bezpodstawną, nieobecność może skończyć się [zwolnieniem dyscyplinarnym](/poradniki/zwolnienie-dyscyplinarne/).
 
 Planujesz dłuższy urlop? Najwięcej dni wolnego za mało dni urlopu dają mosty z poradnika [dni wolne 2027](/poradniki/dni-wolne-2027/), a ile godzin pracy ma każdy miesiąc, sprawdzisz w poradniku o [czasie pracy](/poradniki/czas-pracy/).

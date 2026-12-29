@@ -98,7 +98,7 @@ Odprawa należy się, gdy jednocześnie:
 - umowa jest rozwiązywana **z przyczyn niedotyczących pracownika** (likwidacja stanowiska, restrukturyzacja, upadłość) i są one wyłącznym powodem rozwiązania,
 - rozwiązanie następuje **za wypowiedzeniem przez pracodawcę albo na mocy porozumienia stron** – w zwolnieniu grupowym albo indywidualnym.
 
-Odprawa nie przysługuje, gdy umowa na czas określony po prostu wygasa, gdy pracownik sam wypowiada umowę ani przy zwolnieniu dyscyplinarnym. Do okresu zatrudnienia wlicza się pracę u poprzedniego pracodawcy przy przejściu zakładu pracy (art. 23¹ KP).
+Odprawa nie przysługuje, gdy umowa na czas określony po prostu wygasa, gdy pracownik sam wypowiada umowę ani przy [zwolnieniu dyscyplinarnym](/poradniki/zwolnienie-dyscyplinarne/). Do okresu zatrudnienia wlicza się pracę u poprzedniego pracodawcy przy przejściu zakładu pracy (art. 23¹ KP).
 
 ## Ile wynosi odprawa pośmiertna?
 

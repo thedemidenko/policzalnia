@@ -86,7 +86,7 @@ Zasiłek przysługuje za każdy dzień od rejestracji w powiatowym urzędzie pra
 Według art. 219 ustawy o rynku pracy zasiłek nie przysługuje osobie, która przed rejestracją:
 
 - **sama wypowiedziała ostatnią umowę** – chyba że z powodu zmiany miejsca zamieszkania albo rozwiązała umowę bez wypowiedzenia z winy pracodawcy (art. 55 Kodeksu pracy),
-- **została zwolniona dyscyplinarnie** (bez wypowiedzenia z własnej winy),
+- **została [zwolniona dyscyplinarnie](/poradniki/zwolnienie-dyscyplinarne/)** (bez wypowiedzenia z własnej winy),
 - rozwiązała umowę u pracodawcy, do którego skierował ją urząd pracy z dofinansowaniem z Funduszu Pracy.
 
 Porównanie wypowiedzenia, porozumienia stron i własnego wypowiedzenia znajdziesz w poradniku [wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/).

@@ -117,7 +117,7 @@ Pracownik **traci prawo** do trzynastki (art. 3) przy:
 - nieusprawiedliwionej nieobecności w pracy **dłuższej niż 2 dni**,
 - stawieniu się do pracy lub przebywaniu w pracy **w stanie nietrzeźwości**,
 - karze dyscyplinarnej **wydalenia** z pracy lub ze służby,
-- **rozwiązaniu umowy bez wypowiedzenia z winy pracownika** (dyscyplinarce).
+- **rozwiązaniu umowy bez wypowiedzenia z winy pracownika** ([dyscyplinarce](/poradniki/zwolnienie-dyscyplinarne/)).
 
 ![Urzędnik podpisuje i stempluje dokumenty – trzynastka w administracji](../../assets/poradniki/trzynastka/urzad.jpg)
 

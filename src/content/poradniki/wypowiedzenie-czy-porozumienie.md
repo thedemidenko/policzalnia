@@ -113,7 +113,7 @@ nazwa: wypowiedzenie-czy-porozumienie
 - **Masz już nową pracę** i chcesz zacząć szybciej, niż pozwala okres wypowiedzenia – porozumienie pozwala ustalić dowolną datę końca umowy, a zasiłek nie jest Ci potrzebny.
 - **Pracodawca dopłaca** – dopłata na rękę powinna wyrównać to, co tracisz na pensji za okres wypowiedzenia i na zasiłku. W przykładzie wyżej to ok. 13 500 zł przy redukcji etatów i ok. 17 400 zł przy innym powodzie – widżet policzy to dla Twoich danych.
 - **Porozumienie z datą jak przy wypowiedzeniu** – jeśli umowa kończy się w tym samym dniu, co przy wypowiedzeniu, nie tracisz pensji, a przy redukcji etatów także zasiłku i odprawy.
-- **Chcesz uniknąć konfliktu** – np. zamiast zapowiadanego zwolnienia dyscyplinarnego, które oznacza brak zasiłku i wpis w świadectwie pracy.
+- **Chcesz uniknąć konfliktu** – np. zamiast zapowiadanego [zwolnienia dyscyplinarnego](/poradniki/zwolnienie-dyscyplinarne/), które oznacza brak zasiłku i wpis w świadectwie pracy.
 
 ![Uścisk dłoni po podpisaniu porozumienia o rozwiązaniu umowy](../../assets/poradniki/wypowiedzenie-czy-porozumienie/porozumienie.jpg)
 

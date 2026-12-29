@@ -810,6 +810,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zwolnienie dyscyplinarne: termin pozwu, miesiąc pracodawcy, odszkodowanie
+  'zwolnienie-dyscyplinarne': async () => {
+    const [{ dyscyplinarka }, { dodajDni }] = await Promise.all([import('./zwolnienie-dyscyplinarne'), import('./kalendarz')]);
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Do kiedy iść do sądu i o ile walczysz?</h3>
+        <label>Dzień, w którym dostajesz pismo<input type="date" value="${dzis}" data-i="p"></label>
+        <label>Dzień, w którym szef dowiedział się o sprawie<input type="date" value="${dodajDni(dzis, -14)}" data-i="w"></label>
+        <label>Umowa<select data-i="u"><option value="n">na czas nieokreślony</option><option value="o">na czas określony</option></select></label>
+        <label data-o="kk">Do kiedy miała trwać umowa?<input type="date" value="${dodajDni(dzis, 180)}" data-i="k"></label>
+        <label>Staż w tej firmie<select data-i="s"><option value="do6m">krócej niż 6 miesięcy</option><option value="do3l">od 6 miesięcy do 3 lat</option><option value="od3l" selected>co najmniej 3 lata</option></select></label>
+        <label>Pensja brutto <output data-o="b"></output><input type="range" min="2500" max="20000" step="100" value="6000" data-i="b"></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const data = (s: string) => /^20\d\d-\d\d-\d\d$/.test(s);
+      const licz = () => {
+        const p = q('p').value, w = q('w').value, okr = q('u').value === 'o', k = q('k').value;
+        o('b').textContent = zl(+q('b').value); o('kk').style.display = okr ? '' : 'none';
+        if (!data(p) || (okr && !data(k))) { o('werdykt').textContent = 'Podaj datę'; o('opis').textContent = ''; return; }
+        const r = dyscyplinarka({ pismo: p, wiedza: data(w) ? w : undefined, staz: q('s').value as 'do6m' | 'do3l' | 'od3l', brutto: +q('b').value, koniecUmowy: okr ? k : undefined });
+        const termin = !r.granica ? '' : w > p ? ' Data, w której szef się dowiedział, jest późniejsza niż pismo. Sprawdź ją.'
+          : r.spoznione ? ` Szef miał czas do ${dt(r.granica)}, więc pismo wygląda na spóźnione. To mocny argument w sądzie.`
+          : ` Szef miał czas do ${dt(r.granica)}, więc zmieścił się w miesiącu.`;
+        o('werdykt').textContent = `Pozew do ${dt(r.pozewDo)}`;
+        o('opis').textContent = (r.odszkodowanie > 0 ? `Odszkodowanie po wygranej: ok. ${zl(r.odszkodowanie)}. Zamiast niego możesz żądać powrotu do pracy.` : 'Koniec umowy wypada przed pismem albo tego samego dnia. Sprawdź datę.') + termin;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);
