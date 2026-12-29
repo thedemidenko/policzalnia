@@ -99,7 +99,7 @@ Tak, te nieużywane. Bank dolicza zwykle ok. **3% przyznanego limitu** miesięcz
 - zamknij umowę, nie tylko kartę plastikową,
 - weź potwierdzenie na piśmie,
 - sprawdź po kilku tygodniach, czy limit zniknął z BIK,
-- nie zapomnij o limicie w koncie i kartach sklepowych.
+- nie zapomnij o kartach sklepowych i [limicie w koncie](/poradniki/jak-splacic-kredyt-odnawialny/).
 
 Samo zmniejszenie limitu z 10 000 do 5000 zł daje ok. 21 000 zł.
 

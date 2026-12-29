@@ -92,4 +92,6 @@ Do kosztu karty dochodzą opłaty: za wydanie i używanie karty (często znoszon
 
 Gdy co miesiąc spłacasz całe zadłużenie z wyciągu do dnia spłaty. Okres bezodsetkowy trwa zwykle do 50–60 dni od zakupu, zależnie od tego, w którym dniu cyklu rozliczeniowego płacisz kartą. Nie obejmuje wypłat z bankomatu i przelewów z karty – od nich odsetki liczą się od pierwszego dnia, a bank pobiera dodatkowo prowizję.
 
+Limit w koncie nie ma okresu bezodsetkowego ani raty minimalnej. Jak z niego wyjść, opisuje poradnik [jak spłacić kredyt odnawialny](/poradniki/jak-splacic-kredyt-odnawialny/).
+
 Jeśli spłacasz kilka długów naraz, porównaj oprocentowanie karty z [kredytem gotówkowym](/kredyty/kredyt-gotowkowy/) i przeczytaj poradnik o [konsolidacji kredytów](/poradniki/konsolidacja-kredytow/). Gdy brakuje pieniędzy na raty, zacznij od poradnika [nie mam z czego spłacać kredytu](/poradniki/nie-mam-z-czego-splacac-kredytu/).

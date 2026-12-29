@@ -763,6 +763,36 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
+  'splata-limitu': async () => {
+    const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);
+    return (el) => {
+      const maks = odsetkiMaksymalne(new Date().toISOString().slice(0, 10));
+      el.innerHTML = `<h3>Ile zostawiać na koncie, żeby spłacić limit?</h3>
+        <label>Dług dzień po wypłacie <output data-o="d"></output><input type="range" min="500" max="50000" step="500" value="10000" data-i="d"></label>
+        <label>Przyznany limit <output data-o="l"></output><input type="range" min="500" max="50000" step="500" value="10000" data-i="l"></label>
+        <label>Oprocentowanie <output data-o="r"></output><input type="range" min="5" max="${maks}" step="0.25" value="${maks}" data-i="r"></label>
+        <label>Prowizja za odnowienie (od limitu) <output data-o="p"></output><input type="range" min="0" max="4" step="0.1" value="2.5" data-i="p"></label>
+        <label>Liczba miesięcy spłaty <output data-o="m"></output><input type="range" min="3" max="36" step="1" value="12" data-i="m"></label>
+        <div class="wz-slupki" data-o="w"></div>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const p = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const i = (k: string) => +p(k).value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pr = (n: number) => `${n.toLocaleString('pl-PL')}%`;
+      const licz = (e?: Event) => {
+        // limit nie może być niższy niż dług
+        if (i('l') < i('d')) { if (e?.target === p('l')) p('d').value = p('l').value; else p('l').value = p('d').value; }
+        o('d').textContent = zl(i('d')); o('l').textContent = zl(i('l')); o('r').textContent = pr(i('r')); o('p').textContent = pr(i('p')); o('m').textContent = String(i('m'));
+        const x = planLimitu({ dlug: i('d'), limit: i('l'), oproc: i('r'), prowizja: i('p'), miesiace: i('m') });
+        o('w').innerHTML = ([['Koszt spłaty', x.koszt, 0], ['Koszt bez zmian', x.kosztBezZmian, 1]] as [string, number, number][]).map(([t, v, c]) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / x.kosztBezZmian) * 100).toFixed(1)}%;--k:var(--w${c})"></i></span><b>${zl(v)}</b></div>`).join('');
+        o('werdykt').textContent = `Zostawiaj ${zl(x.wplata)} miesięcznie`;
+        o('opis').textContent = `Wydawaj o tyle mniej, niż wpływa na konto. Odsetki (${zl(x.odsetki)}) są już w tej kwocie.${x.prowizje ? ` Dojdzie ${zl(x.prowizje)} prowizji za odnowienie, bo spłata trwa ponad rok. Niższy limit ją zmniejszy.` : ''} Bez zmian po tym czasie nadal masz ${zl(i('d'))} długu. Zakładamy, że do odnowienia umowy został rok.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // wkład własny: ile gotówki na start i kiedy ją uzbierasz
   'wklad-wlasny': async () => {
     const { planWkladu, gwarancjaRKM } = await import('./wklad');
