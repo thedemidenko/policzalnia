@@ -763,6 +763,53 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // kontrola L4: co zrobić i do kiedy oraz ile pieniędzy zależy od zwolnienia
+  'kontrola-l4': async () => {
+    const [{ terminKontroli }, { obliczL4 }, { dodajDni }] = await Promise.all([import('./kontrola-l4'), import('./l4'), import('./kalendarz')]);
+    type Z = Parameters<typeof terminKontroli>[0];
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      const ZD: Record<Z, [string, string]> = {
+        protokol: ['Mam protokół z kontroli', 'Dzień, w którym dostajesz protokół'],
+        nieobecnosc: ['Kontrola nie zastała mnie w domu', 'Dzień kontroli'],
+        wezwanie: ['Mam wezwanie na badanie w ZUS', 'Termin badania z wezwania'],
+        decyzja: ['Mam decyzję ZUS o braku zasiłku', 'Dzień doręczenia decyzji'],
+        adres: ['Zmieniam adres pobytu', 'Dzień zmiany adresu'],
+        inna: ['Mam orzeczenie w innej sprawie, np. o rentę', 'Dzień doręczenia orzeczenia'],
+      };
+      el.innerHTML = `<h3>Co zrobić i do kiedy?</h3>
+        <label>Co się stało?<select data-i="z">${Object.entries(ZD).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+        <label><span data-o="et"></span><input type="date" value="${dzis}" data-i="d"></label>
+        <label data-o="pk">Średnia pensja brutto <output data-o="b"></output><input type="range" min="2500" max="20000" step="100" value="6000" data-i="b"></label>
+        <label data-o="nk">Długość zwolnienia w dniach <output data-o="n"></output><input type="range" min="1" max="90" step="1" value="14" data-i="n"></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const dt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const licz = () => {
+        const z = q('z').value as Z, d = q('d').value;
+        o('et').textContent = ZD[z][1];
+        o('b').textContent = zl(+q('b').value); o('n').textContent = q('n').value;
+        const pieniadze = z !== 'adres' && z !== 'inna';
+        o('pk').style.display = o('nk').style.display = pieniadze ? '' : 'none';
+        if (!/^20\d\d-\d\d-\d\d$/.test(d)) { o('werdykt').textContent = 'Podaj datę'; o('opis').textContent = ''; return; }
+        const t = terminKontroli(z, d);
+        const kwota = zl(obliczL4({ forma: 'uop', brutto: +q('b').value, dni: +q('n').value }).razem);
+        const [w, s] = ({
+          protokol: [`Zastrzeżenia do ${dt(t ?? d)}`, `Złóż je na piśmie i dołącz dowody, np. potwierdzenie wizyty. Rozpatrzy je ZUS. Chodzi o całe zwolnienie, czyli ok. ${kwota} brutto przy stawce 80%.`],
+          nieobecnosc: ['Wyjaśnij od razu', `Podaj powód i dowód, np. potwierdzenie wizyty lub paragon z apteki. Sama nieobecność nie odbiera pieniędzy, ale odmowa wyjaśnień już tak: ok. ${kwota} brutto przy stawce 80%.`],
+          wezwanie: [`Staw się ${dt(d)}`, `Zabierz dokument tożsamości i posiadaną dokumentację medyczną. Jeśli uniemożliwisz badanie, zwolnienie straci ważność od ${dt(dodajDni(d, 1))}. Całe zwolnienie jest warte ok. ${kwota} brutto przy stawce 80%.`],
+          decyzja: [`Odwołanie do ${dt(t ?? d)}`, `Napisz do sądu, ale złóż pismo w ZUS. Jest bezpłatne. Całe zwolnienie jest warte ok. ${kwota} brutto przy stawce 80%.`],
+          adres: [`Zgłoś do ${dt(t ?? d)}`, 'Powiadom i pracodawcę, i ZUS: przez eZUS, telefonicznie, mailem lub pocztą.'],
+          inna: [`Sprzeciw do ${dt(t ?? d)}`, 'Dotyczy m.in. renty, świadczenia rehabilitacyjnego i uszczerbku na zdrowiu. Od orzeczenia z kontroli L4 sprzeciwu nie ma.'],
+        } as Record<Z, [string, string]>)[z];
+        o('werdykt').textContent = w; o('opis').textContent = s;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

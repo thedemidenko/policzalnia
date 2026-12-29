@@ -125,7 +125,7 @@ Adnotacja „**chory może chodzić**” nie oznacza pełnej swobody, a „**cho
 
 ### Jak wygląda kontrola ZUS?
 
-Kontrolować może ZUS i pracodawca, który zgłasza ponad 20 osób. Sprawdzają, czy jesteś pod podanym adresem. Nieobecność nie oznacza od razu utraty pieniędzy, ale trzeba ją wyjaśnić, na przykład potwierdzeniem wizyty. Nowy adres pobytu zgłoś w ciągu **3 dni**.
+Kontrolować może ZUS i każdy pracodawca, który płaci wynagrodzenie chorobowe. Gdy zasiłek wypłaca już ZUS, mała firma może tylko poprosić go o kontrolę. Sprawdzają, czy nie pracujesz i nie szkodzisz leczeniu. Nieobecność nie oznacza od razu utraty pieniędzy, ale trzeba ją wyjaśnić, na przykład potwierdzeniem wizyty. Nowy adres pobytu zgłoś w ciągu **3 dni**. Godziny, prawa kontrolera i wezwanie do ZUS opisuje poradnik [kontrola L4](/poradniki/kontrola-l4/).
 
 Za pracę na zwolnieniu traci się zasiłek za **cały okres tego zwolnienia**.
 

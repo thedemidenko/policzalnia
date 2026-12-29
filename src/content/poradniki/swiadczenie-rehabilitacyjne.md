@@ -202,7 +202,7 @@ Od świadczenia **nie płaci się składek ZUS ani składki zdrowotnej**. Jest z
 
 **Pracować nie wolno.** Zarobek na etacie, zleceniu czy we własnej firmie oznacza utratę świadczenia za miesiąc kalendarzowy, w którym się pracowało. Od kwietnia 2026 r. przepisy dopuszczają tylko czynności incydentalne, których wymagają ważne okoliczności. Polecenie szefa taką okolicznością nie jest.
 
-Wyjazd nie jest zakazany, ale nie może przeszkadzać w leczeniu. Pobyt w sanatorium albo turnus rehabilitacyjny jest zgodny z celem świadczenia, a ciężki remont już nie. ZUS może kontrolować, jak wykorzystujesz ten czas, i wezwać Cię na badanie, dlatego podaj aktualny adres pobytu.
+Wyjazd nie jest zakazany, ale nie może przeszkadzać w leczeniu. Pobyt w sanatorium albo turnus rehabilitacyjny jest zgodny z celem świadczenia, a ciężki remont już nie. ZUS może kontrolować, jak wykorzystujesz ten czas, i wezwać Cię na badanie, dlatego podaj aktualny adres pobytu. Jak to przebiega, opisujemy w poradniku [kontrola L4](/poradniki/kontrola-l4/).
 
 ![Ćwiczenia nogi z fizjoterapeutką podczas rehabilitacji](../../assets/poradniki/swiadczenie-rehabilitacyjne/cwiczenia.jpg)
 
