@@ -88,7 +88,7 @@ Zwolnieni są (art. 4 ust. 1):
 
 - osoby, które ukończyły **75 lat** (od tego wieku ZUS przyznaje też z urzędu [dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/)),
 - osoby po **60. roku życia z emeryturą** nieprzekraczającą 50% [przeciętnego wynagrodzenia](/wskazniki/przecietne-wynagrodzenie/) z poprzedniego roku – w 2026 r. **4451,78 zł brutto** (50% z 8903,56 zł za 2025 r.); próg na 2027 r. wyznaczy przeciętne wynagrodzenie za 2026 r., które GUS ogłosi w lutym 2027 r.,
-- osoby ze **znacznym stopniem niepełnosprawności**, całkowicie niezdolne do pracy albo zaliczone do I grupy inwalidów, rolnicy całkowicie niezdolni do pracy w gospodarstwie,
+- osoby ze **[znacznym stopniem niepełnosprawności](/poradniki/orzeczenie-o-niepelnosprawnosci/)**, całkowicie niezdolne do pracy albo zaliczone do I grupy inwalidów, rolnicy całkowicie niezdolni do pracy w gospodarstwie,
 - osoby **niesłyszące** (całkowita głuchota lub obustronne upośledzenie słuchu od 80 dB) i **niewidome** (ostrość wzroku do 15%),
 - osoby pobierające **[świadczenie pielęgnacyjne](/poradniki/swiadczenie-pielegnacyjne/)**, **specjalny zasiłek opiekuńczy**, **[rentę socjalną](/poradniki/renta-socjalna/)** albo **zasiłek dla opiekuna**,
 - osoby uprawnione do świadczeń pieniężnych z **pomocy społecznej** albo spełniające kryteria dochodowe ze świadczeń rodzinnych,

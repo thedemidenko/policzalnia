@@ -80,7 +80,7 @@ nazwa: pielegnacyjne
 jeśli opiekują się dzieckiem **do 18. urodzin**, które ma:
 
 - orzeczenie o **znacznym stopniu niepełnosprawności** – albo
-- orzeczenie o **niepełnosprawności** ze wskazaniami: konieczności **stałej lub długotrwałej opieki** innej osoby oraz konieczności **stałego współudziału opiekuna** w leczeniu, rehabilitacji i edukacji.
+- [orzeczenie o niepełnosprawności](/poradniki/orzeczenie-o-niepelnosprawnosci/) ze wskazaniami: konieczności **stałej lub długotrwałej opieki** innej osoby oraz konieczności **stałego współudziału opiekuna** w leczeniu, rehabilitacji i edukacji.
 
 Nie ma **kryterium dochodowego**. Dorosłe osoby z niepełnosprawnością mogą ubiegać się w ZUS o **świadczenie wspierające** (ile wynosi i czy opłaca się bardziej od pielęgnacyjnego, pokaże [kalkulator świadczenia wspierającego](/praca/swiadczenie-wspierajace/)); opiekunowie, którym świadczenie pielęgnacyjne na dorosłego przyznano przed 2024 r., zachowują je na dotychczasowych zasadach. Jak krok po kroku złożyć wnioski do WZON i ZUS, wyjaśnia [poradnik o wniosku do WZON i ZUS](/poradniki/swiadczenie-wspierajace-wniosek/).
 

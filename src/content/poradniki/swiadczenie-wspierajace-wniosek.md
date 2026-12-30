@@ -31,8 +31,8 @@ faq:
 zrodla:
   - nazwa: Ustawa o świadczeniu wspierającym – art. 3–6, 9, 11–13, 26, 30 (tekst jednolity Dz.U. 2026 poz. 873)
     url: https://eli.gov.pl/eli/DU/2026/873/ogl
-  - nazwa: Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych – art. 4b, 4c, 6b3–6b6, 6c (tekst jednolity Dz.U. 2025 poz. 913)
-    url: https://eli.gov.pl/eli/DU/2025/913/ogl
+  - nazwa: Ustawa o rehabilitacji zawodowej i społecznej oraz zatrudnianiu osób niepełnosprawnych – art. 4b, 4c, 6b3–6b6, 6c (tekst jednolity Dz.U. 2026 poz. 884)
+    url: https://eli.gov.pl/eli/DU/2026/884/ogl
   - nazwa: Rozporządzenie Ministra Rodziny i Polityki Społecznej w sprawie ustalania poziomu potrzeby wsparcia (Dz.U. 2023 poz. 2581)
     url: https://eli.gov.pl/eli/DU/2023/2581/ogl
   - nazwa: Komunikat Prezesa ZUS z 17 lutego 2026 r. – najniższa renta z tytułu całkowitej niezdolności do pracy 1978,49 zł (M.P. 2026 poz. 220)
@@ -53,7 +53,7 @@ draft: false
 - ma **decyzję wojewódzkiego zespołu do spraw orzekania o niepełnosprawności** ustalającą poziom potrzeby wsparcia na **od 70 do 100 punktów**,
 - mieszka w Polsce (są też zasady dla cudzoziemców z prawem pobytu i pracy).
 
-Decyzję o poziomie potrzeby wsparcia wydaje się osobie, która ma już orzeczenie o niepełnosprawności, o stopniu niepełnosprawności albo orzeczenie równoważne (np. orzeczenie lekarza orzecznika ZUS). Bez takiego orzeczenia trzeba zacząć od niego – wniosek o poziom potrzeby wsparcia można złożyć razem z wnioskiem o stopień.
+Decyzję o poziomie potrzeby wsparcia wydaje się osobie, która ma już orzeczenie o niepełnosprawności, o stopniu niepełnosprawności albo orzeczenie równoważne (np. orzeczenie lekarza orzecznika ZUS). Bez takiego orzeczenia trzeba zacząć od niego ([jak uzyskać orzeczenie o niepełnosprawności](/poradniki/orzeczenie-o-niepelnosprawnosci/)) – wniosek o poziom potrzeby wsparcia można złożyć razem z wnioskiem o stopień.
 
 Świadczenie **nie przysługuje** (art. 5) m.in. osobie umieszczonej w domu pomocy społecznej, zakładzie opiekuńczo-leczniczym, placówce całodobowej opieki albo w zakładzie karnym, a także osobie, która ma podobne świadczenie za granicą.
 
