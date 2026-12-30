@@ -138,7 +138,7 @@ Zwykle nie. Urząd patrzy jednak na **ostatnią umowę o pracę, która daje pra
 Zasiłek przysługuje mimo twojego wypowiedzenia także wtedy, gdy:
 
 - powodem była **zmiana miejsca zamieszkania**,
-- rozwiązujesz umowę **bez wypowiedzenia z winy pracodawcy**, na przykład za brak pensji, albo dlatego, że praca szkodzi zdrowiu (art. 55 Kodeksu pracy).
+- rozwiązujesz umowę **bez wypowiedzenia z winy pracodawcy**, na przykład za brak pensji lub [mobbing](/poradniki/mobbing/), albo dlatego, że praca szkodzi zdrowiu (art. 55 Kodeksu pracy).
 
 Przed odejściem porównaj [wypowiedzenie i porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/). Gdy decyzja zapadła, pismo przygotuje [wzór wypowiedzenia umowy o pracę](/wzory/wypowiedzenie-umowy-o-prace/).
 

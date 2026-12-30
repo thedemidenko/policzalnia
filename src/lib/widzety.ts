@@ -843,6 +843,39 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // mobbing: czy zachowanie pasuje do definicji, które przepisy działają i ile wynosi minimum
+  mobbing: async () => {
+    const { ocenMobbing } = await import('./mobbing');
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Czy to może być mobbing?</h3>
+        <label>Co się dzieje?<select data-i="c"><option value="nekanie">poniżanie, straszenie, izolowanie</option><option value="utrudnianie">utrudnianie pracy, ukrywanie informacji</option><option value="krytyka">rzeczowa krytyka lub rozliczanie z pracy</option></select></label>
+        <label>Jak często?<select data-i="f"><option value="stale">regularnie lub stale</option><option value="kilka">zdarzyło się kilka razy</option><option value="raz">zdarzyło się raz</option></select></label>
+        <label>Kiedy było ostatnie zdarzenie?<input type="date" value="${dzis}" max="${dzis}" data-i="d"></label>
+        <label>Umowa<select data-i="u"><option value="praca">o pracę</option><option value="inna">zlecenie, dzieło, B2B</option></select></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const d = q('d').value;
+        if (!/^20\d\d-\d\d-\d\d$/.test(d)) { o('werdykt').textContent = 'Podaj datę'; o('opis').textContent = ''; return; }
+        if (d > dzis) { o('werdykt').textContent = 'Ta data jest w przyszłości'; o('opis').textContent = 'Podaj dzień ostatniego zdarzenia.'; return; }
+        const r = ocenMobbing({ umowa: q('u').value as 'praca' | 'inna', co: q('c').value as 'nekanie' | 'utrudnianie' | 'krytyka', czesto: q('f').value as 'raz' | 'kilka' | 'stale', ostatnio: d });
+        const kwota = r.minimum ? ` Po wygranej należy się zadośćuczynienie: co najmniej ${zl(r.minimum)}.` : ' Tu działają przepisy sprzed 5 listopada 2026 r. Zadośćuczynienie jest możliwe tylko przy rozstroju zdrowia, a odszkodowanie wynosi co najmniej jedną płacę minimalną.';
+        const [w, s] = ({
+          'poza-kodeksem': ['Kodeks pracy Cię tu nie chroni', 'Przepisy o mobbingu dotyczą umowy o pracę. Możesz żądać ochrony dóbr osobistych albo sprawdzić, czy Twoja umowa nie jest w praktyce etatem.'],
+          krytyka: ['To raczej nie mobbing', 'Uzasadniona uwaga w kulturalnej formie jest dozwolona. Co innego, gdy krytyka jest bezpodstawna, poniżająca i wraca.'],
+          incydent: ['Jedno zdarzenie to nie mobbing', 'Nadal mogło jednak naruszyć Twoją godność. Zapisz, co się stało, i reaguj, jeśli się powtórzy.'],
+          mozliwe: ['To może być mobbing', `Ważne, czy zachowania się powtarzają. Zapisuj daty i świadków.${kwota}`],
+          prawdopodobne: ['To wygląda na mobbing', `Regularne nękanie pasuje do definicji, ale ostatecznie ocenia je sąd.${kwota}`],
+        } as Record<string, [string, string]>)[r.ocena];
+        o('werdykt').textContent = w; o('opis').textContent = s;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

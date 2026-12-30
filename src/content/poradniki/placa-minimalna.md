@@ -34,7 +34,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2026/1213
   - nazwa: Ustawa o minimalnym wynagrodzeniu za pracę – art. 6, 7, 8a, 8d (tekst jednolity Dz.U. 2024 poz. 1773)
     url: https://eli.gov.pl/eli/DU/2024/1773/ogl
-  - nazwa: Kodeks pracy – art. 81, 87¹, 151⁸ i przepisy o mobbingu (tekst jednolity Dz.U. 2026 poz. 1245)
+  - nazwa: Kodeks pracy – art. 81, 87¹, 151⁸ i 94³ § 11 (tekst jednolity Dz.U. 2026 poz. 1245)
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl
   - nazwa: Prawo bankowe – art. 54 (kwota wolna od zajęcia na rachunku), tekst jednolity Dz.U. 2026 poz. 38
     url: https://eli.gov.pl/eli/DU/2026/38/ogl
@@ -157,7 +157,7 @@ Płaca minimalna to punkt odniesienia dla wielu innych kwot. Od 1 stycznia 2027 
 | Kwota wolna od potrąceń z pensji (długi inne niż alimenty) | 3703,93 zł (bez PPK) |
 | Kwota wolna od zajęcia na koncie bankowym | 3712,50 zł miesięcznie |
 | Maksymalna odprawa przy zwolnieniu z przyczyn pracodawcy | 74 250 zł (15 płac minimalnych) |
-| Minimalne odszkodowanie za mobbing | 4950 zł |
+| Minimalne zadośćuczynienie za [mobbing](/poradniki/mobbing/) | 29 700 zł (6 płac minimalnych) |
 | Obniżona wpłata do PPK (0,5%) | przy pensji do 5940 zł |
 | Podstawa preferencyjnego ZUS przedsiębiorcy (30%) | 1485 zł |
 | Minimalna składka zdrowotna (skala, liniowy) | 445,50 zł od lutego 2027 r. |

@@ -145,7 +145,7 @@ Po 18 miesiącach | 2250
 Po 24 miesiącach | 0
 ```
 
-Nie oddajesz kosztów, gdy to pracodawca wypowiada umowę albo gdy odchodzisz z powodu mobbingu. Nie zwracasz też pensji za urlop szkoleniowy i zajęcia.
+Nie oddajesz kosztów, gdy to pracodawca wypowiada umowę albo gdy [odchodzisz z powodu mobbingu](/poradniki/mobbing/). Nie zwracasz też pensji za urlop szkoleniowy i zajęcia.
 
 ## Kto ma inne zasady?
 

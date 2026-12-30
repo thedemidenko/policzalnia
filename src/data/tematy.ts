@@ -42,7 +42,7 @@ export const TEMATY: Temat[] = [
     poradniki: [
       'pierwsza-praca', 'placa-minimalna', 'podwyzki-w-budzetowce', 'wynagrodzenie-nauczycieli', 'umowa-zlecenie-prawa', 'umowa-o-dzielo-kiedy-mozna', 'umowa-na-czas-okreslony', 'czas-pracy',
       'dni-wolne-2027', 'praca-w-swieta', 'praca-w-niedziele', 'praca-zdalna', 'urlop-na-zadanie', 'urlop-okolicznosciowy', 'urlop-bezplatny', 'urlop-szkoleniowy', 'urlop-czy-ekwiwalent', 'l4-80-czy-100', 'l4-w-ciazy', 'kontrola-l4',
-      'zasilek-chorobowy-po-ustaniu-zatrudnienia', 'swiadczenie-rehabilitacyjne', 'wypadek-przy-pracy', 'wypowiedzenie-czy-porozumienie', 'zwolnienie-z-pracy', 'zwolnienie-dyscyplinarne', 'swiadectwo-pracy', 'badania-lekarskie-do-pracy', 'utrata-pracy-urzad-pracy', 'zasilek-dla-bezrobotnych-komu-przysluguje', 'dobrowolna-skladka-zdrowotna',
+      'zasilek-chorobowy-po-ustaniu-zatrudnienia', 'swiadczenie-rehabilitacyjne', 'wypadek-przy-pracy', 'wypowiedzenie-czy-porozumienie', 'zwolnienie-z-pracy', 'zwolnienie-dyscyplinarne', 'mobbing', 'swiadectwo-pracy', 'badania-lekarskie-do-pracy', 'utrata-pracy-urzad-pracy', 'zasilek-dla-bezrobotnych-komu-przysluguje', 'dobrowolna-skladka-zdrowotna',
       'delegacja-zagraniczna', 'karta-ekuz', 'premia-swiateczna', 'zaliczka-na-wynagrodzenie', 'swiadczenie-urlopowe', 'wczasy-pod-grusza', 'nagroda-jubileuszowa',
       'trzynastka', 'koszt-pracownika',
     ],

@@ -224,6 +224,6 @@ Szef czasem proponuje wybór: podpisujesz porozumienie stron albo dostajesz dysc
 | Odszkodowanie | tylko gdy je wynegocjujesz | możliwe po wygranej |
 | Droga do sądu | bardzo trudna | otwarta przez 21 dni |
 
-Porozumienie ma sens, gdy zarzut jest prawdziwy i łatwy do udowodnienia. Gdy jest słaby lub firma spóźniła się z decyzją, podpis może Cię kosztować odszkodowanie. Różnice opisuje poradnik [wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/).
+Porozumienie ma sens, gdy zarzut jest prawdziwy i łatwy do udowodnienia. Gdy jest słaby lub firma spóźniła się z decyzją, podpis może Cię kosztować odszkodowanie. Jeśli straszenie zwolnieniem się powtarza, sprawdź, czy to nie [mobbing](/poradniki/mobbing/). Różnice opisuje poradnik [wypowiedzenie czy porozumienie stron](/poradniki/wypowiedzenie-czy-porozumienie/).
 
 Przed podpisaniem skorzystaj z bezpłatnej porady prawnej Państwowej Inspekcji Pracy, związku zawodowego albo punktu nieodpłatnej pomocy prawnej. Inspekcja nie cofnie jednak dyscyplinarki. Może to zrobić tylko sąd albo sam pracodawca, jeśli się na to zgodzisz.
