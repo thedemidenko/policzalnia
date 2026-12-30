@@ -945,6 +945,45 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // odprawa pośmiertna: kto ją dostanie, ile wypada na osobę i ile dopłaci firma, gdy była polisa
+  'odprawa-posmiertna': async () => {
+    const { podzialOdprawy, PENSJE } = await import('./odprawa-posmiertna');
+    return (el) => {
+      el.innerHTML = `<h3>Ile odprawy dostanie każda osoba?</h3>
+        <label>Ostatnia pensja brutto <output data-o="p"></output><input type="range" min="3000" max="25000" step="100" value="8000" data-i="p"></label>
+        <label>Staż w tej firmie<select data-i="s"><option value="do10">krócej niż 10 lat</option><option value="od10" selected>10–14 lat</option><option value="od15">15 lat lub dłużej</option></select></label>
+        <label>Mąż lub żona<select data-i="m"><option value="tak">tak</option><option value="nie">nie ma</option><option value="sep">rozwód albo separacja z sądu</option></select></label>
+        <label>Dzieci do 16 lat lub uczące się do 25 lat <output data-o="d"></output><input type="range" min="0" max="6" step="1" value="2" data-i="d"></label>
+        <label>Rodzice, których utrzymywała zmarła osoba <output data-o="r"></output><input type="range" min="0" max="2" step="1" value="0" data-i="r"></label>
+        <label>Wypłata dla jednej osoby z polisy opłaconej przez firmę <output data-o="u"></output><input type="range" min="0" max="50000" step="500" value="0" data-i="u"></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const v = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const licz = () => {
+        const staz = v('s') as keyof typeof PENSJE, polisa = +v('u');
+        o('p').textContent = zl(+v('p')); o('d').textContent = v('d'); o('r').textContent = v('r'); o('u').textContent = zl(polisa);
+        const x = podzialOdprawy({ pensja: +v('p'), staz, malzonek: v('m') === 'tak', dzieci: +v('d'), rodzice: +v('r'), polisa });
+        const zdania: string[] = [];
+        if (!x.osob) {
+          o('werdykt').textContent = 'Odprawa się nie należy';
+          zdania.push('Nie ma osoby, która spełnia warunki. Zaległa pensja i pieniądze za urlop nie przepadają, lecz wchodzą do spadku.');
+        } else {
+          const kwota = polisa ? x.poPolisie : x.naOsobe;
+          o('werdykt').textContent = polisa && !kwota ? 'Firma nic nie dopłaci' : `${zl(kwota)} ${x.osob === 1 ? 'dla jednej osoby' : 'na osobę'}`;
+          const n = PENSJE[staz];
+          zdania.push(`Pełna odprawa to ${n === 1 ? '1 pensja' : n === 3 ? '3 pensje' : '6 pensji'}, czyli ${zl(x.pelna)}.`);
+          zdania.push(x.osob === 1 ? 'Uprawniona jest tylko jedna osoba, więc należy się połowa.' : `Dzieli się ją równo na ${x.osob} ${x.osob < 5 ? 'osoby' : 'osób'}.`);
+          if (polisa) zdania.push(kwota ? `Część jednej osoby to ${zl(x.naOsobe)}. Polisa pokryła ${zl(polisa)}, a resztę dopłaca firma.` : `Część jednej osoby to ${zl(x.naOsobe)}, a polisa dała co najmniej tyle samo.`);
+          zdania.push('Bez podatku i składek.');
+        }
+        if (v('m') === 'sep') zdania.push('Po rozwodzie lub separacji z sądu mąż albo żona odprawy nie dostaje.');
+        o('opis').textContent = zdania.join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

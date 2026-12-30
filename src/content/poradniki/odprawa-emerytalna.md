@@ -111,7 +111,7 @@ Nie wlicza się m.in. nagród jubileuszowych, jednorazowych nagród ani wynagrod
 | służba cywilna, 22 lata | 8000 zł | 48 000 zł | 42 240 zł |
 | nauczyciel, 30 lat | 9000 zł | 54 000 zł | 47 520 zł |
 
-Odprawę emerytalną, przy zwolnieniu i pośmiertną z dokładnymi datami policzysz w [kalkulatorze odprawy](/praca/odprawa/), a zasady wyliczenia średniej – przy [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/).
+Odprawę emerytalną, przy zwolnieniu i [pośmiertną](/poradniki/odprawa-posmiertna/) z dokładnymi datami policzysz w [kalkulatorze odprawy](/praca/odprawa/), a zasady wyliczenia średniej – przy [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/).
 
 ## Czy od odprawy emerytalnej płaci się podatek i ZUS?
 

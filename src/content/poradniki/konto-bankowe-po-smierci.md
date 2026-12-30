@@ -178,6 +178,7 @@ Zgłoszenia nie trzeba składać, gdy wszystko, co dostajesz po tej samej osobie
 
 - **Emerytura** należy się za cały miesiąc śmierci. Jeśli ZUS przeleje pieniądze także za następny, bank mu je odda. Nie wydawaj ich.
 - **Niewypłacona emerytura** nie przepada. Małżonek lub dzieci mogą wystąpić o nią do ZUS w ciągu 12 miesięcy od śmierci. Sprawdź też [rentę rodzinną](/poradniki/renta-rodzinna/).
+- **Pensja i odprawa z pracy** nie zawsze wchodzą do spadku. Firma wypłaca je zwykle prosto rodzinie. Zasady opisuje poradnik o [odprawie pośmiertnej](/poradniki/odprawa-posmiertna/).
 - **Kredyt** przechodzi na spadkobierców. Nie trzeba go od razu spłacać w całości, chyba że tak mówi umowa. Zapytaj o ubezpieczenie kredytu.
 - **Karta** do konta przestaje działać. Według Rzecznika Finansowego bank nie może już pobierać za nią opłat.
 - **Stałe opłaty**, na przykład prąd i czynsz, przestaną wychodzić z konta. Zawiadom dostawców i spółdzielnię.

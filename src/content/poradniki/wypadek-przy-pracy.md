@@ -287,7 +287,7 @@ Jeśli po wypadku nie możesz wykonywać dawnych zadań, ale możesz pracować, 
 | dwoje dzieci, bez małżonka | 191 426 zł |
 | tylko jeden rodzic | 80 132 zł |
 
-Pieniądze dla małżonka i dzieci dzieli się po równo. Osobno można wystąpić o [rentę rodzinną](/poradniki/renta-rodzinna/) z ubezpieczenia wypadkowego.
+Pieniądze dla małżonka i dzieci dzieli się po równo. Osobno można wystąpić o [rentę rodzinną](/poradniki/renta-rodzinna/) z ubezpieczenia wypadkowego. Pracodawca wypłaca też [odprawę pośmiertną](/poradniki/odprawa-posmiertna/): 1, 3 albo 6 pensji.
 
 ## W jakich branżach jest najwięcej wypadków?
 

@@ -30,6 +30,7 @@ powiazane:
   - emerytura
   - kalkulator-wynagrodzen
 poradniki:
+  - odprawa-posmiertna
   - odprawa-emerytalna
   - wypowiedzenie-czy-porozumienie
   - zwolnienie-z-pracy
@@ -110,14 +111,14 @@ W razie śmierci pracownika w czasie trwania umowy (albo w czasie pobierania po 
 | co najmniej 10 lat | trzymiesięczne wynagrodzenie |
 | co najmniej 15 lat | sześciomiesięczne wynagrodzenie |
 
-Odprawę **dzieli się po równo** między małżonka i innych członków rodziny uprawnionych do renty rodzinnej (np. dzieci). Jeśli uprawniona jest **tylko jedna osoba, dostaje połowę** tej kwoty. Przykład: pracownik z 16-letnim stażem zarabiał 7000 zł – odprawa to 42 000 zł, a gdy uprawniona jest tylko żona – 21 000 zł. Odprawa pośmiertna jest **zwolniona z podatku** i nie przysługuje, jeśli pracodawca ubezpieczył pracownika na życie, a odszkodowanie z polisy jest nie niższe niż odprawa. Niezależnie od niej osoba, która pokryła koszty pogrzebu, dostaje z ZUS [zasiłek pogrzebowy](/poradniki/zasilek-pogrzebowy/) – 7000 zł.
+Odprawę **dzieli się po równo** między małżonka i innych członków rodziny uprawnionych do renty rodzinnej (np. dzieci). Jeśli uprawniona jest **tylko jedna osoba, dostaje połowę** tej kwoty. Przykład: pracownik z 16-letnim stażem zarabiał 7000 zł – odprawa to 42 000 zł, a gdy uprawniona jest tylko żona – 21 000 zł. Odprawa pośmiertna jest **zwolniona z podatku** i nie przysługuje, jeśli pracodawca ubezpieczył pracownika na życie, a odszkodowanie z polisy jest nie niższe niż odprawa. Niezależnie od niej osoba, która pokryła koszty pogrzebu, dostaje z ZUS [zasiłek pogrzebowy](/poradniki/zasilek-pogrzebowy/) – 7000 zł. Kto dokładnie jest uprawniony, jak liczy się polisę z pracy i co zrobić po odmowie, wyjaśnia poradnik o [odprawie pośmiertnej](/poradniki/odprawa-posmiertna/).
 
 ## Jak oblicza się wynagrodzenie do odprawy?
 
 Odprawy emerytalną, pośmiertną i przy zwolnieniu liczy się **według zasad ekwiwalentu za urlop**:
 
-- **składniki stałe** (pensja zasadnicza, dodatek stażowy, funkcyjny) – w wysokości należnej w miesiącu wypłaty odprawy,
-- **składniki zmienne** (premie, prowizje, wynagrodzenie za nadgodziny) – średnio z 3 miesięcy przed wypłatą, a przy znacznych wahaniach – z 12 miesięcy.
+- **składniki stałe** (pensja zasadnicza, dodatek stażowy, funkcyjny) – w wysokości z miesiąca, w którym powstało prawo do odprawy (rozwiązania umowy albo śmierci),
+- **składniki zmienne** (premie, prowizje, wynagrodzenie za nadgodziny) – średnio z 3 miesięcy przed tym miesiącem, a przy znacznych wahaniach – z 12 miesięcy.
 
 Nie wlicza się m.in. nagród jubileuszowych, jednorazowych nagród, [wynagrodzenia za urlop](/praca/wynagrodzenie-urlopowe/) i chorobowe. Jak liczy się ekwiwalent, wyjaśniamy przy [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/).
 
