@@ -905,6 +905,46 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // konto po śmierci: ile bank wypłaci od razu, a ile wejdzie do spadku
+  'konto-po-smierci': async () => {
+    const { limitDyspozycji, podzialKonta, terminSDZ2, BEZ_ZGLOSZENIA } = await import('./konto-po-smierci');
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Ile bank wypłaci bez sprawy spadkowej?</h3>
+        <label>Czyje było konto?<select data-i="k"><option value="jedno">tylko zmarłej osoby</option><option value="wspolne">wspólne</option></select></label>
+        <label>Data śmierci<input type="date" value="${dzis}" max="${dzis}" data-i="d"></label>
+        <label>Pieniądze na koncie <output data-o="s"></output><input type="range" min="1000" max="400000" step="1000" value="80000" data-i="s"></label>
+        <label>Rachunki za pogrzeb <output data-o="p"></output><input type="range" min="0" max="40000" step="500" value="12000" data-i="p"></label>
+        <label>Kwota z dyspozycji (0, gdy jej nie ma) <output data-o="w"></output><input type="range" min="0" max="300000" step="1000" value="0" data-i="w"></label>
+        <div class="wz-slupki" data-o="b"></div>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pl = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+      const wynik = (w: string, s: string) => { o('werdykt').textContent = w; o('opis').textContent = s; };
+      const licz = () => {
+        const d = q('d').value, saldo = +q('s').value, pogrzeb = +q('p').value, dysp = +q('w').value;
+        o('s').textContent = zl(saldo); o('p').textContent = zl(pogrzeb); o('w').textContent = zl(dysp);
+        o('b').innerHTML = '';
+        if (q('k').value === 'wspolne') return wynik('Decyduje umowa z bankiem', 'Przy koncie wspólnym ustawowy zwrot za pogrzeb i dyspozycja na wypadek śmierci nie działają. Sprawdź regulamin. Bank nie powinien blokować całej kwoty. Część zmarłej osoby wchodzi do spadku.');
+        if (!/^20\d\d-\d\d-\d\d$/.test(d) || d > dzis) return wynik('Podaj datę śmierci', '');
+        const l = limitDyspozycji(d);
+        if (!l && dysp > 0) return wynik('Zapytaj bank o limit', 'Dla tej daty nie mamy kwoty limitu dyspozycji. Narzędzie liczy ją od stycznia 2026 r.');
+        const x = podzialKonta({ saldo, pogrzeb, dyspozycja: dysp, limit: l ? l.limit : 0 });
+        o('b').innerHTML = ([['Zwrot za pogrzeb', x.pogrzeb], ['Z dyspozycji', x.dyspozycja], ['Do spadku', x.spadek]] as [string, number][]).map(([t, v], i) => `<div class="ws-wiersz"><span class="ws-et">${t}</span><span class="ws-pasek"><i style="--w:${((v / saldo) * 100).toFixed(1)}%;--k:var(--w${i})"></i></span><b>${zl(v)}</b></div>`).join('');
+        const zdania = [];
+        if (x.spadek > 0) zdania.push(`Po ${zl(x.spadek)} spadkobiercy zgłoszą się z postanowieniem sądu albo aktem od notariusza.`);
+        if (l && x.obcieta) zdania.push(`Dyspozycja przekracza limit ${zl(l.limit)}, więc nadwyżka wchodzi do spadku.`);
+        if (l && dysp > 0 && !l.pewny) zdania.push('Limit jest przybliżony, bo GUS nie podał jeszcze kwoty za ostatni miesiąc przed śmiercią.');
+        if (x.dyspozycja > BEZ_ZGLOSZENIA) zdania.push(`Osoba, która dostanie z dyspozycji ponad ${zl(BEZ_ZGLOSZENIA)}, powinna złożyć SD-Z2 do ${pl(terminSDZ2(d))}.`);
+        if (pogrzeb > x.pogrzeb) zdania.push('Na koncie jest za mało, żeby zwrócić cały koszt pogrzebu.');
+        wynik(`Od razu: ${zl(x.pogrzeb + x.dyspozycja)}`, zdania.join(' '));
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

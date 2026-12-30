@@ -12,7 +12,7 @@ w_skrocie:
   - "Wniosek <b>Z-12</b> trzeba złożyć w ciągu <b>12 miesięcy od śmierci</b> – w ZUS, przez eZUS, pocztą albo przez zakład pogrzebowy, który może dostać zasiłek na swoje konto."
   - "Zasiłek jest <b>wolny od podatku</b>. Przy nadzwyczajnych kosztach (np. transport z zagranicy) ośrodek pomocy społecznej może przyznać zasiłek celowy – bez kryterium dochodowego."
 kalkulatory: [kalkulator-renty-rodzinnej, renta-wdowia, odprawa, emerytura]
-czytaj_tez: [renta-rodzinna, 13-emerytura, pit-dla-emeryta]
+czytaj_tez: [konto-bankowe-po-smierci, renta-rodzinna, pit-dla-emeryta]
 okladka: ../../assets/poradniki/zasilek-pogrzebowy/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -119,6 +119,7 @@ Zasiłek celowy przyznaje się **niezależnie od dochodu**, ale trzeba go zwróc
 ## Co jeszcze przysługuje rodzinie po śmierci bliskiej osoby?
 
 - **[Urlop okolicznościowy na pogrzeb](/poradniki/urlop-okolicznosciowy/)** – 2 dni wolnego po śmierci małżonka, dziecka lub rodzica, 1 dzień po śmierci rodzeństwa, dziadków lub teściów. Płatne 100%.
+- **[Zwrot kosztów pogrzebu z konta zmarłego](/poradniki/konto-bankowe-po-smierci/)** – bank wypłaca go bez sprawy spadkowej osobie, która pokaże rachunki.
 - **Odprawa pośmiertna od pracodawcy** – gdy zmarły pracował na etacie: 1, 3 albo 6 pensji zależnie od stażu, zwolniona z podatku. Policzysz ją w [kalkulatorze odprawy](/praca/odprawa/).
 - **[Renta rodzinna](/praca/kalkulator-renty-rodzinnej/)** – dla małżonka, dzieci i innych członków rodziny; jak ją dostać i ile wynosi, wyjaśniamy w poradniku [renta rodzinna 2027](/poradniki/renta-rodzinna/).
 - **Renta wdowia** – wdowa lub wdowiec z własną emeryturą może łączyć ją z częścią renty rodzinnej; sprawdzisz to w [kalkulatorze renty wdowiej](/praca/renta-wdowia/).

@@ -58,7 +58,7 @@ Spadek przechodzi na spadkobierców z chwilą śmierci (art. 922 Kodeksu cywilne
 Prawie zawsze, gdy w spadku jest coś więcej niż rzeczy codziennego użytku. Dokument jest potrzebny m.in., żeby:
 
 - **wpisać się do księgi wieczystej** mieszkania albo domu i potem je sprzedać,
-- **wypłacić pieniądze** z rachunku zmarłego (poza kwotą objętą dyspozycją na wypadek śmierci),
+- **wypłacić pieniądze** z [konta zmarłego](/poradniki/konto-bankowe-po-smierci/) (poza zwrotem za pogrzeb i kwotą objętą dyspozycją na wypadek śmierci),
 - **przerejestrować samochód** albo go sprzedać,
 - **przejąć udziały, akcje czy obligacje**,
 - **złożyć SD-Z2** w urzędzie skarbowym i skorzystać ze zwolnienia z podatku,
@@ -176,7 +176,7 @@ Samo stwierdzenie nabycia spadku nie ma terminu. Można je przeprowadzić nawet 
 
 **2. Wpisz się do księgi wieczystej.** Jeśli poświadczenie dziedziczenia sporządził notariusz, wniosek złożył już on. Po postanowieniu sądu trzeba zrobić to samemu – opłata od wniosku o wpis własności na podstawie dziedziczenia wynosi **150 zł**, niezależnie od liczby spadkobierców (art. 42 ust. 3 ustawy o kosztach sądowych).
 
-**3. Załatw sprawy w bankach i urzędach** – rachunki, samochód, lokaty, polisy. Wszędzie wystarczy wypis aktu albo odpis postanowienia z klauzulą prawomocności. Ten sam dokument złóż w urzędzie skarbowym, jeśli zmarłemu należał się zwrot podatku – urząd wypłaci go spadkobiercom według udziałów. Jak urząd rozlicza podatek zmarłego, wyjaśniamy w poradniku [PIT za zmarłego](/poradniki/pit-za-zmarlego/).
+**3. Załatw sprawy w bankach i urzędach** – rachunki, samochód, lokaty, polisy. Możesz też [sprawdzić, w jakich bankach zmarły miał konta](/poradniki/konto-bankowe-po-smierci/#jak-sprawdzić-w-jakich-bankach-zmarły-miał-konto). Wszędzie wystarczy wypis aktu albo odpis postanowienia z klauzulą prawomocności. Ten sam dokument złóż w urzędzie skarbowym, jeśli zmarłemu należał się zwrot podatku – urząd wypłaci go spadkobiercom według udziałów. Jak urząd rozlicza podatek zmarłego, wyjaśniamy w poradniku [PIT za zmarłego](/poradniki/pit-za-zmarlego/).
 
 **4. Podziel majątek.** Do czasu działu spadku wszystko należy do spadkobierców wspólnie, w udziałach. Dział spadku można zrobić umową u notariusza albo w sądzie. W sądzie opłata wynosi 500 zł, a przy zgodnym projekcie podziału – 300 zł (art. 51). Ile kosztują pozostałe pisma w sądzie, sprawdzisz w kalkulatorze [opłaty sądowej](/firma/oplata-sadowa/). Jak policzyć spłaty, kto płaci 2% PCC i ile kosztuje notariusz, opisujemy w poradniku o [dziale spadku mieszkania](/poradniki/dzial-spadku-mieszkanie/).
 

@@ -172,7 +172,7 @@ Nie wszystko, co wiąże się ze śmiercią bliskiej osoby, należy do spadku. P
 
 - **Najem mieszkania.** W umowę najmu po zmarłym najemcy wstępują małżonek, dzieci, osoby, na które płacił alimenty, i partner z faktycznego pożycia – jeśli stale mieszkali z nim do śmierci (art. 691). Nie zależy to od przyjęcia spadku.
 - **Pieniądze z polisy na życie**, jeśli polisa wskazuje cię jako osobę uposażoną. Suma ubezpieczenia nie należy do spadku (art. 831 § 3), więc długi zmarłego jej nie obciążają.
-- **Dyspozycja wkładem na wypadek śmierci.** Jeśli zmarły wskazał cię w banku jako osobę, której ma przypaść część pieniędzy z rachunku, bank wypłaci tę kwotę poza spadkiem – do limitu z Prawa bankowego.
+- **Dyspozycja wkładem na wypadek śmierci.** Jeśli zmarły wskazał cię w banku jako osobę, której ma przypaść część pieniędzy z rachunku, bank wypłaci tę kwotę poza spadkiem. [Limit wypłaty z konta zmarłego](/poradniki/konto-bankowe-po-smierci/) przy śmierci w grudniu 2026 r. to 191 943 zł.
 - **Zasiłek pogrzebowy z ZUS.** Należy się temu, kto pokrył koszty pogrzebu, niezależnie od spadku. Ile wynosi i jak go dostać, opisujemy w poradniku o [zasiłku pogrzebowym](/poradniki/zasilek-pogrzebowy/).
 - **Renta rodzinna** – to świadczenie z ZUS dla członków rodziny, a nie część spadku. Szczegóły są w poradniku o [rencie rodzinnej](/poradniki/renta-rodzinna/).
 

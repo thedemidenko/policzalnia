@@ -165,7 +165,7 @@ Pracodawca i ZUS sporządzają informacje o dochodach także za osobę, która z
 
 Poproś o kopię płatnika na piśmie, dołączając akt zgonu i akt małżeństwa. Gdyby ktoś nie wydał informacji, kwoty możesz ustalić z pasków wypłat albo wyciągów z konta, a w razie wątpliwości zapytać w swoim urzędzie skarbowym.
 
-**Odprawa pośmiertna** i **zasiłek pogrzebowy** są zwolnione z podatku (art. 21 ust. 1 pkt 7 ustawy o PIT) – nikt ich nie wpisuje do zeznania.
+**Odprawa pośmiertna** i **zasiłek pogrzebowy** są zwolnione z podatku (art. 21 ust. 1 pkt 7 ustawy o PIT) – nikt ich nie wpisuje do zeznania. Kto i kiedy może wypłacić pieniądze zgromadzone w banku, wyjaśnia poradnik o [koncie bankowym po śmierci](/poradniki/konto-bankowe-po-smierci/).
 
 ## Co robi urząd skarbowy, gdy nikt nie złoży zeznania?
 
