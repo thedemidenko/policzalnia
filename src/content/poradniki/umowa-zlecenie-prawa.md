@@ -206,6 +206,7 @@ Kilka praw, o których rzadko się mówi:
 
 - **emerytura** – składki ze zlecenia trafiają na twoje konto w ZUS tak jak z etatu, tylko przy zleceniu z samą składką zdrowotną nic tam nie wpływa,
 - **BHP** – firma musi zapewnić bezpieczne warunki także osobom pracującym na innej podstawie niż etat (art. 304 KP),
+- **ochrona godności** – przepisy o [mobbingu](/poradniki/mobbing/) zlecenia nie obejmują, ale za poniżanie możesz żądać przeprosin i pieniędzy na podstawie Kodeksu cywilnego,
 - **PPK** – zleceniobiorca ze składkami emerytalną i rentową jest zapisywany do PPK na tych samych zasadach co pracownik,
 - **ulga dla młodych** – do 26. urodzin zlecenie jest zwolnione z PIT do 85 528 zł przychodu w roku,
 - **PIT-11** – po roku zleceniodawca wystawia PIT-11, a zeznanie składasz jak przy etacie.
