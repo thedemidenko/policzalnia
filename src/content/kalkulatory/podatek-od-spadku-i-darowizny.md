@@ -58,7 +58,7 @@ Najbliższa rodzina – tzw. **grupa zerowa** – jest zwolniona z podatku bez w
 
 Warunki zwolnienia:
 
-- **zgłoszenie na formularzu SD-Z2 w ciągu 6 miesięcy** – od otrzymania darowizny, a przy spadku od uprawomocnienia się postanowienia sądu (albo zarejestrowania aktu poświadczenia dziedziczenia). Zgłoszenie nie jest potrzebne, gdy darowiznę zawarto u notariusza albo suma od tej osoby z 5 lat nie przekracza 36 120 zł, Jak uzyskać postanowienie albo akt poświadczenia dziedziczenia, piszemy w poradniku o [stwierdzeniu nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/).
+- **zgłoszenie na formularzu SD-Z2 w ciągu 6 miesięcy** – od otrzymania darowizny, a przy spadku od uprawomocnienia się postanowienia sądu (albo zarejestrowania aktu poświadczenia dziedziczenia). Zgłoszenie nie jest potrzebne, gdy darowiznę zawarto u notariusza albo suma od tej osoby z 5 lat nie przekracza 36 120 zł. Przy pieniądzach z banku na podstawie [dyspozycji na wypadek śmierci](/poradniki/konto-bankowe-po-smierci/) termin biegnie już **od dnia śmierci**. Jak uzyskać postanowienie albo akt poświadczenia dziedziczenia, piszemy w poradniku o [stwierdzeniu nabycia spadku](/poradniki/stwierdzenie-nabycia-spadku/).
 - **darowizna pieniędzy powyżej 36 120 zł** musi trafić przelewem na konto obdarowanego (albo przekazem pocztowym) – gotówka „do ręki” traci zwolnienie.
 
 Bez zgłoszenia w terminie najbliższa rodzina płaci podatek jak I grupa. Kto spadek odrzucił, niczego nie zgłasza – więcej w poradniku o [odrzuceniu spadku](/poradniki/odrzucenie-spadku/).

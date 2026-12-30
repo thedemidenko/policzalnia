@@ -173,7 +173,7 @@ Testament to nie jedyne narzędzie. Warto znać też:
 - **Darowizna za życia.** Przenosi majątek od razu, ale nie chroni przed zachowkiem – darowizny dla najbliższych dolicza się do spadku co do zasady bez limitu czasu. Kiedy lepsza jest darowizna, a kiedy testament, porównujemy w poradniku o [darowiźnie mieszkania](/poradniki/darowizna-mieszkania/), a przekazanie pieniędzy opisuje poradnik o [darowiźnie od rodziców](/poradniki/darowizna-od-rodzicow/).
 - **Umowa dożywocia.** Nieruchomość przechodzi na nabywcę w zamian za dożywotnie utrzymanie i opiekę. Jako umowa odpłatna nie jest doliczana do spadku przy zachowku. Porównanie z darowizną znajdziesz w poradniku [dożywocie czy darowizna ze służebnością](/poradniki/dozywocie-czy-darowizna/).
 - **Zapis windykacyjny** w testamencie notarialnym – gdy chcesz, żeby konkretna rzecz trafiła do konkretnej osoby bez czekania na dział spadku. Bez niego rodzinę czeka [dział spadku](/poradniki/dzial-spadku-mieszkanie/) ze spłatami.
-- **Wskazanie uposażonego** w polisie na życie i dyspozycja wkładem na wypadek śmierci w banku – te pieniądze nie wchodzą do spadku.
+- **Wskazanie uposażonego** w polisie na życie i [dyspozycja wkładem na wypadek śmierci](/poradniki/konto-bankowe-po-smierci/#czym-jest-dyspozycja-na-wypadek-śmierci) w banku – te pieniądze nie wchodzą do spadku.
 
 Testament można w każdej chwili odwołać albo zmienić (art. 943). Najbezpieczniej napisać nowy, w którym wprost odwołuje się wszystkie poprzednie.
 
