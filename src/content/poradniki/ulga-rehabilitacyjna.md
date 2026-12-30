@@ -52,7 +52,7 @@ draft: false
 
 Z ulgi (art. 26 ust. 1 pkt 6 ustawy o PIT) korzysta **osoba z niepełnosprawnością**, która ma jeden z dokumentów (art. 26 ust. 7d):
 
-- orzeczenie o **stopniu niepełnosprawności** – lekkim, umiarkowanym albo znacznym,
+- [orzeczenie o stopniu niepełnosprawności](/poradniki/orzeczenie-o-niepelnosprawnosci/) – lekkim, umiarkowanym albo znacznym,
 - decyzję o **rencie** z tytułu całkowitej lub częściowej niezdolności do pracy, rencie szkoleniowej albo **[socjalnej](/poradniki/renta-socjalna/)**,
 - orzeczenie o niepełnosprawności **dziecka do 16 lat**.
 

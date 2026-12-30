@@ -126,7 +126,7 @@ Wymiar spada z czterech powodów:
 - **święto w dzień od poniedziałku do soboty** – o 8 godzin (art. 130 § 2),
 - **usprawiedliwiona nieobecność**: urlop, zwolnienie lekarskie, opieka nad dzieckiem – o tyle godzin, ile wypadało w te dni według rozkładu (art. 130 § 3),
 - **niepełny etat** – proporcjonalnie,
-- **skrócone normy z innych przepisów**, np. dla osób z orzeczoną niepełnosprawnością.
+- **skrócone normy z innych przepisów**, np. 7 godzin dziennie przy umiarkowanym i znacznym [stopniu niepełnosprawności](/poradniki/orzeczenie-o-niepelnosprawnosci/).
 
 > **Przykład.** W I kwartale 2027 r. wymiar wynosi 488 h. Bierzesz 5 dni urlopu po 8 h, więc do przepracowania zostaje **448 godzin**. Godzina powyżej tej liczby, przepracowana na polecenie szefa, to już nadgodzina.
 

@@ -876,6 +876,35 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // orzeczenie o niepełnosprawności: od kiedy wniosek o kolejne i jak długo działa stare
+  'kolejne-orzeczenie': async () => {
+    const [{ kolejneOrzeczenie }, { dodajMiesiace }] = await Promise.all([import('./kolejne-orzeczenie'), import('./daty')]);
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Kiedy złożyć wniosek o kolejne orzeczenie?</h3>
+        <label>Dla kogo?<select data-i="r"><option value="dorosly">osoba od 16 lat, ma już stopień</option><option value="dziecko">dziecko, kolejne przed 16 r. życia</option><option value="szesnascie">dziecko, które kończy 16 lat</option></select></label>
+        <label>Obecne orzeczenie jest ważne do<input type="date" value="${dodajMiesiace(dzis, 5)}" data-i="d"></label>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const q = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const pl = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+      const licz = () => {
+        const d = q('d').value;
+        if (!/^20\d\d-\d\d-\d\d$/.test(d)) { o('werdykt').textContent = 'Podaj datę ważności'; o('opis').textContent = ''; return; }
+        const r = kolejneOrzeczenie({ rodzaj: q('r').value as 'dorosly' | 'dziecko' | 'szesnascie', wazneDo: d, dzis });
+        const dalej = `Stare orzeczenie będzie wtedy działać do wydania nowego, najdłużej do ${pl(r.najdluzej)}.`;
+        const [w, s] = {
+          'za-wczesnie': [`Złóż wniosek od ${pl(r.od)}`, `Ostatni bezpieczny dzień to ${pl(d)}. ${dalej} Wcześniej można wystąpić tylko wtedy, gdy zmienił się stan zdrowia.`],
+          teraz: ['Możesz złożyć wniosek już teraz', `Zrób to najpóźniej ${pl(d)}. ${dalej}`],
+          'po-terminie': ['To orzeczenie już wygasło', 'Złóż wniosek jak najszybciej. Jeśli nie zrobiono tego w czasie ważności, stare orzeczenie nie działa i do wydania nowego będzie przerwa.'],
+        }[r.stan];
+        o('werdykt').textContent = w; o('opis').textContent = s;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

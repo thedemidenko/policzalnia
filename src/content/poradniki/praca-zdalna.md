@@ -83,7 +83,7 @@ Art. 67¹⁹ § 6 daje części pracowników prawo do pracy zdalnej. Pracodawca 
 
 - pracownicy w **ciąży**,
 - pracownika wychowującego dziecko do ukończenia **4. roku życia**,
-- rodzica dziecka z orzeczeniem o niepełnosprawności, opinią o wczesnym wspomaganiu rozwoju lub orzeczeniem o kształceniu specjalnym – także po 18. urodzinach dziecka,
+- rodzica dziecka z [orzeczeniem o niepełnosprawności](/poradniki/orzeczenie-o-niepelnosprawnosci/), opinią o wczesnym wspomaganiu rozwoju lub orzeczeniem o kształceniu specjalnym – także po 18. urodzinach dziecka,
 - rodzica dziecka z zaświadczeniem z programu „Za życiem”,
 - pracownika opiekującego się członkiem najbliższej rodziny lub osobą we wspólnym gospodarstwie z orzeczeniem o niepełnosprawności albo znacznym stopniu niepełnosprawności.
 

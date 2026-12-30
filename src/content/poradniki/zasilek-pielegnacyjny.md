@@ -79,7 +79,7 @@ Zasiłek ma pokryć część kosztów opieki nad osobą, która nie radzi sobie 
 
 Liczą się też orzeczenia innych instytucji. **Całkowita niezdolność do pracy** orzeczona przez ZUS i dawna II grupa inwalidów są traktowane jak stopień umiarkowany. Niezdolność do **samodzielnej egzystencji** i I grupa inwalidów odpowiadają stopniowi znacznemu (art. 3 pkt 20 i 21).
 
-**Uwaga na 16. urodziny.** Orzeczenie wydane dla dziecka przestaje wtedy wystarczać. Potrzebne jest nowe, o stopniu niepełnosprawności, i nowy wniosek w gminie.
+**Uwaga na 16. urodziny.** Orzeczenie wydane dla dziecka przestaje wtedy wystarczać. Potrzebne jest nowe, o stopniu niepełnosprawności, i nowy wniosek w gminie. O stopień można wystąpić **3 miesiące** przed końcem ważności.
 
 ![Młody mężczyzna na wózku inwalidzkim w domu – zasiłek pielęgnacyjny dla dorosłego](../../assets/poradniki/zasilek-pielegnacyjny/wozek.jpg)
 
@@ -141,7 +141,7 @@ Termin liczy się od dnia **wydania** orzeczenia, a nie od jego odebrania. Sądy
 
 Po 75. urodzinach orzeczenie nie jest potrzebne, ale nie ma też wyrównania. Zasiłek przysługuje od miesiąca złożenia wniosku.
 
-**Orzeczenie wkrótce traci ważność?** Wystąp o nowe jeszcze przed tą datą. Gdy potem zmieścisz się w 3 miesiącach z wnioskiem w gminie, zasiłek zostanie wyrównany i nie będzie przerwy.
+**Orzeczenie wkrótce traci ważność?** Wystąp o nowe jeszcze przed tą datą, najwcześniej 2 miesiące wcześniej. [Sprawdź, od kiedy możesz złożyć wniosek o kolejne orzeczenie](/poradniki/orzeczenie-o-niepelnosprawnosci/#od-kiedy-można-złożyć-wniosek-o-kolejne-orzeczenie). Gdy potem zmieścisz się w 3 miesiącach z wnioskiem w gminie, zasiłek zostanie wyrównany i nie będzie przerwy.
 
 ## Jak złożyć wniosek o zasiłek pielęgnacyjny?
 
