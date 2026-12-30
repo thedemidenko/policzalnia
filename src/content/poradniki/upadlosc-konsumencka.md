@@ -1,6 +1,6 @@
 ---
 slug: upadlosc-konsumencka
-title: Upadłość konsumencka 2026 - ile kosztuje, ile trwa, co z mieszkaniem i jakie długi zostaną umorzone?
+title: Upadłość konsumencka 2027 - ile kosztuje, ile trwa, co z mieszkaniem i jakie długi zostaną umorzone?
 meta_title: "Upadłość konsumencka - ile kosztuje i ile trwa? | Policzalnia"
 meta_description: "Upadłość konsumencka krok po kroku: opłata 30 zł, plan spłaty do 36 miesięcy, ile zostaje na życie, co z mieszkaniem i jakie długi nie znikną. Z kalkulatorem."
 lead: Upadłość konsumencka to sądowy sposób na długi, których nie da się już spłacić. Sąd sprzedaje majątek, ustala plan spłaty na najwyżej 3 lata, a resztę długów umarza. W 2025 r. skorzystało z niej 21 266 osób, a w 2026 r. będzie ich jeszcze więcej. Wniosek kosztuje 30 zł i składa się go przez internet, a koszty syndyka tymczasowo pokrywa państwo. Nie wszystko jednak znika - alimenty i grzywny zostają, a długi zaciągnięte celowo mogą nie zostać umorzone. Wyjaśniamy zasady na przepisach Prawa upadłościowego. W kalkulatorze oszacujesz, jak mógłby wyglądać Twój plan spłaty.
@@ -9,7 +9,7 @@ w_skrocie:
   - "Dla osób <b>bez firmy</b> (także po jej zamknięciu), które nie płacą długów w terminie - zwykle <b>ponad 3 miesiące</b> opóźnienia (art. 11)."
   - "Opłata od wniosku: <b>30 zł</b>. Wniosek składa się <b>elektronicznie</b> w Krajowym Rejestrze Zadłużonych. Syndyka tymczasowo opłaca <b>Skarb Państwa</b>."
   - "Plan spłaty: najwyżej <b>36 miesięcy</b>, a przy spłacie 50% długów <b>2 lata</b>, przy 70% - <b>rok</b>. Przy długach zaciągniętych umyślnie lub z rażącego niedbalstwa: <b>36-84 miesiące</b>."
-  - "Na życie zostaje co najmniej <b>1515 zł</b> (osoba sama) albo <b>1234,50 zł na osobę</b> w rodzinie, a z pensji - część wolna od zajęcia (2026: <b>3605,85 zł</b> netto)."
+  - "Na życie zostaje co najmniej <b>1515 zł</b> (osoba sama) albo <b>1234,50 zł na osobę</b> w rodzinie, a z pensji - część wolna od zajęcia (2027: <b>3703,93 zł</b> netto)."
   - "Nie znikają: <b>alimenty, grzywny, odszkodowania za przestępstwo</b> i długi zatajone przed sądem. Podatki, ZUS, kredyty i chwilówki - tak."
 kalkulatory: [potracenia-z-wynagrodzenia, koszty-komornicze, oplata-sadowa]
 czytaj_tez: [nie-mam-z-czego-splacac-kredytu, komornik-zajal-konto, konsolidacja-kredytow]
@@ -156,12 +156,12 @@ Plan 84 mies. (umyślnie) | 115292.92
 
 Po ogłoszeniu upadłości majątek i dochody trafiają do **masy upadłości**, z której zaspokaja się wierzycieli. Część dochodu jest jednak chroniona i zostaje na życie (art. 63):
 
-| Co jest chronione | 2026 r. | Podstawa |
+| Co jest chronione | 2027 r. | Podstawa |
 | --- | --- | --- |
 | osoba bez nikogo na utrzymaniu | 1515 zł miesięcznie (150% z 1010 zł) | art. 63 ust. 1a |
 | z osobami na utrzymaniu | 1234,50 zł na każdą osobę, łącznie z upadłym | art. 63 ust. 1b |
 | rodzina 2+2 (upadły i 3 osoby) | 4938 zł miesięcznie | art. 63 ust. 1b |
-| pensja z umowy o pracę | co najmniej część wolna od zajęcia - 3605,85 zł netto przy pełnym etacie (2027: 3703,93 zł) | art. 63 ust. 1 pkt 2 |
+| pensja z umowy o pracę | co najmniej część wolna od zajęcia - 3703,93 zł netto przy pełnym etacie (2026: 3605,85 zł) | art. 63 ust. 1 pkt 2 |
 | rzeczy niezbędne (ubrania, pościel, sprzęty domowe) | jak w egzekucji | art. 63 ust. 1 pkt 1 |
 
 Kwoty z ustawy o pomocy społecznej obowiązują od 1 stycznia 2025 r. Kolejna weryfikacja nastąpi od 2028 r. Sędzia-komisarz może ustalić wyższą kwotę wolną - na przykład przy chorobie albo wysokim czynszu (art. 63 ust. 1c). Chroniona część dochodu **nie podlega też egzekucji** (art. 63 ust. 1d).

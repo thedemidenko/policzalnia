@@ -1,11 +1,11 @@
 // Koszt paliwa i spalanie: koszt trasy (także na osobę), średnie spalanie z tankowań, zasięg za budżet,
 // roczny koszt benzyny, diesla, LPG i auta elektrycznego oraz zwrot instalacji LPG.
-// Domyślne ceny: e-petrol.pl, średnie ogólnopolskie z 2.12.2026 (Pb95 5,84, ON 7,19, LPG 3,93 zł/l);
+// Domyślne ceny: e-petrol.pl, średnie ogólnopolskie z 30.12.2026 (Pb95 5,87, ON 6,85, LPG 3,69 zł/l);
 // prąd w domu (G11 z dystrybucją) ok. 1,10 zł/kWh – wartości przykładowe, użytkownik wpisuje własne.
 
 const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
-export const CENY_DOMYSLNE = { data: '2026-12-02', pb95: 5.84, on: 7.19, lpg: 3.93, prad: 1.1 };
+export const CENY_DOMYSLNE = { data: '2026-12-30', pb95: 5.87, on: 6.85, lpg: 3.69, prad: 1.1 };
 
 export function kosztTrasy(x: { km: number; obieStrony?: boolean; spalanie: number; cena: number; osoby?: number; inne?: number }) {
   const km = Math.max(0, x.km) * (x.obieStrony ? 2 : 1);

@@ -1,12 +1,12 @@
 ---
 slug: ike-czy-ikze
-title: IKE czy IKZE – co wybrać w 2026 i 2027 roku?
+title: IKE czy IKZE – co wybrać w 2027 roku?
 meta_title: "IKE czy IKZE 2027 - co się bardziej opłaca | Policzalnia"
 meta_description: "IKE czy IKZE? Porównanie na liczbach – limity 2026 i 2027, ulga w PIT, podatek przy wypłacie, ryczałt i JDG, OKI od 2027 r. Z kalkulatorem."
 lead: IKZE daje ulgę w podatku od razu, IKE – brak podatku przy wypłacie. Liczymy, przy jakiej stawce podatku wygrywa które konto, co zmienia ryczałt, wiek i nowe OKI od 2027 roku – i dlaczego najczęściej warto mieć oba.
 sekcja: oszczedzanie
 w_skrocie:
-  - "Limity wpłat w 2026 r.: IKE <b>28 260 zł</b>, IKZE <b>11 304 zł</b> (przy działalności <b>16 956 zł</b>). W 2027 r.: <b>30 099 zł</b> i <b>12 039,60 zł</b>."
+  - "Limity wpłat w 2027 r.: IKE <b>30 099 zł</b>, IKZE <b>12 039,60 zł</b> (przy działalności <b>18 059,40 zł</b>). W 2026 r.: <b>28 260 zł</b> i <b>11 304 zł</b>."
   - "IKZE opłaca się bardziej niż IKE tylko wtedy, gdy twoja stawka podatku jest <b>wyższa niż 10%</b> i zwrot podatku odkładasz – np. na IKE."
   - "Na ryczałcie 8,5% i niższym IKZE wychodzi gorzej niż IKE – odliczasz mniej, niż zapłacisz przy wypłacie."
   - "Najczęściej najlepiej: najpierw IKZE do limitu, zwrot podatku na IKE, potem dalsze wpłaty na IKE."
@@ -16,7 +16,7 @@ okladka: ../../assets/poradniki/ike-czy-ikze/okladka.jpg
 zdjecia: Freepik
 faq:
   - pytanie: Czy można mieć jednocześnie IKE i IKZE?
-    odpowiedz: Tak. Można mieć jedno IKE i jedno IKZE – w tej samej albo w różnych instytucjach – i wpłacać na oba do ich osobnych limitów. W 2026 r. to łącznie 39 564 zł rocznie (45 216 zł przy IKZE dla przedsiębiorcy).
+    odpowiedz: Tak. Można mieć jedno IKE i jedno IKZE – w tej samej albo w różnych instytucjach – i wpłacać na oba do ich osobnych limitów. W 2027 r. to łącznie 42 138,60 zł rocznie (48 158,40 zł przy IKZE dla przedsiębiorcy).
   - pytanie: Czy IKE i IKZE są bezpieczne?
     odpowiedz: Bezpieczeństwo zależy od tego, w co inwestujesz. Pieniądze na IKE i IKZE w banku są objęte gwarancją BFG do równowartości 100 000 euro, obligacje skarbowe gwarantuje Skarb Państwa, a jednostki funduszy i papiery na rachunku maklerskim są oddzielone od majątku instytucji. Konto nie chroni natomiast przed spadkiem wartości akcji czy funduszy.
   - pytanie: Czy IKE i IKZE podlegają dziedziczeniu?
@@ -45,10 +45,10 @@ draft: false
 ---
 
 ```liczby
-28 260 zł | limit wpłat na IKE w 2026 r.
-11 304 zł | limit wpłat na IKZE w 2026 r. (JDG: 16 956 zł); w 2027 r. 12 039,60 zł
 30 099 zł | limit wpłat na IKE w 2027 r.
 12 039,60 zł | limit wpłat na IKZE w 2027 r. (JDG: 18 059,40 zł)
+28 260 zł | limit wpłat na IKE w 2026 r.
+11 304 zł | limit wpłat na IKZE w 2026 r. (JDG: 16 956 zł)
 ```
 
 ## Czym się różni IKE od IKZE?

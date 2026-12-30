@@ -1,14 +1,14 @@
 ---
 slug: kalkulator-wynagrodzen
 sekcja: praca
-title: Kalkulator wynagrodzeń 2026 i 2027 - brutto, netto i koszt pracodawcy
+title: Kalkulator wynagrodzeń 2027 - brutto, netto i koszt pracodawcy
 nazwa_krotka: Kalkulator wynagrodzeń brutto-netto
-meta_title: "Kalkulator wynagrodzeń 2026 i 2027 - brutto netto | Policzalnia"
-meta_description: "Przelicz pensję z brutto na netto i odwrotnie – umowa o pracę 2026 i 2027, koszt pracodawcy, ulga dla młodych, PPK, próg 32% i wypłata w każdym miesiącu."
+meta_title: "Kalkulator wynagrodzeń 2027 - brutto netto | Policzalnia"
+meta_description: "Przelicz pensję z brutto na netto i odwrotnie – umowa o pracę 2027, koszt pracodawcy, ulga dla młodych, PPK, próg 32% i wypłata w każdym miesiącu."
 kalkulator: wynagrodzenie
 lead: Wpisz pensję brutto, kwotę na rękę albo budżet pracodawcy, a kalkulator policzy składki ZUS, zdrowotną, zaliczkę na PIT i wynagrodzenie netto z umowy o pracę. Pokaże też wypłaty w każdym miesiącu roku – z progiem 32%, limitem składek ZUS i końcem ulgi dla młodych.
 faq:
-  - pytanie: Ile to netto 7000 zł brutto w 2026 roku?
+  - pytanie: Ile to netto 7000 zł brutto w 2027 roku?
     odpowiedz: Na umowie o pracę 5101,67 zł na rękę – przy podstawowych kosztach 250 zł i złożonym PIT-2. Z pensji odchodzą składki ZUS (959,70 zł), składka zdrowotna (543,63 zł) i zaliczka na PIT (395 zł). Pracodawcę taki etat kosztuje 8433,60 zł miesięcznie.
   - pytanie: Ile wynosi płaca minimalna netto w 2026 i 2027 roku?
     odpowiedz: W 2026 r. płaca minimalna to 4806 zł brutto, czyli 3605,85 zł na rękę. Od 1 stycznia 2027 r. wzrośnie do 4950 zł brutto – na rękę zostanie 3703,93 zł. Osoba przed 26. urodzinami (ulga dla młodych) dostanie w 2026 r. 3773,85 zł.
@@ -57,7 +57,7 @@ zrodla:
   - nazwa: Rozporządzenie w sprawie minimalnego wynagrodzenia za pracę na 2027 r. (Dz.U. 2026 poz. 1213)
     url: https://eli.gov.pl/eli/DU/2026/1213
 autor: redakcja
-updated: 2026-12-07
+updated: 2026-12-30
 draft: false
 ---
 
@@ -73,13 +73,13 @@ Domyślnie przyjmujemy najczęstszą sytuację: [koszty uzyskania przychodu](/po
 
 Pod wynikiem zobaczysz, na co idą pieniądze pracodawcy, oraz **wypłaty w każdym miesiącu roku**. To ważne przy wyższych pensjach: netto spada po przekroczeniu progu 120 000 zł i rośnie po przekroczeniu limitu składek ZUS. Kalkulator szacuje też wynik rocznego zeznania PIT-37.
 
-## Ile to netto przy popularnych pensjach brutto w 2026 roku?
+## Ile to netto przy popularnych pensjach brutto w 2027 roku?
 
 Pensja na rękę z umowy o pracę w pierwszym miesiącu roku – przy kosztach 250 zł, złożonym PIT-2, bez PPK i ulg:
 
 | Brutto | Składki ZUS | Zdrowotna | Zaliczka PIT | Na rękę | Koszt firmy |
 | --- | --- | --- | --- | --- | --- |
-| [4806 zł](/praca/kalkulator-wynagrodzen/4806-brutto-ile-to-netto/) (minimalna) | 658,91 zł | 373,24 zł | 168 zł | **3605,85 zł** | 5790,28 zł |
+| [4950 zł](/praca/kalkulator-wynagrodzen/4950-brutto-ile-to-netto/) (minimalna) | 678,65 zł | 384,42 zł | 183 zł | **3703,93 zł** | 5963,77 zł |
 | [5000 zł](/praca/kalkulator-wynagrodzen/5000-brutto-ile-to-netto/) | 685,50 zł | 388,31 zł | 188 zł | **3738,19 zł** | 6024,00 zł |
 | [6000 zł](/praca/kalkulator-wynagrodzen/6000-brutto-ile-to-netto/) | 822,60 zł | 465,97 zł | 291 zł | **4420,43 zł** | 7228,80 zł |
 | [7000 zł](/praca/kalkulator-wynagrodzen/7000-brutto-ile-to-netto/) | 959,70 zł | 543,63 zł | 395 zł | **5101,67 zł** | 8433,60 zł |
@@ -96,7 +96,7 @@ Przy pensjach od 12 000 zł w górę netto pod koniec roku spada – więcej o t
 
 ## Ile brutto trzeba, żeby dostać daną kwotę na rękę?
 
-Oferty pracy często podają kwotę netto, a w umowie wpisuje się brutto. Tyle brutto potrzeba w 2026 r. na umowie o pracę (koszty 250 zł, PIT-2, pierwszy miesiąc roku):
+Oferty pracy często podają kwotę netto, a w umowie wpisuje się brutto. Tyle brutto potrzeba w 2027 r. na umowie o pracę (koszty 250 zł, PIT-2, pierwszy miesiąc roku):
 
 | Na rękę | Brutto | Do 26 lat | Koszt pracodawcy |
 | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ Przykład dla 15 000 zł brutto:
 
 ```wykres
 typ: slupki
-tytul: Pensja na rękę przy 15 000 zł brutto w 2026 r.
+tytul: Pensja na rękę przy 15 000 zł brutto w 2027 r.
 jednostka: zł
 zrodlo: Obliczenia Policzalni według kalkulatora (koszty 250 zł, PIT-2)
 styczeń–wrzesień | 10555.58
@@ -209,7 +209,7 @@ Przy 7000 zł brutto z PPK na rękę zostaje **4949,67 zł** (o 152 zł mniej), 
 
 Na części etatu płaca minimalna przysługuje proporcjonalnie – na pół etatu to **2403 zł brutto** w 2026 r. i **2475 zł** od 2027 r. Na rękę zostaje **1886,93 zł** (w 2027 r. 1943,46 zł): kwota zmniejszająca 300 zł z PIT-2 w całości pokrywa zaliczkę, więc podatku nie ma. Pracodawca nie płaci przy tej pensji Funduszu Pracy (jest niższa od pełnej płacy minimalnej), więc etat kosztuje go 2836,26 zł.
 
-Pełny etat w 2026 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesiącu. Płaca minimalna daje więc ok. 28,72 zł brutto i 21,55 zł na rękę za godzinę. Swoją stawkę godzinową zobaczysz na stronach z gotowymi wyliczeniami dla popularnych kwot, a pensję na stawkę w każdym miesiącu roku (i odwrotnie) przeliczysz w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/).
+Pełny etat w 2027 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesiącu. Płaca minimalna daje więc ok. 29,58 zł brutto i 22,13 zł na rękę za godzinę. Swoją stawkę godzinową zobaczysz na stronach z gotowymi wyliczeniami dla popularnych kwot, a pensję na stawkę w każdym miesiącu roku (i odwrotnie) przeliczysz w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/).
 
 ## Ile zostaje z premii albo trzynastki?
 

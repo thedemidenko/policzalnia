@@ -1,7 +1,7 @@
 ---
 slug: podatek-od-sprzedazy-samochodu
 sekcja: firma
-title: Podatek od sprzedaży samochodu 2026 - kalkulator, sprzedaż przed upływem 6 miesięcy
+title: Podatek od sprzedaży samochodu 2027 - kalkulator, sprzedaż przed upływem 6 miesięcy
 nazwa_krotka: Podatek od sprzedaży samochodu
 meta_title: "Podatek od sprzedaży samochodu - kalkulator 6 miesięcy | Policzalnia"
 meta_description: "Sprawdź, czy zapłacisz PIT od sprzedaży auta przed upływem 6 miesięcy, od kiedy sprzedaż jest wolna od podatku, ile wyniesie podatek i PCC kupującego."
