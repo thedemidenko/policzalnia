@@ -47,7 +47,7 @@ zrodla:
   - nazwa: ZUS – Kalkulator MDG (podstawa wymiaru składek)
     url: https://www.zus.pl/firmy/przedsiebiorco-przeczytaj-wazne/maly-zus-mdg-/kalkulator-mdg
 autor: redakcja
-updated: 2027-01-01
+updated: 2026-12-30
 draft: false
 ---
 

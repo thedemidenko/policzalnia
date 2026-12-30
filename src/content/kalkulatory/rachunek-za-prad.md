@@ -3,25 +3,25 @@ slug: rachunek-za-prad
 sekcja: oszczedzanie
 title: Kalkulator rachunku za prąd - ile zapłacisz, G11 czy G12, zużycie urządzeń i pompa ciepła
 nazwa_krotka: Rachunek za prąd
-meta_title: "Kalkulator rachunku za prąd 2026 - G11 i G12 | Policzalnia"
-meta_description: "Policz rachunek za prąd z licznika albo rocznego zużycia według taryf PGE, Tauron, Enea, Energa i Stoen. G11 czy G12, zużycie urządzeń i koszt pompy ciepła."
+meta_title: "Kalkulator rachunku za prąd 2027 - G11 i G12 | Policzalnia"
+meta_description: "Policz rachunek za prąd z licznika albo rocznego zużycia według taryf na 2027 r. - PGE, Tauron, Enea, Energa i Stoen. G11 czy G12, urządzenia, pompa ciepła."
 kalkulator: prad
-lead: Wybierz operatora sieci i taryfę, wpisz zużycie albo stany licznika, a kalkulator policzy rachunek za prąd ze wszystkimi opłatami – energią, dystrybucją, opłatą mocową, abonamentem i VAT. Podpowie też, czy taryfa G12 lub G12w wyjdzie taniej niż G11, ile kosztuje praca poszczególnych urządzeń i ile zapłacisz za ogrzewanie domu pompą ciepła.
+lead: Wybierz operatora sieci i taryfę, wpisz zużycie albo stany licznika, a kalkulator policzy rachunek za prąd na 2027 r. ze wszystkimi opłatami – energią, dystrybucją, opłatą mocową, abonamentem i VAT. Podpowie też, czy taryfa G12 lub G12w wyjdzie taniej niż G11, ile kosztuje praca poszczególnych urządzeń i ile zapłacisz za ogrzewanie domu pompą ciepła.
 faq:
   - pytanie: Jak obliczyć rachunek za prąd?
-    odpowiedz: Zużyte kWh pomnóż przez cenę energii i stawki dystrybucji zależne od zużycia, dodaj opłaty stałe za każdy miesiąc (dystrybucję stałą, opłatę mocową i abonament) i dolicz 23% VAT. W PGE przy 300 kWh w dwa miesiące w taryfie G11 wychodzi 322,62 zł netto, czyli 396,82 zł z VAT.
+    odpowiedz: Zużyte kWh pomnóż przez cenę energii i stawki dystrybucji zależne od zużycia, dodaj opłaty stałe za każdy miesiąc (dystrybucję stałą, opłatę mocową i abonament) i dolicz 23% VAT. W PGE przy 300 kWh w dwa miesiące w taryfie G11 w 2027 r. wychodzi 321,85 zł netto, czyli 395,88 zł z VAT.
   - pytanie: Ile wynosi średni rachunek za prąd?
-    odpowiedz: Przeciętne gospodarstwo w taryfie G11 zużywa według URE ok. 1800 kWh rocznie. Przy taryfach sprzedawców z urzędu na 2026 r. to od ok. 179 zł miesięcznie na obszarze Stoen i 182 zł u Tauronu do ok. 198 zł w PGE i 202 zł w Enerdze – z VAT i wszystkimi opłatami.
+    odpowiedz: Przeciętne gospodarstwo w taryfie G11 zużywa według URE ok. 1800 kWh rocznie. Przy taryfach na 2027 r. to od ok. 179 zł miesięcznie na obszarze Stoen i 183 zł u Tauronu do ok. 198 zł w PGE i 202 zł w Enerdze – z VAT i wszystkimi opłatami.
   - pytanie: Ile kosztuje 1 kWh prądu?
-    odpowiedz: Każda dodatkowa kWh w G11 kosztuje w 2026 r. ok. 0,96–1,10 zł brutto – to energia z akcyzą, dystrybucja zmienna i opłaty jakościowa, OZE i kogeneracyjna. Po doliczeniu opłat stałych średnia cena kWh przy 1800 kWh rocznie wynosi ok. 1,19–1,35 zł.
+    odpowiedz: Każda dodatkowa kWh w G11 kosztuje w 2027 r. ok. 0,95–1,09 zł brutto – to energia z akcyzą, dystrybucja zmienna i opłaty jakościowa, OZE i kogeneracyjna. Po doliczeniu opłat stałych średnia cena kWh przy 1800 kWh rocznie wynosi ok. 1,19–1,35 zł.
   - pytanie: Kiedy opłaca się taryfa G12?
-    odpowiedz: Gdy w tańszej strefie – nocą i w części dnia – zużywasz więcej niż ok. 23–30% prądu, zależnie od operatora. Przy 2500 kWh rocznie i połowie zużycia w tańszej strefie G12 jest tańsza od G11 o ok. 280–380 zł rocznie.
+    odpowiedz: Gdy w tańszej strefie – nocą i w części dnia – zużywasz więcej niż ok. 22–30% prądu, zależnie od operatora. Przy 2500 kWh rocznie i połowie zużycia w tańszej strefie G12 jest tańsza od G11 o ok. 280–360 zł rocznie.
   - pytanie: Czy opłata abonamentowa zniknęła z rachunku za prąd?
     odpowiedz: Nie zniknęła, tylko zmieniła miejsce. Od 1 października 2026 r. operatorzy sieci przestali ją pobierać, a przejęli ją sprzedawcy. Sprzedawcy z urzędu mogą ją pobierać od początku grudnia 2026 r. – od 4,59 do 5,32 zł netto miesięcznie, a od prosumentów od 6,88 do 7,98 zł.
   - pytanie: Czy prąd zdrożeje w 2027 roku?
-    odpowiedz: Ceny energii i stawki dystrybucji na 2027 r. URE zatwierdza w drugiej połowie grudnia 2026 r. Już wiadomo, że opłata mocowa dla gospodarstw się nie zmienia, opłata OZE spada z 7,30 do 6,40 zł/MWh, a kogeneracyjna rośnie z 3,00 do 3,41 zł/MWh – razem to kilkadziesiąt groszy rocznie.
+    odpowiedz: Sama energia nie – URE zostawił ceny sprzedawców z urzędu bez zmian. Zmieniły się opłaty za sieć - opłaty stałe wzrosły, a stawki za kWh spadły. Przy 1800 kWh rocznie rachunek w PGE spada o ok. 6 zł na rok, w Enerdze i Stoenie prawie się nie zmienia, a w Tauronie rośnie o ok. 5 zł i w Enei o ok. 17 zł.
   - pytanie: Ile kosztuje ogrzewanie domu pompą ciepła?
-    odpowiedz: Dom o powierzchni 140 m² potrzebujący ok. 70 kWh ciepła na m² rocznie, z ciepłą wodą, zużyje przy SCOP 3,5 ok. 3660 kWh prądu. W PGE w taryfie G11 to ok. 4120 zł rocznie, a w G12 przy 60% zużycia w nocy – ok. 3270 zł.
+    odpowiedz: Dom o powierzchni 140 m² potrzebujący ok. 70 kWh ciepła na m² rocznie, z ciepłą wodą, zużyje przy SCOP 3,5 ok. 3660 kWh prądu. W PGE w taryfie G11 to w 2027 r. ok. 4090 zł rocznie, a w G12 przy 60% zużycia w nocy – ok. 3250 zł.
 powiazane:
   - koszt-paliwa
   - kalkulator-procentowy
@@ -42,26 +42,32 @@ zrodla:
     url: https://api.sejm.gov.pl/eli/acts/DU/2026/1577/text.pdf
   - nazwa: Rozporządzenie taryfowe Ministra Energii z 3.09.2026 r. (Dz.U. 2026 poz. 1182) – § 56 ust. 3, opłata abonamentowa
     url: https://api.sejm.gov.pl/eli/acts/DU/2026/1182/text.pdf
-  - nazwa: URE – taryfy na sprzedaż i dystrybucję energii elektrycznej na 2026 r.
-    url: https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13002,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzil-taryfy-na-sprzedaz-i-dystrybucje-.html
-  - nazwa: Decyzja Prezesa URE z 17.11.2026 r. – zmiana taryfy PGE Obrót (opłata abonamentowa)
-    url: https://bip.ure.gov.pl/download/3/21256/PGEObrot.pdf
-  - nazwa: Taryfa PGE Dystrybucja na 2026 r. (Biuletyn Branżowy URE nr 269/2025)
-    url: https://bip.ure.gov.pl/download/3/20345/PGE_Dystrybucja.pdf
-  - nazwa: TAURON Dystrybucja – stawki w grupach G na 2026 r.
-    url: https://www.tauron-dystrybucja.pl/-/media/offer-documents/dystrybucja/aktualna-taryfa/stawki-brutto-w-grupach-g-na-rok-2026.ashx
-  - nazwa: Energa-Operator – wyciąg z taryfy na 2026 r.
-    url: https://www.energa.pl/dam/jcr:472be735-1f0c-4743-8a89-b98ab6a22ee4/Wyci%C4%85g%20z%20Taryfy%20Energa-Operator%20S.A.%20dla%20us%C5%82ug%20dystrybucji%20obowi%C4%85zuj%C4%85cej%20od%201%20stycznia%20do%2031%20grudnia%202026%20roku.pdf
-  - nazwa: Stoen Operator – taryfa dystrybucyjna na 2026 r.
-    url: https://eon.pl/-/media/Eon/Dokumenty/Obsluga-i-pomoc/Wazne-dokumenty/STOEN_Taryfa-dystrybucji_calosc-2026.ashx
+  - nazwa: URE – taryfy na sprzedaż i dystrybucję energii elektrycznej w 2027 r. (17 i 21.12.2026)
+    url: https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html
+  - nazwa: Taryfa PGE Dystrybucja na 2027 r. (Biuletyn Branżowy URE nr 226/2026)
+    url: https://bip.ure.gov.pl/download/3/21398/PGEDystrybucja.pdf
+  - nazwa: Taryfa TAURON Dystrybucja na 2027 r. (Biuletyn Branżowy URE nr 225/2026)
+    url: https://bip.ure.gov.pl/download/3/21397/TauronDystrybucja.pdf
+  - nazwa: Taryfa Enea Operator na 2027 r. (Biuletyn Branżowy URE nr 223/2026)
+    url: https://bip.ure.gov.pl/download/3/21395/EneaOperator.pdf
+  - nazwa: Taryfa Energa-Operator na 2027 r.
+    url: https://bip.ure.gov.pl/download/3/21394/ENERGAOperator.pdf
+  - nazwa: Taryfa Stoen Operator na 2027 r. (Biuletyn Branżowy URE nr 224/2026)
+    url: https://bip.ure.gov.pl/download/3/21396/StoenOperator.pdf
+  - nazwa: Taryfa PGE Obrót na 2027 r. – ceny energii (Biuletyn Branżowy URE nr 227/2026)
+    url: https://bip.ure.gov.pl/download/3/21399/PGEObrot.pdf
+  - nazwa: Taryfa TAURON Sprzedaż na 2027 r. – ceny energii (Biuletyn Branżowy URE nr 228/2026)
+    url: https://bip.ure.gov.pl/download/3/21400/TauronSprzedaz.pdf
+  - nazwa: Taryfa Energa-Obrót na 2027 r. – ceny energii (Biuletyn Branżowy URE nr 236/2026)
+    url: https://bip.ure.gov.pl/download/3/21413/Energa-Obrot.pdf
 autor: redakcja
-updated: 2026-12-07
+updated: 2026-12-30
 draft: false
 ---
 
 ## Jak działa kalkulator rachunku za prąd?
 
-Na górze wybierasz operatora sieci (dystrybutora), taryfę i rodzaj instalacji, a kalkulator podstawia stawki z taryf na 2026 r. – operatora i sprzedawcy z urzędu na tym obszarze. Jeśli masz umowę z innym sprzedawcą, w polu „Stawki z umowy i faktury” wpisz własne ceny. Tryby:
+Na górze wybierasz operatora sieci (dystrybutora), taryfę i rodzaj instalacji, a kalkulator podstawia stawki z taryf na 2027 r. – operatora i sprzedawcy z urzędu na tym obszarze. Rachunek za okres do 31 grudnia 2026 r. policzysz po przełączeniu roku na 2026. Jeśli masz umowę z innym sprzedawcą, w polu „Stawki z umowy i faktury” wpisz własne ceny. Tryby:
 
 - **Rachunek** – podaj roczne zużycie albo dwa stany licznika i liczbę dni między odczytami. Dostaniesz kwotę za okres rozliczeniowy, średnio za miesiąc i za rok, z rozbiciem na wszystkie składniki.
 - **G11 czy G12** – roczny rachunek w taryfach G11, G12 i G12w przy Twoim udziale zużycia w tańszej strefie oraz próg, od którego taryfa dwustrefowa się opłaca.
@@ -70,7 +76,7 @@ Na górze wybierasz operatora sieci (dystrybutora), taryfę i rodzaj instalacji,
 
 ```liczby
 ok. 1800 kWh | przeciętne roczne zużycie w taryfie G11 (URE)
-0,96–1,10 zł | koszt każdej dodatkowej kWh brutto w G11 w 2026 r.
+0,95–1,09 zł | koszt każdej dodatkowej kWh brutto w G11 w 2027 r.
 4,29–24,05 zł | opłata mocowa netto miesięcznie, zależnie od zużycia
 23% | VAT od wszystkich składników rachunku
 ```
@@ -79,19 +85,19 @@ ok. 1800 kWh | przeciętne roczne zużycie w taryfie G11 (URE)
 
 Rachunek ma dwie części: **sprzedaż energii** (płacisz sprzedawcy) i **dystrybucję** (płacisz operatorowi sieci, na którego terenie mieszkasz – operatora nie da się zmienić). Przy umowie kompleksowej obie są na jednej fakturze.
 
-| Składnik | Jak się liczy | Stawka netto w 2026 r. |
+| Składnik | Jak się liczy | Stawka netto w 2027 r. |
 | --- | --- | --- |
 | energia czynna | za każdą kWh | ok. 0,50 zł/kWh w G11 u sprzedawców z urzędu |
 | akcyza | za każdą kWh, zwykle w cenie energii | 5 zł/MWh, czyli 0,005 zł/kWh |
 | opłata abonamentowa | stała, u sprzedawcy | 4,59–5,32 zł/mies. (prosumenci 6,88–7,98 zł) |
-| dystrybucja zmienna | za każdą kWh | 0,23–0,35 zł/kWh w G11, zależnie od operatora |
-| opłaty jakościowa, OZE i kogeneracyjna | za każdą kWh | 0,0332 + 0,0073 + 0,0030 zł/kWh |
-| dystrybucja stała | stała, zależna od liczby faz | 5,50–11,46 zł/mies. przy instalacji 1-fazowej |
+| dystrybucja zmienna | za każdą kWh | 0,23–0,34 zł/kWh w G11, zależnie od operatora |
+| opłaty jakościowa, OZE i kogeneracyjna | za każdą kWh | 0,0358 + 0,0064 + 0,0034 zł/kWh |
+| dystrybucja stała | stała, zależna od liczby faz | 6,21–12,08 zł/mies. przy instalacji 1-fazowej |
 | opłata mocowa | stała, zależna od rocznego zużycia | 4,29 / 10,31 / 17,18 / 24,05 zł/mies. |
 
 Do sumy dolicza się **23% VAT**. Przy 1800 kWh rocznie w PGE sprzedaż energii (z akcyzą i abonamentem) to ok. 50% rachunku, dystrybucja z opłatami – drugie 50%, z czego sama opłata mocowa to ok. 11%.
 
-**Opłata mocowa** zależy od rocznego zużycia: poniżej 500 kWh – 4,29 zł, od 500 do 1200 kWh – 10,31 zł, powyżej 1200 do 2800 kWh – 17,18 zł, a powyżej 2800 kWh – 24,05 zł netto miesięcznie. Te same stawki obowiązują w 2027 r.
+**Opłata mocowa** zależy od rocznego zużycia: poniżej 500 kWh – 4,29 zł, od 500 do 1200 kWh – 10,31 zł, powyżej 1200 do 2800 kWh – 17,18 zł, a powyżej 2800 kWh – 24,05 zł netto miesięcznie. To te same stawki co w 2026 r.
 
 **Opłata abonamentowa** od 1 października 2026 r. nie jest już pobierana przez operatorów sieci – rozporządzenie taryfowe przeniosło ją do taryf sprzedawców. Sprzedawcy z urzędu (PGE Obrót, Tauron, Enea, Energa) mogą ją pobierać po zmianie taryf zatwierdzonej przez URE 17 listopada 2026 r. – najwcześniej 14 dni po publikacji, czyli od początku grudnia. Prosumenci płacą stawkę wyższą o ok. 50%.
 
@@ -102,33 +108,33 @@ Do sumy dolicza się **23% VAT**. Przy 1800 kWh rocznie w PGE sprzedaż energii 
 3. Dodaj opłaty stałe (dystrybucję stałą, opłatę mocową, abonament) pomnożone przez liczbę miesięcy.
 4. Dolicz 23% VAT.
 
-Przykład: odczyty 12 000 i 12 300 kWh w odstępie 61 dni, PGE, taryfa G11. 300 kWh to 4,9 kWh dziennie, czyli ok. 1800 kWh rocznie – próg opłaty mocowej 17,18 zł. Rachunek za dwa miesiące to **322,62 zł netto, czyli 396,82 zł z VAT**.
+Przykład: odczyty 12 000 i 12 300 kWh w odstępie 61 dni, PGE, taryfa G11. 300 kWh to 4,9 kWh dziennie, czyli ok. 1800 kWh rocznie – próg opłaty mocowej 17,18 zł. Rachunek za dwa miesiące w 2027 r. to **321,85 zł netto, czyli 395,88 zł z VAT**.
 
 Wiele faktur w trakcie roku to **prognozy** – kwoty wyliczone z zużycia w poprzednim roku. Rozliczenie według rzeczywistego odczytu przychodzi zwykle raz lub dwa razy w roku, a nadpłata albo niedopłata przechodzi na kolejną fakturę. Licznik zdalnego odczytu pozwala płacić za faktyczne zużycie.
 
 ## Ile wynosi średni rachunek za prąd?
 
-Według URE przeciętne gospodarstwo w taryfie G11 zużywa ok. 1800 kWh rocznie. Tyle zapłacisz u poszczególnych operatorów przy taryfie sprzedawcy z urzędu, instalacji 1-fazowej i stawkach z grudnia 2026 r.:
+Według URE przeciętne gospodarstwo w taryfie G11 zużywa ok. 1800 kWh rocznie. Tyle zapłacisz u poszczególnych operatorów przy taryfie sprzedawcy z urzędu, instalacji 1-fazowej i stawkach na 2027 r.:
 
-| Operator sieci (sprzedawca) | Rocznie | Miesięcznie | Średnio za 1 kWh |
+| Operator | Rocznie | Na miesiąc | Za 1 kWh |
 | --- | --- | --- | --- |
-| Stoen Operator (E.ON)* | 2150,09 zł | 179,17 zł | 1,19 zł |
-| TAURON Dystrybucja (Tauron) | 2185,73 zł | 182,14 zł | 1,21 zł |
-| ENEA Operator (Enea) | 2195,48 zł | 182,96 zł | 1,22 zł |
-| PGE Dystrybucja (PGE Obrót) | 2380,94 zł | 198,41 zł | 1,32 zł |
-| Energa-Operator (Energa) | 2426,54 zł | 202,21 zł | 1,35 zł |
+| Stoen* | 2150,19 zł | 179,18 zł | 1,19 zł |
+| Tauron | 2191,00 zł | 182,58 zł | 1,22 zł |
+| Enea | 2212,84 zł | 184,40 zł | 1,23 zł |
+| PGE | 2375,28 zł | 197,94 zł | 1,32 zł |
+| Energa | 2427,60 zł | 202,30 zł | 1,35 zł |
 
-\* E.ON nie ma taryfy dla gospodarstw zatwierdzanej przez URE – przyjęliśmy średnią cenę energii czterech sprzedawców z urzędu, bez opłaty handlowej.
+\* Sprzedawcą jest tam E.ON, który nie ma taryfy dla gospodarstw zatwierdzanej przez URE – przyjęliśmy średnią cenę energii czterech sprzedawców z urzędu, bez opłaty handlowej.
 
 Rachunek rośnie wolniej niż zużycie, bo opłaty stałe rozkładają się na więcej kWh:
 
 | Roczne zużycie | PGE miesięcznie | Tauron miesięcznie | Tauron za 1 kWh |
 | --- | --- | --- | --- |
-| 800 kWh | 98,37 zł | 92,53 zł | 1,39 zł |
-| 1200 kWh | 135,01 zł | 124,99 zł | 1,25 zł |
-| 2500 kWh | 262,53 zł | 238,96 zł | 1,15 zł |
-| 3500 kWh | 362,57 zł | 328,58 zł | 1,13 zł |
-| 5000 kWh | 499,96 zł | 450,34 zł | 1,08 zł |
+| 800 kWh | 98,64 zł | 93,81 zł | 1,41 zł |
+| 1200 kWh | 134,98 zł | 125,94 zł | 1,26 zł |
+| 2500 kWh | 261,53 zł | 238,81 zł | 1,15 zł |
+| 3500 kWh | 360,83 zł | 327,58 zł | 1,12 zł |
+| 5000 kWh | 497,10 zł | 448,06 zł | 1,08 zł |
 
 Ile zużywa dom, zależy głównie od tego, czy prądem grzeje się wodę lub dom, gotuje na płycie elektrycznej i ładuje auto. Mieszkanie w bloku bez elektrycznego ogrzewania zużywa zwykle mniej niż dom jednorodzinny. Najdokładniejsze jest roczne zużycie z faktury rozliczeniowej.
 
@@ -140,11 +146,11 @@ Taryfa dwustrefowa opłaca się, gdy w tańszej strefie zużywasz więcej prądu
 
 | Operator | G12 opłaca się od | G12w opłaca się od | Oszczędność G12 przy 50% w nocy |
 | --- | --- | --- | --- |
-| PGE Dystrybucja | 26% | 36% | 378 zł rocznie |
-| TAURON Dystrybucja | 23% | 43% | 294 zł rocznie |
-| ENEA Operator | 29% | 45% | 281 zł rocznie |
-| Energa-Operator | 30% | 37% | 318 zł rocznie |
-| Stoen Operator | 23% | 38% | 327 zł rocznie |
+| PGE Dystrybucja | 27% | 37% | 364 zł rocznie |
+| TAURON Dystrybucja | 24% | 44% | 280 zł rocznie |
+| ENEA Operator | 29% | 45% | 277 zł rocznie |
+| Energa-Operator | 30% | 37% | 311 zł rocznie |
+| Stoen Operator | 22% | 40% | 328 zł rocznie |
 
 Wyliczenia dla 2500 kWh rocznie i instalacji 1-fazowej. W G12w udział tańszej strefy jest zwykle wyższy niż w G12, bo obejmuje weekendy – w kalkulatorze sprawdzisz obie taryfy przy różnych udziałach. Taryfę u operatora można zmieniać nie częściej niż raz na 12 miesięcy.
 
@@ -152,7 +158,7 @@ Wyliczenia dla 2500 kWh rocznie i instalacji 1-fazowej. W G12w udział tańszej 
 
 **zużycie (kWh) = moc (W) × godziny pracy / 1000**
 
-Czajnik o mocy 2000 W używany kwadrans dziennie zużywa 0,5 kWh na dobę, czyli ok. 183 kWh rocznie – w PGE w taryfie G11 to ok. 200 zł. Lodówka pobierająca średnio 30 W przez całą dobę zużywa ok. 263 kWh rocznie, czyli ok. 289 zł.
+Czajnik o mocy 2000 W używany kwadrans dziennie zużywa 0,5 kWh na dobę, czyli ok. 183 kWh rocznie – w PGE w taryfie G11 to ok. 199 zł. Lodówka pobierająca średnio 30 W przez całą dobę zużywa ok. 263 kWh rocznie, czyli ok. 286 zł.
 
 Urządzenia z grzałką lub silnikiem (lodówka, pralka, zmywarka) nie pracują cały czas z pełną mocą. Lepiej wziąć roczne zużycie z etykiety energetycznej – podzielone przez 8,76 daje średni pobór w watach. Najwięcej prądu zużywa wszystko, co grzeje: bojler, piekarnik, płyta, suszarka, grzejnik elektryczny, a także klimatyzacja i ładowanie auta elektrycznego.
 
@@ -168,21 +174,37 @@ Przykład: dom 140 m² potrzebujący ok. 70 kWh ciepła na m² rocznie i 3000 kW
 
 | Wariant | Rachunek bez pompy | Rachunek z pompą | Koszt pompy rocznie |
 | --- | --- | --- | --- |
-| G11 | 3150,33 zł | 7271,40 zł | 4121,07 zł |
-| G12, 60% zużycia w tańszej strefie | 2612,45 zł | 5881,91 zł | 3269,46 zł |
+| G11 | 3138,39 zł | 7226,68 zł | 4088,29 zł |
+| G12, 60% zużycia w tańszej strefie | 2617,75 zł | 5871,42 zł | 3253,67 zł |
 
 Pompa zużyje ok. 3660 kWh prądu, a łączne zużycie przekroczy 2800 kWh, więc opłata mocowa wzrośnie do 24,05 zł netto miesięcznie – kalkulator to uwzględnia. Większość prądu pompa zużywa od listopada do marca, więc zimowe rachunki będą wyraźnie wyższe od letnich. Jeśli dopiero instalujesz pompę, sprawdź też [ulgę termomodernizacyjną](/poradniki/ulga-termomodernizacyjna/) – właściciele domów jednorodzinnych mogą odliczyć jej koszt od dochodu.
 
-## Jak zmienią się rachunki za prąd w 2027 roku?
+## Jak zmieniły się rachunki za prąd w 2027 roku?
 
-Nowe ceny energii sprzedawców z urzędu i stawki dystrybucji na 2027 r. URE zatwierdza w drugiej połowie grudnia 2026 r. – zaktualizujemy kalkulator po ich publikacji. Już wiadomo, że:
+**Ceny energii u sprzedawców z urzędu zostały takie same, zmieniły się opłaty za sieć.** Taryfy na 2027 r. URE zatwierdził 17 grudnia 2026 r., a taryfę sprzedawcy Energa-Obrót – 21 grudnia. W Enei postępowanie jeszcze trwa i do jego końca obowiązują dotychczasowe ceny (stan na 30 grudnia 2026 r.).
 
-- **opłata mocowa** dla gospodarstw domowych pozostaje bez zmian – 4,29 / 10,31 / 17,18 / 24,05 zł netto miesięcznie,
-- **opłata OZE** spada z 7,30 do 6,40 zł/MWh,
-- **opłata kogeneracyjna** rośnie z 3,00 do 3,41 zł/MWh,
-- **opłatę abonamentową** pobiera sprzedawca, a nie operator sieci.
+| Składnik (netto) | 2026 | 2027 |
+| --- | --- | --- |
+| energia w G11 | ok. 0,50 zł/kWh | bez zmian |
+| opłata abonamentowa | 4,59–5,32 zł | bez zmian |
+| opłata mocowa | 4,29–24,05 zł | bez zmian |
+| dystrybucja stała, 1 faza | 5,50–11,46 zł | 6,21–12,08 zł |
+| dystrybucja zmienna, G11 | 0,23–0,35 zł/kWh | 0,23–0,34 zł/kWh |
+| opłata jakościowa | 0,0332 zł/kWh | 0,0358 zł/kWh |
+| opłata OZE | 0,0073 zł/kWh | 0,0064 zł/kWh |
+| opłata kogeneracyjna | 0,0030 zł/kWh | 0,0034 zł/kWh |
 
-Zmiany opłat OZE i kogeneracyjnej prawie się znoszą – przy 1800 kWh rocznie to mniej niż 1 zł na rachunku za cały rok. O wysokości rachunków w 2027 r. zdecydują ceny energii i stawki dystrybucji z nowych taryf.
+URE podaje, że przeciętny rachunek w G11 spadnie o 0,56%. To średnia dla kraju. Opłaty stałe wzrosły, a stawki za kWh spadły, więc **przy małym zużyciu zapłacisz trochę więcej, a przy dużym zwykle trochę mniej**. Tyle zmienia się roczny rachunek z VAT w G11 przy instalacji 1-fazowej:
+
+| Operator | 1000 kWh | 1800 kWh | 3500 kWh |
+| --- | --- | --- | --- |
+| PGE | +2 zł | −6 zł | −21 zł |
+| Tauron | +13 zł | +5 zł | −12 zł |
+| Enea | +20 zł | +17 zł | +11 zł |
+| Energa | +5 zł | +1 zł | −8 zł |
+| Stoen | +4 zł | 0 zł | −8 zł |
+
+To nasze wyliczenia ze stawek w taryfach. Zmianę dla swojego zużycia zobaczysz pod wynikiem kalkulatora. Jeśli masz umowę ze stałą ceną albo u innego sprzedawcy, cena energii zależy od umowy, a opłaty za sieć zmieniają się tak samo.
 
 ## Jak obniżyć rachunek za prąd?
 

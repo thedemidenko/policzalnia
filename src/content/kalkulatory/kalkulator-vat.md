@@ -44,7 +44,7 @@ zrodla:
   - nazwa: podatki.gov.pl – stawki VAT
     url: https://www.podatki.gov.pl/vat/
 autor: redakcja
-updated: 2027-01-01
+updated: 2026-12-30
 draft: false
 ---
 

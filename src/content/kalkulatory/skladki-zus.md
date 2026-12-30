@@ -48,7 +48,7 @@ zrodla:
   - nazwa: ZUS – zwolnienie z opłacenia składek (wakacje składkowe)
     url: https://www.zus.pl/-/zwolnienie-z-op%C5%82acania-sk%C5%82adek-zus-wakacje-sk%C5%82adkowe
 autor: redakcja
-updated: 2027-01-01
+updated: 2026-12-30
 draft: false
 ---
 

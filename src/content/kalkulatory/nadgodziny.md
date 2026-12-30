@@ -11,7 +11,7 @@ faq:
   - pytanie: Ile płatne są nadgodziny w 2027 roku?
     odpowiedz: Za każdą nadgodzinę przysługuje normalne wynagrodzenie za godzinę plus dodatek 50% (w zwykły dzień) albo 100% (w nocy, w niedzielę lub święto wolne od pracy, w dniu wolnym za pracę w niedzielę lub święto oraz za przekroczenie normy tygodniowej). Godzina nadliczbowa kosztuje więc 150% albo 200% stawki.
   - pytanie: Jak obliczyć stawkę za godzinę przy pensji miesięcznej?
-    odpowiedz: Podziel pensję przez liczbę godzin pracy w danym miesiącu. Przy pensji 7000 zł w lutym 2026 r. (160 godzin) to 43,75 zł, a w lipcu (184 godziny) – 38,04 zł. Dlatego te same nadgodziny są w lipcu płatne mniej niż w lutym.
+    odpowiedz: Podziel pensję przez liczbę godzin pracy w danym miesiącu. Przy pensji 7000 zł w lutym 2027 r. (160 godzin) to 43,75 zł, a w lipcu (176 godzin) – 39,77 zł. Dlatego te same nadgodziny są w lipcu płatne mniej niż w lutym.
   - pytanie: Ile nadgodzin można przepracować w roku?
     odpowiedz: Do 150 godzin w roku kalendarzowym z powodu szczególnych potrzeb pracodawcy. Regulamin pracy, układ zbiorowy albo umowa mogą ustalić inny limit, ale tygodniowy czas pracy razem z nadgodzinami nie może średnio przekraczać 48 godzin – czyli rocznie najwyżej ok. 416 nadgodzin.
   - pytanie: Czy zamiast pieniędzy można dostać wolne za nadgodziny?
@@ -38,13 +38,13 @@ zrodla:
   - nazwa: Kodeks pracy, art. 151–151¹¹ (Dz.U. 2025 poz. 277)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
 autor: redakcja
-updated: 2027-01-01
+updated: 2026-12-30
 draft: false
 ---
 
 ## Jak działa kalkulator nadgodzin?
 
-1. **Stawka za godzinę** – przy pensji miesięcznej kalkulator dzieli ją przez wymiar czasu pracy w wybranym miesiącu (np. 160 godzin w lutym, 184 w lipcu 2026 r.). Przy stawce godzinowej bierze ją wprost.
+1. **Stawka za godzinę** – przy pensji miesięcznej kalkulator dzieli ją przez wymiar czasu pracy w wybranym miesiącu (np. 160 godzin w lutym, 176 w lipcu 2027 r.). Przy stawce godzinowej bierze ją wprost.
 2. **Normalne wynagrodzenie** za każdą nadgodzinę – stawka × liczba nadgodzin. Stałe dodatki (np. stażowy, funkcyjny) podnoszą tę część.
 3. **Dodatek 50% albo 100%** – liczony od stawki z pensji zasadniczej (albo od 60% wynagrodzenia, jeśli w umowie nie wyodrębniono stawki).
 4. **Dodatek nocny** – za godziny w porze nocnej (8 godzin między 21 a 7): 20% stawki z płacy minimalnej. Sam dodatek, także z grafiku zmian, policzysz w [kalkulatorze dodatku nocnego](/praca/dodatek-nocny/).
@@ -67,23 +67,14 @@ Dodatek liczy się od stawki z osobistego zaszeregowania (pensji zasadniczej). J
 
 **Przykład 1 – ten sam pracownik, różne miesiące.** Pensja 7000 zł brutto, 10 nadgodzin z dodatkiem 50%:
 
-- w lutym 2026 r. (160 godzin): 7000 ÷ 160 = 43,75 zł/h, czyli 437,50 zł + 218,75 zł dodatku = **656,25 zł**,
-- w lipcu 2026 r. (184 godziny): 7000 ÷ 184 = 38,04 zł/h, czyli 380,40 zł + 190,20 zł dodatku = **570,60 zł**.
+- w lutym 2027 r. (160 godzin): 7000 ÷ 160 = 43,75 zł/h, czyli 437,50 zł + 218,75 zł dodatku = **656,25 zł**,
+- w lipcu 2027 r. (176 godzin): 7000 ÷ 176 = 39,77 zł/h, czyli 397,70 zł + 198,85 zł dodatku = **596,55 zł**.
 
-**Przykład 2 – nadgodziny w nocy.** Pensja 8800 zł, luty 2026 r. (stawka 55 zł/h), 4 nadgodziny w nocy: 220 zł normalnego wynagrodzenia + 220 zł dodatku 100% + 4 × 6,01 zł dodatku nocnego = **464,04 zł**.
+**Przykład 2 – nadgodziny w nocy.** Pensja 8800 zł, luty 2027 r. (stawka 55 zł/h), 4 nadgodziny w nocy: 220 zł normalnego wynagrodzenia + 220 zł dodatku 100% + 4 × 6,19 zł dodatku nocnego = **464,76 zł**.
 
 **Przykład 3 – stawka godzinowa.** Pracownik zarabia 40 zł za godzinę, ma 6 nadgodzin w zwykłe dni i 2 w niedzielę: 8 × 40 zł + 6 × 20 zł + 2 × 40 zł = **520 zł**. Ile wynosi sama pensja przy stawce godzinowej w każdym miesiącu roku, pokaże [kalkulator stawki godzinowej](/praca/stawka-godzinowa/).
 
-## Jaki jest wymiar czasu pracy i stawka za godzinę w 2026 roku?
-
-| Miesiąc | Godziny | Stawka przy 7000 zł | Dodatek nocny |
-| --- | --- | --- | --- |
-| styczeń, luty, maj, sierpień, listopad, grudzień | 160 | 43,75 zł | 6,01 zł |
-| kwiecień, czerwiec | 168 | 41,67 zł | 5,72 zł |
-| marzec, wrzesień, październik | 176 | 39,77 zł | 5,46 zł |
-| lipiec | 184 | 38,04 zł | 5,22 zł |
-
-## Jaka jest stawka za godzinę i dodatek nocny w 2027 roku?
+## Jaki jest wymiar czasu pracy, stawka za godzinę i dodatek nocny w 2027 roku?
 
 | Miesiąc | Godziny | Stawka przy 7000 zł | Dodatek nocny |
 | --- | --- | --- | --- |
@@ -94,6 +85,15 @@ Dodatek liczy się od stawki z osobistego zaszeregowania (pensji zasadniczej). J
 | marzec, kwiecień, czerwiec–wrzesień | 176 | 39,77 zł | 5,63 zł |
 
 Dodatek nocny rośnie, bo od 1 stycznia 2027 r. płaca minimalna wynosi 4950 zł. Pełny wymiar czasu pracy z listą świąt znajdziesz w [kalkulatorze dni roboczych](/praca/dni-robocze/).
+
+## Jaki jest wymiar czasu pracy i stawka za godzinę w 2026 roku?
+
+| Miesiąc | Godziny | Stawka przy 7000 zł | Dodatek nocny |
+| --- | --- | --- | --- |
+| styczeń, luty, maj, sierpień, listopad, grudzień | 160 | 43,75 zł | 6,01 zł |
+| kwiecień, czerwiec | 168 | 41,67 zł | 5,72 zł |
+| marzec, wrzesień, październik | 176 | 39,77 zł | 5,46 zł |
+| lipiec | 184 | 38,04 zł | 5,22 zł |
 
 ## Czas wolny zamiast pieniędzy za nadgodziny
 

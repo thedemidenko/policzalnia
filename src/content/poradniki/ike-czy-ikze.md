@@ -6,7 +6,7 @@ meta_description: "IKE czy IKZE? Porównanie na liczbach – limity 2026 i 2027,
 lead: IKZE daje ulgę w podatku od razu, IKE – brak podatku przy wypłacie. Liczymy, przy jakiej stawce podatku wygrywa które konto, co zmienia ryczałt, wiek i nowe OKI od 2027 roku – i dlaczego najczęściej warto mieć oba.
 sekcja: oszczedzanie
 w_skrocie:
-  - "Limity wpłat w 2026 r.: IKE <b>28 260 zł</b>, IKZE <b>11 304 zł</b> (przy działalności <b>16 956 zł</b>). W 2027 r.: <b>30 099 zł</b> i <b>12 039,60 zł</b>."
+  - "Limity wpłat w 2027 r.: IKE <b>30 099 zł</b>, IKZE <b>12 039,60 zł</b> (przy działalności <b>18 059,40 zł</b>). W 2026 r.: <b>28 260 zł</b> i <b>11 304 zł</b>."
   - "IKZE opłaca się bardziej niż IKE tylko wtedy, gdy twoja stawka podatku jest <b>wyższa niż 10%</b> i zwrot podatku odkładasz – np. na IKE."
   - "Na ryczałcie 8,5% i niższym IKZE wychodzi gorzej niż IKE – odliczasz mniej, niż zapłacisz przy wypłacie."
   - "Najczęściej najlepiej: najpierw IKZE do limitu, zwrot podatku na IKE, potem dalsze wpłaty na IKE."
@@ -45,10 +45,10 @@ draft: false
 ---
 
 ```liczby
-28 260 zł | limit wpłat na IKE w 2026 r.
-11 304 zł | limit wpłat na IKZE w 2026 r. (JDG: 16 956 zł); w 2027 r. 12 039,60 zł
 30 099 zł | limit wpłat na IKE w 2027 r.
 12 039,60 zł | limit wpłat na IKZE w 2027 r. (JDG: 18 059,40 zł)
+28 260 zł | limit wpłat na IKE w 2026 r.
+11 304 zł | limit wpłat na IKZE w 2026 r. (JDG: 16 956 zł)
 ```
 
 ## Czym się różni IKE od IKZE?

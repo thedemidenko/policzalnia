@@ -57,7 +57,7 @@ zrodla:
   - nazwa: Rozporządzenie w sprawie minimalnego wynagrodzenia za pracę na 2027 r. (Dz.U. 2026 poz. 1213)
     url: https://eli.gov.pl/eli/DU/2026/1213
 autor: redakcja
-updated: 2027-01-01
+updated: 2026-12-30
 draft: false
 ---
 
@@ -96,7 +96,7 @@ Przy pensjach od 12 000 zł w górę netto pod koniec roku spada – więcej o t
 
 ## Ile brutto trzeba, żeby dostać daną kwotę na rękę?
 
-Oferty pracy często podają kwotę netto, a w umowie wpisuje się brutto. Tyle brutto potrzeba w 2026 r. na umowie o pracę (koszty 250 zł, PIT-2, pierwszy miesiąc roku):
+Oferty pracy często podają kwotę netto, a w umowie wpisuje się brutto. Tyle brutto potrzeba w 2027 r. na umowie o pracę (koszty 250 zł, PIT-2, pierwszy miesiąc roku):
 
 | Na rękę | Brutto | Do 26 lat | Koszt pracodawcy |
 | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ Przykład dla 15 000 zł brutto:
 
 ```wykres
 typ: slupki
-tytul: Pensja na rękę przy 15 000 zł brutto w 2026 r.
+tytul: Pensja na rękę przy 15 000 zł brutto w 2027 r.
 jednostka: zł
 zrodlo: Obliczenia Policzalni według kalkulatora (koszty 250 zł, PIT-2)
 styczeń–wrzesień | 10555.58
@@ -209,7 +209,7 @@ Przy 7000 zł brutto z PPK na rękę zostaje **4949,67 zł** (o 152 zł mniej), 
 
 Na części etatu płaca minimalna przysługuje proporcjonalnie – na pół etatu to **2403 zł brutto** w 2026 r. i **2475 zł** od 2027 r. Na rękę zostaje **1886,93 zł** (w 2027 r. 1943,46 zł): kwota zmniejszająca 300 zł z PIT-2 w całości pokrywa zaliczkę, więc podatku nie ma. Pracodawca nie płaci przy tej pensji Funduszu Pracy (jest niższa od pełnej płacy minimalnej), więc etat kosztuje go 2836,26 zł.
 
-Pełny etat w 2026 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesiącu. Płaca minimalna daje więc ok. 28,72 zł brutto i 21,55 zł na rękę za godzinę. Swoją stawkę godzinową zobaczysz na stronach z gotowymi wyliczeniami dla popularnych kwot, a pensję na stawkę w każdym miesiącu roku (i odwrotnie) przeliczysz w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/).
+Pełny etat w 2027 r. to **2008 godzin pracy**, średnio 167,33 godziny w miesiącu. Płaca minimalna daje więc ok. 29,58 zł brutto i 22,13 zł na rękę za godzinę. Swoją stawkę godzinową zobaczysz na stronach z gotowymi wyliczeniami dla popularnych kwot, a pensję na stawkę w każdym miesiącu roku (i odwrotnie) przeliczysz w [kalkulatorze stawki godzinowej](/praca/stawka-godzinowa/).
 
 ## Ile zostaje z premii albo trzynastki?
 

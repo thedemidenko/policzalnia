@@ -45,7 +45,7 @@ zrodla:
   - nazwa: ZUS – nowe przepisy w zasiłkach i orzekaniu
     url: https://www.zus.pl/-/nowe-przepisy-w-zasi%C5%82kach-i-orzekaniu-co-si%C4%99-zmienia-i-od-kiedy-
 autor: redakcja
-updated: 2027-01-01
+updated: 2026-12-30
 draft: false
 ---
 

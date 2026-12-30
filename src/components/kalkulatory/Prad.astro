@@ -28,6 +28,13 @@ const s = stawkiDomyslne('pge', 'G11');
       </select>
     </div>
   </div>
+  <div class="pole">
+    <label for="pr-rt">Stawki z taryf na rok</label>
+    <select id="pr-rt" name="rt">
+      <option value="2027" selected>2027 – od 1 stycznia</option>
+      <option value="2026">2026 – do 31 grudnia</option>
+    </select>
+  </div>
   <div class="pole" id="pr-noc-blok">
     <label for="pr-noc">Udział zużycia w tańszej strefie (noc, w G12w także weekend)</label>
     <div class="kwota" data-jedn="%"><input id="pr-noc" name="noc" type="text" inputmode="decimal" value="40" /></div>
@@ -127,7 +134,7 @@ router; 10; 24</textarea>
 
   <details class="wplaty" id="pr-stawki">
     <summary>Stawki z umowy i faktury (netto, zł)</summary>
-    <p class="podpowiedz" id="pr-stawki-info">Podstawiamy stawki z taryf na 2026 r. dla wybranego operatora i sprzedawcy z urzędu. Masz inną umowę – wpisz ceny z faktury.</p>
+    <p class="podpowiedz" id="pr-stawki-info">Podstawiamy stawki z taryf na 2027 r. dla wybranego operatora i sprzedawcy z urzędu. Masz inną umowę – wpisz ceny z faktury.</p>
     <div class="pole-para">
       <div class="pole"><label for="pr-ed" id="pr-ed-et">Energia – zł/kWh</label><div class="kwota" data-jedn="zł"><input id="pr-ed" name="ed" type="text" inputmode="decimal" value={pl(s.energia[0])} /></div></div>
       <div class="pole" id="pr-en-blok"><label for="pr-en">Energia – noc, zł/kWh</label><div class="kwota" data-jedn="zł"><input id="pr-en" name="en" type="text" inputmode="decimal" value={pl(s.energia[1])} /></div></div>
@@ -156,7 +163,7 @@ router; 10; 24</textarea>
   </table></div>
 </details>
 <script>
-  import { OSD, oplataMocowa, parsujUrzadzenia, pompaCiepla, porownajTaryfy, progOplacalnosci, rachunek, stawkiDomyslne, zOdczytow, zuzycieUrzadzenia, type Osd, type Stawki, type Taryfa } from '../../lib/prad';
+  import { OSD, oplataMocowa, parsujUrzadzenia, pompaCiepla, porownajTaryfy, progOplacalnosci, rachunek, stawkiDomyslne, zOdczytow, zaKwhRazem, zuzycieUrzadzenia, type Osd, type RokTaryfy, type Stawki, type Taryfa } from '../../lib/prad';
   import { liczba, zl } from '../../lib/format';
   import { podlaczKalkulator, ustawKwote } from '../../lib/udostepnij';
 
@@ -170,25 +177,27 @@ router; 10; 24</textarea>
   const proc = (n: number) => `${l2(n * 100, 0)}%`;
   const NAZWY: Record<Taryfa, string> = { G11: 'G11', G12: 'G12', G12w: 'G12w' };
 
-  // zmiana operatora, taryfy, liczby faz lub statusu prosumenta podstawia stawki z taryf – można je nadpisać
+  const rokTaryf = () => (val('rt') === '2026' ? 2026 : 2027) as RokTaryfy;
+
+  // zmiana operatora, taryfy, roku, liczby faz lub statusu prosumenta podstawia stawki z taryf – można je nadpisać
   const podstaw = () => {
-    const s = stawkiDomyslne(val('osd') as Osd, val('taryfa') as Taryfa, zazn('trzy'), zazn('pros'));
+    const s = stawkiDomyslne(val('osd') as Osd, val('taryfa') as Taryfa, zazn('trzy'), zazn('pros'), rokTaryf());
     inp('pr-ed').value = l2(s.energia[0], 4); inp('pr-en').value = l2(s.energia[1], 4);
     inp('pr-dd').value = l2(s.zmienna[0], 4); inp('pr-dn').value = l2(s.zmienna[1], 4);
     inp('pr-st').value = l2(s.stala); inp('pr-ab').value = l2(s.abonament);
   };
-  ['pr-osd', 'pr-taryfa'].forEach((id) => $(id).addEventListener('change', podstaw));
+  ['pr-osd', 'pr-taryfa', 'pr-rt'].forEach((id) => $(id).addEventListener('change', podstaw));
   form.querySelectorAll<HTMLInputElement>('input[name="trzy"], input[name="pros"]').forEach((el) => el.addEventListener('change', podstaw));
 
   const stawkiZFormularza = (): Stawki => {
     const dwie = val('taryfa') !== 'G11';
     const ed = liczba(val('ed')), dd = liczba(val('dd'));
-    return { energia: [ed, dwie ? liczba(val('en')) : ed], zmienna: [dd, dwie ? liczba(val('dn')) : dd], stala: liczba(val('st')), abonament: liczba(val('ab')) };
+    return { energia: [ed, dwie ? liczba(val('en')) : ed], zmienna: [dd, dwie ? liczba(val('dn')) : dd], stala: liczba(val('st')), abonament: liczba(val('ab')), zaKwh: zaKwhRazem(rokTaryf()) };
   };
 
   const liczPrad = () => {
     const tryb = val('tryb'), osd = val('osd') as Osd, taryfa = val('taryfa') as Taryfa, o = OSD[osd];
-    const dwie = taryfa !== 'G11';
+    const dwie = taryfa !== 'G11', rok = rokTaryf();
     pokaz('pr-rach', tryb === 'rachunek'); pokaz('pr-tar', tryb === 'taryfy'); pokaz('pr-urz', tryb === 'urzadzenia'); pokaz('pr-pc', tryb === 'pompa');
     pokaz('pr-rok', val('zuz') === 'rok'); pokaz('pr-licz', val('zuz') === 'licznik');
     pokaz('pr-taryfa-blok', tryb !== 'taryfy'); pokaz('pr-stawki', tryb !== 'taryfy');
@@ -197,8 +206,8 @@ router; 10; 24</textarea>
     $('pr-ed-et').textContent = dwie ? 'Energia – dzień, zł/kWh' : 'Energia – zł/kWh';
     $('pr-dd-et').textContent = dwie ? 'Dystrybucja zmienna – dzień, zł/kWh' : 'Dystrybucja zmienna – zł/kWh';
     $('pr-stawki-info').textContent = o.taryfaUre
-      ? `Podstawiamy stawki z taryf na 2026 r.: ${o.nazwa} i sprzedawca z urzędu ${o.sprzedawca}. Masz inną umowę – wpisz ceny z faktury.`
-      : `${o.sprzedawca} nie ma taryfy dla gospodarstw zatwierdzanej przez URE – cena energii to średnia czterech sprzedawców z urzędu, a opłatę abonamentową lub handlową wpisz z umowy. Stawki dystrybucji: ${o.nazwa}, taryfa na 2026 r.`;
+      ? `Podstawiamy stawki z taryf na ${rok} r.: ${o.nazwa} i sprzedawca z urzędu ${o.sprzedawca}. Masz inną umowę – wpisz ceny z faktury.`
+      : `${o.sprzedawca} nie ma taryfy dla gospodarstw zatwierdzanej przez URE – cena energii to średnia czterech sprzedawców z urzędu, a opłatę abonamentową lub handlową wpisz z umowy. Stawki dystrybucji: ${o.nazwa}, taryfa na ${rok} r.`;
     const noc = Math.min(100, Math.max(0, liczba(val('noc')))) / 100;
     const nocT = dwie ? noc : 0;
 
@@ -232,14 +241,18 @@ router; 10; 24</textarea>
       );
       glowna = r.brutto; glowny = `Rachunek za ${l2(mies, 1)} mies.`;
       if (dwie) {
-        const p = progOplacalnosci(osd, taryfa as 'G12' | 'G12w', kwhRok, zazn('trzy'));
+        const p = progOplacalnosci(osd, taryfa as 'G12' | 'G12w', kwhRok, zazn('trzy'), rok);
         if (p === null) uwagi.push(`U tego operatora ${taryfa} nie wychodzi taniej od G11 nawet przy całym zużyciu w tańszej strefie.`);
         else if (p > 0) uwagi.push(`${taryfa} opłaca się względem G11, gdy w tańszej strefie zużywasz ponad ${proc(p)} prądu (u Ciebie ${proc(noc)}). Godziny stref sprawdź w taryfie operatora – różnią się między firmami i porami roku.`);
       }
       const prog = [500, 1200, 2800].find((g) => kwhRok > g * 0.9 && kwhRok <= g);
       if (prog) uwagi.push(`Twoje roczne zużycie jest tuż pod progiem ${prog} kWh – powyżej niego opłata mocowa rośnie do ${l2(oplataMocowa(prog + 1))} zł netto miesięcznie.`);
       if (zazn('pros')) uwagi.push('Rachunek prosumenta w net-billingu pomniejsza depozyt za energię oddaną do sieci – kalkulator liczy prąd pobrany z sieci. Prosumenci płacą wyższą opłatę abonamentową niż pozostali odbiorcy.');
-      uwagi.push('Stawki obowiązują w 2026 r. Taryfy na 2027 r. URE zatwierdza w drugiej połowie grudnia – opłata mocowa się nie zmienia, opłata OZE spada do 6,40 zł/MWh, a kogeneracyjna rośnie do 3,41 zł/MWh.');
+      const inny: RokTaryfy = rok === 2027 ? 2026 : 2027;
+      const d = porownajTaryfy(osd, kwhRok, nocT, zazn('trzy'), zazn('pros'), rok).find((x) => x.taryfa === taryfa)!.r.brutto
+        - porownajTaryfy(osd, kwhRok, nocT, zazn('trzy'), zazn('pros'), inny).find((x) => x.taryfa === taryfa)!.r.brutto;
+      const zmiana = rok === 2027 ? d : -d;
+      uwagi.push(`Przy tym zużyciu i stawkach z taryf rachunek w 2027 r. jest ${Math.abs(zmiana) < 1 ? 'prawie taki sam jak' : `o ${zl(Math.abs(zmiana))} rocznie ${zmiana > 0 ? 'wyższy niż' : 'niższy niż'}`} w 2026 r. Zmieniły się opłaty za sieć, a ceny energii sprzedawców z urzędu zostały bez zmian.`);
       tab = true;
       $('pr-tab-sum').textContent = 'Z czego składa się rachunek';
       const poz: [string, number][] = [
@@ -249,16 +262,16 @@ router; 10; 24</textarea>
       head.innerHTML = '<th>Składnik</th><th>Netto</th><th>Brutto</th><th>Udział</th>';
       body.innerHTML = poz.map(([n, v]) => `<tr><td>${n}</td><td>${zl(v)}</td><td>${zl(v * 1.23)}</td><td>${r.netto > 0 ? l2((v / r.netto) * 100, 1) : 0}%</td></tr>`).join('')
         + `<tr class="aktywny"><td>Razem</td><td>${zl(r.netto)}</td><td>${zl(r.brutto)}</td><td>100%</td></tr>`;
-      stopka = `policzalnia.pl · ${o.nazwa} · ${NAZWY[taryfa]}`;
+      stopka = `policzalnia.pl · ${o.nazwa} · ${NAZWY[taryfa]} · ${rok}`;
     } else if (tryb === 'taryfy') {
       const kwhRok = liczba(val('kwh2'));
-      const p = porownajTaryfy(osd, kwhRok, noc, zazn('trzy'), zazn('pros'));
+      const p = porownajTaryfy(osd, kwhRok, noc, zazn('trzy'), zazn('pros'), rok);
       p.forEach((x) => wiersze.push([`${x.taryfa} – rocznie`, zl(x.r.brutto)]));
       const naj = p.reduce((a, b) => (b.r.brutto < a.r.brutto ? b : a));
       const g11 = p[0].r.brutto;
       if (naj.taryfa !== 'G11') wiersze.push([`Oszczędność ${naj.taryfa} względem G11`, `${zl(g11 - naj.r.brutto)} rocznie`]);
       (['G12', 'G12w'] as const).forEach((t) => {
-        const pr = progOplacalnosci(osd, t, kwhRok, zazn('trzy'));
+        const pr = progOplacalnosci(osd, t, kwhRok, zazn('trzy'), rok);
         wiersze.push([`${t} opłaca się od`, pr === null ? 'nigdy' : pr === 0 ? 'zawsze' : `${proc(pr)} zużycia w tańszej strefie`]);
       });
       glowna = naj.r.brutto; glowny = `Najtaniej – ${naj.taryfa}`;
@@ -268,7 +281,7 @@ router; 10; 24</textarea>
       $('pr-tab-sum').textContent = 'Roczny rachunek przy różnym udziale tańszej strefy';
       head.innerHTML = '<th>Tańsza strefa</th><th>G11</th><th>G12</th><th>G12w</th>';
       body.innerHTML = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7].map((u) => {
-        const q = porownajTaryfy(osd, kwhRok, u, zazn('trzy'), zazn('pros'));
+        const q = porownajTaryfy(osd, kwhRok, u, zazn('trzy'), zazn('pros'), rok);
         return `<tr${Math.abs(u - noc) < 0.05 ? ' class="aktywny"' : ''}><td>${proc(u)}</td>${q.map((x) => `<td>${zl(x.r.brutto)}</td>`).join('')}</tr>`;
       }).join('');
       stopka = `policzalnia.pl · ${o.nazwa} · ${l2(kwhRok, 0)} kWh rocznie`;
@@ -315,6 +328,6 @@ router; 10; 24</textarea>
   podlaczKalkulator(form, liczPrad);
   // link z wybranym operatorem lub taryfą, ale bez stawek – podstaw stawki z taryf
   const q = new URLSearchParams(location.search);
-  if (['osd', 'taryfa', 'trzy', 'pros'].some((k) => q.has(k)) && !q.has('ed')) { podstaw(); liczPrad(); }
+  if (['osd', 'taryfa', 'rt', 'trzy', 'pros'].some((k) => q.has(k)) && !q.has('ed')) { podstaw(); liczPrad(); }
   $('pr-lista').addEventListener('input', liczPrad);
 </script>
