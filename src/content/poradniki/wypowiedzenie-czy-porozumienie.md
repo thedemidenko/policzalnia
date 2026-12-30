@@ -31,8 +31,8 @@ faq:
 zrodla:
   - nazwa: Kodeks pracy – art. 30, 36, 36¹, 36², 37, 39, 41, 97, 167¹, 177, 264 (tekst jednolity Dz.U. 2026 poz. 1245)
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl
-  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 218–220, 224–225 (Dz.U. 2025 poz. 620)
-    url: https://eli.gov.pl/eli/DU/2025/620/ogl
+  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 218–220, 224–225 (tekst jednolity Dz.U. 2026 poz. 1575)
+    url: https://eli.gov.pl/eli/DU/2026/1575/ogl
   - nazwa: Ustawa o szczególnych zasadach rozwiązywania z pracownikami stosunków pracy z przyczyn niedotyczących pracowników – art. 8 i 10 (Dz.U. 2026 poz. 1195)
     url: https://eli.gov.pl/eli/DU/2026/1195/ogl
   - nazwa: Obwieszczenie MRPiPS w sprawie wysokości zasiłku dla bezrobotnych od 1 czerwca 2026 r. (M.P. 2026 poz. 268)

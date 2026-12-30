@@ -41,8 +41,8 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/1461/ogl
   - nazwa: Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa – art. 7 i 13 (tekst jednolity Dz.U. 2026 poz. 854)
     url: https://eli.gov.pl/eli/DU/2026/854/ogl
-  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 219–220 (Dz.U. 2025 poz. 620)
-    url: https://eli.gov.pl/eli/DU/2025/620/ogl
+  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 219–220 (tekst jednolity Dz.U. 2026 poz. 1575)
+    url: https://eli.gov.pl/eli/DU/2026/1575/ogl
 autor: redakcja
 date: 2026-11-30
 updated: 2026-12-28

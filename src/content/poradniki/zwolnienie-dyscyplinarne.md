@@ -33,8 +33,8 @@ faq:
 zrodla:
   - nazwa: Kodeks pracy – art. 30, 36, 39, 41, 45, 52, 53, 56–60, 97, 171, 177, 264 i 265 (tekst jednolity Dz.U. 2026 poz. 1245)
     url: https://eli.gov.pl/eli/DU/2026/1245/ogl
-  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 219 (Dz.U. 2025 poz. 620)
-    url: https://eli.gov.pl/eli/DU/2025/620/ogl
+  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 219 (tekst jednolity Dz.U. 2026 poz. 1575)
+    url: https://eli.gov.pl/eli/DU/2026/1575/ogl
   - nazwa: Ustawa o kosztach sądowych – art. 35 i 96 (tekst jednolity Dz.U. 2025 poz. 1228)
     url: https://eli.gov.pl/eli/DU/2025/1228/ogl
   - nazwa: Kodeks postępowania cywilnego – art. 165 i 461 (tekst jednolity Dz.U. 2026 poz. 468)
