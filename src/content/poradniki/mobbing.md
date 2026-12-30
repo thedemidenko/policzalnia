@@ -39,8 +39,8 @@ zrodla:
     url: https://www.sejm.gov.pl/Sejm10.nsf/druk.xsp?nr=2289
   - nazwa: Ustawa o kosztach sądowych – art. 35 i 96 (tekst jednolity Dz.U. 2025 poz. 1228)
     url: https://eli.gov.pl/eli/DU/2025/1228/ogl
-  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 219 (Dz.U. 2025 poz. 620)
-    url: https://eli.gov.pl/eli/DU/2025/620/ogl
+  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 219 (tekst jednolity Dz.U. 2026 poz. 1575)
+    url: https://eli.gov.pl/eli/DU/2026/1575/ogl
   - nazwa: Ustawa o podatku dochodowym od osób fizycznych – art. 21 ust. 1 pkt 3 i 3b (Dz.U. 2026 poz. 592)
     url: https://eli.gov.pl/eli/DU/2026/592/ogl
   - nazwa: Kodeks karny – art. 190a, 218 i 267 (tekst jednolity Dz.U. 2026 poz. 1342)

@@ -41,8 +41,8 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2024/1902/ogl
   - nazwa: Rozporządzenie RM w sprawie minimalnego wynagrodzenia i minimalnej stawki godzinowej w 2027 r. (Dz.U. 2026 poz. 1213)
     url: https://eli.gov.pl/eli/DU/2026/1213/ogl
-  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 2 (Dz.U. 2025 poz. 620)
-    url: https://eli.gov.pl/eli/DU/2025/620/ogl
+  - nazwa: Ustawa o rynku pracy i służbach zatrudnienia – art. 2 (tekst jednolity Dz.U. 2026 poz. 1575)
+    url: https://eli.gov.pl/eli/DU/2026/1575/ogl
   - nazwa: Ministerstwo Finansów – KSeF, limit poniżej 10 000 zł
     url: https://ksef.podatki.gov.pl/ponizej-10-000-zl/
 autor: redakcja
