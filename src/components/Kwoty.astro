@@ -1,0 +1,20 @@
+---
+// Lista gotowych kwot: nazwa i dopisek po lewej, kwota po prawej. Strona główna i działy.
+import type { Kwota } from '../data/kwoty';
+interface Props { lista: Kwota[] }
+const { lista } = Astro.props;
+---
+<ul class="kwoty">
+  {lista.map((k) => <li data-sekcja={k.sekcja}><a href={k.href}><span><b>{k.nazwa}</b><small>{k.opis}</small></span><strong>{k.kwota}</strong></a></li>)}
+</ul>
+<style>
+  .kwoty { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); border-top: 1.5px solid var(--tusz); }
+  .kwoty a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; padding: 13px 4px; border-bottom: 1px solid var(--linia); color: var(--tusz); text-decoration: none; }
+  .kwoty span { min-width: 0; display: grid; gap: 1px; }
+  .kwoty b { font-weight: 680; line-height: 1.3; }
+  .kwoty small { color: var(--olowek); font-size: .84rem; line-height: 1.35; }
+  .kwoty strong { flex: none; font: 700 1.12rem var(--mono); letter-spacing: -.03em; white-space: nowrap; }
+  .kwoty a:hover b { text-decoration: underline; text-decoration-color: var(--kolor-dzialu); text-underline-offset: 3px; }
+  .kwoty a:hover strong { background: var(--zakreslacz); color: #17192b; box-shadow: 0 0 0 4px var(--zakreslacz); }
+  @media (max-width: 700px) { .kwoty a { padding: 11px 0; } .kwoty strong { font-size: 1.04rem; } }
+</style>

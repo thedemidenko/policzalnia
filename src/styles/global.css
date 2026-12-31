@@ -735,6 +735,9 @@ a:hover > .hk-ikona { background: var(--zakreslacz); color: #17192b; }
 .por-temat-lista { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .por-temat-lista a { display: block; padding: 9px 0; border-bottom: 1px solid var(--linia); color: var(--tusz); text-decoration: none; font-weight: 550; font-size: .94rem; line-height: 1.4; }
 .por-temat-lista a:hover { color: var(--kolor); }
+.por-temat-lista[data-zwin] > li:nth-child(n+7) { display: none; }
+.por-rozwin { border: 0; background: none; padding: 12px 0; font: 600 .85rem var(--mono); color: var(--kolor); cursor: pointer; }
+.por-rozwin:hover { text-decoration: underline; }
 .por-temat-naglowek { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; border-bottom: 1.5px solid var(--tusz); padding-bottom: 8px; }
 .por-temat-naglowek h2 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -.03em; }
 .por-temat-naglowek h2 a { color: var(--tusz); text-decoration: none; }

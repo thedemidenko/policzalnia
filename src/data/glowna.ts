@@ -27,6 +27,12 @@ export const NARZEDZIA: { t: string; h: string; o: string }[] = [
   { t: 'Inflacja', h: '/oszczedzanie/inflacja/', o: 'ile warte są pieniądze dziś' },
 ];
 
+/** Wzory pism na głównej i w działach (reszta pod „Wszystkie wzory”) – najpierw te, po które ludzie przychodzą najczęściej. */
+export const WZORY_GLOWNA = ['wypowiedzenie-umowy-o-prace', 'wniosek-o-urlop', 'wypowiedzenie-umowy-najmu', 'wezwanie-do-zaplaty', 'umowa-pozyczki'];
+export const WZORY_DZIALU: Record<string, string[]> = {
+  praca: ['wypowiedzenie-umowy-o-prace', 'wypowiedzenie-umowy-zlecenia', 'wniosek-o-urlop', 'wniosek-o-opieke-nad-dzieckiem', 'wniosek-o-sprostowanie-swiadectwa-pracy', 'wniosek-o-zaliczke-na-wynagrodzenie'],
+};
+
 /** Najważniejsze kalkulatory działu – menu i stopka. */
 export const TOP_DZIALU: Record<string, string[]> = {
   praca: ['kalkulator-wynagrodzen', 'umowa-zlecenie', 'zwolnienie-lekarskie', 'kalkulator-urlopu', 'emerytura', 'nadgodziny'],
@@ -111,6 +117,30 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
     { t: 'Leasing czy kredyt', h: '/poradniki/leasing-czy-kredyt/', typ: 'poradnik' },
     { t: 'Akcyza na samochód', h: '/kredyty/akcyza-samochodu/' },
     { t: 'PCC przy kupnie auta', h: '/poradniki/pcc-kupno-samochodu/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Choruję', opis: 'L4, dłuższe leczenie, orzeczenie i renta.', ikona: 'apteczka', sekcja: 'praca', linki: [
+    { t: 'Ile dostanę na L4', h: '/praca/zwolnienie-lekarskie/' },
+    { t: 'Kontrola L4', h: '/poradniki/kontrola-l4/', typ: 'poradnik' },
+    { t: 'Świadczenie rehabilitacyjne', h: '/poradniki/swiadczenie-rehabilitacyjne/', typ: 'poradnik' },
+    { t: 'Orzeczenie o niepełnosprawności', h: '/poradniki/orzeczenie-o-niepelnosprawnosci/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Mam kłopot w pracy', opis: 'Mobbing, zaległy urlop, nadgodziny, zwolnienie.', ikona: 'tarcza', sekcja: 'praca', linki: [
+    { t: 'Mobbing', h: '/poradniki/mobbing/', typ: 'poradnik' },
+    { t: 'Zaległy urlop', h: '/poradniki/zalegly-urlop/', typ: 'poradnik' },
+    { t: 'Kalkulator nadgodzin', h: '/praca/nadgodziny/' },
+    { t: 'Zwolnienie dyscyplinarne', h: '/poradniki/zwolnienie-dyscyplinarne/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Umarł ktoś bliski', opis: 'Zasiłek pogrzebowy, konto w banku, renta i odprawa.', ikona: 'serce', sekcja: 'praca', linki: [
+    { t: 'Zasiłek pogrzebowy', h: '/poradniki/zasilek-pogrzebowy/', typ: 'poradnik' },
+    { t: 'Konto bankowe po śmierci', h: '/poradniki/konto-bankowe-po-smierci/', typ: 'poradnik' },
+    { t: 'Kalkulator renty rodzinnej', h: '/praca/kalkulator-renty-rodzinnej/' },
+    { t: 'Odprawa pośmiertna', h: '/poradniki/odprawa-posmiertna/', typ: 'poradnik' },
+  ] },
+  { tytul: 'Zakładam firmę', opis: 'Ulga na start, składki, forma podatku i VAT.', ikona: 'budynek', sekcja: 'firma', linki: [
+    { t: 'Działalność bez rejestracji', h: '/poradniki/dzialalnosc-nierejestrowana/', typ: 'poradnik' },
+    { t: 'Ulga na start', h: '/poradniki/ulga-na-start/', typ: 'poradnik' },
+    { t: 'Kalkulator ryczałtu', h: '/firma/ryczalt/' },
+    { t: 'Zwolnienie z VAT', h: '/poradniki/zwolnienie-z-vat/', typ: 'poradnik' },
   ] },
   { tytul: 'Jadę w delegację', opis: 'Diety, noclegi, kilometrówka – kraj i zagranica.', ikona: 'walizka', sekcja: 'praca', linki: [
     { t: 'Delegacja krajowa', h: '/praca/delegacja/' },

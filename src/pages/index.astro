@@ -3,28 +3,32 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KartaPoradnika from '../components/KartaPoradnika.astro';
 import KartaWskaznika from '../components/KartaWskaznika.astro';
+import Kwoty from '../components/Kwoty.astro';
 import { DZIALY, czasCzytania } from '../lib/poradniki';
 import { podstaw } from '../lib/wskazniki';
 import { RANKING_MIESZKANIE } from '../data/ranking-mieszkanie';
 import { lat, powiat } from '../lib/mieszkanie-lata';
 import { obliczRok, placaMinimalna } from '../lib/wynagrodzenie';
 import { ROK, dzien, terminy } from '../lib/terminy';
-import { NARZEDZIA, NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE, TOP_DZIALU } from '../data/glowna';
+import { NARZEDZIA, NAZWY_KATALOG, NAZWY_MENU, POPULARNE, SEZON, SKROTY, SYTUACJE, TOP_DZIALU, WZORY_GLOWNA } from '../data/glowna';
 import { ikona, KARTY } from '../data/karty';
+import { kwotyGlowna } from '../data/kwoty';
 import site from '../site.json';
 import '../styles/glowna.css';
 
 const dzialy = (await getCollection('dzialy')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const kalk = (await getCollection('kalkulatory', (e) => !e.data.draft)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pl'));
 const wszystkiePor = (await getCollection('poradniki', (p) => !p.data.draft)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date));
-const poradniki = wszystkiePor.slice(0, 4);
+// najnowsze = ostatnio opublikowane, nie odświeżone (tak samo jak na /poradniki/)
+const poradniki = [...wszystkiePor].sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
 const wsk = (await getCollection('wskazniki', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const wzory = (await getCollection('wzory', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const wzoryTu = WZORY_GLOWNA.map((s) => wzory.find((w) => w.data.slug === s)!).filter(Boolean);
 const nazwa = (e: (typeof kalk)[number]) => e.data.nazwa_krotka ?? e.data.title;
 
 const popularne = POPULARNE.map((p) => kalk.find((e) => `${e.data.sekcja}/${e.data.slug}` === p)!).filter(Boolean);
 const pm = placaMinimalna(ROK);
-const pmNetto = obliczRok({ rok: ROK, brutto: pm }).miesiace[0].netto;
+const pmNetto = obliczRok({ rok: ROK, brutto: pm, pit2: 300 }).miesiace[0].netto;
 const p8 = obliczRok({ rok: ROK, brutto: 8000, pit2: 300 }).miesiace[0];
 const zl = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ /g, ' ');
 
@@ -48,7 +52,7 @@ const schema = {
   ],
 };
 ---
-<Base title={`${site.name} - kalkulatory dla pracujących i JDG`} description="Kalkulatory wynagrodzeń, umów, urlopów, podatków, kredytów i oszczędności. Aktualne stawki, wynik od razu." schema={schema}>
+<Base title={`${site.name} - kalkulatory wynagrodzeń, podatków i kredytów ${ROK}`} description={`${kalk.length} darmowych kalkulatorów na ${ROK} rok: pensja na rękę, ZUS, podatki, urlop, kredyty i oszczędności. Wynik od razu, z podanym przepisem.`} schema={schema}>
   <section class="gl-hero">
     <div class="gl-hero-tekst">
       <p class="gl-plakietka"><span></span>Stawki na {ROK} r. już w kalkulatorach</p>
@@ -118,13 +122,6 @@ const schema = {
     </ul>
   </section>
 
-  <section class="gl-sekcja" aria-labelledby="h-narzedzia">
-    <div class="gl-naglowek"><h2 id="h-narzedzia">Liczenie na co dzień</h2><p>Proste liczenie na co dzień – bez wpisywania pensji i umów.</p></div>
-    <ul class="gl-narzedzia">
-      {NARZEDZIA.map((n) => <li><a href={n.h}><i set:html={ikona(KARTY[n.h.split('/')[2]].ikona, 22)} /><b>{n.t}</b><span>{n.o}</span></a></li>)}
-    </ul>
-  </section>
-
   <section class="gl-sekcja gl-sezon-blok" aria-labelledby="h-sezon">
     {Object.entries(SEZON).map(([m, s]) => (
       <div class="gl-sezon" data-m={m} hidden={+m !== miesiac}>
@@ -136,9 +133,14 @@ const schema = {
     ))}
   </section>
 
+  <section class="gl-sekcja" aria-labelledby="h-kwoty">
+    <div class="gl-naglowek"><h2 id="h-kwoty">Ile wynosi w {ROK}?</h2><p>Najczęściej sprawdzane kwoty. Kliknij, żeby zobaczyć, komu się należą i jak je dostać.</p></div>
+    <Kwoty lista={kwotyGlowna} />
+  </section>
+
   <section class="gl-sekcja" aria-labelledby="h-sytuacje">
     <div class="gl-naglowek"><h2 id="h-sytuacje">Co się u Ciebie dzieje?</h2><p>Wybierz sytuację – podsuniemy kalkulatory i poradniki po kolei. <span class="gl-przesun">{SYTUACJE.length} sytuacji – przesuń w bok →</span></p></div>
-    <ul class="gl-sytuacje">
+    <ul class="gl-sytuacje" id="sytuacje" data-zwin>
       {SYTUACJE.map((s) => (
         <li data-sekcja={s.sekcja}>
           <span class="gs-ikona" set:html={ikona(s.ikona)} />
@@ -147,6 +149,14 @@ const schema = {
           <ul>{s.linki.map((l) => <li><a href={l.h}>{l.t}</a>{l.typ && l.typ !== 'kalkulator' && <small>{l.typ === 'poradnik' ? 'poradnik' : 'wzór'}</small>}</li>)}</ul>
         </li>
       ))}
+    </ul>
+    <button type="button" class="przycisk gl-wiecej" aria-expanded="false" aria-controls="sytuacje">Pokaż pozostałe sytuacje ({SYTUACJE.length - 8})</button>
+  </section>
+
+  <section class="gl-sekcja" aria-labelledby="h-narzedzia">
+    <div class="gl-naglowek"><h2 id="h-narzedzia">Liczenie na co dzień</h2><p>Procenty, daty, waluty i domowe rachunki.</p></div>
+    <ul class="gl-narzedzia">
+      {NARZEDZIA.map((n) => <li><a href={n.h}><i set:html={ikona(KARTY[n.h.split('/')[2]].ikona, 22)} /><b>{n.t}</b><span>{n.o}</span></a></li>)}
     </ul>
   </section>
 
@@ -196,9 +206,9 @@ const schema = {
       </ol>
     </section>
     <section class="gl-wzory" aria-labelledby="h-wzory">
-      <div class="gl-naglowek"><h2 id="h-wzory">Wzory pism</h2><a href="/wzory/">Wszystkie →</a></div>
+      <div class="gl-naglowek"><h2 id="h-wzory">Wzory pism</h2><a href="/wzory/">Wszystkie wzory ({wzory.length}) →</a></div>
       <ul>
-        {wzory.map((w) => <li data-sekcja={w.data.sekcja}><a href={`/wzory/${w.data.slug}/`}><b>{w.data.nazwa_krotka}</b><small>{w.data.opis}</small></a><span>Word · PDF</span></li>)}
+        {wzoryTu.map((w) => <li data-sekcja={w.data.sekcja}><a href={`/wzory/${w.data.slug}/`}><b>{w.data.nazwa_krotka}</b><small>{w.data.opis}</small></a><span>Word · PDF</span></li>)}
       </ul>
     </section>
   </div>
@@ -277,6 +287,13 @@ const schema = {
     pit.querySelector('[data-pit="opis"]')!.textContent = przed ? `Zeznania za ${r - 1} r. od 15 lutego do ${kon} ${r} r.` : `Termin na zeznanie za ${r - 1} r.: ${kon} ${r} r.`;
     pit.hidden = dni < 0;
   }
+
+  // sytuacje: na komputerze osiem kart, reszta po kliknięciu (na telefonie karty przesuwa się w bok)
+  document.querySelector<HTMLButtonElement>('.gl-wiecej')?.addEventListener('click', (e) => {
+    const b = e.currentTarget as HTMLButtonElement, ul = document.getElementById('sytuacje')!;
+    ul.removeAttribute('data-zwin'); b.hidden = true;
+    ul.querySelector<HTMLElement>('li:nth-child(9) a')?.focus({ preventScroll: true });
+  });
 
   // katalog: zwijanie długich list na telefonie
   document.querySelectorAll<HTMLButtonElement>('.gk-wiecej').forEach((b) => b.addEventListener('click', () => {
