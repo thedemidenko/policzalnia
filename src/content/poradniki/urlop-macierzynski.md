@@ -47,7 +47,7 @@ zrodla:
     url: https://zielonalinia.gov.pl/czy-mozna-pracowac-na-urlopie-macierzynskim/
 autor: redakcja
 date: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-31
 draft: false
 ---
 
@@ -112,7 +112,7 @@ Zwykle nie, jeśli lekarz i tak wystawił zwolnienie. **L4 w ciąży i macierzy�
 | 2 tygodnie | 18 tygodni | zasiłek macierzyński 100% |
 | 6 tygodni | 14 tygodni | zasiłek macierzyński 100% |
 
-Wcześniejszy start ma sens, gdy czujesz się dobrze i nie masz podstaw do zwolnienia, ale chcesz już odpocząć. Możesz też wykorzystać zaległy urlop wypoczynkowy, bo on nie skraca macierzyńskiego. Tym samym [wnioskiem o urlop](/wzory/wniosek-o-urlop/) poprosisz o wypoczynek od razu po macierzyńskim.
+Wcześniejszy start ma sens, gdy czujesz się dobrze i nie masz podstaw do zwolnienia, ale chcesz już odpocząć. Możesz też wykorzystać [zaległy urlop](/poradniki/zalegly-urlop/) wypoczynkowy, bo on nie skraca macierzyńskiego. Tym samym [wnioskiem o urlop](/wzory/wniosek-o-urlop/) poprosisz o wypoczynek od razu po macierzyńskim.
 
 Zwolnienie kończy się w dniu porodu i tego samego dnia zaczyna się urlop. Zasiłek liczy się wtedy od **tej samej podstawy** co zasiłek chorobowy. Ile dostaniesz na zwolnieniu, sprawdzisz w poradniku [L4 w ciąży](/poradniki/l4-w-ciazy/).
 

@@ -37,14 +37,14 @@ poradniki:
   - zwolnienie-z-pracy
   - wypowiedzenie-czy-porozumienie
 zrodla:
-  - nazwa: Kodeks pracy, art. 171 i 291 (Dz.U. 2025 poz. 277)
-    url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
+  - nazwa: Kodeks pracy, art. 171 i 291 (tekst jednolity Dz.U. 2026 poz. 1245)
+    url: https://eli.gov.pl/eli/DU/2026/1245/ogl
   - nazwa: Rozporządzenie MPiPS z 8 stycznia 1997 r. – zasady udzielania urlopu i ekwiwalentu, § 14–19 (Dz.U. 1997 nr 2 poz. 14 ze zm.)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970020014
   - nazwa: Rozporządzenie zmieniające – dobowa norma i niepełny etat (Dz.U. 2009 nr 174 poz. 1353)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20091741353
 autor: redakcja
-updated: 2026-12-03
+updated: 2026-12-31
 draft: false
 ---
 
@@ -99,7 +99,7 @@ Jeśli w ciągu 3 miesięcy przed odejściem była choroba albo urlop, składnik
 
 ## Kiedy przysługuje ekwiwalent za urlop?
 
-Ekwiwalent należy się, gdy **umowa o pracę się kończy**, a pracownik nie wykorzystał całego urlopu – bez względu na to, kto ją wypowiedział i w jakim trybie. Obejmuje urlop proporcjonalny za rok odejścia i zaległy urlop z lat poprzednich.
+Ekwiwalent należy się, gdy **umowa o pracę się kończy**, a pracownik nie wykorzystał całego urlopu – bez względu na to, kto ją wypowiedział i w jakim trybie. Obejmuje urlop proporcjonalny za rok odejścia i [zaległy urlop](/poradniki/zalegly-urlop/) z lat poprzednich.
 
 Ekwiwalentu **nie ma**, gdy od razu podpisujesz kolejną umowę z tym samym pracodawcą i uzgodnicie, że wykorzystasz urlop w jej trakcie. Pracodawca może też wysłać cię na urlop w okresie wypowiedzenia – wtedy ekwiwalent przysługuje tylko za dni, których nie udało się wykorzystać.
 
@@ -109,6 +109,6 @@ Czy lepiej wykorzystać urlop w okresie wypowiedzenia, czy wziąć ekwiwalent �
 
 ## Co, jeśli pracodawca nie wypłacił ekwiwalentu?
 
-Ekwiwalent jest wymagalny w dniu rozwiązania umowy. Jeśli nie został wypłacony, wezwij pracodawcę do zapłaty na piśmie, a potem możesz złożyć skargę do Państwowej Inspekcji Pracy albo pozew do sądu pracy. Roszczenie **przedawnia się po 3 latach** od dnia, w którym umowa się skończyła. Od spóźnionej wypłaty należą się odsetki ustawowe za opóźnienie – policzysz je w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/).
+Firma wypłaca ekwiwalent w zwykłym dniu wypłaty pensji. Jeśli ten dzień wypada przed końcem umowy, ma na to 10 dni od jej zakończenia (art. 171 § 4 i 5 Kodeksu pracy). Gdy pieniędzy nie ma w terminie, wezwij pracodawcę do zapłaty na piśmie, a potem możesz złożyć skargę do Państwowej Inspekcji Pracy albo pozew do sądu pracy. Roszczenie **przedawnia się po 3 latach** od dnia, w którym umowa się skończyła. Od spóźnionej wypłaty należą się odsetki ustawowe za opóźnienie – policzysz je w [kalkulatorze odsetek](/oszczedzanie/kalkulator-odsetek/).
 
 Odchodzisz z pracy? Przyda się [wypowiedzenie umowy – wzór Word i PDF](/wzory/wypowiedzenie-umowy-o-prace/).

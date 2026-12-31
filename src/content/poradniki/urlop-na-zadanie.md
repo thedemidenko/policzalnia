@@ -27,7 +27,7 @@ faq:
   - pytanie: Czy pracodawca może odmówić urlopu na żądanie?
     odpowiedz: Co do zasady nie, ale według orzecznictwa Sądu Najwyższego wyjątkowo może – gdy obecność pracownika jest niezbędna z powodu szczególnych okoliczności, np. awarii albo zagrożenia dla firmy. Według SN urlop zaczyna się dopiero po jego udzieleniu, a nieobecność mimo odmowy może zostać uznana za nieusprawiedliwioną.
   - pytanie: Czy niewykorzystany urlop na żądanie przechodzi na następny rok?
-    odpowiedz: Nie jako urlop na żądanie. Niewykorzystane dni wracają do zwykłego urlopu i stają się urlopem zaległym do wykorzystania do 30 września następnego roku. W nowym roku masz znów 4 dni na żądanie.
+    odpowiedz: Nie jako urlop na żądanie. Niewykorzystane dni wracają do zwykłego urlopu i nie przepadają. Termin 30 września ich nie obejmuje (art. 168 Kodeksu pracy). W nowym roku masz znów 4 dni na żądanie.
   - pytanie: Czy urlop na żądanie przysługuje na pół etatu?
     odpowiedz: Tak, też 4 dni. Każdy dzień zabiera z puli tyle godzin, ile trwa twój dzień pracy. Na pół etatu (pula 10 dni, czyli 80 godzin) 4 dni po 4 godziny to 16 godzin.
   - pytanie: Czy na umowie zlecenie przysługuje urlop na żądanie?
@@ -41,7 +41,7 @@ zrodla:
     url: https://zielonalinia.gov.pl/urlop-na-zadanie-watpliwosci/
 autor: redakcja
 date: 2026-12-04
-updated: 2026-12-28
+updated: 2026-12-31
 draft: false
 ---
 
@@ -49,7 +49,7 @@ draft: false
 4 dni | na żądanie w roku kalendarzowym
 100% | wynagrodzenia jak za urlop
 48 h | z puli przy 4 zmianach po 12 godzin
-30.09 | do tego dnia trzeba wykorzystać zaległy urlop
+30.09 | termin zaległego urlopu nie obejmuje dni na żądanie
 ```
 
 ## Czym jest urlop na żądanie?
@@ -137,7 +137,7 @@ nazwa: urlop-na-zadanie
 
 ## Czy niewykorzystany urlop na żądanie przechodzi na kolejny rok?
 
-Nie w tej formie. Limit 4 dni dotyczy jednego roku kalendarzowego. Jeśli nie wykorzystasz dni na żądanie, wracają do zwykłej puli i stają się **urlopem zaległym**, który trzeba wykorzystać do **30 września** następnego roku (art. 168 KP). Termin ten nie dotyczy jednak samego trybu „na żądanie” – w nowym roku znowu masz 4 dni.
+Nie w tej formie. Limit 4 dni dotyczy jednego roku kalendarzowego. Jeśli nie wykorzystasz dni na żądanie, wracają do zwykłej puli i **nie przepadają**. Resztę [zaległego urlopu](/poradniki/zalegly-urlop/) firma musi dać do 30 września następnego roku, ale tych dni ten termin nie obejmuje (art. 168 KP). W nowym roku znowu masz 4 dni.
 
 Przy odejściu z pracy za niewykorzystany urlop, także te dni, należy się ekwiwalent. Kwotę policzysz w [kalkulatorze ekwiwalentu za urlop](/praca/ekwiwalent-za-urlop/), a zasady opisujemy w poradniku [urlop czy ekwiwalent](/poradniki/urlop-czy-ekwiwalent/).
 
