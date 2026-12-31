@@ -984,6 +984,45 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // zaległy urlop: terminy dla każdego roku i ostatni dzień rozpoczęcia, żeby zdążyć do 30 września
+  'zalegly-urlop': async () => {
+    const { terminyUrlopu, ostatniStart } = await import('./zalegly-urlop');
+    return (el) => {
+      const teraz = new Date().toLocaleDateString('sv-SE');
+      const rok = Math.max(2027, +teraz.slice(0, 4));
+      const dzis = teraz < `${rok}-01-01` ? `${rok}-01-01` : teraz;
+      const lata = [rok - 1, rok - 2, rok - 3, rok - 4];
+      const start: Record<number, number> = { [rok - 1]: 8, [rok - 2]: 4 };
+      el.innerHTML = `<h3>Do kiedy wykorzystać zaległy urlop?</h3>
+        ${lata.map((r) => `<label>Dni z ${r} r. <output data-o="r${r}"></output><input type="range" min="0" max="26" step="1" value="${start[r] ?? 0}" data-i="r${r}"></label>`).join('')}
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const dni = (n: number) => `${n} ${n === 1 ? 'dzień' : 'dni'}`;
+      const pl = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' r.';
+      const licz = () => {
+        const ile = lata.map((r) => ({ r, n: +el.querySelector<HTMLInputElement>(`[data-i="r${r}"]`)!.value, t: terminyUrlopu(r, dzis) }));
+        ile.forEach(({ r, n }) => { o(`r${r}`).textContent = dni(n); });
+        const sa = ile.filter((x) => x.n > 0).reverse();
+        const razem = sa.reduce((s, x) => s + x.n, 0);
+        o('lista').innerHTML = sa.map(({ r, n, t }) => {
+          const tekst = t.stan === 'w-terminie' ? `firma ma czas do ${pl(t.udzielenie)}`
+            : t.stan === 'po-terminie' ? `termin firmy minął, wykorzystaj do ${pl(t.ostroznie)}`
+            : t.stan === 'niepewny' ? `może być już przedawniony, ostatnia data to ${pl(t.najpozniej)}`
+            : 'przedawniony, firma może odmówić';
+          return `<div class="ws-wiersz wz-tekst"><span class="ws-et">${dni(n)} z ${r} r.</span><b>${tekst}</b></div>`;
+        }).join('');
+        if (!razem) { o('werdykt').textContent = 'Nie masz zaległego urlopu'; o('opis').textContent = 'Przesuń suwak przy roku, z którego zostały dni.'; return; }
+        const koniec = `${rok}-09-30`, s = ostatniStart(razem, koniec);
+        o('werdykt').textContent = `${dni(razem)} do wykorzystania`;
+        o('opis').textContent = `${s >= dzis
+          ? `Żeby wykorzystać wszystko do ${pl(koniec)}, zacznij najpóźniej ${pl(s)} Liczymy pracę od poniedziałku do piątku.`
+          : `Do ${pl(koniec)} nie da się już wykorzystać wszystkiego. Ustal z firmą najbliższy możliwy termin.`} Najpierw schodzą dni z najstarszego roku. Urlop wychowawczy wydłuża te terminy.`;
+      };
+      el.addEventListener('input', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

@@ -80,7 +80,7 @@ Tak. Jeśli dzielisz urlop, przynajmniej jedna część powinna trwać **14 kole
 
 ## Jak napisać wniosek o zaległy urlop?
 
-Wybierz „zaległy urlop” i podaj rok, z którego pochodzą dni. Pracodawca powinien udzielić ich **do 30 września** następnego roku. Po tej dacie dni nie przepadają, a roszczenie o nie przedawnia się po 3 latach. Gdy odchodzisz z pracy, za niewykorzystane dni dostaniesz [ekwiwalent za urlop](/praca/ekwiwalent-za-urlop/).
+Wybierz „zaległy urlop” i podaj rok, z którego pochodzą dni. Pracodawca powinien udzielić ich **do 30 września** następnego roku. Po tej dacie dni nie przepadają, a roszczenie o nie przedawnia się po 3 latach. Co zrobić, gdy firma odmawia, opisuje poradnik o [zaległym urlopie](/poradniki/zalegly-urlop/). Gdy odchodzisz z pracy, za niewykorzystane dni dostaniesz [ekwiwalent za urlop](/praca/ekwiwalent-za-urlop/).
 
 ## Jak napisać wniosek o urlop po macierzyńskim lub rodzicielskim?
 

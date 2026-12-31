@@ -3,10 +3,10 @@ slug: urlop-czy-ekwiwalent
 title: Urlop czy ekwiwalent przy odejściu z pracy? Co ci przysługuje i co się bardziej opłaca
 meta_title: "Urlop w okresie wypowiedzenia czy ekwiwalent | Policzalnia"
 meta_description: "Urlop w okresie wypowiedzenia czy ekwiwalent? Kiedy pracodawca może cię wysłać na urlop, ile dni zostaje w roku odejścia i ile ekwiwalentu na rękę."
-lead: "Za każdy niewykorzystany dzień urlopu należy się ekwiwalent, wypłacany w dniu, w którym kończy się umowa. Pracodawca może jednak wysłać cię na urlop w okresie wypowiedzenia, nawet bez twojej zgody. Przy pensji 8000 zł brutto 1 dzień to w 2026 r. 382,40 zł brutto. Wyjaśniamy zasady i liczymy, co się bardziej opłaca."
+lead: "Za każdy niewykorzystany dzień urlopu należy się ekwiwalent. Firma płaci go w dniu wypłaty, a gdy ten minął przed końcem umowy – w ciągu 10 dni. Pracodawca może jednak wysłać cię na urlop w okresie wypowiedzenia, nawet bez twojej zgody. Przy pensji 8000 zł brutto 1 dzień to w 2026 r. 382,40 zł brutto. Wyjaśniamy zasady i liczymy, co się bardziej opłaca."
 sekcja: praca
 w_skrocie:
-  - "Ekwiwalent należy się za każdy niewykorzystany dzień urlopu – proporcjonalny za rok odejścia i zaległy – <b>w dniu, w którym kończy się umowa</b>."
+  - "Ekwiwalent należy się za każdy niewykorzystany dzień urlopu – proporcjonalny za rok odejścia i zaległy. Firma płaci go <b>w zwykłym dniu wypłaty albo w ciągu 10 dni</b> od końca umowy."
   - "Pracodawca może wysłać cię na urlop w okresie wypowiedzenia i nie potrzebuje twojej zgody. Ty nie możesz go do tego zmusić."
   - "Przy pensji 8000 zł brutto 1 dzień urlopu to w 2026 r. <b>382,40 zł brutto</b>, czyli ok. 260 zł na rękę."
   - "Ekwiwalent nie zabiera urlopu u nowego pracodawcy – tam dostajesz urlop proporcjonalny do końca roku."
@@ -20,7 +20,7 @@ faq:
   - pytanie: Czy pracownik może zażądać urlopu w okresie wypowiedzenia?
     odpowiedz: Możesz złożyć wniosek, ale pracodawca nie musi go uwzględnić – poza urlopem na żądanie (do 4 dni w roku). Jeśli nie udzieli ci urlopu do końca umowy, musi wypłacić ekwiwalent za niewykorzystane dni.
   - pytanie: Kiedy pracodawca wypłaca ekwiwalent za urlop?
-    odpowiedz: Ekwiwalent jest wymagalny w dniu, w którym kończy się umowa o pracę. W praktyce pracodawca wypłaca go razem z ostatnią pensją. Spóźniona wypłata oznacza odsetki ustawowe za opóźnienie, a roszczenie przedawnia się po 3 latach.
+    odpowiedz: W zwykłym dniu wypłaty pensji. Jeśli ten dzień wypada przed końcem umowy, firma ma na wypłatę 10 dni od jej zakończenia (art. 171 § 4 i 5 Kodeksu pracy, od 27 stycznia 2026 r.). Spóźniona wypłata oznacza odsetki ustawowe za opóźnienie, a roszczenie przedawnia się po 3 latach.
   - pytanie: Czy ekwiwalent za urlop jest brutto czy netto?
     odpowiedz: Brutto. Od ekwiwalentu potrąca się składki ZUS pracownika (13,71%), składkę zdrowotną i zaliczkę na PIT – tak jak od pensji. Przy stawce PIT 12% na rękę zostaje ok. 68% kwoty brutto.
   - pytanie: Czy niewykorzystany urlop przepada?
@@ -34,15 +34,15 @@ faq:
   - pytanie: Czy ekwiwalent za urlop wpisuje się do świadectwa pracy?
     odpowiedz: W świadectwie pracy pracodawca wpisuje łączną liczbę dni urlopu z roku odejścia - wykorzystanych i wypłaconych jako ekwiwalent - ale nie kwotę. Na tej podstawie nowy pracodawca ustala, ile urlopu przysługuje ci u niego do końca roku.
 zrodla:
-  - nazwa: Kodeks pracy – art. 37, 63¹, 152, 154, 155¹–155³, 161, 167¹–167², 168, 171, 291 (Dz.U. 2025 poz. 277 z późn. zm.)
-    url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141
+  - nazwa: Kodeks pracy – art. 37, 63¹, 152, 154, 155¹–155³, 161, 167¹–167², 168, 171, 291 (tekst jednolity Dz.U. 2026 poz. 1245)
+    url: https://eli.gov.pl/eli/DU/2026/1245/ogl
   - nazwa: Rozporządzenie MPiPS z 8 stycznia 1997 r. w sprawie zasad udzielania urlopu wypoczynkowego i ustalania wynagrodzenia za czas urlopu oraz ekwiwalentu (§ 14–19)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970020014
   - nazwa: Ustawa z 26 września 2025 r. o zmianie Kodeksu pracy – staż pracy, art. 302¹ (Dz.U. 2025 poz. 1423)
     url: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001423
 autor: redakcja
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-31
 draft: false
 ---
 
@@ -164,7 +164,7 @@ Od 2026 r. lata na zleceniu i w działalności liczą się jednak do **stażu pr
 
 ## Kiedy pracodawca musi wypłacić ekwiwalent?
 
-Ekwiwalent jest **wymagalny w dniu, w którym kończy się umowa**. W praktyce pracodawca wypłaca go razem z ostatnim wynagrodzeniem. W [świadectwie pracy](/poradniki/swiadectwo-pracy/) jest liczba dni urlopu wykorzystanych i wypłaconych jako ekwiwalent – nowy pracodawca liczy na tej podstawie twój urlop w roku zmiany pracy.
+Firma wypłaca ekwiwalent **w zwykłym dniu wypłaty pensji**. Jeśli ten dzień wypada przed końcem umowy, ma na to **10 dni od jej zakończenia** (art. 171 § 4 i 5 Kodeksu pracy). Tak jest od 27 stycznia 2026 r. W [świadectwie pracy](/poradniki/swiadectwo-pracy/) jest liczba dni urlopu wykorzystanych i wypłaconych jako ekwiwalent – nowy pracodawca liczy na tej podstawie twój urlop w roku zmiany pracy.
 
 Jeśli pracodawca nie wypłaci ekwiwalentu:
 
@@ -180,7 +180,7 @@ Za każdy dzień opóźnienia należą się odsetki ustawowe za opóźnienie –
 
 Nie z końcem roku. Urlop należy wykorzystać w roku, w którym pracownik nabył do niego prawo (art. 161), a jeśli to się nie uda – **najpóźniej do 30 września następnego roku** (art. 168). Po tym terminie urlop nie znika – pracodawca nadal musi go udzielić, a za niedopełnienie tego obowiązku grozi mu grzywna. Osobne zasady mają 4 dni [urlopu na żądanie](/poradniki/urlop-na-zadanie/).
 
-Roszczenie o udzielenie urlopu **przedawnia się po 3 latach**. Dla bezpieczeństwa lepiej wykorzystywać zaległy urlop na bieżąco – zwłaszcza że przy odejściu z pracy ekwiwalent obejmuje tylko nieprzedawnione dni. Jak rozplanować urlop przy świętach w 2027 r., pokazujemy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
+Roszczenie o udzielenie urlopu **przedawnia się po 3 latach**, a ekwiwalent obejmuje tylko nieprzedawnione dni. Dokładne daty dla każdego roku są w poradniku o [zaległym urlopie](/poradniki/zalegly-urlop/). Jak rozplanować urlop przy świętach w 2027 r., pokazujemy w poradniku [dni wolne 2027](/poradniki/dni-wolne-2027/).
 
 Kilka szczegółów, o które często pytacie:
 

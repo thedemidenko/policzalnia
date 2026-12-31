@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/301/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-31
 draft: false
 ---
 
@@ -129,7 +129,7 @@ nazwa: dni-wolne
 rok: 2027
 ```
 
-Ile dni urlopu przysługuje w 2027 r. (20 czy 26) i ile zostało z poprzedniego roku, policzysz w [kalkulatorze urlopu](/praca/kalkulator-urlopu/). Zaległego urlopu z 2026 r. pracodawca musi udzielić do 30 września 2027 r. – więcej w poradniku [urlop czy ekwiwalent](/poradniki/urlop-czy-ekwiwalent/).
+Ile dni urlopu przysługuje w 2027 r. (20 czy 26) i ile zostało z poprzedniego roku, policzysz w [kalkulatorze urlopu](/praca/kalkulator-urlopu/). Zaległego urlopu z 2026 r. pracodawca musi udzielić do 30 września 2027 r. – więcej w poradniku o [zaległym urlopie](/poradniki/zalegly-urlop/).
 
 ![Para z psem na wycieczce w górach w długi weekend](../../assets/poradniki/dni-wolne-2027/gory.jpg)
 

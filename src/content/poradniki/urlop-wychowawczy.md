@@ -37,7 +37,7 @@ zrodla:
     url: https://eli.gov.pl/eli/MP/2026/1098/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-31
 draft: false
 ---
 
@@ -111,6 +111,6 @@ Uwaga na składki: jeśli praca w czasie urlopu daje **inny tytuł do ubezpiecze
 
 Urlop wychowawczy wpływa też na świadczenia z programu „Aktywny rodzic”. Składki opłacane przez budżet nie liczą się jako aktywność zawodowa, więc rodzina z rodzicem na wychowawczym zwykle traci 1500 zł i dostaje 500 zł – szczegóły w poradniku o [babciowym](/poradniki/aktywny-rodzic/).
 - **Staż pracy**: okres urlopu wychowawczego **wlicza się** do stażu, od którego zależą uprawnienia pracownicze (art. 186⁵).
-- **Urlop wypoczynkowy**: urlop wychowawczy trwający co najmniej miesiąc zmniejsza urlop wypoczynkowy w roku powrotu – wyjaśniamy to w poradniku [urlop czy ekwiwalent](/poradniki/urlop-czy-ekwiwalent/), a liczbę dni policzysz w [kalkulatorze urlopu](/praca/kalkulator-urlopu/).
+- **Urlop wypoczynkowy**: urlop wychowawczy trwający co najmniej miesiąc zmniejsza urlop wypoczynkowy w roku powrotu – wyjaśniamy to w poradniku [urlop czy ekwiwalent](/poradniki/urlop-czy-ekwiwalent/), a liczbę dni policzysz w [kalkulatorze urlopu](/praca/kalkulator-urlopu/). [Zaległy urlop](/poradniki/zalegly-urlop/) nie przedawnia się w czasie wychowawczego.
 
 Wcześniej przysługuje [urlop rodzicielski](/poradniki/urlop-rodzicielski/) – płatny zasiłkiem macierzyńskim. Pismo składa się najpóźniej 21 dni przed startem; przygotujesz je z [wzoru wniosku o urlop rodzicielski](/wzory/wniosek-o-urlop-rodzicielski/). O uprawnieniach taty piszemy w poradniku [urlop ojcowski i rodzicielski](/poradniki/urlop-ojcowski/), a cały plan urlopów po porodzie rozpiszesz w [kalkulatorze urlopu macierzyńskiego](/praca/urlop-macierzynski/).
