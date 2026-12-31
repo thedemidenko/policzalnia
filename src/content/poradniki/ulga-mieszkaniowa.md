@@ -7,7 +7,7 @@ lead: "Podatku od sprzedaży mieszkania nie zapłacisz, jeśli całą cenę sprz
 sekcja: firma
 w_skrocie:
   - "Podatku nie ma, gdy na własne cele mieszkaniowe wydasz <b>całą cenę sprzedaży, a nie sam zysk</b>. Kto wyda część, dostanie zwolnienie w tej samej części."
-  - "Masz czas do <b>31 grudnia trzeciego roku</b> po roku sprzedaży. Dla sprzedaży z 2023 r. termin mija 31 grudnia 2026 r., z 2024 r. - 31 grudnia 2027 r."
+  - "Masz czas do <b>31 grudnia trzeciego roku</b> po roku sprzedaży. Dla sprzedaży z 2024 r. termin mija 31 grudnia 2027 r., a z 2023 r. - 31 grudnia 2026 r."
   - "Liczą się: zakup mieszkania, domu lub działki budowlanej, budowa, remont, <b>zabudowa kuchenna i duże AGD</b> oraz spłata kredytu zaciągniętego <b>przed sprzedażą</b>."
   - "Nie liczą się: meble wolnostojące, telewizor, domek letniskowy i mieszkanie, w którym nie zamierzasz mieszkać."
   - "Limitu <b>„raz na 3 lata” nie będzie</b>. Ministerstwo wycofało ten pomysł, zanim ustawa trafiła do Sejmu. W 2027 r. ulga działa po staremu."
@@ -45,7 +45,7 @@ zrodla:
     url: https://bezprawnik.pl/sprzedaz-mieszkania-przed-uplywem-5-lat/
 autor: redakcja
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-31
 draft: false
 ---
 
@@ -68,15 +68,15 @@ Zwolniona jest taka część zysku, jaką część ceny wydasz na cele mieszkani
 
 **zwolniony zysk = zysk × wydatki mieszkaniowe ÷ cena po kosztach sprzedaży**
 
-Najczęstszy błąd to wydanie samego zysku. Przykład: mieszkanie kupione z kosztami za 380 000 zł, sprzedane za 500 000 zł. Zysk wynosi 120 000 zł, a podatek bez ulgi 22 800 zł.
+Najczęstszy błąd to wydanie samego zysku. Przykład: mieszkanie kupione z kosztami za 380 000 zł, sprzedane za 500 000 zł. Zysk wynosi 120 000 zł, a podatek bez ulgi 22 800 zł.
 
 | Wydasz na mieszkanie | Zwolniona część zysku | Podatek |
 | --- | --- | --- |
-| 0 zł | 0% | 22 800 zł |
-| 120 000 zł (sam zysk) | 24% | 17 328 zł |
-| 250 000 zł | 50% | 11 400 zł |
-| 400 000 zł | 80% | 4560 zł |
-| 500 000 zł | 100% | 0 zł |
+| 0 zł | 0% | 22 800 zł |
+| 120 000 zł (sam zysk) | 24% | 17 328 zł |
+| 250 000 zł | 50% | 11 400 zł |
+| 400 000 zł | 80% | 4560 zł |
+| 500 000 zł | 100% | 0 zł |
 
 Ile daje ulga, zależy od tego, jak duży jest zysk w cenie. Najwięcej zyskują osoby, które sprzedają mieszkanie z [darowizny](/poradniki/darowizna-mieszkania/), bo tam zyskiem jest prawie cała cena:
 
@@ -126,8 +126,8 @@ Do końca trzeciego roku kalendarzowego po roku sprzedaży. Miesiąc sprzedaży 
 
 | Rok sprzedaży | PIT-39 do | Ostatni dzień na wydatki |
 | --- | --- | --- |
-| 2023 | 30 kwietnia 2024 r. | **31 grudnia 2026 r.** |
-| 2024 | 30 kwietnia 2025 r. | 31 grudnia 2027 r. |
+| 2023 | 30 kwietnia 2024 r. | 31 grudnia 2026 r. |
+| 2024 | 30 kwietnia 2025 r. | **31 grudnia 2027 r.** |
 | 2025 | 30 kwietnia 2026 r. | 31 grudnia 2028 r. |
 | 2026 | 30 kwietnia 2027 r. | 31 grudnia 2029 r. |
 | 2027 | 2 maja 2028 r. | 31 grudnia 2030 r. |
@@ -177,7 +177,7 @@ Ustawa wymaga **własnych** celów mieszkaniowych, ale nie podaje, od kiedy ani 
 | Kupujesz dla dorosłego dziecka i sam tam nie zamieszkasz | duże ryzyko odmowy |
 | Kupujesz całoroczny dom mobilny | możliwa po korzystnych wyrokach z 2026 r., ale licz się ze sporem |
 
-W razie wątpliwości złóż wniosek o **interpretację indywidualną** (ORD-IN, 40 zł za jeden stan faktyczny). Cudza interpretacja pokazuje, jak myśli urząd, ale Ciebie nie chroni.
+W razie wątpliwości złóż wniosek o **interpretację indywidualną** (ORD-IN, 40 zł za jeden stan faktyczny). Cudza interpretacja pokazuje, jak myśli urząd, ale Ciebie nie chroni.
 
 **Spłata byłego małżonka** za jego udział w mieszkaniu również może być wydatkiem na cele mieszkaniowe. NSA orzekał tak m.in. w sprawie II FSK 1613/20, a skarbówka zmieniła zdanie na korzyść podatników. Same rozliczenia opisuje poradnik o [podziale majątku po rozwodzie](/poradniki/podzial-majatku-po-rozwodzie/).
 
@@ -209,7 +209,7 @@ Małżonkowie, którzy sprzedali wspólne mieszkanie, składają **dwa osobne ze
 
 Składasz [korektę PIT-39](/poradniki/korekta-pit/), płacisz podatek od niewydanej części i **odsetki za zwłokę**. Biegną od dnia po terminie zapłaty z roku po sprzedaży, a nie od końca 3-letniego okresu (art. 30e ust. 7).
 
-**Przykład.** Sprzedaż w 2023 r., podatek 22 800 zł zwolniony na podstawie planowanego zakupu, do którego nie doszło. Przy zapłacie 31 stycznia 2027 r. odsetki wyniosą **7847 zł**, razem 30 647 zł. Swoją kwotę sprawdzisz w [kalkulatorze odsetek podatkowych](/firma/odsetki-podatkowe/).
+**Przykład.** Sprzedaż w 2023 r., podatek 22 800 zł zwolniony na podstawie planowanego zakupu, do którego nie doszło. Przy zapłacie 31 stycznia 2027 r. odsetki wyniosą **7847 zł**, razem 30 647 zł. Swoją kwotę sprawdzisz w [kalkulatorze odsetek podatkowych](/firma/odsetki-podatkowe/).
 
 Nie masz pewności, czy coś kupisz? Możesz zapłacić podatek od razu, a po zakupie złożyć korektę i odzyskać nadpłatę. Unikniesz ryzyka odsetek.
 

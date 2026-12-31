@@ -45,7 +45,7 @@ zrodla:
     url: https://www.bankier.pl/wiadomosc/wynajem-mieszkan-tanieje-w-warszawie-mediana-stawek-spadla-o-400-zl-9241349.html
 autor: redakcja
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-31
 draft: false
 ---
 
@@ -107,7 +107,7 @@ zrodlo: art. 19a ust. 7 u.o.p.l.; płaca minimalna od 1 stycznia (2023–2024 od
 2027 | 495
 ```
 
-Limit rośnie razem z płacą minimalną. W 2027 r. płaca minimalna wynosi 4950 zł, więc taksa wzrośnie o 14,40 zł netto. O stawce decyduje dzień wizyty u notariusza.
+Limit rośnie razem z płacą minimalną. W 2027 r. płaca minimalna wynosi 4950 zł, więc taksa jest wyższa o 14,40 zł netto niż w 2026 r. O stawce decyduje dzień wizyty u notariusza.
 
 Kto płaci? Przepisy tego nie mówią. W praktyce zwykle najemca, bo to jego oświadczenie, ale to kwestia umowy. Wypisy i ewentualne poświadczenie podpisu na zgodzie właściciela lokalu zastępczego to dodatkowe kilkadziesiąt złotych.
 

@@ -138,6 +138,9 @@ export const SYTUACJE: { tytul: string; opis: string; ikona: string; sekcja: str
   ] },
 ];
 
+/** rok kalendarzowy z dnia budowania – grudniowy blok sam przechodzi na kolejny rok */
+const ROK_KAL = new Date().getFullYear();
+
 /** „Na czasie” – zestaw na każdy miesiąc (1–12). Strona przebudowuje się przy każdym wdrożeniu, a skrypt na stronie
  *  podmienia zestaw, jeśli od budowy zmienił się miesiąc. */
 export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
@@ -213,10 +216,10 @@ export const SEZON: Record<number, { tytul: string; linki: Link[] }> = {
     { t: 'Premia świąteczna', h: '/poradniki/premia-swiateczna/', typ: 'poradnik' },
     { t: 'Waloryzacja emerytur 2027', h: '/praca/waloryzacja-emerytur/' },
   ] },
-  12: { tytul: 'Grudzień – ostatnia chwila na 2026', linki: [
+  12: { tytul: `Grudzień – ostatnia chwila na ${ROK_KAL}`, linki: [
     { t: 'Podatek przed końcem roku', h: '/poradniki/podatek-przed-koncem-roku/', typ: 'poradnik' },
     { t: 'IKZE – wpłata do 31 grudnia', h: '/oszczedzanie/ikze/' },
-    { t: 'IP Box za 2020 – tylko do 31.12', h: '/poradniki/ip-box-korekta-wstecz/', typ: 'poradnik' },
+    { t: `IP Box za ${ROK_KAL - 6} – tylko do 31.12`, h: '/poradniki/ip-box-korekta-wstecz/', typ: 'poradnik' },
     { t: 'Płaca minimalna 2027', h: '/poradniki/placa-minimalna/', typ: 'poradnik' },
     { t: 'Praca w święta', h: '/poradniki/praca-w-swieta/', typ: 'poradnik' },
     { t: 'Terminy wypłat ZUS i 800 plus', h: '/terminarz/wyplaty-swiadczen/', typ: 'terminarz' },

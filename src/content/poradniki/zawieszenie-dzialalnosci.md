@@ -53,6 +53,7 @@ zrodla:
     url: https://300gospodarka.pl/?p=744343
 autor: redakcja
 date: 2026-12-23
+updated: 2026-12-31
 draft: false
 ---
 
@@ -188,7 +189,7 @@ Przy starszych dotacjach i dotacjach unijnych sprawdź własną umowę, bo limit
 ## Jak zamknąć działalność gospodarczą w 2027 roku?
 
 1. **Wniosek o wykreślenie z CEIDG** złóż w ciągu **7 dni** od zakończenia działalności. Jest bezpłatny.
-2. **VAT – od 2027 r. bez VAT-Z.** Kto wykreśla firmę z CEIDG i nie prowadzi innej działalności z VAT, nie składa już tego druku. Urząd skarbowy wykreśli go na podstawie wniosku z CEIDG (art. 96 ust. 6a i 6b). Przy zakończeniu firmy do 31 grudnia 2026 r. VAT-Z nadal składa się w 7 dni.
+2. **VAT – od 2027 r. bez VAT-Z.** Kto wykreśla firmę z CEIDG i nie prowadzi innej działalności z VAT, nie składa już tego druku. Urząd skarbowy wykreśli go na podstawie wniosku z CEIDG (art. 96 ust. 6a i 6b). Jeśli firma skończyła działać do 31 grudnia 2026 r., obowiązują jeszcze stare zasady: VAT-Z w 7 dni.
 3. **ZUS.** Dane trafiają tam z CEIDG. Sprawdź w eZUS, czy wyrejestrowanie jest widoczne. Jeśli nie, złóż **ZUS ZWUA**. Termin to 7 dni.
 4. **Spis z natury.** Spisz towary i materiały na dzień zamknięcia. Wynik wpływa na dochód w ostatnim zeznaniu.
 5. **VAT od tego, co zostało.** Od towarów i sprzętu, przy których odliczono VAT, trzeba go oddać w ostatnim JPK_V7. Nie dotyczy to firm zwolnionych z VAT ze względu na limit sprzedaży.
@@ -206,7 +207,7 @@ Złóż w CEIDG wniosek o wznowienie z datą powrotu. Do ubezpieczeń **nie trze
 
 Przed powrotem sprawdź dwie rzeczy, które zmieniły się w ostatnich miesiącach:
 
-- **Kody PKD.** Do 31 grudnia 2026 r. można samodzielnie wybrać kody PKD 2025. Potem stare kody mają być przeliczone automatycznie i warto sprawdzić, czy pasują.
+- **Kody PKD.** Kody PKD 2025 można wybrać samodzielnie tylko do 31 grudnia 2026 r. Potem stare kody mają być przeliczane automatycznie, więc sprawdź, czy nowe pasują do firmy.
 - **e-Doręczenia.** Od 1 października 2026 r. adres muszą mieć także firmy wpisane do CEIDG przed 2025 r.
 
 Data ma znaczenie również tutaj. Powrót 1. dnia miesiąca oznacza, że poprzedni miesiąc jest w całości bez zdrowotnej.

@@ -80,7 +80,7 @@
       const x = q as typeof a;
       return `<tr${x.udzial === w.udzial ? ' class="inny"' : ''}><td>${t}</td><td>${proc(x.udzial)}</td><td><b>${zl(x.brutto)}</b></td><td>${zl(x.netto)}</td></tr>`;
     }).join('');
-    $('rw-info').innerHTML = `Od 2027 r. renta wdowia wzrośnie o <b>${zl(b.brutto - a.brutto)}</b> brutto miesięcznie (${zl(b.netto - a.netto)} na rękę). ZUS przeliczy ją z urzędu – nie trzeba składać wniosku. Limit ${zl(LIMIT)} obowiązuje do 28 lutego 2027 r.; od marca wzrośnie razem z najniższą emeryturą.`;
+    $('rw-info').innerHTML = `Od 2027 r. renta wdowia rośnie o <b>${zl(b.brutto - a.brutto)}</b> brutto miesięcznie (${zl(b.netto - a.netto)} na rękę). ZUS przeliczy ją z urzędu – nie trzeba składać wniosku. Limit ${zl(LIMIT)} obowiązuje do 28 lutego 2027 r.; od marca wzrośnie razem z najniższą emeryturą.`;
   };
   podlaczKalkulator(form, przelicz);
 </script>

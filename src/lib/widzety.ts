@@ -5334,7 +5334,7 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
         if (r.podatekNaWniosek === null) uw.push('Dochody spoza Niemiec przekraczają 9261 € rocznie. Blisko granicy i tak warto złożyć wniosek, bo urząd liczy je według niemieckich zasad.');
         else if (r.podatekNaWniosek < r.podatekOgraniczony) uw.push(`Wniosek o pełną kwotę wolną daje ${eur(r.podatekOgraniczony - r.podatekNaWniosek)} rocznie.`);
         if (!v('zus')) uw.push('Bez polskiej emerytury bank nie pobiera polskiej składki, ale mogą być potrącane niemieckie składki zdrowotne.');
-        uw.push('Szacunek na wartościach z 2026 r. Wiążącą kwotę podaje Deutsche Rentenversicherung.');
+        uw.push('Szacunek na wartościach z 2027 r. Wiążącą kwotę podaje Deutsche Rentenversicherung.');
         o('opis').textContent = uw.join(' ');
       };
       el.addEventListener('input', licz);
@@ -5621,7 +5621,8 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
   'ulga-wydatki': async () => {
     const { obliczUlge, odsetkiPoTerminie } = await import('./ulga-mieszkaniowa');
     return (el) => {
-      const lata = [2023, 2024, 2025, 2026, 2027];
+      // lata, dla których termin 3 lat jeszcze trwa
+      const lata = [2023, 2024, 2025, 2026, 2027].filter((r) => r + 3 >= new Date().getFullYear());
       const pole = (n: string, k: string, v: number) => `<label>${n}<input type="number" min="0" step="1000" value="${v}" data-i="${k}"></label>`;
       el.innerHTML = `<h3>Ile jeszcze wydać, żeby nie płacić podatku?</h3>
         <label>Rok sprzedaży<select data-s="rok">${lata.map((r) => `<option value="${r}"${r === 2026 ? ' selected' : ''}>${r}</option>`).join('')}</select></label>

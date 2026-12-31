@@ -1,14 +1,15 @@
-// Emerytura z Niemiec (Deutsche Rentenversicherung) dla osoby mieszkającej w Polsce – szacunek na wartościach 2026 r.
+// Emerytura z Niemiec (Deutsche Rentenversicherung) dla osoby mieszkającej w Polsce – szacunek na wartościach 2027 r.
 // SGB VI: §50 (staż 5 lat), §77 (0,3% za miesiąc wcześniej), §235/236 (wiek), §69 (punkty). Rentenwert 42,52 € od 1.07.2026,
-// Durchschnittsentgelt 2026 (vorläufig) 51 944 €, granica składek 101 400 €. Podatek: §1 ust. 3, §22, §32a, §32b, §50 EStG.
+// Durchschnittsentgelt 2027 (vorläufig) 53 452 €, granica składek 106 200 € (BR-Drs. 576/26, zgoda 20.11.2026).
+// Taryfa podatkowa 2026 obowiązuje też w 2027 r., dopóki nie wejdzie EStReformG 2027. Podatek: §1 ust. 3, §22, §32a, §32b, §50 EStG.
 // Składka zdrowotna: art. 75 ust. 1a i art. 79 ustawy o świadczeniach opieki zdrowotnej (9%, tylko przy polskiej emeryturze).
 import { GRUNDFREIBETRAG_2026, LIMIT_PL_SAMOTNIE, SONDERAUSGABEN_PAUSCH, estTarif2026, estZProgresja } from './podatek-niemcy';
 
 export const RENTENWERT = 42.52;
-export const SREDNIA_2026 = 51944;
-export const GRANICA_SKLADEK_2026 = 101400;
-/** część opodatkowana przy emeryturze rozpoczętej w 2026 r. (§22 EStG) */
-export const CZESC_OPODATKOWANA = 0.84;
+export const SREDNIA = 53452;
+export const GRANICA_SKLADEK = 106200;
+/** część opodatkowana przy emeryturze rozpoczętej w 2027 r. (§22 EStG) */
+export const CZESC_OPODATKOWANA = 0.845;
 const RYCZALT_KOSZTOW = 102;
 const gr = (n: number) => Math.round(n * 100) / 100;
 
@@ -21,7 +22,7 @@ export function wiekEmerytalny(rok: number): number {
 }
 export const wiekTekst = (m: number) => `${Math.floor(m / 12)} lat${m % 12 ? ` i ${m % 12} mies.` : ''}`;
 
-export const punktyZaRok = (bruttoMies: number) => Math.min(Math.max(0, bruttoMies) * 12, GRANICA_SKLADEK_2026) / SREDNIA_2026;
+export const punktyZaRok = (bruttoMies: number) => Math.min(Math.max(0, bruttoMies) * 12, GRANICA_SKLADEK) / SREDNIA;
 
 export interface Wejscie {
   rokUrodzenia: number;
