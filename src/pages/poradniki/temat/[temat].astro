@@ -6,7 +6,7 @@ import Okruszki from '../../../components/Okruszki.astro';
 import KartaPoradnika from '../../../components/KartaPoradnika.astro';
 import TematyNav from '../../../components/TematyNav.astro';
 import { abs, breadcrumbs, graf } from '../../../lib/schema';
-import { DZIALY, czasCzytania } from '../../../lib/poradniki';
+import { czasCzytania, odmianaWzorow } from '../../../lib/poradniki';
 import { TEMATY, urlTematu, type Temat } from '../../../data/tematy';
 import { NAZWY_KATALOG } from '../../../data/glowna';
 import { ikona, KARTY } from '../../../data/karty';
@@ -44,7 +44,7 @@ const schema = graf(breadcrumbs(sciezka), {
         <ul class="hub-liczby">
           <li><b>{lista.length}</b> {lista.length < 5 ? 'poradniki' : 'poradników'}</li>
           {kalk.length > 0 && <li><b>{kalk.length}</b> {kalk.length < 5 ? 'kalkulatory' : 'kalkulatorów'}</li>}
-          {wzory.length > 0 && <li><b>{wzory.length}</b> {wzory.length === 1 ? 'wzór pisma' : 'wzory pism'}</li>}
+          {wzory.length > 0 && <li><b>{wzory.length}</b> {odmianaWzorow(wzory.length)}</li>}
         </ul>
       </div>
     </header>

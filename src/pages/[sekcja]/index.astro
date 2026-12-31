@@ -5,12 +5,15 @@ import Base from '../../layouts/Base.astro';
 import Okruszki from '../../components/Okruszki.astro';
 import KartaPoradnika from '../../components/KartaPoradnika.astro';
 import TematyNav from '../../components/TematyNav.astro';
+import Kwoty from '../../components/Kwoty.astro';
 import { tematPoradnika } from '../../data/tematy';
-import { DZIALY, czasCzytania } from '../../lib/poradniki';
-import { GRUPY, NAZWY_KATALOG, TOP_DZIALU } from '../../data/glowna';
+import { DZIALY, czasCzytania, odmianaWzorow } from '../../lib/poradniki';
+import { GRUPY, NAZWY_KATALOG, TOP_DZIALU, WZORY_DZIALU } from '../../data/glowna';
+import { KWOTY } from '../../data/kwoty';
+import { ROK } from '../../lib/terminy';
 import { ikona, KARTY } from '../../data/karty';
 import '../../styles/dzial.css';
-import { breadcrumbs, graf } from '../../lib/schema';
+import { abs, breadcrumbs, graf } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const dzialy = await getCollection('dzialy');
@@ -37,13 +40,22 @@ const grupy = jestDzial ? [
   { nazwa: 'Pozostałe', lista: kalkulatory.filter((e) => !(GRUPY[d.slug] ?? []).some((g) => g.slugi.includes(e.data.slug))) },
 ].filter((g) => g.lista.length) : [];
 const top = jestDzial ? (TOP_DZIALU[d.slug] ?? []).slice(0, 4).map((s) => wgSlug.get(s)).filter((e): e is NonNullable<typeof e> => !!e) : [];
-const poradniki = jestDzial ? (await getCollection('poradniki', (p) => !p.data.draft && p.data.sekcja === d.slug)).sort((a, b) => +(b.data.updated ?? b.data.date) - +(a.data.updated ?? a.data.date)) : [];
+const poradniki = jestDzial ? (await getCollection('poradniki', (p) => !p.data.draft && p.data.sekcja === d.slug)).sort((a, b) => +b.data.date - +a.data.date) : []; // najnowsze = ostatnio opublikowane, nie odświeżone
 const wzory = jestDzial ? await getCollection('wzory', (w) => !w.data.draft && w.data.sekcja === d.slug) : [];
+const wybrane = WZORY_DZIALU[d.slug];
+const wzoryTu = wybrane ? wybrane.map((s) => wzory.find((w) => w.data.slug === s)!).filter(Boolean) : wzory.slice(0, 6);
+const kwoty = jestDzial ? KWOTY.filter((k) => k.sekcja === d.slug) : [];
 const inneDzialy = jestDzial ? (await getCollection('dzialy')).filter((x) => x.data.slug !== d.slug).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc) : [];
+const adres = (e: (typeof kalkulatory)[number]) => `/${e.data.sekcja}/${e.data.slug}/`;
 const nazwa = (e: (typeof kalkulatory)[number]) => NAZWY_KATALOG[e.data.slug] ?? e.data.nazwa_krotka ?? e.data.title;
 const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)} ${e.data.lead}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+// kolejność jak na stronie: grupy po kolei
+const kolejno = grupy.flatMap((g) => g.lista);
+const schema = jestDzial
+  ? graf(breadcrumbs(sciezka), { '@type': 'CollectionPage', name: d.title, description: d.meta_description, url: abs(`/${d.slug}/`), inLanguage: 'pl-PL', mainEntity: { '@type': 'ItemList', numberOfItems: kolejno.length, itemListElement: kolejno.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(adres(e)), name: e.data.title })) } })
+  : graf(breadcrumbs(sciezka));
 ---
-<Base title={d.meta_title} description={d.meta_description} schema={graf(breadcrumbs(sciezka))} obraz={jestDzial ? `/media/og/dzial-${d.slug}.png` : undefined}>
+<Base title={d.meta_title} description={d.meta_description} schema={schema} obraz={jestDzial ? `/media/og/dzial-${d.slug}.png` : undefined}>
   <Okruszki sciezka={sciezka} />
   {jestDzial ? (
     <div class="hub" data-sekcja={d.slug}>
@@ -54,7 +66,7 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
           <ul class="hub-liczby">
             <li><b>{kalkulatory.length}</b> kalkulatorów</li>
             {poradniki.length > 0 && <li><b>{poradniki.length}</b> poradników</li>}
-            {wzory.length > 0 && <li><b>{wzory.length}</b> {wzory.length === 1 ? 'wzór pisma' : wzory.length % 10 >= 2 && wzory.length % 10 <= 4 && ![12, 13, 14].includes(wzory.length % 100) ? 'wzory pism' : 'wzorów pism'}</li>}
+            {wzory.length > 0 && <li><b>{wzory.length}</b> {odmianaWzorow(wzory.length)}</li>}
           </ul>
         </div>
         <label class="hub-filtr">
@@ -75,6 +87,7 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
 
       <nav class="hub-spis" aria-label="Grupy kalkulatorów">
         {grupy.map((g, i) => <a href={`#g-${i}`}>{g.nazwa} <small>{g.lista.length}</small></a>)}
+        {kwoty.length > 0 && <a href="#kwoty">Kwoty {ROK}</a>}
       </nav>
 
       {grupy.map((g, i) => (
@@ -89,6 +102,13 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
       ))}
       <p class="hub-brak" id="hub-brak" hidden>W tym dziale nie ma takiego kalkulatora. Spróbuj <button type="button" data-otworz-szukajke>wyszukiwarki całego serwisu</button>.</p>
 
+      {kwoty.length > 0 && (
+        <section class="hub-sekcja hub-kwoty" id="kwoty" aria-labelledby="h-kwoty" data-dodatkowe>
+          <h2 class="hub-h2" id="h-kwoty">Ile wynosi w {ROK}?</h2>
+          <Kwoty lista={kwoty} />
+        </section>
+      )}
+
       {poradniki.length > 0 && (
         <section class="hub-sekcja" aria-labelledby="h-por" data-dodatkowe>
           <div class="hub-naglowek"><h2 class="hub-h2" id="h-por">Najnowsze poradniki z działu</h2><a href="/poradniki/">Wszystkie poradniki →</a></div>
@@ -99,8 +119,8 @@ const szukaj = (e: (typeof kalkulatory)[number]) => `${e.data.title} ${nazwa(e)}
 
       {wzory.length > 0 && (
         <section class="hub-sekcja" aria-labelledby="h-wz" data-dodatkowe>
-          <div class="hub-naglowek"><h2 class="hub-h2" id="h-wz">Wzory pism</h2><a href="/wzory/">Wszystkie wzory →</a></div>
-          <ul class="hub-wzory">{wzory.map((w) => <li><a href={`/wzory/${w.data.slug}/`}><b>{w.data.nazwa_krotka}</b><small>{w.data.opis}</small></a></li>)}</ul>
+          <div class="hub-naglowek"><h2 class="hub-h2" id="h-wz">Wzory pism</h2><a href="/wzory/">Wszystkie wzory pism →</a></div>
+          <ul class="hub-wzory">{wzoryTu.map((w) => <li><a href={`/wzory/${w.data.slug}/`}><b>{w.data.nazwa_krotka}</b><small>{w.data.opis}</small></a></li>)}</ul>
         </section>
       )}
 

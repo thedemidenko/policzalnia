@@ -14,6 +14,8 @@ const wgSlug = new Map(lista.map((p) => [p.data.slug, p]));
 const najnowsze = [...lista].sort((a, b) => +b.data.date - +a.data.date).slice(0, 5);
 const karta = (p: (typeof lista)[number], duza = false) => ({ href: `/poradniki/${p.data.slug}/`, tytul: p.data.title, lead: p.data.lead, sekcja: p.data.sekcja, dzial: tematPoradnika(p.data.slug)?.nazwa ?? 'Poradnik', minuty: czasCzytania(p.body), data: p.data.updated ?? p.data.date, duza, okladka: p.data.okladka });
 const grupy = TEMATY.map((t) => ({ t, lista: t.poradniki.map((s) => wgSlug.get(s)).filter((p) => !!p) })).filter((g) => g.lista.length);
+/** tyle tytułów widać w temacie od razu – reszta jest w HTML, rozwija ją przycisk */
+const NA_TEMAT = 6;
 const schema = graf(breadcrumbs(sciezka), {
   '@type': 'CollectionPage', name: 'Poradniki', url: abs('/poradniki/'), inLanguage: 'pl-PL',
   hasPart: TEMATY.map((t) => ({ '@type': 'CollectionPage', name: t.nazwa, url: abs(urlTematu(t)) })),
@@ -55,7 +57,8 @@ const schema = graf(breadcrumbs(sciezka), {
             <h2 id={`h-${t.slug}`}><a href={urlTematu(t)}>{t.nazwa}</a></h2>
             <a href={urlTematu(t)}>Cały temat ({l.length}) →</a>
           </div>
-          <ul class="por-temat-lista">{l.map((p) => <li><a href={`/poradniki/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul>
+          <ul class="por-temat-lista" id={`l-${t.slug}`} data-zwin={l.length > NA_TEMAT + 2 ? '' : undefined}>{l.map((p) => <li><a href={`/poradniki/${p.data.slug}/`}>{p.data.title}</a></li>)}</ul>
+          {l.length > NA_TEMAT + 2 && <button type="button" class="por-rozwin" aria-expanded="false" aria-controls={`l-${t.slug}`}>Pokaż pozostałe ({l.length - NA_TEMAT})</button>}
         </section>
       ))}
       </div>
@@ -64,6 +67,11 @@ const schema = graf(breadcrumbs(sciezka), {
 </Base>
 <script>
   import { ilePoradnikow, przygotuj, szukajPoradnikow, tokeny, type Trafienie, type WpisPoradnika } from '../../lib/szukaj-poradnik';
+  document.querySelectorAll<HTMLButtonElement>('.por-rozwin').forEach((b) => b.addEventListener('click', () => {
+    const ul = document.getElementById(b.getAttribute('aria-controls')!)!;
+    ul.removeAttribute('data-zwin'); b.hidden = true;
+    ul.querySelector<HTMLElement>('li:nth-child(7) a')?.focus({ preventScroll: true });
+  }));
   const el = (id: string) => document.getElementById(id)!;
   const pole = document.getElementById('por-pole') as HTMLInputElement | null;
   if (pole) {

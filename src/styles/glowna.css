@@ -123,6 +123,12 @@
 .gl-sytuacje ul a:hover { text-decoration: underline; text-decoration-color: var(--kolor-dzialu); color: var(--tusz); }
 .gl-sytuacje ul small { margin-left: auto; font: 500 .75rem var(--mono); color: var(--olowek); text-transform: uppercase; letter-spacing: .05em; }
 
+.gl-wiecej { display: none; }
+@media (min-width: 701px) {
+  .gl-sytuacje[data-zwin] > li:nth-child(n+9) { display: none; }
+  .gl-wiecej:not([hidden]) { display: block; margin: 18px auto 0; }
+}
+
 /* Katalog wszystkich kalkulatorów */
 .gl-katalog { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .gk-dzial { padding: 20px; border-radius: var(--r); border: 1.5px solid var(--tusz); background: var(--kartka); border-top: 6px solid var(--kolor-dzialu); }
