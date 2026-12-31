@@ -5621,7 +5621,8 @@ if (r.zwrot <= -1) uw.push('Zeznanie trzeba złożyć nawet bez wezwania, gdy do
   'ulga-wydatki': async () => {
     const { obliczUlge, odsetkiPoTerminie } = await import('./ulga-mieszkaniowa');
     return (el) => {
-      const lata = [2023, 2024, 2025, 2026, 2027];
+      // lata, dla których termin 3 lat jeszcze trwa
+      const lata = [2023, 2024, 2025, 2026, 2027].filter((r) => r + 3 >= new Date().getFullYear());
       const pole = (n: string, k: string, v: number) => `<label>${n}<input type="number" min="0" step="1000" value="${v}" data-i="${k}"></label>`;
       el.innerHTML = `<h3>Ile jeszcze wydać, żeby nie płacić podatku?</h3>
         <label>Rok sprzedaży<select data-s="rok">${lata.map((r) => `<option value="${r}"${r === 2026 ? ' selected' : ''}>${r}</option>`).join('')}</select></label>

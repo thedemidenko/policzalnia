@@ -7,7 +7,7 @@ lead: Za każdy rok pracy w Niemczech z przeciętną pensją dostaje się dziś 
 sekcja: praca
 w_skrocie:
   - "Potrzeba <b>5 lat stażu</b>, ale liczą się też lata z Polski. W samych Niemczech wystarczy <b>co najmniej rok</b> składek."
-  - "Rok pracy z przeciętną pensją daje <b>42,52 €</b> miesięcznie. Przy 3000 € brutto to ok. <b>143 €</b> po 5 latach i <b>286 €</b> po 10."
+  - "Rok pracy z przeciętną pensją daje <b>42,52 €</b> miesięcznie. Przy 3000 € brutto to ok. <b>143 €</b> po 5 latach i <b>286 €</b> po 10."
   - "Wniosek składasz <b>w ZUS</b>, nie w Niemczech. Każdy kraj wypłaca emeryturę za swoje lata."
   - "Podatek od emerytury z Deutsche Rentenversicherung płaci się <b>tylko w Niemczech</b>. W polskim PIT się jej nie wykazuje."
   - "Bank pobiera <b>9% składki zdrowotnej</b> tylko wtedy, gdy masz też emeryturę lub rentę z Polski."
@@ -57,7 +57,7 @@ zrodla:
     url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
 autor: redakcja
 date: 2026-12-22
-updated: 2027-01-01
+updated: 2026-12-31
 draft: false
 ---
 
@@ -82,17 +82,17 @@ Liczą się miesiące, za które odprowadzano składki emerytalne: etat, a przy 
 
 ## Ile wynosi emerytura z Niemiec po 5, 10 i 20 latach?
 
-Niemcy przeliczają zarobki na **punkty** (Entgeltpunkte). Rok z przeciętnym wynagrodzeniem to 1 punkt. W 2027 r. jest to 53 452 € brutto rocznie, czyli ok. 4454 € miesięcznie. Kto zarabiał połowę tej kwoty, dostaje pół punktu. Od 1 lipca 2026 r. punkt jest wart **42,52 €** emerytury miesięcznie.
+Niemcy przeliczają zarobki na **punkty** (Entgeltpunkte). Rok z przeciętnym wynagrodzeniem to 1 punkt. W 2027 r. jest to 53 452 € brutto rocznie, czyli ok. 4454 € miesięcznie. Kto zarabiał połowę tej kwoty, dostaje pół punktu. Od 1 lipca 2026 r. punkt jest wart **42,52 €** emerytury miesięcznie.
 
-| Lata pracy | Płaca minimalna (ok. 2531 €) | 3000 € brutto | Przeciętna pensja (4454 €) |
+| Lata pracy | Płaca minimalna (ok. 2531 €) | 3000 € brutto | Przeciętna pensja (4454 €) |
 |---|---|---|---|
-| 1 rok | 24 € | 29 € | 43 € |
-| 5 lat | 121 € | 143 € | 213 € |
-| 10 lat | 242 € | 286 € | 425 € |
-| 15 lat | 362 € | 430 € | 638 € |
-| 20 lat | 483 € | 573 € | 850 € |
+| 1 rok | 24 € | 29 € | 43 € |
+| 5 lat | 121 € | 143 € | 213 € |
+| 10 lat | 242 € | 286 € | 425 € |
+| 15 lat | 362 € | 430 € | 638 € |
+| 20 lat | 483 € | 573 € | 850 € |
 
-To kwoty brutto miesięcznie na wartościach z 2027 r. Dawne zarobki porównuje się ze średnią z tamtego roku, więc 1500 € z 2005 r. jest warte więcej punktów niż 1500 € dzisiaj.
+To kwoty brutto miesięcznie na wartościach z 2027 r. Dawne zarobki porównuje się ze średnią z tamtego roku, więc 1500 € z 2005 r. jest warte więcej punktów niż 1500 € dzisiaj.
 
 ```wykres
 typ: linia
@@ -105,7 +105,7 @@ płaca minimalna | 121, 242, 362, 483, 604, 725
 przeciętna pensja | 213, 425, 638, 850, 1063, 1276
 ```
 
-W praktyce to zwykle dodatek do polskiego świadczenia. Według danych ZUS w 2024 r. niemieckie instytucje wypłacały mieszkańcom Polski średnio 42 078 emerytur i rent miesięcznie, przeciętnie po **344 €**.
+W praktyce to zwykle dodatek do polskiego świadczenia. Według danych ZUS w 2024 r. niemieckie instytucje wypłacały mieszkańcom Polski średnio 42 078 emerytur i rent miesięcznie, przeciętnie po **344 €**.
 
 ![Pracownik budowy w kasku opiera się o barierkę](../../assets/poradniki/emerytura-z-niemiec/budowa.jpg)
 
@@ -119,7 +119,7 @@ nazwa: emerytura-niemcy
 
 Dokładną liczbę punktów pokazuje informacja z Deutsche Rentenversicherung (Renteninformation), wysyłana co roku osobom po 27. urodzinach. Jeśli jej nie masz, poproś o wykaz okresów ubezpieczenia (Versicherungsverlauf). Podaj numer ubezpieczenia z odcinka wypłaty lub legitymacji Sozialversicherungsausweis.
 
-> **Przykład.** Osoba z rocznika 1961 opiekowała się seniorami w Niemczech przez 8 lat za 2500 € brutto i ma 3000 zł brutto emerytury z ZUS. Zebrała 4,49 punktu, więc dostanie **191 €** brutto miesięcznie. Bank pobierze ok. 17 € składki zdrowotnej. Bez wniosku o pełną kwotę wolną zapłaci w Niemczech 287 € podatku rocznie, a z wnioskiem **0 €**.
+> **Przykład.** Osoba z rocznika 1961 opiekowała się seniorami w Niemczech przez 8 lat za 2500 € brutto i ma 3000 zł brutto emerytury z ZUS. Zebrała 4,49 punktu, więc dostanie **191 €** brutto miesięcznie. Bank pobierze ok. 17 € składki zdrowotnej. Bez wniosku o pełną kwotę wolną zapłaci w Niemczech 287 € podatku rocznie, a z wnioskiem **0 €**.
 
 ## Od jakiego wieku przysługuje emerytura z Niemiec?
 
@@ -167,17 +167,17 @@ Niemcy nie potrącają podatku przy wypłacie. Osoby mieszkające za granicą ro
 Kwota podatku zależy od tego, jak rozliczy Cię urząd:
 
 - **Ograniczony obowiązek podatkowy** (domyślnie) – bez kwoty wolnej, podatek od ok. 14% od pierwszego euro.
-- **Nieograniczony obowiązek na wniosek** – z kwotą wolną 12 348 €, jak dla mieszkańca Niemiec. To kwota z 2026 r. Podwyżka na 2027 r. nie jest jeszcze uchwalona.
+- **Nieograniczony obowiązek na wniosek** – z kwotą wolną 12 348 €, jak dla mieszkańca Niemiec. To kwota z 2026 r. Podwyżka na 2027 r. nie jest jeszcze uchwalona.
 
-Wniosek przysługuje, gdy co najmniej 90% dochodów podlega opodatkowaniu w Niemczech **albo** dochody spoza Niemiec nie przekraczają limitu. Dla mieszkańca Polski to 3/4 kwoty wolnej, czyli **9261 €** rocznie. Przy kursie 4,43 zł daje to ok. 3420 zł brutto emerytury z ZUS miesięcznie.
+Wniosek przysługuje, gdy co najmniej 90% dochodów podlega opodatkowaniu w Niemczech **albo** dochody spoza Niemiec nie przekraczają limitu. Dla mieszkańca Polski to 3/4 kwoty wolnej, czyli **9261 €** rocznie. Przy kursie 4,43 zł daje to ok. 3420 zł brutto emerytury z ZUS miesięcznie.
 
-| Emerytura z Niemiec po pracy za 3000 € | Podatek bez wniosku | Podatek z wnioskiem* |
+| Emerytura z Niemiec po pracy za 3000 € | Podatek bez wniosku | Podatek z wnioskiem* |
 |---|---|---|
-| 5 lat pracy (143 € miesięcznie) | 205 € rocznie | 0 € |
-| 10 lat pracy (286 € miesięcznie) | 463 € rocznie | 0 € |
-| 20 lat pracy (573 € miesięcznie) | 1095 € rocznie | 90 € |
+| 5 lat pracy (143 € miesięcznie) | 205 € rocznie | 0 € |
+| 10 lat pracy (286 € miesięcznie) | 463 € rocznie | 0 € |
+| 20 lat pracy (573 € miesięcznie) | 1095 € rocznie | 90 € |
 
-*Przy emeryturze z ZUS 3000 zł brutto miesięcznie, szacunek ostrożny.
+*Przy emeryturze z ZUS 3000 zł brutto miesięcznie, szacunek ostrożny.
 
 Wniosek nie zawsze oznacza zerowy podatek. Polska emerytura nie jest w Niemczech opodatkowana, ale **podnosi stawkę** dla niemieckiej (Progressionsvorbehalt). Podatek pojawia się, gdy razem przekraczają kwotę wolną.
 
@@ -204,7 +204,7 @@ Tak, jeśli zmarła osoba miała 5 lat stażu albo pobierała już emeryturę. S
 - **Duża** – 55% świadczenia, bez limitu czasu. Przysługuje m.in. od 46 lat i 8 miesięcy życia przy śmierci małżonka w 2027 r., przy wychowywaniu dziecka do 18 lat albo przy niezdolności do pracy.
 - **Mała** – 25% przez najwyżej 24 miesiące, gdy tych warunków nie ma.
 
-Przez pierwsze 3 miesiące wypłacane jest 100%. Małżeństwo musi zwykle trwać co najmniej rok. Własny dochód powyżej 1122,53 € miesięcznie zmniejsza rentę o 40% nadwyżki. Dochód liczy się po ustawowych odliczeniach. Wyrównanie obejmuje najwyżej 12 miesięcy wstecz, więc nie warto zwlekać. Polskie świadczenie opisuje poradnik o [rencie rodzinnej](/poradniki/renta-rodzinna/).
+Przez pierwsze 3 miesiące wypłacane jest 100%. Małżeństwo musi zwykle trwać co najmniej rok. Własny dochód powyżej 1122,53 € miesięcznie zmniejsza rentę o 40% nadwyżki. Dochód liczy się po ustawowych odliczeniach. Wyrównanie obejmuje najwyżej 12 miesięcy wstecz, więc nie warto zwlekać. Polskie świadczenie opisuje poradnik o [rencie rodzinnej](/poradniki/renta-rodzinna/).
 
 ![Opiekunka rozmawia z seniorką w domu](../../assets/poradniki/emerytura-z-niemiec/opieka.jpg)
 

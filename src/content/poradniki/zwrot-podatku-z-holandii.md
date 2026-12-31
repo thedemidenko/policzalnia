@@ -57,7 +57,7 @@ zrodla:
     url: https://podatki.gov.pl/podatkowa-wspolpraca-miedzynarodowa/wykaz-umow-o-unikaniu-podwojnego-opodatkowania
 autor: redakcja
 date: 2026-12-22
-updated: 2027-01-01
+updated: 2026-12-31
 draft: false
 ---
 
@@ -89,13 +89,14 @@ Kto dostał wezwanie do zeznania (aangiftebrief), musi je złożyć w terminie z
 
 | Rok podatkowy | Zeznanie dobrowolne – najpóźniej |
 | --- | --- |
+| 2021 | 31.12.2026 |
 | 2022 | **31.12.2027** |
 | 2023 | 31.12.2028 |
 | 2024 | 31.12.2029 |
 | 2025 | 31.12.2030 |
 | 2026 | 31.12.2031 |
 
-> **Uwaga na rok 2022.** Rok 2021 już przepadł, a 2022 przepadnie z końcem 2027 r. Zeznanie przez Mijn Belastingdienst wymaga działającego logowania, a kod do nowego DigiD odbiera się w punkcie DigiD (np. w ambasadzie Holandii) albo podczas rozmowy wideo, więc zacznij kilka miesięcy przed terminem.
+> **Uwaga na rok 2022.** Rok 2021 przepada z końcem 2026 r., a 2022 z końcem 2027 r. Zeznanie przez Mijn Belastingdienst wymaga działającego logowania, a kod do nowego DigiD odbiera się w punkcie DigiD (np. w ambasadzie Holandii) albo podczas rozmowy wideo, więc zacznij kilka miesięcy przed terminem.
 
 Zeznanie złożone przed 1 kwietnia daje szansę na odpowiedź przed 1 lipca – pismo o przyjęciu zeznania albo decyzję tymczasową (voorlopige aanslag) z wypłatą. Ostateczną decyzję (definitieve aanslag) urząd może wydać do 3 lat po końcu roku. Przy zeznaniu po 1 maja mogą dojść odsetki (belastingrente) – przy dopłacie do zapłaty, a przy zwrocie na Twoją korzyść.
 

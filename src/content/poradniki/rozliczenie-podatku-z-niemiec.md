@@ -19,7 +19,7 @@ faq:
   - pytanie: Do kiedy trzeba rozliczyć podatek w Niemczech za 2026 rok?
     odpowiedz: Jeśli zeznanie jest obowiązkowe – do 31 lipca 2027 r., a ponieważ to sobota, do 2 sierpnia 2027 r. Z doradcą podatkowym lub Lohnsteuerhilfeverein do 29 lutego 2028 r. Kto składa zeznanie dobrowolnie, ma czas do 31 grudnia 2030 r.
   - pytanie: Ile lat wstecz można rozliczyć podatek z Niemiec?
-    odpowiedz: Cztery lata. W 2027 r. można złożyć zeznanie za lata 2023–2026, przy czym za 2023 r. tylko do 31 grudnia 2027 r. – zeznanie musi do tego dnia dotrzeć do Finanzamtu. Rok 2022 już przepadł.
+    odpowiedz: Cztery lata. W 2027 r. można złożyć zeznanie za lata 2023–2026, przy czym za 2023 r. tylko do 31 grudnia 2027 r. – zeznanie musi do tego dnia dotrzeć do Finanzamtu. Za 2022 r. termin to 31 grudnia 2026 r., potem zwrot przepada.
   - pytanie: Ile wynosi średni zwrot podatku z Niemiec?
     odpowiedz: Według Destatis za 2022 r. zwrot dostało 13,2 mln osób, średnio 1240 €. Ponad połowa (53%) dostała od 100 do 1000 €, a tylko 3% więcej niż 5000 €. Przy pracy przez część roku albo przy podwójnym gospodarstwie domowym zwrot bywa znacznie wyższy niż średnia.
   - pytanie: Czy żona w Polsce zwiększa zwrot podatku z Niemiec?
@@ -49,7 +49,7 @@ zrodla:
     url: https://podatki.gov.pl/podatkowa-wspolpraca-miedzynarodowa/wykaz-umow-o-unikaniu-podwojnego-opodatkowania
 autor: redakcja
 date: 2026-12-19
-updated: 2027-01-01
+updated: 2026-12-31
 draft: false
 ---
 
@@ -95,7 +95,7 @@ Pozostali składają zeznanie dobrowolnie – i właśnie wtedy zwykle wychodzi 
 
 | Rok podatkowy | Zeznanie obowiązkowe | Z doradcą lub Lohnsteuerhilfeverein | Dobrowolne – najpóźniej |
 | --- | --- | --- | --- |
-| 2022 | termin minął | termin minął | termin minął |
+| 2022 | termin minął | termin minął | 31.12.2026 |
 | 2023 | termin minął | termin minął | **31.12.2027** |
 | 2024 | termin minął | termin minął | 31.12.2028 |
 | 2025 | 31.07.2026 (minął) | 1.03.2027 | 31.12.2029 |

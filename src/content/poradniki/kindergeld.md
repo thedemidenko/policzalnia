@@ -55,7 +55,7 @@ zrodla:
     url: https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/
 autor: redakcja
 date: 2026-12-20
-updated: 2027-01-01
+updated: 2026-12-31
 draft: false
 ---
 

@@ -6,7 +6,7 @@ nazwa_krotka: Renta wdowia
 meta_title: "Kalkulator renty wdowiej 2027 - 25% od stycznia | Policzalnia"
 meta_description: "Policz rentę wdowią: emerytura + 25% renty rodzinnej albo renta rodzinna + 25% emerytury. Limit 5935,47 zł, kwota na rękę i podwyżka od 1 stycznia 2027 r."
 kalkulator: renta-wdowia
-lead: Wpisz swoją emeryturę i rentę rodzinną po małżonku, a kalkulator wybierze korzystniejszy wariant renty wdowiej, uwzględni limit 3 najniższych emerytur i policzy kwotę na rękę. Pokaże też, o ile wzrosło świadczenie od 1 stycznia 2027 r., gdy udział drugiego świadczenia wzrósł z 15% do 25%.
+lead: Wpisz swoją emeryturę i rentę rodzinną po małżonku, a kalkulator wybierze korzystniejszy wariant renty wdowiej, uwzględni limit 3 najniższych emerytur i policzy kwotę na rękę. Pokaże też, o ile wyższe jest świadczenie od 1 stycznia 2027 r., gdy udział drugiego świadczenia rośnie z 15% do 25%.
 faq:
   - pytanie: Ile wynosi renta wdowia od 2027 roku?
     odpowiedz: Od 1 stycznia 2027 r. to 100% jednego świadczenia i 25% drugiego (wcześniej 15%). Przy emeryturze 2500 zł i rencie rodzinnej 3200 zł brutto renta wdowia wyniesie 3825 zł brutto (3200 zł + 25% z 2500 zł), czyli 3321,75 zł na rękę – o 250 zł brutto więcej niż w 2026 r.
@@ -42,7 +42,7 @@ zrodla:
   - nazwa: ZUS – Renta wdowia. Dziś 15%, od przyszłego roku już 25% (12.08.2026)
     url: https://www.zus.pl/-/renta-wdowia.-dzi%C5%9B-15-od-przysz%C5%82ego-roku-ju%C5%BC-25-
 autor: redakcja
-updated: 2026-11-29
+updated: 2026-12-31
 draft: false
 ---
 
@@ -54,7 +54,7 @@ Wpisz:
 - **rentę rodzinną brutto** po zmarłym małżonku – z decyzji ZUS. Jeśli jej nie znasz, wybierz „emeryturę małżonka”, a kalkulator przyjmie 85% jego świadczenia (nie mniej niż najniższa renta rodzinna),
 - **okres** – 2026 r. (15%) albo od 2027 r. (25%).
 
-Kalkulator policzy oba warianty, wybierze korzystniejszy, sprawdzi limit i pokaże kwotę na rękę. W tabeli pod wynikiem zobaczysz, o ile wzrosła renta wdowia od stycznia 2027 r.
+Kalkulator policzy oba warianty, wybierze korzystniejszy, sprawdzi limit i pokaże kwotę na rękę. W tabeli pod wynikiem zobaczysz, o ile wyższa jest renta wdowia od stycznia 2027 r.
 
 ## Ile wyniesie renta wdowia w 2027 roku?
 

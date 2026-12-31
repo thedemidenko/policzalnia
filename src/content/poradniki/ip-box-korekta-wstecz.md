@@ -7,7 +7,7 @@ lead: IP Box nie musi zaczynać się od bieżącego roku. Programista, który tw
 sekcja: firma
 w_skrocie:
   - "<b>Korekta wstecz jest możliwa</b> przez 5 lat od końca roku, w którym minął termin zapłaty podatku. PIT za rok R można poprawić do 31 grudnia roku R + 6."
-  - "<b>Rok 2021</b> to najstarszy rok do poprawienia – korekta i wniosek o stwierdzenie nadpłaty muszą trafić do urzędu najpóźniej 31 grudnia 2027 r. Rok 2020 przedawnił się z końcem 2026 r."
+  - "<b>Rok 2021</b> to najstarszy rok, który da się poprawić w 2027 r. – korekta i wniosek o stwierdzenie nadpłaty muszą trafić do urzędu najpóźniej 31 grudnia 2027 r. Za 2020 r. termin to 31 grudnia 2026 r., potem zwrot przepada."
   - "<b>Zwrot</b> przy podatku liniowym to 14% kwalifikowanego dochodu: przy 200 000 zł rocznie – 28 000 zł za każdy rok."
   - "<b>Bez dokumentów ani rusz:</b> odrębna ewidencja dochodu z każdego programu, opis prac B+R, umowy przenoszące prawa autorskie na piśmie i faktury, z których da się wyliczyć dochód z IP."
   - "<b>Interpretacja indywidualna</b> (40 zł opłaty) przed korektą to najlepsza ochrona – przy kilkudziesięciu tysiącach zwrotu urząd często sprawdza każdy szczegół."
@@ -19,7 +19,7 @@ faq:
   - pytanie: Czy można skorzystać z IP Box wstecz?
     odpowiedz: Tak. Preferencję wykazuje się w zeznaniu rocznym, więc za poprzednie lata stosuje się ją przez korektę PIT-36 albo PIT-36L z załącznikiem PIT/IP i wnioskiem o stwierdzenie nadpłaty (art. 75 i 81 Ordynacji podatkowej). Warunki IP Box – prace B+R, prawa autorskie do programu i ewidencja – muszą być spełnione za dany rok.
   - pytanie: Do kiedy można złożyć korektę z IP Box za 2021 rok?
-    odpowiedz: Do 31 grudnia 2027 r. Termin zapłaty PIT za 2021 r. minął w 2022 r., a zobowiązanie przedawnia się po 5 latach od końca roku, w którym upłynął termin płatności (art. 70 § 1 Ordynacji). Z przedawnieniem wygasa też prawo do stwierdzenia nadpłaty (art. 79 § 2). Za 2022 r. termin mija 31 grudnia 2028 r., a za 2020 r. minął 31 grudnia 2026 r.
+    odpowiedz: Do 31 grudnia 2027 r. Termin zapłaty PIT za 2021 r. minął w 2022 r., a zobowiązanie przedawnia się po 5 latach od końca roku, w którym upłynął termin płatności (art. 70 § 1 Ordynacji). Z przedawnieniem wygasa też prawo do stwierdzenia nadpłaty (art. 79 § 2). Za 2022 r. termin mija 31 grudnia 2028 r., a za 2020 r. – 31 grudnia 2026 r.
   - pytanie: Ile można odzyskać z IP Box za lata wstecz?
     odpowiedz: Różnicę między dotychczasowym podatkiem a 5% od kwalifikowanego dochodu. Przy podatku liniowym to 14% kwalifikowanego dochodu – przy 200 000 zł rocznie 28 000 zł za rok, za pięć lat 140 000 zł. Przy skali w progu 32% różnica wynosi 27% od dochodu w tym progu.
   - pytanie: Czy ewidencję IP Box można zrobić po fakcie?
@@ -39,7 +39,7 @@ zrodla:
     url: https://eli.gov.pl/eli/DU/2025/24/ogl
 autor: redakcja
 date: 2026-12-06
-updated: 2027-01-01
+updated: 2026-12-31
 draft: false
 ---
 
@@ -57,14 +57,14 @@ Korekta zeznania i nadpłata są możliwe, dopóki zobowiązanie podatkowe się 
 
 | PIT za rok | Termin zapłaty podatku | Ostatni dzień na korektę |
 | --- | --- | --- |
-| 2020 | 2021 | 31 grudnia 2026 r. – przedawniony |
+| 2020 | 2021 | 31 grudnia 2026 r. |
 | 2021 | 2022 | **31 grudnia 2027 r.** |
 | 2022 | 2023 | 31 grudnia 2028 r. |
 | 2023 | 2024 | 31 grudnia 2029 r. |
 | 2024 | 2025 | 31 grudnia 2030 r. |
 | 2025 | 2026 | 31 grudnia 2031 r. |
 
-**Rok 2019** – pierwszy, w którym działał IP Box – przedawnił się z końcem 2025 r., a **rok 2020** z końcem 2026 r. Najstarszy rok, który da się jeszcze poprawić, to **2021** – korekta z wnioskiem musi trafić do urzędu najpóźniej 31 grudnia 2027 r. PIT za 2026 r. nie wymaga korekty: IP Box wykażesz od razu w zeznaniu składanym do 30 kwietnia 2027 r. Przez e-Urząd Skarbowy można ją złożyć nawet ostatniego dnia, ale przygotowanie dokumentów zajmuje zwykle kilka tygodni.
+**Rok 2019** – pierwszy, w którym działał IP Box – przedawnił się z końcem 2025 r. Dla **roku 2020** ostatni dzień to 31 grudnia 2026 r. W 2027 r. najstarszy rok, który da się poprawić, to **2021** – korekta z wnioskiem musi trafić do urzędu najpóźniej 31 grudnia 2027 r. Przez e-Urząd Skarbowy można ją złożyć nawet ostatniego dnia, ale przygotowanie dokumentów zajmuje zwykle kilka tygodni. PIT za 2026 r. nie wymaga korekty: IP Box wykażesz od razu w zeznaniu składanym do 30 kwietnia 2027 r.
 
 ```widzet
 nazwa: ip-box-korekta

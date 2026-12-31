@@ -18,8 +18,8 @@ faq:
     odpowiedz: Przy dużych przebiegach tak. Przy 15 000 km rocznie, spalaniu 7 l benzyny albo 8,5 l gazu i cenach z grudnia 2026 r. LPG oszczędza ok. 1459 zł rocznie, więc instalacja za 4000 zł zwraca się po ok. 41 100 km, czyli po niecałych 3 latach.
   - pytanie: Ile przejadę za 200 zł?
     odpowiedz: Przy benzynie po 5,87 zł kupisz 34,07 l, co przy spalaniu 7 l/100 km daje ok. 487 km. W mieście i zimą zasięg będzie mniejszy.
-  - pytanie: Dlaczego paliwo zdrożało od 1 stycznia 2027 r.?
-    odpowiedz: Bo 31 grudnia 2026 r. skończyła się obniżona akcyza. Podatek jest wyższy o ok. 30 gr na litrze benzyny i diesla, licząc z VAT. Niższy VAT na paliwa - 8% zamiast 23% - zostaje do 31 stycznia 2027 r.
+  - pytanie: Czy paliwo drożeje od 1 stycznia 2027 r.?
+    odpowiedz: Rośnie podatek w cenie paliwa, o ok. 30 gr na litrze benzyny i diesla, licząc z VAT. Obniżona akcyza obowiązuje tylko do 31 grudnia 2026 r. Niższy VAT na paliwa - 8% zamiast 23% - zostaje do 31 stycznia 2027 r.
   - pytanie: Ile kosztuje ładowanie auta elektrycznego w domu?
     odpowiedz: Tyle, ile kWh pobierzesz, razy cena prądu z opłatami dystrybucyjnymi – w taryfie G11 w 2027 r. zwykle ok. 1,0–1,3 zł/kWh. Przy zużyciu 17 kWh/100 km i 1,10 zł/kWh przejechanie 100 km kosztuje 18,70 zł. W tańszej strefie nocnej taryfy G12 – o ok. 40% mniej.
 powiazane:
@@ -46,7 +46,7 @@ zrodla:
   - nazwa: URE – taryfy na energię elektryczną w 2027 r.
     url: https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html
 autor: redakcja
-updated: 2026-12-30
+updated: 2026-12-31
 draft: false
 ---
 
@@ -83,9 +83,9 @@ Ceny paliw to średnie z 30 grudnia 2026 r. według e-petrol.pl. Ceny na stacjac
 
 Szybsza jazda kosztuje więcej nie tylko na stacji. Stawki za prędkość i punkty sprawdzisz w poradniku o [mandatach](/poradniki/mandat/).
 
-## Dlaczego paliwo zdrożało od 1 stycznia 2027 r.?
+## Czy paliwo drożeje od 1 stycznia 2027 r.?
 
-**Bo wróciła wyższa akcyza – z VAT to ok. 30 gr na litrze benzyny i diesla.** Obniżona stawka obowiązywała do 31 grudnia 2026 r. Od 1 stycznia akcyza jest wyższa o 29 gr na litrze benzyny i 28 gr na litrze diesla.
+**Rośnie podatek w cenie paliwa – z VAT to ok. 30 gr na litrze benzyny i diesla.** Obniżona akcyza obowiązuje tylko do 31 grudnia 2026 r. Od 1 stycznia stawka jest wyższa o 29 gr na litrze benzyny i 28 gr na litrze diesla.
 
 | Co obniża cenę | Do kiedy |
 | --- | --- |

@@ -52,7 +52,7 @@ zrodla:
   - nazwa: Narodowy Bank Polski – kursy średnie walut (tabela A)
     url: https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/tabela-a/
 autor: redakcja
-updated: 2027-01-01
+updated: 2026-12-22
 draft: false
 ---
 
