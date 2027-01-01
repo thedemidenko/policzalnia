@@ -12,7 +12,7 @@ w_skrocie:
   - "Liczy się słowo w umowie. Wpłata bez nazwy albo „zaliczka na poczet ceny” to <b>zaliczka</b>. Zadatek musi być wyraźnie nazwany."
   - "U dewelopera zamiast zadatku często jest <b>opłata rezerwacyjna</b> – najwyżej <b>1% ceny</b>, zwracana w ustawowych przypadkach, czasem podwójnie."
 kalkulatory: [koszty-zakupu-mieszkania, taksa-notarialna, kredyt-hipoteczny]
-czytaj_tez: [zakup-mieszkania-krok-po-kroku, wklad-wlasny, sprzedaz-samochodu]
+czytaj_tez: [umowa-przedwstepna, zakup-mieszkania-krok-po-kroku, wklad-wlasny]
 okladka: ../../assets/poradniki/zadatek-a-zaliczka/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -137,7 +137,7 @@ nazwa: zadatek
 
 ## Zadatek przy zakupie mieszkania – na co uważać?
 
-Przy mieszkaniu zadatek wpłaca się zwykle przy umowie przedwstępnej. Kolejne kroki opisujemy w poradniku [zakup mieszkania krok po kroku](/poradniki/zakup-mieszkania-krok-po-kroku/). Najczęstsze ryzyka:
+Przy mieszkaniu zadatek wpłaca się zwykle przy [umowie przedwstępnej](/poradniki/umowa-przedwstepna/). Kolejne kroki opisujemy w poradniku [zakup mieszkania krok po kroku](/poradniki/zakup-mieszkania-krok-po-kroku/). Najczęstsze ryzyka:
 
 1. **Odmowa kredytu.** Gdy kupujący nie dostanie kredytu z przyczyn od siebie niezależnych, zadatek co do zasady wraca (§ 3). Sprzedający może jednak twierdzić, że kupujący zawinił – np. złożył wniosek w jednym banku albo zmienił pracę. Najlepiej wpisać do umowy, że przy odmowie kredytu w określonym terminie zadatek wraca.
 2. **Sprzedający sprzedaje komuś innemu.** Kupujący może odstąpić i żądać podwójnego zadatku. Jeśli umowa przedwstępna była notarialna, może zamiast tego żądać przed sądem zawarcia umowy sprzedaży (art. 390 § 2 KC).

@@ -12,7 +12,7 @@ w_skrocie:
   - "Przy mieszkaniu za 600 000 zł i kredycie 80% potrzebujesz ok. <b>136 tys. zł</b> własnych pieniędzy – 60 tys. zł zadatku i 76 tys. zł przy akcie."
   - "Po zakupie masz <b>14 dni na informację IN-1</b> o podatku od nieruchomości."
 kalkulatory: [koszty-zakupu-mieszkania, kredyt-hipoteczny, zdolnosc-kredytowa]
-czytaj_tez: [wklad-wlasny, kupic-czy-wynajmowac-mieszkanie, podatek-od-nieruchomosci]
+czytaj_tez: [umowa-przedwstepna, wklad-wlasny, kupic-czy-wynajmowac-mieszkanie]
 okladka: ../../assets/poradniki/zakup-mieszkania-krok-po-kroku/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -141,7 +141,7 @@ Różnica jest zasadnicza, gdy druga strona się wycofa:
 
 Tylko umowa przedwstępna zawarta w formie wymaganej dla umowy przyrzeczonej – czyli u notariusza – daje prawo **żądać zawarcia umowy** (art. 390 § 2 KC). Przy zwykłej umowie możesz liczyć tylko na odszkodowanie za wydatki poniesione w oczekiwaniu na zakup (np. wycena, wniosek kredytowy), albo na zadatek. Roszczenia z umowy przedwstępnej przedawniają się po **roku** od dnia, w którym umowa przyrzeczona miała być zawarta (art. 390 § 3).
 
-Notarialna umowa przedwstępna kosztuje, ale przy wysokim zadatku, długim terminie (np. czekanie na spłatę kredytu sprzedającego) albo przy mieszkaniu, o które walczy kilku kupujących, zwykle się opłaca.
+Notarialna umowa przedwstępna kosztuje, ale przy wysokim zadatku, długim terminie (np. czekanie na spłatę kredytu sprzedającego) albo przy mieszkaniu, o które walczy kilku kupujących, zwykle się opłaca. Ile dokładnie i jak zapisać klauzulę o kredycie, sprawdzisz w poradniku [umowa przedwstępna](/poradniki/umowa-przedwstepna/).
 
 ## Zadatek czy zaliczka?
 

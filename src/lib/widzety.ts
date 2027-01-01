@@ -1023,6 +1023,45 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // umowa przedwstępna: co daje forma notarialna, ile kosztuje i do kiedy można pozwać – src/lib/umowa-przedwstepna.ts
+  'umowa-przedwstepna': async () => {
+    const [{ kosztNotarialnej, ostatniDzienPozwu }, { dodajMiesiace, poprawna }] = await Promise.all([import('./umowa-przedwstepna'), import('./daty')]);
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      el.innerHTML = `<h3>Co daje notariusz i ile kosztuje?</h3>
+        <label>Cena mieszkania <output data-o="c"></output><input type="range" min="100000" max="2000000" step="10000" value="600000" data-i="c"></label>
+        <label>Gdzie podpisujecie umowę?<select data-s="f">
+          <option value="wpis">u notariusza, z wpisem do księgi</option>
+          <option value="akt" selected>u notariusza, bez wpisu</option>
+          <option value="zwykla">sami, na papierze</option>
+        </select></label>
+        <label>Do kiedy umowa końcowa?<input type="date" value="${dodajMiesiace(dzis, 3)}" data-i="d"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const zl = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' zł';
+      const pl = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' r.';
+      const licz = () => {
+        const cena = +el.querySelector<HTMLInputElement>('[data-i="c"]')!.value;
+        const d = el.querySelector<HTMLInputElement>('[data-i="d"]')!.value;
+        const f = el.querySelector<HTMLSelectElement>('[data-s="f"]')!.value;
+        o('c').textContent = zl(cena);
+        const k = kosztNotarialnej(cena, f === 'wpis');
+        const wiersze: [string, string][] = [
+          ['Możesz żądać w sądzie', f === 'zwykla' ? 'pieniędzy' : 'mieszkania albo pieniędzy'],
+          ['Ochrona, gdy sprzeda komuś innemu', f === 'wpis' ? 'tak, dzięki wpisowi' : 'słaba'],
+          ['Pozew złóż najpóźniej', poprawna(d) ? pl(ostatniDzienPozwu(d)) : 'wpisz datę umowy'],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        o('werdykt').textContent = f === 'zwykla' ? 'Koszt: 0 zł' : `Koszt: najwyżej ${zl(k.razem)}`;
+        o('opis').textContent = f === 'zwykla' ? 'Przy zwykłej umowie najmocniej chroni cię zadatek.'
+          : `Z VAT i dwoma wypisami po 8 stron.${f === 'wpis' ? ' W tym wpis roszczenia: 519 zł.' : ''} To stawka maksymalna, można pytać o niższą.`;
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

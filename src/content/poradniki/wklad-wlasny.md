@@ -70,7 +70,7 @@ Bank liczy wkład od niższej z dwóch kwot: ceny z umowy albo wartości z wycen
 | 20% | standard, szeroki wybór ofert |
 | 30% i więcej | czasem niższa marża, niższa rata |
 
-Zasady zmieniają się między bankami i w czasie, więc potwierdź je przed podpisaniem umowy przedwstępnej.
+Zasady zmieniają się między bankami i w czasie, więc potwierdź je przed podpisaniem [umowy przedwstępnej](/poradniki/umowa-przedwstepna/).
 
 ## Ile gotówki przygotować na start?
 
