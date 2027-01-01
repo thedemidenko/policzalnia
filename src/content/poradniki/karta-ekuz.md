@@ -12,7 +12,7 @@ w_skrocie:
   - "Ważność: etat i firma <b>3 lata</b>, emerytura 20 lat, dziecko do 18. urodzin."
   - "Karta <b>nie pokrywa</b> transportu do Polski, ratownictwa i prywatnych klinik."
 kalkulatory: [delegacja, dieta-zagraniczna, kursy-walut-nbp, kalkulator-dat]
-czytaj_tez: [delegacja-zagraniczna, urlop-bezplatny, utrata-pracy-urzad-pracy]
+czytaj_tez: [odszkodowanie-za-opozniony-lot, delegacja-zagraniczna, utrata-pracy-urzad-pracy]
 okladka: ../../assets/poradniki/karta-ekuz/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -150,6 +150,8 @@ To dane z opisów krajów na stronie NFZ, które nie mają daty aktualizacji. Kw
 Najlepiej mieć oba. Polisa przydaje się tam, gdzie karta nie pomaga: przy transporcie do Polski, ratownictwie i prywatnym leczeniu. Na narty i wyjazdy w góry sprawdź, czy obejmuje **ratownictwo ze śmigłowcem** i sporty zimowe.
 
 W podróży służbowej część kosztów leczenia pokrywa pracodawca. Zasady opisuje [delegacja zagraniczna](/poradniki/delegacja-zagraniczna/).
+
+Karta nie pomoże, gdy spóźni się samolot. Ile wtedy płaci linia, sprawdzisz w poradniku [odszkodowanie za opóźniony lot](/poradniki/odszkodowanie-za-opozniony-lot/).
 
 ## Co zrobić, gdy zachorujesz za granicą?
 

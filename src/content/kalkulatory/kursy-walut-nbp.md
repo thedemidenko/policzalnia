@@ -141,3 +141,5 @@ Podatek od zysku z inwestycji i dywidend policzysz w kalkulatorze [podatku Belki
 | C | kursy kupna i sprzedaży 13 walut | każdy dzień roboczy | rozliczenia NBP z bankami, niektóre umowy |
 
 Przy walucie z tabeli B przyjmuje się ostatnią tabelę ogłoszoną przed dniem zdarzenia – nawet jeśli ma kilka dni. Kursy NBP to kursy urzędowe, nie kantorowe. Przy wymianie waluty w banku lub kantorze kurs jest inny, zwykle mniej korzystny o marżę – spread.
+
+Kurs średni przydaje się też na co dzień, na przykład by sprawdzić, ile złotych to 250, 400 albo 600 euro [odszkodowania za opóźniony lot](/poradniki/odszkodowanie-za-opozniony-lot/).

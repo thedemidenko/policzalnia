@@ -1062,6 +1062,64 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // opóźniony lot: odległość, kwota i ostatni dzień na pozew – src/lib/opozniony-lot.ts
+  'opozniony-lot': async () => {
+    const [{ KURS_EUR, NALEZY, odleglosc, odszkodowanie, ostatniDzien, ostatniDzienWniosku, POLSKIE, wZlotych, ZAGRANICZNE }, { poprawna }] = await Promise.all([import('./opozniony-lot'), import('./daty')]);
+    return (el) => {
+      const dzis = new Date().toLocaleDateString('sv-SE');
+      const opcje = (l: typeof POLSKIE, kod: string) => l.map((x) => `<option value="${x.kod}"${x.kod === kod ? ' selected' : ''}>${x.nazwa}</option>`).join('');
+      el.innerHTML = `<h3>Ile dostaniesz za opóźniony lot?</h3>
+        <label>Lotnisko w Polsce<select data-s="a">${opcje(POLSKIE, 'WAW')}</select></label>
+        <label>Lotnisko za granicą<select data-s="b">${opcje(ZAGRANICZNE, 'ATH')}</select></label>
+        <label>Kierunek<select data-s="k"><option value="z" selected>wylot z Polski</option><option value="do">powrót do Polski</option></select></label>
+        <label>Opóźnienie przy przylocie <output data-o="h"></output><input type="range" min="1" max="12" step="0.5" value="4" data-i="h"></label>
+        <label>Powód opóźnienia<select data-s="p">
+          <option value="nieznany" selected>nie wiem</option>
+          <option value="awaria">awaria samolotu</option>
+          <option value="zaloga">brak lub choroba załogi</option>
+          <option value="strajk-linii">strajk pracowników linii</option>
+          <option value="pogoda">pogoda</option>
+          <option value="kontrola">decyzja kontroli lotów</option>
+          <option value="strajk-lotniska">strajk kontrolerów lub lotniska</option>
+        </select></label>
+        <label>Data lotu<input type="date" value="${dzis}" data-i="d"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const s = (k: string) => el.querySelector<HTMLSelectElement>(`[data-s="${k}"]`)!.value;
+      const i = (k: string) => el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const pl = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) + ' r.';
+      const licz = () => {
+        const a = POLSKIE.find((x) => x.kod === s('a'))!, b = ZAGRANICZNE.find((x) => x.kod === s('b'))!;
+        const km = odleglosc(a, b), h = +i('h'), d = i('d');
+        const eur = odszkodowanie(km, b.ue, h);
+        const nalezy = NALEZY[s('p') as keyof typeof NALEZY];
+        o('h').textContent = `${Math.floor(h)} h${h % 1 ? ' 30 min' : ''}`;
+        const wniosek = poprawna(d) ? ostatniDzienWniosku(d) : null;
+        const wiersze: [string, string][] = [
+          ['Odległość', `${km.toLocaleString('pl-PL')} km`],
+          ...(wniosek ? [['Wniosek do linii najpóźniej', pl(wniosek)] as [string, string]] : []),
+          ['Pozew najpóźniej', poprawna(d) ? pl(ostatniDzien(d)) : 'wpisz datę lotu'],
+        ];
+        o('lista').innerHTML = wiersze.map(([n, x]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${n}</span><b>${x}</b></div>`).join('');
+        const zl = `${eur} euro, czyli ok. ${wZlotych(eur).toLocaleString('pl-PL')} zł`;
+        o('werdykt').textContent = !eur ? 'Odszkodowanie się nie należy'
+          : nalezy === false ? 'Linia może odmówić' : nalezy ? zl : `Do ${eur} euro, ok. ${wZlotych(eur).toLocaleString('pl-PL')} zł`;
+        const uwagi = [
+          !eur ? 'Potrzebne są co najmniej 3 godziny opóźnienia przy przylocie.'
+            : nalezy === false ? `Kwota dla tej trasy to ${eur} euro. Linia musi jednak udowodnić powód i to, że nie dało się go obejść.`
+              : nalezy ? 'To kwota na osobę. Taki powód zwykle nie zwalnia linii z zapłaty.' : 'To kwota na osobę. Linia musi podać i udowodnić powód, jeśli odmawia.',
+          eur && s('k') === 'do' && !b.ue ? 'Przy powrocie spoza UE przepis działa tylko wtedy, gdy leci linia z UE.' : '',
+          eur && Math.abs(km - 1500) <= 15 ? 'Trasa jest blisko progu 1500 km, więc linia może policzyć ją inaczej.' : '',
+          eur ? `Kurs NBP z 31 grudnia 2026 r.: ${KURS_EUR.toLocaleString('pl-PL', { minimumFractionDigits: 4 })} zł.` : '',
+        ];
+        o('opis').textContent = uwagi.filter(Boolean).join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

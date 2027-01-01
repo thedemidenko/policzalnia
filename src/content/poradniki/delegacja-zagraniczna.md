@@ -215,6 +215,8 @@ Praca na miejscu ponad normę dobową to **nadgodziny** – z dodatkiem 50% albo
 
 ![Kobieta pracuje na laptopie w pokoju hotelowym podczas delegacji zagranicznej](../../assets/poradniki/delegacja-zagraniczna/hotel.jpg)
 
+Jeśli samolot spóźni się co najmniej 3&nbsp;godziny, [odszkodowanie za opóźniony lot](/poradniki/odszkodowanie-za-opozniony-lot/) należy się osobie, która leciała, także w podróży służbowej.
+
 ## Czy dieta z delegacji zagranicznej jest opodatkowana?
 
 Diety i inne należności z podróży służbowej pracownika są **zwolnione z PIT** do wysokości określonej w rozporządzeniu (art. 21 ust. 1 pkt 16 ustawy o PIT) i do tej wysokości nie są oskładkowane. Jeśli pracodawca płaci więcej – np. własną, wyższą dietę – nadwyżka jest przychodem pracownika. Inaczej jest przy pracy u niemieckiego pracodawcy: tam podatek pobiera się w Niemczech, a część wraca po [rozliczeniu podatku z Niemiec](/poradniki/rozliczenie-podatku-z-niemiec/).

@@ -71,6 +71,7 @@ Kalkulator poda datę przedawnienia, liczbę dni do niej i podstawę prawną. Wy
 | wynagrodzenie za zlecenie wykonywane zawodowo | 2 lata | art. 751 KC |
 | dług z wyroku, nakazu zapłaty, ugody sądowej | 6 lat (przyszłe raty – 3 lata) | art. 125 KC |
 | zaległa pensja i inne roszczenia ze stosunku pracy | 3 lata | art. 291 KP |
+| [odszkodowanie za opóźniony lot](/poradniki/odszkodowanie-za-opozniony-lot/) | 1 rok od lotu | art. 205c Prawa lotniczego |
 | zaległy podatek | 5 lat od końca roku płatności | art. 70 Ordynacji |
 | [mandat karny](/poradniki/mandat/) | 3 lata od uprawomocnienia | art. 45 Kodeksu wykroczeń |
 

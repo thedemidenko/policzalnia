@@ -86,6 +86,8 @@ Przykłady ponad 20 000 zł:
 
 Do 22 września 2025 r. górny limit wynosił 200 000 zł – od 23 września 2025 r. jest to **100 000 zł**. Konsument pozywający bank (np. w sprawie kredytu frankowego) płaci przy wartości ponad 20 000 zł **stałe 1000 zł** (art. 13a).
 
+Przykład: pozew o 250 euro za [opóźniony lot](/poradniki/odszkodowanie-za-opozniony-lot/) to ok. 1110&nbsp;zł, więc opłata wynosi 100&nbsp;zł. Przy 400 i 600 euro jest to 200&nbsp;zł.
+
 Zanim złożysz pozew, sprawdź w [kalkulatorze przedawnienia](/firma/przedawnienie/), czy dług nie jest już przedawniony – od konsumenta sąd nie zasądzi przedawnionego roszczenia.
 
 ## Ile kosztuje e-sąd i postępowanie nakazowe?
