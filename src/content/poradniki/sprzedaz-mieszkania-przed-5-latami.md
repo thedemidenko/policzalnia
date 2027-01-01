@@ -62,7 +62,7 @@ Szczególne przypadki:
 - **po rozwodzie** – od końca roku, w którym mieszkanie kupiono **do majątku wspólnego** małżonków, a nie od podziału majątku (art. 10 ust. 6) – więcej w poradniku o [podziale majątku po rozwodzie](/poradniki/podzial-majatku-po-rozwodzie/),
 - **dział spadku** – otrzymanie mieszkania w dziale spadku do wysokości swojego udziału nie jest nowym nabyciem (art. 10 ust. 7). Część dokupioną w dziale za spłatę liczy się od końca roku działu – piszemy o tym w poradniku o [dziale spadku](/poradniki/dzial-spadku-mieszkanie/).
 
-Jeśli do końca 5-letniego okresu zostało kilka miesięcy, najprostszym sposobem na brak podatku jest **sprzedaż po 1 stycznia** – można np. podpisać umowę przedwstępną wcześniej, a przenieść własność dopiero w nowym roku.
+Jeśli do końca 5-letniego okresu zostało kilka miesięcy, najprostszym sposobem na brak podatku jest **sprzedaż po 1 stycznia** – można np. podpisać [umowę przedwstępną](/poradniki/umowa-przedwstepna/) wcześniej, a przenieść własność dopiero w nowym roku.
 
 ## Ile podatku zapłacisz przy sprzedaży przed 5 latami?
 

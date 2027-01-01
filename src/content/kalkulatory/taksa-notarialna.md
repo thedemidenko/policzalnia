@@ -97,6 +97,8 @@ Rozporządzenie obniża taksę dla najczęstszych umów mieszkaniowych:
 | hipoteka pod kredyt mieszkaniowy lub firmowy | ¼ | §&nbsp;7&nbsp;ust.&nbsp;1 |
 | darowizna, dożywocie, dział spadku, sprzedaż lokalu użytkowego | pełna | §&nbsp;3 |
 
+Kiedy warto iść do notariusza już na tym etapie, wyjaśniamy w poradniku [umowa przedwstępna](/poradniki/umowa-przedwstepna/).
+
 Ile to w złotych? Maksymalna taksa netto przy kilku typowych wartościach:
 
 | Wartość | Pełna stawka | ½ stawki | ¼ stawki |
