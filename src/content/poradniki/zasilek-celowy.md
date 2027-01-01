@@ -13,7 +13,7 @@ w_skrocie:
   - "Spełnienie progu <b>nie gwarantuje</b> pieniędzy. Poproś też o <b>zasiłek okresowy</b> – ten po spełnieniu warunków się należy."
   - "Na odwołanie od odmowy masz <b>14 dni</b>. Jest bezpłatne."
 kalkulatory: [kalkulator-wynagrodzen, rachunek-za-prad]
-czytaj_tez: [dodatek-mieszkaniowy, zasilek-pielegnacyjny, zasilek-pogrzebowy, nie-mam-z-czego-splacac-kredytu, zasilek-rodzinny]
+czytaj_tez: [dodatek-mieszkaniowy, bon-cieplowniczy, zasilek-pielegnacyjny, zasilek-pogrzebowy, nie-mam-z-czego-splacac-kredytu, zasilek-rodzinny]
 okladka: ../../assets/poradniki/zasilek-celowy/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -105,7 +105,7 @@ Zsumuj wpływy wszystkich domowników z **miesiąca przed złożeniem wniosku**.
 | emerytura i renta | świadczenia „Aktywny rodzic” |
 | zasiłek dla bezrobotnych | wcześniejsze zasiłki celowe |
 | zasiłek rodzinny i pielęgnacyjny | stypendium szkolne o charakterze socjalnym |
-| alimenty otrzymywane | bon ciepłowniczy, dodatek energetyczny |
+| alimenty otrzymywane | [bon ciepłowniczy](/poradniki/bon-cieplowniczy/), dodatek energetyczny |
 | zasiłek stały i okresowy | pomoc rzeczowa, np. paczki |
 
 Przy firmie na skali lub podatku liniowym liczy się dochód z ostatniego zeznania, podzielony przez miesiące działalności. Na ryczałcie wpisujesz kwotę w oświadczeniu.
