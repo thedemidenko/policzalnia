@@ -177,7 +177,7 @@ Przykład: dom 140 m² potrzebujący ok. 70 kWh ciepła na m² rocznie i 3000 kW
 | G11 | 3138,39 zł | 7226,68 zł | 4088,29 zł |
 | G12, 60% zużycia w tańszej strefie | 2617,75 zł | 5871,42 zł | 3253,67 zł |
 
-Pompa zużyje ok. 3660 kWh prądu, a łączne zużycie przekroczy 2800 kWh, więc opłata mocowa wzrośnie do 24,05 zł netto miesięcznie – kalkulator to uwzględnia. Większość prądu pompa zużywa od listopada do marca, więc zimowe rachunki będą wyraźnie wyższe od letnich. Jeśli dopiero instalujesz pompę, sprawdź też [ulgę termomodernizacyjną](/poradniki/ulga-termomodernizacyjna/) – właściciele domów jednorodzinnych mogą odliczyć jej koszt od dochodu.
+Pompa zużyje ok. 3660 kWh prądu, a łączne zużycie przekroczy 2800 kWh, więc opłata mocowa wzrośnie do 24,05 zł netto miesięcznie – kalkulator to uwzględnia. Większość prądu pompa zużywa od listopada do marca, więc zimowe rachunki będą wyraźnie wyższe od letnich. Jeśli dopiero instalujesz pompę, sprawdź też [ulgę termomodernizacyjną](/poradniki/ulga-termomodernizacyjna/) – właściciele domów jednorodzinnych mogą odliczyć jej koszt od dochodu. Przy niskim dochodzie zobacz też, [jaka pomoc na ogrzewanie działa w 2027 r.](/poradniki/bon-cieplowniczy/).
 
 ## Jak zmieniły się rachunki za prąd w 2027 roku?
 

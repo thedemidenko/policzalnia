@@ -1120,6 +1120,52 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // pomoc na ogrzewanie w 2027 r. (bonu ciepłowniczego nie ma) – src/lib/bon-cieplowniczy.ts
+  'pomoc-na-ogrzewanie': async () => {
+    const { pomocNaOgrzewanie } = await import('./bon-cieplowniczy');
+    return (el) => {
+      el.innerHTML = `<h3>Jaka pomoc na ogrzewanie ci zostaje?</h3>
+        <label>Ogrzewanie<select data-s="g">
+          <option value="siec" selected>z miejskiej sieci</option>
+          <option value="kotlownia">gazowa kotłownia w bloku</option>
+          <option value="gaz">własny piec na gaz</option>
+          <option value="opal">węgiel, drewno, pellet</option>
+          <option value="prad">prąd lub pompa ciepła</option>
+        </select></label>
+        <label>Osoby w gospodarstwie <output data-o="n"></output><input type="range" min="1" max="8" step="1" value="1" data-i="n"></label>
+        <label>Dochód na rękę wszystkich osób w miesiącu <output data-o="d"></output><input type="range" min="0" max="16000" step="50" value="2800" data-i="d"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value;
+      const f2 = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions) + ' zł';
+      const licz = () => {
+        const n = i('n'), d = i('d'), g = el.querySelector<HTMLSelectElement>('[data-s="g"]')!.value as 'siec';
+        const x = pomocNaOgrzewanie(n, d, g);
+        o('n').textContent = String(n); o('d').textContent = zl(d);
+        const wiersze: [string, string][] = [
+          ['Bon za 2027 r.', 'nie ma'],
+          ['Dodatek mieszkaniowy', x.nadwyzka ? `${f2(x.nadwyzka)} ponad próg` : 'mieścisz się w progu'],
+          ['Zasiłek celowy', x.zasilek === 'celowy' ? 'mieścisz się w progu' : 'tylko specjalny'],
+          ...(x.gazZamrozony ? [['Cena gazu', 'zamrożona w 2027 r.'] as [string, string]] : []),
+        ];
+        o('lista').innerHTML = wiersze.map(([t, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${t}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = x.zasilek === 'celowy' ? 'Złóż dwa wnioski: o dodatek i o zasiłek'
+          : !x.nadwyzka ? 'Zacznij od dodatku mieszkaniowego'
+            : x.nadwyzka < 500 ? 'Dodatek możliwy, ale niższy' : 'Stała dopłata mało prawdopodobna';
+        o('opis').textContent = [
+          `Dochód na osobę to ${f2(x.naOsobe)}, a próg dodatku ${f2(x.prog)}.`,
+          x.nadwyzka ? 'O nadwyżkę pomniejsza się dodatek. Gdy jest od niego wyższa, pieniędzy nie ma. Gmina może mieć wyższy próg.' : 'Liczy się jeszcze metraż mieszkania i wysokość opłat.',
+          g === 'siec' || g === 'kotlownia' ? 'Opłaty za ciepło doliczasz do wydatków we wniosku o dodatek.'
+            : g === 'opal' ? 'Opału nie wpisujesz według rachunków. W dodatku jest na niego ryczałt.'
+              : 'Zapytaj w gminie, jak policzy ogrzewanie gazem lub prądem. Opłat za gaz i prąd do gotowania i oświetlenia nie dolicza się.',
+        ].join(' ');
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // kredyt odnawialny: ile zostawiać na koncie, żeby spłacić limit w wybranym czasie
   'splata-limitu': async () => {
     const [{ planLimitu }, { odsetkiMaksymalne }] = await Promise.all([import('./limit-w-koncie'), import('./karta-kredytowa')]);

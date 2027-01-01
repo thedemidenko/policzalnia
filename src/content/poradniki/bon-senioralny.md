@@ -240,4 +240,4 @@ Bon przyznaje się przez umowę, a nie decyzję administracyjną. O wyniku kwali
 - **Rezygnacja ze świadczenia wspierającego dla bonu.** Zwykle to strata - świadczenie jest w gotówce i często wyższe.
 - **Spóźnienie z umową.** Na podpisanie umowy jest 21 dni od oferty - potem trzeba wracać na koniec listy.
 
-Seniorzy po 75. roku życia dostają też z urzędu dodatek pielęgnacyjny - więcej w poradniku o [dodatku pielęgnacyjnym](/poradniki/dodatek-pielegnacyjny/). Matki, które wychowały co najmniej czworo dzieci, a nie mają własnej emerytury, mogą sprawdzić prawo do świadczenia [Mama 4 plus](/poradniki/mama-4-plus/).
+Seniorzy po 75. roku życia dostają też z urzędu dodatek pielęgnacyjny - więcej w poradniku o [dodatku pielęgnacyjnym](/poradniki/dodatek-pielegnacyjny/). Matki, które wychowały co najmniej czworo dzieci, a nie mają własnej emerytury, mogą sprawdzić prawo do świadczenia [Mama 4 plus](/poradniki/mama-4-plus/). Bon senioralny nie ma nic wspólnego z dopłatą do ogrzewania. Tę opisujemy w poradniku o [bonie ciepłowniczym](/poradniki/bon-cieplowniczy/).

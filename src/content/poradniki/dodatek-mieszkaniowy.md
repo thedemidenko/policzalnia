@@ -12,7 +12,7 @@ w_skrocie:
   - "Wlicza się czynsz, opłaty do spółdzielni lub wspólnoty, ogrzewanie, wodę, ścieki i odpady – <b>bez prądu, gazu, ubezpieczenia i podatku od nieruchomości</b>."
   - "Wniosek składa się w urzędzie gminy; dodatek przyznaje się na <b>6 miesięcy</b> i wypłaca zarządcy budynku (właścicielowi domu – do rąk)."
 kalkulatory: [inflacja, emerytura, waloryzacja-emerytur]
-czytaj_tez: [13-emerytura, podatek-od-nieruchomosci, renta-rodzinna]
+czytaj_tez: [bon-cieplowniczy, 13-emerytura, podatek-od-nieruchomosci]
 okladka: ../../assets/poradniki/dodatek-mieszkaniowy/okladka.jpg
 zdjecia: Freepik
 faq:
@@ -31,13 +31,15 @@ faq:
 zrodla:
   - nazwa: Ustawa o dodatkach mieszkaniowych – art. 2–8 (tekst jednolity Dz.U. 2023 poz. 1335)
     url: https://eli.gov.pl/eli/DU/2023/1335/ogl
+  - nazwa: Pytania i odpowiedzi o dodatkach mieszkaniowych – ogrzewanie gazem i prądem (gov.pl)
+    url: https://www.gov.pl/web/rozwoj-technologia/pytania-i-odpowiedzi-w-sprawie-stosowania-przepisow-ustawy-z-dnia-21-czerwca-2001-r-o-dodatkach-mieszkaniowych
   - nazwa: Komunikat Prezesa GUS – przeciętne wynagrodzenie w 2025 r. 8903,56 zł (M.P. 2026 poz. 192)
     url: https://eli.gov.pl/eli/MP/2026/192/ogl
   - nazwa: Ustawa o dodatkowym rocznym świadczeniu pieniężnym dla emerytów i rencistów – art. 8 (Dz.U. 2024 poz. 891)
     url: https://eli.gov.pl/eli/DU/2024/891/ogl
 autor: redakcja
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2027-01-01
 draft: false
 ---
 
@@ -116,7 +118,7 @@ Dodatku niższego niż **0,5% przeciętnego wynagrodzenia** (ok. 44,52 zł) się
 nazwa: dodatek-mieszkaniowy
 ```
 
-**Jakie wydatki się wlicza?** Czynsz, opłaty eksploatacyjne w spółdzielni, zaliczki na koszty zarządu we wspólnocie, opłaty za **ogrzewanie, wodę, ścieki, odpady** i nieczystości ciekłe. **Nie wlicza się** opłat za prąd i gaz, ubezpieczenia, [podatku od nieruchomości](/poradniki/podatek-od-nieruchomosci/) ani opłat za użytkowanie wieczyste. W mieszkaniu bez centralnego ogrzewania, ciepłej wody albo gazu z sieci do dodatku dolicza się **ryczałt na zakup opału**.
+**Jakie wydatki się wlicza?** Czynsz, opłaty eksploatacyjne w spółdzielni, zaliczki na koszty zarządu we wspólnocie, opłaty za **ogrzewanie, wodę, ścieki, odpady** i nieczystości ciekłe. **Nie wlicza się** opłat za prąd i gaz, ubezpieczenia, [podatku od nieruchomości](/poradniki/podatek-od-nieruchomosci/) ani opłat za użytkowanie wieczyste. Chodzi o gaz i prąd na cele bytowe, np. do gotowania. Jeśli nimi **ogrzewasz** mieszkanie, poproś gminę o ustalenie, ile z rachunku to ogrzewanie – tak uznał WSA w Gliwicach (IV SA/Gl 338/17). W mieszkaniu bez centralnego ogrzewania, ciepłej wody albo gazu z sieci do dodatku dolicza się **ryczałt na zakup opału**.
 
 ## Jak złożyć wniosek o dodatek mieszkaniowy?
 
@@ -132,6 +134,8 @@ Gmina wydaje decyzję **w ciągu miesiąca**. Dodatek przyznaje się na **6 mies
 
 **Ważne:** kto nie płaci na bieżąco czynszu i opłat, temu gmina **wstrzymuje** wypłatę dodatku – a jeśli zaległości nie uregulowano w 3 miesiące, decyzja wygasa (art. 7 ust. 11).
 
-Dodatek nie obejmuje rachunków za prąd i gaz. Gdy brakuje na nie, na leki lub na jedzenie, ośrodek pomocy społecznej może przyznać osobny [zasiłek celowy](/poradniki/zasilek-celowy/).
+Jednorazowy [bon ciepłowniczy](/poradniki/bon-cieplowniczy/) skończył się na 2026 r., więc przy ogrzewaniu z sieci to dodatek mieszkaniowy jest dziś główną stałą dopłatą.
+
+Dodatek nie obejmuje zwykłych rachunków za prąd i gaz. Gdy brakuje na nie, na leki lub na jedzenie, ośrodek pomocy społecznej może przyznać osobny [zasiłek celowy](/poradniki/zasilek-celowy/).
 
 Emeryci po 75. roku życia dostają z ZUS [dodatek pielęgnacyjny](/poradniki/dodatek-pielegnacyjny/), a z niskim świadczeniem mogą też nie płacić [abonamentu RTV](/poradniki/abonament-rtv/), a ile wyniesie emerytura po marcowej waloryzacji, sprawdzisz w [kalkulatorze waloryzacji emerytur](/praca/waloryzacja-emerytur/).
