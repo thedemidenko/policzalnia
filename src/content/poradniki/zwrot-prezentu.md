@@ -12,7 +12,7 @@ w_skrocie:
   - "Pieniądze wracają na rachunek lub kartę, z której zapłacono – czyli do osoby, która kupiła prezent."
   - "Nie oddasz bez przyczyny m.in. rzeczy personalizowanych, otwartych kosmetyków i bielizny w zapieczętowanym opakowaniu oraz biletów na wydarzenie z konkretną datą."
 kalkulatory: [kalkulator-odsetek]
-czytaj_tez: [jak-odzyskac-dlug, raty-zero-procent, podatek-przed-koncem-roku]
+czytaj_tez: [jak-odzyskac-dlug, raty-zero-procent, odszkodowanie-za-opozniony-lot]
 okladka: ../../assets/poradniki/zwrot-prezentu/okladka.jpg
 zdjecia: Freepik
 faq:
