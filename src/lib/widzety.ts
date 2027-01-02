@@ -1120,6 +1120,46 @@ export const WIDZETY: Record<string, () => Promise<Widzet>> = {
       licz();
     };
   },
+  // podatek od umorzonego kredytu lub długu – src/lib/umorzenie.ts
+  'podatek-od-umorzenia': async () => {
+    const { podatekOdUmorzenia } = await import('./umorzenie');
+    return (el) => {
+      el.innerHTML = `<h3>Ile podatku od umorzonego kredytu?</h3>
+        <label>Co się stało<select data-s="r">
+          <option value="inny" selected>umorzona pożyczka lub kredyt</option>
+          <option value="hipoteka">hipoteka sprzed 15.01.2015 r.</option>
+          <option value="zwrot">bank oddaje nadpłacone raty</option>
+          <option value="upadlosc">umorzenie w upadłości</option>
+          <option value="przedawnienie">dług się przedawnił</option>
+        </select></label>
+        <label>Kwota (zł)<input type="number" min="0" step="1000" value="20000" inputmode="numeric" data-i="k"></label>
+        <label data-o="lu">Jaka część kredytu poszła na mieszkanie <output data-o="u"></output><input type="range" min="0" max="100" step="5" value="100" data-i="u"></label>
+        <label>Twój pozostały dochód w roku <output data-o="d"></output><input type="range" min="0" max="250000" step="1000" value="70000" data-i="d"></label>
+        <div class="wz-slupki" data-o="lista"></div>
+        <div class="wz-wynik" aria-live="polite"><b data-o="werdykt"></b><small data-o="opis"></small></div>`;
+      const o = (k: string) => el.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+      const i = (k: string) => Math.max(0, +el.querySelector<HTMLInputElement>(`[data-i="${k}"]`)!.value || 0);
+      const OPIS = {
+        inny: 'Umorzoną kwotę dopisujesz do dochodu w zeznaniu rocznym. Przy wspólnym rozliczeniu z małżonkiem podatek może być niższy.',
+        hipoteka: 'Dotyczy kredytu na własne mieszkanie lub dom. Warunki: jedna nieruchomość i oświadczenie dla banku. Zasada działa do 31 grudnia 2028 r.',
+        zwrot: 'To twoje własne pieniądze, o ile zwrot nie przekracza sumy wpłat.',
+        upadlosc: 'Zwolnienie dotyczy długów prywatnych, niezwiązanych z firmą.',
+        przedawnienie: 'Dotyczy długu prywatnego. W firmie przedawniony dług jest przychodem.',
+      };
+      const licz = () => {
+        const r = el.querySelector<HTMLSelectElement>('[data-s="r"]')!.value as 'inny', k = i('k'), d = i('d'), u = i('u');
+        const x = podatekOdUmorzenia(r, k, d, u / 100);
+        o('lu').style.display = (r as string) === 'hipoteka' ? '' : 'none';
+        o('u').textContent = `${u}%`; o('d').textContent = zl(d);
+        o('lista').innerHTML = [['Bez podatku', zl(x.wolne)], ['Do opodatkowania', zl(x.opodatkowane)]].map(([t, v]) => `<div class="ws-wiersz wz-tekst"><span class="ws-et">${t}</span><b>${v}</b></div>`).join('');
+        o('werdykt').textContent = x.podatek ? `Podatek: ok. ${zl(x.podatek)}` : 'Podatek: 0 zł';
+        o('opis').textContent = (x.stawki === 'kwota wolna' ? 'Całość mieści się w kwocie wolnej 30 000 zł. ' : x.stawki ? `Stawka: ${x.stawki}. ` : '') + OPIS[r];
+      };
+      el.addEventListener('input', licz);
+      el.addEventListener('change', licz);
+      licz();
+    };
+  },
   // pomoc na ogrzewanie w 2027 r. (bonu ciepłowniczego nie ma) – src/lib/bon-cieplowniczy.ts
   'pomoc-na-ogrzewanie': async () => {
     const { pomocNaOgrzewanie } = await import('./bon-cieplowniczy');

@@ -191,7 +191,7 @@ Umorzenie obejmuje długi powstałe **przed ogłoszeniem upadłości**. Wyjątki
 | odsetki i koszty windykacji | odszkodowanie za przestępstwo lub wykroczenie stwierdzone prawomocnym wyrokiem |
 | poręczenia udzielone innym | długi zatajone celowo, jeśli wierzyciel nie brał udziału w sprawie |
 
-Po wykonaniu planu wierzyciele nie mogą już prowadzić egzekucji z długów sprzed jego ustalenia (art. 491²¹ ust. 3).
+Po wykonaniu planu wierzyciele nie mogą już prowadzić egzekucji z długów sprzed jego ustalenia (art. 491²¹ ust. 3). Od długów prywatnych umorzonych w upadłości nie ma też podatku. Przy zwykłej ugodzie bywa inaczej, co opisuje poradnik [umorzenie kredytu a podatek](/poradniki/umorzenie-kredytu-podatek/).
 
 **Żyrant i współkredytobiorca** nadal odpowiadają wobec banku - upadłość jednej osoby nie zwalnia drugiej (art. 491¹⁵ ust. 5). Poręczyciel, który spłaci dług, nie może jednak żądać jego zwrotu od upadłego.
 

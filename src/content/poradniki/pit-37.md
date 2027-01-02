@@ -126,7 +126,7 @@ Część E to serce zeznania. W E.1 są dochody podatnika, w E.2 – małżonka 
 | działalność wykonywana osobiście | 62–66 | m.in. umowa zlecenia, rada nadzorcza |
 | w tym umowy zlecenia | 67–68 | przychód i koszty ze zlecenia |
 | prawa autorskie | 69–75 | m.in. umowa o dzieło z przeniesieniem praw |
-| inne źródła | 76–84 | np. stypendia, staże, zasiłek macierzyński |
+| inne źródła | 76–84 | np. stypendia, staże, zasiłek macierzyński, [umorzony kredyt](/poradniki/umorzenie-kredytu-podatek/) |
 | razem | 85–88 | sumy kolumn |
 
 Przy **kilku PIT-11** z tego samego źródła sumujesz kwoty w jednym wierszu. Uwaga na koszty z etatu: przy kilku umowach o pracę roczny limit wynosi **4500 zł** (albo 5400 zł przy dojazdach z innej miejscowości), nawet jeśli każdy pracodawca zastosował po 3000 zł (art. 22 ust. 2 ustawy o PIT). Jak czytać poszczególne pola PIT-11, pokazujemy w poradniku [PIT-11](/poradniki/pit-11/).

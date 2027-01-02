@@ -164,5 +164,6 @@ Uwaga przy kredycie na mieszkanie: bank zwykle dolicza pożyczkę od rodziny do 
 - **Umowa ma termin.** Dług jest wymagalny dzień później. Wyślij [wezwanie do zapłaty](/wzory/wezwanie-do-zaplaty/).
 - **Umowa nie ma terminu.** Najpierw ją wypowiedz. Druga osoba ma wtedy **6 tygodni** na zwrot.
 - **Nie ma umowy.** Zbierz potwierdzenie przelewu i wiadomości, w których jest mowa o pożyczce.
+- **Chcesz darować dług.** Spiszcie to. W rodzinie działają zasady jak przy darowiźnie, a co z innymi pożyczkami, mówi poradnik [umorzenie pożyczki a podatek](/poradniki/umorzenie-kredytu-podatek/).
 
 Pożyczka między osobami prywatnymi przedawnia się po **6 latach**, z końcem roku. Dalsze kroki, z kosztami sądu i komornika, opisuje poradnik [jak odzyskać dług](/poradniki/jak-odzyskac-dlug/).

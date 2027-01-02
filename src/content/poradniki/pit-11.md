@@ -110,6 +110,8 @@ Pozycje poniżej pochodzą ze wzoru **PIT-11 w wersji 29**. Gdyby płatnik uży�
 | **122** | składka zdrowotna 9% | ważna przy zwrocie ulgi na dzieci |
 | **123** | składki związkowe | można je odliczyć od dochodu |
 
+PIT-11 wysyła też bank, gdy umorzy część długu. Kiedy trzeba od tego zapłacić, wyjaśnia poradnik [umorzenie kredytu a podatek](/poradniki/umorzenie-kredytu-podatek/).
+
 Najważniejsze są cztery liczby: **przychód, koszty, składki społeczne i zaliczka**. Z nich wynika, czy będzie zwrot:
 
 1. Od przychodu odejmij koszty i składki społeczne, a wynik zaokrąglij do złotych – to podstawa podatku.

@@ -110,7 +110,7 @@ export const TEMATY: Temat[] = [
     poradniki: [
       'jak-zwiekszyc-zdolnosc-kredytowa', 'raty-rowne-czy-malejace', 'stala-czy-zmienna-stopa', 'skrocic-okres-czy-obnizyc-rate',
       'nadplacac-kredyt-czy-inwestowac', 'refinansowanie-kredytu-hipotecznego', 'konsolidacja-kredytow', 'jak-splacic-kredyt-odnawialny', 'raport-bik', 'upadlosc-konsumencka', 'zwrot-prowizji',
-      'wakacje-kredytowe', 'raty-zero-procent', 'nie-mam-z-czego-splacac-kredytu', 'komornik-zajal-konto', 'umowa-pozyczki', 'jak-odzyskac-dlug',
+      'wakacje-kredytowe', 'raty-zero-procent', 'nie-mam-z-czego-splacac-kredytu', 'komornik-zajal-konto', 'umowa-pozyczki', 'umorzenie-kredytu-podatek', 'jak-odzyskac-dlug',
     ],
   },
   {
