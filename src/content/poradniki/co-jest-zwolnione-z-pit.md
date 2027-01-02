@@ -171,6 +171,7 @@ Kilka świadczeń mylnie uchodzi za wolne od podatku:
 - **[świadczenie urlopowe](/poradniki/swiadczenie-urlopowe/) i nagroda jubileuszowa** – to wynagrodzenie, więc płacisz podatek,
 - **[renta socjalna](/poradniki/renta-socjalna/)** – opodatkowana jak inne renty,
 - **bony z ZFŚS** – opodatkowane w całości,
+- **[umorzony kredyt lub pożyczka](/poradniki/umorzenie-kredytu-podatek/)** – to dochód. Wyjątkiem są m.in. kredyty na mieszkanie sprzed 15 stycznia 2015 r.,
 - **odprawa przy zwolnieniu z pracy** – zwolnione są tylko odszkodowania przewidziane w ustawach, a odprawy z Kodeksu pracy ustawa wprost z tego wyłącza.
 
 Przy tych kwotach płatnik pobiera zaliczkę w trakcie roku. Ty tylko przepisujesz je z PIT-11 lub PIT-11A do zeznania – wskazówki w poradniku [PIT-11](/poradniki/pit-11/).
