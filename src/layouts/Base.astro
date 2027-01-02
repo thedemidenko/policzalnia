@@ -7,6 +7,8 @@ import Zgoda from '../components/Zgoda.astro';
 import { recenzent } from '../lib/recenzent';
 import { strona } from '../lib/schema';
 import { KROTKIE, NAZWY_MENU, TOP_DZIALU } from '../data/glowna';
+import { MENU, STAWKI } from '../data/menu';
+import { GRUPY_WZOROW, WZORY_MENU } from '../data/wzory-grupy';
 import '../styles/global.css';
 import '../styles/nawigacja.css';
 
@@ -25,6 +27,9 @@ const sekcja = Astro.url.pathname.split('/')[1];
 const kalk = await getCollection('kalkulatory', (e) => !e.data.draft);
 const kalkMapa = new Map(kalk.map((e) => [`${e.data.sekcja}/${e.data.slug}`, NAZWY_MENU[e.data.slug] ?? e.data.nazwa_krotka ?? e.data.title]));
 const ileWDziale = (s: string) => kalk.filter((e) => e.data.sekcja === s).length;
+const pisma = new Map((await getCollection('wzory', (w) => !w.data.draft)).map((w) => [w.data.slug, w.data.nazwa_krotka]));
+const tu = Astro.url.pathname;
+const biezaca = (h: string) => (tu === h ? 'page' : undefined);
 const liczbaPoradnikow = (await getCollection('poradniki', (p) => !p.data.draft)).length;
 import fontNaglowkow from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import fontNaglowkowExt from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2?url';
@@ -74,29 +79,49 @@ import { TEMATY, urlTematu } from '../data/tematy';
             <div class="menu-dzial">
               <a href={`/${d.data.slug}/`} data-sekcja={d.data.slug} aria-current={sekcja === d.data.slug ? 'true' : undefined}>{KROTKIE[d.data.slug] ?? d.data.title}</a>
               <div class="menu-panel" data-sekcja={d.data.slug}>
-                <p>{d.data.title}</p>
-                <ul>{(TOP_DZIALU[d.data.slug] ?? []).map((k) => kalkMapa.get(`${d.data.slug}/${k}`) && <li><a href={`/${d.data.slug}/${k}/`}>{kalkMapa.get(`${d.data.slug}/${k}`)}</a></li>)}</ul>
-                <a class="menu-wszystkie" href={`/${d.data.slug}/`}>Wszystkie ({ileWDziale(d.data.slug)}) →</a>
+                <div class="mp-kolumny">
+                  {(MENU[d.data.slug] ?? []).map((k) => (
+                    <section>
+                      <b class="mp-tytul">{k.nazwa}</b>
+                      <p>Policz</p>
+                      <ul>{k.policz.map(([t, h]) => <li><a href={h} aria-current={biezaca(h)}>{t}</a></li>)}</ul>
+                      <p>Przeczytaj</p>
+                      <ul class="mp-czytaj">{k.czytaj.map(([t, h]) => <li><a href={h} aria-current={biezaca(h)}>{t}</a></li>)}</ul>
+                    </section>
+                  ))}
+                </div>
+                <div class="mp-dol">
+                  <a class="mp-glowny" href={`/${d.data.slug}/`}>Wszystkie kalkulatory ({ileWDziale(d.data.slug)}) →</a>
+                  <span>Poradniki: {TEMATY.filter((x) => x.sekcja === d.data.slug).map((x) => <a href={urlTematu(x)}>{x.nazwa}</a>)}</span>
+                </div>
               </div>
             </div>
           ))}
           <div class="menu-dzial">
             <a href="/poradniki/" aria-current={sekcja === 'poradniki' ? 'true' : undefined}>Poradniki</a>
-            <div class="menu-panel szeroki">
-              <p>Poradniki według tematów</p>
-              <ul>{TEMATY.map((x) => <li><a href={urlTematu(x)} data-sekcja={x.sekcja}>{x.nazwa} <small>{x.poradniki.length}</small></a></li>)}</ul>
-              <a class="menu-wszystkie" href="/poradniki/">Wszystkie poradniki →</a>
+            <div class="menu-panel">
+              <ul class="mp-tematy">{TEMATY.map((x) => <li><a href={urlTematu(x)} data-sekcja={x.sekcja}><b>{x.nazwa} <small>{x.poradniki.length}</small></b><span>{x.opis}</span></a></li>)}</ul>
+              <div class="mp-dol"><a class="mp-glowny" href="/poradniki/">Wszystkie poradniki ({liczbaPoradnikow}) →</a></div>
             </div>
           </div>
           <div class="menu-dzial">
-            <a href="/wskazniki/" aria-current={['wskazniki', 'terminarz', 'wzory'].includes(sekcja) ? 'true' : undefined}>Narzędzia</a>
+            <a href="/wzory/" aria-current={sekcja === 'wzory' ? 'true' : undefined}>Wzory pism</a>
+            <div class="menu-panel">
+              <div class="mp-kolumny piec">
+                {WZORY_MENU.map((g) => (
+                  <section>
+                    <b class="mp-tytul">{g.nazwa}</b>
+                    <ul>{g.pisma.map((x) => pisma.get(x) && <li><a href={`/wzory/${x}/`} aria-current={biezaca(`/wzory/${x}/`)}>{pisma.get(x)}</a></li>)}</ul>
+                  </section>
+                ))}
+              </div>
+              <div class="mp-dol"><a class="mp-glowny" href="/wzory/">Wszystkie wzory ({pisma.size}) →</a><span>Wypełniasz online i pobierasz Word lub PDF.</span></div>
+            </div>
+          </div>
+          <div class="menu-dzial menu-prawy">
+            <a href="/wskazniki/" aria-current={['wskazniki', 'terminarz'].includes(sekcja) ? 'true' : undefined}>Stawki i terminy</a>
             <div class="menu-panel waski">
-              <ul>
-                <li><a href="/wskazniki/">Wskaźniki i stawki</a></li>
-                <li><a href="/terminarz/">Terminarz 2027</a></li>
-                <li><a href="/terminarz/wyplaty-swiadczen/">Terminy wypłat ZUS</a></li>
-                <li><a href="/wzory/">Wzory pism</a></li>
-              </ul>
+              <ul class="mp-tematy">{STAWKI.map((x) => <li><a href={x.h} aria-current={biezaca(x.h)}><b>{x.t}</b><span>{x.o}</span></a></li>)}</ul>
             </div>
           </div>
         </nav>
@@ -116,25 +141,30 @@ import { TEMATY, urlTematu } from '../data/tematy';
         Szukaj: urlop, VAT, L4…
       </button>
       {dzialy.map((d) => (
-        <section data-sekcja={d.data.slug}>
-          <a class="szuflada-dzial" href={`/${d.data.slug}/`} aria-current={Astro.url.pathname === `/${d.data.slug}/` ? 'page' : undefined}>{d.data.title} <small>Wszystkie ({ileWDziale(d.data.slug)}) →</small></a>
-          <ul>{(TOP_DZIALU[d.data.slug] ?? []).slice(0, 4).map((k) => kalkMapa.get(`${d.data.slug}/${k}`) && <li><a href={`/${d.data.slug}/${k}/`} aria-current={Astro.url.pathname === `/${d.data.slug}/${k}/` ? 'page' : undefined}>{kalkMapa.get(`${d.data.slug}/${k}`)}</a></li>)}</ul>
-        </section>
+        <details class="szuflada-grupa" name="szuflada" data-sekcja={d.data.slug} open={sekcja === d.data.slug}>
+          <summary>{d.data.title}</summary>
+          <a class="szuflada-wszystkie" href={`/${d.data.slug}/`} aria-current={biezaca(`/${d.data.slug}/`)}>Wszystkie kalkulatory ({ileWDziale(d.data.slug)}) →</a>
+          <ul>{(MENU[d.data.slug] ?? []).flatMap((k) => k.policz.slice(0, 2)).map(([t, h]) => <li><a href={h} aria-current={biezaca(h)}>{t}</a></li>)}</ul>
+        </details>
       ))}
-      <section data-sekcja="poradniki">
-        <a class="szuflada-dzial" href="/poradniki/" aria-current={Astro.url.pathname === '/poradniki/' ? 'page' : undefined}>Poradniki <small>Wszystkie →</small></a>
-        <ul>{TEMATY.map((x) => <li><a href={urlTematu(x)} aria-current={Astro.url.pathname === urlTematu(x) ? 'page' : undefined}>{x.nazwa}</a></li>)}</ul>
-      </section>
-      <nav class="szuflada-reszta" aria-label="Narzędzia">
-        <a href="/wskazniki/">Wskaźniki</a><a href="/terminarz/">Terminarz 2027</a><a href="/terminarz/wyplaty-swiadczen/">Terminy wypłat ZUS</a><a href="/wzory/">Wzory pism</a>
-      </nav>
+      <details class="szuflada-grupa" name="szuflada" data-sekcja="poradniki" open={sekcja === 'poradniki'}>
+        <summary>Poradniki</summary>
+        <a class="szuflada-wszystkie" href="/poradniki/" aria-current={biezaca('/poradniki/')}>Wszystkie poradniki ({liczbaPoradnikow}) →</a>
+        <ul>{TEMATY.map((x) => <li><a href={urlTematu(x)} aria-current={biezaca(urlTematu(x))}>{x.nazwa}</a></li>)}</ul>
+      </details>
+      <details class="szuflada-grupa" name="szuflada" data-sekcja="wzory" open={sekcja === 'wzory'}>
+        <summary>Wzory pism</summary>
+        <a class="szuflada-wszystkie" href="/wzory/" aria-current={biezaca('/wzory/')}>Wszystkie wzory ({pisma.size}) →</a>
+        <ul>{GRUPY_WZOROW.flatMap((g) => g.pisma.slice(0, 2)).map((x) => pisma.get(x) && <li><a href={`/wzory/${x}/`} aria-current={biezaca(`/wzory/${x}/`)}>{pisma.get(x)}</a></li>)}</ul>
+      </details>
+      <nav class="szuflada-reszta" aria-label="Stawki i terminy">{STAWKI.map((x) => <a href={x.h} aria-current={biezaca(x.h)}>{x.t}</a>)}</nav>
       <nav class="szuflada-info" aria-label="Informacje">{strony.filter((x) => ['o-nas', 'metodologia', 'kontakt', 'wspolpraca'].includes(x.data.slug)).map((x) => <a href={`/${x.data.slug}/`}>{x.data.title}</a>)}<a href="/dla-mediow/">Dla mediów</a></nav>
     </dialog>
     <dialog class="szukajka" id="szukajka" aria-label="Szukaj w Policzalni">
       <div class="szukajka-pole">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="szukajka-input" type="search" placeholder="Kalkulator, poradnik, wzór pisma…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="szukajka-lista" aria-autocomplete="list" />
-        <button type="button" class="zamknij" aria-label="Zamknij" data-zamknij>Esc</button>
+        <button type="button" class="zamknij" aria-label="Zamknij" data-zamknij>✕</button>
       </div>
       <div class="sz-lista" id="szukajka-lista" role="listbox" aria-label="Wyniki"></div>
       <p class="sz-stopka"><kbd>↑</kbd><kbd>↓</kbd> wybór · <kbd>Enter</kbd> otwórz · <kbd>Esc</kbd> zamknij</p>
@@ -175,7 +205,7 @@ import { TEMATY, urlTematu } from '../data/tematy';
       const pusta = `<p class="sz-naglowek">Najczęściej szukane</p>` + [
         ['Kalkulator wynagrodzeń', '/praca/kalkulator-wynagrodzen/'], ['B2B czy umowa o pracę', '/firma/kalkulator-b2b/'],
         ['Kalkulator L4', '/praca/zwolnienie-lekarskie/'], ['Kalkulator urlopu', '/praca/kalkulator-urlopu/'],
-        ['Rata kredytu hipotecznego', '/kredyty/kredyt-hipoteczny/'], ['Terminarz 2027', '/terminarz/'],
+        ['Rata kredytu hipotecznego', '/kredyty/kredyt-hipoteczny/'], ['Wzory pism', '/wzory/'], ['Terminarz 2027', '/terminarz/'],
       ].map(([t, h], i) => `<a role="option" id="szukajka-lista-p${i}" href="${h}"><b>${t}</b></a>`).join('');
       podlacz(inp, document.getElementById('szukajka-lista')!, { pusta });
       const otworz = () => { szuflada.open && szuflada.close(); if (!dlg.open) { dlg.showModal(); inp.select(); } };
@@ -184,6 +214,7 @@ import { TEMATY, urlTematu } from '../data/tematy';
       document.querySelectorAll<HTMLElement>('[data-zamknij]').forEach((b) => b.addEventListener('click', () => (b.closest('dialog') as HTMLDialogElement).close()));
       [dlg, szuflada].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
       addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') (document.activeElement as HTMLElement | null)?.closest?.('.menu-dzial') && (document.activeElement as HTMLElement).blur();
         const pole = (document.activeElement as HTMLElement)?.matches?.('input, textarea, select, [contenteditable]');
         if (e.key === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); otworz(); }
         else if (e.key === '/' && !pole) { e.preventDefault(); const hero = document.getElementById('gl-szukaj'); hero ? hero.focus() : otworz(); }
@@ -193,6 +224,11 @@ import { TEMATY, urlTematu } from '../data/tematy';
         const da = w.scrollWidth - w.clientWidth > 4;
         const koniec = w.scrollLeft + w.clientWidth >= w.scrollWidth - 4;
         w.classList.toggle('przewin', da && !koniec);
+        if (da && !w.classList.contains('szeroka')) {
+          w.classList.add('szeroka');
+          // „2742,00 zł” w jednym wierszu; zwykły tekst w komórkach dalej się zawija
+          w.querySelectorAll('td, th').forEach((k) => { const t = k.textContent!.trim(); if (/\d/.test(t) && t.length < 22 && /^[\d\s.,–−+-]+(zł|€|%|euro)?$/.test(t)) k.classList.add('kwota-tab'); });
+        }
         let h = w.previousElementSibling as HTMLElement | null;
         if (da && !h?.classList.contains('przewin-hint')) { h = Object.assign(document.createElement('p'), { className: 'przewin-hint', textContent: 'Przesuń tabelę →' }); h.setAttribute('aria-hidden', 'true'); w.before(h); }
         if (h?.classList.contains('przewin-hint')) h.hidden = !da || w.scrollLeft > 0;

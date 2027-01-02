@@ -153,26 +153,32 @@ const opcje = { ...(Astro.props.kwota ? { kwota: Astro.props.kwota } : {}), ...(
     const kopiuj = () => { et.textContent = glowny.dataset.glowny || 'Wynik'; wa.textContent = glowny.dataset.wartosc || glowny.textContent; };
     new MutationObserver(kopiuj).observe(glowny, { attributes: true, childList: true, characterData: true, subtree: true });
     kopiuj();
-    // Pasek pokazuje wynik, gdy nie ma go na ekranie: po zmianie danych (wynik jest niżej) i po przewinięciu pod kalkulator.
+    // Pasek pokazuje wynik, gdy formularz widać, a wynik jest niżej. Pod kalkulatorem wraca tylko przy przewijaniu w górę,
+    // żeby nie zasłaniał czytanego tekstu.
     const paragon = glowny.closest<HTMLElement>('.paragon') ?? glowny;
     const vv = window.visualViewport;
-    let zmieniono = false, klatka = 0;
+    let klatka = 0, poprzednio = scrollY, wGore = false;
     const wynikNizej = () => {
       const dol = vv ? vv.offsetTop + vv.height : innerHeight;
-      return kalk.getBoundingClientRect().top < dol && glowny.getBoundingClientRect().bottom > dol;
+      return kalk.getBoundingClientRect().top < dol - 120 && glowny.getBoundingClientRect().bottom > dol;
     };
     const odswiez = () => {
       klatka = 0;
       const pod = kalk.getBoundingClientRect().bottom < 0;
-      pasek.classList.toggle('widoczny', !!wa.textContent?.trim() && (pod || (zmieniono && wynikNizej())));
+      pasek.classList.toggle('widoczny', !!wa.textContent?.trim() && (pod ? wGore : wynikNizej()));
       // klawiatura ekranowa zasłania dół strony – podnosimy pasek nad nią
       const klaw = vv && vv.scale === 1 ? Math.max(0, document.documentElement.clientHeight - vv.offsetTop - vv.height) : 0;
       pasek.style.setProperty('--klaw', `${Math.round(klaw)}px`);
     };
     const zaplanuj = () => { klatka ||= requestAnimationFrame(odswiez); };
-    kalk.addEventListener('input', () => { zmieniono = true; zaplanuj(); });
-    kalk.addEventListener('change', () => { zmieniono = true; zaplanuj(); });
-    addEventListener('scroll', zaplanuj, { passive: true });
+    kalk.addEventListener('input', zaplanuj);
+    kalk.addEventListener('change', zaplanuj);
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (Math.abs(y - poprzednio) > 6) { wGore = y < poprzednio; poprzednio = y; }
+      zaplanuj();
+    }, { passive: true });
+    odswiez();
     addEventListener('resize', zaplanuj);
     vv?.addEventListener('resize', zaplanuj);
     vv?.addEventListener('scroll', zaplanuj);

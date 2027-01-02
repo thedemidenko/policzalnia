@@ -104,6 +104,15 @@ const schema = graf(
   )}
 
   <article class="tresc" id="tresc-poradnika"><Content /></article>
+  {spis.length > 2 && (
+    <>
+      <button type="button" class="spis-przycisk" aria-controls="spis-okno" data-otworz-spis>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        Spis treści
+      </button>
+      <dialog class="spis-okno" id="spis-okno" aria-label="Spis treści"><div><b>Spis treści</b><button type="button" class="zamknij" aria-label="Zamknij" data-zamknij>✕</button></div><ol></ol></dialog>
+    </>
+  )}
 
   {glowny && (
     <div class="kalk-cta-dol" data-sekcja={glowny.data.sekcja}>
@@ -137,8 +146,9 @@ const schema = graf(
 </Base>
 <script>
   import { WIDZETY } from '../../lib/widzety';
-  import { postepCzytania, spisTresci } from '../../lib/strona-klient';
+  import { postepCzytania, spisPodReka, spisTresci } from '../../lib/strona-klient';
   spisTresci();
+  spisPodReka(document.getElementById('tresc-poradnika'));
   // Na telefonie wstęp poradnika jest skrócony do 5 linii (CSS), „więcej” rozwija całość.
   const lead = document.getElementById('kg-lead');
   const wiecej = document.querySelector<HTMLButtonElement>('.kg-wiecej');
