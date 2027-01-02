@@ -5,7 +5,13 @@ import Okruszki from '../../components/Okruszki.astro';
 import Fiszka from '../../components/Fiszka.astro';
 import Faq from '../../components/Faq.astro';
 import { breadcrumbs, faqPage, graf } from '../../lib/schema';
+import { GRUPY_WZOROW } from '../../data/wzory-grupy';
+import '../../styles/dzial.css';
 const strony = (await getCollection('wzory', (w) => !w.data.draft)).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+// grupy wg sytuacji; pismo spoza grup (np. świeżo dodane) trafia do „Inne”
+const grupy = GRUPY_WZOROW.map((g) => ({ ...g, lista: g.pisma.map((x) => strony.find((w) => w.data.slug === x)).filter((w) => !!w) }));
+const poza = strony.filter((w) => !GRUPY_WZOROW.some((g) => g.pisma.includes(w.data.slug)));
+if (poza.length) grupy.push({ id: 'inne', nazwa: 'Inne', pisma: [], lista: poza });
 const sciezka = [{ nazwa: 'Policzalnia', url: '/' }, { nazwa: 'Wzory pism', url: '/wzory/' }];
 const faq = [
   { pytanie: 'Czy wzory pism są bezpłatne?', odpowiedz: 'Tak. Nie trzeba się rejestrować ani podawać adresu e-mail. Wypełnione pismo pobierzesz jako plik Word lub PDF albo od razu wydrukujesz.' },
@@ -18,10 +24,20 @@ const faq = [
   <Okruszki sciezka={sciezka} />
   <h1>Wzory pism do wypełnienia online</h1>
   <p class="lead">Wpisz dane, a pismo ułoży się samo – z policzonym okresem wypowiedzenia, odsetkami lub ratami. Pobierzesz plik Word lub PDF, bez rejestracji.</p>
-  <p class="pi-dzialy">Szukasz pisma do pracodawcy? Wszystkie są razem w dziale <a href="/wzory/praca/">pisma do pracy</a>, z terminami i sposobem doręczenia.</p>
-  <ul class="fiszki">{strony.map((s) => <Fiszka href={`/wzory/${s.data.slug}/`} tytul={s.data.nazwa_krotka} opis={s.data.opis} sekcja={s.data.sekcja} strzalka="Wypełnij →" />)}</ul>
+  <label class="hub-filtr wz-filtr">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="wz-filtr" type="search" placeholder="Np. urlop, kaucja, dług" aria-label="Szukaj wzoru pisma" autocomplete="off" />
+  </label>
+  <nav class="wz-skroty" aria-label="Rodzaje pism">{grupy.map((g) => <a href={`#${g.id}`}>{g.nazwa} <small>{g.lista.length}</small></a>)}</nav>
+  <p class="hub-brak" id="wz-brak" hidden>Nie mamy takiego wzoru. Spróbuj innego słowa albo <button type="button" data-otworz-szukajke>przeszukaj cały serwis</button>.</p>
+  {grupy.map((g) => (
+    <section class="wz-grupa" id={g.id}>
+      <h2>{g.nazwa}{g.url && <a href={g.url}>Terminy i doręczenie →</a>}</h2>
+      <ul class="fiszki">{g.lista.map((s) => <Fiszka href={`/wzory/${s.data.slug}/`} tytul={s.data.nazwa_krotka} opis={s.data.opis} sekcja={s.data.sekcja} />)}</ul>
+    </section>
+  ))}
   <article class="tresc">
-    <h2>Które pismo wybrać?</h2>
+    <details class="spis-tresci wz-sytuacje"><summary>Nie wiesz, które pismo wybrać? Znajdź swoją sytuację</summary>
     <div class="tabela-tresc"><table><thead><tr><th>Sytuacja</th><th>Pismo</th></tr></thead><tbody>
       <tr><td>Odchodzisz z pracy</td><td><a href="/wzory/wypowiedzenie-umowy-o-prace/">wypowiedzenie lub porozumienie stron</a></td></tr>
       <tr><td>Kończysz umowę zlecenia</td><td><a href="/wzory/wypowiedzenie-umowy-zlecenia/">wypowiedzenie umowy zlecenia</a></td></tr>
@@ -42,9 +58,26 @@ const faq = [
       <tr><td>Ktoś nie oddaje ci pieniędzy</td><td><a href="/wzory/wezwanie-do-zaplaty/">wezwanie do zapłaty z odsetkami</a></td></tr>
       <tr><td>Kredyt spłacony przed terminem</td><td><a href="/wzory/wniosek-o-zwrot-prowizji/">wniosek o zwrot prowizji</a></td></tr>
       <tr><td>Nie masz z czego spłacać kredytu</td><td><a href="/wzory/wniosek-o-restrukturyzacje-kredytu/">wniosek o restrukturyzację</a></td></tr>
-    </tbody></table></div>
+    </tbody></table></div></details>
     <h2>Jak sprawdzamy wzory?</h2>
     <p>Treść opieramy na ustawach i rozporządzeniach, do których link jest pod każdym wzorem. Daty i kwoty liczą te same mechanizmy, co nasze kalkulatory. Wzór nie zastępuje porady prawnej w sprawie spornej lub nietypowej.</p>
   </article>
   <Faq faq={faq} />
 </Base>
+<script>
+  import { norm, rdzenie } from '../../lib/szukaj-klient';
+  const pole = document.getElementById('wz-filtr') as HTMLInputElement;
+  const grupy = [...document.querySelectorAll<HTMLElement>('.wz-grupa')];
+  const skroty = document.querySelector<HTMLElement>('.wz-skroty')!;
+  const brak = document.getElementById('wz-brak')!;
+  pole.addEventListener('input', () => {
+    const t = norm(pole.value).split(/\s+/).filter(Boolean).map((x) => [x, ...rdzenie(x)]);
+    let ile = 0;
+    grupy.forEach((g) => {
+      let w = 0;
+      g.querySelectorAll<HTMLElement>('[data-szukaj]').forEach((li) => { const ok = t.every((l) => l.some((x) => li.dataset.szukaj!.includes(x))); li.hidden = !ok; if (ok) w++; });
+      g.hidden = !w; ile += w;
+    });
+    skroty.hidden = t.length > 0; brak.hidden = ile > 0;
+  });
+</script>

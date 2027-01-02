@@ -189,7 +189,7 @@ mark, .zakresl {
 .segmenty legend { font-weight: 650; margin-bottom: 6px; font-size: .95rem; padding: 0; }
 .segmenty label { position: relative; }
 .segmenty input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.segmenty span { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--tusz); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background .12s, color .12s, transform .12s; user-select: none; }
+.segmenty span { display: inline-block; padding: 9px 16px; white-space: nowrap; border-radius: 999px; border: 1.5px solid var(--tusz); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background .12s, color .12s, transform .12s; user-select: none; }
 .segmenty label:hover span { background: color-mix(in srgb, var(--zakreslacz) 55%, transparent); }
 .segmenty input:checked + span { background: var(--tusz); color: var(--papier); }
 .segmenty input:focus-visible + span { outline: 3px solid var(--dlugopis); outline-offset: 2px; }
@@ -762,3 +762,44 @@ a:hover > .hk-ikona { background: var(--zakreslacz); color: #17192b; }
 @media (max-width: 480px) { .tabela-b2b { font-size: .8rem; } .tabela-b2b th, .tabela-b2b td { padding: 7px 6px; } }
 .tabela-b2b th:first-child, .tabela-b2b td:first-child { width: 32%; }
 .tabela-b2b thead th:not(:first-child) { text-align: right; }
+
+/* ===== Szerokie tabele na telefonie: pierwsza kolumna stoi w miejscu, kwoty się nie łamią ===== */
+@media (max-width: 700px) {
+  .szeroka .kwota-tab { white-space: nowrap; }
+  .szeroka > table { overflow: visible; } /* bez tego „sticky” nie działa */
+  .szeroka :is(th, td):first-child { position: sticky; left: 0; z-index: 1; max-width: 42vw; background: var(--kartka); box-shadow: 1px 0 0 var(--linia); }
+  .szeroka thead th:first-child { background: color-mix(in srgb, var(--zakreslacz) 45%, var(--kartka)); }
+}
+
+/* ===== Spis treści poradnika pod ręką (telefon i tablet) ===== */
+.spis-przycisk { position: fixed; right: 12px; bottom: 12px; z-index: 29; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--tusz); background: var(--tusz); color: var(--papier); font: 650 .92rem var(--font); cursor: pointer; box-shadow: 0 10px 24px -8px rgba(0,0,0,.45); translate: 0 180%; visibility: hidden; transition: translate .22s cubic-bezier(.2,.8,.2,1), visibility 0s .22s; }
+.spis-przycisk.widoczny { translate: 0 0; visibility: visible; transition-delay: 0s; }
+.spis-okno { width: 100%; max-width: 620px; max-height: 76dvh; margin: auto auto 0; padding: 16px 18px 24px; border: 1.5px solid var(--tusz); border-bottom: 0; border-radius: 20px 20px 0 0; background: var(--papier); overflow-y: auto; overscroll-behavior: contain; }
+.spis-okno[open] { animation: wsun-dol .22s cubic-bezier(.2,.9,.3,1); }
+@keyframes wsun-dol { from { transform: translateY(40px); opacity: 0; } }
+.spis-okno > div { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.spis-okno > div b { font-size: 1.15rem; }
+.spis-okno ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.spis-okno li + li { border-top: 1px solid var(--linia); }
+.spis-okno a { display: grid; grid-template-columns: 1.9em 1fr; padding: 12px 4px; color: var(--tusz); text-decoration: none; font-weight: 550; line-height: 1.35; }
+.spis-okno a::before { counter-increment: s; content: counter(s); font: 600 .82rem/1.65 var(--mono); color: var(--olowek); }
+.spis-okno a[aria-current] { font-weight: 750; background: color-mix(in srgb, var(--zakreslacz) 50%, transparent); border-radius: 8px; }
+@media (prefers-color-scheme: dark) { .spis-okno a[aria-current] { background: var(--kartka); box-shadow: inset 3px 0 0 var(--zakreslacz); } }
+@media (min-width: 1100px) { .spis-przycisk, .spis-okno { display: none; } }
+@media print { .spis-przycisk, .spis-okno { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .spis-okno[open] { animation: none; } .spis-przycisk { transition: none; } }
+
+/* ===== Wzory pism: grupy ===== */
+.wz-filtr { max-width: 620px; margin-top: 20px; --kolor-dzialu: var(--tusz); }
+.wz-skroty { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.wz-skroty a { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 15px; border: 1.5px solid var(--tusz); border-radius: 999px; background: var(--kartka); color: var(--tusz); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.wz-skroty a:hover { background: color-mix(in srgb, var(--zakreslacz) 60%, transparent); }
+.wz-skroty small { font: 600 .75rem var(--mono); color: var(--olowek); }
+.wz-skroty[hidden], .wz-grupa[hidden], .wz-grupa li[hidden] { display: none; }
+.wz-grupa { margin-top: 34px; scroll-margin-top: 84px; }
+.wz-grupa h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -.03em; }
+.wz-grupa h2 a { font: 600 .82rem var(--mono); letter-spacing: 0; }
+.wz-sytuacje { display: block !important; }
+.wz-sytuacje .tabela-tresc { margin-bottom: 4px; }
+/* telefon: trzy krótkie przełączniki mieszczą się w jednym wierszu */
+@media (max-width: 420px) { .segmenty span { padding-inline: 13px; } .segmenty { gap: 5px; } }
