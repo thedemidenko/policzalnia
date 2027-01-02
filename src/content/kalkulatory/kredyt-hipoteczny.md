@@ -97,7 +97,7 @@ Stopa referencyjna NBP wynosi 3,75%. Wysokość marży zależy od wkładu własn
 
 **POLSTR** to nowy wskaźnik referencyjny publikowany przez GPW Benchmark. W przeciwieństwie do WIBOR-u opiera się na rzeczywistych transakcjach overnight na rynku międzybankowym. Jest niższy od WIBOR-u (POLSTR 3M 3,53% wobec WIBOR 3M 3,89%), ale banki stosują przy nim wyższe marże, więc oprocentowanie wychodzi podobne.
 
-Zgodnie z harmonogramem reformy wskaźników **WIBOR można stosować w nowych umowach tylko do 31 grudnia 2026 r.** – od 2027 r. nowe kredyty o zmiennej stopie oparte są na POLSTR albo mają stałą stopę. W rankingach z listopada 2026 r. większość ofert zmiennych jest już na POLSTR 1M, którego wartość zmienia się co miesiąc.
+Zgodnie z harmonogramem reformy wskaźników **WIBOR można było stosować w nowych umowach tylko do 31 grudnia 2026 r.** Od 2027 r. nowe kredyty o zmiennej stopie oparte są na POLSTR albo mają stałą stopę. W rankingach z listopada 2026 r. większość ofert zmiennych jest już na POLSTR 1M, którego wartość zmienia się co miesiąc.
 
 ## Stałe czy zmienne oprocentowanie?
 

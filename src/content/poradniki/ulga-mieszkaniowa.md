@@ -7,7 +7,7 @@ lead: "Podatku od sprzedaży mieszkania nie zapłacisz, jeśli całą cenę sprz
 sekcja: firma
 w_skrocie:
   - "Podatku nie ma, gdy na własne cele mieszkaniowe wydasz <b>całą cenę sprzedaży, a nie sam zysk</b>. Kto wyda część, dostanie zwolnienie w tej samej części."
-  - "Masz czas do <b>31 grudnia trzeciego roku</b> po roku sprzedaży. Dla sprzedaży z 2024 r. termin mija 31 grudnia 2027 r., a z 2023 r. - 31 grudnia 2026 r."
+  - "Masz czas do <b>31 grudnia trzeciego roku</b> po roku sprzedaży. Dla sprzedaży z 2024 r. termin mija 31 grudnia 2027 r., a z 2025 r. - 31 grudnia 2028 r."
   - "Liczą się: zakup mieszkania, domu lub działki budowlanej, budowa, remont, <b>zabudowa kuchenna i duże AGD</b> oraz spłata kredytu zaciągniętego <b>przed sprzedażą</b>."
   - "Nie liczą się: meble wolnostojące, telewizor, domek letniskowy i mieszkanie, w którym nie zamierzasz mieszkać."
   - "Limitu <b>„raz na 3 lata” nie będzie</b>. Ministerstwo wycofało ten pomysł, zanim ustawa trafiła do Sejmu. W 2027 r. ulga działa po staremu."
@@ -126,7 +126,6 @@ Do końca trzeciego roku kalendarzowego po roku sprzedaży. Miesiąc sprzedaży 
 
 | Rok sprzedaży | PIT-39 do | Ostatni dzień na wydatki |
 | --- | --- | --- |
-| 2023 | 30 kwietnia 2024 r. | 31 grudnia 2026 r. |
 | 2024 | 30 kwietnia 2025 r. | **31 grudnia 2027 r.** |
 | 2025 | 30 kwietnia 2026 r. | 31 grudnia 2028 r. |
 | 2026 | 30 kwietnia 2027 r. | 31 grudnia 2029 r. |

@@ -71,7 +71,7 @@ draft: false
 | 2026 | 30.09.2027 | 31.12.2029 |
 | 2025 | 30.09.2026 | 31.12.2028 |
 | 2024 | 30.09.2025 | 31.12.2027 |
-| 2023 | 30.09.2024 | 31.12.2026 |
+| 2023 | 30.09.2024 | minęła 31.12.2026 |
 
 Urlop staje się zaległy **1 stycznia**, gdy nie udało się go wykorzystać w poprzednim roku. Firma powinna go wtedy dać najpóźniej do 30 września (art. 168 Kodeksu pracy). „Bezpieczna data” to dzień, po którym firma może próbować odmówić z powodu przedawnienia. Z urlopem z 2023 r. nie zwlekaj, bo najpóźniej przedawni się po 30 września 2027 r.
 
