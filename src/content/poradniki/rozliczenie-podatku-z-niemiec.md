@@ -95,7 +95,6 @@ Pozostali składają zeznanie dobrowolnie – i właśnie wtedy zwykle wychodzi 
 
 | Rok podatkowy | Zeznanie obowiązkowe | Z doradcą lub Lohnsteuerhilfeverein | Dobrowolne – najpóźniej |
 | --- | --- | --- | --- |
-| 2022 | termin minął | termin minął | 31.12.2026 |
 | 2023 | termin minął | termin minął | **31.12.2027** |
 | 2024 | termin minął | termin minął | 31.12.2028 |
 | 2025 | 31.07.2026 (minął) | 1.03.2027 | 31.12.2029 |

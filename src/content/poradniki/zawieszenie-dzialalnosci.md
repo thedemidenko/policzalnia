@@ -207,7 +207,7 @@ Złóż w CEIDG wniosek o wznowienie z datą powrotu. Do ubezpieczeń **nie trze
 
 Przed powrotem sprawdź dwie rzeczy, które zmieniły się w ostatnich miesiącach:
 
-- **Kody PKD.** Kody PKD 2025 można wybrać samodzielnie tylko do 31 grudnia 2026 r. Potem stare kody mają być przeliczane automatycznie, więc sprawdź, czy nowe pasują do firmy.
+- **Kody PKD.** Czas na samodzielny wybór kodów PKD 2025 minął 31 grudnia 2026 r. Stare kody mają być przeliczane automatycznie, więc sprawdź, czy nowe pasują do firmy.
 - **e-Doręczenia.** Od 1 października 2026 r. adres muszą mieć także firmy wpisane do CEIDG przed 2025 r.
 
 Data ma znaczenie również tutaj. Powrót 1. dnia miesiąca oznacza, że poprzedni miesiąc jest w całości bez zdrowotnej.
